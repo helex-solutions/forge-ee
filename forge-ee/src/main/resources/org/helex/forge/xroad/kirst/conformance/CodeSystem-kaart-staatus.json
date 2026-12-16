@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "KaartStaatusCs",
+  "id": "kaart-staatus",
+  "title": "kaartStaatus (5 codes)",
+  "description": "Codes kaartStaatus restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/kaart-staatus",
+  "concept": [
+    {
+      "code": "E0001",
+      "display": "Registreeritud"
+    },
+    {
+      "code": "E0012",
+      "display": "Trükkimisel"
+    },
+    {
+      "code": "E0016",
+      "display": "Tervisekassas"
+    },
+    {
+      "code": "E0017",
+      "display": "Kehtetu"
+    },
+    {
+      "code": "E0018",
+      "display": "Kehtiv"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

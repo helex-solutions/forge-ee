@@ -1,0 +1,166 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-esitatud-el-dokument",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-esitatud-el-dokument",
+  "version": "0.1.0",
+  "name": "RetsEsitatudElDokument",
+  "title": "RetsEsitatudElDokument (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type esitatudELDokumentType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-esitatud-el-dokument",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-esitatud-el-dokument",
+        "path": "rets-esitatud-el-dokument",
+        "short": "RetsEsitatudElDokument (X-Road wire type)",
+        "definition": "Wire shape of the schema type esitatudELDokumentType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-esitatud-el-dokument.dokumendiLiik",
+        "path": "rets-esitatud-el-dokument.dokumendiLiik",
+        "short": "dokumendiLiik",
+        "definition": "Wire element dokumendiLiik (ElDokumendiLiikType) of esitatudELDokumentType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-el-dokumendi-liik"
+        }
+      },
+      {
+        "id": "rets-esitatud-el-dokument.EHIC",
+        "path": "rets-esitatud-el-dokument.EHIC",
+        "short": "EHIC",
+        "definition": "Wire element EHIC (ehicType) of esitatudELDokumentType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-esitatud-el-dokument.riik",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 3
+          }
+        ],
+        "path": "rets-esitatud-el-dokument.riik",
+        "short": "riik",
+        "definition": "Wire element riik (riikEUType) of esitatudELDokumentType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "maxLength": 3,
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-riik-eu"
+        }
+      },
+      {
+        "id": "rets-esitatud-el-dokument.valjastatud",
+        "path": "rets-esitatud-el-dokument.valjastatud",
+        "short": "valjastatud",
+        "definition": "Wire element valjastatud (date) of esitatudELDokumentType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-esitatud-el-dokument.kehtivAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kehtiv_alates"
+          }
+        ],
+        "path": "rets-esitatud-el-dokument.kehtivAlates",
+        "short": "kehtiv_alates",
+        "definition": "Wire element kehtiv_alates (date) of esitatudELDokumentType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-esitatud-el-dokument.kehtivKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kehtiv_kuni"
+          }
+        ],
+        "path": "rets-esitatud-el-dokument.kehtivKuni",
+        "short": "kehtiv_kuni",
+        "definition": "Wire element kehtiv_kuni (date) of esitatudELDokumentType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-esitatud-el-dokument.asutuseKood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-esitatud-el-dokument.asutuseKood",
+        "short": "asutuseKood",
+        "definition": "Wire element asutuseKood (valjastajaKoodType) of esitatudELDokumentType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      }
+    ]
+  }
+}

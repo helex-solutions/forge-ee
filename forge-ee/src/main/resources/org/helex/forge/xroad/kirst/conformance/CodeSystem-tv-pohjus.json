@@ -1,0 +1,112 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TvPohjusCs",
+  "id": "tv-pohjus",
+  "title": "TV põhjus",
+  "description": "Codes tvPohjusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tv-pohjus",
+  "concept": [
+    {
+      "code": "1",
+      "display": "haigestumine",
+      "definition": "1 - haigestumine"
+    },
+    {
+      "code": "2",
+      "display": "kutsehaigus",
+      "definition": "2 - kutsehaigus"
+    },
+    {
+      "code": "3",
+      "display": "olmevigastus",
+      "definition": "3 - olmevigastus"
+    },
+    {
+      "code": "4",
+      "display": "liiklusvigastus",
+      "definition": "4 - liiklusvigastus"
+    },
+    {
+      "code": "5",
+      "display": "tööõnnetus",
+      "definition": "5 - tööõnnetus"
+    },
+    {
+      "code": "6",
+      "display": "tööõnnetus liikluses",
+      "definition": "6 - tööõnnetus liikluses"
+    },
+    {
+      "code": "7",
+      "display": "tööõnnetuse tagajärjel tekkinud tüsistus/haigestumine",
+      "definition": "7 - tööõnnetuse tagajärjel tekkinud tüsistus/haigestumine"
+    },
+    {
+      "code": "8",
+      "display": "vigastus riigi või ühiskonna huvide kaitsmisel ja kuriteo tõkestamisel",
+      "definition": "8 - vigastus riigi või ühiskonna huvide kaitsmisel ja kuriteo tõkestamisel"
+    },
+    {
+      "code": "10",
+      "display": "karantiin",
+      "definition": "10 - karantiin"
+    },
+    {
+      "code": "12",
+      "display": "haige perekonnaliikme põetamine kodus",
+      "definition": "12 - haige perekonnaliikme põetamine kodus"
+    },
+    {
+      "code": "13",
+      "display": "alla 3a lapse või alla 16a puudega lapse hooldamine, kui last hooldav isik on haige või talle osutatakse sünnitusabi",
+      "definition": "13 - alla 3a lapse või alla 16a puudega lapse hooldamine, kui last hooldav isik on haige või talle osutatakse sünnitusabi"
+    },
+    {
+      "code": "14",
+      "display": "alla 12-aastase haige lapse või alla 19-aastase puudega kindlustatud isiku põetamine",
+      "definition": "14 - alla 12-aastase haige lapse või alla 19-aastase puudega kindlustatud isiku põetamine"
+    },
+    {
+      "code": "15",
+      "display": "rasedus- ja sünnituspuhkus",
+      "definition": "15 - rasedus- ja sünnituspuhkus"
+    },
+    {
+      "code": "16",
+      "display": "alla 10-aastase lapse lapsendaja puhkus",
+      "definition": "16 - alla 10-aastase lapse lapsendaja puhkus"
+    },
+    {
+      "code": "17",
+      "display": "rasedale terviseseisundile vastava töö andmine",
+      "definition": "17 - rasedale terviseseisundile vastava töö andmine"
+    },
+    {
+      "code": "18",
+      "display": "liiklusvigastuse tagajärjel tekkinud tüsistus/haigestumine",
+      "definition": "18 - liiklusvigastuse tagajärjel tekkinud tüsistus/haigestumine"
+    },
+    {
+      "code": "19",
+      "display": "haigestumine või vigastus raseduse ajal",
+      "definition": "19 - haigestumine või vigastus raseduse ajal"
+    },
+    {
+      "code": "20",
+      "display": "elundi või vereloome tüvirakkude annetus",
+      "definition": "20 - elundi või vereloome tüvirakkude annetus"
+    },
+    {
+      "code": "21",
+      "display": "töötingimuste ajutine kergendamine",
+      "definition": "21 - töötingimuste ajutine kergendamine"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 19
+}

@@ -1,0 +1,163 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "adverse-reaction-report",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/blood/adverse-reaction-report",
+  "version": "0.1.0",
+  "name": "AdverseReactionReport",
+  "title": "Adverse reaction report (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "An adverse transfusion reaction reported to the blood centre, as ixe hands it to the ledger. One entry of the request message of the event blood-adverse-reaction-report (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/blood/adverse-reaction-report",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "adverse-reaction-report",
+        "path": "adverse-reaction-report",
+        "short": "Adverse reaction report (message model)",
+        "definition": "An adverse transfusion reaction reported to the blood centre, as ixe hands it to the ledger. One entry of the request message of the event blood-adverse-reaction-report (IXE.17 § The message)."
+      },
+      {
+        "id": "adverse-reaction-report.din",
+        "path": "adverse-reaction-report.din",
+        "short": "DIN",
+        "definition": "The donation identification number of the unit transfused.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "adverse-reaction-report.productCode",
+        "path": "adverse-reaction-report.productCode",
+        "short": "Product",
+        "definition": "The blood product code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "adverse-reaction-report.onset",
+        "path": "adverse-reaction-report.onset",
+        "short": "Onset",
+        "definition": "When the reaction began.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "adverse-reaction-report.signs",
+        "path": "adverse-reaction-report.signs",
+        "short": "Signs",
+        "definition": "The signs of the reaction.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "adverse-reaction-report.severity",
+        "path": "adverse-reaction-report.severity",
+        "short": "Severity",
+        "definition": "How severe the reaction was.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "adverse-reaction-report.imputability",
+        "path": "adverse-reaction-report.imputability",
+        "short": "Imputability",
+        "definition": "How likely the transfusion caused the reaction.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "adverse-reaction-report.outcome",
+        "path": "adverse-reaction-report.outcome",
+        "short": "Outcome",
+        "definition": "The outcome of the reaction.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "adverse-reaction-report.reportedBy",
+        "path": "adverse-reaction-report.reportedBy",
+        "short": "Reported by",
+        "definition": "Who reported the reaction.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "adverse-reaction-report.hospital",
+        "path": "adverse-reaction-report.hospital",
+        "short": "Hospital",
+        "definition": "The reporting hospital.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "adverse-reaction-report.transfusion",
+        "path": "adverse-reaction-report.transfusion",
+        "short": "Transfusion",
+        "definition": "The transfusion Procedure.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  }
+}

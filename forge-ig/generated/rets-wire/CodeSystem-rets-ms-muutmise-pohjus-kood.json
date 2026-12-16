@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsMsMuutmisePohjusKoodCs",
+  "id": "rets-ms-muutmise-pohjus-kood",
+  "title": "MS hüvitamise tingimuse muutmise kood",
+  "description": "Codes ms_muutmise_pohjus_koodType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-ms-muutmise-pohjus-kood",
+  "concept": [
+    {
+      "code": "M01",
+      "display": "Hüvitamise tingimuse muutmine suureneva vajaduse tõttu"
+    },
+    {
+      "code": "M02",
+      "display": "Hüvitamise tingimuse muutmine väheneva vajaduse tõttu"
+    },
+    {
+      "code": "M03",
+      "display": "Hüvitamise tingimuste muutmine meditsiiniseadme vahetuse tõttu"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

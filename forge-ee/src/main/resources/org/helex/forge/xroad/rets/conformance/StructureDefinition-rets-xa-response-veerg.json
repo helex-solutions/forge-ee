@@ -1,0 +1,106 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-xa-response-veerg",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "statistics"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-response-veerg",
+  "version": "0.1.0",
+  "name": "RetsXaResponseVeerg",
+  "title": "RetsXaResponseVeerg (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type xaResponseVeergType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-response-veerg",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-xa-response-veerg",
+        "path": "rets-xa-response-veerg",
+        "short": "RetsXaResponseVeerg (X-Road wire type)",
+        "definition": "Wire shape of the schema type xaResponseVeergType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-xa-response-veerg.tekst",
+        "path": "rets-xa-response-veerg.tekst",
+        "short": "tekst",
+        "definition": "Wire element tekst (string) of xaResponseVeergType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-response-veerg.kood",
+        "path": "rets-xa-response-veerg.kood",
+        "short": "kood",
+        "definition": "Wire element kood (string) of xaResponseVeergType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-response-veerg.formaaditud",
+        "path": "rets-xa-response-veerg.formaaditud",
+        "short": "formaaditud",
+        "definition": "Wire element formaaditud (string) of xaResponseVeergType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-response-veerg.yhik",
+        "path": "rets-xa-response-veerg.yhik",
+        "short": "yhik",
+        "definition": "Wire element yhik (string) of xaResponseVeergType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-response-veerg.valuuta",
+        "path": "rets-xa-response-veerg.valuuta",
+        "short": "valuuta",
+        "definition": "Wire element valuuta (string) of xaResponseVeergType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

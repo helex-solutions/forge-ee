@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "DokKeelCs",
+  "id": "dok-keel",
+  "title": "Dokumendi keel",
+  "description": "Codes dokKeelType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/dok-keel",
+  "concept": [
+    {
+      "code": "ET",
+      "display": "Eesti"
+    },
+    {
+      "code": "EN",
+      "display": "Inglise"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

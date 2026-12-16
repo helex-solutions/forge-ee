@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "VklMakseperioodCs",
+  "id": "vkl-makseperiood",
+  "title": "vklMakseperioodType (3 codes)",
+  "description": "Codes vklMakseperioodType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/vkl-makseperiood",
+  "concept": [
+    {
+      "code": "KUU",
+      "display": "Igakuine makse"
+    },
+    {
+      "code": "KVARTAL",
+      "display": "Makse kord kvartalis"
+    },
+    {
+      "code": "AASTA",
+      "display": "Makse kord aastas"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

@@ -1,0 +1,101 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-diagnoos-detail",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-diagnoos-detail",
+  "version": "0.1.0",
+  "name": "RtaDiagnoosDetail",
+  "title": "RtaDiagnoosDetail (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One diagnosis on a priced invoice, enriched with its name (diagnoosNimi).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-diagnoos-detail",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-diagnoos-detail",
+        "path": "rta-diagnoos-detail",
+        "short": "RtaDiagnoosDetail (X-Road wire type)",
+        "definition": "One diagnosis on a priced invoice, enriched with its name (diagnoosNimi)."
+      },
+      {
+        "id": "rta-diagnoos-detail.liikDiagnoos",
+        "path": "rta-diagnoos-detail.liikDiagnoos",
+        "short": "liikDiagnoos",
+        "definition": "Wire element liikDiagnoos (liikDiagnoosType) of rtaDiagnoosDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/liik-diagnoos"
+        }
+      },
+      {
+        "id": "rta-diagnoos-detail.diagnoos",
+        "path": "rta-diagnoos-detail.diagnoos",
+        "short": "diagnoos",
+        "definition": "Wire element diagnoos (string) of rtaDiagnoosDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-diagnoos-detail.diagnoosNimi",
+        "path": "rta-diagnoos-detail.diagnoosNimi",
+        "short": "diagnoosNimi",
+        "definition": "Wire element diagnoosNimi (string) of rtaDiagnoosDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-diagnoos-detail.raskusaste",
+        "path": "rta-diagnoos-detail.raskusaste",
+        "short": "raskusaste",
+        "definition": "Wire element raskusaste (rtaRaskusAsteType) of rtaDiagnoosDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-raskus-aste"
+        }
+      }
+    ]
+  }
+}

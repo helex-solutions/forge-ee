@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "VklStaatusCs",
+  "id": "vkl-staatus",
+  "title": "vklStaatusType (5 codes)",
+  "description": "Codes vklStaatusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/vkl-staatus",
+  "concept": [
+    {
+      "code": "OOTE",
+      "display": "Makse ootel"
+    },
+    {
+      "code": "TOOS",
+      "display": "Töötlemisel"
+    },
+    {
+      "code": "KEHT",
+      "display": "Kehtiv"
+    },
+    {
+      "code": "TYH",
+      "display": "Tühistatud"
+    },
+    {
+      "code": "LOPP",
+      "display": "Lõppenud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

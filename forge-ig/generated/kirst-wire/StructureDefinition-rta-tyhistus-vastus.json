@@ -1,0 +1,98 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-tyhistus-vastus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus-vastus",
+  "version": "0.1.0",
+  "name": "RtaTyhistusVastus",
+  "title": "RtaTyhistusVastus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The payer's per-invoice cancellation result: the id (arveHkId), the resulting status (arveStaatus=99 when cancelled), the provider number (arveNumber) and any messages (vead).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus-vastus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-tyhistus-vastus",
+        "path": "rta-tyhistus-vastus",
+        "short": "RtaTyhistusVastus (X-Road wire type)",
+        "definition": "The payer's per-invoice cancellation result: the id (arveHkId), the resulting status (arveStaatus=99 when cancelled), the provider number (arveNumber) and any messages (vead)."
+      },
+      {
+        "id": "rta-tyhistus-vastus.arveHkId",
+        "path": "rta-tyhistus-vastus.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of rtaTyhistusVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-tyhistus-vastus.arveStaatus",
+        "path": "rta-tyhistus-vastus.arveStaatus",
+        "short": "arveStaatus",
+        "definition": "Wire element arveStaatus (rtaStaatusType) of rtaTyhistusVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-staatus"
+        }
+      },
+      {
+        "id": "rta-tyhistus-vastus.arveNumber",
+        "path": "rta-tyhistus-vastus.arveNumber",
+        "short": "arveNumber",
+        "definition": "Wire element arveNumber (rtaRaviarveNumberType) of rtaTyhistusVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rta-tyhistus-vastus.vead",
+        "path": "rta-tyhistus-vastus.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of rtaTyhistusVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

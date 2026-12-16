@@ -1,0 +1,230 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "leping-ettepanek-log-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "leping_ettepanek_logiResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-log-response",
+  "version": "0.1.0",
+  "name": "LepingEttepanekLogResponse",
+  "title": "LepingEttepanekLogResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the leping_ettepanek_logiResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-log-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "leping-ettepanek-log-response",
+        "path": "leping-ettepanek-log-response",
+        "short": "LepingEttepanekLogResponse (X-Road wire message)",
+        "definition": "Wire shape of the leping_ettepanek_logiResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "leping-ettepanek-log-response.request",
+        "path": "leping-ettepanek-log-response.request",
+        "short": "request",
+        "definition": "Wire element request (lepingEttepanekLogRequestType) of leping_ettepanek_logiResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-log-response.request.lepinguLiik",
+        "path": "leping-ettepanek-log-response.request.lepinguLiik",
+        "short": "lepinguLiik",
+        "definition": "Wire element lepinguLiik (lepinguLiikType) of lepingEttepanekLogRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/lepingu-liik"
+        }
+      },
+      {
+        "id": "leping-ettepanek-log-response.request.aasta",
+        "path": "leping-ettepanek-log-response.request.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (untyped) of lepingEttepanekLogRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "leping-ettepanek-log-response-request-aasta-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\d{4}",
+            "expression": "$this.toString().matches('^\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-log-response"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-log-response.request.poolaasta",
+        "path": "leping-ettepanek-log-response.request.poolaasta",
+        "short": "poolaasta",
+        "definition": "Wire element poolaasta (rtaPoolaastaType) of lepingEttepanekLogRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-poolaasta"
+        }
+      },
+      {
+        "id": "leping-ettepanek-log-response.request.versioon",
+        "path": "leping-ettepanek-log-response.request.versioon",
+        "short": "versioon",
+        "definition": "Wire element versioon (lepingVersioonType) of lepingEttepanekLogRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-versioon"
+        }
+      },
+      {
+        "id": "leping-ettepanek-log-response.request.lepTeenusGrupp",
+        "path": "leping-ettepanek-log-response.request.lepTeenusGrupp",
+        "short": "lepTeenusGrupp",
+        "definition": "Wire element lepTeenusGrupp (lepTeenusGruppType) of lepingEttepanekLogRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/lep-teenus-grupp"
+        }
+      },
+      {
+        "id": "leping-ettepanek-log-response.request.erialaKood",
+        "path": "leping-ettepanek-log-response.request.erialaKood",
+        "short": "erialaKood",
+        "definition": "Wire element erialaKood (string) of lepingEttepanekLogRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-log-response.request.teenusKoht",
+        "path": "leping-ettepanek-log-response.request.teenusKoht",
+        "short": "teenusKoht",
+        "definition": "Wire element teenusKoht (string) of lepingEttepanekLogRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-log-response.response",
+        "path": "leping-ettepanek-log-response.response",
+        "short": "response",
+        "definition": "Wire element response (lepingEttepanekLogResponseType) of leping_ettepanek_logiResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-log-response.response.ettepanekuLogi",
+        "path": "leping-ettepanek-log-response.response.ettepanekuLogi",
+        "short": "ettepanekuLogi",
+        "definition": "Wire element ettepanekuLogi (lepingEttepanekLogType) of lepingEttepanekLogResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-log"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-log-response.response.ettepanekuStaatus",
+        "path": "leping-ettepanek-log-response.response.ettepanekuStaatus",
+        "short": "ettepanekuStaatus",
+        "definition": "Wire element ettepanekuStaatus (lepingEttepanekStaatusType) of lepingEttepanekLogResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-ettepanek-staatus"
+        }
+      },
+      {
+        "id": "leping-ettepanek-log-response.response.vead",
+        "path": "leping-ettepanek-log-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of lepingEttepanekLogResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

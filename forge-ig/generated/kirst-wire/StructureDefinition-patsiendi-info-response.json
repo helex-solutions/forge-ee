@@ -1,0 +1,305 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "patsiendi-info-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "patsiendi_infoResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reference-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/patsiendi-info-response",
+  "version": "0.1.0",
+  "name": "PatsiendiInfoResponse",
+  "title": "PatsiendiInfoResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the patsiendi_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/patsiendi-info-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "patsiendi-info-response",
+        "path": "patsiendi-info-response",
+        "short": "PatsiendiInfoResponse (X-Road wire message)",
+        "definition": "Wire shape of the patsiendi_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "patsiendi-info-response.request",
+        "path": "patsiendi-info-response.request",
+        "short": "request",
+        "definition": "Wire element request (patsiendi_infoRequestType) of patsiendi_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "patsiendi-info-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (eeIsikukoodType) of patsiendi_infoRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 13,
+        "constraint": [
+          {
+            "key": "ee-isikukood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([eE]{2})?\\d{11}",
+            "expression": "$this.matches('^([eE]{2})?\\\\d{11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/patsiendi-info-response"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.response",
+        "path": "patsiendi-info-response.response",
+        "short": "response",
+        "definition": "Wire element response (patsiendi_infoResponseType) of patsiendi_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.response.patsient",
+        "path": "patsiendi-info-response.response.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (untyped) of patsiendi_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.response.patsient.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "patsiendi-info-response.response.patsient.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (eeIsikukoodType) of patsiendi_infoResponseType.patsient. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 13,
+        "constraint": [
+          {
+            "key": "ee-isikukood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([eE]{2})?\\d{11}",
+            "expression": "$this.matches('^([eE]{2})?\\\\d{11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/patsiendi-info-response"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.response.patsient.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "patsiendi-info-response.response.patsient.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (string) of patsiendi_infoResponseType.patsient. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.response.patsient.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "patsiendi-info-response.response.patsient.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of patsiendi_infoResponseType.patsient. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.response.patsient.sugu",
+        "path": "patsiendi-info-response.response.patsient.sugu",
+        "short": "sugu",
+        "definition": "Wire element sugu (suguType) of patsiendi_infoResponseType.patsient. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/sugu"
+        }
+      },
+      {
+        "id": "patsiendi-info-response.response.patsient.synnikuupaev",
+        "path": "patsiendi-info-response.response.patsient.synnikuupaev",
+        "short": "synnikuupaev",
+        "definition": "Wire element synnikuupaev (date) of patsiendi_infoResponseType.patsient. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.response.tasud",
+        "path": "patsiendi-info-response.response.tasud",
+        "short": "tasud",
+        "definition": "Wire element tasud (untyped) of patsiendi_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.response.tasud.ambEriarstiabiVisiiditasu",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "amb_eriarstiabi_visiiditasu"
+          }
+        ],
+        "path": "patsiendi-info-response.response.tasud.ambEriarstiabiVisiiditasu",
+        "short": "amb_eriarstiabi_visiiditasu",
+        "definition": "Wire element amb_eriarstiabi_visiiditasu (string) of patsiendi_infoResponseType.tasud. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.response.tasud.ambEriarstiabiVisiiditasuNum",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "amb_eriarstiabi_visiiditasu_num"
+          }
+        ],
+        "path": "patsiendi-info-response.response.tasud.ambEriarstiabiVisiiditasuNum",
+        "short": "amb_eriarstiabi_visiiditasu_num",
+        "definition": "Wire element amb_eriarstiabi_visiiditasu_num (decimal) of patsiendi_infoResponseType.tasud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "patsiendi-info-response.response.tasud.ambEriarstiabiVisiiditasuKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "amb_eriarstiabi_visiiditasu_kood"
+          }
+        ],
+        "path": "patsiendi-info-response.response.tasud.ambEriarstiabiVisiiditasuKood",
+        "short": "amb_eriarstiabi_visiiditasu_kood",
+        "definition": "Wire element amb_eriarstiabi_visiiditasu_kood (visiiditasu_maarType) of patsiendi_infoResponseType.tasud. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/visiiditasu-maar"
+        }
+      },
+      {
+        "id": "patsiendi-info-response.response.vead",
+        "path": "patsiendi-info-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of patsiendi_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

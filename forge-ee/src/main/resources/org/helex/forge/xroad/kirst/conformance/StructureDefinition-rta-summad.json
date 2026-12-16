@@ -1,0 +1,97 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-summad",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-summad",
+  "version": "0.1.0",
+  "name": "RtaSummad",
+  "title": "RtaSummad (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Invoice totals; arveSumma is the payer-accepted amount.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-summad",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-summad",
+        "path": "rta-summad",
+        "short": "RtaSummad (X-Road wire type)",
+        "definition": "Invoice totals; arveSumma is the payer-accepted amount."
+      },
+      {
+        "id": "rta-summad.kokkuSumma",
+        "path": "rta-summad.kokkuSumma",
+        "short": "kokkuSumma",
+        "definition": "Wire element kokkuSumma (decimal) of rtaSummadType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-summad.arveSumma",
+        "path": "rta-summad.arveSumma",
+        "short": "arveSumma",
+        "definition": "Wire element arveSumma (decimal) of rtaSummadType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-summad.valuuta",
+        "path": "rta-summad.valuuta",
+        "short": "valuuta",
+        "definition": "Wire element valuuta (valuutaType) of rtaSummadType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "rta-summad.ylikallis",
+        "path": "rta-summad.ylikallis",
+        "short": "ylikallis",
+        "definition": "Wire element ylikallis (boolean) of rtaSummadType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      }
+    ]
+  }
+}

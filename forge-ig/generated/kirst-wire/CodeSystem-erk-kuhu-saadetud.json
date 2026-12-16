@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "ErkKuhuSaadetudCs",
+  "id": "erk-kuhu-saadetud",
+  "title": "erkKuhuSaadetudType (2 codes)",
+  "description": "Codes erkKuhuSaadetudType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/erk-kuhu-saadetud",
+  "concept": [
+    {
+      "code": "kiri",
+      "display": "postiga"
+    },
+    {
+      "code": "byroo",
+      "display": "büroosse"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

@@ -1,0 +1,55 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-preparaat",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reimbursement"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-preparaat",
+  "version": "0.1.0",
+  "name": "RetsPreparaat",
+  "title": "RetsPreparaat (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type preparaatType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-preparaat",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-preparaat",
+        "path": "rets-preparaat",
+        "short": "RetsPreparaat (X-Road wire type)",
+        "definition": "Wire shape of the schema type preparaatType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-preparaat.preparaatKood",
+        "path": "rets-preparaat.preparaatKood",
+        "short": "preparaatKood",
+        "definition": "Wire element preparaatKood (preparaatKoodType) of preparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      }
+    ]
+  }
+}

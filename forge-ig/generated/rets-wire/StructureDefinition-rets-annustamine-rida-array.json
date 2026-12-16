@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-annustamine-rida-array",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-annustamine-rida-array",
+  "version": "0.1.0",
+  "name": "RetsAnnustamineRidaArray",
+  "title": "RetsAnnustamineRidaArray (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type annustamineRidaArrayType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-annustamine-rida-array",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-annustamine-rida-array",
+        "path": "rets-annustamine-rida-array",
+        "short": "RetsAnnustamineRidaArray (X-Road wire type)",
+        "definition": "Wire shape of the schema type annustamineRidaArrayType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-annustamine-rida-array.item",
+        "path": "rets-annustamine-rida-array.item",
+        "short": "item",
+        "definition": "Wire element item (annustamineRidaType) of annustamineRidaArrayType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-annustamine-rida"
+          }
+        ]
+      }
+    ]
+  }
+}

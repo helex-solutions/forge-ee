@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "NimistuMuudatusedResponseResponseNimistuPatsiendidIf9B3EbVs",
+  "id": "nimistu-muudatused-response-response-nimistu-patsiendid-i-f9b3eb",
+  "title": "the inline list on NimistuMuudatusedResponse.response.nimistu.patsiendid.item.suund (2 codes)",
+  "description": "Every code of the inline list on NimistuMuudatusedResponse.response.nimistu.patsiendid.item.suund.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/nimistu-muudatused-response-response-nimistu-patsiendid-i-f9b3eb",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/nimistu-muudatused-response-response-nimistu-patsiendid-i-f9b3eb"
+      }
+    ]
+  }
+}

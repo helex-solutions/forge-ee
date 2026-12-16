@@ -1,0 +1,57 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "wire-form",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-bind"
+    }
+  ],
+  "url": "https://helex.org/fhir/StructureDefinition/wire-form",
+  "name": "WireForm",
+  "title": "Wire form",
+  "status": "draft",
+  "description": "How this element travels in the XML when it is not a child element: `attribute` -- an XML attribute of the parent element (unqualified, as the schema's attributeFormDefault leaves it); `text` -- the parent element's own text content (an xsd:simpleContent type, such as a base64 attachment body that also carries attributes). Absent means an ordinary child element. forge-model-gen reads it to write the attribute or the text instead of a nested element, so the serialised message is the schema's.",
+  "fhirVersion": "5.0.0",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "expression": "ElementDefinition",
+      "type": "element"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Wire form",
+        "definition": "How this element travels in the XML when it is not a child element: `attribute` -- an XML attribute of the parent element (unqualified, as the schema's attributeFormDefault leaves it); `text` -- the parent element's own text content (an xsd:simpleContent type, such as a base64 attachment body that also carries attributes). Absent means an ordinary child element. forge-model-gen reads it to write the attribute or the text instead of a nested element, so the serialised message is the schema's."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://helex.org/fhir/StructureDefinition/wire-form"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      }
+    ]
+  }
+}

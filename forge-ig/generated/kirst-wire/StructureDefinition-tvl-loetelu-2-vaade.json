@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-loetelu-2-vaade",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-2-vaade",
+  "version": "0.1.0",
+  "name": "TvlLoetelu2Vaade",
+  "title": "TvlLoetelu2Vaade (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlLoetelu2VaadeType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-2-vaade",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-loetelu-2-vaade",
+        "path": "tvl-loetelu-2-vaade",
+        "short": "TvlLoetelu2Vaade (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlLoetelu2VaadeType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-loetelu-2-vaade.item",
+        "path": "tvl-loetelu-2-vaade.item",
+        "short": "item",
+        "definition": "Wire element item (tvlVaade2Type) of tvlLoetelu2VaadeType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-vaade-2"
+          }
+        ]
+      }
+    ]
+  }
+}

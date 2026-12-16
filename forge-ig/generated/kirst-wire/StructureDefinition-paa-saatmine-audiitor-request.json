@@ -1,0 +1,171 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "paa-saatmine-audiitor-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "paa_saatmine_audiitor"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "personal-advisor"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-saatmine-audiitor-request",
+  "version": "0.1.0",
+  "name": "PaaSaatmineAudiitorRequest",
+  "title": "PaaSaatmineAudiitorRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the paa_saatmine_audiitor message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-saatmine-audiitor-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "paa-saatmine-audiitor-request",
+        "path": "paa-saatmine-audiitor-request",
+        "short": "PaaSaatmineAudiitorRequest (X-Road wire message)",
+        "definition": "Wire shape of the paa_saatmine_audiitor message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "paa-saatmine-audiitor-request.request",
+        "path": "paa-saatmine-audiitor-request.request",
+        "short": "request",
+        "definition": "Wire element request (paa_saatmine_audiitorRequestType) of paa_saatmine_audiitor. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-saatmine-audiitor-request.request.aasta",
+        "path": "paa-saatmine-audiitor-request.request.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (integer) of paa_saatmine_audiitorRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "paa-saatmine-audiitor-request.request.ttoKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_kood"
+          }
+        ],
+        "path": "paa-saatmine-audiitor-request.request.ttoKood",
+        "short": "tto_kood",
+        "definition": "Wire element tto_kood (string) of paa_saatmine_audiitorRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "paa-saatmine-audiitor-request.request.vastused",
+        "path": "paa-saatmine-audiitor-request.request.vastused",
+        "short": "vastused",
+        "definition": "Wire element vastused (untyped) of paa_saatmine_audiitorRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-saatmine-audiitor-request.request.vastused.item",
+        "path": "paa-saatmine-audiitor-request.request.vastused.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of paa_saatmine_audiitorRequestType.vastused. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-saatmine-audiitor-request.request.vastused.item.jrk",
+        "path": "paa-saatmine-audiitor-request.request.vastused.item.jrk",
+        "short": "jrk",
+        "definition": "Wire element jrk (integer) of paa_saatmine_audiitorRequestType.vastused.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "paa-saatmine-audiitor-request.request.vastused.item.auditVastus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "audit_vastus"
+          }
+        ],
+        "path": "paa-saatmine-audiitor-request.request.vastused.item.auditVastus",
+        "short": "audit_vastus",
+        "definition": "Wire element audit_vastus (paa_vastusType) of paa_saatmine_audiitorRequestType.vastused.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/paa-vastus"
+        }
+      },
+      {
+        "id": "paa-saatmine-audiitor-request.request.vastused.item.auditKomment",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "audit_komment"
+          }
+        ],
+        "path": "paa-saatmine-audiitor-request.request.vastused.item.auditKomment",
+        "short": "audit_komment",
+        "definition": "Wire element audit_komment (string) of paa_saatmine_audiitorRequestType.vastused.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

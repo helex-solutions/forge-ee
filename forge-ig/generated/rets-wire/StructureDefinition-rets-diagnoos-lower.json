@@ -1,0 +1,68 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-diagnoos-lower",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-diagnoos-lower",
+  "version": "0.1.0",
+  "name": "RetsDiagnoosLower",
+  "title": "RetsDiagnoosLower (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type diagnoosLowerType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-diagnoos-lower",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-diagnoos-lower",
+        "path": "rets-diagnoos-lower",
+        "short": "RetsDiagnoosLower (X-Road wire type)",
+        "definition": "Wire shape of the schema type diagnoosLowerType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-diagnoos-lower.diagnoosiKood",
+        "path": "rets-diagnoos-lower.diagnoosiKood",
+        "short": "diagnoosiKood",
+        "definition": "Wire element diagnoosiKood (diagnoosiKoodType) of diagnoosLowerType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-diagnoos-lower.diagnoosiNimetus",
+        "path": "rets-diagnoos-lower.diagnoosiNimetus",
+        "short": "diagnoosiNimetus",
+        "definition": "Wire element diagnoosiNimetus (diagnoosiNimetusType) of diagnoosLowerType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+# Every ExchangeResource model of this jar, one class per line (ExchangeResourceTypes reads it).
+# ExchangeResourceTypesTest fails when a generated model is missing here.
+org.helex.forge.exchange.birth.BirthRegistration
+org.helex.forge.exchange.blood.AdverseReactionReport
+org.helex.forge.exchange.blood.ReplenishmentOrder
+org.helex.forge.exchange.blood.UnitFateReport
+org.helex.forge.exchange.certificate.HealthCertificateSubmission
+org.helex.forge.exchange.document.DocumentSubmission
+org.helex.forge.exchange.donation.DonorDataSet
+org.helex.forge.exchange.donation.DonorReferral
+org.helex.forge.exchange.donation.OrganOutcome
+org.helex.forge.exchange.food.MealCensus
+org.helex.forge.exchange.incapacity.IncapacityCancellationRequest
+org.helex.forge.exchange.incapacity.IncapacityClosingRequest
+org.helex.forge.exchange.incapacity.IncapacityExternalCertificate
+org.helex.forge.exchange.incapacity.IncapacityFetchListRequest
+org.helex.forge.exchange.incapacity.IncapacityModificationRequest
+org.helex.forge.exchange.incapacity.IncapacityRegistrationRequest
+org.helex.forge.exchange.incapacity.IncapacityRegistryOutcome
+org.helex.forge.exchange.incapacity.IncapacityRegistryStatus
+org.helex.forge.exchange.incapacity.IncapacitySyncRequest
+org.helex.forge.exchange.notice.CauseOfDeathNotice
+org.helex.forge.exchange.notice.CommunicableDiseaseNotice
+org.helex.forge.exchange.notice.DeathCertificate
+org.helex.forge.exchange.notice.DeathNotice
+org.helex.forge.exchange.notice.ImmunisationNotice
+org.helex.forge.exchange.referral.EReferral
+org.helex.forge.exchange.referral.ReferralAnswer
+org.helex.forge.exchange.registration.BookingAnswer
+org.helex.forge.exchange.registration.SlotPublication
+org.helex.forge.exchange.registry.RegistrySubmission
+org.helex.forge.exchange.restraint.RestraintNotice
+org.helex.forge.exchange.waitlist.WaitlistReport

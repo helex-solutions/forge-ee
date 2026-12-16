@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-tyhistus-vastused",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus-vastused",
+  "version": "0.1.0",
+  "name": "RtaTyhistusVastused",
+  "title": "RtaTyhistusVastused (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type rtaTyhistusVastusedType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus-vastused",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-tyhistus-vastused",
+        "path": "rta-tyhistus-vastused",
+        "short": "RtaTyhistusVastused (X-Road wire type)",
+        "definition": "Wire shape of the schema type rtaTyhistusVastusedType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rta-tyhistus-vastused.item",
+        "path": "rta-tyhistus-vastused.item",
+        "short": "item",
+        "definition": "Wire element item (rtaTyhistusVastusType) of rtaTyhistusVastusedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus-vastus"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rta_koond_arve_infoResponse xmlns="http://kirst.x-road.eu">
+  <request/>
+  <response>
+    <raviarved>
+      <item>
+        <arveHkId>HK-99001234</arveHkId>
+        <arveNumber>INV-2026-000042</arveNumber>
+        <lepingupartner>74000091</lepingupartner>
+        <loodudKp>2026-03-01</loodudKp>
+        <eriala>E300</eriala>
+        <arveSumma>980.50</arveSumma>
+        <valuuta>EUR</valuuta>
+        <arveldus>
+          <item>
+            <kaTyyp>RE</kaTyyp>
+            <kaNumber>RE-1001</kaNumber>
+            <kaKp>2026-03-01</kaKp>
+            <kaKuluperiood>2026-02</kaKuluperiood>
+            <kaSelgitus>Raviarve RE-1001</kaSelgitus>
+          </item>
+          <item>
+            <kaTyyp>RE</kaTyyp>
+            <kaNumber>RE-1002</kaNumber>
+            <kaKp>2026-03-01</kaKp>
+            <kaKuluperiood>2026-02</kaKuluperiood>
+            <kaSelgitus>Raviarve RE-1002</kaSelgitus>
+          </item>
+        </arveldus>
+      </item>
+    </raviarved>
+    <vead/>
+  </response>
+</rta_koond_arve_infoResponse>

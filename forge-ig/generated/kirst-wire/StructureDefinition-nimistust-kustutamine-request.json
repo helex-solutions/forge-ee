@@ -1,0 +1,139 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "nimistust-kustutamine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "nimistust_kustutamine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "gp-patient-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistust-kustutamine-request",
+  "version": "0.1.0",
+  "name": "NimistustKustutamineRequest",
+  "title": "NimistustKustutamineRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the nimistust_kustutamine message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistust-kustutamine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "nimistust-kustutamine-request",
+        "path": "nimistust-kustutamine-request",
+        "short": "NimistustKustutamineRequest (X-Road wire message)",
+        "definition": "Wire shape of the nimistust_kustutamine message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "nimistust-kustutamine-request.request",
+        "path": "nimistust-kustutamine-request.request",
+        "short": "request",
+        "definition": "Wire element request (nimistust_kustutamineRequestType) of nimistust_kustutamine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistust-kustutamine-request.request.patsiendid",
+        "path": "nimistust-kustutamine-request.request.patsiendid",
+        "short": "patsiendid",
+        "definition": "Wire element patsiendid (untyped) of nimistust_kustutamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistust-kustutamine-request.request.patsiendid.item",
+        "path": "nimistust-kustutamine-request.request.patsiendid.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of nimistust_kustutamineRequestType.patsiendid. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistust-kustutamine-request.request.patsiendid.item.nimistu",
+        "path": "nimistust-kustutamine-request.request.patsiendid.item.nimistu",
+        "short": "nimistu",
+        "definition": "Wire element nimistu (nimistuKoodType) of nimistust_kustutamineRequestType.patsiendid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistust-kustutamine-request"
+          }
+        ]
+      },
+      {
+        "id": "nimistust-kustutamine-request.request.patsiendid.item.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "nimistust-kustutamine-request.request.patsiendid.item.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (eeIsikukoodType) of nimistust_kustutamineRequestType.patsiendid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 13,
+        "constraint": [
+          {
+            "key": "ee-isikukood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([eE]{2})?\\d{11}",
+            "expression": "$this.matches('^([eE]{2})?\\\\d{11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistust-kustutamine-request"
+          }
+        ]
+      }
+    ]
+  }
+}

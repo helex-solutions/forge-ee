@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "LepTeenusGruppVs",
+  "id": "lep-teenus-grupp",
+  "title": "Lepingu rahalise lisa teenuste grupp",
+  "description": "Every code of lepTeenusGruppType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/lep-teenus-grupp",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/lep-teenus-grupp"
+      }
+    ]
+  }
+}

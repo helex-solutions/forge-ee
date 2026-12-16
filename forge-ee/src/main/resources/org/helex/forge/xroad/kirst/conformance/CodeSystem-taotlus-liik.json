@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TaotlusLiikCs",
+  "id": "taotlus-liik",
+  "title": "Taotluse liik",
+  "description": "Codes taotlusLiikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/taotlus-liik",
+  "concept": [
+    {
+      "code": "Z06",
+      "display": "Ravikindlustuse taotlemine välismaal õppijale"
+    },
+    {
+      "code": "Z08",
+      "display": "Ravikindlustuse taotlemine rasedale"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

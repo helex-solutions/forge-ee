@@ -1,0 +1,81 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-koefitsient",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-koefitsient",
+  "version": "0.1.0",
+  "name": "RtaKoefitsient",
+  "title": "RtaKoefitsient (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One contract coefficient applied to the priced result.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-koefitsient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-koefitsient",
+        "path": "rta-koefitsient",
+        "short": "RtaKoefitsient (X-Road wire type)",
+        "definition": "One contract coefficient applied to the priced result."
+      },
+      {
+        "id": "rta-koefitsient.koefitsiendiLiik",
+        "path": "rta-koefitsient.koefitsiendiLiik",
+        "short": "koefitsiendiLiik",
+        "definition": "Wire element koefitsiendiLiik (rtaKoefitsiendiLiikType) of rtaKoefitsientType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-koefitsiendi-liik"
+        }
+      },
+      {
+        "id": "rta-koefitsient.koefitsiendiVaartus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 3
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-total-digits",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rta-koefitsient.koefitsiendiVaartus",
+        "short": "koefitsiendiVaartus",
+        "definition": "Wire element koefitsiendiVaartus (rtaKoefitsiendiVaartusType) of rtaKoefitsientType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      }
+    ]
+  }
+}

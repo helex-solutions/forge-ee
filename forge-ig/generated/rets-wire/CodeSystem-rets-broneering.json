@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsBroneeringCs",
+  "id": "rets-broneering",
+  "title": "Tegevus",
+  "description": "Codes broneeringType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-broneering",
+  "concept": [
+    {
+      "code": "60",
+      "display": "Müügiks lukustamine"
+    },
+    {
+      "code": "61",
+      "display": "Müügiks lukustamine (püsi)"
+    },
+    {
+      "code": "70",
+      "display": "Lukust vabastamine"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

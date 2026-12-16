@@ -1,0 +1,162 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "iga-aadress",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/iga-aadress",
+  "version": "0.1.0",
+  "name": "IgaAadress",
+  "title": "IgaAadress (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A postal address as carried by KIRST operations: a country plus the optional locality / street breakdown and the postal index. Shared value type (used both on the request path, e.g. a card's mailing address, and on the read path, e.g. where an issued card was sent).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/iga-aadress",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "iga-aadress",
+        "path": "iga-aadress",
+        "short": "IgaAadress (X-Road wire type)",
+        "definition": "A postal address as carried by KIRST operations: a country plus the optional locality / street breakdown and the postal index. Shared value type (used both on the request path, e.g. a card's mailing address, and on the read path, e.g. where an issued card was sent)."
+      },
+      {
+        "id": "iga-aadress.riik",
+        "path": "iga-aadress.riik",
+        "short": "Country",
+        "definition": "Country (riikType).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/riik"
+        }
+      },
+      {
+        "id": "iga-aadress.riikTekst",
+        "path": "iga-aadress.riikTekst",
+        "short": "Free-text country",
+        "definition": "Free-text country.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "iga-aadress.ehak",
+        "path": "iga-aadress.ehak",
+        "short": "Settlement classifier code",
+        "definition": "Settlement classifier code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "iga-aadress.maakond",
+        "path": "iga-aadress.maakond",
+        "short": "County",
+        "definition": "County, for a foreign address.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "iga-aadress.linn",
+        "path": "iga-aadress.linn",
+        "short": "City",
+        "definition": "City, for a foreign address.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "iga-aadress.tanav",
+        "path": "iga-aadress.tanav",
+        "short": "Street",
+        "definition": "Street.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "iga-aadress.maja",
+        "path": "iga-aadress.maja",
+        "short": "House number or farm name",
+        "definition": "House number or farm name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "iga-aadress.korter",
+        "path": "iga-aadress.korter",
+        "short": "Apartment number",
+        "definition": "Apartment number.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "iga-aadress.indeks",
+        "path": "iga-aadress.indeks",
+        "short": "Postal index",
+        "definition": "Postal index.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

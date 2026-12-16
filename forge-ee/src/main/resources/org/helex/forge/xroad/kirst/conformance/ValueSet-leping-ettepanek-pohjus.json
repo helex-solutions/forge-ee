@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "LepingEttepanekPohjusVs",
+  "id": "leping-ettepanek-pohjus",
+  "title": "Rahalise lisa ettepaneku põhjus",
+  "description": "Every code of lepingEttepanekPohjusType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-ettepanek-pohjus",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/leping-ettepanek-pohjus"
+      }
+    ]
+  }
+}

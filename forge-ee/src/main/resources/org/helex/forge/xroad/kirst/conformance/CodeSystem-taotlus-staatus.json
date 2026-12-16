@@ -1,0 +1,33 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TaotlusStaatusCs",
+  "id": "taotlus-staatus",
+  "title": "Taotluse staatus",
+  "description": "Codes taotlusStaatusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/taotlus-staatus",
+  "concept": [
+    {
+      "code": "E0001",
+      "display": "Esitatud"
+    },
+    {
+      "code": "E0002",
+      "display": "Lahendamisel"
+    },
+    {
+      "code": "E0003",
+      "display": "Vastatud"
+    },
+    {
+      "code": "E0007",
+      "display": "Tühistatud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

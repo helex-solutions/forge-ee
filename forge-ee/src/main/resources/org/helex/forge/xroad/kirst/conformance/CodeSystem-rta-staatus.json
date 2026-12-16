@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaStaatusCs",
+  "id": "rta-staatus",
+  "title": "Raviarve staatus",
+  "description": "Codes rtaStaatusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-staatus",
+  "concept": [
+    {
+      "code": "00",
+      "display": "Esitatud"
+    },
+    {
+      "code": "99",
+      "display": "Tühistatud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

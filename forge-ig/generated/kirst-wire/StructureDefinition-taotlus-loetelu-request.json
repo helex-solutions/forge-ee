@@ -1,0 +1,58 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "taotlus-loetelu-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "taotlus_loetelu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "application-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/taotlus-loetelu-request",
+  "version": "0.1.0",
+  "name": "TaotlusLoeteluRequest",
+  "title": "TaotlusLoeteluRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the taotlus_loetelu message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/taotlus-loetelu-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "taotlus-loetelu-request",
+        "path": "taotlus-loetelu-request",
+        "short": "TaotlusLoeteluRequest (X-Road wire message)",
+        "definition": "Wire shape of the taotlus_loetelu message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "taotlus-loetelu-request.request",
+        "path": "taotlus-loetelu-request.request",
+        "short": "request",
+        "definition": "Wire element request (taotlus_loeteluRequestType) of taotlus_loetelu. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      }
+    ]
+  }
+}

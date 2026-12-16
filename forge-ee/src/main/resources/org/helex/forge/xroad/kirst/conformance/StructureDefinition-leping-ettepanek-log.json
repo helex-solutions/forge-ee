@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "leping-ettepanek-log",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-log",
+  "version": "0.1.0",
+  "name": "LepingEttepanekLog",
+  "title": "LepingEttepanekLog (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type lepingEttepanekLogType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-log",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "leping-ettepanek-log",
+        "path": "leping-ettepanek-log",
+        "short": "LepingEttepanekLog (X-Road wire type)",
+        "definition": "Wire shape of the schema type lepingEttepanekLogType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "leping-ettepanek-log.item",
+        "path": "leping-ettepanek-log.item",
+        "short": "item",
+        "definition": "Wire element item (lepingEttepanekLogRidaType) of lepingEttepanekLogType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-log-rida"
+          }
+        ]
+      }
+    ]
+  }
+}

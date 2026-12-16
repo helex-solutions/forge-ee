@@ -1,0 +1,113 @@
+name: App guard
+
+# The mirroring GitHub App mirrors GitLab into gitlab/** branches and opens PRs
+# here. It holds contents:write, so the main ruleset's pull_request rule alone would let it merge its
+# own PR. This check is required on main and fails any PR the App took part in until an approver
+# has APPROVED the PR's latest commit. PRs without App involvement pass at once.
+#
+# Everything runs inline: no checkout and no repo script. A pull_request run executes this file
+# from the PR's merge commit; the App has no `workflows` permission, so it cannot change this file,
+# but it could change any script this file called. Approvers come from the org variable
+# APP_GUARD_APPROVERS (GITHUB_TOKEN cannot read team membership), which the App cannot write. The
+# App's login (`<slug>[bot]`) comes from the variable MIRROR_APP_LOGIN, which the App cannot write
+# either; while it is unset or malformed every PR fails, so the guard never passes without knowing
+# whom to guard against.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: app-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  app-guard:
+    name: app-guard
+    # A no-checkout API job: the self-hosted `gate` lane while the repository is private, so it
+    # never queues behind build jobs; GitHub-hosted once it is public (see ci.yml `test`).
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || 'gate' }}
+    timeout-minutes: 5
+    steps:
+      - name: App-involved PRs need an approver's approval on the head commit
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          APPROVERS: ${{ vars.APP_GUARD_APPROVERS }}
+          MIRROR_APP_LOGIN: ${{ vars.MIRROR_APP_LOGIN }}
+        with:
+          script: |
+            // Fail closed: without the App's login nothing below could recognise its PRs.
+            const APP = (process.env.MIRROR_APP_LOGIN || '').trim();
+            if (!/^[a-z0-9][a-z0-9-]*\[bot\]$/i.test(APP)) {
+              core.setFailed('The variable MIRROR_APP_LOGIN is unset or not a GitHub App login '
+                + '(`<slug>[bot]`). Set it under Settings → Secrets and variables → Actions → Variables.');
+              return;
+            }
+            const { owner, repo } = context.repo;
+            const number = context.payload.pull_request.number;
+
+            // Re-read the PR: a review event's payload can predate the latest push.
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number });
+            const head = pr.head.sha;
+
+            const reasons = [];
+            if (pr.user.login === APP) reasons.push(`opened by ${APP}`);
+            // The branch ruleset lets the App push only to gitlab/**, so every App-pushed commit
+            // reaches a PR through such a branch. Mirrored commits carry the GitLab author, not the
+            // App, which is why the branch name and not the commit metadata is the reliable signal.
+            if (pr.head.ref.startsWith('gitlab/')) reasons.push(`head branch ${pr.head.ref} is an App mirror branch`);
+            if (pr.head.repo?.full_name !== `${owner}/${repo}`) reasons.push('head branch is in a fork');
+
+            const commits = await github.paginate(github.rest.pulls.listCommits,
+              { owner, repo, pull_number: number, per_page: 100 });
+            // The commits API stops at 250; fail closed rather than judge a PR half-read.
+            if (pr.commits > commits.length) reasons.push(`${pr.commits} commits, only ${commits.length} readable`);
+            const appCommit = commits.find(c => c.author?.login === APP || c.committer?.login === APP);
+            if (appCommit) reasons.push(`commit ${appCommit.sha.slice(0, 12)} authored or committed by ${APP}`);
+
+            // GitHub refuses Dependabot as a ruleset bypass actor, so the branch ruleset leaves
+            // dependabot/** open to every writer, the App included. Such a head passes only as a
+            // genuine Dependabot PR: opened by Dependabot, and every commit authored by Dependabot,
+            // committed by GitHub and carrying a valid signature.
+            if (pr.head.ref.startsWith('dependabot/')) {
+              const genuine = pr.user.login === 'dependabot[bot]' && commits.every(c =>
+                c.author?.login === 'dependabot[bot]' && c.committer?.login === 'web-flow' &&
+                c.commit.verification?.verified === true);
+              if (!genuine) reasons.push(`head branch ${pr.head.ref} holds commits that are not Dependabot's own`);
+            }
+
+            if (!reasons.length) {
+              core.info('No App involvement: pass.');
+              return;
+            }
+            core.info(`App involvement: ${reasons.join('; ')}.`);
+
+            const approvers = (process.env.APPROVERS || '').split(/[\s,]+/).filter(Boolean).map(s => s.toLowerCase());
+            if (!approvers.length) {
+              core.setFailed('Org variable APP_GUARD_APPROVERS is empty or not visible to this repo: failing closed.');
+              return;
+            }
+
+            // Latest decisive review per reviewer; a later DISMISSED or CHANGES_REQUESTED replaces an approval.
+            const reviews = await github.paginate(github.rest.pulls.listReviews,
+              { owner, repo, pull_number: number, per_page: 100 });
+            const latest = new Map();
+            for (const r of reviews) {
+              if (!r.user || r.state === 'COMMENTED' || r.state === 'PENDING') continue;
+              latest.set(r.user.login.toLowerCase(), r);
+            }
+            const ok = [...latest.values()].filter(r =>
+              r.state === 'APPROVED' && r.commit_id === head &&
+              approvers.includes(r.user.login.toLowerCase()) && r.user.login !== APP);
+
+            if (ok.length) {
+              core.info(`Approved on ${head.slice(0, 12)} by ${ok.map(r => r.user.login).join(', ')}: pass.`);
+              return;
+            }
+            core.setFailed(`This PR needs an APPROVED review on its latest commit ${head.slice(0, 12)} from one of: ${approvers.join(', ')}.`);

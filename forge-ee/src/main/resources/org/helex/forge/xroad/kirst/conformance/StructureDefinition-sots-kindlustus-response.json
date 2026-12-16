@@ -1,0 +1,454 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "sots-kindlustus-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "sots_kindlustusResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "insurance-cover"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/sots-kindlustus-response",
+  "version": "0.1.0",
+  "name": "SotsKindlustusResponse",
+  "title": "SotsKindlustusResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the sots_kindlustusResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/sots-kindlustus-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "sots-kindlustus-response",
+        "path": "sots-kindlustus-response",
+        "short": "SotsKindlustusResponse (X-Road wire message)",
+        "definition": "Wire shape of the sots_kindlustusResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "sots-kindlustus-response.request",
+        "path": "sots-kindlustus-response.request",
+        "short": "request",
+        "definition": "Wire element request (sots_kindlustusRequestType) of sots_kindlustusResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.request.liik",
+        "path": "sots-kindlustus-response.request.liik",
+        "short": "liik",
+        "definition": "Wire element liik (string) of sots_kindlustusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "sots-kindlustus-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of sots_kindlustusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.request.algKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "alg_kp"
+          }
+        ],
+        "path": "sots-kindlustus-response.request.algKp",
+        "short": "alg_kp",
+        "definition": "Wire element alg_kp (date) of sots_kindlustusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.request.loppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lopp_kp"
+          }
+        ],
+        "path": "sots-kindlustus-response.request.loppKp",
+        "short": "lopp_kp",
+        "definition": "Wire element lopp_kp (date) of sots_kindlustusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response",
+        "path": "sots-kindlustus-response.response",
+        "short": "response",
+        "definition": "Wire element response (sots_kindlustusResponseType) of sots_kindlustusResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.faultCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "sots-kindlustus-response.response.faultCode",
+        "short": "faultCode",
+        "definition": "Wire element faultCode (string) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.faultString",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "sots-kindlustus-response.response.faultString",
+        "short": "faultString",
+        "definition": "Wire element faultString (string) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.teade",
+        "path": "sots-kindlustus-response.response.teade",
+        "short": "teade",
+        "definition": "Wire element teade (string) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.aeg",
+        "path": "sots-kindlustus-response.response.aeg",
+        "short": "aeg",
+        "definition": "Wire element aeg (dateTime) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.liik",
+        "path": "sots-kindlustus-response.response.liik",
+        "short": "liik",
+        "definition": "Wire element liik (string) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "sots-kindlustus-response.response.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.algKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "alg_kp"
+          }
+        ],
+        "path": "sots-kindlustus-response.response.algKp",
+        "short": "alg_kp",
+        "definition": "Wire element alg_kp (date) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.loppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lopp_kp"
+          }
+        ],
+        "path": "sots-kindlustus-response.response.loppKp",
+        "short": "lopp_kp",
+        "definition": "Wire element lopp_kp (date) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "sots-kindlustus-response.response.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "sots-kindlustus-response.response.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (string) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.kidlustusJada",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kidlustus_jada"
+          }
+        ],
+        "path": "sots-kindlustus-response.response.kidlustusJada",
+        "short": "kidlustus_jada",
+        "definition": "Wire element kidlustus_jada (untyped) of sots_kindlustusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.kidlustusJada.item",
+        "path": "sots-kindlustus-response.response.kidlustusJada.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of sots_kindlustusResponseType.kidlustus_jada. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.kidlustusJada.item.kindlustusliik",
+        "path": "sots-kindlustus-response.response.kidlustusJada.item.kindlustusliik",
+        "short": "kindlustusliik",
+        "definition": "Wire element kindlustusliik (string) of sots_kindlustusResponseType.kidlustus_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.kidlustusJada.item.algus",
+        "path": "sots-kindlustus-response.response.kidlustusJada.item.algus",
+        "short": "algus",
+        "definition": "Wire element algus (date) of sots_kindlustusResponseType.kidlustus_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.kidlustusJada.item.lopp",
+        "path": "sots-kindlustus-response.response.kidlustusJada.item.lopp",
+        "short": "lopp",
+        "definition": "Wire element lopp (date) of sots_kindlustusResponseType.kidlustus_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.kidlustusJada.item.kKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "k_kood"
+          }
+        ],
+        "path": "sots-kindlustus-response.response.kidlustusJada.item.kKood",
+        "short": "k_kood",
+        "definition": "Wire element k_kood (string) of sots_kindlustusResponseType.kidlustus_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.kidlustusJada.item.kEesnimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "k_eesnimi"
+          }
+        ],
+        "path": "sots-kindlustus-response.response.kidlustusJada.item.kEesnimi",
+        "short": "k_eesnimi",
+        "definition": "Wire element k_eesnimi (string) of sots_kindlustusResponseType.kidlustus_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.kidlustusJada.item.kPerenimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "k_perenimi"
+          }
+        ],
+        "path": "sots-kindlustus-response.response.kidlustusJada.item.kPerenimi",
+        "short": "k_perenimi",
+        "definition": "Wire element k_perenimi (string) of sots_kindlustusResponseType.kidlustus_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-response.response.kidlustusJada.item.kandeaeg",
+        "path": "sots-kindlustus-response.response.kidlustusJada.item.kandeaeg",
+        "short": "kandeaeg",
+        "definition": "Wire element kandeaeg (dateTime) of sots_kindlustusResponseType.kidlustus_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+<ATCKlassifikaatoridByIDArrayResponse xmlns="http://ravimiregister.x-road.eu">
+    <paring>
+        <Item>C09AA05</Item>
+    </paring>
+    <keha>
+        <Item>
+            <kood>C09AA05</kood>
+            <nimiEesti>ramipriil</nimiEesti>
+            <nimiInglise>ramipril</nimiInglise>
+            <nimiLadina>ramiprilum</nimiLadina>
+            <toimeained>
+                <Item>
+                    <toimeaineID>11702</toimeaineID>
+                    <jarjekorraNr>1</jarjekorraNr>
+                </Item>
+            </toimeained>
+        </Item>
+    </keha>
+</ATCKlassifikaatoridByIDArrayResponse>

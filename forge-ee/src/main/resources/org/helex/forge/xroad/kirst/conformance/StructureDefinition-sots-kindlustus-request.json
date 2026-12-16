@@ -1,0 +1,128 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "sots-kindlustus-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "sots_kindlustus"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "insurance-cover"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/sots-kindlustus-request",
+  "version": "0.1.0",
+  "name": "SotsKindlustusRequest",
+  "title": "SotsKindlustusRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the sots_kindlustus message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/sots-kindlustus-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "sots-kindlustus-request",
+        "path": "sots-kindlustus-request",
+        "short": "SotsKindlustusRequest (X-Road wire message)",
+        "definition": "Wire shape of the sots_kindlustus message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "sots-kindlustus-request.request",
+        "path": "sots-kindlustus-request.request",
+        "short": "request",
+        "definition": "Wire element request (sots_kindlustusRequestType) of sots_kindlustus. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-request.request.liik",
+        "path": "sots-kindlustus-request.request.liik",
+        "short": "liik",
+        "definition": "Wire element liik (string) of sots_kindlustusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-request.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "sots-kindlustus-request.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of sots_kindlustusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-request.request.algKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "alg_kp"
+          }
+        ],
+        "path": "sots-kindlustus-request.request.algKp",
+        "short": "alg_kp",
+        "definition": "Wire element alg_kp (date) of sots_kindlustusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "sots-kindlustus-request.request.loppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lopp_kp"
+          }
+        ],
+        "path": "sots-kindlustus-request.request.loppKp",
+        "short": "lopp_kp",
+        "definition": "Wire element lopp_kp (date) of sots_kindlustusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

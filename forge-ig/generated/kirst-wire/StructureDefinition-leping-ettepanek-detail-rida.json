@@ -1,0 +1,188 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "leping-ettepanek-detail-rida",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-detail-rida",
+  "version": "0.1.0",
+  "name": "LepingEttepanekDetailRida",
+  "title": "LepingEttepanekDetailRida (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type lepingEttepanekDetailRidaType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-detail-rida",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "leping-ettepanek-detail-rida",
+        "path": "leping-ettepanek-detail-rida",
+        "short": "LepingEttepanekDetailRida (X-Road wire type)",
+        "definition": "Wire shape of the schema type lepingEttepanekDetailRidaType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.reaId",
+        "path": "leping-ettepanek-detail-rida.reaId",
+        "short": "reaId",
+        "definition": "Wire element reaId (string) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.ylemineId",
+        "path": "leping-ettepanek-detail-rida.ylemineId",
+        "short": "ylemineId",
+        "definition": "Wire element ylemineId (string) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.eriala",
+        "path": "leping-ettepanek-detail-rida.eriala",
+        "short": "eriala",
+        "definition": "Wire element eriala (rahalineLisaErialaType) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-eriala"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.teenusKoht",
+        "path": "leping-ettepanek-detail-rida.teenusKoht",
+        "short": "teenusKoht",
+        "definition": "Wire element teenusKoht (rahalineLisaAsukohtType) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-asukoht"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.rjArv",
+        "path": "leping-ettepanek-detail-rida.rjArv",
+        "short": "rjArv",
+        "definition": "Wire element rjArv (integer) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.summa",
+        "path": "leping-ettepanek-detail-rida.summa",
+        "short": "summa",
+        "definition": "Wire element summa (decimal) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.valuuta",
+        "path": "leping-ettepanek-detail-rida.valuuta",
+        "short": "valuuta",
+        "definition": "Wire element valuuta (valuutaType) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.rjkm",
+        "path": "leping-ettepanek-detail-rida.rjkm",
+        "short": "rjkm",
+        "definition": "Wire element rjkm (decimal) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.rjProtsent1Pa",
+        "path": "leping-ettepanek-detail-rida.rjProtsent1Pa",
+        "short": "rjProtsent1Pa",
+        "definition": "Wire element rjProtsent1Pa (decimal) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.ettepanek",
+        "path": "leping-ettepanek-detail-rida.ettepanek",
+        "short": "ettepanek",
+        "definition": "Wire element ettepanek (lepingEttepanekRidaType) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-rida"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-rida.otsus",
+        "path": "leping-ettepanek-detail-rida.otsus",
+        "short": "otsus",
+        "definition": "Wire element otsus (lepingEttepanekOtsusRidaType) of lepingEttepanekDetailRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-otsus-rida"
+          }
+        ]
+      }
+    ]
+  }
+}

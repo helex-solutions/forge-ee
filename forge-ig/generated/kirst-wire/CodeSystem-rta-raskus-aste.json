@@ -1,0 +1,45 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaRaskusAsteCs",
+  "id": "rta-raskus-aste",
+  "title": "Raskusaste",
+  "description": "Codes rtaRaskusAsteType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-raskus-aste",
+  "concept": [
+    {
+      "code": "1",
+      "display": "Tase 1"
+    },
+    {
+      "code": "2",
+      "display": "Tase 2"
+    },
+    {
+      "code": "3",
+      "display": "Tase 3"
+    },
+    {
+      "code": "4",
+      "display": "Tase 4"
+    },
+    {
+      "code": "5",
+      "display": "Tase 5"
+    },
+    {
+      "code": "6",
+      "display": "Tase 6"
+    },
+    {
+      "code": "7",
+      "display": "Tase 7"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 7
+}

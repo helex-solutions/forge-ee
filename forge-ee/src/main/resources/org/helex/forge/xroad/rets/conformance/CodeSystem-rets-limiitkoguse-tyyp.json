@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsLimiitkoguseTyypCs",
+  "id": "rets-limiitkoguse-tyyp",
+  "title": "Limiitkoguse tüüp",
+  "description": "Codes limiitkoguseTyypType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-limiitkoguse-tyyp",
+  "concept": [
+    {
+      "code": "01",
+      "display": "ühekordne"
+    },
+    {
+      "code": "06",
+      "display": "poolaasta"
+    },
+    {
+      "code": "12",
+      "display": "kalendriaasta"
+    },
+    {
+      "code": "24",
+      "display": "kaks kalendriaastat"
+    },
+    {
+      "code": "48",
+      "display": "neli kalendriaastat"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

@@ -1,0 +1,104 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ettevotja-andmed-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "ettevotja_andmed"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reference-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ettevotja-andmed-request",
+  "version": "0.1.0",
+  "name": "EttevotjaAndmedRequest",
+  "title": "EttevotjaAndmedRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the ettevotja_andmed message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ettevotja-andmed-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ettevotja-andmed-request",
+        "path": "ettevotja-andmed-request",
+        "short": "EttevotjaAndmedRequest (X-Road wire message)",
+        "definition": "Wire shape of the ettevotja_andmed message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "ettevotja-andmed-request.request",
+        "path": "ettevotja-andmed-request.request",
+        "short": "request",
+        "definition": "Wire element request (ettevotja_andmedRequestType) of ettevotja_andmed. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ettevotja-andmed-request.request.kontaktandmed",
+        "path": "ettevotja-andmed-request.request.kontaktandmed",
+        "short": "kontaktandmed",
+        "definition": "Wire element kontaktandmed (kontaktandmedReqType) of ettevotja_andmedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktandmed-req"
+          }
+        ]
+      },
+      {
+        "id": "ettevotja-andmed-request.request.muuda",
+        "path": "ettevotja-andmed-request.request.muuda",
+        "short": "muuda",
+        "definition": "The service schema describes this element as: \"Muuda (1) või vaata (0)\".",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "meaningWhenMissing": "Absent means 0 (the schema default)."
+      },
+      {
+        "id": "ettevotja-andmed-request.request.naitaLisaandmeid",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "naita_lisaandmeid"
+          }
+        ],
+        "path": "ettevotja-andmed-request.request.naitaLisaandmeid",
+        "short": "naita_lisaandmeid",
+        "definition": "Wire element naita_lisaandmeid (boolean) of ettevotja_andmedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      }
+    ]
+  }
+}

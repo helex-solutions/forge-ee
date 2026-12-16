@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TvlTegelikTootamineCs",
+  "id": "tvl-tegelik-tootamine",
+  "title": "tvlTegelikTootamineType (5 codes)",
+  "description": "Codes tvlTegelikTootamineType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tvl-tegelik-tootamine",
+  "concept": [
+    {
+      "code": "TK",
+      "display": "Töötamine kergemates tööülesannetes"
+    },
+    {
+      "code": "TO",
+      "display": "Töötamine osalise koormusega"
+    },
+    {
+      "code": "TOK",
+      "display": "Töötamine osalise koormusega kergemal tööl"
+    },
+    {
+      "code": "TT",
+      "display": "Töötaja asus tööle endistel tingimustel"
+    },
+    {
+      "code": "TV",
+      "display": "Töövabastus kogu TVL perioodil"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

@@ -1,0 +1,324 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "mp-patsient-pa-info-saatmine",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "chronic-care"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-patsient-pa-info-saatmine",
+  "version": "0.1.0",
+  "name": "MpPatsientPaInfoSaatmine",
+  "title": "MpPatsientPaInfoSaatmine (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type mp_patsientPAInfoSaatmineType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-patsient-pa-info-saatmine",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "mp-patsient-pa-info-saatmine",
+        "path": "mp-patsient-pa-info-saatmine",
+        "short": "MpPatsientPaInfoSaatmine (X-Road wire type)",
+        "definition": "Wire shape of the schema type mp_patsientPAInfoSaatmineType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.kutseEdastKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kutse_edast_kp"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.kutseEdastKp",
+        "short": "kutse_edast_kp",
+        "definition": "Wire element kutse_edast_kp (date) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.noustumineKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "noustumine_kp"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.noustumineKp",
+        "short": "noustumine_kp",
+        "definition": "Wire element noustumine_kp (date) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.patsSuKontakt",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pats_su_kontakt"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.patsSuKontakt",
+        "short": "pats_su_kontakt",
+        "definition": "Wire element pats_su_kontakt (string) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.patsVajadused",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pats_vajadused"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.patsVajadused",
+        "short": "pats_vajadused",
+        "definition": "Wire element pats_vajadused (string) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.patsEesmargid",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pats_eesmargid"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.patsEesmargid",
+        "short": "pats_eesmargid",
+        "definition": "Wire element pats_eesmargid (string) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.jkKoosolekKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "jk_koosolek_kp"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.jkKoosolekKp",
+        "short": "jk_koosolek_kp",
+        "definition": "Wire element jk_koosolek_kp (date) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.tegevusplaan",
+        "path": "mp-patsient-pa-info-saatmine.tegevusplaan",
+        "short": "tegevusplaan",
+        "definition": "Wire element tegevusplaan (string) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.paKontaktid",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pa_kontaktid"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.paKontaktid",
+        "short": "pa_kontaktid",
+        "definition": "Wire element pa_kontaktid (string) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.raviKandumine",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravi_kandumine"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.raviKandumine",
+        "short": "ravi_kandumine",
+        "definition": "Wire element ravi_kandumine (string) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.haiglastLahkumineKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "haiglast_lahkumine_kp"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.haiglastLahkumineKp",
+        "short": "haiglast_lahkumine_kp",
+        "definition": "Wire element haiglast_lahkumine_kp (date) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.viimaneTelKKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "viimane_tel_k_kp"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.viimaneTelKKp",
+        "short": "viimane_tel_k_kp",
+        "definition": "Wire element viimane_tel_k_kp (date) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.jargmineVisiitKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "jargmine_visiit_kp"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.jargmineVisiitKp",
+        "short": "jargmine_visiit_kp",
+        "definition": "Wire element jargmine_visiit_kp (date) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.sotsProblKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "sots_probl_kp"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.sotsProblKp",
+        "short": "sots_probl_kp",
+        "definition": "Wire element sots_probl_kp (date) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.kovSuhtlemineKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kov_suhtlemine_kp"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.kovSuhtlemineKp",
+        "short": "kov_suhtlemine_kp",
+        "definition": "Wire element kov_suhtlemine_kp (date) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-pa-info-saatmine.valjaarvPKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "valjaarv_p_kood"
+          }
+        ],
+        "path": "mp-patsient-pa-info-saatmine.valjaarvPKood",
+        "short": "valjaarv_p_kood",
+        "definition": "Wire element valjaarv_p_kood (mp_valjaarvPohjusType) of mp_patsientPAInfoSaatmineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/mp-valjaarv-pohjus"
+        }
+      }
+    ]
+  }
+}

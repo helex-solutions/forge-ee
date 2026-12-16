@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "KindlustusalusKandeTyypCs",
+  "id": "kindlustusalus-kande-tyyp",
+  "title": "Kande tüüp",
+  "description": "Codes kindlustusalus_kande_tyypType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/kindlustusalus-kande-tyyp",
+  "concept": [
+    {
+      "code": "K",
+      "display": "Loomine"
+    },
+    {
+      "code": "P",
+      "display": "Peatamine"
+    },
+    {
+      "code": "L",
+      "display": "Lõpetamine"
+    },
+    {
+      "code": "I",
+      "display": "Pikendamine"
+    },
+    {
+      "code": "T",
+      "display": "Erakorraline lõpetamine"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

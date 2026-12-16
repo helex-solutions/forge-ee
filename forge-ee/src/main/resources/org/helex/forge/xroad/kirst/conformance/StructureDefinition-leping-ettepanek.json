@@ -1,0 +1,167 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "leping-ettepanek",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek",
+  "version": "0.1.0",
+  "name": "LepingEttepanek",
+  "title": "LepingEttepanek (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type lepingEttepanekType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "leping-ettepanek",
+        "path": "leping-ettepanek",
+        "short": "LepingEttepanek (X-Road wire type)",
+        "definition": "Wire shape of the schema type lepingEttepanekType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "leping-ettepanek.erialaKood",
+        "path": "leping-ettepanek.erialaKood",
+        "short": "erialaKood",
+        "definition": "Wire element erialaKood (string) of lepingEttepanekType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek.lepTeenusGrupp",
+        "path": "leping-ettepanek.lepTeenusGrupp",
+        "short": "lepTeenusGrupp",
+        "definition": "Wire element lepTeenusGrupp (lepTeenusGruppType) of lepingEttepanekType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/lep-teenus-grupp"
+        }
+      },
+      {
+        "id": "leping-ettepanek.teenusKoht",
+        "path": "leping-ettepanek.teenusKoht",
+        "short": "teenusKoht",
+        "definition": "Wire element teenusKoht (string) of lepingEttepanekType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek.rjArv",
+        "path": "leping-ettepanek.rjArv",
+        "short": "rjArv",
+        "definition": "Wire element rjArv (integer) of lepingEttepanekType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek.summa",
+        "path": "leping-ettepanek.summa",
+        "short": "summa",
+        "definition": "Wire element summa (decimal) of lepingEttepanekType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek.rjkm",
+        "path": "leping-ettepanek.rjkm",
+        "short": "rjkm",
+        "definition": "Wire element rjkm (decimal) of lepingEttepanekType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek.rjProtsent1Pa",
+        "path": "leping-ettepanek.rjProtsent1Pa",
+        "short": "rjProtsent1Pa",
+        "definition": "Wire element rjProtsent1Pa (decimal) of lepingEttepanekType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek.pohjus",
+        "path": "leping-ettepanek.pohjus",
+        "short": "pohjus",
+        "definition": "Wire element pohjus (lepingEttepanekPohjusType) of lepingEttepanekType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-ettepanek-pohjus"
+        }
+      },
+      {
+        "id": "leping-ettepanek.kommentaar",
+        "path": "leping-ettepanek.kommentaar",
+        "short": "kommentaar",
+        "definition": "Wire element kommentaar (untyped) of lepingEttepanekType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 1000
+      }
+    ]
+  }
+}

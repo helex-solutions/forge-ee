@@ -1,0 +1,130 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-soodusmaar-info",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-lifecycle"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodusmaar-info",
+  "version": "0.1.0",
+  "name": "RetsSoodusmaarInfo",
+  "title": "RetsSoodusmaarInfo (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type soodusmaarInfoType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodusmaar-info",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-soodusmaar-info",
+        "path": "rets-soodusmaar-info",
+        "short": "RetsSoodusmaarInfo (X-Road wire type)",
+        "definition": "Wire shape of the schema type soodusmaarInfoType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-soodusmaar-info.soodusmaar",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-soodusmaar"
+          }
+        ],
+        "path": "rets-soodusmaar-info.soodusmaar",
+        "short": "soodusmaar",
+        "definition": "Wire element soodusmaar (soodusmaarType) of soodusmaarInfoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-soodusmaar-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 0, 50, 75, 90, 100",
+            "expression": "$this in (0 | 50 | 75 | 90 | 100)",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodusmaar-info"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodusmaar-info.vajalikudTingimused",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "vajalikud_tingimused"
+          }
+        ],
+        "path": "rets-soodusmaar-info.vajalikudTingimused",
+        "short": "vajalikud_tingimused",
+        "definition": "Wire element vajalikud_tingimused (vajalikud_tingimusedType) of soodusmaarInfoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodusmaar-info.vajalikudTingimusedText",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "vajalikud_tingimused_text"
+          }
+        ],
+        "path": "rets-soodusmaar-info.vajalikudTingimusedText",
+        "short": "vajalikud_tingimused_text",
+        "definition": "Wire element vajalikud_tingimused_text (selgitusType) of soodusmaarInfoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodusmaar-info.msMuutmisePohjusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ms_muutmise_pohjus_kood"
+          }
+        ],
+        "path": "rets-soodusmaar-info.msMuutmisePohjusKood",
+        "short": "ms_muutmise_pohjus_kood",
+        "definition": "Wire element ms_muutmise_pohjus_kood (ms_muutmise_pohjus_koodType) of soodusmaarInfoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-ms-muutmise-pohjus-kood"
+        }
+      }
+    ]
+  }
+}

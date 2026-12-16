@@ -1,0 +1,67 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-xa-response-read-array",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "statistics"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-response-read-array",
+  "version": "0.1.0",
+  "name": "RetsXaResponseReadArray",
+  "title": "RetsXaResponseReadArray (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type xaResponseReadArrayType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-response-read-array",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-xa-response-read-array",
+        "path": "rets-xa-response-read-array",
+        "short": "RetsXaResponseReadArray (X-Road wire type)",
+        "definition": "Wire shape of the schema type xaResponseReadArrayType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-xa-response-read-array.rida",
+        "path": "rets-xa-response-read-array.rida",
+        "short": "rida",
+        "definition": "Wire element rida (untyped) of xaResponseReadArrayType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-response-read-array.rida.veerg",
+        "path": "rets-xa-response-read-array.rida.veerg",
+        "short": "veerg",
+        "definition": "Wire element veerg (xaResponseVeergType) of xaResponseReadArrayType.rida. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-response-veerg"
+          }
+        ]
+      }
+    ]
+  }
+}

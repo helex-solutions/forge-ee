@@ -1,0 +1,113 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kontaktandmed",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reference-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktandmed",
+  "version": "0.1.0",
+  "name": "Kontaktandmed",
+  "title": "Kontaktandmed (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type kontaktandmedType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktandmed",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kontaktandmed",
+        "path": "kontaktandmed",
+        "short": "Kontaktandmed (X-Road wire type)",
+        "definition": "Wire shape of the schema type kontaktandmedType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kontaktandmed.telefon",
+        "path": "kontaktandmed.telefon",
+        "short": "telefon",
+        "definition": "Wire element telefon (telefonType) of kontaktandmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktandmed"
+          }
+        ]
+      },
+      {
+        "id": "kontaktandmed.email",
+        "path": "kontaktandmed.email",
+        "short": "email",
+        "definition": "Wire element email (emailType) of kontaktandmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 64,
+        "constraint": [
+          {
+            "key": "email-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [\\w\\d\\-_\\.]+@[\\w\\d\\-_\\.]{2,}\\.\\w{2,4}",
+            "expression": "$this.matches('^[\\\\w\\\\d\\\\-_\\\\.]+@[\\\\w\\\\d\\\\-_\\\\.]{2,}\\\\.\\\\w{2,4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktandmed"
+          }
+        ]
+      },
+      {
+        "id": "kontaktandmed.aadress",
+        "path": "kontaktandmed.aadress",
+        "short": "aadress",
+        "definition": "Wire element aadress (igaAadressType) of kontaktandmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/iga-aadress"
+          }
+        ]
+      },
+      {
+        "id": "kontaktandmed.kodulehtUrl",
+        "path": "kontaktandmed.kodulehtUrl",
+        "short": "kodulehtUrl",
+        "definition": "Wire element kodulehtUrl (string) of kontaktandmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

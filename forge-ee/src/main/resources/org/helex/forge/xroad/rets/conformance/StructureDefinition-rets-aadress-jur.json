@@ -1,0 +1,147 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-aadress-jur",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "invoicing"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-aadress-jur",
+  "version": "0.1.0",
+  "name": "RetsAadressJur",
+  "title": "RetsAadressJur (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type aadressJurType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-aadress-jur",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-aadress-jur",
+        "path": "rets-aadress-jur",
+        "short": "RetsAadressJur (X-Road wire type)",
+        "definition": "Wire shape of the schema type aadressJurType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-aadress-jur.maakond",
+        "path": "rets-aadress-jur.maakond",
+        "short": "maakond",
+        "definition": "Wire element maakond (string) of aadressJurType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-aadress-jur.linn",
+        "path": "rets-aadress-jur.linn",
+        "short": "linn",
+        "definition": "Wire element linn (string) of aadressJurType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-aadress-jur.tanav",
+        "path": "rets-aadress-jur.tanav",
+        "short": "tanav",
+        "definition": "Wire element tanav (untyped) of aadressJurType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 64
+      },
+      {
+        "id": "rets-aadress-jur.maja",
+        "path": "rets-aadress-jur.maja",
+        "short": "maja",
+        "definition": "Wire element maja (untyped) of aadressJurType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 3
+      },
+      {
+        "id": "rets-aadress-jur.indeks",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "rets-aadress-jur.indeks",
+        "short": "indeks",
+        "definition": "Wire element indeks (untyped) of aadressJurType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 5,
+        "constraint": [
+          {
+            "key": "rets-aadress-jur-indeks-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\d{5}",
+            "expression": "$this.matches('^\\\\d{5}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-aadress-jur"
+          }
+        ]
+      },
+      {
+        "id": "rets-aadress-jur.telefon",
+        "path": "rets-aadress-jur.telefon",
+        "short": "telefon",
+        "definition": "Wire element telefon (telefonType) of aadressJurType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "rets-telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-aadress-jur"
+          }
+        ]
+      }
+    ]
+  }
+}

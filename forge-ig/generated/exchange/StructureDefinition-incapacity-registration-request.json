@@ -1,0 +1,391 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "incapacity-registration-request",
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-registration-request",
+  "version": "0.1.0",
+  "name": "IncapacityRegistrationRequest",
+  "title": "Incapacity registration request (exchange model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Ask the external incapacity registry to register a new certificate. Country-neutral: a module sends this and never names a registry, a protocol or a wire field. The adapter maps it onto whatever its market's registry speaks.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-registration-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "incapacity-registration-request",
+        "path": "incapacity-registration-request",
+        "short": "Incapacity registration request (exchange model)",
+        "definition": "Ask the external incapacity registry to register a new certificate. Country-neutral: a module sends this and never names a registry, a protocol or a wire field. The adapter maps it onto whatever its market's registry speaks."
+      },
+      {
+        "id": "incapacity-registration-request.idempotencyKey",
+        "path": "incapacity-registration-request.idempotencyKey",
+        "short": "Idempotency key",
+        "definition": "sha256(certificateId + \":register:\" + targetVersion). A retry after a network failure re-sends the same key, so the adapter returns the cached outcome instead of registering the certificate twice.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.tenantId",
+        "path": "incapacity-registration-request.tenantId",
+        "short": "Tenant",
+        "definition": "The organization the certificate belongs to.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.certificateId",
+        "path": "incapacity-registration-request.certificateId",
+        "short": "Certificate",
+        "definition": "Local id of the certificate being registered.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.certificateNumber",
+        "path": "incapacity-registration-request.certificateNumber",
+        "short": "Certificate number",
+        "definition": "The business number the certificate carries locally, allocated by the sequence service.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.certificateType",
+        "path": "incapacity-registration-request.certificateType",
+        "short": "Certificate type",
+        "definition": "Which kind of incapacity certificate this is. Named certificateType rather than after any one market's abbreviation; the SPI record still calls this field tvlType.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.reasonCode",
+        "path": "incapacity-registration-request.reasonCode",
+        "short": "Reason",
+        "definition": "Why the patient is exempt from work.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.exemptionStartDate",
+        "path": "incapacity-registration-request.exemptionStartDate",
+        "short": "Exempt from",
+        "definition": "First day the patient is exempt from work.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.exemptionEndDate",
+        "path": "incapacity-registration-request.exemptionEndDate",
+        "short": "Exempt until",
+        "definition": "Last day of the exemption. Absent while the certificate is still open.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.diagnosisCode",
+        "path": "incapacity-registration-request.diagnosisCode",
+        "short": "Diagnosis",
+        "definition": "The diagnosis underlying the exemption.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.treatmentType",
+        "path": "incapacity-registration-request.treatmentType",
+        "short": "Treatment type",
+        "definition": "The kind of treatment the patient is receiving.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.practitionerCode",
+        "path": "incapacity-registration-request.practitionerCode",
+        "short": "Practitioner code",
+        "definition": "The code the registry knows the issuing practitioner by. Absent means the adapter derives it from the author under its own identifier system.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.practitionerSpeciality",
+        "path": "incapacity-registration-request.practitionerSpeciality",
+        "short": "Practitioner speciality",
+        "definition": "The issuing practitioner's speciality. Some registries refuse a registration without one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.patientIdCode",
+        "path": "incapacity-registration-request.patientIdCode",
+        "short": "Patient national code",
+        "definition": "The patient's national personal code, resolved from the patient record. Required by registries that identify people nationally rather than by a local id.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.successor",
+        "path": "incapacity-registration-request.successor",
+        "short": "Continues another certificate",
+        "definition": "True when this certificate continues an existing exemption rather than starting a new one.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.primaryRegistryId",
+        "path": "incapacity-registration-request.primaryRegistryId",
+        "short": "Continues",
+        "definition": "Registry id of the certificate this one continues, when successor is true.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.caredPersonIdCode",
+        "path": "incapacity-registration-request.caredPersonIdCode",
+        "short": "Cared-for person national code",
+        "definition": "National code of the person being cared for, when the exemption is for caring rather than the patient's own illness.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.caredPersonFirstName",
+        "path": "incapacity-registration-request.caredPersonFirstName",
+        "short": "Cared-for person first name",
+        "definition": "Given name of the person being cared for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.caredPersonLastName",
+        "path": "incapacity-registration-request.caredPersonLastName",
+        "short": "Cared-for person last name",
+        "definition": "Family name of the person being cared for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.caredPersonBirthDate",
+        "path": "incapacity-registration-request.caredPersonBirthDate",
+        "short": "Cared-for person date of birth",
+        "definition": "Date of birth of the person being cared for, used where they have no national code of their own.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.expectedBirthDate",
+        "path": "incapacity-registration-request.expectedBirthDate",
+        "short": "Expected date of birth",
+        "definition": "Expected date of birth, for a maternity exemption.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.workAccident",
+        "path": "incapacity-registration-request.workAccident",
+        "short": "Caused by a work accident",
+        "definition": "True when the incapacity arises from an accident at work.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.workAccidentDate",
+        "path": "incapacity-registration-request.workAccidentDate",
+        "short": "Work accident date",
+        "definition": "When the work accident happened.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.lighterWorkConditions",
+        "path": "incapacity-registration-request.lighterWorkConditions",
+        "short": "Lighter duties",
+        "definition": "The lighter duties the patient may perform while exempt from their usual work.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.lighterWorkStartDate",
+        "path": "incapacity-registration-request.lighterWorkStartDate",
+        "short": "Lighter duties from",
+        "definition": "First day the lighter duties apply.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.lighterWorkEndDate",
+        "path": "incapacity-registration-request.lighterWorkEndDate",
+        "short": "Lighter duties until",
+        "definition": "Last day the lighter duties apply.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.nonComplianceDate",
+        "path": "incapacity-registration-request.nonComplianceDate",
+        "short": "Non-compliance date",
+        "definition": "When the patient failed to follow the prescribed treatment.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.nonComplianceReason",
+        "path": "incapacity-registration-request.nonComplianceReason",
+        "short": "Non-compliance reason",
+        "definition": "How the patient failed to follow the prescribed treatment.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registration-request.medicalBoardReference",
+        "path": "incapacity-registration-request.medicalBoardReference",
+        "short": "Medical board reference",
+        "definition": "Reference to the medical board decision behind the exemption, where one was required.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

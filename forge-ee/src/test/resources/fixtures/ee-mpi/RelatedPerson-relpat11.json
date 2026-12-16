@@ -1,0 +1,32 @@
+{
+  "resourceType" : "RelatedPerson",
+  "id" : "relpat11",
+  "meta" : {
+    "profile" : ["https://fhir.ee/mpi/StructureDefinition/ee-mpi-related-person"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: RelatedPerson relpat11</b></p><a name=\"relpat11\"> </a><a name=\"hcrelpat11\"> </a><div style=\"display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ee-mpi-related-person.html\">EE MPI Related Person</a></p></div><p><b>identifier</b>: <code>https://fhir.ee/sid/pid/est/ni</code>/39510212711</p><p><b>active</b>: true</p><p><b>patient</b>: <a href=\"Patient-pat1.html\">Indrek Bambus (official) Male, DoB: 1973-02-10 ( https://fhir.ee/sid/pid/est/ni#37302102711)</a></p><p><b>relationship</b>: <span title=\"Codes:{http://snomed.info/sct 67822003}\">Child</span></p><p><b>name</b>: Son of Indrek</p><p><b>period</b>: 1995-10-21 --&gt; (ongoing)</p></div>"
+  },
+  "identifier" : [{
+    "system" : "https://fhir.ee/sid/pid/est/ni",
+    "value" : "39510212711"
+  }],
+  "active" : true,
+  "patient" : {
+    "reference" : "Patient/pat1"
+  },
+  "relationship" : [{
+    "coding" : [{
+      "system" : "http://snomed.info/sct",
+      "code" : "67822003",
+      "display" : "Child"
+    }]
+  }],
+  "name" : [{
+    "text" : "Son of Indrek"
+  }],
+  "period" : {
+    "start" : "1995-10-21"
+  }
+}

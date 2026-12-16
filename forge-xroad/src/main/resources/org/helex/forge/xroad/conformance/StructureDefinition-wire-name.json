@@ -1,0 +1,61 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "wire-name",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-bind"
+    }
+  ],
+  "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+  "name": "WireName",
+  "title": "Wire name",
+  "status": "draft",
+  "description": "The element or message name as the service schema spells it, carried where the FHIR path segment cannot be the same string — because the schema's name is not a legal FHIR element name, or because a house-convention override renamed it. forge-model-gen reads this for the XML name, so the serialised message is the schema's regardless of the path.",
+  "fhirVersion": "5.0.0",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "expression": "StructureDefinition",
+      "type": "element"
+    },
+    {
+      "expression": "ElementDefinition",
+      "type": "element"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Wire name",
+        "definition": "The element or message name as the service schema spells it, carried where the FHIR path segment cannot be the same string — because the schema's name is not a legal FHIR element name, or because a house-convention override renamed it. forge-model-gen reads this for the XML name, so the serialised message is the schema's regardless of the path."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://helex.org/fhir/StructureDefinition/wire-name"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

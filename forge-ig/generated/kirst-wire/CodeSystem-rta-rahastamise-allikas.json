@@ -1,0 +1,41 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaRahastamiseAllikasCs",
+  "id": "rta-rahastamise-allikas",
+  "title": "rtaRahastamiseAllikasType (6 codes)",
+  "description": "Codes rtaRahastamiseAllikasType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-rahastamise-allikas",
+  "concept": [
+    {
+      "code": "RA",
+      "display": "RTA kindlustatud"
+    },
+    {
+      "code": "MK",
+      "display": "RTA mittekindlustat."
+    },
+    {
+      "code": "PA",
+      "display": "Perearsti arved"
+    },
+    {
+      "code": "VA",
+      "display": "RTA välismaalased"
+    },
+    {
+      "code": "VG",
+      "display": "Vanglameditsiin"
+    },
+    {
+      "code": "OR",
+      "display": "Nullarve"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 6
+}

@@ -1,0 +1,1133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created with Liquid XML Studio 1.0.8.0 (http://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xs:element name="DSSRequest">
+		<xs:annotation>
+			<xs:documentation>Container for the request information sent from the EHR to the DSS</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Patient">
+					<xs:annotation>
+						<xs:documentation>The container for health care-related, patient-specific data</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Properties">
+								<xs:annotation>
+									<xs:documentation>The container for patient characteristics relevant for health care</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="BirthTimeStamp">
+											<xs:annotation>
+												<xs:documentation>The birth date expressed with a minimum precision of the birth year. The child elements are self-explanatory (for newborn infants, birthdates with a precision of hours/minutes may be relevant).</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Year">
+														<xs:annotation>
+															<xs:documentation>The year expressed as four digits.</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:integer">
+																<xs:totalDigits value="4"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="Month" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>The month expressed as two digits. "00" is also allowed.</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:integer">
+																<xs:totalDigits value="2"/>
+																<xs:maxInclusive value="12"/>
+																<xs:minInclusive value="00"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="Day" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>The day expressed as two digits. "00" is also allowed.</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:integer">
+																<xs:totalDigits value="2"/>
+																<xs:maxInclusive value="31"/>
+																<xs:minInclusive value="00"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="Hour" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>The hour expressed as two digits.</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:integer">
+																<xs:totalDigits value="2"/>
+																<xs:maxInclusive value="23"/>
+																<xs:minInclusive value="00"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="Minute" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>The minute expressed as two digits.</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:integer">
+																<xs:totalDigits value="2"/>
+																<xs:maxInclusive value="59"/>
+																<xs:minInclusive value="00"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Gender">
+											<xs:annotation>
+												<xs:documentation>The gender of the patient. Allowed values: male = 1 or M, female = 2 or F, undefined = 9 or U  (to be used e.g. in severe malformations where the gender cannot be determined without genetic tests), not known = 0 or N</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:enumeration value="M"/>
+													<xs:enumeration value="F"/>
+													<xs:enumeration value="U"/>
+													<xs:enumeration value="N"/>
+													<xs:enumeration value="1"/>
+													<xs:enumeration value="2"/>
+													<xs:enumeration value="9"/>
+													<xs:enumeration value="0"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Risks" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>The container for risk information</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="DrugsToAvoid" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The container for repetitive sequences of the element DrugToAvoid</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="DrugToAvoid" minOccurs="0" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation>A drug that is not suitable for the patient (e.g. if it has caused adverse effects such an allergic reaction)</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:group ref="CodeGroup"/>
+																<xs:element name="DrugName" type="xs:string" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>A free text name used in the EHR for the drug (e.g. a trademark or the generic name).</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Smoking" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The container for smoking information</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="SmokingStatus" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Allowed values: 0 = non-smoker, 1 = smoker, 2= ex-smoker</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:int">
+																<xs:enumeration value="-1"/>
+																<xs:enumeration value="0"/>
+																<xs:enumeration value="1"/>
+																<xs:enumeration value="2"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Pregnancy" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The container for pregnancy information</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Pregnant" type="xs:boolean" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Boolean value for pregnancy
+</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Problems" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>The container for health problems</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Diagnoses" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The container for repetitive sequencies of the Diagnosis element</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Diagnosis" minOccurs="0" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation>Data related to diagnoses, including symptom diagnoses and reasons for encounter (RFE).</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:group ref="CodeGroup">
+																	<xs:annotation>
+																		<xs:documentation>ICD-10; 1.2.246.537.6.1 (Stakes - Tautiluokitus ICD-10); 1.2.246.537.6.31 (Kuntaliitto - ICPC Perusterveydenhuollon luokitus)</xs:documentation>
+																	</xs:annotation>
+																</xs:group>
+																<xs:group ref="TimeStampsGroup"/>
+																<xs:element name="Status" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+																<xs:element name="DiagnosisName" type="xs:string" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>A free text name for a corresponding diagnosis code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Investigations" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>The container for health care-related investigations</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Measurements" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The container for repetitive sequencies of the Measurement element.</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Measurement" minOccurs="0" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation>All kinds of measurements resulting in quantitative or qualitative results (e.g. laboratory tests, weight measurement, blood pressure measurement).</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:group ref="CodeGroup">
+																	<xs:annotation>
+																		<xs:documentation>LOINC
+1.2.246.537.6.3 (Kuntaliitto - Laboratoriotutkimusnimikkeistö)
+FinLOINC</xs:documentation>
+																	</xs:annotation>
+																</xs:group>
+																<xs:group ref="TimeStampsGroup"/>
+																<xs:element name="Status" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+																	<xs:annotation>
+																		<xs:documentation>Boolean element for measurements that have been ordered (= will be performed in the future)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Result" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>The container for the measurement result.</xs:documentation>
+																	</xs:annotation>
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="Value" type="xs:string" minOccurs="0">
+																				<xs:annotation>
+																					<xs:documentation>For example "100", if the result is "100 mmol/l"</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="Unit" type="xs:string" minOccurs="0">
+																				<xs:annotation>
+																					<xs:documentation>For example  "mmol/l", if the result is "100 mmol/l". Is not applicable in qualitative results.</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="MeasurementName" type="xs:string" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>A free text name used in the EHR for the diagnosis</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Interventions" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>The container for health care-related interventions, such as drug therapy and therapeutic procedures.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Medication" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The container for repetitive sequencies of the Drug element.</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Drug" minOccurs="0" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation>Data related to drugs, including agents comparable with drugs (e.g. vaccines)</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:group ref="CodeGroup">
+																	<xs:annotation>
+																		<xs:documentation>OID 1.2.246.537.6.32: Lääkelaitos - ATC-luokitus</xs:documentation>
+																	</xs:annotation>
+																</xs:group>
+																<xs:element name="Strength" type="xs:decimal" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>The numeric strength of a substance, e.g. "10" for a 10 mg tablet</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="StrengthUnit" type="xs:string" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>The unit for the strength, e.g. "mg" for a 10 mg tablet</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="DailyDose" type="xs:decimal" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>The numeric daily dose, as calculated from the dose strength and the dosage interval (e.g. 10 mg x 2 = 20)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Status" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+																<xs:group ref="TimeStampsGroup"/>
+																<xs:element name="DrugName" type="xs:string" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>A free text name for a corresponding drug code (e.g. trademark or generic name)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Vaccinations" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The container for repetitive sequences of the Vaccination element.</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Vaccine" minOccurs="0" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation>Data related to a vaccination</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:group ref="CodeGroup"/>
+																<xs:element name="Strength" type="xs:decimal" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>The numeric strength of a vaccine, e.g. "10" for 10 mg/ml</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="StrengthUnit" type="xs:string" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>The unit for the strength, e.g. "ml" for 10 mg/ml</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Dose" type="xs:decimal" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>The amount of vaccine given.</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<!--parandus: Status ei ole kohustuslik - lisatud minOccurs=0-->
+																<xs:element name="Status" type="xs:string" minOccurs="0"/>
+																<xs:group ref="TimeStampsGroup"/>
+																<xs:element name="VaccineName" type="xs:string" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>A free text name used in the EHR for the vaccine (e.g. the trademark)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Procedures" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The container for repetitive sequencies of the Procedure element.</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Procedure" minOccurs="0" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation>Data related to diagnostic and therapeutic procedures.</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:group ref="CodeGroup">
+																	<xs:annotation>
+																		<xs:documentation>OID 1.2.246.537.6.2: Stakes - Toimenpideluokitus
+OID 1.2.246.537.6.4: Kuntaliitto - Radiologinen tutkimus- ja toimenpideluokitus
+OID 1.2.246.537.6.33: Stakes - Suun terveydenhuollon toimenpideluokitus
+OID 1.2.246.537.6.5: Kuntaliitto - Fysioterapianimikkeistö
+OID 1.2.246.537.6.7: Kuntaliitto - Toimintaterapianimikkeistö
+</xs:documentation>
+																	</xs:annotation>
+																</xs:group>
+																<xs:group ref="TimeStampsGroup"/>
+																<xs:element name="Status" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+																	<xs:annotation>
+																		<xs:documentation>Boolean alement for procedures that have been ordered (= will be performed in the future)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="ProcedureName" type="xs:string" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>A free text name used in the EHR for the procedure</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="System">
+					<xs:annotation>
+						<xs:documentation>The container for data describing the profile of the request sender.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="User">
+								<xs:annotation>
+									<xs:documentation>The container for data describing the person using the client system.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="HealthCareRole" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Role of the user (physician, nurse, citizen)</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:enumeration value="Physician"/>
+													<xs:enumeration value="Nurse"/>
+													<xs:enumeration value="Citizen"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="HealthCareOrganization" minOccurs="0" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>Health care organization(s) that the user belongs to (e.g. health district, health care unit)</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:group ref="CodeGroup"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="HealthCareSpeciality" minOccurs="0" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>Health care speciality or specialities that the user belongs to
+</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:group ref="CodeGroup"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Language">
+											<xs:annotation>
+												<xs:documentation>Language of the user</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:group ref="CodeGroup"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Nation">
+											<xs:annotation>
+												<xs:documentation>Nation of the user</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:group ref="CodeGroup"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Application">
+								<xs:annotation>
+									<xs:documentation>The container for data describing the user application (e.g. an electronic health record or a personal health account).</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="QueryID" type="xs:string" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>A unique ID (with free syntax) generated by the client application</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="DSSVersion" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>The version of the EBMeDS interface specification (this version is referenced to as "EBMeDS Basic v1.1").</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ScriptSelection" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Exclusion and inclusion criteria for scripts to be run by the decisiion support service</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="TestScripts" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Script(s) under development to test.</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="ScriptID" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="ScriptsToRun" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Script(s) that should explicitely be run.</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="ScriptID" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="ScriptsToBlock" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Script(s) that should be explicitely blocked from running.</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="ScriptID" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="FeedbackType">
+											<xs:annotation>
+												<xs:documentation>A string representing the structure of the response message. Allowed values:
+·	0 = HTML
+·	1 = HTML - short debug information
+·	2 = HTML - longer debug information
+·	C = compact HTML
+·	S = structured
+·	Q = the query message
+</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:enumeration value="0"/>
+													<xs:enumeration value="C"/>
+													<xs:enumeration value="1"/>
+													<xs:enumeration value="2"/>
+													<xs:enumeration value="S"/>
+													<xs:enumeration value="Q"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="CheckMoment" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>To be used, if the reference time stamp for the decision support execution is in the future (i.e. in virtual health checks)</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CheckDate" type="xs:date" minOccurs="0"/>
+													<xs:element name="CheckTime" type="xs:time" minOccurs="0"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="EventTypes" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The container for repetitive sequencies of the element EventType</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="EventType" minOccurs="0" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation>The client application event that has fired the request message ("trigger")
+Allowed values:
+·	onOpenRecord
+·	onCloseRecord
+·	onNewDiagnosis
+·	oNewDrug
+·	onNewProcedure
+·	onNewConsultation
+·	onNewForm
+·	onVirtualHealthCheck
+</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:enumeration value="onOpenRecord"/>
+																<xs:enumeration value="onCloseRecord"/>
+																<xs:enumeration value="onNewDiagnosis"/>
+																<xs:enumeration value="onNewDrug"/>
+																<xs:enumeration value="onNewProcedure"/>
+																<xs:enumeration value="onNewConsultation"/>
+																<xs:enumeration value="onNewForm"/>
+																<xs:enumeration value="onVirtualHealthCheck"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="ExperimentalDataSets" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>The container for repetitive sequences of the ExperimentalData element.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ExperimentalDataSet" minOccurs="0" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>The container for experimental request data not yet included in the XML Schema.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="DataSetName" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>A descriptive name for the dataset</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:group ref="CodeGroup" minOccurs="0"/>
+										<!--parandus: maxOccurs parandatud minOccurs-->
+										<xs:group ref="TimeStampsGroup"/>
+										<xs:element name="DataSetText" type="xs:string" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>A text string</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="DataEHRName" type="xs:string" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>A free text name used in the EHR for the data set</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="DSSResponse">
+		<xs:annotation>
+			<xs:documentation>Container for the response information sent from the DSS to the EHR</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Reminders" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>The container for repetitive sequencies of the Reminder element.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Reminder" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ScriptID" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>A unique ID for the script returning a reminder</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ReminderShort">
+											<xs:annotation>
+												<xs:documentation>The reminder text in a short format</xs:documentation>
+											</xs:annotation>
+											<xs:complexType mixed="true">
+												<xs:choice>
+													<xs:element name="a" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="href" type="xs:anyURI"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:choice>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ReminderLong">
+											<xs:annotation>
+												<xs:documentation>The reminder text in a long format</xs:documentation>
+											</xs:annotation>
+											<xs:complexType mixed="true">
+												<xs:choice>
+													<xs:element name="a" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="href" type="xs:anyURI"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:choice>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ReminderPatient" type="xs:string" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The reminder in a form that is understandable for laymen</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ReminderLevel">
+											<xs:annotation>
+												<xs:documentation>The importance level of a reminder (0 = reminder, 1 = prompt, 2 = alert)</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:integer">
+													<xs:enumeration value="0"/>
+													<xs:enumeration value="1"/>
+													<xs:enumeration value="2"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Interactions" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>The container for repetitive sequencies of the Interaction element.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Interaction" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="InteractionText" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>A text describing the interaction between two drugs (Drug1 and Drug2)</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InteractionLevel">
+											<xs:annotation>
+												<xs:documentation>A classification code for the severity of the interaction. Allowed values: C = clinically significant interaction, D = potentially dangerous interaction</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:enumeration value="C"/>
+													<xs:enumeration value="D"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="Drug1">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="DrugCode" type="xs:string"/>
+													<xs:element name="DrugName" type="xs:string" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>The name of the drug (as it appears in the request message)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Drug2">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="DrugCode" type="xs:string"/>
+													<xs:element name="DrugName" type="xs:string" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>The name of the drug (as it appears in the request message)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Contraindications" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>The container for repetitive sequencies of the Contraindication element.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Contraindication" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ContraindicationText" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>A text describing the contraindication (diagnosis) for a drug</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ContraindicationLevel">
+											<xs:annotation>
+												<xs:documentation>Allowed values: 0 = relative contraindication, 1 = absolute contraindication
+</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:integer">
+													<xs:enumeration value="0"/>
+													<xs:enumeration value="1"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="Drug">
+											<xs:annotation>
+												<xs:documentation>The drug that is contraindicated</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="DrugCode" type="xs:string"/>
+													<xs:element name="DrugName" type="xs:string" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>The name of the drug (as it appears in the request message)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Diagnosis">
+											<xs:annotation>
+												<xs:documentation>The diagnosis that is the contraindication</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="DiagnosisCode" type="xs:string"/>
+													<xs:element name="DiagnosisName" type="xs:string" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>The name of the diagnosis (as it appears in the request message)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="DrugsToAvoid" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>The container for repetitive sequencies of the DrugToAvoid element.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="DrugToAvoid" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="DrugCode" type="xs:string"/>
+										<xs:element name="DrugName" type="xs:string" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The name of the drug to avoid (as it appears in the request message)</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Indications" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>The container for repetitive sequencies of the Indication element.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Indication" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="IndicationText" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>A text describing the indication for a drug</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Drug">
+											<xs:annotation>
+												<xs:documentation>A drug that may be used to treat the diagnosis</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="DrugCode" type="xs:string"/>
+													<xs:element name="DrugName" type="xs:string" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>The name of the drug (as it appears in the request message)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Diagnosis">
+											<xs:annotation>
+												<xs:documentation>The diagnosis for which the drug treatment is indicated</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="DiagnosisCode" type="xs:string"/>
+													<xs:element name="DiagnosisName" type="xs:string" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>The name of the diagnosis (as it appears in the request message)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="IndicationLevel">
+											<xs:annotation>
+												<xs:documentation>The importance of the indication. Allowed values: 1 = first-hand treatment, 0 = second-hand treatment
+</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:integer">
+													<xs:enumeration value="0"/>
+													<xs:enumeration value="1"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="GuidelineLinks" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>The container for repetitive sequencies of the Guidelink element.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="GuidelineLink" minOccurs="0" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>The container for information about a web link</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="GuidelineURL" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>The URL of the guideline</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="GuidelineTitle" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>The title of the guideline</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="GuidelinePriority">
+											<xs:annotation>
+												<xs:documentation>The priority of the guideline. Allowed values: 1 = first-line guideline, 0 = second-line guideline
+</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:int">
+													<xs:enumeration value="0"/>
+													<xs:enumeration value="1"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="GuidelineID" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>A unique ID for the guideline</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="DiagnosisCode" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>The diagnosis code corresponding to the guideline</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="DiagnosisName" type="xs:string" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>The diagnosis name corresponding to the guideline (as it appears in the request message)</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="System">
+					<xs:annotation>
+						<xs:documentation>The container for system response data</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="QueryID" type="xs:string" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>The unique query ID  generated by the client application (as it appears in the request message)</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="ElapsedTime" type="xs:string" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Time elapsed for the script execution</xs:documentation>
+								</xs:annotation>
+								<!--parandus: xs:iteger parandatud xs:string-->
+							</xs:element>
+							<xs:element name="DebugMessages" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>The container for repetitive sequencies of the DebugMessage element.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="DebugMessage" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>A message containing debug data</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Exceptions" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>The container for repetitive sequencies of the Exceptions element.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Exception" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>An error message</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ExperimentalDataSets" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>The container for repetitive sequences of the ExperimentalData element.</xs:documentation>
+								</xs:annotation>
+								<!--parandus: tõstetud System elemendi alla-->
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ExperimentalDataSet" minOccurs="0" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>The container for experimental response data not yet included in the XML Schema.</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="DataSetName" type="xs:string">
+														<xs:annotation>
+															<xs:documentation>A descriptive name for the dataset</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="DataSetText" type="xs:string">
+														<xs:annotation>
+															<xs:documentation>A text string</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:group name="CodeGroup">
+		<xs:annotation>
+			<xs:documentation>A group container for declaring the coding system explicitly for each code value</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="CodeValue" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>A classification code in the form it appears in the coding system specified in the element CodeSystem</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CodeSystem" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>A unique ID for the coding system, preferably an OID code. The code system version may be a part of the OID.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CodeSystemVersion" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The version of the code system (if not included in the OID)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:group>
+	<xs:group name="TimeStampsGroup">
+		<xs:annotation>
+			<xs:documentation>The group container for different forms of time stamps</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="StartStamp" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The start stamp for timestamp intervals (e.g. the start of a sick leave). Both the date and time can be specified.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="StartDate" type="xs:date" minOccurs="0"/>
+						<xs:element name="StartTime" type="xs:time" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="EndStamp" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The end stamp for time stamp intervals (e.g. the end of an antibiotic medication). Both the end date and end time can be specified.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="EndDate" type="xs:date" minOccurs="0"/>
+						<xs:element name="EndTime" type="xs:time" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="PointStamp" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>A single time stamp for non-interval time stamps (e.g. the sampling date/time for most laboratory tests).</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="PointDate" type="xs:date" minOccurs="0"/>
+						<xs:element name="PointTime" type="xs:time" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:group>
+</xs:schema>

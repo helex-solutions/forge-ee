@@ -1,0 +1,186 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-toimeaine",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-toimeaine",
+  "version": "0.1.0",
+  "name": "RetsToimeaine",
+  "title": "RetsToimeaine (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type toimeaineType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-toimeaine",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-toimeaine",
+        "path": "rets-toimeaine",
+        "short": "RetsToimeaine (X-Road wire type)",
+        "definition": "Wire shape of the schema type toimeaineType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-toimeaine.toimeaineJrk",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_jrk"
+          }
+        ],
+        "path": "rets-toimeaine.toimeaineJrk",
+        "short": "toimeaine_jrk",
+        "definition": "Wire element toimeaine_jrk (integer) of toimeaineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-toimeaine.toimeaineKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_kood"
+          }
+        ],
+        "path": "rets-toimeaine.toimeaineKood",
+        "short": "toimeaine_kood",
+        "definition": "Wire element toimeaine_kood (toimeaineKoodType) of toimeaineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-toimeaine.toimeaineNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_nimi"
+          }
+        ],
+        "path": "rets-toimeaine.toimeaineNimi",
+        "short": "toimeaine_nimi",
+        "definition": "Wire element toimeaine_nimi (toimeaineNimiType) of toimeaineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 250
+      },
+      {
+        "id": "rets-toimeaine.toimeaineSisaldus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_sisaldus"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-toimeaine.toimeaineSisaldus",
+        "short": "toimeaine_sisaldus",
+        "definition": "Wire element toimeaine_sisaldus (toimeaineSisaldusType) of toimeaineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-toimeaine.toimeaineYhik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_yhik"
+          }
+        ],
+        "path": "rets-toimeaine.toimeaineYhik",
+        "short": "toimeaine_yhik",
+        "definition": "Wire element toimeaine_yhik (toimeaineYhikType) of toimeaineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 20
+      },
+      {
+        "id": "rets-toimeaine.toimeaineMahuSisaldus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_mahu_sisaldus"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-toimeaine.toimeaineMahuSisaldus",
+        "short": "toimeaine_mahu_sisaldus",
+        "definition": "Wire element toimeaine_mahu_sisaldus (toimeaineSisaldusType) of toimeaineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-toimeaine.toimeaineMahuYhik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_mahu_yhik"
+          }
+        ],
+        "path": "rets-toimeaine.toimeaineMahuYhik",
+        "short": "toimeaine_mahu_yhik",
+        "definition": "Wire element toimeaine_mahu_yhik (toimeaineYhikType) of toimeaineType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 20
+      }
+    ]
+  }
+}

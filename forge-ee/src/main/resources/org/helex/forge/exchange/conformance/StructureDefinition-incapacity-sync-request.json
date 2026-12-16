@@ -1,0 +1,40 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "incapacity-sync-request",
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-sync-request",
+  "version": "0.1.0",
+  "name": "IncapacitySyncRequest",
+  "title": "Incapacity status sync request (exchange model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Ask the registry for the current status of one certificate it has accepted. Read-side, so no idempotency key.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-sync-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "incapacity-sync-request",
+        "path": "incapacity-sync-request",
+        "short": "Incapacity status sync request (exchange model)",
+        "definition": "Ask the registry for the current status of one certificate it has accepted. Read-side, so no idempotency key."
+      },
+      {
+        "id": "incapacity-sync-request.registryId",
+        "path": "incapacity-sync-request.registryId",
+        "short": "Registry id",
+        "definition": "The identifier the registry assigned when it accepted the certificate.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

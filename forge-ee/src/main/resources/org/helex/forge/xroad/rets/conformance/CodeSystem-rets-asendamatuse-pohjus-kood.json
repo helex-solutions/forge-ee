@@ -1,0 +1,61 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsAsendamatusePohjusKoodCs",
+  "id": "rets-asendamatuse-pohjus-kood",
+  "title": "Asendamatuse põhjus",
+  "description": "Codes asendamatusePohjusKoodType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-asendamatuse-pohjus-kood",
+  "concept": [
+    {
+      "code": "KP01",
+      "display": "Tegemist on bioloogilise ravimiga"
+    },
+    {
+      "code": "KP02",
+      "display": "Tegemist on kitsa terapeutilise vahemikuga ravimiga"
+    },
+    {
+      "code": "KP03",
+      "display": "Patsiendil esineb ülitundlikkus abiaine vastu, mis esineb kõigis teistes sarnastes ja sama toimeainega ravimites"
+    },
+    {
+      "code": "KP04",
+      "display": "Patsienti on õpetatud kasutama konkreetset manustamisvahendit"
+    },
+    {
+      "code": "KP05",
+      "display": "Patsiendile on paremini talutav konkreetne ravim, mille toimekestus erineb kõigist teistest sama toimeainega ja ravimvormis ravimitest"
+    },
+    {
+      "code": "KP06",
+      "display": "Tegemist on toiteseguga"
+    },
+    {
+      "code": "KP07",
+      "display": "Abiainete koostis tagab toimeaine sellise vabanemiskoha, mis erineb kõigist teistest sarnastest ja sama toimeainega ravimitest"
+    },
+    {
+      "code": "KP08",
+      "display": "Patsiendil on diagnoositud kaasuv psüühika- või käitumishäire"
+    },
+    {
+      "code": "KP09",
+      "display": "Tegemist on müügiloata/erisoodustusega ravimiga"
+    },
+    {
+      "code": "KP10",
+      "display": "Tegemist on riigihanke ravimiga"
+    },
+    {
+      "code": "KP11",
+      "display": "Tegemist on ekstemporaalse ravimiga"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 11
+}

@@ -1,0 +1,103 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "isik-liht",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht",
+  "version": "0.1.0",
+  "name": "IsikLiht",
+  "title": "IsikLiht (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A person's basic identity as carried by KIRST operations: the national id plus (optionally) the name components. Shared across operations that name a person (card owner, insured person, family doctor, …).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "isik-liht",
+        "path": "isik-liht",
+        "short": "IsikLiht (X-Road wire type)",
+        "definition": "A person's basic identity as carried by KIRST operations: the national id plus (optionally) the name components. Shared across operations that name a person (card owner, insured person, family doctor, …)."
+      },
+      {
+        "id": "isik-liht.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "isik-liht.idCode",
+        "short": "National identification code",
+        "definition": "National identification code (igaIsikukoodType).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "isik-liht.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "isik-liht.lastName",
+        "short": "Family name",
+        "definition": "Family name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "isik-liht.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "isik-liht.firstName",
+        "short": "Given name",
+        "definition": "Given name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-koond-arve-esitamine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "koondarve_esitamine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "invoicing"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koond-arve-esitamine-request",
+  "version": "0.1.0",
+  "name": "RetsKoondArveEsitamineRequest",
+  "title": "Koondarve Esitamine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Koondarve Esitamine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `koondarve_esitamine`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koond-arve-esitamine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-koond-arve-esitamine-request",
+        "path": "rets-koond-arve-esitamine-request",
+        "short": "Koondarve Esitamine",
+        "definition": "Koondarve Esitamine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `koondarve_esitamine`."
+      },
+      {
+        "id": "rets-koond-arve-esitamine-request.keha",
+        "path": "rets-koond-arve-esitamine-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (koondArveEsitamineRequestType) of koondarve_esitamine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koond-arve-esitamine-request.keha.apteek",
+        "path": "rets-koond-arve-esitamine-request.keha.apteek",
+        "short": "apteek",
+        "definition": "Wire element apteek (untyped) of koondArveEsitamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koond-arve-esitamine-request.keha.apteek.tegevuskohaKood",
+        "path": "rets-koond-arve-esitamine-request.keha.apteek.tegevuskohaKood",
+        "short": "tegevuskohaKood",
+        "definition": "Wire element tegevuskohaKood (apteekTegevuskohaKoodType) of koondArveEsitamineRequestType.apteek. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-koond-arve-esitamine-request.keha.esitajaArveNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "esitaja_arve_number"
+          }
+        ],
+        "path": "rets-koond-arve-esitamine-request.keha.esitajaArveNumber",
+        "short": "esitaja_arve_number",
+        "definition": "Wire element esitaja_arve_number (esitajaArveNumberType) of koondArveEsitamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koond-arve-esitamine-request.keha.mustandiNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "mustandi_number"
+          }
+        ],
+        "path": "rets-koond-arve-esitamine-request.keha.mustandiNumber",
+        "short": "mustandi_number",
+        "definition": "Wire element mustandi_number (arveNumberType) of koondArveEsitamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

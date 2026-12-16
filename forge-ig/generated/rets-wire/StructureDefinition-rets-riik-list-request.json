@@ -1,0 +1,58 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-riik-list-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "riik_list"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-riik-list-request",
+  "version": "0.1.0",
+  "name": "RetsRiikListRequest",
+  "title": "Riigid",
+  "status": "draft",
+  "experimental": false,
+  "description": "Riigid. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `riik_list`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-riik-list-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-riik-list-request",
+        "path": "rets-riik-list-request",
+        "short": "Riigid",
+        "definition": "Riigid. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `riik_list`."
+      },
+      {
+        "id": "rets-riik-list-request.keha",
+        "path": "rets-riik-list-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (riikListRequestType) of riik_list. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      }
+    ]
+  }
+}

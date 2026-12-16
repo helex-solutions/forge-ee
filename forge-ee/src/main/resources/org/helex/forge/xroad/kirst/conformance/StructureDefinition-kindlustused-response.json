@@ -1,0 +1,211 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kindlustused-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "kindlustusedResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "insurance-cover"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustused-response",
+  "version": "0.1.0",
+  "name": "KindlustusedResponse",
+  "title": "KindlustusedResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the kindlustusedResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustused-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kindlustused-response",
+        "path": "kindlustused-response",
+        "short": "KindlustusedResponse (X-Road wire message)",
+        "definition": "Wire shape of the kindlustusedResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kindlustused-response.request",
+        "path": "kindlustused-response.request",
+        "short": "request",
+        "definition": "Wire element request (kindlustusedRequestType) of kindlustusedResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-response.request.tyyp",
+        "path": "kindlustused-response.request.tyyp",
+        "short": "tyyp",
+        "definition": "Wire element tyyp (kindlustusParingType) of kindlustusedRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/kindlustus-paring"
+        }
+      },
+      {
+        "id": "kindlustused-response.request.kindlustatudisikud",
+        "path": "kindlustused-response.request.kindlustatudisikud",
+        "short": "kindlustatudisikud",
+        "definition": "Wire element kindlustatudisikud (untyped) of kindlustusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-response.request.kindlustatudisikud.item",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "kindlustused-response.request.kindlustatudisikud.item",
+        "short": "item",
+        "definition": "Wire element item (igaIsikukoodType) of kindlustusedRequestType.kindlustatudisikud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "kindlustused-response.request.seisuga",
+        "path": "kindlustused-response.request.seisuga",
+        "short": "seisuga",
+        "definition": "Wire element seisuga (date) of kindlustusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-response.response",
+        "path": "kindlustused-response.response",
+        "short": "response",
+        "definition": "Wire element response (kindlustusedResponseType) of kindlustusedResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-response.response.aeg",
+        "path": "kindlustused-response.response.aeg",
+        "short": "aeg",
+        "definition": "Wire element aeg (date) of kindlustusedResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-response.response.kindlustused",
+        "path": "kindlustused-response.response.kindlustused",
+        "short": "kindlustused",
+        "definition": "Wire element kindlustused (untyped) of kindlustusedResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-response.response.kindlustused.kindlustus",
+        "path": "kindlustused-response.response.kindlustused.kindlustus",
+        "short": "kindlustus",
+        "definition": "Wire element kindlustus (kindlustusElementType) of kindlustusedResponseType.kindlustused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustus-element"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-response.response.faultCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "kindlustused-response.response.faultCode",
+        "short": "faultCode",
+        "definition": "Wire element faultCode (string) of kindlustusedResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-response.response.faultString",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "kindlustused-response.response.faultString",
+        "short": "faultString",
+        "definition": "Wire element faultString (string) of kindlustusedResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

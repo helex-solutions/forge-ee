@@ -1,0 +1,90 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kindlustusalus-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "kindlustusalus"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "insurance-cover"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustusalus-request",
+  "version": "0.1.0",
+  "name": "KindlustusalusRequest",
+  "title": "KindlustusalusRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the kindlustusalus message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustusalus-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kindlustusalus-request",
+        "path": "kindlustusalus-request",
+        "short": "KindlustusalusRequest (X-Road wire message)",
+        "definition": "Wire shape of the kindlustusalus message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kindlustusalus-request.request",
+        "path": "kindlustusalus-request.request",
+        "short": "request",
+        "definition": "Wire element request (kindlustusalusRequestType) of kindlustusalus. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-request.request.kanneJada",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kanne_jada"
+          }
+        ],
+        "path": "kindlustusalus-request.request.kanneJada",
+        "short": "kanne_jada",
+        "definition": "Wire element kanne_jada (untyped) of kindlustusalusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-request.request.kanneJada.item",
+        "path": "kindlustusalus-request.request.kanneJada.item",
+        "short": "item",
+        "definition": "Wire element item (kindlustusalus_kanne) of kindlustusalusRequestType.kanne_jada. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustusalus-kanne"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "koondarve",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/koondarve",
+  "version": "0.1.0",
+  "name": "Koondarve",
+  "title": "Koondarve (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One base document (raviarve) with its number, contract partner, creation date, speciality and total, plus the settlement documents (arveldus[]) that reference it. Returned by rta_koond_arve_info for a period; the EMR reconciles each document against the treatment invoices its arveldus settle.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/koondarve",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "koondarve",
+        "path": "koondarve",
+        "short": "Koondarve (X-Road wire type)",
+        "definition": "One base document (raviarve) with its number, contract partner, creation date, speciality and total, plus the settlement documents (arveldus[]) that reference it. Returned by rta_koond_arve_info for a period; the EMR reconciles each document against the treatment invoices its arveldus settle."
+      },
+      {
+        "id": "koondarve.arveHkId",
+        "path": "koondarve.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of koondarveType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "koondarve.arveNumber",
+        "path": "koondarve.arveNumber",
+        "short": "arveNumber",
+        "definition": "Wire element arveNumber (rtaRaviarveNumberType) of koondarveType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "koondarve.lepingupartner",
+        "path": "koondarve.lepingupartner",
+        "short": "lepingupartner",
+        "definition": "Wire element lepingupartner (lepingupartnerType) of koondarveType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/lepingupartner"
+        }
+      },
+      {
+        "id": "koondarve.loodudKp",
+        "path": "koondarve.loodudKp",
+        "short": "loodudKp",
+        "definition": "Wire element loodudKp (date) of koondarveType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "koondarve.eriala",
+        "path": "koondarve.eriala",
+        "short": "eriala",
+        "definition": "Wire element eriala (string) of koondarveType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "koondarve.arveSumma",
+        "path": "koondarve.arveSumma",
+        "short": "arveSumma",
+        "definition": "Wire element arveSumma (decimal) of koondarveType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "koondarve.valuuta",
+        "path": "koondarve.valuuta",
+        "short": "valuuta",
+        "definition": "Wire element valuuta (valuutaType) of koondarveType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "koondarve.arveldus",
+        "path": "koondarve.arveldus",
+        "short": "The settlement documents that reference this base document",
+        "definition": "The settlement documents that reference this base document.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-arveldused"
+          }
+        ]
+      }
+    ]
+  }
+}

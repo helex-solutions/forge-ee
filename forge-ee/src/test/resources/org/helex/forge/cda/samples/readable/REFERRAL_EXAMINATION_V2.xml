@@ -1,0 +1,888 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.0/XSL/saatekiri.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1"   xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- dokumendi tüüp -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Saatekirja tüüp (täpsustusega), kinnine nimekiri:
+			Saatekiri haiglaravile, OID: 1.3.6.1.4.1.28284.6.1.1.63.1.2
+			Saatekiri päeva/kirurgia ravile,  OID: 1.3.6.1.4.1.28284.6.1.1.63.2.2
+			Saatekiri koduõendusele, OID: 1.3.6.1.4.1.28284.6.1.1.63.4.2
+			Saatekiri uuringule,  OID: 1.3.6.1.4.1.28284.6.1.1.63.5.2
+			Saatekiri analüüsile, OID: 1.3.6.1.4.1.28284.6.1.1.63.6.2
+			Saatekiri protseduurile/teenusele, OID: 1.3.6.1.4.1.28284.6.1.1.63.7.2
+	-->
+	<!-- Standardi versiooni number: Saatekiri uuringule, versioon nr 2-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.63.5.2"/>
+	<!-- dokumendi identifikaator. Näites on toodud JPK saatekirja ID-->
+	<id root="1.3.6.1.4.1.28284.1.26.2.2.6" extension="12345"/>
+	<!-- Saatekirja kood. dokumendi kood (63 koodi alamkoodid) dokumendi tüüpide loendi järgi: Saatekiri-->
+	<code code="63" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Saatekirja tüübi nimi">
+				<translation code="34140-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="TRANSFER OF CARE REFERRAL NOTE, TRANSFER REFERRAL NOTE"/>
+	</code>
+	<!-- dokumendi nimetus -->
+	<title>Saatekiri (uuringule, konsultatsioonile, statsionaarsele ravile)</title>
+	<!-- CDA dokumendi koostamise aeg ja kehtivus -->
+	<effectiveTime value="20060613104545"/>
+	<!-- konfidentsiaalsuse tunnus -->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud"/>
+	<!--dokumendi keel-->
+	<languageCode code="EST"/>
+	<!-- -dokumendi versiooni number -->
+	<versionNumber value="1"/>
+	<!-- PATSIENDI ANDMED ALGUS-->
+	<recordTarget typeCode="RCT">
+		<!-- dokumendiga seotud patsiendi roll -->
+		<!-- <realmCode code="PAT" codeSystem="2.16.840.1.113883.5.110" codeSystemName="RoleClass"/> -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi identifikaatorid-->
+			<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+			<!-- Eesti isikukood -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="47302200234"/>
+			<!-- Välismaalase isikukood 
+			<id extension="INSERT_ISIK_ID_HERE" root="1.3.6.1.4.1.28284.6.2.2.16.1"/> -->
+			<!-- patsiendi tegelik elukoht algus-->
+			<addr use="PHYS">
+				<country>EST</country>
+				<county>Tartumaa</county>
+				<city>Tartu</city>
+				<!--<streetAddressLine>Kaunase pst 1</streetAddressLine>-->
+				<streetName>Kaunase pst</streetName>
+				<houseNumber>1</houseNumber>
+				<additionalLocator>11</additionalLocator>
+				<!--EHAKi kood-->
+				<unitID>78795</unitID>
+				<postalCode>50706</postalCode>
+			</addr>
+			<!-- patsiendi tegelik elukoht lõpp-->
+			<!-- patsiendi kontaktandmed: telefon-->
+			<telecom use="MC" value="tel:+372 50 000 004"/>
+			<!-- patsiendi kontaktandmed: epost-->
+			<telecom use="PUB" value="eposti.aadress@example.org"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- patsiendi nimi algus -->
+				<name>
+					<!-- eesnimi -->
+					<given>Mari-Liis</given>
+					<!-- perenimi -->
+					<family>Männik</family>
+				</name>
+				<!-- patsiendi nimi lõpp-->
+				<!-- sugu-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg-->
+				<birthTime value="19730220"/>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- PATSIENDI ANDMED LÕPP-->
+	<!-- DOKUMENDI KOOSTAJA ANDMED ALGUS-->
+	<author typeCode="AUT">
+		<time value="20060613104545"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- dokumendi koostaja identifikaator-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90003"/>
+			<!-- tervishoiutöötaja tüüp (tehniline kood)-->			
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Heldur</given>
+					<family>Loogus</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--asutuse identifikaatorid -->
+				<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+				<!-- asutuse nimetus-->
+				<name>OÜ Järveotsa Perearstikeskus</name>
+				<!-- asutuse kontaktandmed algus -->
+				<telecom value="tel:+372 5 000 013"/>
+				<telecom value="fax:+372 5 000 014"/>
+				<telecom value="mailto:info.tohter@example.org"/>
+				<!-- asutuse kontaktandmed lõpp -->
+				<!-- asutuse aadress algus -->
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harjumaa</county>
+					<city>Tallinn</city>
+					<!--struktureerimata aadress
+					<streetAddressLine>Ehitajate tee 137</streetAddressLine>-->
+					<streetName>Ehitajate tee</streetName>
+					<houseNumber>137</houseNumber>
+					<additionalLocator>Kabinet 302</additionalLocator>
+					<!--EHAKi kood-->
+					<unitID>37784</unitID>
+					<postalCode>13517</postalCode>
+				</addr>
+				<!-- asutuse aadress lõpp-->
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- DOKUMENDI KOOSTAJA ANDMED LÕPP-->
+	<!-- vastutaja algus-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- registrikood-->
+				<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+				<!-- vastutaja asutuse nimetus -->
+				<name>OÜ Järveotsa Perearstikeskus</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- vastutaja lõpp-->
+	<!-- SISUOSA ALGUS -->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!-- SUUNAJA ALGUS-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- Sektsiooni üldandmed -->
+					<!-- mis tüüpi sektsiooniga on tegu -->
+					<code code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.12" codeSystemName="Sektsiooni kodeering" displayName="Suunaja andmed"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Suunaja andmed</title>
+					<!-- tekstilise kirjelduse algus -->
+					<text>
+						<paragraph>
+							<content>
+Nimi Raivo Ani	Registreerimiskood D90001
+Erialad
+Kood	Eriala
+E17	
+tel:+372 5 000 002					
+							</content>
+						</paragraph>
+					</text>
+					<!-- tekstilise kirjelduse lõpp -->
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<code code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.1" codeSystemName="Sündmused" displayName="Suunamine"/>
+							<!-- SUUNAJA INFO ALGUS-->
+							<performer typeCode="PRF">
+								<!-- roll -->
+								<modeCode code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="suunav arst"/>
+								<assignedEntity>								
+									<!-- suunaja identifikaator-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>		
+									<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>			
+									<!-- NB! CDA skeemi laiendus!!!-->
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<!-- suunaja eriala -->
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E17" assigningAuthorityName="üldarstiabi"/>
+									</ext:asLicencedEntity>
+									<!-- laienduse lõpp-->				
+									<!-- Suunaja arsti telefon -->
+									<telecom value="tel:+372 5 000 002"/>
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<given>Raivo</given>
+											<family>Ani</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+										<!--asutuse identifikaatorid -->										
+										<id root="1.3.6.1.4.1.28284.4" extension="1234567"/>
+										<!-- asutuse nimetus-->
+										<name>OÜ Tartu Linna Polikliinik</name>
+										<!-- asutuse kontaktandmed algus -->
+										<telecom value="tel:+372 5 000 002"/>
+										<telecom value="fax:+372 5 000 003"/>
+										<telecom value="mailto:asutus@example.org"/>
+										<!-- asutuse kontaktandmed lõpp -->
+										<!-- asutuse aadress algus -->
+										<addr use="PHYS">
+											<country>EST</country>
+											<county>Tartumaa</county>
+											<city>Tartu</city>
+											<!--<streetAddressLine>Gildi 8 </streetAddressLine>-->
+											<streetName>Gildi</streetName>
+											<houseNumber>8</houseNumber>
+											<additionalLocator>Kabinet 302</additionalLocator>
+											<!--EHAKi kood-->
+											<unitID>49576</unitID>
+											<postalCode>50700</postalCode>
+										</addr>
+										<asOrganizationPartOf classCode="PART">
+											<!-- Tegevuskoht -->
+											<id root="1.3.6.1.4.1.28284.6.2.4.31" extension="TegevuskohaID"/>	
+										</asOrganizationPartOf>
+										<!-- asutuse aadress lõpp-->
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!-- SUUNAJA INFO LÕPP-->
+						</act>
+					</entry>
+				</section>
+			</component>
+			<!-- SUUNAJA LÕPP-->
+			<!-- VASTUVÕTULE PÖÖRDUMINE (SUUNAMINE) ALGUS-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- Sektsiooni üldandmed?-->
+					<!-- mis tüüpi sektsiooniga on tegu -->
+					<code code="DIR" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Suunatud"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Suunatud</title>
+					<text>
+						Suunamise tekstiline esitlus. 
+						Suunatud arst: Peeter Paan
+						Arsti kood: D90002
+						Asutus: SA Tartu Ülikooli Kliinikum
+						Kabinet: nr 4019
+					</text>
+					<!-- tekstilise kirjelduse lõpp -->
+					<entry typeCode="COMP">
+						<encounter classCode="ENC" moodCode="RQO">
+							<!-- Saatekirja teenuse ID -->
+							<id root="1.3.6.1.4.1.28284.6.2.4.35" extension="SaatekirjaTeenuseID"/>
+							<!-- külastuse tunnus -->
+							<code code="NXT" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.1" codeSystemName="Sündmuse liik (Act)" displayName="järgnev, suunatud asutus"/>
+							<!-- lõpliku suunamise tunnus -->
+							<!-- <statusCode code="completed" codeSystem="2.16.840.1.113883.5.14" codeSystemName="ActStatus"/> -->
+							<statusCode code=" completed"/>
+							<!-- Saatekirja kehtivus -->
+							<effectiveTime value="20060913"/>
+							<!-- Mis tüüpi saatekirjaga on tegemist? code = "S" puhul on tegemist CITO! saatekirjaga, "R" puhul tavalisega -->
+							<priorityCode codeSystem="2.16.840.1.113883.11.16866" codeSystemName="ActPriority" code="S" displayName="Stat">
+								<!-- CITO! põhjendus, ainult siis kui CITO! saatekiri -->
+								<originalText>CITO! põhjendus vabatekstina</originalText>
+							</priorityCode>
+							<!-- Suunatud asutus-->
+							<performer typeCode="PRF">
+								<!-- roll -->
+								<modeCode code="TRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="ravi teostav asutus/allüksus"/>
+								<assignedEntity>
+									<id/>
+									<representedOrganization>
+										<!-- asutuse registrikood -->
+										<id root="1.3.6.1.4.1.28284.4" extension="1234567"/>
+										<!-- asutuse nimetus -->
+										<name>SA Tartu Ülikooli Kliinikum</name>
+										<!-- asutuse kontaktandmed algus -->
+										<telecom value="tel:+372 5 000 011"/>
+										<telecom value="mailto:tervishoiuasutus@example.org"/>
+										<telecom value="fax:+372 5 000 012"/>
+										<!-- asutuse kontaktandmed lõpp -->
+										<addr use="PHYS">
+											<country>EST</country>
+											<county>Tartumaa</county>
+											<city>Tartu</city>
+											<!--<streetAddressLine>Puusepa 1A </streetAddressLine>-->
+											<streetName>Puusepa</streetName>
+											<houseNumber>1A</houseNumber>
+											<unitID>49576</unitID>
+											<postalCode>50700</postalCode>
+										</addr>
+										<asOrganizationPartOf classCode="PART">
+											<!--Tegevuskoha OID. Tegevuskoha OID registreeritakse konkreetse TTO OID-i alla. Näites on toodud Tartu Ülikooli kliinikumi tegevuskoha "Puusepa 1A" OID-->
+											<id root="1.3.6.1.4.1.28284.1.195.3.1"/>
+											<wholeOrganization>
+											<!-- Tegevuskoha aadress -->
+												<addr>
+													<country>EST</country>
+													<county>Tartumaa</county>
+													<city>Tartu</city>
+													<!--<streetAddressLine>Puusepa 1A </streetAddressLine>-->
+													<streetName>Puusepa</streetName>
+													<houseNumber>1A</houseNumber>
+													<additionalLocator>Kabinet 523</additionalLocator>
+												</addr>
+												<asOrganizationPartOf>					
+													<!-- Suunatud voodiprofiil (stats. ravile suunamise puhul) -->
+													<code code="V290" codeSystem="1.3.6.1.4.1.28284.6.2.1.15.2" codeSystemName="Voodiprofiilid" displayName="Pulmonoloogia"/>
+												</asOrganizationPartOf>
+											</wholeOrganization>
+										</asOrganizationPartOf>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!-- Suunatud arst -->
+							<performer typeCode="PRF">
+								<!-- roll -->
+								<modeCode code="DIR" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.4" codeSystemName="Tervishoiutöötaja roll" displayName="spetsialist, kelle juurde suunatakse"/>
+								<assignedEntity>
+									<!-- suunatud arsti identifikaator-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90002"/>									
+									<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+									<!-- NB! CDA skeemi laiendus!!!-->
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<!-- suunatud arsti eriala -->
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E17" assigningAuthorityName="üldarstiabi"/>
+									</ext:asLicencedEntity>
+									<!-- Suunatud arsti telefon -->
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<given>Peeter</given>
+											<family>Paan</family>
+										</name>
+									</assignedPerson>
+								</assignedEntity>
+							</performer>
+						</encounter>
+					</entry>
+				</section>
+			</component>
+			<!-- VASTUVÕTULE PÖÖRDUMINE (SUUNAMINE) LÕPP-->
+			<!-- SUUNATUD UURING/ANALÜÜS/PROTSEDUUR/TEENUS ALGUS-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- Sektsiooni üldandmed?-->
+					<!-- mis tüüpi sektsiooniga on tegu -->
+					<code code="DIR" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Suunatud uuring"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Uuring</title>
+					<!-- tekstilise kirjelduse algus-->
+					<text>
+						<paragraph>
+							<content>
+					Kuupäev	Teenus	NCSP	Hinnakirja kood
+29.05.2006	SNOMED CT 10650998 - Röntgenuuring	1065 - Röntgenuuring
+1066 - Röntgenuuring
+	6065 - Röntgenuuring labakäest
+					</content>
+						</paragraph>
+					</text>
+					<!-- tekstilise kirjelduse lõpp -->
+					<!-- uuringu algus-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="RQO">
+							<!-- Saatekirja teenuse ID -->
+							<id root="1.3.6.1.4.1.28284.6.2.4.35" extension="SaatekirjaTeenuseID"/>
+							<!-- protseduuri tüüp, määrab et tegu on uuringuga-->
+							<!-- uuringu kood ja nimetus HK loendi järgi-->
+							<code code="6065" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.1" codeSystemName="Haigekassa hinnakiri" displayName="Röntgenuuring labakäest">
+								<!-- uuringu kood ja nimetus 2. SNOMED CT loendi järgi-->
+								<translation code="10650998" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Röntgenuuring"/>
+								<!-- uuringu kood ja nimetus 3. NCSP loendi järgi-->
+								<translation code="1065" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP-EE" displayName="Röntgenuuring"/>
+							</code>
+						</procedure>
+					</entry>
+					<!-- uuringu lõpp-->
+				</section>
+			</component>
+			<!-- SUUNATUD UURING/ANALÜÜS/PROTSEDUUR/TEENUS LÕPP-->
+			<!-- SUUNAMISE EESMÄRK ALGUS-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- Sektsiooni üldandmed?-->
+					<!-- mis tüüpi sektsiooniga on tegu -->
+					<code code="DIR" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Suunatud konsultatsiooni eesmärk"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Suunamise põhjus</title>
+					<!-- Suunatud konsultatsiooni eesmärk ALGUS -->
+					<text styleCode="formatted">
+						<paragraph>
+							<content ID="REFCAUSE">	
+								Suunamise põhjuseks on ülevaate saamine patsiendi tervislikust seisundist.
+							</content>
+						</paragraph>
+					</text>
+					<!-- Suunatud konsultatsiooni eesmärk LÕPP -->
+				</section>
+			</component>
+			<!-- SUUNAMISE EESMÄRK LÕPP-->
+			<!-- DIAGNOOS ALGUS-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- Sektsiooni üldandmed?-->
+					<!-- mis tüüpi sektsiooniga on tegu -->
+					<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Lõplik kliiniline diagnoos"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Diagnoos</title>
+					<!-- tekstilise kirjelduse algus-->
+					<text>
+						<paragraph>
+							<content>
+Diagnoos	Täpsustus	Korduvus
+M48.4 - LÜLIKEHA KOMPRESSIOONMURD	Kompressioonmurd lülikehal.	esmajuht elus
+					</content>
+						</paragraph>
+					</text>
+					<!-- tekstilise kirjelduse lõpp -->
+					<!-- Diagnoosi algus -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- eristab mis liiki Observation kirjega on tegemist-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus: lõplik-->
+							<statusCode code="completed"/>
+							<!-- diagnoosi kood ja sellele standardi järgi vastav väärtus -->
+							<!-- diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi -->
+							<value code="M48.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.1" codeSystemName="RHK-10" displayName="LÜLIKEHA KOMPRESSIOONMURD" xsi:type="CD">
+								<!-- arsti poolt sisestatud vabatekst -->
+								<originalText>Kompressioonmurd lülikehal.</originalText>
+								<!-- diagnoosi täpsustus (korduvus)-->
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.1" codeSystemName="Diagnoosi täpsustus" displayName="+"/>
+								</qualifier>
+							</value>
+							<!-- täpsustab millist liiki Observation kirje on -->
+							<interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi tüübid" displayName="Põhihaigus"/>
+							<!-- diagnoosi määraja algus-->
+							<performer typeCode="PRF">
+								<!-- roll -->
+								<modeCode code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="diagnoosi määraja"/>
+								<assignedEntity>
+									<!-- diagnoosi määraja identifikaator-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>									
+									<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<given>Raivo</given>
+											<family>Ani</family>
+										</name>
+									</assignedPerson>
+								</assignedEntity>
+							</performer>
+							<!-- diagnoosi määraja lõpp-->
+						</observation>
+					</entry>
+					<!-- Diagnoosi lõpp -->
+				</section>
+			</component>
+			<!-- DIAGNOOS LÕPP-->
+			<!-- ANAMNEES, STAATUS ALGUS-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- Sektsiooni üldandmed?-->
+					<!-- mis tüüpi sektsiooniga on tegu -->
+					<code code="ANAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Anamnees, diagnoosi põhjendus ja haiguse kulg"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Anamnees, staatus</title>
+					<!-- tekstiline kirjeldus algus-->
+					<text>
+						<paragraph ID="ANAMSUM">
+							<!-- kirjeldus -->
+							<content>Hospitaliseeritud plaaniliseltt kaebustega pidevale tuimale
+seljavalule parema alaselps ja tuharas 6 kuu jooksul, selg ei paindu. Maks ja porn vaga suurel
+maaraT suurenenud.</content>
+						</paragraph>
+						<!-- anamneesi, dgn ja haiguse kulg sisu, kui võimalik struktureeritud-->
+						<list ID="ANMALIST">
+							<item ID="ANA">
+								<caption>Anamnees</caption>
+								<content>Anamneesis seljavalu alates kaesoleva aasta juunist. Jaanuaris 2005.a. oli ITKH I
+Siseosakonnas uuringutel vdimaliku tumoroosse protsessi suhtes,ambulatoorselt leitud
+valjendunud duslipideemia (Chol 18 mmolll), kiire ESR, hepatosplenomegaalia, vereanaluusides
+absoluutne lumfotsutoos uksikute plasmarakkude ja muelotsuutidega, proteinuuria 5 gll; tekkis
+ka-. ANA, ANCA ja AMA olid neg. (Immuunglobuliinide vaartuste ja proteinogrammi
+kohta andmeid ei ole.)  
+</content>
+							</item>
+							<item ID="STAT">
+								<caption>Staatus</caption>
+								<content>Siseosakonnas
+teostatud ka KT angiograafia kopsuarteritest, KATE-le viitavat ei leitud. KT-I maksa mddtmed
+olid kraniokaudaalselt 27 cm paremas sagaras, 19 cm vasemas. Pdrna mddtmed olid 11 x 5 x
+14 cm; leiti ka 2 cm Iabimddduga lisapdrn. Maksaveenid kontrasteerusid halvasti (trombid?).
+Hiljem polikliinikus olnud valjendunud huperkolesteroleemia 14,4 mmolll, LDL ja TG suure
+tdusuga. Juunis tehtud ka skeleti stsintigraafia: lntensiivne markaine ladestumine kilpnaarmes,
+maksas, pdrnas ning mdlema neerus vdib viidata amuloidoosile. Degeneratiivsedlpdletikulised
+muutused dlaliigestes? Kolonoskoopial aprillis 2004 normileid. PSA oli nov 2004 0,21, TSH ja
+vabad hormoonid olid okt-s 2004 normis. Vaatasin Iabi kdik meie haiglas tehtud analuusid
+alates 2004: lipiide maaratud ligi 10 korral, alati valjendunud huperkolesteroleemia kuni 18,l
+mmolll, samuti korduvalt maaratud ALP, GGT, mis kogu aeg oluliselt kdrgenenud, kuid bilirubin
+olnud korduvalt normis.</content>
+							</item>
+						</list>
+					</text>
+					<!-- tekstiline kirjeldus lõpp-->
+				</section>
+			</component>
+			<!-- ANAMNEES, STAATUS LÕPP-->
+			<!-- TEOSTATUD UURINGUD ALGUS (VALIKULINE)-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- Sektsiooni üldandmed?-->
+					<!-- mis tüüpi sektsiooniga on tegu -->
+					<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Uuringud ja protseduurid"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Teostatud uuringud</title>
+					<!-- tekstilise kirjelduse algus-->
+					<text>
+						<paragraph>
+							<content>
+					Kuupäev	Teenus	NCSP	Hinnakirja kood
+29.05.2006	SNOMED CT 10650998 - Röntgenuuring	1065 - Röntgenuuring
+1066 - Röntgenuuring
+	6065 - Röntgenuuring labakäest
+Rinnakufoos on normaalne, rinnalulide tagaservad on uhel joonel. L1 on kdrguse langus. Teised lulid on olulise kdrguse languseta. SI liigesepilud on normaalse laiusega, liigesepinnad on kontuursed, defekte ei ole. L1 osteoporootiline murd.
+17.05.2006	LOINC L1065 - Röntgenuuring		6065 - Röntgenuuring
+Vasemal keskväljas lateraalselt visualiseerub ümar, teravalt piirdunud lisavari D ca 0.5 cm (granuloom?). Muus osas koldemuutusteta.
+17.05.2006    6320 - Elektrogardiograafia    70878000 - Electrocardiogram, rhythm (SNOMED CT)    
+EKG näitab südamerütmihäiret    
+failinimetus.pdf
+					</content>
+						</paragraph>
+					</text>
+					<!-- tekstilise kirjelduse lõpp -->
+					<!-- uuringud ja protseduurid algus-->
+					<!-- protseduur 1algus-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- uuringu kood ja nimetus 1. HK loendi järgi-->
+							<code code="6065" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.1" codeSystemName="Haigekassa hinnakiri" displayName="Röntgenuuring labakäest">
+								<translation code="10650998" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Röntgenuuring"/>
+								<translation code="1065" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP-EE" displayName="Röntgenuuring"/>
+							</code>
+							<!-- uuringu kirjeldus -->
+							<text>Rinnakufoos on normaalne, rinnalulide
+tagaservad on uhel joonel. L1 on kdrguse langus. Teised lulid on olulise kdrguse languseta. SI
+liigesepilud on normaalse laiusega, liigesepinnad on kontuursed, defekte ei ole. L1
+osteoporootiline murd.</text>
+							<!-- tekstilise kirjelduse lõpp -->
+							<!-- protseduuri toimumise aeg-->
+							<effectiveTime value="20060529123459"/>
+						</procedure>
+					</entry>
+					<!-- protseduur 1 lõpp-->
+					<!-- protseduur 2 algus -->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- uuringu kood ja nimetus 1. HK loendi järgi-->
+							<code code="6065" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.1" codeSystemName="Haigekassa hinnakiri" displayName="Röntgenuuring labakäest">
+								<translation code="10650998" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Röntgenuuring"/>
+								<translation code="1065" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP-EE" displayName="Röntgenuuring"/>
+							</code>
+							<!-- uuringu kirjeldus-->
+							<text>Vasemal keskväljas lateraalselt visualiseerub ümar, teravalt piirdunud lisavari D ca 0.5 cm (granuloom?). Muus osas koldemuutusteta.
+</text>
+							<!-- protseduuri toimumise aeg-->
+							<effectiveTime value="20060517123459"/>
+						</procedure>
+					</entry>
+					<!-- protseduur 2 lõpp-->
+					<!-- protseduur 3 algus -->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- uuringu kood ja nimetus 1. HK loendi järgi-->
+							<code code="6320" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.1" codeSystemName="Haigekassa hinnakiri" displayName="Elektrogardiograafia">
+								<translation code="70878000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Electrocardiogram, rhythm"/>
+							</code>
+							<!-- uuringu kirjeldus-->
+							<text>EKG näitab südamerütmihäiret</text>
+							<!-- protseduuri toimumise aeg-->
+							<effectiveTime value="20060517125000"/>
+							<!--viide PDF-le (Mall: Manuse viide)-->
+							<entryRelationship typeCode="SUBJ">
+								<observationMedia classCode="OBS" moodCode="EVN">
+								<!--Manuse identifikaator: sama, mis MIME kodeeringust Content-ID-->
+									<id root="1.3.6.1.4.1.28284.1.26.2.6.2.2.8.123"/>
+									<!--Manuse tüüp: sama, mis MIME kodeeringus Content-Type-->
+									<value mediaType="application/pdf">
+										<!--Manuse nimetus koos laiendiga: sama, mis MIME kodeeringus Content-Location-->
+										<reference value="manusenimetus.pdf"/>
+									</value>
+								</observationMedia>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<!-- protseduur 3 lõpp-->	
+					<!-- uuringud ja protseduurid lõpp-->
+				</section>
+			</component>
+			<!-- UURINGUD LÕPP-->
+			<!-- TEOSTATUD ANALÜÜSID ALGUS (VALIKULINE) -->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- mis tüüpi sektsiooniga on tegu -->
+					<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Analüüsid"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Teostatud analüüsid</title>
+					<!-- analüüside esitamine risttabeli kuju algus -->
+					<text styleCode="xformatted">
+						<table>
+							<thead>
+								<tr>
+									<th>Analüüsi nimetus </th>
+									<th>Parameeter</th>
+									<th>Referentsväärtus</th>
+									<th>01.05.06</th>
+									<th>12.05.06</th>
+									<th>30.05.06</th>
+									<th>ühik</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td rowspan="3">Vere hapniku staatus </td>
+									<td>FIO2</td>
+									<td>20 % </td>
+									<td>
+										<list>
+											<item>12:31 - 21.0</item>
+											<item/>
+										</list>
+									</td>
+									<td>18.0</td>
+									<td>22.0</td>
+									<td>%</td>
+								</tr>
+								<tr>
+									<td>tO2</td>
+									<td>10 Vol % </td>
+									<td>
+										<list>
+											<item>12:31 - 9.1</item>
+											<item>13:41 - 9.2</item>
+										</list>
+									</td>
+									<td/>
+									<td/>
+									<td>Vol % </td>
+								</tr>
+								<tr>
+									<td>p50(act)</td>
+									<td>22 mmHg</td>
+									<td>
+										<list>
+											<item>12:31 - 23.25</item>
+											<item>13:41 - 23.25</item>
+										</list>
+									</td>
+									<td>24.33</td>
+									<td>24.38</td>
+									<td>mmHg</td>
+								</tr>
+								<tr>
+									<td>Albumiin</td>
+									<td>Albumiin</td>
+									<td>34-50 g/l </td>
+									<td/>
+									<td>12</td>
+									<td>13</td>
+									<td>g/l</td>
+								</tr>
+							</tbody>
+						</table>
+					</text>
+					<!-- analüüside esitamine risttabeli kuju lõpp -->
+					<!-- analüüs 2 algus-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood ja nimetus 1. HK loendi järgi-->
+							<code code="2232" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.1" codeSystemName="Haigekassa hinnakiri" displayName="Vere hapniku staatus">
+								<!-- analüüsi kood ja nimetus 2. NCSP loendi järgi-->
+								<translation code="1065" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP-EE" displayName="Vere hapniku staatus"/>
+								<!-- analüüsi kood ja nimetus 3. LOINC loendi järgi-->
+								<translation code="L1065" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Vere hapniku staatus"/>
+							</code>
+							<!-- analüüsi toimumise aeg-->
+							<effectiveTime value="20060501134159"/>
+							<!-- analüüsi rida 1 algus-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüsi tulemused"/>
+									<!-- staatus: lõplik-->
+									<!-- <statusCode code="completed" codeSystem="2.16.840.1.113883.5.14" codeSystemName="ActStatus"/> -->
+									<statusCode code="completed"/>
+									<!-- analüüsi vastuse rea aeg-->
+									<effectiveTime value="20060501134139"/>
+									<!-- analüüsi tulemus -->
+									<value xsi:type="ED">
+										9.2
+									</value>
+									<specimen typeCode="SPC">
+										<specimenRole classCode="SPEC">
+											<specimenPlayingEntity classCode="ENT" determinerCode="INSTANCE">
+												<!-- analüüsi parameeter-->
+												<code code="tO2" codeSystem="OIDnr" codeSystemName="Analüüside parameetrid" displayName="tO2"/>
+												<!-- ühik -->
+												<!-- code="" codeSystem="2.16.840.1.113883.6.8" codeSystemName="UCUM", kui võimalik-->
+												<desc>Vol %</desc>
+											</specimenPlayingEntity>
+										</specimenRole>
+									</specimen>
+									<referenceRange typeCode="REFV">
+										<observationRange classCode="OBS" moodCode="EVN.CRT">
+											<!-- referentsväärtus-->
+											<text>10 Vol %</text>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!-- analüüsi rida 1 lõpp-->
+							<!-- analüüsi rida 2 algus-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüsi tulemused"/>
+									<!-- staatus: lõplik-->
+									<!-- <statusCode code="completed" codeSystem="2.16.840.1.113883.5.14" codeSystemName="ActStatus"/> -->
+									<statusCode code="completed"/>
+									<!-- analüüsi vastuse rea aeg-->
+									<effectiveTime value="20060501134139"/>
+									<!-- analüüsi tulemus -->
+									<value xsi:type="ED">
+										23.25
+									</value>
+									<specimen typeCode="SPC">
+										<specimenRole classCode="SPEC">
+											<specimenPlayingEntity classCode="ENT" determinerCode="INSTANCE">
+												<!-- analüüsi parameeter-->
+												<code code="p50" codeSystem="OIDnr" codeSystemName="Analüüside parameetrid" displayName="p50(act)"/>
+												<!-- ühik -->
+												<!-- code="" codeSystem="2.16.840.1.113883.6.8" codeSystemName="UCUM", kui võimalik-->
+												<desc>mmHg</desc>
+											</specimenPlayingEntity>
+										</specimenRole>
+									</specimen>
+									<referenceRange typeCode="REFV">
+										<observationRange classCode="OBS" moodCode="EVN.CRT">
+											<!-- referentsväärtus-->
+											<text>22 mmHg</text>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!-- analüüsi rida 2 lõpp-->
+						</procedure>
+					</entry>
+					<!-- analüüs 2 lõpp-->
+					<!-- analüüs 1 algus-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood ja nimetus 1. HK loendi järgi-->
+							<code code="2232" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.1" codeSystemName="Haigekassa hinnakiri" displayName="Vere hapniku staatus">
+								<!-- analüüsi kood ja nimetus 2. NCSP loendi järgi-->
+								<translation code="1065" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP-EE" displayName="Vere hapniku staatus"/>
+								<!-- analüüsi kood ja nimetus 3. LOINC loendi järgi-->
+								<translation code="L1065" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Vere hapniku staatus"/>
+							</code>
+							<!-- analüüsi toimumise aeg-->
+							<effectiveTime value="20060501123159"/>
+							<!-- analüüsi rida 1 algus-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüsi tulemused"/>
+									<!-- staatus: lõplik-->
+									<!-- <statusCode code="completed" codeSystem="2.16.840.1.113883.5.14" codeSystemName="ActStatus"/> -->
+									<statusCode code="completed"/>
+									<!-- analüüsi vastuse rea aeg-->
+									<effectiveTime value="20060501123139"/>
+									<!-- analüüsi tulemus -->
+									<value xsi:type="ED">
+										21.0
+									</value>
+									<specimen typeCode="SPC">
+										<specimenRole classCode="SPEC">
+											<specimenPlayingEntity classCode="ENT" determinerCode="INSTANCE">
+												<!-- analüüsi parameeter-->
+												<code code="FIO2" codeSystem="OIDnr" codeSystemName="Analüüside parameetrid" displayName="FIO2"/>
+												<!-- ühik -->
+												<!-- code="" codeSystem="2.16.840.1.113883.6.8" codeSystemName="UCUM", kui võimalik-->
+												<desc>%</desc>
+											</specimenPlayingEntity>
+										</specimenRole>
+									</specimen>
+									<referenceRange typeCode="REFV">
+										<observationRange classCode="OBS" moodCode="EVN.CRT">
+											<!-- referentsväärtus-->
+											<text>20 %</text>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!-- analüüsi rida 1 lõpp-->
+							<!-- analüüsi rida 2 algus-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüsi tulemused"/>
+									<!-- staatus: lõplik-->
+									<!-- <statusCode code="completed" codeSystem="2.16.840.1.113883.5.14" codeSystemName="ActStatus"/> -->
+									<statusCode code="completed"/>
+									<!-- analüüsi vastuse rea aeg-->
+									<effectiveTime value="20060501123139"/>
+									<!-- analüüsi tulemus -->
+									<value xsi:type="ED">
+										9.1
+									</value>
+									<specimen typeCode="SPC">
+										<specimenRole classCode="SPEC">
+											<specimenPlayingEntity classCode="ENT" determinerCode="INSTANCE">
+												<!-- analüüsi parameeter. Kasutatud OIDi, mis pole veel registreeritud-->
+												<code code="tO2" codeSystem="OIDnr" codeSystemName="Analüüside parameetrid" displayName="tO2"/>
+												<!-- ühik -->
+												<!-- code="" codeSystem="2.16.840.1.113883.6.8" codeSystemName="UCUM", kui võimalik-->
+												<desc>Vol %</desc>
+											</specimenPlayingEntity>
+										</specimenRole>
+									</specimen>
+									<referenceRange typeCode="REFV">
+										<observationRange classCode="OBS" moodCode="EVN.CRT">
+											<!-- referentsväärtus-->
+											<text>10 Vol %</text>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!-- analüüsi rida 2 lõpp-->
+							<!-- analüüsi rida 3 algus-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüsi tulemused"/>
+									<!-- staatus: lõplik-->
+									<!-- <statusCode code="completed" codeSystem="2.16.840.1.113883.5.14" codeSystemName="ActStatus"/> -->
+									<statusCode code="completed"/>
+									<!-- analüüsi vastuse rea aeg-->
+									<effectiveTime value="20060501123139"/>
+									<!-- analüüsi tulemus -->
+									<value xsi:type="ED">
+										23.25
+									</value>
+									<specimen typeCode="SPC">
+										<specimenRole classCode="SPEC">
+											<specimenPlayingEntity classCode="ENT" determinerCode="INSTANCE">
+												<!-- analüüsi parameeter.Kasutatud OIDi, mis pole veel registreeritud-->
+												<code code="p50" codeSystem="OIDnr" codeSystemName="Analüüside parameetrid" displayName="p50(act)"/>
+												<!-- ühik -->
+												<!-- code="" codeSystem="2.16.840.1.113883.6.8" codeSystemName="UCUM", kui võimalik-->
+												<desc>mmHg</desc>
+											</specimenPlayingEntity>
+										</specimenRole>
+									</specimen>
+									<referenceRange typeCode="REFV">
+										<observationRange classCode="OBS" moodCode="EVN.CRT">
+											<!-- referentsväärtus-->
+											<text>22 mmHg</text>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!-- analüüsi rida 3 lõpp-->
+						</procedure>
+					</entry>
+					<!-- analüüs 1 lõpp-->
+				</section>
+			</component>
+			<!-- ANALÜÜSID LÕPP-->
+			<!-- MÄRKUSED ALGUS-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- Sektsiooni üldandmed?-->
+					<!-- mis tüüpi sektsiooniga on tegu -->
+					<code code="INFO" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Märkused"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Märkused</title>
+					<!-- tekstiline kirjeldus algus-->
+					<text styleCode="formatted">
+						<paragraph ID="INFO">
+							<!-- kirjeldus -->
+							<content>Arsti poolt lisatud märkus saatekirjale.</content>
+						</paragraph>
+					</text>
+					<!-- tekstiline kirjeldus lõpp-->
+				</section>
+			</component>
+			<!-- MÄRKUSED LÕPP-->
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP -->
+</ClinicalDocument>

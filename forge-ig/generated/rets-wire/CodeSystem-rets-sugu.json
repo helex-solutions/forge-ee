@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsSuguCs",
+  "id": "rets-sugu",
+  "title": "Sugu",
+  "description": "Codes suguType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-sugu",
+  "concept": [
+    {
+      "code": "N",
+      "display": "naine"
+    },
+    {
+      "code": "M",
+      "display": "mees"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

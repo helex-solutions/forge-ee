@@ -1,0 +1,340 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ti-tv-1-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "ti_tv1Response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "application-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ti-tv-1-response",
+  "version": "0.1.0",
+  "name": "TiTv1Response",
+  "title": "TiTv1Response (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the ti_tv1Response message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ti-tv-1-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ti-tv-1-response",
+        "path": "ti-tv-1-response",
+        "short": "TiTv1Response (X-Road wire message)",
+        "definition": "Wire shape of the ti_tv1Response message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "ti-tv-1-response.request",
+        "path": "ti-tv-1-response.request",
+        "short": "request",
+        "definition": "Wire element request (ti_tv1RequestType) of ti_tv1Response. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "ti-tv-1-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of ti_tv1RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.request.algKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "alg_kp"
+          }
+        ],
+        "path": "ti-tv-1-response.request.algKp",
+        "short": "alg_kp",
+        "definition": "Wire element alg_kp (date) of ti_tv1RequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.request.loppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lopp_kp"
+          }
+        ],
+        "path": "ti-tv-1-response.request.loppKp",
+        "short": "lopp_kp",
+        "definition": "Wire element lopp_kp (date) of ti_tv1RequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response",
+        "path": "ti-tv-1-response.response",
+        "short": "response",
+        "definition": "Wire element response (ti_tv1ResponseType) of ti_tv1Response. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.faultCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "ti-tv-1-response.response.faultCode",
+        "short": "faultCode",
+        "definition": "Wire element faultCode (string) of ti_tv1ResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.faultString",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "ti-tv-1-response.response.faultString",
+        "short": "faultString",
+        "definition": "Wire element faultString (string) of ti_tv1ResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.teade",
+        "path": "ti-tv-1-response.response.teade",
+        "short": "teade",
+        "definition": "Wire element teade (string) of ti_tv1ResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tv_jada"
+          }
+        ],
+        "path": "ti-tv-1-response.response.tvJada",
+        "short": "tv_jada",
+        "definition": "Wire element tv_jada (untyped) of ti_tv1ResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada.item",
+        "path": "ti-tv-1-response.response.tvJada.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of ti_tv1ResponseType.tv_jada. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada.item.kood",
+        "path": "ti-tv-1-response.response.tvJada.item.kood",
+        "short": "kood",
+        "definition": "Wire element kood (string) of ti_tv1ResponseType.tv_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada.item.tvlnr",
+        "path": "ti-tv-1-response.response.tvJada.item.tvlnr",
+        "short": "tvlnr",
+        "definition": "Wire element tvlnr (string) of ti_tv1ResponseType.tv_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada.item.hpaevi",
+        "path": "ti-tv-1-response.response.tvJada.item.hpaevi",
+        "short": "hpaevi",
+        "definition": "Wire element hpaevi (string) of ti_tv1ResponseType.tv_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada.item.vek",
+        "path": "ti-tv-1-response.response.tvJada.item.vek",
+        "short": "vek",
+        "definition": "Wire element vek (string) of ti_tv1ResponseType.tv_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada.item.taregnr",
+        "path": "ti-tv-1-response.response.tvJada.item.taregnr",
+        "short": "taregnr",
+        "definition": "Wire element taregnr (string) of ti_tv1ResponseType.tv_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada.item.tanimi",
+        "path": "ti-tv-1-response.response.tvJada.item.tanimi",
+        "short": "tanimi",
+        "definition": "Wire element tanimi (string) of ti_tv1ResponseType.tv_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada.item.tiNr",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ti_nr"
+          }
+        ],
+        "path": "ti-tv-1-response.response.tvJada.item.tiNr",
+        "short": "ti_nr",
+        "definition": "Wire element ti_nr (string) of ti_tv1ResponseType.tv_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada.item.pohjusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pohjus_kood"
+          }
+        ],
+        "path": "ti-tv-1-response.response.tvJada.item.pohjusKood",
+        "short": "pohjus_kood",
+        "definition": "Wire element pohjus_kood (string) of ti_tv1ResponseType.tv_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-response.response.tvJada.item.kuupaev",
+        "path": "ti-tv-1-response.response.tvJada.item.kuupaev",
+        "short": "kuupaev",
+        "definition": "Wire element kuupaev (date) of ti_tv1ResponseType.tv_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

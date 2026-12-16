@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<erkkaardi_taotlus2Response xmlns="http://kirst.x-road.eu">
+  <request/>
+  <response>
+    <isikud>
+      <item>
+        <isik>
+          <isikukood>38001010000</isikukood>
+          <perenimi>Tamm</perenimi>
+          <eesnimi>Jaan</eesnimi>
+        </isik>
+        <onPikkKindlustatus>2020-01-01</onPikkKindlustatus>
+        <onLyhikeKindlustatus>K</onLyhikeKindlustatus>
+        <onELKindlustatus>true</onELKindlustatus>
+        <kaart>
+          <number>EE0123456789</number>
+          <kehtivAlates>2023-05-01</kehtivAlates>
+          <kehtivKuni>2028-04-30</kehtivKuni>
+          <staatus>E0018</staatus>
+          <kuhuSaadetud>kiri</kuhuSaadetud>
+          <kuhuAadress>
+            <riik>EST</riik>
+            <ehak>0784</ehak>
+            <tanav>Pärnu mnt</tanav>
+            <maja>10</maja>
+            <korter>5</korter>
+            <indeks>10141</indeks>
+          </kuhuAadress>
+          <saatmiseAeg>2023-04-20</saatmiseAeg>
+        </kaart>
+        <kaart>
+          <number>EE0111111111</number>
+          <kehtivAlates>2018-03-01</kehtivAlates>
+          <kehtivKuni>2023-02-28</kehtivKuni>
+          <staatus>E0017</staatus>
+          <kuhuSaadetud>byroo</kuhuSaadetud>
+          <kuhuAadress>
+            <riik>EST</riik>
+            <indeks>10141</indeks>
+          </kuhuAadress>
+          <saatmiseAeg>2018-02-15</saatmiseAeg>
+        </kaart>
+      </item>
+    </isikud>
+    <tohibTeiseleTaotleda>2026-01-01</tohibTeiseleTaotleda>
+    <teade>ERK kaardid leitud</teade>
+  </response>
+</erkkaardi_taotlus2Response>

@@ -1,0 +1,173 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-loetelu-arst-2-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tvl_loetelu_arst2Response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-arst-2-response",
+  "version": "0.1.0",
+  "name": "TvlLoeteluArst2Response",
+  "title": "TvlLoeteluArst2Response (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the tvl_loetelu_arst2Response message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-arst-2-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-loetelu-arst-2-response",
+        "path": "tvl-loetelu-arst-2-response",
+        "short": "TvlLoeteluArst2Response (X-Road wire message)",
+        "definition": "Wire shape of the tvl_loetelu_arst2Response message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-loetelu-arst-2-response.request",
+        "path": "tvl-loetelu-arst-2-response.request",
+        "short": "request",
+        "definition": "Wire element request (tvl_loetelu_arst2RequestType) of tvl_loetelu_arst2Response. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-arst-2-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "tvl-loetelu-arst-2-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (eeIsikukoodType) of tvl_loetelu_arst2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 13,
+        "constraint": [
+          {
+            "key": "ee-isikukood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([eE]{2})?\\d{11}",
+            "expression": "$this.matches('^([eE]{2})?\\\\d{11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-arst-2-response"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-arst-2-response.request.tvlLiik",
+        "path": "tvl-loetelu-arst-2-response.request.tvlLiik",
+        "short": "tvlLiik",
+        "definition": "Wire element tvlLiik (tvlLiikType) of tvl_loetelu_arst2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-liik"
+        }
+      },
+      {
+        "id": "tvl-loetelu-arst-2-response.request.alates",
+        "path": "tvl-loetelu-arst-2-response.request.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of tvl_loetelu_arst2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-arst-2-response.request.kuni",
+        "path": "tvl-loetelu-arst-2-response.request.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of tvl_loetelu_arst2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-arst-2-response.request.tvlId",
+        "path": "tvl-loetelu-arst-2-response.request.tvlId",
+        "short": "tvlId",
+        "definition": "Wire element tvlId (string) of tvl_loetelu_arst2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-arst-2-response.response",
+        "path": "tvl-loetelu-arst-2-response.response",
+        "short": "response",
+        "definition": "Wire element response (tvl_loetelu_arst2ResponseType) of tvl_loetelu_arst2Response. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-arst-2-response.response.tvlid",
+        "path": "tvl-loetelu-arst-2-response.response.tvlid",
+        "short": "tvlid",
+        "definition": "Wire element tvlid (tvlLoeteluArst2Type) of tvl_loetelu_arst2ResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-arst-2"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "paa-info-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "paa_infoResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "personal-advisor"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-info-response",
+  "version": "0.1.0",
+  "name": "PaaInfoResponse",
+  "title": "PaaInfoResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the paa_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-info-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "paa-info-response",
+        "path": "paa-info-response",
+        "short": "PaaInfoResponse (X-Road wire message)",
+        "definition": "Wire shape of the paa_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "paa-info-response.request",
+        "path": "paa-info-response.request",
+        "short": "request",
+        "definition": "Wire element request (paa_infoRequestType) of paa_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.request.aasta",
+        "path": "paa-info-response.request.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (integer) of paa_infoRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.request.ttoKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_kood"
+          }
+        ],
+        "path": "paa-info-response.request.ttoKood",
+        "short": "tto_kood",
+        "definition": "Wire element tto_kood (string) of paa_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response",
+        "path": "paa-info-response.response",
+        "short": "response",
+        "definition": "Wire element response (paa_infoResponseType) of paa_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.tto",
+        "path": "paa-info-response.response.tto",
+        "short": "tto",
+        "definition": "Wire element tto (untyped) of paa_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.tto.kood",
+        "path": "paa-info-response.response.tto.kood",
+        "short": "kood",
+        "definition": "Wire element kood (string) of paa_infoResponseType.tto. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.tto.nimi",
+        "path": "paa-info-response.response.tto.nimi",
+        "short": "nimi",
+        "definition": "Wire element nimi (string) of paa_infoResponseType.tto. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine",
+        "path": "paa-info-response.response.yldine",
+        "short": "yldine",
+        "definition": "Wire element yldine (untyped) of paa_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.aasta",
+        "path": "paa-info-response.response.yldine.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (integer) of paa_infoResponseType.yldine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.staatus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/kirst/ValueSet/paa-staatus"
+          }
+        ],
+        "path": "paa-info-response.response.yldine.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (paa_staatusType) of paa_infoResponseType.yldine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "paa-staatus-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 10, 20, 40, 50",
+            "expression": "$this in (10 | 20 | 40 | 50)",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-info-response"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.taitmine",
+        "path": "paa-info-response.response.yldine.taitmine",
+        "short": "taitmine",
+        "definition": "Wire element taitmine (untyped) of paa_infoResponseType.yldine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.taitmine.alates",
+        "path": "paa-info-response.response.yldine.taitmine.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of paa_infoResponseType.yldine.taitmine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.taitmine.kuni",
+        "path": "paa-info-response.response.yldine.taitmine.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of paa_infoResponseType.yldine.taitmine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.audit",
+        "path": "paa-info-response.response.yldine.audit",
+        "short": "audit",
+        "definition": "Wire element audit (untyped) of paa_infoResponseType.yldine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.audit.alates",
+        "path": "paa-info-response.response.yldine.audit.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of paa_infoResponseType.yldine.audit. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.audit.kuni",
+        "path": "paa-info-response.response.yldine.audit.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of paa_infoResponseType.yldine.audit. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.audit.audiitorid",
+        "path": "paa-info-response.response.yldine.audit.audiitorid",
+        "short": "audiitorid",
+        "definition": "Wire element audiitorid (untyped) of paa_infoResponseType.yldine.audit. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.audit.audiitorid.item",
+        "path": "paa-info-response.response.yldine.audit.audiitorid.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of paa_infoResponseType.yldine.audit.audiitorid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.audit.audiitorid.item.roll",
+        "path": "paa-info-response.response.yldine.audit.audiitorid.item.roll",
+        "short": "roll",
+        "definition": "Wire element roll (untyped) of paa_infoResponseType.yldine.audit.audiitorid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/paa-info-response-response-yldine-audit-audiitorid-item-roll"
+        }
+      },
+      {
+        "id": "paa-info-response.response.yldine.audit.audiitorid.item.nimi",
+        "path": "paa-info-response.response.yldine.audit.audiitorid.item.nimi",
+        "short": "nimi",
+        "definition": "Wire element nimi (string) of paa_infoResponseType.yldine.audit.audiitorid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.audit.audiitorid.item.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "paa-info-response.response.yldine.audit.audiitorid.item.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of paa_infoResponseType.yldine.audit.audiitorid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.yldine.audit.auditKuupaev",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "audit_kuupaev"
+          }
+        ],
+        "path": "paa-info-response.response.yldine.audit.auditKuupaev",
+        "short": "audit_kuupaev",
+        "definition": "Wire element audit_kuupaev (date) of paa_infoResponseType.yldine.audit. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.kysimused",
+        "path": "paa-info-response.response.kysimused",
+        "short": "kysimused",
+        "definition": "Wire element kysimused (untyped) of paa_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.kysimused.item",
+        "path": "paa-info-response.response.kysimused.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of paa_infoResponseType.kysimused. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.kysimused.item.jrk",
+        "path": "paa-info-response.response.kysimused.item.jrk",
+        "short": "jrk",
+        "definition": "Wire element jrk (integer) of paa_infoResponseType.kysimused.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.kysimused.item.tekst",
+        "path": "paa-info-response.response.kysimused.item.tekst",
+        "short": "tekst",
+        "definition": "Wire element tekst (string) of paa_infoResponseType.kysimused.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.kysimused.item.selgitus",
+        "path": "paa-info-response.response.kysimused.item.selgitus",
+        "short": "selgitus",
+        "definition": "Wire element selgitus (string) of paa_infoResponseType.kysimused.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.kysimused.item.liik",
+        "path": "paa-info-response.response.kysimused.item.liik",
+        "short": "liik",
+        "definition": "Wire element liik (untyped) of paa_infoResponseType.kysimused.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/paa-info-response-response-kysimused-item-liik"
+        }
+      },
+      {
+        "id": "paa-info-response.response.kysimused.item.punktideArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "punktide_arv"
+          }
+        ],
+        "path": "paa-info-response.response.kysimused.item.punktideArv",
+        "short": "punktide_arv",
+        "definition": "Wire element punktide_arv (integer) of paa_infoResponseType.kysimused.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.kysimused.item.paVastus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pa_vastus"
+          }
+        ],
+        "path": "paa-info-response.response.kysimused.item.paVastus",
+        "short": "pa_vastus",
+        "definition": "Wire element pa_vastus (paa_vastusType) of paa_infoResponseType.kysimused.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/paa-vastus"
+        }
+      },
+      {
+        "id": "paa-info-response.response.kysimused.item.auditVastus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "audit_vastus"
+          }
+        ],
+        "path": "paa-info-response.response.kysimused.item.auditVastus",
+        "short": "audit_vastus",
+        "definition": "Wire element audit_vastus (paa_vastusType) of paa_infoResponseType.kysimused.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/paa-vastus"
+        }
+      },
+      {
+        "id": "paa-info-response.response.kysimused.item.auditKomment",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "audit_komment"
+          }
+        ],
+        "path": "paa-info-response.response.kysimused.item.auditKomment",
+        "short": "audit_komment",
+        "definition": "Wire element audit_komment (string) of paa_infoResponseType.kysimused.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.tulemused",
+        "path": "paa-info-response.response.tulemused",
+        "short": "tulemused",
+        "definition": "Wire element tulemused (untyped) of paa_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.tulemused.taitmine",
+        "path": "paa-info-response.response.tulemused.taitmine",
+        "short": "taitmine",
+        "definition": "Wire element taitmine (paa_tulemusType) of paa_infoResponseType.tulemused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-tulemus"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.tulemused.audit",
+        "path": "paa-info-response.response.tulemused.audit",
+        "short": "audit",
+        "definition": "Wire element audit (paa_tulemusType) of paa_infoResponseType.tulemused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-tulemus"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.logi",
+        "path": "paa-info-response.response.logi",
+        "short": "logi",
+        "definition": "Wire element logi (untyped) of paa_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.logi.taitmine",
+        "path": "paa-info-response.response.logi.taitmine",
+        "short": "taitmine",
+        "definition": "Wire element taitmine (paa_logiType) of paa_infoResponseType.logi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-logi"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.logi.audit",
+        "path": "paa-info-response.response.logi.audit",
+        "short": "audit",
+        "definition": "Wire element audit (paa_logiType) of paa_infoResponseType.logi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-logi"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-response.response.teated",
+        "path": "paa-info-response.response.teated",
+        "short": "teated",
+        "definition": "Wire element teated (veadLoeteluType) of paa_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "raviteenuste-loetelu-ppa-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "raviteenuste_loetelu_ppaResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/raviteenuste-loetelu-ppa-response",
+  "version": "0.1.0",
+  "name": "RaviteenusteLoeteluPpaResponse",
+  "title": "RaviteenusteLoeteluPpaResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the raviteenuste_loetelu_ppaResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/raviteenuste-loetelu-ppa-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "raviteenuste-loetelu-ppa-response",
+        "path": "raviteenuste-loetelu-ppa-response",
+        "short": "RaviteenusteLoeteluPpaResponse (X-Road wire message)",
+        "definition": "Wire shape of the raviteenuste_loetelu_ppaResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.request",
+        "path": "raviteenuste-loetelu-ppa-response.request",
+        "short": "request",
+        "definition": "Wire element request (raviteenuste_loetelu_ppaRequestType) of raviteenuste_loetelu_ppaResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of raviteenuste_loetelu_ppaRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.request.raviteenuseAlguskuupaevAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "raviteenuse_alguskuupaev_alates"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-response.request.raviteenuseAlguskuupaevAlates",
+        "short": "raviteenuse_alguskuupaev_alates",
+        "definition": "Wire element raviteenuse_alguskuupaev_alates (date) of raviteenuste_loetelu_ppaRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.request.raviteenuseAlguskuupaevKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "raviteenuse_alguskuupaev_kuni"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-response.request.raviteenuseAlguskuupaevKuni",
+        "short": "raviteenuse_alguskuupaev_kuni",
+        "definition": "Wire element raviteenuse_alguskuupaev_kuni (date) of raviteenuste_loetelu_ppaRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response",
+        "path": "raviteenuste-loetelu-ppa-response.response",
+        "short": "response",
+        "definition": "Wire element response (raviteenuste_loetelu_ppaResponseType) of raviteenuste_loetelu_ppaResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response.raviJada",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravi_jada"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-response.response.raviJada",
+        "short": "ravi_jada",
+        "definition": "Wire element ravi_jada (untyped) of raviteenuste_loetelu_ppaResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response.raviJada.item",
+        "path": "raviteenuste-loetelu-ppa-response.response.raviJada.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of raviteenuste_loetelu_ppaResponseType.ravi_jada. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response.raviJada.item.arstiNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arsti_nimi"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-response.response.raviJada.item.arstiNimi",
+        "short": "arsti_nimi",
+        "definition": "Wire element arsti_nimi (string) of raviteenuste_loetelu_ppaResponseType.ravi_jada.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response.raviJada.item.arstiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arsti_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-response.response.raviJada.item.arstiKood",
+        "short": "arsti_kood",
+        "definition": "Wire element arsti_kood (arstiKoodType) of raviteenuste_loetelu_ppaResponseType.ravi_jada.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNnMmTtGgHh]\\d{5})",
+            "expression": "$this.matches('^([DdNnMmTtGgHh]\\\\d{5})$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/raviteenuste-loetelu-ppa-response"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response.raviJada.item.kuupaev",
+        "path": "raviteenuste-loetelu-ppa-response.response.raviJada.item.kuupaev",
+        "short": "kuupaev",
+        "definition": "Wire element kuupaev (date) of raviteenuste_loetelu_ppaResponseType.ravi_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response.raviJada.item.kuupaevLopp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kuupaev_lopp"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-response.response.raviJada.item.kuupaevLopp",
+        "short": "kuupaev_lopp",
+        "definition": "Wire element kuupaev_lopp (date) of raviteenuste_loetelu_ppaResponseType.ravi_jada.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response.raviJada.item.raKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ra_kood"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-response.response.raviJada.item.raKood",
+        "short": "ra_kood",
+        "definition": "Wire element ra_kood (string) of raviteenuste_loetelu_ppaResponseType.ravi_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response.raviJada.item.raNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ra_nimi"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-response.response.raviJada.item.raNimi",
+        "short": "ra_nimi",
+        "definition": "Wire element ra_nimi (string) of raviteenuste_loetelu_ppaResponseType.ravi_jada.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response.raviJada.item.diagnoos",
+        "path": "raviteenuste-loetelu-ppa-response.response.raviJada.item.diagnoos",
+        "short": "diagnoos",
+        "definition": "Wire element diagnoos (string) of raviteenuste_loetelu_ppaResponseType.ravi_jada.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-response.response.vead",
+        "path": "raviteenuste-loetelu-ppa-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of raviteenuste_loetelu_ppaResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+StructureDefinition-incapacity-cancellation-request.json
+StructureDefinition-incapacity-closing-request.json
+StructureDefinition-incapacity-external-certificate.json
+StructureDefinition-incapacity-fetch-list-request.json
+StructureDefinition-incapacity-modification-request.json
+StructureDefinition-incapacity-registration-request.json
+StructureDefinition-incapacity-registry-outcome.json
+StructureDefinition-incapacity-registry-status.json
+StructureDefinition-incapacity-sync-request.json

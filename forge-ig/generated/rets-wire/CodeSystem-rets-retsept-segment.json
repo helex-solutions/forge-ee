@@ -1,0 +1,65 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsRetseptSegmentCs",
+  "id": "rets-retsept-segment",
+  "title": "Retsepti andmesegment",
+  "description": "Codes retseptSegmentType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-retsept-segment",
+  "concept": [
+    {
+      "code": "YLD",
+      "display": "Retsepti üldandmed"
+    },
+    {
+      "code": "PATS",
+      "display": "Patsiendi andmed"
+    },
+    {
+      "code": "TTO",
+      "display": "TTO andmed"
+    },
+    {
+      "code": "APT",
+      "display": "Apteegi andmed"
+    },
+    {
+      "code": "MRAVIM",
+      "display": "Määratud ravimi andmed"
+    },
+    {
+      "code": "RVK",
+      "display": "Ravikuuri kestus"
+    },
+    {
+      "code": "ANN",
+      "display": "Annustamise andmed"
+    },
+    {
+      "code": "MSK",
+      "display": "Med.seadme kaardi andmed"
+    },
+    {
+      "code": "VRAVIM",
+      "display": "Väljastatud ravimi andmed"
+    },
+    {
+      "code": "TXT",
+      "display": "Tekstilised lisaandmed"
+    },
+    {
+      "code": "HINNAD",
+      "display": "Hinnad ja soodustused"
+    },
+    {
+      "code": "META",
+      "display": "Retsepti tehnilised lisaandmed"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 12
+}

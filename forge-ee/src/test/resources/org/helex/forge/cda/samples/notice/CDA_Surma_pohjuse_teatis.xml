@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--<?xml-stylesheet type="text/xsl" href="../Schema/xsl/surmateatis.xsl"?>-->
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.0/XSL/surmateatis.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Standard: Surma põhjuse teatis -->
+	<!-- MALL: Surma dokumendi (CDA) metaandmed [1] -->
+	<!-- MALL: Tehniline dokumendi tüüp (konstant) [1] -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- MALL: Standardi versiooni number. Surma põhjuse teatis, versioon nr 1 [1] -->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.303.1"/>
+	<!-- MALL: Dokumendi number [1] -->
+	<!-- TIS-i edastatava dokumendi number, täidetakse TTO infosüsteemi poolt automaatselt -->
+	<id root="DokumendiNumberOID" extension="022"/>
+	<!-- MALL: Dokumendi tüüp [1] , Surma põhjuse teatise dokumendi tüübi koodiks on "90"-->
+	<code code="90" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.8" codeSystemName="Dokumendi tüüp" displayName="Surma põhjuse teatis"/>
+	<!-- MALL: Pealkiri [1] -->
+	<title>Surma põhjuse teatis</title>
+	<!-- MALL: Koostamise aeg formaadis AAAAKKPPTTMMSS [1] -->
+	<effectiveTime value="20160423142733"/>
+	<!-- MALL: Konfidentsiaalsus [1]. Surma põhjuse teatisel puudub vajadus määrata konfidentsiaalsust. Lisatud andmekoosseisu, kuna konfidentsiaalsus on CDA dokumendis kohustuslik.-->
+	<confidentialityCode nullFlavor="NI"/>
+	<!-- MALL: Keel [1] -->
+	<languageCode code="EST"/>
+	<!-- MALL: Versiooni number [1] -->
+	<versionNumber value="1"/>
+	<!-- MALL: Surnu [1] -->
+	<recordTarget typeCode="RCT">
+		<!--isiku roll dokumendis (tehniline) [1], alati "PAT" -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- surnu kood ja OID [1] -->
+			<!-- Surnu Eesti isikukood OID-ga 1.3.6.1.4.1.28284.6.2.2.1 või välisriigi isiku kood (riikide lõikes) OID algusega 1.3.6.1.4.1.28284.6.2.2.16 või tundmatu kood OID algusega 1.3.6.1.4.1.28284.6.2.4.7 -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="32905059995"/>
+			<!-- ees- ja perekonnanimi [0..1] -->
+			<!-- Kui isik on tuvastatud ja isikut tõendav dokument olemas, siis nimi kohustuslik. Pole kohustuslik vastsündinute puhul, kellel pole veel registreeritud nime. -->
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Victor</given>
+					<family>Vicatimees</family>
+				</name>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- MALL: Tervishoiutöötaja_autor [1] -->
+	<author typeCode="AUT">
+		<!-- dokumendi loomise kuupäev ja kellaaeg [1]-->
+		<time value="20160423142733"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- tervishoiutöötaja kood [1] -->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+			<!--MALL: Eriala [1]-->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!--eriala kood ja nimetus [1]-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E280" assigningAuthorityName="patoloogia"/>
+			</ext:asLicencedEntity>
+			<!-- tervishoiutöötaja tüüp (tehniline kood) [1]-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!-- kontaktandmed [1] -->
+			<!-- vajalik, et surma põhjuste register saaks vajadusel tervishoiutöötajaga ühendust võtta ja vajadusel andmeid täpsustada -->
+			<telecom value="tel:+3725000007"/>
+			<!--ees- ja perekonnanimi [1] -->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Laine</given>
+					<family>Mere</family>
+				</name>
+			</assignedPerson>
+			<!-- MALL: Tervishoiuasutus_autor [1] -->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!-- asutuse kood  [1] -->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- asutuse nimi ehk dokumendi koostaja TTO juriidilise isiku nimetus [1] -->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<!-- asutuse aadress või konkreetse korpuse (praksise) tegevuskoha aadress [1] -->
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harju maakond</county>
+					<city>Tallinn</city>
+					<streetName>J. Sütiste tee</streetName>
+					<houseNumber>19</houseNumber>
+					<postalCode>13419</postalCode>
+					<unitID>0784</unitID>
+					<unitType>EHAK</unitType>
+					<unitID>2123615</unitID>
+					<unitType>ADR-ID</unitType>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!--MALL: Vastutaja [1]-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse (TTO) registrikood  [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- vastutaja asutuse nimetus  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- SISUOSA ALGUS -->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!-- MALL: Surma sektsioon [1] -->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!--sektsiooni kood (tehniline) "DEATH" [1]-->
+					<code code="DEATH" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.10" codeSystemName="Sektsiooni kood" displayName="Surm"/>
+					<!-- sektsiooni pealkiri [1] -->
+					<title>Surm</title>
+					<!-- sektsiooni tekstiline kirjeldus [1]-->
+					<text>
+						<paragraph>
+							<content>
+							Surmaaeg: 23.04.2016 12:27
+							Mass surma põhjuse tuvastamisel: 3450 g
+							Surma põhjus: surma tinginud asjaolu: Haigus, sõjategevus ; Surma põhjuse määramise alus: Lahang ; Surma põhjuse määraja: eriarst
+							Vahetu surmapõhjus: Äge maksapuudulikkus; haiguse eeldatav kestus: 01.04.2016 - 23.04.2016
+							Varasem surmapõhjus: Sekundaarne pahaloomuline maksakasvaja; haiguse eeldatav kestus: 02.2016 - 04.2016
+							Surma algpõhjus: Rinna keskosa pahaloomuline kasvaja; haiguse eeldatav kestus: 09.2015 - 04.2015
+							Välispõhjus: W00.03 - Jääga seotud kukkumine samal tasapinnal kodus tasustamata tööd tehes, libises jääl oma koduõuel kuuri puid tooma minnes
+							Välispõhjusest tingitud surma täpsustavad asjaolud: aeg: 20.04.2016 ; asjaolud: enne kukkumist toimus kaklus vennaga, mõlemad olid narkojoobes ; koht: kodu
+							Muud surma soodustanud olulised seisundid: 
+							1) Insuliinisõltuv suhkrutõbi; haiguse eeldatav kestus: 2005 - 2016
+						</content>
+						</paragraph>
+					</text>
+					<!--MALL: Surmaaeg [1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--surma kuupäeva või surnult leidmise mõiste (tehniline) [1]-->
+							<!--SNOMED kasutamisel surma kuupäeva märkimiseks: 399753006 - "Surma kuupäev" 
+								SNOMED kasutamisel surnult leidmise märkimiseks: 15355001 - "Leitud surnuna"-->
+							<code code="399753006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Surma kuupäev">
+								<!--surma kellaaja mõiste [0..1]. kasutatakse koos mõistega 399753006 "Surma kuupäev", kui on teada ka kellaaeg-->
+								<qualifier>
+									<value code="398299004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Surma kellaaeg"/>
+								</qualifier>
+							</code>
+							<!-- kellaaja täpsusega on kohustuslik perinataalsurmade (0-6 elupäeva) korral, teistel juhtudel märgitakse kellaaja täpsusega vaid juhtudel, kui kellaaeg on täpselt teada. -->
+							<!-- surmaaeg(AAAAKKPPHHMM) või (AAAAKKPP) [1] -->
+							<effectiveTime value="201604231227"/>
+						</observation>
+					</entry>
+					<!--MALL: Kehamass [0..1]-->
+					<!-- täidetakse kuni 1 kuu vanuse lapse surma korral lapse (loote) sünnimass, kui sünnimass ei ole teada siis täidetakse surma põhjuse tuvastamisel surnukeha massiga. Võrreldakse sünniregistris oleva kaaluga. -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--kehamassi mõiste (tehniline) : 27113001 - Body weight (observable entity) [1]-->
+							<code code="27113001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kehamass"/>
+							<!--kehamass surma põhjuse tuvastamisel, grammides [1] -->
+							<value xsi:type="PQ" value="3450" unit="g"/>
+						</observation>
+					</entry>
+					<!-- MALL: Surma põhjuse sektsioon [1] -->
+					<component typeCode="COMP">
+						<section classCode="DOCSECT" moodCode="EVN">
+							<code code="DEATH_CAUSE" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.10" codeSystemName="Sektsiooni kood" displayName="Surma põhjus"/>
+							<!--MALL: Surma põhjus [1]-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--surma põhjuse mõiste (tehniline) : "184305005" [1]-->
+									<code code="184305005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Surma põhjus"/>
+									<!-- surma tinginud asjaolu täpsustus [0..1] , täidetakse ja on kohustuslik, kui surma tinginud asjaoluks on valitud "muu"-->
+									<text>sõjategevus</text>
+									<!-- surma tinginud asjaolu kood ja nimetus (haigus, õnnetusjuhtum vm) [1] -->
+									<value code="01" codeSystem="1.3.6.1.4.1.28284.6.2.1.307.1" codeSystemName="Surma tinginud asjaolu" displayName="Haigus" xsi:type="CD"/>
+									<!-- surma põhjuse määramise alus (lahang, meditsiinidokument, laiba ülevaatus) [1] -->
+									<methodCode code="01" codeSystem="1.3.6.1.4.1.28284.6.2.1.308.1" codeSystemName="Surma põhjuse määramise alus" displayName="Lahang"/>
+									<!-- MALL: Surma põhjuse määraja [1] -->
+									<author>
+										<!--surma põhjuse määraja [1] (eriarst, perearst, patoloog, kohtuarst)-->
+										<functionCode code="01" codeSystem="1.3.6.1.4.1.28284.6.2.1.309.1" codeSystemName="Surma põhjuse määraja" displayName="eriarst"/>
+										<!--aeg, HL7 järgi kohustuslik, edastatakse nullFlavor = "NI" (no information) [1]-->
+										<time nullFlavor="NI"/>
+										<assignedAuthor>
+											<!--identifikaator, HL7 järgi kohustuslik, edastatakse nullFlavor = "NI" (no information) [1]-->
+											<id nullFlavor="NI"/>
+										</assignedAuthor>
+									</author>
+								</observation>
+							</entry>
+							<!-- MALL: Vahetu surmapõhjus [0..*]-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--observation liik (tehniline) : "DGN" [1]-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!--haiguse eeldatava kestuse algus ja lõpp. Märgitakse nii täpselt kui võimalik (aasta, kuu, kuupäeva täpsusega) [0..1]-->
+									<effectiveTime>
+										<low value="20160401"/>
+										<high value="20160423"/>
+									</effectiveTime>
+									<!-- diagnoosi kood, arsti sõnaline diagnoos [1]-->
+									<!--Kui diagnoosi kood on teada, siis :
+												diagnoosi kood ja nimetus RHK-10-st [0..1]
+											<value code="XXX" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Äge maksapuudulikkus" xsi:type="CD">
+												arsti sõnaline diagnoos [1]
+												<originalText>Äge maksapuudulikkus</originalText>
+											</value>-->
+									<!--Kui diagnoosi kood ei ole teada, siis:-->
+									<value xsi:type="CD">
+										<!--arsti sõnaline diagnoos [1]-->
+										<originalText>Äge maksapuudulikkus</originalText>
+									</value>
+									<!-- diagnoosi liik (tehniline) : "DEATH_DIR_CAUSE"  [1]-->
+									<interpretationCode code="DEATH_DIR_CAUSE" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.3" codeSystemName="Diagnoosi liik" displayName="Vahetu surmapõhjuse diagnoos"/>
+								</observation>
+							</entry>
+							<!-- MALL: Varasem surmapõhjus [0..*]-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- observation liik (tehniline) "DGN" [1]-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!--haiguse eeldatava kestuse algus ja lõpp. Märgitakse nii täpselt kui võimalik (aasta, kuu, kuupäeva täpsusega) [0..1]-->
+									<effectiveTime>
+										<low value="201602"/>
+										<high value="201604"/>
+									</effectiveTime>
+									<!-- diagnoosi kood, arsti sõnaline diagnoos [1]-->
+									<!--Kui diagnoosi kood on teada, siis :
+												diagnoosi kood ja nimetus RHK-10-st [0..1]
+											<value code="XXX" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Sekundaarne pahaloomuline maksakasvaja" xsi:type="CD">
+												arsti sõnaline diagnoos [1]
+												<originalText>Sekundaarne pahaloomuline maksakasvaja</originalText>
+											</value>-->
+									<!--Kui diagnoosi kood ei ole teada, siis:-->
+									<value xsi:type="CD">
+										<!--arsti sõnaline diagnoos [1]-->
+										<originalText>Sekundaarne pahaloomuline maksakasvaja</originalText>
+									</value>
+									<!-- diagnoosi liik (tehniline) : "DEATH_PREV_CAUSE"  [1]-->
+									<interpretationCode code="DEATH_PREV_CAUSE" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.3" codeSystemName="Diagnoosi liik" displayName="Varasema surmapõhjuse diganoos"/>
+								</observation>
+							</entry>
+							<!-- MALL: Surma algpõhjus [1]-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- observation liik (tehniline) "DGN" [1]-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!--haiguse eeldatava kestuse algus ja lõpp. Märgitakse nii täpselt kui võimalik (aasta, kuu, kuupäeva täpsusega) [0..1]-->
+									<effectiveTime>
+										<low value="201509"/>
+										<high value="201504"/>
+									</effectiveTime>
+									<!-- diagnoosi kood, arsti sõnaline diagnoos [1]-->
+									<!--Kui diagnoosi kood on teada, siis :
+												diagnoosi kood ja nimetus RHK-10-st [0..1]
+											<value code="XXX" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Rinna keskosa pahaloomuline kasvaja" xsi:type="CD">
+												arsti sõnaline diagnoos [1]
+												<originalText>Rinna keskosa pahaloomuline kasvaja</originalText>
+											</value>-->
+									<!--Kui diagnoosi kood ei ole teada, siis:-->
+									<value xsi:type="CD">
+										<!--arsti sõnaline diagnoos [1]-->
+										<originalText>Rinna keskosa pahaloomuline kasvaja</originalText>
+									</value>
+									<!-- diagnoosi liik (tehniline) : "DEATH_UNDERL_CAUSE"  [1]-->
+									<interpretationCode code="DEATH_UNDERL_CAUSE" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.3" codeSystemName="Diagnoosi liik" displayName="Surma algpõhjuse diagnoos"/>
+								</observation>
+							</entry>
+							<!-- MALL: Surma välispõhjus [0..*]-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- observation liik (tehniline) "DGN" [1]-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!--haiguse eeldatava kestuse algus ja lõpp. Märgitakse nii täpselt kui võimalik (aasta, kuu, kuupäeva täpsusega) [0..1]
+									<effectiveTime>
+										<low value="2016"/>
+										<high value="201705"/>
+									</effectiveTime>-->
+									<!-- diagnoosi kood ja arsti sõnaline diagnoos [1]
+									Kui diagnoosi kood puudub, siis on tühi value element ja selle all originalText
+									<value xsi:type="CD">
+										arsti sõnaline diagnoos [1]
+										<originalText>Libises jääl oma koduõuel kuuri puid tooma minnes</originalText>
+									</value>
+									-->
+									<!--Kui diagnoosi kood on teada, siis:
+									diagnoosi kood ja nimetus RHK-10-st [0..1]-->
+									<value code="W00.03" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Jääga seotud kukkumine samal tasapinnal kodus tasustamata tööd tehes" xsi:type="CD">
+										<!-- arsti sõnaline diagnoos [1]-->
+										<originalText>Libises jääl oma koduõuel kuuri puid tooma minnes</originalText>
+									</value>
+									<!-- diagnoosi liik (tehniline) : "OUTER"  [1]-->
+									<interpretationCode code="OUTER" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.3" codeSystemName="Diagnoosi liik" displayName="Välispõhjus"/>
+								</observation>
+							</entry>
+							<!-- MALL: Välispõhjusest tingitud surma täpsustavad asjaolud [0..1]-->
+							<entry typeCode="COMP">
+								<act classCode="ACT" moodCode="EVN">
+									<!--sündmuse tüüp (tehniline): "419620001" Death (event) [1]-->
+									<code code="419620001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Surmasündmus"/>
+									<!--asjaolud [0..1]-->
+									<text>enne kukkumist toimus kaklus vennaga, mõlemad olid narkojoobes</text>
+									<!--aeg [1]-->
+									<effectiveTime value="20160420"/>
+									<!-- MALL: Koha kirjeldus [0..1]-->
+									<participant typeCode="LOC">
+										<participantRole classCode="ROL">
+											<playingEntity>
+												<desc>kodu</desc>
+											</playingEntity>
+										</participantRole>
+									</participant>
+								</act>
+							</entry>
+							<!-- MALL: Muud surma soodustanud olulised seisundid [0..1] -->
+							<entry typeCode="COMP">
+								<organizer classCode="CLUSTER" moodCode="EVN">
+									<code code="DEATH_OTHER_COND" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.3" codeSystemName="Diagnoosi liik" displayName="Muude surma soodustanud oluliste seisundite diagnoos"/>
+									<!--staatus (tehniline) [1], alati "completed-->
+									<statusCode code="completed"/>
+									<!--MALL: Muu surma soodustanud oluline seisund järjekorranumbriga [1..*]-->
+									<component>
+										<!-- järjekorranumber [1] -->
+										<sequenceNumber value="1"/>
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- observation liik (tehniline) "DGN" [1]-->
+											<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+											<!--haiguse eeldatava kestuse algus ja lõpp. Märgitakse nii täpselt kui võimalik (aasta, kuu, kuupäeva täpsusega) [0..1]-->
+											<effectiveTime>
+												<low value="2005"/>
+												<high value="2016"/>
+											</effectiveTime>
+											<!-- diagnoosi kood, arsti sõnaline diagnoos [1]-->
+											<!--Kui diagnoosi kood on teada, siis :
+												diagnoosi kood ja nimetus RHK-10-st [0..1]
+											<value code="E10" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Insuliinisõltuv suhkrutõbi" xsi:type="CD">
+												arsti sõnaline diagnoos [1]
+												<originalText>Insuliinisõltuv suhkrutõbi</originalText>
+											</value>-->
+											<!--Kui diagnoosi kood ei ole teada, siis:-->
+											<value xsi:type="CD">
+												<!--arsti sõnaline diagnoos [1]-->
+												<originalText>Insuliinisõltuv suhkrutõbi</originalText>
+											</value>
+											<!-- diagnoosi liik (tehniline) : "DEATH_OTHER_COND"  [1]-->
+											<interpretationCode code="DEATH_OTHER_COND" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.3" codeSystemName="Diagnoosi liik" displayName="Muude surma soodustanud oluliste seisundite diagnoos"/>
+										</observation>
+									</component>
+								</organizer>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>

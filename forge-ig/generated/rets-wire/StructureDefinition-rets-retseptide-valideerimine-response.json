@@ -1,0 +1,250 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retseptide-valideerimine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retseptide_valideerimineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-lifecycle"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-valideerimine-response",
+  "version": "0.1.0",
+  "name": "RetsRetseptideValideerimineResponse",
+  "title": "Retsepti info kontrollimine enne loomist",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retsepti info kontrollimine enne loomist. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptide_valideerimineResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-valideerimine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retseptide-valideerimine-response",
+        "path": "rets-retseptide-valideerimine-response",
+        "short": "Retsepti info kontrollimine enne loomist",
+        "definition": "Retsepti info kontrollimine enne loomist. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptide_valideerimineResponse`."
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.paring",
+        "path": "rets-retseptide-valideerimine-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (retseptideValideerimineRequestType) of retseptide_valideerimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.paring.patsient",
+        "path": "rets-retseptide-valideerimine-response.paring.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (untyped) of retseptideValideerimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.paring.patsient.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retseptide-valideerimine-response.paring.patsient.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (isikukoodType) of retseptideValideerimineRequestType.patsient. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.paring.retseptid",
+        "path": "rets-retseptide-valideerimine-response.paring.retseptid",
+        "short": "retseptid",
+        "definition": "Wire element retseptid (untyped) of retseptideValideerimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.paring.retseptid.item",
+        "path": "rets-retseptide-valideerimine-response.paring.retseptid.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of retseptideValideerimineRequestType.retseptid. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.paring.retseptid.item.reaId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "rea_id"
+          }
+        ],
+        "path": "rets-retseptide-valideerimine-response.paring.retseptid.item.reaId",
+        "short": "rea_id",
+        "definition": "Wire element rea_id (string) of retseptideValideerimineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.paring.retseptid.item.retsept",
+        "path": "rets-retseptide-valideerimine-response.paring.retseptid.item.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (retseptiAndmed2Type) of retseptideValideerimineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-2"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.paring.retseptid.item.ravi",
+        "path": "rets-retseptide-valideerimine-response.paring.retseptid.item.ravi",
+        "short": "ravi",
+        "definition": "Wire element ravi (raviAndmed2Type) of retseptideValideerimineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravi-andmed-2"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.paring.retseptid.item.soodusmaar",
+        "path": "rets-retseptide-valideerimine-response.paring.retseptid.item.soodusmaar",
+        "short": "soodusmaar",
+        "definition": "Wire element soodusmaar (soodusmaarInfoType) of retseptideValideerimineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodusmaar-info"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.keha",
+        "path": "rets-retseptide-valideerimine-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptideValideerimineResponseType) of retseptide_valideerimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.keha.retseptid",
+        "path": "rets-retseptide-valideerimine-response.keha.retseptid",
+        "short": "retseptid",
+        "definition": "Wire element retseptid (untyped) of retseptideValideerimineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.keha.retseptid.item",
+        "path": "rets-retseptide-valideerimine-response.keha.retseptid.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of retseptideValideerimineResponseType.retseptid. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.keha.retseptid.item.reaId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "rea_id"
+          }
+        ],
+        "path": "rets-retseptide-valideerimine-response.keha.retseptid.item.reaId",
+        "short": "rea_id",
+        "definition": "Wire element rea_id (string) of retseptideValideerimineResponseType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-valideerimine-response.keha.retseptid.item.teated",
+        "path": "rets-retseptide-valideerimine-response.keha.retseptid.item.teated",
+        "short": "teated",
+        "definition": "Wire element teated (veadArrayType) of retseptideValideerimineResponseType.retseptid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

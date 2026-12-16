@@ -1,0 +1,83 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "isik-arst-aeg",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "gp-patient-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-arst-aeg",
+  "version": "0.1.0",
+  "name": "IsikArstAeg",
+  "title": "IsikArstAeg (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type isikArstAegType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-arst-aeg",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "isik-arst-aeg",
+        "path": "isik-arst-aeg",
+        "short": "IsikArstAeg (X-Road wire type)",
+        "definition": "Wire shape of the schema type isikArstAegType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "isik-arst-aeg.isik",
+        "path": "isik-arst-aeg.isik",
+        "short": "isik",
+        "definition": "Wire element isik (isikLihtType) of isikArstAegType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "isik-arst-aeg.arstikood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "isik-arst-aeg.arstikood",
+        "short": "arstikood",
+        "definition": "Wire element arstikood (arstiKoodType) of isikArstAegType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNnMmTtGgHh]\\d{5})",
+            "expression": "$this.matches('^([DdNnMmTtGgHh]\\\\d{5})$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-arst-aeg"
+          }
+        ]
+      }
+    ]
+  }
+}

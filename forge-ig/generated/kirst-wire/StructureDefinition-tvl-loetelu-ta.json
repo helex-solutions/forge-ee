@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-loetelu-ta",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-ta",
+  "version": "0.1.0",
+  "name": "TvlLoeteluTa",
+  "title": "TvlLoeteluTa (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlLoeteluTaType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-ta",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-loetelu-ta",
+        "path": "tvl-loetelu-ta",
+        "short": "TvlLoeteluTa (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlLoeteluTaType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-loetelu-ta.item",
+        "path": "tvl-loetelu-ta.item",
+        "short": "item",
+        "definition": "Wire element item (tvlTaType) of tvlLoeteluTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-ta"
+          }
+        ]
+      }
+    ]
+  }
+}

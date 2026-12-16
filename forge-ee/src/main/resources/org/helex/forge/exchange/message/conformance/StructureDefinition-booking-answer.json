@@ -1,0 +1,137 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "booking-answer",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/registration/booking-answer",
+  "version": "0.1.0",
+  "name": "BookingAnswer",
+  "title": "Booking answer (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The answer to a national booking, as flow hands it to the ledger. One entry of the request message of the event national-booking (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/registration/booking-answer",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "booking-answer",
+        "path": "booking-answer",
+        "short": "Booking answer (message model)",
+        "definition": "The answer to a national booking, as flow hands it to the ledger. One entry of the request message of the event national-booking (IXE.17 § The message)."
+      },
+      {
+        "id": "booking-answer.nationalBookingId",
+        "path": "booking-answer.nationalBookingId",
+        "short": "National booking",
+        "definition": "The national id of the booking answered.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "booking-answer.answers",
+        "path": "booking-answer.answers",
+        "short": "Answers",
+        "definition": "What the answer answers.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "booking-answer.appointmentId",
+        "path": "booking-answer.appointmentId",
+        "short": "Appointment",
+        "definition": "The local id of the appointment booked.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "booking-answer.slotId",
+        "path": "booking-answer.slotId",
+        "short": "Slot",
+        "definition": "The local id of the slot booked.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "booking-answer.status",
+        "path": "booking-answer.status",
+        "short": "Status",
+        "definition": "The status of the booking.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "booking-answer.reason",
+        "path": "booking-answer.reason",
+        "short": "Reason",
+        "definition": "Why the booking was rejected or cancelled.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "booking-answer.heldUntil",
+        "path": "booking-answer.heldUntil",
+        "short": "Held until",
+        "definition": "Until when the slot is held.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "booking-answer.text",
+        "path": "booking-answer.text",
+        "short": "Text",
+        "definition": "A message to the patient.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

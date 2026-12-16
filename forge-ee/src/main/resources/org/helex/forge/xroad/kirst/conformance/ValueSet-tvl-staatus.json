@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "TvlStaatusVs",
+  "id": "tvl-staatus",
+  "title": "tvlStaatusType (20 codes)",
+  "description": "Every code of tvlStaatusType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-staatus",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tvl-staatus"
+      }
+    ]
+  }
+}

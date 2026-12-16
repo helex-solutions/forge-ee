@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tto16kehtivusResponse xmlns="http://tam.x-road.eu/">
+    <kood>10121041</kood>
+    <nimi>AS Test Medical</nimi>
+    <telefon>+372 5000000</telefon>
+    <epost>info@test-medical.ee</epost>
+    <on_ariregistris_aktiivne>true</on_ariregistris_aktiivne>
+    <on_tto>true</on_tto>
+    <on_tto_eriarstiabi>true</on_tto_eriarstiabi>
+    <on_tto_oendusabi>false</on_tto_oendusabi>
+    <on_tto_kiirabi>false</on_tto_kiirabi>
+    <on_tto_ammaemandusabi>false</on_tto_ammaemandusabi>
+    <on_tto_yldarstiabi>true</on_tto_yldarstiabi>
+    <haigla_liik>kesk</haigla_liik>
+    <kohad>
+        <koht>
+            <adr_id>EE001</adr_id>
+            <tekst>Tartu, Riia 1</tekst>
+            <kood>P001</kood>
+        </koht>
+        <koht>
+            <adr_id>EE002</adr_id>
+            <tekst>Tallinn, Narva 5</tekst>
+            <kood>P002</kood>
+        </koht>
+    </kohad>
+</tto16kehtivusResponse>

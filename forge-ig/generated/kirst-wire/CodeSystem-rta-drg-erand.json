@@ -1,0 +1,45 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaDrgErandCs",
+  "id": "rta-drg-erand",
+  "title": "DRG erandid",
+  "description": "Codes rtaDRGErandType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-drg-erand",
+  "concept": [
+    {
+      "code": "HN",
+      "display": "DRG erand - hind"
+    },
+    {
+      "code": "JA",
+      "display": "DRG erand - järgarve"
+    },
+    {
+      "code": "KD",
+      "display": "DRG erand - DRG kood"
+    },
+    {
+      "code": "PD",
+      "display": "DRG erand - põhidiagnoos"
+    },
+    {
+      "code": "PE",
+      "display": "DRG erand - põhieriala"
+    },
+    {
+      "code": "SN",
+      "display": "DRG erand - suunamine"
+    },
+    {
+      "code": "TL",
+      "display": "DRG erand - TTL"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 7
+}

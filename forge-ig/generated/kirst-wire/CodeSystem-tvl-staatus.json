@@ -1,0 +1,97 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TvlStaatusCs",
+  "id": "tvl-staatus",
+  "title": "tvlStaatusType (20 codes)",
+  "description": "Codes tvlStaatusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tvl-staatus",
+  "concept": [
+    {
+      "code": "ava",
+      "display": "Avatud"
+    },
+    {
+      "code": "reg",
+      "display": "Registreeritud"
+    },
+    {
+      "code": "taps",
+      "display": "Täpsustamisel"
+    },
+    {
+      "code": "arv",
+      "display": "Arvutamine"
+    },
+    {
+      "code": "maks",
+      "display": "Maksmisele"
+    },
+    {
+      "code": "keel",
+      "display": "Keeldumine"
+    },
+    {
+      "code": "ok",
+      "display": "Makstud"
+    },
+    {
+      "code": "tyh2",
+      "display": "Tühistatud paranduslehega"
+    },
+    {
+      "code": "jama",
+      "display": "Tagasitulnud"
+    },
+    {
+      "code": "rega",
+      "display": "Registreeritud arsti poolt"
+    },
+    {
+      "code": "tyh1",
+      "display": "Tühistatud"
+    },
+    {
+      "code": "eima",
+      "display": "Ei kuulu maksmisele"
+    },
+    {
+      "code": "kont",
+      "display": "Kontrolli (osad end täpsust)"
+    },
+    {
+      "code": "kinn",
+      "display": "Kinnipidamine"
+    },
+    {
+      "code": "emta",
+      "display": "Registreeritud (maksuameti andmeteta)"
+    },
+    {
+      "code": "tooa",
+      "display": "Tööandja ootel"
+    },
+    {
+      "code": "muu",
+      "display": "Teadmata"
+    },
+    {
+      "code": "cz1",
+      "display": "Arsti poolt edastatud"
+    },
+    {
+      "code": "cz2",
+      "display": "Konto andmed puudulikud"
+    },
+    {
+      "code": "cz3",
+      "display": "Tervisekassa ei hüvita"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 20
+}

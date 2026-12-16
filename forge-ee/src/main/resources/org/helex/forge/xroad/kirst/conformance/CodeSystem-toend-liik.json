@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "ToendLiikCs",
+  "id": "toend-liik",
+  "title": "Tõendi liik",
+  "description": "Codes toendLiikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/toend-liik",
+  "concept": [
+    {
+      "code": "Z11",
+      "display": "Asendussertifikaat"
+    },
+    {
+      "code": "Z50",
+      "display": "Ravikindlustuse tõend"
+    },
+    {
+      "code": "Z71",
+      "display": "TVL tõend"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

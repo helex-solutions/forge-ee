@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "RetsMuutmisePohjusKoodVs",
+  "id": "rets-muutmise-pohjus-kood",
+  "title": "Muutmise põhjus",
+  "description": "Every code of muutmisePohjusKoodType.",
+  "url": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-muutmise-pohjus-kood",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-muutmise-pohjus-kood"
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "mp-ravim",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "chronic-care"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-ravim",
+  "version": "0.1.0",
+  "name": "MpRavim",
+  "title": "MpRavim (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type mp_ravimType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-ravim",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "mp-ravim",
+        "path": "mp-ravim",
+        "short": "MpRavim (X-Road wire type)",
+        "definition": "Wire shape of the schema type mp_ravimType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "mp-ravim.ATCKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ATC_kood"
+          }
+        ],
+        "path": "mp-ravim.ATCKood",
+        "short": "ATC_kood",
+        "definition": "Wire element ATC_kood (string) of mp_ravimType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-ravim.myykKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "myyk_kp"
+          }
+        ],
+        "path": "mp-ravim.myykKp",
+        "short": "myyk_kp",
+        "definition": "Wire element myyk_kp (date) of mp_ravimType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

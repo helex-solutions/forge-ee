@@ -1,0 +1,57 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "LepinguLiikCs",
+  "id": "lepingu-liik",
+  "title": "Lepingu liik",
+  "description": "Codes lepinguLiikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/lepingu-liik",
+  "concept": [
+    {
+      "code": "2",
+      "display": "Üldarstiabi"
+    },
+    {
+      "code": "3",
+      "display": "Eriarstiabi"
+    },
+    {
+      "code": "4",
+      "display": "Ennetus"
+    },
+    {
+      "code": "5",
+      "display": "Hambaravi"
+    },
+    {
+      "code": "6",
+      "display": "Õendusabi"
+    },
+    {
+      "code": "13",
+      "display": "Koolitervishoiu leping"
+    },
+    {
+      "code": "20",
+      "display": "Kiirabi leping"
+    },
+    {
+      "code": "21",
+      "display": "Õendus üldhooldusteenusel"
+    },
+    {
+      "code": "22",
+      "display": "Tervishoiuspetsialistide leping"
+    },
+    {
+      "code": "24",
+      "display": "Vanglameditsiin"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 10
+}

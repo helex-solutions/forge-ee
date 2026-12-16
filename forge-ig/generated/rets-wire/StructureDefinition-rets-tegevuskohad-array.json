@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-tegevuskohad-array",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tegevuskohad-array",
+  "version": "0.1.0",
+  "name": "RetsTegevuskohadArray",
+  "title": "RetsTegevuskohadArray (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tegevuskohadArrayType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tegevuskohad-array",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-tegevuskohad-array",
+        "path": "rets-tegevuskohad-array",
+        "short": "RetsTegevuskohadArray (X-Road wire type)",
+        "definition": "Wire shape of the schema type tegevuskohadArrayType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-tegevuskohad-array.item",
+        "path": "rets-tegevuskohad-array.item",
+        "short": "item",
+        "definition": "Wire element item (string) of tegevuskohadArrayType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

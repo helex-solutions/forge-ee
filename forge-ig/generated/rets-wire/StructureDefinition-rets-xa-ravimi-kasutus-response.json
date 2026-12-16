@@ -1,0 +1,256 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-xa-ravimi-kasutus-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "xa_ravimi_kasutusResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "statistics"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-ravimi-kasutus-response",
+  "version": "0.1.0",
+  "name": "RetsXaRavimiKasutusResponse",
+  "title": "Ravimi kasutus",
+  "status": "draft",
+  "experimental": false,
+  "description": "Ravimi kasutus. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_ravimi_kasutusResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-ravimi-kasutus-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-xa-ravimi-kasutus-response",
+        "path": "rets-xa-ravimi-kasutus-response",
+        "short": "Ravimi kasutus",
+        "definition": "Ravimi kasutus. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_ravimi_kasutusResponse`."
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.paring",
+        "path": "rets-xa-ravimi-kasutus-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (xaRavimiKasutusRequestType) of xa_ravimi_kasutusResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.paring.atcKoodid",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_koodid"
+          }
+        ],
+        "path": "rets-xa-ravimi-kasutus-response.paring.atcKoodid",
+        "short": "atc_koodid",
+        "definition": "Wire element atc_koodid (untyped) of xaRavimiKasutusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.paring.atcKoodid.atcKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_kood"
+          }
+        ],
+        "path": "rets-xa-ravimi-kasutus-response.paring.atcKoodid.atcKood",
+        "short": "atc_kood",
+        "definition": "Wire element atc_kood (xaATCKoodType) of xaRavimiKasutusRequestType.atc_koodid. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.paring.koostamiseAlgusKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koostamise_algus_kp"
+          }
+        ],
+        "path": "rets-xa-ravimi-kasutus-response.paring.koostamiseAlgusKp",
+        "short": "koostamise_algus_kp",
+        "definition": "Wire element koostamise_algus_kp (date) of xaRavimiKasutusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.paring.koostamiseLoppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koostamise_lopp_kp"
+          }
+        ],
+        "path": "rets-xa-ravimi-kasutus-response.paring.koostamiseLoppKp",
+        "short": "koostamise_lopp_kp",
+        "definition": "Wire element koostamise_lopp_kp (date) of xaRavimiKasutusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.paring.patsiendiVanusAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsiendi_vanus_alates"
+          }
+        ],
+        "path": "rets-xa-ravimi-kasutus-response.paring.patsiendiVanusAlates",
+        "short": "patsiendi_vanus_alates",
+        "definition": "Wire element patsiendi_vanus_alates (xaVanusType) of xaRavimiKasutusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.paring.patsiendiVanusKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsiendi_vanus_kuni"
+          }
+        ],
+        "path": "rets-xa-ravimi-kasutus-response.paring.patsiendiVanusKuni",
+        "short": "patsiendi_vanus_kuni",
+        "definition": "Wire element patsiendi_vanus_kuni (xaVanusType) of xaRavimiKasutusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.paring.staatused",
+        "path": "rets-xa-ravimi-kasutus-response.paring.staatused",
+        "short": "staatused",
+        "definition": "Wire element staatused (untyped) of xaRavimiKasutusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.paring.staatused.staatus",
+        "path": "rets-xa-ravimi-kasutus-response.paring.staatused.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (xaRetseptiStaatusType) of xaRavimiKasutusRequestType.staatused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.keha",
+        "path": "rets-xa-ravimi-kasutus-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (xaRavimiKasutusResponseType) of xa_ravimi_kasutusResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.keha.read",
+        "path": "rets-xa-ravimi-kasutus-response.keha.read",
+        "short": "read",
+        "definition": "Wire element read (untyped) of xaRavimiKasutusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.keha.read.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "rets-xa-ravimi-kasutus-response.keha.read.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of xaRavimiKasutusResponseType.read. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ravimi-kasutus-response.keha.vead",
+        "path": "rets-xa-ravimi-kasutus-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of xaRavimiKasutusResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

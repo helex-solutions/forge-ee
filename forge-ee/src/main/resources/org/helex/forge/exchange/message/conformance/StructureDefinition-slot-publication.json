@@ -1,0 +1,319 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "slot-publication",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/registration/slot-publication",
+  "version": "0.1.0",
+  "name": "SlotPublication",
+  "title": "Slot publication (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A schedule's slots published to or withdrawn from the national booking system, as flow hands it to the ledger. One entry of the request message of the event slot-publication (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/registration/slot-publication",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "slot-publication",
+        "path": "slot-publication",
+        "short": "Slot publication (message model)",
+        "definition": "A schedule's slots published to or withdrawn from the national booking system, as flow hands it to the ledger. One entry of the request message of the event slot-publication (IXE.17 § The message)."
+      },
+      {
+        "id": "slot-publication.scheduleId",
+        "path": "slot-publication.scheduleId",
+        "short": "Schedule",
+        "definition": "The local id of the Schedule.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.healthcareService",
+        "path": "slot-publication.healthcareService",
+        "short": "Healthcare service",
+        "definition": "The HealthcareService the schedule is for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.practitioner",
+        "path": "slot-publication.practitioner",
+        "short": "Practitioner",
+        "definition": "The practitioner the schedule is for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.location",
+        "path": "slot-publication.location",
+        "short": "Location",
+        "definition": "Where the appointments happen.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.slotType",
+        "path": "slot-publication.slotType",
+        "short": "Slot type",
+        "definition": "The type of the slots.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.nationalServiceCode",
+        "path": "slot-publication.nationalServiceCode",
+        "short": "National service",
+        "definition": "The national service code; absent on a withdraw.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.serviceDisplay",
+        "path": "slot-publication.serviceDisplay",
+        "short": "Service display",
+        "definition": "The national service display.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.specialtyCode",
+        "path": "slot-publication.specialtyCode",
+        "short": "Specialty",
+        "definition": "The national specialty code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.specialtyDisplay",
+        "path": "slot-publication.specialtyDisplay",
+        "short": "Specialty display",
+        "definition": "The national specialty display.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.referralRequired",
+        "path": "slot-publication.referralRequired",
+        "short": "Referral required",
+        "definition": "Whether a booking needs a referral; absent on a withdraw.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.payers",
+        "path": "slot-publication.payers",
+        "short": "Payers",
+        "definition": "Who pays for the appointments.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.paymentInstructions",
+        "path": "slot-publication.paymentInstructions",
+        "short": "Payment instructions",
+        "definition": "How the patient pays.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.publicComment",
+        "path": "slot-publication.publicComment",
+        "short": "Public comment",
+        "definition": "A comment shown to the public.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.window",
+        "path": "slot-publication.window",
+        "short": "Window",
+        "definition": "The time window the publication covers.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.window.start",
+        "path": "slot-publication.window.start",
+        "short": "Start",
+        "definition": "When the window starts.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.window.end",
+        "path": "slot-publication.window.end",
+        "short": "End",
+        "definition": "When the window ends.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.slots",
+        "path": "slot-publication.slots",
+        "short": "Slots",
+        "definition": "The slots published; empty on a withdraw.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.slots.slotId",
+        "path": "slot-publication.slots.slotId",
+        "short": "Slot",
+        "definition": "The local id of the slot.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.slots.start",
+        "path": "slot-publication.slots.start",
+        "short": "Start",
+        "definition": "When the slot starts.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.slots.end",
+        "path": "slot-publication.slots.end",
+        "short": "End",
+        "definition": "When the slot ends.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.slots.status",
+        "path": "slot-publication.slots.status",
+        "short": "Status",
+        "definition": "Whether the slot is free or busy.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "slot-publication.slots.visitType",
+        "path": "slot-publication.slots.visitType",
+        "short": "Visit type",
+        "definition": "The national visit type of the slot.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

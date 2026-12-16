@@ -1,0 +1,222 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-kondarve-koostamine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "koondarve_koostamine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "invoicing"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-kondarve-koostamine-request",
+  "version": "0.1.0",
+  "name": "RetsKondarveKoostamineRequest",
+  "title": "Koondarve koostamine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Koondarve koostamine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `koondarve_koostamine`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-kondarve-koostamine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-kondarve-koostamine-request",
+        "path": "rets-kondarve-koostamine-request",
+        "short": "Koondarve koostamine",
+        "definition": "Koondarve koostamine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `koondarve_koostamine`."
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha",
+        "path": "rets-kondarve-koostamine-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (kondarveKoostamineRequestType) of koondarve_koostamine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha.apteek",
+        "path": "rets-kondarve-koostamine-request.keha.apteek",
+        "short": "apteek",
+        "definition": "Wire element apteek (untyped) of kondarveKoostamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha.apteek.tegevuskohaKood",
+        "path": "rets-kondarve-koostamine-request.keha.apteek.tegevuskohaKood",
+        "short": "tegevuskohaKood",
+        "definition": "Wire element tegevuskohaKood (apteekTegevuskohaKoodType) of kondarveKoostamineRequestType.apteek. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha.retseptiLiik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "retsepti_liik"
+          }
+        ],
+        "path": "rets-kondarve-koostamine-request.keha.retseptiLiik",
+        "short": "retsepti_liik",
+        "definition": "Wire element retsepti_liik (retseptiTyypType) of kondarveKoostamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "meaningWhenMissing": "Absent means D (the schema default).",
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-retsepti-tyyp"
+        }
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha.koodarveTyyp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koodarve_tyyp"
+          }
+        ],
+        "path": "rets-kondarve-koostamine-request.keha.koodarveTyyp",
+        "short": "koodarve_tyyp",
+        "definition": "Wire element koodarve_tyyp (koondarveTyypType) of kondarveKoostamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-koondarve-tyyp"
+        }
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha.myydud",
+        "path": "rets-kondarve-koostamine-request.keha.myydud",
+        "short": "myydud",
+        "definition": "Wire element myydud (ajavahemikType) of kondarveKoostamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha.esitajaArveNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "esitaja_arve_number"
+          }
+        ],
+        "path": "rets-kondarve-koostamine-request.keha.esitajaArveNumber",
+        "short": "esitaja_arve_number",
+        "definition": "Wire element esitaja_arve_number (esitajaArveNumberType) of kondarveKoostamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha.kmknr",
+        "path": "rets-kondarve-koostamine-request.keha.kmknr",
+        "short": "kmknr",
+        "definition": "Wire element kmknr (kmknrType) of kondarveKoostamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha.arveldusarve",
+        "path": "rets-kondarve-koostamine-request.keha.arveldusarve",
+        "short": "arveldusarve",
+        "definition": "Wire element arveldusarve (arveldusarveType) of kondarveKoostamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha.aadress",
+        "path": "rets-kondarve-koostamine-request.keha.aadress",
+        "short": "aadress",
+        "definition": "Wire element aadress (aadressJurType) of kondarveKoostamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-aadress-jur"
+          }
+        ]
+      },
+      {
+        "id": "rets-kondarve-koostamine-request.keha.valistatudRetseptid",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "valistatud_retseptid"
+          }
+        ],
+        "path": "rets-kondarve-koostamine-request.keha.valistatudRetseptid",
+        "short": "valistatud_retseptid",
+        "definition": "Wire element valistatud_retseptid (retseptiNumberArrayType) of kondarveKoostamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-number-array"
+          }
+        ]
+      }
+    ]
+  }
+}

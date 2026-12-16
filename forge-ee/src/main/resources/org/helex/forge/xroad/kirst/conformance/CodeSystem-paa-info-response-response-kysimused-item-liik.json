@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "PaaInfoResponseResponseKysimusedItemLiikCs",
+  "id": "paa-info-response-response-kysimused-item-liik",
+  "title": "the inline list on PaaInfoResponse.response.kysimused.item.liik (3 codes)",
+  "description": "Codes the inline list on PaaInfoResponse.response.kysimused.item.liik restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/paa-info-response-response-kysimused-item-liik",
+  "concept": [
+    {
+      "code": "TAVA",
+      "display": "Küsimus, millele vastab perearst"
+    },
+    {
+      "code": "FIKS",
+      "display": "Eeltäidetud vastusega küsimus (arst ei saa muuta)"
+    },
+    {
+      "code": "LISA",
+      "display": "Lisakriteerium"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

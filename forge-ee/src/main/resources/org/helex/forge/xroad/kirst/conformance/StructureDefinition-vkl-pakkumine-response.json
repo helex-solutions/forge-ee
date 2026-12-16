@@ -1,0 +1,273 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "vkl-pakkumine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "vkl_pakkumineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "waiting-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-pakkumine-response",
+  "version": "0.1.0",
+  "name": "VklPakkumineResponse",
+  "title": "VklPakkumineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the vkl_pakkumineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-pakkumine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "vkl-pakkumine-response",
+        "path": "vkl-pakkumine-response",
+        "short": "VklPakkumineResponse (X-Road wire message)",
+        "definition": "Wire shape of the vkl_pakkumineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "vkl-pakkumine-response.request",
+        "path": "vkl-pakkumine-response.request",
+        "short": "request",
+        "definition": "Wire element request (vkl_pakkumineRequestType) of vkl_pakkumineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.request.omanik",
+        "path": "vkl-pakkumine-response.request.omanik",
+        "short": "omanik",
+        "definition": "Wire element omanik (isikLihtType) of vkl_pakkumineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response",
+        "path": "vkl-pakkumine-response.response",
+        "short": "response",
+        "definition": "Wire element response (vkl_pakkumineResponseType) of vkl_pakkumineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine",
+        "path": "vkl-pakkumine-response.response.pakkumine",
+        "short": "pakkumine",
+        "definition": "Wire element pakkumine (untyped) of vkl_pakkumineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.lepinguPeriood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lepingu_periood"
+          }
+        ],
+        "path": "vkl-pakkumine-response.response.pakkumine.lepinguPeriood",
+        "short": "lepingu_periood",
+        "definition": "Wire element lepingu_periood (untyped) of vkl_pakkumineResponseType.pakkumine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.lepinguPeriood.alates",
+        "path": "vkl-pakkumine-response.response.pakkumine.lepinguPeriood.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of vkl_pakkumineResponseType.pakkumine.lepingu_periood. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.lepinguPeriood.kuni",
+        "path": "vkl-pakkumine-response.response.pakkumine.lepinguPeriood.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of vkl_pakkumineResponseType.pakkumine.lepingu_periood. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.kindlustusePeriood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kindlustuse_periood"
+          }
+        ],
+        "path": "vkl-pakkumine-response.response.pakkumine.kindlustusePeriood",
+        "short": "kindlustuse_periood",
+        "definition": "Wire element kindlustuse_periood (untyped) of vkl_pakkumineResponseType.pakkumine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.kindlustusePeriood.alates",
+        "path": "vkl-pakkumine-response.response.pakkumine.kindlustusePeriood.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of vkl_pakkumineResponseType.pakkumine.kindlustuse_periood. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.kindlustusePeriood.kuni",
+        "path": "vkl-pakkumine-response.response.pakkumine.kindlustusePeriood.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of vkl_pakkumineResponseType.pakkumine.kindlustuse_periood. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.maksed",
+        "path": "vkl-pakkumine-response.response.pakkumine.maksed",
+        "short": "maksed",
+        "definition": "Wire element maksed (untyped) of vkl_pakkumineResponseType.pakkumine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.maksed.item",
+        "path": "vkl-pakkumine-response.response.pakkumine.maksed.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of vkl_pakkumineResponseType.pakkumine.maksed. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.maksed.item.makseperiood",
+        "path": "vkl-pakkumine-response.response.pakkumine.maksed.item.makseperiood",
+        "short": "makseperiood",
+        "definition": "Wire element makseperiood (vklMakseperioodType) of vkl_pakkumineResponseType.pakkumine.maksed.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/vkl-makseperiood"
+        }
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.maksed.item.maksumus",
+        "path": "vkl-pakkumine-response.response.pakkumine.maksed.item.maksumus",
+        "short": "maksumus",
+        "definition": "Wire element maksumus (decimal) of vkl_pakkumineResponseType.pakkumine.maksed.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-response.response.pakkumine.maksed.item.valuuta",
+        "path": "vkl-pakkumine-response.response.pakkumine.maksed.item.valuuta",
+        "short": "valuuta",
+        "definition": "Wire element valuuta (valuutaType) of vkl_pakkumineResponseType.pakkumine.maksed.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "vkl-pakkumine-response.response.teated",
+        "path": "vkl-pakkumine-response.response.teated",
+        "short": "teated",
+        "definition": "Wire element teated (veadLoeteluType) of vkl_pakkumineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsepti-andmed-array",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-array",
+  "version": "0.1.0",
+  "name": "RetsRetseptiAndmedArray",
+  "title": "RetsRetseptiAndmedArray (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type retseptiAndmedArrayType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-array",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsepti-andmed-array",
+        "path": "rets-retsepti-andmed-array",
+        "short": "RetsRetseptiAndmedArray (X-Road wire type)",
+        "definition": "Wire shape of the schema type retseptiAndmedArrayType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-retsepti-andmed-array.item",
+        "path": "rets-retsepti-andmed-array.item",
+        "short": "item",
+        "definition": "Wire element item (retseptiAndmedType) of retseptiAndmedArrayType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-type"
+          }
+        ]
+      }
+    ]
+  }
+}

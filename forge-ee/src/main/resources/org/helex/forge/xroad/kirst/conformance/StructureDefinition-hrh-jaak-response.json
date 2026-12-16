@@ -1,0 +1,190 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "hrh-jaak-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "hrh_jaakResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "dental"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/hrh-jaak-response",
+  "version": "0.1.0",
+  "name": "HrhJaakResponse",
+  "title": "HrhJaakResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the hrh_jaakResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/hrh-jaak-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "hrh-jaak-response",
+        "path": "hrh-jaak-response",
+        "short": "HrhJaakResponse (X-Road wire message)",
+        "definition": "Wire shape of the hrh_jaakResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "hrh-jaak-response.request",
+        "path": "hrh-jaak-response.request",
+        "short": "request",
+        "definition": "Wire element request (hrh_jaakRequestType) of hrh_jaakResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "hrh-jaak-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "hrh-jaak-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of hrh_jaakRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "hrh-jaak-response.response",
+        "path": "hrh-jaak-response.response",
+        "short": "response",
+        "definition": "Wire element response (hrh_jaakResponseType) of hrh_jaakResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "hrh-jaak-response.response.isik",
+        "path": "hrh-jaak-response.response.isik",
+        "short": "isik",
+        "definition": "Wire element isik (isikLihtType) of hrh_jaakResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "hrh-jaak-response.response.kindlustatus",
+        "path": "hrh-jaak-response.response.kindlustatus",
+        "short": "kindlustatus",
+        "definition": "Wire element kindlustatus (boolean) of hrh_jaakResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "hrh-jaak-response.response.hyvMaarKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "hyv_maar_kood"
+          }
+        ],
+        "path": "hrh-jaak-response.response.hyvMaarKood",
+        "short": "hyv_maar_kood",
+        "definition": "Wire element hyv_maar_kood (string) of hrh_jaakResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "hrh-jaak-response.response.jaakSumma",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "jaak_summa"
+          }
+        ],
+        "path": "hrh-jaak-response.response.jaakSumma",
+        "short": "jaak_summa",
+        "definition": "Wire element jaak_summa (decimal) of hrh_jaakResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "hrh-jaak-response.response.jaakSummaValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "jaak_summa_valuuta"
+          }
+        ],
+        "path": "hrh-jaak-response.response.jaakSummaValuuta",
+        "short": "jaak_summa_valuuta",
+        "definition": "Wire element jaak_summa_valuuta (valuutaType) of hrh_jaakResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "hrh-jaak-response.response.vead",
+        "path": "hrh-jaak-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of hrh_jaakResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

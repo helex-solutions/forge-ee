@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsMlStaatusKoodCs",
+  "id": "rets-ml-staatus-kood",
+  "title": "Retsepti müügiloa menetlemise staatus",
+  "description": "Codes mlStaatusKoodType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-ml-staatus-kood",
+  "concept": [
+    {
+      "code": "OP",
+      "display": "Müügiloa otsus positiivne"
+    },
+    {
+      "code": "ON",
+      "display": "Müügiloa otsus negatiivne"
+    },
+    {
+      "code": "OO",
+      "display": "Müügiloa otsuse ootel"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

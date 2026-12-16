@@ -1,0 +1,210 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-soodustuse-tapsustamine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "soodustuse_tapsustamineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reimbursement"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodustuse-tapsustamine-response",
+  "version": "0.1.0",
+  "name": "RetsSoodustuseTapsustamineResponse",
+  "title": "Soodustuse täpsustamine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Soodustuse täpsustamine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `soodustuse_tapsustamineResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodustuse-tapsustamine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-soodustuse-tapsustamine-response",
+        "path": "rets-soodustuse-tapsustamine-response",
+        "short": "Soodustuse täpsustamine",
+        "definition": "Soodustuse täpsustamine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `soodustuse_tapsustamineResponse`."
+      },
+      {
+        "id": "rets-soodustuse-tapsustamine-response.paring",
+        "path": "rets-soodustuse-tapsustamine-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (soodustuseTapsustamineRequestType) of soodustuse_tapsustamineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-tapsustamine-response.paring.apteek",
+        "path": "rets-soodustuse-tapsustamine-response.paring.apteek",
+        "short": "apteek",
+        "definition": "Wire element apteek (apteekDisplayType) of soodustuseTapsustamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-apteek-display"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-tapsustamine-response.paring.myygiKuupaev",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "myygi_kuupaev"
+          }
+        ],
+        "path": "rets-soodustuse-tapsustamine-response.paring.myygiKuupaev",
+        "short": "myygi_kuupaev",
+        "definition": "Wire element myygi_kuupaev (date) of soodustuseTapsustamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-tapsustamine-response.paring.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-soodustuse-tapsustamine-response.paring.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of soodustuseTapsustamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-soodustuse-tapsustamine-response.paring.preparaadid",
+        "path": "rets-soodustuse-tapsustamine-response.paring.preparaadid",
+        "short": "preparaadid",
+        "definition": "Wire element preparaadid (preparaatKoodArrayType) of soodustuseTapsustamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-preparaat-kood-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-tapsustamine-response.paring.patsientKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsient_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-soodustuse-tapsustamine-response.paring.patsientKood",
+        "short": "patsient_kood",
+        "definition": "Wire element patsient_kood (isikukoodType) of soodustuseTapsustamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-soodustuse-tapsustamine-response.paring.ostjaKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ostja_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-soodustuse-tapsustamine-response.paring.ostjaKood",
+        "short": "ostja_kood",
+        "definition": "Wire element ostja_kood (isikukoodType) of soodustuseTapsustamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-soodustuse-tapsustamine-response.keha",
+        "path": "rets-soodustuse-tapsustamine-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (soodustuseTapsustamineResponseType) of soodustuse_tapsustamineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-tapsustamine-response.keha.preparaadid",
+        "path": "rets-soodustuse-tapsustamine-response.keha.preparaadid",
+        "short": "preparaadid",
+        "definition": "Wire element preparaadid (preparaatSoodusArrayType) of soodustuseTapsustamineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-preparaat-soodus-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-tapsustamine-response.keha.vead",
+        "path": "rets-soodustuse-tapsustamine-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of soodustuseTapsustamineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

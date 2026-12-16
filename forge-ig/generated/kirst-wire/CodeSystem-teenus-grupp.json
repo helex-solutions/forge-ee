@@ -1,0 +1,109 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TeenusGruppCs",
+  "id": "teenus-grupp",
+  "title": "teenusGruppType (23 codes)",
+  "description": "Codes teenusGruppType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/teenus-grupp",
+  "concept": [
+    {
+      "code": "1000",
+      "display": "Ambulatoorsed vastuvõtud"
+    },
+    {
+      "code": "1200",
+      "display": "Koolitervishoid"
+    },
+    {
+      "code": "1300",
+      "display": "Vaktsiinid"
+    },
+    {
+      "code": "1400",
+      "display": "Transport"
+    },
+    {
+      "code": "1500",
+      "display": "Veri ja veretooted"
+    },
+    {
+      "code": "1700",
+      "display": "Ravimid"
+    },
+    {
+      "code": "1800",
+      "display": "Bioloogiline ravi"
+    },
+    {
+      "code": "2000",
+      "display": "Voodipäevad"
+    },
+    {
+      "code": "2200",
+      "display": "Operatsiooniaegsed lisavahendid"
+    },
+    {
+      "code": "2400",
+      "display": "Anesteesia"
+    },
+    {
+      "code": "3000",
+      "display": "Komplekshinnad"
+    },
+    {
+      "code": "4000",
+      "display": "Operatsioonid"
+    },
+    {
+      "code": "4100",
+      "display": "EA statistilised koodid"
+    },
+    {
+      "code": "5000",
+      "display": "Hambaravi"
+    },
+    {
+      "code": "5300",
+      "display": "Hambaproteesid"
+    },
+    {
+      "code": "5400",
+      "display": "Ortodontia"
+    },
+    {
+      "code": "5500",
+      "display": "Täidised hammaste plombeerimiseks"
+    },
+    {
+      "code": "6000",
+      "display": "Laboratoorsed uuringud"
+    },
+    {
+      "code": "7000",
+      "display": "Uuringud ja protseduurid"
+    },
+    {
+      "code": "8000",
+      "display": "Taastusravi"
+    },
+    {
+      "code": "9000",
+      "display": "Perearstiabi"
+    },
+    {
+      "code": "9900",
+      "display": "Isikustamata teenused"
+    },
+    {
+      "code": "TAI_TEEN",
+      "display": "TAI teenused"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 23
+}

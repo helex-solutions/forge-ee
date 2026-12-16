@@ -1,0 +1,150 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-koostaja-andmed",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-lifecycle"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed",
+  "version": "0.1.0",
+  "name": "RetsKoostajaAndmed",
+  "title": "RetsKoostajaAndmed (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type koostajaAndmed, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-koostaja-andmed",
+        "path": "rets-koostaja-andmed",
+        "short": "RetsKoostajaAndmed (X-Road wire type)",
+        "definition": "Wire shape of the schema type koostajaAndmed, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-koostaja-andmed.drKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 6
+          }
+        ],
+        "path": "rets-koostaja-andmed.drKood",
+        "short": "dr_kood",
+        "definition": "Wire element dr_kood (arstiRegNumType) of koostajaAndmed. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "rets-arsti-reg-num-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [dD]\\d{5}",
+            "expression": "$this.matches('^[dD]\\\\d{5}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostaja-andmed.drTelefon",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_telefon"
+          }
+        ],
+        "path": "rets-koostaja-andmed.drTelefon",
+        "short": "dr_telefon",
+        "definition": "Wire element dr_telefon (telefonType) of koostajaAndmed. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "rets-telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostaja-andmed.drEmail",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_email"
+          }
+        ],
+        "path": "rets-koostaja-andmed.drEmail",
+        "short": "dr_email",
+        "definition": "Wire element dr_email (emailType) of koostajaAndmed. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-email-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [^@]+@[^\\.]+\\..+",
+            "expression": "$this.matches('^[^@]+@[^\\\\.]+\\\\..+$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostaja-andmed.ttoKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_kood"
+          }
+        ],
+        "path": "rets-koostaja-andmed.ttoKood",
+        "short": "tto_kood",
+        "definition": "Wire element tto_kood (ttoKoodType) of koostajaAndmed. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

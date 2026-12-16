@@ -1,0 +1,72 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-lopetamise-otsus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-lopetamise-otsus",
+  "version": "0.1.0",
+  "name": "TvlLopetamiseOtsus",
+  "title": "TvlLopetamiseOtsus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlLopetamiseOtsusType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-lopetamise-otsus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-lopetamise-otsus",
+        "path": "tvl-lopetamise-otsus",
+        "short": "TvlLopetamiseOtsus (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlLopetamiseOtsusType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-lopetamise-otsus.otsusKood",
+        "path": "tvl-lopetamise-otsus.otsusKood",
+        "short": "otsusKood",
+        "definition": "Wire element otsusKood (tvlLopetamiseOtsusKoodType) of tvlLopetamiseOtsusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "maxLength": 1,
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-lopetamise-otsus-kood"
+        }
+      },
+      {
+        "id": "tvl-lopetamise-otsus.otsusAeg",
+        "path": "tvl-lopetamise-otsus.otsusAeg",
+        "short": "otsusAeg",
+        "definition": "The service schema describes this element as: \"Kasutatakse otsusKood == 1 korral\".",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "ElDokumendiLiikCs",
+  "id": "el-dokumendi-liik",
+  "title": "EL dokumendi liik",
+  "description": "Codes ElDokumendiLiikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/el-dokumendi-liik",
+  "concept": [
+    {
+      "code": "DA1",
+      "display": "Vorm DA1"
+    },
+    {
+      "code": "E112",
+      "display": "Vorm E112"
+    },
+    {
+      "code": "E123",
+      "display": "Vorm E123"
+    },
+    {
+      "code": "EHIC",
+      "display": "Euroopa ravikindlustuskaart"
+    },
+    {
+      "code": "REPL",
+      "display": "Ravikindlustuskaardi asendussertifikaat"
+    },
+    {
+      "code": "S2",
+      "display": "Vorm S2"
+    },
+    {
+      "code": "S037",
+      "display": "Tõend S037"
+    },
+    {
+      "code": "S045",
+      "display": "Tõend S045"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 8
+}

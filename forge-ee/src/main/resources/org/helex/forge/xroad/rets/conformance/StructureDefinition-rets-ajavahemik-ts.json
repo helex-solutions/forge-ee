@@ -1,0 +1,67 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-ajavahemik-ts",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik-ts",
+  "version": "0.1.0",
+  "name": "RetsAjavahemikTs",
+  "title": "RetsAjavahemikTs (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type ajavahemikTsType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik-ts",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-ajavahemik-ts",
+        "path": "rets-ajavahemik-ts",
+        "short": "RetsAjavahemikTs (X-Road wire type)",
+        "definition": "Wire shape of the schema type ajavahemikTsType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-ajavahemik-ts.alates",
+        "path": "rets-ajavahemik-ts.alates",
+        "short": "alates",
+        "definition": "Wire element alates (dateTime) of ajavahemikTsType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "rets-ajavahemik-ts.kuni",
+        "path": "rets-ajavahemik-ts.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (dateTime) of ajavahemikTsType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      }
+    ]
+  }
+}

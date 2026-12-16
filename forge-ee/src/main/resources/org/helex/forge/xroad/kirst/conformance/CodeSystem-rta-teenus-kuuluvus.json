@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaTeenusKuuluvusCs",
+  "id": "rta-teenus-kuuluvus",
+  "title": "Teenuse kuuluvus",
+  "description": "Codes rtaTeenusKuuluvusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-teenus-kuuluvus",
+  "concept": [
+    {
+      "code": "11",
+      "display": "Ambulatoorne"
+    },
+    {
+      "code": "12",
+      "display": "Statsionaarne"
+    },
+    {
+      "code": "13",
+      "display": "Ambulatoorne/Statsionaarne"
+    },
+    {
+      "code": "30",
+      "display": "Kirurgiline"
+    },
+    {
+      "code": "31",
+      "display": "Mittekirurgiline"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

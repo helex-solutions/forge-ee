@@ -1,0 +1,33 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TvlLiikCs",
+  "id": "tvl-liik",
+  "title": "TVL liik",
+  "description": "Codes tvlLiikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tvl-liik",
+  "concept": [
+    {
+      "code": "ha",
+      "display": "Haigusleht"
+    },
+    {
+      "code": "ho",
+      "display": "Hooldusleht"
+    },
+    {
+      "code": "sy",
+      "display": "Sünnitusleht (kehtetu)"
+    },
+    {
+      "code": "la",
+      "display": "Lapsendamisleht (kehtetu)"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

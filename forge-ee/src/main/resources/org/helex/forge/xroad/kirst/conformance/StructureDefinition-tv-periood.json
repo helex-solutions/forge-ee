@@ -1,0 +1,84 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tv-periood",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tv-periood",
+  "version": "0.1.0",
+  "name": "TvPeriood",
+  "title": "TvPeriood (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvPerioodType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tv-periood",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tv-periood",
+        "path": "tv-periood",
+        "short": "TvPeriood (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvPerioodType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tv-periood.alates",
+        "path": "tv-periood.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of tvPerioodType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tv-periood.kuni",
+        "path": "tv-periood.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of tvPerioodType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tv-periood.raviTyyp",
+        "path": "tv-periood.raviTyyp",
+        "short": "raviTyyp",
+        "definition": "Wire element raviTyyp (raviTyypType) of tvPerioodType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/ravi-tyyp"
+        }
+      }
+    ]
+  }
+}

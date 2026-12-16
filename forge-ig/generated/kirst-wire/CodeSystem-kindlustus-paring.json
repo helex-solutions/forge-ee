@@ -1,0 +1,41 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "KindlustusParingCs",
+  "id": "kindlustus-paring",
+  "title": "kindlustusParingType (6 codes)",
+  "description": "Codes kindlustusParingType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/kindlustus-paring",
+  "concept": [
+    {
+      "code": "T1",
+      "display": "Töötajana kindlustatud [T1]"
+    },
+    {
+      "code": "T2",
+      "display": "SKA liigid [T2]"
+    },
+    {
+      "code": "T3",
+      "display": "Tööandja poolt kindlustatud [T3]"
+    },
+    {
+      "code": "T4",
+      "display": "Kõik kindlustusliigid [T4]"
+    },
+    {
+      "code": "T6",
+      "display": "Õppurid [T6]"
+    },
+    {
+      "code": "T7",
+      "display": "Kaitseväe päringuliik [T7]"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 6
+}

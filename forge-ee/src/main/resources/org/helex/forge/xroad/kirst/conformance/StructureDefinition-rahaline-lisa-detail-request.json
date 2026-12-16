@@ -1,0 +1,131 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rahaline-lisa-detail-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "leping_rahaline_lisa"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-detail-request",
+  "version": "0.1.0",
+  "name": "RahalineLisaDetailRequest",
+  "title": "RahalineLisaDetailRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Fetch the detail rows of a single financial annex. The annex is keyed by lepinguLiik × aasta × poolaasta × versioon.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-detail-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rahaline-lisa-detail-request",
+        "path": "rahaline-lisa-detail-request",
+        "short": "RahalineLisaDetailRequest (X-Road wire message)",
+        "definition": "Fetch the detail rows of a single financial annex. The annex is keyed by lepinguLiik × aasta × poolaasta × versioon."
+      },
+      {
+        "id": "rahaline-lisa-detail-request.request",
+        "path": "rahaline-lisa-detail-request.request",
+        "short": "The annex key",
+        "definition": "The annex key.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-detail-request.request.lepinguLiik",
+        "path": "rahaline-lisa-detail-request.request.lepinguLiik",
+        "short": "Contract kind",
+        "definition": "Contract kind (lepinguLiikType).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/lepingu-liik"
+        }
+      },
+      {
+        "id": "rahaline-lisa-detail-request.request.aasta",
+        "path": "rahaline-lisa-detail-request.request.aasta",
+        "short": "Annex year",
+        "definition": "Annex year.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rahaline-lisa-detail-request-request-aasta-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\d{4}",
+            "expression": "$this.toString().matches('^\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-detail-request"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-detail-request.request.poolaasta",
+        "path": "rahaline-lisa-detail-request.request.poolaasta",
+        "short": "Half-year",
+        "definition": "Half-year (rtaPoolaastaType: 1 / 2 / Y).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-poolaasta"
+        }
+      },
+      {
+        "id": "rahaline-lisa-detail-request.request.versioon",
+        "path": "rahaline-lisa-detail-request.request.versioon",
+        "short": "Version",
+        "definition": "Version (lepingVersioonType: L01 signed / L04 proposal).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-versioon"
+        }
+      }
+    ]
+  }
+}

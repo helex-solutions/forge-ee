@@ -1,0 +1,84 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-mlt-otsuse-saatmine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "mlt_otsuse_saatmine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "committee-decision"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-mlt-otsuse-saatmine-request",
+  "version": "0.1.0",
+  "name": "RetsMltOtsuseSaatmineRequest",
+  "title": "Müügiloa otsuse saatmine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Müügiloa otsuse saatmine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `mlt_otsuse_saatmine`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-mlt-otsuse-saatmine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-mlt-otsuse-saatmine-request",
+        "path": "rets-mlt-otsuse-saatmine-request",
+        "short": "Müügiloa otsuse saatmine",
+        "definition": "Müügiloa otsuse saatmine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `mlt_otsuse_saatmine`."
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-request.keha",
+        "path": "rets-mlt-otsuse-saatmine-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (mltOtsuseSaatmineRequestType) of mlt_otsuse_saatmine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-request.keha.otsused",
+        "path": "rets-mlt-otsuse-saatmine-request.keha.otsused",
+        "short": "otsused",
+        "definition": "Wire element otsused (untyped) of mltOtsuseSaatmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-request.keha.otsused.otsus",
+        "path": "rets-mlt-otsuse-saatmine-request.keha.otsused.otsus",
+        "short": "otsus",
+        "definition": "Wire element otsus (myygiloaOtsusType) of mltOtsuseSaatmineRequestType.otsused. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-myygiloa-otsus"
+          }
+        ]
+      }
+    ]
+  }
+}

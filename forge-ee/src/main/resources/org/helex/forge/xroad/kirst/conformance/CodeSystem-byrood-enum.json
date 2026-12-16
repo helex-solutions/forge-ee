@@ -1,0 +1,33 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "ByroodEnumCs",
+  "id": "byrood-enum",
+  "title": "byroodEnumType (4 codes)",
+  "description": "Codes byroodEnumType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/byrood-enum",
+  "concept": [
+    {
+      "code": "201",
+      "display": "Harju (Lastekodu 48, 10144 Tallinn)"
+    },
+    {
+      "code": "205",
+      "display": "Pärnu (Suur-Jõe 63, 80042 Pärnu)"
+    },
+    {
+      "code": "206",
+      "display": "Tartu (Riia 142, 50411 Tartu)"
+    },
+    {
+      "code": "209",
+      "display": "Jõhvi (Nooruse 5, 41597 Jõhvi)"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

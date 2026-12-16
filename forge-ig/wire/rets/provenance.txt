@@ -1,0 +1,28 @@
+rets.wsdl -- Retseptikeskus (digiretsept) X-Road service description.
+
+Source   https://x-tee.ee/catalogue-data/EE/EE/GOV/74000091/rets/26.wsdl
+Catalogue https://x-tee.ee/catalogue/EE/GOV/74000091/rets
+Version  26 -- the highest the catalogue serves (1-26 exist, with gaps at 13, 23 and 25;
+         nothing from 27 to 200)
+Served   Last-Modified Mon, 15 Jun 2026 14:45:59 GMT
+Fetched  2026-11-20
+Bytes    640750
+SHA-256  67961e9f5db33e255ae8e40d91810c138728731d10eef0788e3e134322c43929
+targetNamespace  http://rets.x-road.eu
+
+Until 2026-11-20 this file was a Buerokratt sample
+(koodivaramu.eesti.ee/buerokratt/plug-and-play/xtr, commit e9dd2c81, xtee-samples/wsdl/
+xtee_requests_rets/rets.wsdl). Compared type by type it is catalogue version 5 re-indented: all
+453 schema items match v5, so the models generated from it were 21 versions behind the live
+service -- four operations it carried had since been withdrawn, eight were missing, and
+retsepti_kinnitamine_arst had moved to retseptiAndmed2Type. The catalogue is the service's own
+publication, so it is the source; the same catalogue is where the kirst schema comes from.
+
+Vendored here rather than read from a consuming repo, which is what the kirst layer does.
+The consuming application has no test copy of this schema, and a generator that can only
+be re-run when a sibling checkout happens to hold the right file is a layer nobody can
+reproduce. The file is byte-verbatim as served; it carries no local edit, so a re-fetch of the
+same version is a byte-compare against the SHA-256 above.
+
+Not edited, ever. A schema fix belongs upstream; a shape this repo needs to state differently
+goes in overrides.json, which is where the generator looks.

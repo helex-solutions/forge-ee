@@ -1,0 +1,106 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "erk-isik",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "ehic"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erk-isik",
+  "version": "0.1.0",
+  "name": "ErkIsik",
+  "title": "ErkIsik (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One person in an erkkaardi_taotlus2 result: their identity, the insurance-coverage flags, and the cards issued to them. Note the coverage fields are not plain booleans in the WSDL — onPikkKindlustatus is a date, onLyhikeKindlustatus is a string, only onELKindlustatus is boolean.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erk-isik",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "erk-isik",
+        "path": "erk-isik",
+        "short": "ErkIsik (X-Road wire type)",
+        "definition": "One person in an erkkaardi_taotlus2 result: their identity, the insurance-coverage flags, and the cards issued to them. Note the coverage fields are not plain booleans in the WSDL — onPikkKindlustatus is a date, onLyhikeKindlustatus is a string, only onELKindlustatus is boolean."
+      },
+      {
+        "id": "erk-isik.isik",
+        "path": "erk-isik.isik",
+        "short": "The person",
+        "definition": "The person (isikLihtType).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "erk-isik.onPikkKindlustatus",
+        "path": "erk-isik.onPikkKindlustatus",
+        "short": "Long-term insurance date",
+        "definition": "Long-term (national) insurance date, when covered (xsd:date).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "erk-isik.onLyhikeKindlustatus",
+        "path": "erk-isik.onLyhikeKindlustatus",
+        "short": "Short-term insurance marker",
+        "definition": "Short-term insurance marker (xsd:string).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erk-isik.onELKindlustatus",
+        "path": "erk-isik.onELKindlustatus",
+        "short": "Whether the person has EU insurance coverage",
+        "definition": "Whether the person has EU insurance coverage (xsd:boolean).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "erk-isik.kaart",
+        "path": "erk-isik.kaart",
+        "short": "The cards issued to the person",
+        "definition": "The cards issued to the person (erkKaartVaadeType).",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erk-kaart-vaade"
+          }
+        ]
+      }
+    ]
+  }
+}

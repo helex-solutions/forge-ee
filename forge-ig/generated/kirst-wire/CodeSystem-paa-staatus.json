@@ -1,0 +1,33 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "PaaStaatusCs",
+  "id": "paa-staatus",
+  "title": "Küsimustiku staatus",
+  "description": "Codes paa_staatusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/paa-staatus",
+  "concept": [
+    {
+      "code": "10",
+      "display": "Avatud"
+    },
+    {
+      "code": "20",
+      "display": "Esitatud"
+    },
+    {
+      "code": "40",
+      "display": "Auditeeritud"
+    },
+    {
+      "code": "50",
+      "display": "Kinnitatud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

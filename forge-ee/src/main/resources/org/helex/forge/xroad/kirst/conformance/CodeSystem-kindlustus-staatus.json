@@ -1,0 +1,41 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "KindlustusStaatusCs",
+  "id": "kindlustus-staatus",
+  "title": "kindlustusStaatusType (6 codes)",
+  "description": "Codes kindlustusStaatusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/kindlustus-staatus",
+  "concept": [
+    {
+      "code": "O",
+      "display": "Ooteajal"
+    },
+    {
+      "code": "K",
+      "display": "Kindlustatud"
+    },
+    {
+      "code": "P",
+      "display": "Peatunud"
+    },
+    {
+      "code": "G",
+      "display": "Kindlustatud (garantii)"
+    },
+    {
+      "code": "L",
+      "display": "Lõpetatud"
+    },
+    {
+      "code": "E",
+      "display": "Etteulatuv"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 6
+}

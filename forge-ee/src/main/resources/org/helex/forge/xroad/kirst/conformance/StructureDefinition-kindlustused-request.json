@@ -1,0 +1,121 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kindlustused-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "kindlustused"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "insurance-cover"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustused-request",
+  "version": "0.1.0",
+  "name": "KindlustusedRequest",
+  "title": "KindlustusedRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the kindlustused message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustused-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kindlustused-request",
+        "path": "kindlustused-request",
+        "short": "KindlustusedRequest (X-Road wire message)",
+        "definition": "Wire shape of the kindlustused message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kindlustused-request.request",
+        "path": "kindlustused-request.request",
+        "short": "request",
+        "definition": "Wire element request (kindlustusedRequestType) of kindlustused. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-request.request.tyyp",
+        "path": "kindlustused-request.request.tyyp",
+        "short": "tyyp",
+        "definition": "Wire element tyyp (kindlustusParingType) of kindlustusedRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/kindlustus-paring"
+        }
+      },
+      {
+        "id": "kindlustused-request.request.kindlustatudisikud",
+        "path": "kindlustused-request.request.kindlustatudisikud",
+        "short": "kindlustatudisikud",
+        "definition": "Wire element kindlustatudisikud (untyped) of kindlustusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-request.request.kindlustatudisikud.item",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "kindlustused-request.request.kindlustatudisikud.item",
+        "short": "item",
+        "definition": "Wire element item (igaIsikukoodType) of kindlustusedRequestType.kindlustatudisikud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "kindlustused-request.request.seisuga",
+        "path": "kindlustused-request.request.seisuga",
+        "short": "seisuga",
+        "definition": "Wire element seisuga (date) of kindlustusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

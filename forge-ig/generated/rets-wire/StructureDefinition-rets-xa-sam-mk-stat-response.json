@@ -1,0 +1,424 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-xa-sam-mk-stat-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "xa_sam_mk_statResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "statistics"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-sam-mk-stat-response",
+  "version": "0.1.0",
+  "name": "RetsXaSamMkStatResponse",
+  "title": "Ravimiameti järelevalve ja ohutuse päringud",
+  "status": "draft",
+  "experimental": false,
+  "description": "Ravimiameti järelevalve ja ohutuse päringud. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_sam_mk_statResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-sam-mk-stat-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-xa-sam-mk-stat-response",
+        "path": "rets-xa-sam-mk-stat-response",
+        "short": "Ravimiameti järelevalve ja ohutuse päringud",
+        "definition": "Ravimiameti järelevalve ja ohutuse päringud. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_sam_mk_statResponse`."
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring",
+        "path": "rets-xa-sam-mk-stat-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (xaSAMMkStatRequestType) of xa_sam_mk_statResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.apteekKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "apteek_kood"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.apteekKood",
+        "short": "apteek_kood",
+        "definition": "Wire element apteek_kood (xaApteekKoodType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.raviasutusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "raviasutus_kood"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.raviasutusKood",
+        "short": "raviasutus_kood",
+        "definition": "Wire element raviasutus_kood (raviasutusKoodType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.atcKoostamisel",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_koostamisel"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.atcKoostamisel",
+        "short": "atc_koostamisel",
+        "definition": "Wire element atc_koostamisel (xaATCKoodType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.atcRealiseerimisel",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_realiseerimisel"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.atcRealiseerimisel",
+        "short": "atc_realiseerimisel",
+        "definition": "Wire element atc_realiseerimisel (xaATCKoodType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.koostamiseAlgusKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koostamise_algus_kp"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.koostamiseAlgusKp",
+        "short": "koostamise_algus_kp",
+        "definition": "Wire element koostamise_algus_kp (date) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.koostamiseLoppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koostamise_lopp_kp"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.koostamiseLoppKp",
+        "short": "koostamise_lopp_kp",
+        "definition": "Wire element koostamise_lopp_kp (date) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.ravimpreparaatKoostamisel",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravimpreparaat_koostamisel"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.ravimpreparaatKoostamisel",
+        "short": "ravimpreparaat_koostamisel",
+        "definition": "Wire element ravimpreparaat_koostamisel (xaPreparaatKoodType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.ravimpreparaatRealiseerimisel",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravimpreparaat_realiseerimisel"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.ravimpreparaatRealiseerimisel",
+        "short": "ravimpreparaat_realiseerimisel",
+        "definition": "Wire element ravimpreparaat_realiseerimisel (xaPreparaatKoodType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.arst",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 6
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.arst",
+        "short": "arst",
+        "definition": "Wire element arst (arstiRegNumType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "rets-arsti-reg-num-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [dD]\\d{5}",
+            "expression": "$this.matches('^[dD]\\\\d{5}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-sam-mk-stat-response"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.diagnoos",
+        "path": "rets-xa-sam-mk-stat-response.paring.diagnoos",
+        "short": "diagnoos",
+        "definition": "Wire element diagnoos (xaDiagnoosKoodType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.realiseerimiseAlgusKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "realiseerimise_algus_kp"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.realiseerimiseAlgusKp",
+        "short": "realiseerimise_algus_kp",
+        "definition": "Wire element realiseerimise_algus_kp (date) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.realiseerimiseLoppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "realiseerimise_lopp_kp"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.realiseerimiseLoppKp",
+        "short": "realiseerimise_lopp_kp",
+        "definition": "Wire element realiseerimise_lopp_kp (date) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.patsiendiVanusAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsiendi_vanus_alates"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.patsiendiVanusAlates",
+        "short": "patsiendi_vanus_alates",
+        "definition": "Wire element patsiendi_vanus_alates (xaVanusType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.patsiendiVanusKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsiendi_vanus_kuni"
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.patsiendiVanusKuni",
+        "short": "patsiendi_vanus_kuni",
+        "definition": "Wire element patsiendi_vanus_kuni (xaVanusType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.eriala",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-xa-sam-mk-stat-response.paring.eriala",
+        "short": "eriala",
+        "definition": "Wire element eriala (arstiErialaType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.paring.sugu",
+        "path": "rets-xa-sam-mk-stat-response.paring.sugu",
+        "short": "sugu",
+        "definition": "Wire element sugu (suguType) of xaSAMMkStatRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-sugu"
+        }
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.keha",
+        "path": "rets-xa-sam-mk-stat-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (xaSAMMkStatResponseType) of xa_sam_mk_statResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.keha.read",
+        "path": "rets-xa-sam-mk-stat-response.keha.read",
+        "short": "read",
+        "definition": "Wire element read (xaResponseReadArrayType) of xaSAMMkStatResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-response-read-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-sam-mk-stat-response.keha.vead",
+        "path": "rets-xa-sam-mk-stat-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of xaSAMMkStatResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

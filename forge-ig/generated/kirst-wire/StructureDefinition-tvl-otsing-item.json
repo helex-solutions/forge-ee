@@ -1,0 +1,151 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-otsing-item",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-otsing-item",
+  "version": "0.1.0",
+  "name": "TvlOtsingItem",
+  "title": "TvlOtsingItem (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlOtsingItemType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-otsing-item",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-otsing-item",
+        "path": "tvl-otsing-item",
+        "short": "TvlOtsingItem (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlOtsingItemType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-otsing-item.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "tvl-otsing-item.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (igaIsikukoodType) of tvlOtsingItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "tvl-otsing-item.tvlLiik",
+        "path": "tvl-otsing-item.tvlLiik",
+        "short": "tvlLiik",
+        "definition": "Wire element tvlLiik (tvlLiikType) of tvlOtsingItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-liik"
+        }
+      },
+      {
+        "id": "tvl-otsing-item.tvlPohjused",
+        "path": "tvl-otsing-item.tvlPohjused",
+        "short": "tvlPohjused",
+        "definition": "Wire element tvlPohjused (tvlPohjusedType) of tvlOtsingItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-pohjused"
+          }
+        ]
+      },
+      {
+        "id": "tvl-otsing-item.tvpAlates",
+        "path": "tvl-otsing-item.tvpAlates",
+        "short": "tvpAlates",
+        "definition": "Wire element tvpAlates (date) of tvlOtsingItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-otsing-item.tvpKuni",
+        "path": "tvl-otsing-item.tvpKuni",
+        "short": "tvpKuni",
+        "definition": "Wire element tvpKuni (date) of tvlOtsingItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-otsing-item.staatus",
+        "path": "tvl-otsing-item.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (tvlStaatusType) of tvlOtsingItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-staatus"
+        }
+      },
+      {
+        "id": "tvl-otsing-item.tvlId",
+        "path": "tvl-otsing-item.tvlId",
+        "short": "tvlId",
+        "definition": "Wire element tvlId (string) of tvlOtsingItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

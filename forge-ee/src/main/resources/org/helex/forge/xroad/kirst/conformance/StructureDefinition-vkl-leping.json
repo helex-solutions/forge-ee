@@ -1,0 +1,293 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "vkl-leping",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "waiting-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-leping",
+  "version": "0.1.0",
+  "name": "VklLeping",
+  "title": "VklLeping (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type vklLepingType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-leping",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "vkl-leping",
+        "path": "vkl-leping",
+        "short": "VklLeping (X-Road wire type)",
+        "definition": "Wire shape of the schema type vklLepingType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "vkl-leping.lepinguId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lepingu_id"
+          }
+        ],
+        "path": "vkl-leping.lepinguId",
+        "short": "lepingu_id",
+        "definition": "Wire element lepingu_id (string) of vklLepingType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.lepinguNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lepingu_number"
+          }
+        ],
+        "path": "vkl-leping.lepinguNumber",
+        "short": "lepingu_number",
+        "definition": "Wire element lepingu_number (string) of vklLepingType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.omanik",
+        "path": "vkl-leping.omanik",
+        "short": "omanik",
+        "definition": "Wire element omanik (isikLihtType) of vklLepingType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.kindlustaja",
+        "path": "vkl-leping.kindlustaja",
+        "short": "kindlustaja",
+        "definition": "Wire element kindlustaja (isikLihtType) of vklLepingType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.lepinguPeriood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lepingu_periood"
+          }
+        ],
+        "path": "vkl-leping.lepinguPeriood",
+        "short": "lepingu_periood",
+        "definition": "Wire element lepingu_periood (untyped) of vklLepingType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.lepinguPeriood.alates",
+        "path": "vkl-leping.lepinguPeriood.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of vklLepingType.lepingu_periood. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.lepinguPeriood.kuni",
+        "path": "vkl-leping.lepinguPeriood.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of vklLepingType.lepingu_periood. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.kindlustusePeriood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kindlustuse_periood"
+          }
+        ],
+        "path": "vkl-leping.kindlustusePeriood",
+        "short": "kindlustuse_periood",
+        "definition": "Wire element kindlustuse_periood (untyped) of vklLepingType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.kindlustusePeriood.alates",
+        "path": "vkl-leping.kindlustusePeriood.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of vklLepingType.kindlustuse_periood. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.kindlustusePeriood.kuni",
+        "path": "vkl-leping.kindlustusePeriood.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of vklLepingType.kindlustuse_periood. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.makseperiood",
+        "path": "vkl-leping.makseperiood",
+        "short": "makseperiood",
+        "definition": "Wire element makseperiood (vklMakseperioodType) of vklLepingType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/vkl-makseperiood"
+        }
+      },
+      {
+        "id": "vkl-leping.staatus",
+        "path": "vkl-leping.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (vklStaatusType) of vklLepingType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/vkl-staatus"
+        }
+      },
+      {
+        "id": "vkl-leping.manused",
+        "path": "vkl-leping.manused",
+        "short": "manused",
+        "definition": "Wire element manused (untyped) of vklLepingType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.manused.item",
+        "path": "vkl-leping.manused.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of vklLepingType.manused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.manused.item.failiNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "faili_nimi"
+          }
+        ],
+        "path": "vkl-leping.manused.item.failiNimi",
+        "short": "faili_nimi",
+        "definition": "Wire element faili_nimi (string) of vklLepingType.manused.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "vkl-leping.manused.item.dokumendiSisu",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dokumendi_sisu"
+          }
+        ],
+        "path": "vkl-leping.manused.item.dokumendiSisu",
+        "short": "dokumendi_sisu",
+        "definition": "Wire element dokumendi_sisu (ContentRef) of vklLepingType.manused.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/content-ref"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "wire-namespace",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-bind"
+    }
+  ],
+  "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+  "name": "WireNamespace",
+  "title": "Wire namespace",
+  "status": "draft",
+  "description": "The XML target namespace the model's elements are serialised in, taken verbatim from the schema's targetNamespace. It goes on the wire exactly as written: a trailing slash alone has been enough for a registry to reject a message.",
+  "fhirVersion": "5.0.0",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "expression": "StructureDefinition",
+      "type": "element"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Wire namespace",
+        "definition": "The XML target namespace the model's elements are serialised in, taken verbatim from the schema's targetNamespace. It goes on the wire exactly as written: a trailing slash alone has been enough for a registry to reject a message."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://helex.org/fhir/StructureDefinition/wire-namespace"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "uri"
+          }
+        ]
+      }
+    ]
+  }
+}

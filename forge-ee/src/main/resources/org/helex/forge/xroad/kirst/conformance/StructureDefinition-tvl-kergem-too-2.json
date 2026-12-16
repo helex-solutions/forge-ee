@@ -1,0 +1,140 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-kergem-too-2",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-kergem-too-2",
+  "version": "0.1.0",
+  "name": "TvlKergemToo2",
+  "title": "TvlKergemToo2 (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlKergemToo2Type, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-kergem-too-2",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-kergem-too-2",
+        "path": "tvl-kergem-too-2",
+        "short": "TvlKergemToo2 (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlKergemToo2Type, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-kergem-too-2.eeAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ee_alates"
+          }
+        ],
+        "path": "tvl-kergem-too-2.eeAlates",
+        "short": "ee_alates",
+        "definition": "Wire element ee_alates (string) of tvlKergemToo2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-kergem-too-2.eeKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ee_kuni"
+          }
+        ],
+        "path": "tvl-kergem-too-2.eeKuni",
+        "short": "ee_kuni",
+        "definition": "Wire element ee_kuni (string) of tvlKergemToo2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-kergem-too-2.eeTingimused",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ee_tingimused"
+          }
+        ],
+        "path": "tvl-kergem-too-2.eeTingimused",
+        "short": "ee_tingimused",
+        "definition": "Wire element ee_tingimused (string) of tvlKergemToo2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-kergem-too-2.efTasuKergemalTool",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ef_tasuKergemalTool"
+          }
+        ],
+        "path": "tvl-kergem-too-2.efTasuKergemalTool",
+        "short": "ef_tasuKergemalTool",
+        "definition": "The service schema describes this element as: \"Perioodi tasu, mitte kuu- või päeva tasu\".",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-kergem-too-2.efTasuKergemalToolValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ef_tasuKergemalToolValuuta"
+          }
+        ],
+        "path": "tvl-kergem-too-2.efTasuKergemalToolValuuta",
+        "short": "ef_tasuKergemalToolValuuta",
+        "definition": "Wire element ef_tasuKergemalToolValuuta (valuutaType) of tvlKergemToo2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test fixture: a sample message of the national standard collection (synthetic person and providers), kept as published. -->
+<ns:RCMR_IN000030UV01
+        xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2007-09/processable/multicacheschemas/RCMR_IN000030UV01.xsd urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2007-09-EE-DL-Ext-V1/processable/multicacheschemas/RCMR_IN000030UV01_Extension.xsd"
+        ITSVersion="XML_1.0" xmlns="urn:hl7-EE-DL-Ext:v1" xmlns:ns="urn:hl7-org:v3"
+        xmlns:sch="http://www.ascc.net/xml/schematron" xmlns:mif="urn:hl7-org:v3/mif"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1">
+    <ns:templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.43.6"/>
+    <ns:id root="1.3.6.1.4.1.28284.6.2.4.14" extension="EHR.3468486"/>
+    <ns:creationTime value="20190712174340"/>
+    <ns:versionCode code="V3-2007-09"/>
+    <ns:interactionId root="2.16.840.1.113883" extension="RCMR_IN000030UV01"/>
+    <ns:processingCode code="P"/>
+    <ns:processingModeCode code="T"/>
+    <ns:acceptAckCode code="NE"/>
+    <ns:receiver typeCode="RCV">
+        <ns:device classCode="DEV" determinerCode="INSTANCE">
+            <ns:id root="1.3.6.1.4.1.28284.1.10.2.5" extension="10210164"/>
+        </ns:device>
+    </ns:receiver>
+    <ns:sender typeCode="SND">
+        <ns:device classCode="DEV" determinerCode="INSTANCE">
+            <ns:id root="1.3.6.1.4.1.28284.6.2.2.18.2" extension="TL"/>
+        </ns:device>
+    </ns:sender>
+    <ns:acknowledgement>
+        <ns:typeCode code="AA"/>
+        <ns:targetMessage>
+            <ns:id root="1.3.6.1.4.1.28284.6.2.4.14" extension="10210164.cd455e57-50b6-437c-ad7b-8ec75c9d7962"/>
+        </ns:targetMessage>
+    </ns:acknowledgement>
+    <ns:controlActProcess moodCode="EVN" xsi:type="ext:RCMR_IN000030UV01_Extension.ControlActProcess"
+                          ext:HL7-Domain="QUQI_DM000000UV" ext:realmCode="EE">
+        <ns:subject>
+            <ns:clinicalDocument>
+                <ns:templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.303.1"/>
+                <ns:id root="some-oid" extension="86cffacb-b6e3-475b-bfdc-eb49bf1985c8"/>
+                <ns:code code="90" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.8" codeSystemName="Dokumendi tüüp"
+                         displayName="Surma põhjuse teatis"/>
+                <ns:statusCode code="completed"/>
+                <ns:effectiveTime value="20190205104140"/>
+                <ns:availabilityTime value="20190205104140"/>
+                <ns:confidentialityCode code="V" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus"
+                                        displayName="suletud">
+                    <ns:translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1"
+                                    codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+                    <ns:translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1"
+                                    codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+                </ns:confidentialityCode>
+                <ns:languageCode code="EST"/>
+                <ns:versionNumber value="1"/>
+                <ns:recordTarget>
+                    <ns:patient>
+                        <ns:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+                        <ns:statusCode code="A"/>
+                        <ns:patientPerson classCode="PSN">
+                            <ns:name>
+                                <ns:given>Victor</ns:given>
+                                <ns:family>Vicatimees</ns:family>
+                            </ns:name>
+                        </ns:patientPerson>
+                    </ns:patient>
+                </ns:recordTarget>
+                <ns:author typeCode="AUT">
+                    <ns:time value="20190205104140"/>
+                    <ns:assignedAuthor classCode="ASSIGNED"
+                                       xsi:type="ext:RCMR_MT000001UV_Extension.COCT_MT090000UV.AssignedEntity">
+                        <ns:id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+                        <ns:code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1"
+                                 codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+                        <ns:assignedPerson>
+                            <ns:name>
+                                <ns:given>LAB</ns:given>
+                                <ns:family>GENNET</ns:family>
+                            </ns:name>
+                        </ns:assignedPerson>
+                        <ns:representedOrganization>
+                            <ns:id root="1.3.6.1.4.1.28284.4" extension="10210164"/>
+                            <ns:name>AS Haigla_AB</ns:name>
+                        </ns:representedOrganization>
+                        <ext:asLicencedEntity>
+                            <ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E300"
+                                    assigningAuthorityName="peremeditsiin"/>
+                        </ext:asLicencedEntity>
+                    </ns:assignedAuthor>
+                </ns:author>
+                <ns:custodian typeCode="CST">
+                    <ns:assignedCustodian>
+                        <ns:representedOrganization>
+                            <ns:id root="1.3.6.1.4.1.28284.4" extension="10210164"/>
+                            <ns:name>AS Haigla_AB</ns:name>
+                        </ns:representedOrganization>
+                    </ns:assignedCustodian>
+                </ns:custodian>
+            </ns:clinicalDocument>
+        </ns:subject>
+        <ns:subject>
+            <ns:clinicalDocument>
+                <ns:templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.303.1"/>
+                <ns:id root="some-oid" extension="2bc5b191-f50a-43f6-8dfb-b6f82de06a86"/>
+                <ns:code code="90" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.8" codeSystemName="Dokumendi tüüp"
+                         displayName="Surma põhjuse teatis"/>
+                <ns:statusCode code="completed"/>
+                <ns:effectiveTime value="20190205101616"/>
+                <ns:availabilityTime value="20190205101616"/>
+                <ns:confidentialityCode code="V" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus"
+                                        displayName="suletud">
+                    <ns:translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1"
+                                    codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+                    <ns:translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1"
+                                    codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+                </ns:confidentialityCode>
+                <ns:languageCode code="EST"/>
+                <ns:versionNumber value="1"/>
+                <ns:recordTarget>
+                    <ns:patient>
+                        <ns:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+                        <ns:statusCode code="A"/>
+                        <ns:patientPerson classCode="PSN">
+                            <ns:name>
+                                <ns:given>Victor</ns:given>
+                                <ns:family>Vicatimees</ns:family>
+                            </ns:name>
+                        </ns:patientPerson>
+                    </ns:patient>
+                </ns:recordTarget>
+                <ns:author typeCode="AUT">
+                    <ns:time value="20190205101616"/>
+                    <ns:assignedAuthor classCode="ASSIGNED"
+                                       xsi:type="ext:RCMR_MT000001UV_Extension.COCT_MT090000UV.AssignedEntity">
+                        <ns:id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+                        <ns:code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1"
+                                 codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+                        <ns:assignedPerson>
+                            <ns:name>
+                                <ns:given>LAB</ns:given>
+                                <ns:family>GENNET</ns:family>
+                            </ns:name>
+                        </ns:assignedPerson>
+                        <ns:representedOrganization>
+                            <ns:id root="1.3.6.1.4.1.28284.4" extension="10210164"/>
+                            <ns:name>AS Haigla_AB</ns:name>
+                        </ns:representedOrganization>
+                        <ext:asLicencedEntity>
+                            <ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E300"
+                                    assigningAuthorityName="peremeditsiin"/>
+                        </ext:asLicencedEntity>
+                    </ns:assignedAuthor>
+                </ns:author>
+                <ns:custodian typeCode="CST">
+                    <ns:assignedCustodian>
+                        <ns:representedOrganization>
+                            <ns:id root="1.3.6.1.4.1.28284.4" extension="10210164"/>
+                            <ns:name>AS Haigla_AB</ns:name>
+                        </ns:representedOrganization>
+                    </ns:assignedCustodian>
+                </ns:custodian>
+            </ns:clinicalDocument>
+        </ns:subject>
+        <ns:subject>
+            <ns:clinicalDocument>
+                <ns:templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.303.1"/>
+                <ns:id root="some-oid" extension="a04e4d66-a8c5-438c-bd03-ba4211682852"/>
+                <ns:code code="90" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.8" codeSystemName="Dokumendi tüüp"
+                         displayName="Surma põhjuse teatis"/>
+                <ns:statusCode code="completed"/>
+                <ns:effectiveTime value="20190204100847"/>
+                <ns:availabilityTime value="20190204100847"/>
+                <ns:confidentialityCode code="V" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus"
+                                        displayName="suletud">
+                    <ns:translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1"
+                                    codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+                    <ns:translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1"
+                                    codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+                </ns:confidentialityCode>
+                <ns:languageCode code="EST"/>
+                <ns:versionNumber value="1"/>
+                <ns:recordTarget>
+                    <ns:patient>
+                        <ns:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+                        <ns:statusCode code="A"/>
+                        <ns:patientPerson classCode="PSN">
+                            <ns:name>
+                                <ns:given>Victor</ns:given>
+                                <ns:family>Vicatimees</ns:family>
+                            </ns:name>
+                        </ns:patientPerson>
+                    </ns:patient>
+                </ns:recordTarget>
+                <ns:author typeCode="AUT">
+                    <ns:time value="20190204100847"/>
+                    <ns:assignedAuthor classCode="ASSIGNED"
+                                       xsi:type="ext:RCMR_MT000001UV_Extension.COCT_MT090000UV.AssignedEntity">
+                        <ns:id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+                        <ns:code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1"
+                                 codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+                        <ns:assignedPerson>
+                            <ns:name>
+                                <ns:given>LAB</ns:given>
+                                <ns:family>GENNET</ns:family>
+                            </ns:name>
+                        </ns:assignedPerson>
+                        <ns:representedOrganization>
+                            <ns:id root="1.3.6.1.4.1.28284.4" extension="10210164"/>
+                            <ns:name>AS Haigla_AB</ns:name>
+                        </ns:representedOrganization>
+                        <ext:asLicencedEntity>
+                            <ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E300"
+                                    assigningAuthorityName="peremeditsiin"/>
+                        </ext:asLicencedEntity>
+                    </ns:assignedAuthor>
+                </ns:author>
+                <ns:custodian typeCode="CST">
+                    <ns:assignedCustodian>
+                        <ns:representedOrganization>
+                            <ns:id root="1.3.6.1.4.1.28284.4" extension="10210164"/>
+                            <ns:name>AS Haigla_AB</ns:name>
+                        </ns:representedOrganization>
+                    </ns:assignedCustodian>
+                </ns:custodian>
+            </ns:clinicalDocument>
+        </ns:subject>
+        <ns:queryAck>
+            <ns:queryId root="1.3.6.1.4.1.28284.6.2.4.14" extension="10210164.cd455e57-50b6-437c-ad7b-8ec75c9d7962"/>
+            <ns:queryResponseCode code="OK"/>
+            <ns:resultTotalQuantity value="12"/>
+        </ns:queryAck>
+        <ns:queryByParameter xsi:type="ext:RCMR_MT000003UV_Extension.QueryByParameter" ext:HL7-Domain="RCMR_RM000000"
+                             ext:realmCode="EE">
+            <ns:queryId root="1.3.6.1.4.1.28284.6.2.4.14" extension="10210164.cd455e57-50b6-437c-ad7b-8ec75c9d7962"/>
+            <ns:clinicalDocument.code>
+                <ns:value code="90" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.8"/>
+            </ns:clinicalDocument.code>
+            <ns:patient.id>
+                <ns:value root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+            </ns:patient.id>
+            <ns:serviceEvent.code>
+                <ns:value code="clinical_document" codeSystem="1.3.6.1.4.1.28284.6.2.2.32.10"/>
+            </ns:serviceEvent.code>
+        </ns:queryByParameter>
+        <ext:queryContinuation>
+            <ext:startResultNumber value="1"/>
+            <ext:continuationQuantity value="3"/>
+            <ext:statusCode code="deliveredResponse"/>
+        </ext:queryContinuation>
+    </ns:controlActProcess>
+</ns:RCMR_IN000030UV01>

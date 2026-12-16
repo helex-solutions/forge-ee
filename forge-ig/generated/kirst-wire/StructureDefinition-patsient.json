@@ -1,0 +1,221 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "patsient",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "gp-patient-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/patsient",
+  "version": "0.1.0",
+  "name": "Patsient",
+  "title": "Patsient (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type patsientType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/patsient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "patsient",
+        "path": "patsient",
+        "short": "Patsient (X-Road wire type)",
+        "definition": "Wire shape of the schema type patsientType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "patsient.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "patsient.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (igaIsikukoodType) of patsientType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "patsient.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "patsient.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (string) of patsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "patsient.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "patsient.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of patsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "patsient.kindlustatud",
+        "path": "patsient.kindlustatud",
+        "short": "kindlustatud",
+        "definition": "Wire element kindlustatud (boolean) of patsientType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ],
+        "meaningWhenMissing": "Absent means false (the schema default)."
+      },
+      {
+        "id": "patsient.alus",
+        "path": "patsient.alus",
+        "short": "alus",
+        "definition": "Wire element alus (string) of patsientType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "meaningWhenMissing": "Absent means A (the schema default)."
+      },
+      {
+        "id": "patsient.nimistu",
+        "path": "patsient.nimistu",
+        "short": "nimistu",
+        "definition": "Wire element nimistu (string) of patsientType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "meaningWhenMissing": "Absent means P (the schema default)."
+      },
+      {
+        "id": "patsient.avalduseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "avalduse_aeg"
+          }
+        ],
+        "path": "patsient.avalduseAeg",
+        "short": "avalduse_aeg",
+        "definition": "Wire element avalduse_aeg (date) of patsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "patsient.kandeAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kande_aeg"
+          }
+        ],
+        "path": "patsient.kandeAeg",
+        "short": "kande_aeg",
+        "definition": "Wire element kande_aeg (date) of patsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "patsient.nimistusAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistus_alates"
+          }
+        ],
+        "path": "patsient.nimistusAlates",
+        "short": "nimistus_alates",
+        "definition": "Wire element nimistus_alates (date) of patsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "patsient.nimistusKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistus_kuni"
+          }
+        ],
+        "path": "patsient.nimistusKuni",
+        "short": "nimistus_kuni",
+        "definition": "Wire element nimistus_kuni (date) of patsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

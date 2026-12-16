@@ -1,0 +1,97 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-loetelu-2-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tvl_loetelu2Response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-2-response",
+  "version": "0.1.0",
+  "name": "TvlLoetelu2Response",
+  "title": "TvlLoetelu2Response (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the tvl_loetelu2Response message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-2-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-loetelu-2-response",
+        "path": "tvl-loetelu-2-response",
+        "short": "TvlLoetelu2Response (X-Road wire message)",
+        "definition": "Wire shape of the tvl_loetelu2Response message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-loetelu-2-response.request",
+        "path": "tvl-loetelu-2-response.request",
+        "short": "request",
+        "definition": "Wire element request (tvl_loetelu2RequestType) of tvl_loetelu2Response. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-2-response.request.isikud",
+        "path": "tvl-loetelu-2-response.request.isikud",
+        "short": "isikud",
+        "definition": "Wire element isikud (tvlOtsingType) of tvl_loetelu2RequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-otsing"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-2-response.response",
+        "path": "tvl-loetelu-2-response.response",
+        "short": "response",
+        "definition": "Wire element response (tvl_loetelu2ResponseType) of tvl_loetelu2Response. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-2-response.response.tvlid",
+        "path": "tvl-loetelu-2-response.response.tvlid",
+        "short": "tvlid",
+        "definition": "Wire element tvlid (tvlLoetelu2VaadeType) of tvl_loetelu2ResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-2-vaade"
+          }
+        ]
+      }
+    ]
+  }
+}

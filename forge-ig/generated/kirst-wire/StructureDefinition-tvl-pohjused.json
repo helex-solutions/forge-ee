@@ -1,0 +1,58 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-pohjused",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-pohjused",
+  "version": "0.1.0",
+  "name": "TvlPohjused",
+  "title": "TvlPohjused (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlPohjusedType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-pohjused",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-pohjused",
+        "path": "tvl-pohjused",
+        "short": "TvlPohjused (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlPohjusedType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-pohjused.item",
+        "path": "tvl-pohjused.item",
+        "short": "item",
+        "definition": "Wire element item (tvPohjusType) of tvlPohjusedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tv-pohjus"
+        }
+      }
+    ]
+  }
+}

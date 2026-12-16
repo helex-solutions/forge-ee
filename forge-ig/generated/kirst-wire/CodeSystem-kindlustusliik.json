@@ -1,0 +1,241 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "KindlustusliikCs",
+  "id": "kindlustusliik",
+  "title": "kindlustusliikType (56 codes)",
+  "description": "Codes kindlustusliikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/kindlustusliik",
+  "concept": [
+    {
+      "code": "1",
+      "display": "Tööandja poolt kindlustatud isik"
+    },
+    {
+      "code": "2",
+      "display": "Füüsilisest isikust ettevõtja"
+    },
+    {
+      "code": "3",
+      "display": "Kindlustatu ülalpeetav abikaasa"
+    },
+    {
+      "code": "4",
+      "display": "Isik kuni 19-aastaseks saamiseni"
+    },
+    {
+      "code": "5",
+      "display": "Põhiharidust omandav õpilane"
+    },
+    {
+      "code": "6",
+      "display": "FIE tegevuses osalev abikaasa"
+    },
+    {
+      "code": "8",
+      "display": "Rase"
+    },
+    {
+      "code": "9",
+      "display": "Alla 3-aastast last kasvatav isik"
+    },
+    {
+      "code": "10",
+      "display": "Vanaduspensionär"
+    },
+    {
+      "code": "11",
+      "display": "Töövõimetuspensionär"
+    },
+    {
+      "code": "12",
+      "display": "Töötu abiraha saav isik"
+    },
+    {
+      "code": "13",
+      "display": "Välisriigis elav pensionär"
+    },
+    {
+      "code": "14",
+      "display": "Loometoetust saav isik"
+    },
+    {
+      "code": "15",
+      "display": "Diplomaadi mittetöötav abikaasa"
+    },
+    {
+      "code": "16",
+      "display": "Ajateenija"
+    },
+    {
+      "code": "17",
+      "display": "Välislepingu alusel kindlustatud pensionär"
+    },
+    {
+      "code": "18",
+      "display": "Osalise või puuduva töövõimega isik"
+    },
+    {
+      "code": "19",
+      "display": "Pensioniealine rahvusvahelise kaitse saaja"
+    },
+    {
+      "code": "20",
+      "display": "Usulise ühenduse liige"
+    },
+    {
+      "code": "21",
+      "display": "Kuni 18 a puudega isiku hooldaja"
+    },
+    {
+      "code": "22",
+      "display": "Tuumakatastroofi likvideerija"
+    },
+    {
+      "code": "23",
+      "display": "Juhtimisorgani liige"
+    },
+    {
+      "code": "24",
+      "display": "Võlaõigusliku lepingu sõlminud isik"
+    },
+    {
+      "code": "25",
+      "display": "Ülalpeetav abikaasa"
+    },
+    {
+      "code": "26",
+      "display": "Sotsiaaltoetust saav isik"
+    },
+    {
+      "code": "27",
+      "display": "Välislepingu alusel kindlustatud töövõimetuspensionär"
+    },
+    {
+      "code": "28",
+      "display": "Üliõpilane"
+    },
+    {
+      "code": "29",
+      "display": "Doktorant"
+    },
+    {
+      "code": "30",
+      "display": "Lepingu alusel kindlustatud"
+    },
+    {
+      "code": "31",
+      "display": "Toitjakaotuspensionär"
+    },
+    {
+      "code": "32",
+      "display": "Välisriigis õppija"
+    },
+    {
+      "code": "33",
+      "display": "Vene Föderatsiooni sõjaväepensionär"
+    },
+    {
+      "code": "34",
+      "display": "Vanemahüvitist saav isik"
+    },
+    {
+      "code": "35",
+      "display": "EL pensionär"
+    },
+    {
+      "code": "36",
+      "display": "EL lähetatu"
+    },
+    {
+      "code": "37",
+      "display": "Sünnitushüvitise saaja"
+    },
+    {
+      "code": "38",
+      "display": "Pensionär"
+    },
+    {
+      "code": "39",
+      "display": "Puudega isiku hooldaja"
+    },
+    {
+      "code": "40",
+      "display": "EL töötaja pereliige"
+    },
+    {
+      "code": "41",
+      "display": "Parlamendi pensionär"
+    },
+    {
+      "code": "42",
+      "display": "Töötuskindlustushüvitise saaja"
+    },
+    {
+      "code": "43",
+      "display": "Paljulapselise pere vanem"
+    },
+    {
+      "code": "44",
+      "display": "Töötu koolitus"
+    },
+    {
+      "code": "45",
+      "display": "Töötu tööpraktika"
+    },
+    {
+      "code": "46",
+      "display": "Üldkeskhariduse omandaja"
+    },
+    {
+      "code": "47",
+      "display": "Kutseõpe põhihariduse baasil"
+    },
+    {
+      "code": "48",
+      "display": "Kutseõpe keskhariduse baasil"
+    },
+    {
+      "code": "49",
+      "display": "Tööharjutuses osaleja"
+    },
+    {
+      "code": "50",
+      "display": "Töötu"
+    },
+    {
+      "code": "51",
+      "display": "Lapsi kasvatav mittetöötav vanem"
+    },
+    {
+      "code": "52",
+      "display": "Päästeteenistuja toetuse saaja"
+    },
+    {
+      "code": "53",
+      "display": "EL liikmesriigis elav pereliige"
+    },
+    {
+      "code": "54",
+      "display": "Viisa alusel töötaja"
+    },
+    {
+      "code": "55",
+      "display": "Viisa alusel juhtimisorgani liige"
+    },
+    {
+      "code": "56",
+      "display": "Viisa alusel võlaõig. lepingu sõlminu"
+    },
+    {
+      "code": "57",
+      "display": "TSD alusel kindlustatu"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 56
+}

@@ -1,0 +1,45 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "LepingEttepanekStaatusCs",
+  "id": "leping-ettepanek-staatus",
+  "title": "Rahalise lisa ettepaneku staatus",
+  "description": "Codes lepingEttepanekStaatusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/leping-ettepanek-staatus",
+  "concept": [
+    {
+      "code": "0",
+      "display": "Avatud ettepanekuteks"
+    },
+    {
+      "code": "1",
+      "display": "Partner esitab ettepanekud"
+    },
+    {
+      "code": "2",
+      "display": "Ettepanekud esitatud"
+    },
+    {
+      "code": "3",
+      "display": "Haldur koostab otsuseid"
+    },
+    {
+      "code": "4",
+      "display": "Haldur on otsused andnud"
+    },
+    {
+      "code": "5",
+      "display": "Ettepanek on kinnitatud"
+    },
+    {
+      "code": "6",
+      "display": "Ettepaneku kinnitus on tagasi võetud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 7
+}

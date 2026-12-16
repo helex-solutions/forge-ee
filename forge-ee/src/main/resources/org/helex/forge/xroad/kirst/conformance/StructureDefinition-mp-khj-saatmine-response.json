@@ -1,0 +1,174 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "mp-khj-saatmine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "mp_khj_saatmineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "chronic-care"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-khj-saatmine-response",
+  "version": "0.1.0",
+  "name": "MpKhjSaatmineResponse",
+  "title": "MpKhjSaatmineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the mp_khj_saatmineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-khj-saatmine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "mp-khj-saatmine-response",
+        "path": "mp-khj-saatmine-response",
+        "short": "MpKhjSaatmineResponse (X-Road wire message)",
+        "definition": "Wire shape of the mp_khj_saatmineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "mp-khj-saatmine-response.request",
+        "path": "mp-khj-saatmine-response.request",
+        "short": "request",
+        "definition": "Wire element request (mp_khj_saatmineRequestType) of mp_khj_saatmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-saatmine-response.request.asutusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "asutus_kood"
+          }
+        ],
+        "path": "mp-khj-saatmine-response.request.asutusKood",
+        "short": "asutus_kood",
+        "definition": "Wire element asutus_kood (string) of mp_khj_saatmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-saatmine-response.request.nimistuKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistu_kood"
+          }
+        ],
+        "path": "mp-khj-saatmine-response.request.nimistuKood",
+        "short": "nimistu_kood",
+        "definition": "Wire element nimistu_kood (nimistuKoodType) of mp_khj_saatmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-khj-saatmine-response"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-saatmine-response.request.patsIsikukood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pats_isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "mp-khj-saatmine-response.request.patsIsikukood",
+        "short": "pats_isikukood",
+        "definition": "Wire element pats_isikukood (igaIsikukoodType) of mp_khj_saatmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "mp-khj-saatmine-response.request.paAndmed",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pa_andmed"
+          }
+        ],
+        "path": "mp-khj-saatmine-response.request.paAndmed",
+        "short": "pa_andmed",
+        "definition": "Wire element pa_andmed (mp_patsientPAInfoSaatmineType) of mp_khj_saatmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-patsient-pa-info-saatmine"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-saatmine-response.response",
+        "path": "mp-khj-saatmine-response.response",
+        "short": "response",
+        "definition": "Wire element response (mp_khj_saatmineResponseType) of mp_khj_saatmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-saatmine-response.response.vead",
+        "path": "mp-khj-saatmine-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of mp_khj_saatmineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

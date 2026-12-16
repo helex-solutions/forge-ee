@@ -1,0 +1,233 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "nimistu-koond-info-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "nimistu_koond_infoResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "gp-patient-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-koond-info-response",
+  "version": "0.1.0",
+  "name": "NimistuKoondInfoResponse",
+  "title": "NimistuKoondInfoResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the nimistu_koond_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-koond-info-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "nimistu-koond-info-response",
+        "path": "nimistu-koond-info-response",
+        "short": "NimistuKoondInfoResponse (X-Road wire message)",
+        "definition": "Wire shape of the nimistu_koond_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "nimistu-koond-info-response.request",
+        "path": "nimistu-koond-info-response.request",
+        "short": "request",
+        "definition": "Wire element request (nimistu_koond_infoRequestType) of nimistu_koond_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-koond-info-response.request.nimistuKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistu_kood"
+          }
+        ],
+        "path": "nimistu-koond-info-response.request.nimistuKood",
+        "short": "nimistu_kood",
+        "definition": "Wire element nimistu_kood (nimistuKoodType) of nimistu_koond_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-koond-info-response"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-koond-info-response.response",
+        "path": "nimistu-koond-info-response.response",
+        "short": "response",
+        "definition": "Wire element response (nimistu_koond_infoResponseType) of nimistu_koond_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-koond-info-response.response.nimistud",
+        "path": "nimistu-koond-info-response.response.nimistud",
+        "short": "nimistud",
+        "definition": "Wire element nimistud (untyped) of nimistu_koond_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-koond-info-response.response.nimistud.item",
+        "path": "nimistu-koond-info-response.response.nimistud.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of nimistu_koond_infoResponseType.nimistud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-koond-info-response.response.nimistud.item.nimistuKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistu_kood"
+          }
+        ],
+        "path": "nimistu-koond-info-response.response.nimistud.item.nimistuKood",
+        "short": "nimistu_kood",
+        "definition": "Wire element nimistu_kood (nimistuKoodType) of nimistu_koond_infoResponseType.nimistud.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-koond-info-response"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-koond-info-response.response.nimistud.item.kindlustatudArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kindlustatud_arv"
+          }
+        ],
+        "path": "nimistu-koond-info-response.response.nimistud.item.kindlustatudArv",
+        "short": "kindlustatud_arv",
+        "definition": "Wire element kindlustatud_arv (integer) of nimistu_koond_infoResponseType.nimistud.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-koond-info-response.response.nimistud.item.kindlustamataArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kindlustamata_arv"
+          }
+        ],
+        "path": "nimistu-koond-info-response.response.nimistud.item.kindlustamataArv",
+        "short": "kindlustamata_arv",
+        "definition": "Wire element kindlustamata_arv (integer) of nimistu_koond_infoResponseType.nimistud.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-koond-info-response.response.nimistud.item.kokkuArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kokku_arv"
+          }
+        ],
+        "path": "nimistu-koond-info-response.response.nimistud.item.kokkuArv",
+        "short": "kokku_arv",
+        "definition": "Wire element kokku_arv (integer) of nimistu_koond_infoResponseType.nimistud.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-koond-info-response.response.nimistud.rowCount",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "row_count"
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-form",
+            "valueCode": "attribute"
+          }
+        ],
+        "path": "nimistu-koond-info-response.response.nimistud.rowCount",
+        "short": "row_count",
+        "definition": "Wire element row_count (integer) of nimistu_koond_infoResponseType.nimistud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      }
+    ]
+  }
+}

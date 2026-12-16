@@ -1,0 +1,283 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-taiendamine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tvl_taiendamineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-taiendamine-response",
+  "version": "0.1.0",
+  "name": "TvlTaiendamineResponse",
+  "title": "TvlTaiendamineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the tvl_taiendamineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-taiendamine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-taiendamine-response",
+        "path": "tvl-taiendamine-response",
+        "short": "TvlTaiendamineResponse (X-Road wire message)",
+        "definition": "Wire shape of the tvl_taiendamineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-taiendamine-response.request",
+        "path": "tvl-taiendamine-response.request",
+        "short": "request",
+        "definition": "Wire element request (tvl_taiendamineRequestType) of tvl_taiendamineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.request.wireId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "id"
+          }
+        ],
+        "path": "tvl-taiendamine-response.request.wireId",
+        "short": "id",
+        "definition": "Wire element id (string) of tvl_taiendamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.request.tvlNumber",
+        "path": "tvl-taiendamine-response.request.tvlNumber",
+        "short": "tvlNumber",
+        "definition": "Wire element tvlNumber (string) of tvl_taiendamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.request.tvlTAndjalt",
+        "path": "tvl-taiendamine-response.request.tvlTAndjalt",
+        "short": "tvlTAndjalt",
+        "definition": "Wire element tvlTAndjalt (tvlTooandjaltType) of tvl_taiendamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-tooandjalt"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.request.tooandjaKontaktid",
+        "path": "tvl-taiendamine-response.request.tooandjaKontaktid",
+        "short": "tooandjaKontaktid",
+        "definition": "Wire element tooandjaKontaktid (untyped) of tvl_taiendamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.request.tooandjaKontaktid.nimi",
+        "path": "tvl-taiendamine-response.request.tooandjaKontaktid.nimi",
+        "short": "nimi",
+        "definition": "Wire element nimi (string) of tvl_taiendamineRequestType.tooandjaKontaktid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.request.tooandjaKontaktid.telefon",
+        "path": "tvl-taiendamine-response.request.tooandjaKontaktid.telefon",
+        "short": "telefon",
+        "definition": "Wire element telefon (telefonType) of tvl_taiendamineRequestType.tooandjaKontaktid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-taiendamine-response"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.request.tooandjaKontaktid.email",
+        "path": "tvl-taiendamine-response.request.tooandjaKontaktid.email",
+        "short": "email",
+        "definition": "Wire element email (emailType) of tvl_taiendamineRequestType.tooandjaKontaktid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 64,
+        "constraint": [
+          {
+            "key": "email-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [\\w\\d\\-_\\.]+@[\\w\\d\\-_\\.]{2,}\\.\\w{2,4}",
+            "expression": "$this.matches('^[\\\\w\\\\d\\\\-_\\\\.]+@[\\\\w\\\\d\\\\-_\\\\.]{2,}\\\\.\\\\w{2,4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-taiendamine-response"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.response",
+        "path": "tvl-taiendamine-response.response",
+        "short": "response",
+        "definition": "Wire element response (tvl_taiendamineResponseType) of tvl_taiendamineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.response.tvlNumber",
+        "path": "tvl-taiendamine-response.response.tvlNumber",
+        "short": "tvlNumber",
+        "definition": "Wire element tvlNumber (string) of tvl_taiendamineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.response.reaalneKuuTasu",
+        "path": "tvl-taiendamine-response.response.reaalneKuuTasu",
+        "short": "reaalneKuuTasu",
+        "definition": "Wire element reaalneKuuTasu (decimal) of tvl_taiendamineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.response.tooOnnetuseAeg",
+        "path": "tvl-taiendamine-response.response.tooOnnetuseAeg",
+        "short": "tooOnnetuseAeg",
+        "definition": "Wire element tooOnnetuseAeg (date) of tvl_taiendamineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.response.tegelikTootamine",
+        "path": "tvl-taiendamine-response.response.tegelikTootamine",
+        "short": "tegelikTootamine",
+        "definition": "Wire element tegelikTootamine (tvlTegelikTootamineType) of tvl_taiendamineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-tegelik-tootamine"
+        }
+      },
+      {
+        "id": "tvl-taiendamine-response.response.kergemToo",
+        "path": "tvl-taiendamine-response.response.kergemToo",
+        "short": "kergemToo",
+        "definition": "Wire element kergemToo (tvlKergemTooType) of tvl_taiendamineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-kergem-too"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.response.puudubOigusHyvitisele",
+        "path": "tvl-taiendamine-response.response.puudubOigusHyvitisele",
+        "short": "puudubOigusHyvitisele",
+        "definition": "Wire element puudubOigusHyvitisele (tvlPuudubOigusType) of tvl_taiendamineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-puudub-oigus"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-response.response.vead",
+        "path": "tvl-taiendamine-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of tvl_taiendamineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

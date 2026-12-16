@@ -1,0 +1,33 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "VisiiditasuMaarCs",
+  "id": "visiiditasu-maar",
+  "title": "Ambulatoorse visiiditasu määr",
+  "description": "Codes visiiditasu_maarType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/visiiditasu-maar",
+  "concept": [
+    {
+      "code": "TAVA",
+      "display": "Tavamäär"
+    },
+    {
+      "code": "SOOD",
+      "display": "Soodusmäär"
+    },
+    {
+      "code": "EIVOTA",
+      "display": "Visiiditasu ei võeta"
+    },
+    {
+      "code": "TTO",
+      "display": "Visiiditasu TTO hinnakirja alusel"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

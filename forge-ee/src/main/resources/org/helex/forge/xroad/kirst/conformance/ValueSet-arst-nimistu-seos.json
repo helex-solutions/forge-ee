@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "ArstNimistuSeosVs",
+  "id": "arst-nimistu-seos",
+  "title": "arstNimistuSeosType (3 codes)",
+  "description": "Every code of arstNimistuSeosType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/arst-nimistu-seos",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/arst-nimistu-seos"
+      }
+    ]
+  }
+}

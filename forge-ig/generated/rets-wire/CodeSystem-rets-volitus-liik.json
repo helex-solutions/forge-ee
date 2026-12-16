@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsVolitusLiikCs",
+  "id": "rets-volitus-liik",
+  "title": "Volituse liik",
+  "description": "Codes volitusLiikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-volitus-liik",
+  "concept": [
+    {
+      "code": "public",
+      "display": "Avalik"
+    },
+    {
+      "code": "private",
+      "display": "Privaatne"
+    },
+    {
+      "code": "v",
+      "display": "Volitatud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

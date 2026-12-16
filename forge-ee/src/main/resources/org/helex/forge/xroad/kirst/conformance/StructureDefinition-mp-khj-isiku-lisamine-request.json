@@ -1,0 +1,152 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "mp-khj-isiku-lisamine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "mp_khj_isiku_lisamine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "chronic-care"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-khj-isiku-lisamine-request",
+  "version": "0.1.0",
+  "name": "MpKhjIsikuLisamineRequest",
+  "title": "MpKhjIsikuLisamineRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the mp_khj_isiku_lisamine message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-khj-isiku-lisamine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "mp-khj-isiku-lisamine-request",
+        "path": "mp-khj-isiku-lisamine-request",
+        "short": "MpKhjIsikuLisamineRequest (X-Road wire message)",
+        "definition": "Wire shape of the mp_khj_isiku_lisamine message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "mp-khj-isiku-lisamine-request.request",
+        "path": "mp-khj-isiku-lisamine-request.request",
+        "short": "request",
+        "definition": "Wire element request (mp_khj_isiku_lisamineRequestType) of mp_khj_isiku_lisamine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-isiku-lisamine-request.request.asutusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "asutus_kood"
+          }
+        ],
+        "path": "mp-khj-isiku-lisamine-request.request.asutusKood",
+        "short": "asutus_kood",
+        "definition": "Wire element asutus_kood (string) of mp_khj_isiku_lisamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-isiku-lisamine-request.request.nimistuKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistu_kood"
+          }
+        ],
+        "path": "mp-khj-isiku-lisamine-request.request.nimistuKood",
+        "short": "nimistu_kood",
+        "definition": "Wire element nimistu_kood (nimistuKoodType) of mp_khj_isiku_lisamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-khj-isiku-lisamine-request"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-isiku-lisamine-request.request.patsIsikukood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pats_isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "mp-khj-isiku-lisamine-request.request.patsIsikukood",
+        "short": "pats_isikukood",
+        "definition": "Wire element pats_isikukood (igaIsikukoodType) of mp_khj_isiku_lisamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "mp-khj-isiku-lisamine-request.request.lisaminePohjusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lisamine_pohjus_kood"
+          }
+        ],
+        "path": "mp-khj-isiku-lisamine-request.request.lisaminePohjusKood",
+        "short": "lisamine_pohjus_kood",
+        "definition": "Wire element lisamine_pohjus_kood (mp_lisaminePohjusType) of mp_khj_isiku_lisamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/mp-lisamine-pohjus"
+        }
+      }
+    ]
+  }
+}

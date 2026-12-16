@@ -1,0 +1,158 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-teenus-tingimus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-tingimus",
+  "version": "0.1.0",
+  "name": "RtaTeenusTingimus",
+  "title": "RtaTeenusTingimus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One special condition (tunnus) governing a price-list service: validity window, per-invoice scope, related service, allowed quantity / days and related diagnoses. The xsd:all content model is order-insensitive. Only tunnus is mandatory.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-tingimus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-teenus-tingimus",
+        "path": "rta-teenus-tingimus",
+        "short": "RtaTeenusTingimus (X-Road wire type)",
+        "definition": "One special condition (tunnus) governing a price-list service: validity window, per-invoice scope, related service, allowed quantity / days and related diagnoses. The xsd:all content model is order-insensitive. Only tunnus is mandatory."
+      },
+      {
+        "id": "rta-teenus-tingimus.tunnus",
+        "path": "rta-teenus-tingimus.tunnus",
+        "short": "tunnus",
+        "definition": "Wire element tunnus (string) of rtaTeenusTingimusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-tingimus.kehtibAlatesKp",
+        "path": "rta-teenus-tingimus.kehtibAlatesKp",
+        "short": "kehtibAlatesKp",
+        "definition": "Wire element kehtibAlatesKp (date) of rtaTeenusTingimusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-tingimus.kehtibKuniKp",
+        "path": "rta-teenus-tingimus.kehtibKuniKp",
+        "short": "kehtibKuniKp",
+        "definition": "Wire element kehtibKuniKp (date) of rtaTeenusTingimusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-tingimus.arvePiires",
+        "path": "rta-teenus-tingimus.arvePiires",
+        "short": "arvePiires",
+        "definition": "Wire element arvePiires (boolean) of rtaTeenusTingimusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-tingimus.seotudTeenusKood",
+        "path": "rta-teenus-tingimus.seotudTeenusKood",
+        "short": "seotudTeenusKood",
+        "definition": "Wire element seotudTeenusKood (string) of rtaTeenusTingimusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-tingimus.seotudTeenusKoodNimi",
+        "path": "rta-teenus-tingimus.seotudTeenusKoodNimi",
+        "short": "seotudTeenusKoodNimi",
+        "definition": "Wire element seotudTeenusKoodNimi (string) of rtaTeenusTingimusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-tingimus.kogus",
+        "path": "rta-teenus-tingimus.kogus",
+        "short": "kogus",
+        "definition": "Wire element kogus (decimal) of rtaTeenusTingimusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-tingimus.paevad",
+        "path": "rta-teenus-tingimus.paevad",
+        "short": "paevad",
+        "definition": "Wire element paevad (integer) of rtaTeenusTingimusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-tingimus.diagnoosid",
+        "path": "rta-teenus-tingimus.diagnoosid",
+        "short": "diagnoosid",
+        "definition": "Wire element diagnoosid (string) of rtaTeenusTingimusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

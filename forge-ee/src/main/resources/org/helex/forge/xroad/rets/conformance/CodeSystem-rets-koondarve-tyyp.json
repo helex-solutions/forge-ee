@@ -1,0 +1,33 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsKoondarveTyypCs",
+  "id": "rets-koondarve-tyyp",
+  "title": "Koondarve tüüp",
+  "description": "Codes koondarveTyypType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-koondarve-tyyp",
+  "concept": [
+    {
+      "code": "EST1",
+      "display": "EST1"
+    },
+    {
+      "code": "EST2",
+      "display": "EST2"
+    },
+    {
+      "code": "EU",
+      "display": "EU"
+    },
+    {
+      "code": "MR",
+      "display": "MR"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

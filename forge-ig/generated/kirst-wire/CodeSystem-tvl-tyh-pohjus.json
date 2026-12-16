@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TvlTyhPohjusCs",
+  "id": "tvl-tyh-pohjus",
+  "title": "TVL tühistamise põhjus",
+  "description": "Codes tvlTyhPohjusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tvl-tyh-pohjus",
+  "concept": [
+    {
+      "code": "10",
+      "display": "Isik loobus TVL-st"
+    },
+    {
+      "code": "11",
+      "display": "Valele isikule koostatud TVL"
+    },
+    {
+      "code": "12",
+      "display": "Vale TVL liik"
+    },
+    {
+      "code": "22",
+      "display": "Isiku töötingimusi ei kergendatud"
+    },
+    {
+      "code": "1",
+      "display": "Esmase TVL muutmine järgleheks"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

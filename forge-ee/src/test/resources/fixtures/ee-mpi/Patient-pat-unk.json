@@ -1,0 +1,50 @@
+{
+  "resourceType" : "Patient",
+  "id" : "pat-unk",
+  "meta" : {
+    "profile" : ["https://fhir.ee/mpi/StructureDefinition/ee-mpi-patient-unknown"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Patient pat-unk</b></p><a name=\"pat-unk\"> </a><a name=\"hcpat-unk\"> </a><div style=\"display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ee-mpi-patient-unknown.html\">EE MPI Patient Unknown</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Malle Maasikas(nickname) Male, DoB: 1973-02-10 ( https://fhir.ee/sid/pid/est/mr#3456346)</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Ways to contact the Patient\">Contact Detail</td><td colspan=\"3\">Valukoja 10, Tallinn(temp)</td></tr></table></div>"
+  },
+  "identifier" : [{
+    "system" : "https://fhir.ee/sid/pid/est/mr",
+    "value" : "3456346"
+  }],
+  "name" : [{
+    "use" : "nickname",
+    "text" : "Malle Maasikas"
+  }],
+  "gender" : "male",
+  "birthDate" : "1973-02-10",
+  "_birthDate" : {
+    "extension" : [{
+      "url" : "https://fhir.ee/base/StructureDefinition/ee-date-accuracy-indicator",
+      "valueCoding" : {
+        "system" : "https://fhir.ee/base/CodeSystem/date-accuracy-indicator",
+        "code" : "AAA",
+        "display" : "Day, month and year are accurate"
+      }
+    }]
+  },
+  "address" : [{
+    "extension" : [{
+      "url" : "https://fhir.ee/base/StructureDefinition/ee-ads-adr-id",
+      "valueCoding" : {
+        "system" : "https://fhir.ee/base/CodeSystem/ads-adr-id",
+        "code" : "2280361"
+      }
+    },
+    {
+      "url" : "https://fhir.ee/base/StructureDefinition/ee-ads-oid",
+      "valueCoding" : {
+        "system" : "https://fhir.ee/base/CodeSystem/ads-oid",
+        "code" : "ME03379409"
+      }
+    }],
+    "use" : "temp",
+    "text" : "Valukoja 10, Tallinn",
+    "country" : "EE"
+  }]
+}

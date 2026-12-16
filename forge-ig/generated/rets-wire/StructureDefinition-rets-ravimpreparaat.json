@@ -1,0 +1,204 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-ravimpreparaat",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimpreparaat",
+  "version": "0.1.0",
+  "name": "RetsRavimpreparaat",
+  "title": "RetsRavimpreparaat (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type ravimpreparaatType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimpreparaat",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-ravimpreparaat",
+        "path": "rets-ravimpreparaat",
+        "short": "RetsRavimpreparaat (X-Road wire type)",
+        "definition": "Wire shape of the schema type ravimpreparaatType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-ravimpreparaat.preparaatKood",
+        "path": "rets-ravimpreparaat.preparaatKood",
+        "short": "preparaatKood",
+        "definition": "Wire element preparaatKood (preparaatKoodType) of ravimpreparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-ravimpreparaat.preparaatNimetus",
+        "path": "rets-ravimpreparaat.preparaatNimetus",
+        "short": "preparaatNimetus",
+        "definition": "Wire element preparaatNimetus (preparaatNimetusType) of ravimpreparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 200
+      },
+      {
+        "id": "rets-ravimpreparaat.ravimvormiKood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-ravimpreparaat.ravimvormiKood",
+        "short": "ravimvormiKood",
+        "definition": "Wire element ravimvormiKood (ravimvormKoodType) of ravimpreparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-ravimpreparaat.ravimvormiNimetus",
+        "path": "rets-ravimpreparaat.ravimvormiNimetus",
+        "short": "ravimvormiNimetus",
+        "definition": "Wire element ravimvormiNimetus (ravimvormNimetusType) of ravimpreparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimpreparaat.ravimvormList",
+        "path": "rets-ravimpreparaat.ravimvormList",
+        "short": "ravimvormList",
+        "definition": "Wire element ravimvormList (string) of ravimpreparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimpreparaat.yhikuteKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_kogus"
+          }
+        ],
+        "path": "rets-ravimpreparaat.yhikuteKogus",
+        "short": "yhikute_kogus",
+        "definition": "Wire element yhikute_kogus (nonNegativeInteger) of ravimpreparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimpreparaat.yhikuteYhik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_yhik"
+          }
+        ],
+        "path": "rets-ravimpreparaat.yhikuteYhik",
+        "short": "yhikute_yhik",
+        "definition": "Wire element yhikute_yhik (yhikType) of ravimpreparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimpreparaat.yhikuteMahuKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_mahu_kogus"
+          }
+        ],
+        "path": "rets-ravimpreparaat.yhikuteMahuKogus",
+        "short": "yhikute_mahu_kogus",
+        "definition": "Wire element yhikute_mahu_kogus (yhikute_kogusType) of ravimpreparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimpreparaat.yhikuteMahuYhik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_mahu_yhik"
+          }
+        ],
+        "path": "rets-ravimpreparaat.yhikuteMahuYhik",
+        "short": "yhikute_mahu_yhik",
+        "definition": "Wire element yhikute_mahu_yhik (yhikType) of ravimpreparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimpreparaat.toimeaine",
+        "path": "rets-ravimpreparaat.toimeaine",
+        "short": "toimeaine",
+        "definition": "Wire element toimeaine (atc_info_mispType) of ravimpreparaatType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info-misp"
+          }
+        ]
+      }
+    ]
+  }
+}

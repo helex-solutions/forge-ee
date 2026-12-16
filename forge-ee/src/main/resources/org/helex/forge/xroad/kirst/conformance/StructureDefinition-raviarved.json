@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "raviarved",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/raviarved",
+  "version": "0.1.0",
+  "name": "Raviarved",
+  "title": "Raviarved (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type raviarvedType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/raviarved",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "raviarved",
+        "path": "raviarved",
+        "short": "Raviarved (X-Road wire type)",
+        "definition": "Wire shape of the schema type raviarvedType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "raviarved.item",
+        "path": "raviarved.item",
+        "short": "item",
+        "definition": "Wire element item (rtaType) of raviarvedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta"
+          }
+        ]
+      }
+    ]
+  }
+}

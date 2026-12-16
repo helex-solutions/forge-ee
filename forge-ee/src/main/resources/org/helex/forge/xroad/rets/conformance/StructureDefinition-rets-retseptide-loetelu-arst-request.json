@@ -1,0 +1,108 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retseptide-loetelu-arst-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retseptide_loetelu_arst"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-loetelu-arst-request",
+  "version": "0.1.0",
+  "name": "RetsRetseptideLoeteluArstRequest",
+  "title": "Retseptide loetelu arstile",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retseptide loetelu arstile. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptide_loetelu_arst`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-loetelu-arst-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retseptide-loetelu-arst-request",
+        "path": "rets-retseptide-loetelu-arst-request",
+        "short": "Retseptide loetelu arstile",
+        "definition": "Retseptide loetelu arstile. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptide_loetelu_arst`."
+      },
+      {
+        "id": "rets-retseptide-loetelu-arst-request.keha",
+        "path": "rets-retseptide-loetelu-arst-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptideLoeteluArstRequestType) of retseptide_loetelu_arst. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-loetelu-arst-request.keha.koostaja",
+        "path": "rets-retseptide-loetelu-arst-request.keha.koostaja",
+        "short": "koostaja",
+        "definition": "Wire element koostaja (koostajaAndmedRequest) of retseptideLoeteluArstRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed-request"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-loetelu-arst-request.keha.patsientKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsient_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retseptide-loetelu-arst-request.keha.patsientKood",
+        "short": "patsient_kood",
+        "definition": "Wire element patsient_kood (isikukoodType) of retseptideLoeteluArstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retseptide-loetelu-arst-request.keha.koostatud",
+        "path": "rets-retseptide-loetelu-arst-request.keha.koostatud",
+        "short": "koostatud",
+        "definition": "Wire element koostatud (ajavahemikType) of retseptideLoeteluArstRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      }
+    ]
+  }
+}

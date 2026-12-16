@@ -1,0 +1,144 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-patsient",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-patsient",
+  "version": "0.1.0",
+  "name": "RtaPatsient",
+  "title": "RtaPatsient (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Patient identity on a raviarve.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-patsient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-patsient",
+        "path": "rta-patsient",
+        "short": "RtaPatsient (X-Road wire type)",
+        "definition": "Patient identity on a raviarve."
+      },
+      {
+        "id": "rta-patsient.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rta-patsient.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (igaIsikukoodType) of rtaPatsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rta-patsient.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "rta-patsient.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of rtaPatsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-patsient.perekonnanimi",
+        "path": "rta-patsient.perekonnanimi",
+        "short": "perekonnanimi",
+        "definition": "Wire element perekonnanimi (string) of rtaPatsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-patsient.synniKp",
+        "path": "rta-patsient.synniKp",
+        "short": "synniKp",
+        "definition": "Wire element synniKp (date) of rtaPatsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-patsient.sugu",
+        "path": "rta-patsient.sugu",
+        "short": "sugu",
+        "definition": "Wire element sugu (suguType) of rtaPatsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/sugu"
+        }
+      },
+      {
+        "id": "rta-patsient.elukohaRiik",
+        "path": "rta-patsient.elukohaRiik",
+        "short": "elukohaRiik",
+        "definition": "Wire element elukohaRiik (riikType) of rtaPatsientType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/riik"
+        }
+      }
+    ]
+  }
+}

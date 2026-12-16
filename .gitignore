@@ -1,0 +1,52 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE — IntelliJ
+# Ignore everything under .idea except shared run configurations and the
+# project-wide code style that are part of the repo.
+.idea/*
+!.idea/runConfigurations/
+!.idea/codeStyles/
+*.iml
+*.ipr
+*.iws
+
+# IDE — other
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Env / secrets
+.env
+gradle.properties.local
+
+# Scratch space used by scripts/fetch-fhir-spec.sh and ad-hoc downloads
+.scratch/
+
+# Aggregate Javadoc, staged here for the mdbook site (see .mdbook/config.yml —
+# `source.assets: javadoc`). Build output: `./gradlew aggregateJavadoc` writes to
+# build/docs/javadoc and the docs deploy copies it here.
+/javadoc/
+
+# Markdown package index over that Javadoc, written by `./gradlew javadocIndex`.
+# Site content rather than an asset, but generated all the same — regenerate it,
+# never hand-edit it.
+/api/
+
+# IDE build output (Eclipse / VS Code Java extension)
+bin/
+**/bin/
+
+# SUSHI output — the committed artefact is forge-ig/generated/, written by compileConformance.
+forge-ig/fsh-generated/

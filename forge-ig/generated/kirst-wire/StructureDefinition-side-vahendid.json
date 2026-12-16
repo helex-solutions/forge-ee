@@ -1,0 +1,87 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "side-vahendid",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reference-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/side-vahendid",
+  "version": "0.1.0",
+  "name": "SideVahendid",
+  "title": "SideVahendid (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type sideVahendidType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/side-vahendid",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "side-vahendid",
+        "path": "side-vahendid",
+        "short": "SideVahendid (X-Road wire type)",
+        "definition": "Wire shape of the schema type sideVahendidType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "side-vahendid.telefon",
+        "path": "side-vahendid.telefon",
+        "short": "telefon",
+        "definition": "Wire element telefon (telefonType) of sideVahendidType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/side-vahendid"
+          }
+        ]
+      },
+      {
+        "id": "side-vahendid.email",
+        "path": "side-vahendid.email",
+        "short": "email",
+        "definition": "Wire element email (emailType) of sideVahendidType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 64,
+        "constraint": [
+          {
+            "key": "email-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [\\w\\d\\-_\\.]+@[\\w\\d\\-_\\.]{2,}\\.\\w{2,4}",
+            "expression": "$this.matches('^[\\\\w\\\\d\\\\-_\\\\.]+@[\\\\w\\\\d\\\\-_\\\\.]{2,}\\\\.\\\\w{2,4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/side-vahendid"
+          }
+        ]
+      }
+    ]
+  }
+}

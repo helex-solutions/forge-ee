@@ -1,0 +1,170 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rahaline-lisa-detail-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "leping_rahaline_lisaResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-detail-response",
+  "version": "0.1.0",
+  "name": "RahalineLisaDetailResponse",
+  "title": "RahalineLisaDetailResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The annex-detail result.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-detail-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rahaline-lisa-detail-response",
+        "path": "rahaline-lisa-detail-response",
+        "short": "RahalineLisaDetailResponse (X-Road wire message)",
+        "definition": "The annex-detail result."
+      },
+      {
+        "id": "rahaline-lisa-detail-response.request",
+        "path": "rahaline-lisa-detail-response.request",
+        "short": "request",
+        "definition": "Wire element request (rahalineLisaDetailRequestType) of leping_rahaline_lisaResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-detail-response.request.lepinguLiik",
+        "path": "rahaline-lisa-detail-response.request.lepinguLiik",
+        "short": "lepinguLiik",
+        "definition": "Wire element lepinguLiik (lepinguLiikType) of rahalineLisaDetailRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/lepingu-liik"
+        }
+      },
+      {
+        "id": "rahaline-lisa-detail-response.request.aasta",
+        "path": "rahaline-lisa-detail-response.request.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (untyped) of rahalineLisaDetailRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rahaline-lisa-detail-response-request-aasta-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\d{4}",
+            "expression": "$this.toString().matches('^\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-detail-response"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-detail-response.request.poolaasta",
+        "path": "rahaline-lisa-detail-response.request.poolaasta",
+        "short": "poolaasta",
+        "definition": "Wire element poolaasta (rtaPoolaastaType) of rahalineLisaDetailRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-poolaasta"
+        }
+      },
+      {
+        "id": "rahaline-lisa-detail-response.request.versioon",
+        "path": "rahaline-lisa-detail-response.request.versioon",
+        "short": "versioon",
+        "definition": "Wire element versioon (lepingVersioonType) of rahalineLisaDetailRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-versioon"
+        }
+      },
+      {
+        "id": "rahaline-lisa-detail-response.response",
+        "path": "rahaline-lisa-detail-response.response",
+        "short": "The annex detail plus the processing messages",
+        "definition": "The annex detail plus the processing messages.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-detail-response.response.rahalineLisaDetail",
+        "path": "rahaline-lisa-detail-response.response.rahalineLisaDetail",
+        "short": "The annex-row list wrapper",
+        "definition": "The annex-row list wrapper.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-detail"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-detail-response.response.vead",
+        "path": "rahaline-lisa-detail-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of rahalineLisaDetailResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

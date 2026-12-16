@@ -1,0 +1,234 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-preparaat-myyk",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "dispensing"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-preparaat-myyk",
+  "version": "0.1.0",
+  "name": "RetsPreparaatMyyk",
+  "title": "RetsPreparaatMyyk (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type preparaatMyykType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-preparaat-myyk",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-preparaat-myyk",
+        "path": "rets-preparaat-myyk",
+        "short": "RetsPreparaatMyyk (X-Road wire type)",
+        "definition": "Wire shape of the schema type preparaatMyykType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-preparaat-myyk.preparaatKood",
+        "path": "rets-preparaat-myyk.preparaatKood",
+        "short": "preparaatKood",
+        "definition": "Wire element preparaatKood (preparaatKoodType) of preparaatMyykType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-preparaat-myyk.soodusmaar",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-soodusmaar"
+          }
+        ],
+        "path": "rets-preparaat-myyk.soodusmaar",
+        "short": "soodusmaar",
+        "definition": "Wire element soodusmaar (soodusmaarType) of preparaatMyykType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-soodusmaar-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 0, 50, 75, 90, 100",
+            "expression": "$this in (0 | 50 | 75 | 90 | 100)",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-preparaat-myyk"
+          }
+        ]
+      },
+      {
+        "id": "rets-preparaat-myyk.vajalikudTingimused",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "vajalikud_tingimused"
+          }
+        ],
+        "path": "rets-preparaat-myyk.vajalikudTingimused",
+        "short": "vajalikud_tingimused",
+        "definition": "Wire element vajalikud_tingimused (vajalikud_tingimusedType) of preparaatMyykType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-preparaat-myyk.vajalikudTingimusedText",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "vajalikud_tingimused_text"
+          }
+        ],
+        "path": "rets-preparaat-myyk.vajalikudTingimusedText",
+        "short": "vajalikud_tingimused_text",
+        "definition": "Wire element vajalikud_tingimused_text (selgitusType) of preparaatMyykType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-preparaat-myyk.originaalideArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "originaalide_arv"
+          }
+        ],
+        "path": "rets-preparaat-myyk.originaalideArv",
+        "short": "originaalide_arv",
+        "definition": "Wire element originaalide_arv (yhikute_kogusType) of preparaatMyykType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-preparaat-myyk.originaaliHind",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "originaali_hind"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-preparaat-myyk.originaaliHind",
+        "short": "originaali_hind",
+        "definition": "Wire element originaali_hind (hindType) of preparaatMyykType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-preparaat-myyk.originaaliHindValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "originaali_hindValuuta"
+          }
+        ],
+        "path": "rets-preparaat-myyk.originaaliHindValuuta",
+        "short": "originaali_hindValuuta",
+        "definition": "Wire element originaali_hindValuuta (valuutaType) of preparaatMyykType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "meaningWhenMissing": "Absent means EUR (the schema default).",
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-valuuta"
+        }
+      },
+      {
+        "id": "rets-preparaat-myyk.soodustatudSumma",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "soodustatud_summa"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-preparaat-myyk.soodustatudSumma",
+        "short": "soodustatud_summa",
+        "definition": "Wire element soodustatud_summa (hindType) of preparaatMyykType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-preparaat-myyk.soodustatudSummaValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "soodustatud_summaValuuta"
+          }
+        ],
+        "path": "rets-preparaat-myyk.soodustatudSummaValuuta",
+        "short": "soodustatud_summaValuuta",
+        "definition": "Wire element soodustatud_summaValuuta (valuutaType) of preparaatMyykType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "meaningWhenMissing": "Absent means EUR (the schema default).",
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-valuuta"
+        }
+      }
+    ]
+  }
+}

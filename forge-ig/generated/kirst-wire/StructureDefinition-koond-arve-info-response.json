@@ -1,0 +1,296 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "koond-arve-info-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "koond_arve_infoResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/koond-arve-info-response",
+  "version": "0.1.0",
+  "name": "KoondArveInfoResponse",
+  "title": "KoondArveInfoResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the koond_arve_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/koond-arve-info-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "koond-arve-info-response",
+        "path": "koond-arve-info-response",
+        "short": "KoondArveInfoResponse (X-Road wire message)",
+        "definition": "Wire shape of the koond_arve_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "koond-arve-info-response.request",
+        "path": "koond-arve-info-response.request",
+        "short": "request",
+        "definition": "Wire element request (koond_arve_infoRequestType) of koond_arve_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.request.koondarveTyyp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koondarve_tyyp"
+          }
+        ],
+        "path": "koond-arve-info-response.request.koondarveTyyp",
+        "short": "koondarve_tyyp",
+        "definition": "Wire element koondarve_tyyp (untyped) of koond_arve_infoRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/koond-arve-info-response-request-koondarve-tyyp"
+        }
+      },
+      {
+        "id": "koond-arve-info-response.request.alates",
+        "path": "koond-arve-info-response.request.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of koond_arve_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.request.kuni",
+        "path": "koond-arve-info-response.request.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of koond_arve_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.request.arveNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_number"
+          }
+        ],
+        "path": "koond-arve-info-response.request.arveNumber",
+        "short": "arve_number",
+        "definition": "Wire element arve_number (string) of koond_arve_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.response",
+        "path": "koond-arve-info-response.response",
+        "short": "response",
+        "definition": "Wire element response (koond_arve_infoResponseType) of koond_arve_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.response.arved",
+        "path": "koond-arve-info-response.response.arved",
+        "short": "arved",
+        "definition": "Wire element arved (untyped) of koond_arve_infoResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.response.arved.item",
+        "path": "koond-arve-info-response.response.arved.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of koond_arve_infoResponseType.arved. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.response.arved.item.arveNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_number"
+          }
+        ],
+        "path": "koond-arve-info-response.response.arved.item.arveNumber",
+        "short": "arve_number",
+        "definition": "Wire element arve_number (string) of koond_arve_infoResponseType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.response.arved.item.arveKuupaev",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_kuupaev"
+          }
+        ],
+        "path": "koond-arve-info-response.response.arved.item.arveKuupaev",
+        "short": "arve_kuupaev",
+        "definition": "Wire element arve_kuupaev (date) of koond_arve_infoResponseType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.response.arved.item.koondarveNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koondarve_number"
+          }
+        ],
+        "path": "koond-arve-info-response.response.arved.item.koondarveNumber",
+        "short": "koondarve_number",
+        "definition": "Wire element koondarve_number (string) of koond_arve_infoResponseType.arved.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.response.arved.item.hyvSumma",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "hyv_summa"
+          }
+        ],
+        "path": "koond-arve-info-response.response.arved.item.hyvSumma",
+        "short": "hyv_summa",
+        "definition": "Wire element hyv_summa (decimal) of koond_arve_infoResponseType.arved.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.response.arved.item.hyvSummaValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "hyv_summa_valuuta"
+          }
+        ],
+        "path": "koond-arve-info-response.response.arved.item.hyvSummaValuuta",
+        "short": "hyv_summa_valuuta",
+        "definition": "Wire element hyv_summa_valuuta (valuutaType) of koond_arve_infoResponseType.arved.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "koond-arve-info-response.response.arved.item.arveTyhistatud",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_tyhistatud"
+          }
+        ],
+        "path": "koond-arve-info-response.response.arved.item.arveTyhistatud",
+        "short": "arve_tyhistatud",
+        "definition": "Wire element arve_tyhistatud (boolean) of koond_arve_infoResponseType.arved.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-response.response.vead",
+        "path": "koond-arve-info-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of koond_arve_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

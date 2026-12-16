@@ -1,0 +1,57 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "wire-direction",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-bind"
+    }
+  ],
+  "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+  "name": "WireDirection",
+  "title": "Wire direction",
+  "status": "draft",
+  "description": "Whether this model describes a request or a response. A registry often uses one schema type in both directions with different cardinalities, so the direction is part of the model's identity rather than a property of the exchange.",
+  "fhirVersion": "5.0.0",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "expression": "StructureDefinition",
+      "type": "element"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Wire direction",
+        "definition": "Whether this model describes a request or a response. A registry often uses one schema type in both directions with different cardinalities, so the direction is part of the model's identity rather than a property of the exchange."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://helex.org/fhir/StructureDefinition/wire-direction"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      }
+    ]
+  }
+}

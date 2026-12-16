@@ -1,0 +1,97 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsYhikAnnusCs",
+  "id": "rets-yhik-annus",
+  "title": "Ühik",
+  "description": "Codes yhikAnnusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-yhik-annus",
+  "concept": [
+    {
+      "code": "TA",
+      "display": "tablett"
+    },
+    {
+      "code": "AN",
+      "display": "annus"
+    },
+    {
+      "code": "TK",
+      "display": "tükk"
+    },
+    {
+      "code": "TI",
+      "display": "tilk"
+    },
+    {
+      "code": "YH",
+      "display": "ühik"
+    },
+    {
+      "code": "AM",
+      "display": "ampull"
+    },
+    {
+      "code": "MG",
+      "display": "milligramm"
+    },
+    {
+      "code": "ML",
+      "display": "milliliiter"
+    },
+    {
+      "code": "KO",
+      "display": "komplekt"
+    },
+    {
+      "code": "SP",
+      "display": "supilusikas"
+    },
+    {
+      "code": "TL",
+      "display": "teelusikas"
+    },
+    {
+      "code": "TY",
+      "display": "toimaine ühik"
+    },
+    {
+      "code": "CP",
+      "display": "kapsel"
+    },
+    {
+      "code": "MI",
+      "display": "mikrogramm"
+    },
+    {
+      "code": "CM",
+      "display": "sentimeeter"
+    },
+    {
+      "code": "G",
+      "display": "gramm"
+    },
+    {
+      "code": "SY",
+      "display": "süstal"
+    },
+    {
+      "code": "SO",
+      "display": "sõrmeotsaühik"
+    },
+    {
+      "code": "PU",
+      "display": "pihustus"
+    },
+    {
+      "code": "MA",
+      "display": "mõõtannus"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 20
+}

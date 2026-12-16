@@ -1,0 +1,58 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-mlt-otsuseta-retseptid-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "mlt_otsuseta_retseptid"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "committee-decision"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-mlt-otsuseta-retseptid-request",
+  "version": "0.1.0",
+  "name": "RetsMltOtsusetaRetseptidRequest",
+  "title": "Müügiloa otsusete retseptide nimekiri",
+  "status": "draft",
+  "experimental": false,
+  "description": "Müügiloa otsusete retseptide nimekiri. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `mlt_otsuseta_retseptid`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-mlt-otsuseta-retseptid-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-mlt-otsuseta-retseptid-request",
+        "path": "rets-mlt-otsuseta-retseptid-request",
+        "short": "Müügiloa otsusete retseptide nimekiri",
+        "definition": "Müügiloa otsusete retseptide nimekiri. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `mlt_otsuseta_retseptid`."
+      },
+      {
+        "id": "rets-mlt-otsuseta-retseptid-request.keha",
+        "path": "rets-mlt-otsuseta-retseptid-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (mltOtsusetaRetseptidRequestType) of mlt_otsuseta_retseptid. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      }
+    ]
+  }
+}

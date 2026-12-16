@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "SuguVs",
+  "id": "sugu",
+  "title": "Sugu",
+  "description": "Every code of suguType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/sugu",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/sugu"
+      }
+    ]
+  }
+}

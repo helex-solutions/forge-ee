@@ -1,0 +1,228 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "meal-census",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/food/meal-census",
+  "version": "0.1.0",
+  "name": "MealCensus",
+  "title": "Meal census (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A ward's meal census for one meal to the food service, as pam hands it to the ledger. One entry of the request message of the event meal-census (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/food/meal-census",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "meal-census",
+        "path": "meal-census",
+        "short": "Meal census (message model)",
+        "definition": "A ward's meal census for one meal to the food service, as pam hands it to the ledger. One entry of the request message of the event meal-census (IXE.17 § The message)."
+      },
+      {
+        "id": "meal-census.ward",
+        "path": "meal-census.ward",
+        "short": "Ward",
+        "definition": "The ward, as its Organization.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.serviceDate",
+        "path": "meal-census.serviceDate",
+        "short": "Service date",
+        "definition": "The day the meal is served.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.meal",
+        "path": "meal-census.meal",
+        "short": "Meal",
+        "definition": "Which meal of the day.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines",
+        "path": "meal-census.lines",
+        "short": "Lines",
+        "definition": "One line per patient served.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.lineId",
+        "path": "meal-census.lines.lineId",
+        "short": "Line",
+        "definition": "The id of the line.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.room",
+        "path": "meal-census.lines.room",
+        "short": "Room",
+        "definition": "The patient's room.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.bed",
+        "path": "meal-census.lines.bed",
+        "short": "Bed",
+        "definition": "The patient's bed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.displayToken",
+        "path": "meal-census.lines.displayToken",
+        "short": "Display token",
+        "definition": "The token shown on the tray instead of the name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.diet",
+        "path": "meal-census.lines.diet",
+        "short": "Diet",
+        "definition": "The diet codes.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.texture",
+        "path": "meal-census.lines.texture",
+        "short": "Texture",
+        "definition": "The texture codes.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.exclusions",
+        "path": "meal-census.lines.exclusions",
+        "short": "Exclusions",
+        "definition": "The excluded food codes.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.supplements",
+        "path": "meal-census.lines.supplements",
+        "short": "Supplements",
+        "definition": "The supplement codes.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.eatingPlace",
+        "path": "meal-census.lines.eatingPlace",
+        "short": "Eating place",
+        "definition": "Where the patient eats.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.nilByMouth",
+        "path": "meal-census.lines.nilByMouth",
+        "short": "Nil by mouth",
+        "definition": "Whether the patient must not eat.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "meal-census.lines.amendmentOf",
+        "path": "meal-census.lines.amendmentOf",
+        "short": "Amendment of",
+        "definition": "The line this one amends.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

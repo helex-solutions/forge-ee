@@ -1,0 +1,49 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsMlTaotlusePohjusKoodCs",
+  "id": "rets-ml-taotluse-pohjus-kood",
+  "title": "Müügiloa taotluse põhjenduse kood",
+  "description": "Codes mlTaotlusePohjusKoodType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-ml-taotluse-pohjus-kood",
+  "concept": [
+    {
+      "code": "ML01",
+      "display": "Eestis puudub haiguse/seisundi raviks müügiloaga ravim."
+    },
+    {
+      "code": "ML02",
+      "display": "Müügiloaga ravimitel puudub sobiv ravimvorm."
+    },
+    {
+      "code": "ML03",
+      "display": "Müügiloaga ravimitel puudub sobiv tugevus (toimeaine sisaldus)."
+    },
+    {
+      "code": "ML04",
+      "display": "Müügiloaga ravimitel puudub sobiv pakend (kogus pakendis, materjal vm)."
+    },
+    {
+      "code": "ML05",
+      "display": "Kõik sobivad müügiloaga ravimid põhjustavad kõrvaltoimeid."
+    },
+    {
+      "code": "ML06",
+      "display": "Ükski müügiloaga ravim ei ole olnud piisavalt efektiivne."
+    },
+    {
+      "code": "ML07",
+      "display": "Eriarsti poolt määratud püsiravi."
+    },
+    {
+      "code": "ML08",
+      "display": "Muu meditsiiniline põhjus (lisada põhjendatud selgitus)."
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 8
+}

@@ -1,0 +1,128 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ettevotja-kontaktisikud-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "ettevotja_kontaktisikudResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reference-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ettevotja-kontaktisikud-response",
+  "version": "0.1.0",
+  "name": "EttevotjaKontaktisikudResponse",
+  "title": "EttevotjaKontaktisikudResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the ettevotja_kontaktisikudResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ettevotja-kontaktisikud-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ettevotja-kontaktisikud-response",
+        "path": "ettevotja-kontaktisikud-response",
+        "short": "EttevotjaKontaktisikudResponse (X-Road wire message)",
+        "definition": "Wire shape of the ettevotja_kontaktisikudResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "ettevotja-kontaktisikud-response.request",
+        "path": "ettevotja-kontaktisikud-response.request",
+        "short": "request",
+        "definition": "Wire element request (ettevotja_kontaktisikudRequestType) of ettevotja_kontaktisikudResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ettevotja-kontaktisikud-response.request.kontaktisik",
+        "path": "ettevotja-kontaktisikud-response.request.kontaktisik",
+        "short": "kontaktisik",
+        "definition": "Wire element kontaktisik (kontaktisikReqType) of ettevotja_kontaktisikudRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktisik-req"
+          }
+        ]
+      },
+      {
+        "id": "ettevotja-kontaktisikud-response.request.toiming",
+        "path": "ettevotja-kontaktisikud-response.request.toiming",
+        "short": "toiming",
+        "definition": "The service schema describes this element as: \"Kas andmete lisamine (C), kuvamine (R) või muutmine (U)\".",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "meaningWhenMissing": "Absent means R (the schema default).",
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/toiming"
+        }
+      },
+      {
+        "id": "ettevotja-kontaktisikud-response.response",
+        "path": "ettevotja-kontaktisikud-response.response",
+        "short": "response",
+        "definition": "Wire element response (ettevotja_kontaktisikudResponseType) of ettevotja_kontaktisikudResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ettevotja-kontaktisikud-response.response.kontaktisikud",
+        "path": "ettevotja-kontaktisikud-response.response.kontaktisikud",
+        "short": "kontaktisikud",
+        "definition": "Wire element kontaktisikud (kontaktisikudType) of ettevotja_kontaktisikudResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktisikud"
+          }
+        ]
+      },
+      {
+        "id": "ettevotja-kontaktisikud-response.response.vead",
+        "path": "ettevotja-kontaktisikud-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of ettevotja_kontaktisikudResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

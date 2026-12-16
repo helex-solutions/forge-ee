@@ -1,0 +1,876 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-vaade-2",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-vaade-2",
+  "version": "0.1.0",
+  "name": "TvlVaade2",
+  "title": "TvlVaade2 (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlVaade2Type, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-vaade-2",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-vaade-2",
+        "path": "tvl-vaade-2",
+        "short": "TvlVaade2 (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlVaade2Type, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-vaade-2.aaId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "aa_id"
+          }
+        ],
+        "path": "tvl-vaade-2.aaId",
+        "short": "aa_id",
+        "definition": "Wire element aa_id (string) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.acStaatus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ac_staatus"
+          }
+        ],
+        "path": "tvl-vaade-2.acStaatus",
+        "short": "ac_staatus",
+        "definition": "Wire element ac_staatus (tvlStaatusType) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-staatus"
+        }
+      },
+      {
+        "id": "tvl-vaade-2.aeViimaneMuudatus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ae_viimaneMuudatus"
+          }
+        ],
+        "path": "tvl-vaade-2.aeViimaneMuudatus",
+        "short": "ae_viimaneMuudatus",
+        "definition": "Wire element ae_viimaneMuudatus (dateTime) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.baAndmedEsitatud",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ba_andmedEsitatud"
+          }
+        ],
+        "path": "tvl-vaade-2.baAndmedEsitatud",
+        "short": "ba_andmedEsitatud",
+        "definition": "Wire element ba_andmedEsitatud (date) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bbTvlNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bb_tvlNumber"
+          }
+        ],
+        "path": "tvl-vaade-2.bbTvlNumber",
+        "short": "bb_tvlNumber",
+        "definition": "Wire element bb_tvlNumber (string) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bcArst",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bc_arst"
+          }
+        ],
+        "path": "tvl-vaade-2.bcArst",
+        "short": "bc_arst",
+        "definition": "Wire element bc_arst (untyped) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bcArst.arstiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arsti_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "tvl-vaade-2.bcArst.arstiKood",
+        "short": "arsti_kood",
+        "definition": "Wire element arsti_kood (arstiKoodType) of tvlVaade2Type.bc_arst. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNnMmTtGgHh]\\d{5})",
+            "expression": "$this.matches('^([DdNnMmTtGgHh]\\\\d{5})$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-vaade-2"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bcArst.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "tvl-vaade-2.bcArst.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (string) of tvlVaade2Type.bc_arst. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bcArst.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "tvl-vaade-2.bcArst.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of tvlVaade2Type.bc_arst. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bcArst.telefon",
+        "path": "tvl-vaade-2.bcArst.telefon",
+        "short": "telefon",
+        "definition": "Wire element telefon (telefonType) of tvlVaade2Type.bc_arst. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-vaade-2"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bcArst.arstiEriala",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "tvl-vaade-2.bcArst.arstiEriala",
+        "short": "arstiEriala",
+        "definition": "Wire element arstiEriala (arstiErialaType) of tvlVaade2Type.bc_arst. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4,
+        "constraint": [
+          {
+            "key": "arsti-eriala-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [eEnN]\\d{3}",
+            "expression": "$this.matches('^[eEnN]\\\\d{3}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-vaade-2"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bdArstiEriala",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bd_arstiEriala"
+          }
+        ],
+        "path": "tvl-vaade-2.bdArstiEriala",
+        "short": "bd_arstiEriala",
+        "definition": "Wire element bd_arstiEriala (string) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.beTto",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "be_tto"
+          }
+        ],
+        "path": "tvl-vaade-2.beTto",
+        "short": "be_tto",
+        "definition": "Wire element be_tto (jurIsikLihtType) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/jur-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bfTvlLiik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bf_tvlLiik"
+          }
+        ],
+        "path": "tvl-vaade-2.bfTvlLiik",
+        "short": "bf_tvlLiik",
+        "definition": "Wire element bf_tvlLiik (tvlLiikType) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-liik"
+        }
+      },
+      {
+        "id": "tvl-vaade-2.bgTvPohjus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bg_tvPohjus"
+          }
+        ],
+        "path": "tvl-vaade-2.bgTvPohjus",
+        "short": "bg_tvPohjus",
+        "definition": "Wire element bg_tvPohjus (tvPohjusType) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tv-pohjus"
+        }
+      },
+      {
+        "id": "tvl-vaade-2.bhEsmaseTvlAlgus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bh_esmaseTvlAlgus"
+          }
+        ],
+        "path": "tvl-vaade-2.bhEsmaseTvlAlgus",
+        "short": "bh_esmaseTvlAlgus",
+        "definition": "Wire element bh_esmaseTvlAlgus (date) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.biTvPerioodid",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bi_tvPerioodid"
+          }
+        ],
+        "path": "tvl-vaade-2.biTvPerioodid",
+        "short": "bi_tvPerioodid",
+        "definition": "Wire element bi_tvPerioodid (tvlRaviPerioodidVaadeType) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-ravi-perioodid-vaade"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bjTvpAlgus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bj_tvpAlgus"
+          }
+        ],
+        "path": "tvl-vaade-2.bjTvpAlgus",
+        "short": "bj_tvpAlgus",
+        "definition": "Wire element bj_tvpAlgus (date) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bkTvpLopp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bk_tvpLopp"
+          }
+        ],
+        "path": "tvl-vaade-2.bkTvpLopp",
+        "short": "bk_tvpLopp",
+        "definition": "Wire element bk_tvpLopp (date) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.blTvIsik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bl_tvIsik"
+          }
+        ],
+        "path": "tvl-vaade-2.blTvIsik",
+        "short": "bl_tvIsik",
+        "definition": "Wire element bl_tvIsik (isikLihtType) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bmHooldatav",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bm_hooldatav"
+          }
+        ],
+        "path": "tvl-vaade-2.bmHooldatav",
+        "short": "bm_hooldatav",
+        "definition": "Wire element bm_hooldatav (isikLihtType) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bnDiagnoos",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bn_diagnoos"
+          }
+        ],
+        "path": "tvl-vaade-2.bnDiagnoos",
+        "short": "bn_diagnoos",
+        "definition": "Wire element bn_diagnoos (string) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bpSynnituseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bp_synnituseAeg"
+          }
+        ],
+        "path": "tvl-vaade-2.bpSynnituseAeg",
+        "short": "bp_synnituseAeg",
+        "definition": "Wire element bp_synnituseAeg (date) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bqRaviEiramine",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bq_raviEiramine"
+          }
+        ],
+        "path": "tvl-vaade-2.bqRaviEiramine",
+        "short": "bq_raviEiramine",
+        "definition": "Wire element bq_raviEiramine (untyped) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bqRaviEiramine.aeg",
+        "path": "tvl-vaade-2.bqRaviEiramine.aeg",
+        "short": "aeg",
+        "definition": "Wire element aeg (date) of tvlVaade2Type.bq_raviEiramine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bqRaviEiramine.pohjus",
+        "path": "tvl-vaade-2.bqRaviEiramine.pohjus",
+        "short": "pohjus",
+        "definition": "Wire element pohjus (tvlRaviEiraminePohjusType) of tvlVaade2Type.bq_raviEiramine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-ravi-eiramine-pohjus"
+        }
+      },
+      {
+        "id": "tvl-vaade-2.bsTvlLopetamiseOtsus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bs_tvlLopetamiseOtsus"
+          }
+        ],
+        "path": "tvl-vaade-2.bsTvlLopetamiseOtsus",
+        "short": "bs_tvlLopetamiseOtsus",
+        "definition": "Wire element bs_tvlLopetamiseOtsus (tvlLopetamiseOtsusType) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-lopetamise-otsus"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.btEsmaseTvlId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bt_esmaseTvlId"
+          }
+        ],
+        "path": "tvl-vaade-2.btEsmaseTvlId",
+        "short": "bt_esmaseTvlId",
+        "definition": "Wire element bt_esmaseTvlId (string) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.buValjamakseKonto",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bu_valjamakseKonto"
+          }
+        ],
+        "path": "tvl-vaade-2.buValjamakseKonto",
+        "short": "bu_valjamakseKonto",
+        "definition": "Wire element bu_valjamakseKonto (string) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.bvValjamakseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "bv_valjamakseAeg"
+          }
+        ],
+        "path": "tvl-vaade-2.bvValjamakseAeg",
+        "short": "bv_valjamakseAeg",
+        "definition": "Wire element bv_valjamakseAeg (date) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.eaAndmedEsitatud",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ea_andmedEsitatud"
+          }
+        ],
+        "path": "tvl-vaade-2.eaAndmedEsitatud",
+        "short": "ea_andmedEsitatud",
+        "definition": "Wire element ea_andmedEsitatud (date) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.ebTooAndja",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eb_tooAndja"
+          }
+        ],
+        "path": "tvl-vaade-2.ebTooAndja",
+        "short": "eb_tooAndja",
+        "definition": "Wire element eb_tooAndja (jurIsikLihtType) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/jur-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.ecReaalneKuuTasu",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ec_reaalneKuuTasu"
+          }
+        ],
+        "path": "tvl-vaade-2.ecReaalneKuuTasu",
+        "short": "ec_reaalneKuuTasu",
+        "definition": "Wire element ec_reaalneKuuTasu (untyped) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.ecReaalneKuuTasu.reaalneKuuTasu",
+        "path": "tvl-vaade-2.ecReaalneKuuTasu.reaalneKuuTasu",
+        "short": "reaalneKuuTasu",
+        "definition": "Wire element reaalneKuuTasu (decimal) of tvlVaade2Type.ec_reaalneKuuTasu. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.ecReaalneKuuTasu.reaalneKuuTasuValuuta",
+        "path": "tvl-vaade-2.ecReaalneKuuTasu.reaalneKuuTasuValuuta",
+        "short": "reaalneKuuTasuValuuta",
+        "definition": "Wire element reaalneKuuTasuValuuta (valuutaType) of tvlVaade2Type.ec_reaalneKuuTasu. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "tvl-vaade-2.edTooOnnetuseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ed_tooOnnetuseAeg"
+          }
+        ],
+        "path": "tvl-vaade-2.edTooOnnetuseAeg",
+        "short": "ed_tooOnnetuseAeg",
+        "definition": "Wire element ed_tooOnnetuseAeg (date) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.eeKergemToo",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ee_kergemToo"
+          }
+        ],
+        "path": "tvl-vaade-2.eeKergemToo",
+        "short": "ee_kergemToo",
+        "definition": "Wire element ee_kergemToo (tvlKergemToo2Type) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-kergem-too-2"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.egPuudubOigusHyvitisele",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eg_puudubOigusHyvitisele"
+          }
+        ],
+        "path": "tvl-vaade-2.egPuudubOigusHyvitisele",
+        "short": "eg_puudubOigusHyvitisele",
+        "definition": "Wire element eg_puudubOigusHyvitisele (tvlPuudubOigusType) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-puudub-oigus"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.eiPiirangud",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ei_piirangud"
+          }
+        ],
+        "path": "tvl-vaade-2.eiPiirangud",
+        "short": "ei_piirangud",
+        "definition": "Wire element ei_piirangud (untyped) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.eiPiirangud.tkhSaajaPiirangAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tkh_saaja_piirang_alates"
+          }
+        ],
+        "path": "tvl-vaade-2.eiPiirangud.tkhSaajaPiirangAlates",
+        "short": "tkh_saaja_piirang_alates",
+        "definition": "Wire element tkh_saaja_piirang_alates (date) of tvlVaade2Type.ei_piirangud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.faKohtutaitur",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "fa_kohtutaitur"
+          }
+        ],
+        "path": "tvl-vaade-2.faKohtutaitur",
+        "short": "fa_kohtutaitur",
+        "definition": "Wire element fa_kohtutaitur (untyped) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.faKohtutaitur.nimi",
+        "path": "tvl-vaade-2.faKohtutaitur.nimi",
+        "short": "nimi",
+        "definition": "Wire element nimi (string) of tvlVaade2Type.fa_kohtutaitur. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-vaade-2.imArvutatudSuurused",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "im_arvutatudSuurused"
+          }
+        ],
+        "path": "tvl-vaade-2.imArvutatudSuurused",
+        "short": "im_arvutatudSuurused",
+        "definition": "Wire element im_arvutatudSuurused (tvlArvutatudSuurused2Type) of tvlVaade2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arvutatud-suurused-2"
+          }
+        ]
+      }
+    ]
+  }
+}

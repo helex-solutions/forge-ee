@@ -1,0 +1,126 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-apteek-2",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-apteek-2",
+  "version": "0.1.0",
+  "name": "RetsApteek2",
+  "title": "RetsApteek2 (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type apteek2Type, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-apteek-2",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-apteek-2",
+        "path": "rets-apteek-2",
+        "short": "RetsApteek2 (X-Road wire type)",
+        "definition": "Wire shape of the schema type apteek2Type, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-apteek-2.tegevuskohaKood",
+        "path": "rets-apteek-2.tegevuskohaKood",
+        "short": "tegevuskohaKood",
+        "definition": "Wire element tegevuskohaKood (apteekTegevuskohaKoodType) of apteek2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-apteek-2.apteekKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "apteek_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-apteek-2.apteekKood",
+        "short": "apteek_kood",
+        "definition": "Wire element apteek_kood (jurIsikuKoodType) of apteek2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-apteek-2.apteekNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "apteek_nimi"
+          }
+        ],
+        "path": "rets-apteek-2.apteekNimi",
+        "short": "apteek_nimi",
+        "definition": "Wire element apteek_nimi (jurIsikuNimiType) of apteek2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 80
+      },
+      {
+        "id": "rets-apteek-2.proviisorKood",
+        "path": "rets-apteek-2.proviisorKood",
+        "short": "proviisorKood",
+        "definition": "Wire element proviisorKood (proviisorKoodType) of apteek2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-apteek-2.proviisorNimi",
+        "path": "rets-apteek-2.proviisorNimi",
+        "short": "proviisorNimi",
+        "definition": "Wire element proviisorNimi (proviisorNimiType) of apteek2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

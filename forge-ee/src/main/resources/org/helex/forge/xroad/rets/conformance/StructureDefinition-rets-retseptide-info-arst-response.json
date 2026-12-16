@@ -1,0 +1,253 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retseptide-info-arst-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retseptide_info_arstResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-info-arst-response",
+  "version": "0.1.0",
+  "name": "RetsRetseptideInfoArstResponse",
+  "title": "Retseptide info arstile",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retseptide info arstile. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptide_info_arstResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-info-arst-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retseptide-info-arst-response",
+        "path": "rets-retseptide-info-arst-response",
+        "short": "Retseptide info arstile",
+        "definition": "Retseptide info arstile. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptide_info_arstResponse`."
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.paring",
+        "path": "rets-retseptide-info-arst-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (retseptide_info_arstRequestType) of retseptide_info_arstResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.paring.drKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "rets-retseptide-info-arst-response.paring.drKood",
+        "short": "dr_kood",
+        "definition": "Wire element dr_kood (arstiKoodType) of retseptide_info_arstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "rets-arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNn]\\d{5})|([Mm]\\d{4,5})",
+            "expression": "$this.matches('^([DdNn]\\\\d{5})|([Mm]\\\\d{4,5})$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-info-arst-response"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.paring.patsientKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsient_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retseptide-info-arst-response.paring.patsientKood",
+        "short": "patsient_kood",
+        "definition": "Wire element patsient_kood (isikukoodType) of retseptide_info_arstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.paring.koostatud",
+        "path": "rets-retseptide-info-arst-response.paring.koostatud",
+        "short": "koostatud",
+        "definition": "Wire element koostatud (ajavahemikType) of retseptide_info_arstRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.paring.retseptideNumbrid",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "retseptide_numbrid"
+          }
+        ],
+        "path": "rets-retseptide-info-arst-response.paring.retseptideNumbrid",
+        "short": "retseptide_numbrid",
+        "definition": "Wire element retseptide_numbrid (untyped) of retseptide_info_arstRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.paring.retseptideNumbrid.retseptiNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "retsepti_number"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retseptide-info-arst-response.paring.retseptideNumbrid.retseptiNumber",
+        "short": "retsepti_number",
+        "definition": "Wire element retsepti_number (retseptinumberType) of retseptide_info_arstRequestType.retseptide_numbrid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.paring.staatused",
+        "path": "rets-retseptide-info-arst-response.paring.staatused",
+        "short": "staatused",
+        "definition": "Wire element staatused (untyped) of retseptide_info_arstRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.paring.staatused.staatus",
+        "path": "rets-retseptide-info-arst-response.paring.staatused.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (staatusType) of retseptide_info_arstRequestType.staatused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-staatus"
+        }
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.keha",
+        "path": "rets-retseptide-info-arst-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptide_info_arstResponseType) of retseptide_info_arstResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.keha.teated",
+        "path": "rets-retseptide-info-arst-response.keha.teated",
+        "short": "teated",
+        "definition": "Wire element teated (veadArrayType) of retseptide_info_arstResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.keha.retseptid",
+        "path": "rets-retseptide-info-arst-response.keha.retseptid",
+        "short": "retseptid",
+        "definition": "Wire element retseptid (untyped) of retseptide_info_arstResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-arst-response.keha.retseptid.retsept",
+        "path": "rets-retseptide-info-arst-response.keha.retseptid.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (retseptiInfo2Type) of retseptide_info_arstResponseType.retseptid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-info-2"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsAnnulleerimisePohjusKoodCs",
+  "id": "rets-annulleerimise-pohjus-kood",
+  "title": "Annulleerimise põhjus",
+  "description": "Codes annulleerimisePohjusKoodType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-annulleerimise-pohjus-kood",
+  "concept": [
+    {
+      "code": "AN01",
+      "display": "Raviskeemi muudatus: soovimatu koos- või kõrvaltoime"
+    },
+    {
+      "code": "AN02",
+      "display": "Raviskeemi muudatus: puudub oodatud ravitulemus"
+    },
+    {
+      "code": "AN03",
+      "display": "Raviskeemi muudatus: täpsustunud diagnoos"
+    },
+    {
+      "code": "AN04",
+      "display": "Ravi dubleeriv retsept"
+    },
+    {
+      "code": "AN05",
+      "display": "Ravi/MS kasutamise lõpetamine: ravivajaduse lõppemine"
+    },
+    {
+      "code": "AN06",
+      "display": "Ekslik vormistamine"
+    },
+    {
+      "code": "AN07",
+      "display": "Narkootilise retsepti erandkorras annulleerimine"
+    },
+    {
+      "code": "AN08",
+      "display": "Ravi lõpetamine: ravimiskeemist eemaldamine"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 8
+}

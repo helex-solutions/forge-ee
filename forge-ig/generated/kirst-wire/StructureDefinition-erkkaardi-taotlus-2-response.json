@@ -1,0 +1,254 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "erkkaardi-taotlus-2-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "erkkaardi_taotlus2Response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "ehic"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaardi-taotlus-2-response",
+  "version": "0.1.0",
+  "name": "ErkkaardiTaotlus2Response",
+  "title": "ErkkaardiTaotlus2Response (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The ERK / EHIC card-query result.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaardi-taotlus-2-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "erkkaardi-taotlus-2-response",
+        "path": "erkkaardi-taotlus-2-response",
+        "short": "ErkkaardiTaotlus2Response (X-Road wire message)",
+        "definition": "The ERK / EHIC card-query result."
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.request",
+        "path": "erkkaardi-taotlus-2-response.request",
+        "short": "request",
+        "definition": "Wire element request (erkkaardi_taotlus2RequestType) of erkkaardi_taotlus2Response. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.request.seotudIsikud",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "seotud_isikud"
+          }
+        ],
+        "path": "erkkaardi-taotlus-2-response.request.seotudIsikud",
+        "short": "seotud_isikud",
+        "definition": "Wire element seotud_isikud (boolean) of erkkaardi_taotlus2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.request.omanik",
+        "path": "erkkaardi-taotlus-2-response.request.omanik",
+        "short": "omanik",
+        "definition": "Wire element omanik (isikLihtType) of erkkaardi_taotlus2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.request.byroo",
+        "path": "erkkaardi-taotlus-2-response.request.byroo",
+        "short": "byroo",
+        "definition": "Wire element byroo (byroodEnumType) of erkkaardi_taotlus2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/byrood-enum"
+        }
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.request.aadress",
+        "path": "erkkaardi-taotlus-2-response.request.aadress",
+        "short": "aadress",
+        "definition": "Wire element aadress (igaAadressType) of erkkaardi_taotlus2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/iga-aadress"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.request.kinnita",
+        "path": "erkkaardi-taotlus-2-response.request.kinnita",
+        "short": "kinnita",
+        "definition": "Wire element kinnita (integer) of erkkaardi_taotlus2RequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "meaningWhenMissing": "Absent means 0 (the schema default)."
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.response",
+        "path": "erkkaardi-taotlus-2-response.response",
+        "short": "The queried persons plus the fault / dispatch fields",
+        "definition": "The queried persons plus the fault / dispatch fields.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.response.faultCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "erkkaardi-taotlus-2-response.response.faultCode",
+        "short": "Fault code",
+        "definition": "Fault code, when the query failed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.response.faultString",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "erkkaardi-taotlus-2-response.response.faultString",
+        "short": "Fault message",
+        "definition": "Fault message, when the query failed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.response.isikud",
+        "path": "erkkaardi-taotlus-2-response.response.isikud",
+        "short": "The queried persons and their cards",
+        "definition": "The queried persons and their cards (erkIsikudType).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erk-isikud"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.response.aadress",
+        "path": "erkkaardi-taotlus-2-response.response.aadress",
+        "short": "Where a newly ordered card would be sent",
+        "definition": "Where a newly ordered card would be sent (igaAadressType).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/iga-aadress"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.response.byroo",
+        "path": "erkkaardi-taotlus-2-response.response.byroo",
+        "short": "Bureau a newly ordered card would be sent to",
+        "definition": "Bureau a newly ordered card would be sent to (byroodEnumType).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/byrood-enum"
+        }
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.response.tohibTeiseleTaotleda",
+        "path": "erkkaardi-taotlus-2-response.response.tohibTeiseleTaotleda",
+        "short": "Date from which the person may apply on another's behalf",
+        "definition": "Date from which the person may apply on another's behalf (xsd:date).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-response.response.teade",
+        "path": "erkkaardi-taotlus-2-response.response.teade",
+        "short": "Free-text message",
+        "definition": "Free-text message.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

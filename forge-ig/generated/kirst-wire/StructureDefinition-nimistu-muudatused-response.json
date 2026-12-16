@@ -1,0 +1,580 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "nimistu-muudatused-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "nimistu_muudatusedResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "gp-patient-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-muudatused-response",
+  "version": "0.1.0",
+  "name": "NimistuMuudatusedResponse",
+  "title": "NimistuMuudatusedResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the nimistu_muudatusedResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-muudatused-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "nimistu-muudatused-response",
+        "path": "nimistu-muudatused-response",
+        "short": "NimistuMuudatusedResponse (X-Road wire message)",
+        "definition": "Wire shape of the nimistu_muudatusedResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "nimistu-muudatused-response.request",
+        "path": "nimistu-muudatused-response.request",
+        "short": "request",
+        "definition": "Wire element request (nimistu_muudatusedRequestType) of nimistu_muudatusedResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.request.perearst",
+        "path": "nimistu-muudatused-response.request.perearst",
+        "short": "perearst",
+        "definition": "Wire element perearst (eeIsikLihtType) of nimistu_muudatusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ee-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.request.nimistu",
+        "path": "nimistu-muudatused-response.request.nimistu",
+        "short": "nimistu",
+        "definition": "Wire element nimistu (nimistuKoodType) of nimistu_muudatusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-muudatused-response"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.request.alates",
+        "path": "nimistu-muudatused-response.request.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of nimistu_muudatusedRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.request.kuni",
+        "path": "nimistu-muudatused-response.request.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of nimistu_muudatusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response",
+        "path": "nimistu-muudatused-response.response",
+        "short": "response",
+        "definition": "Wire element response (nimistu_muudatusedResponseType) of nimistu_muudatusedResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.faultCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.faultCode",
+        "short": "faultCode",
+        "definition": "Wire element faultCode (string) of nimistu_muudatusedResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.faultString",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.faultString",
+        "short": "faultString",
+        "definition": "Wire element faultString (string) of nimistu_muudatusedResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.alates",
+        "path": "nimistu-muudatused-response.response.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of nimistu_muudatusedResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.kuni",
+        "path": "nimistu-muudatused-response.response.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of nimistu_muudatusedResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu",
+        "path": "nimistu-muudatused-response.response.nimistu",
+        "short": "nimistu",
+        "definition": "Wire element nimistu (untyped) of nimistu_muudatusedResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.perearst",
+        "path": "nimistu-muudatused-response.response.nimistu.perearst",
+        "short": "perearst",
+        "definition": "Wire element perearst (isikArstAegType) of nimistu_muudatusedResponseType.nimistu. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-arst-aeg"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.nimistuKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistu_kood"
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.nimistuKood",
+        "short": "nimistu_kood",
+        "definition": "Wire element nimistu_kood (nimistuKoodType) of nimistu_muudatusedResponseType.nimistu. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-muudatused-response"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid",
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid",
+        "short": "patsiendid",
+        "definition": "Wire element patsiendid (untyped) of nimistu_muudatusedResponseType.nimistu. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item",
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of nimistu_muudatusedResponseType.nimistu.patsiendid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (igaIsikukoodType) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (string) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.kindlustatud",
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.kindlustatud",
+        "short": "kindlustatud",
+        "definition": "Wire element kindlustatud (boolean) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ],
+        "meaningWhenMissing": "Absent means false (the schema default)."
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.kindlustatuseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kindlustatuse_aeg"
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.kindlustatuseAeg",
+        "short": "kindlustatuse_aeg",
+        "definition": "Wire element kindlustatuse_aeg (date) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.alus",
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.alus",
+        "short": "alus",
+        "definition": "Wire element alus (string) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.nimistus",
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.nimistus",
+        "short": "nimistus",
+        "definition": "Wire element nimistus (string) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.avalduseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "avalduse_aeg"
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.avalduseAeg",
+        "short": "avalduse_aeg",
+        "definition": "Wire element avalduse_aeg (date) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.nimistusAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistus_alates"
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.nimistusAlates",
+        "short": "nimistus_alates",
+        "definition": "Wire element nimistus_alates (date) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.nimistusKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistus_kuni"
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.nimistusKuni",
+        "short": "nimistus_kuni",
+        "definition": "Wire element nimistus_kuni (date) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.nimistuKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistu_kood"
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.nimistuKood",
+        "short": "nimistu_kood",
+        "definition": "Wire element nimistu_kood (nimistuKoodType) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-muudatused-response"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.suund",
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.suund",
+        "short": "suund",
+        "definition": "Wire element suund (untyped) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/nimistu-muudatused-response-response-nimistu-patsiendid-i-f9b3eb"
+        }
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.pa2Kood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pa2_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.pa2Kood",
+        "short": "pa2_kood",
+        "definition": "Wire element pa2_kood (arstiKoodType) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNnMmTtGgHh]\\d{5})",
+            "expression": "$this.matches('^([DdNnMmTtGgHh]\\\\d{5})$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-muudatused-response"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.pa2Nimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pa2_nimi"
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.pa2Nimi",
+        "short": "pa2_nimi",
+        "definition": "Wire element pa2_nimi (string) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-response.response.nimistu.patsiendid.item.pa2Telefon",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pa2_telefon"
+          }
+        ],
+        "path": "nimistu-muudatused-response.response.nimistu.patsiendid.item.pa2Telefon",
+        "short": "pa2_telefon",
+        "definition": "Wire element pa2_telefon (telefonType) of nimistu_muudatusedResponseType.nimistu.patsiendid.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-muudatused-response"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "prh-saatmine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "prh_saatmineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/prh-saatmine-response",
+  "version": "0.1.0",
+  "name": "PrhSaatmineResponse",
+  "title": "PrhSaatmineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the prh_saatmineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/prh-saatmine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "prh-saatmine-response",
+        "path": "prh-saatmine-response",
+        "short": "PrhSaatmineResponse (X-Road wire message)",
+        "definition": "Wire shape of the prh_saatmineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "prh-saatmine-response.request",
+        "path": "prh-saatmine-response.request",
+        "short": "request",
+        "definition": "Wire element request (prh_saatmineRequestType) of prh_saatmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.request.arved",
+        "path": "prh-saatmine-response.request.arved",
+        "short": "arved",
+        "definition": "Wire element arved (untyped) of prh_saatmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.request.arved.item",
+        "path": "prh-saatmine-response.request.arved.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of prh_saatmineRequestType.arved. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.request.arved.item.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "prh-saatmine-response.request.arved.item.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of prh_saatmineRequestType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.request.arved.item.kuupaev",
+        "path": "prh-saatmine-response.request.arved.item.kuupaev",
+        "short": "kuupaev",
+        "definition": "Wire element kuupaev (date) of prh_saatmineRequestType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.request.arved.item.arveNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_number"
+          }
+        ],
+        "path": "prh-saatmine-response.request.arved.item.arveNumber",
+        "short": "arve_number",
+        "definition": "Wire element arve_number (string) of prh_saatmineRequestType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.request.arved.item.arveSumma",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_summa"
+          }
+        ],
+        "path": "prh-saatmine-response.request.arved.item.arveSumma",
+        "short": "arve_summa",
+        "definition": "Wire element arve_summa (decimal) of prh_saatmineRequestType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.request.arved.item.arveValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_valuuta"
+          }
+        ],
+        "path": "prh-saatmine-response.request.arved.item.arveValuuta",
+        "short": "arve_valuuta",
+        "definition": "Wire element arve_valuuta (valuutaType) of prh_saatmineRequestType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "prh-saatmine-response.request.arved.item.arstiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arsti_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "prh-saatmine-response.request.arved.item.arstiKood",
+        "short": "arsti_kood",
+        "definition": "Wire element arsti_kood (arstiKoodType) of prh_saatmineRequestType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNnMmTtGgHh]\\d{5})",
+            "expression": "$this.matches('^([DdNnMmTtGgHh]\\\\d{5})$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/prh-saatmine-response"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.request.arved.item.diagnoos",
+        "path": "prh-saatmine-response.request.arved.item.diagnoos",
+        "short": "diagnoos",
+        "definition": "Wire element diagnoos (string) of prh_saatmineRequestType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.request.arved.item.teenused",
+        "path": "prh-saatmine-response.request.arved.item.teenused",
+        "short": "teenused",
+        "definition": "Wire element teenused (untyped) of prh_saatmineRequestType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.request.arved.item.teenused.item",
+        "path": "prh-saatmine-response.request.arved.item.teenused.item",
+        "short": "item",
+        "definition": "Wire element item (prh_teenusType) of prh_saatmineRequestType.arved.item.teenused. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/prh-teenus"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.response",
+        "path": "prh-saatmine-response.response",
+        "short": "response",
+        "definition": "Wire element response (prh_saatmineResponseType) of prh_saatmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.response.arved",
+        "path": "prh-saatmine-response.response.arved",
+        "short": "arved",
+        "definition": "Wire element arved (untyped) of prh_saatmineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.response.arved.item",
+        "path": "prh-saatmine-response.response.arved.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of prh_saatmineResponseType.arved. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.response.arved.item.arveNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_number"
+          }
+        ],
+        "path": "prh-saatmine-response.response.arved.item.arveNumber",
+        "short": "arve_number",
+        "definition": "Wire element arve_number (string) of prh_saatmineResponseType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.response.arved.item.hyvSumma",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "hyv_summa"
+          }
+        ],
+        "path": "prh-saatmine-response.response.arved.item.hyvSumma",
+        "short": "hyv_summa",
+        "definition": "Wire element hyv_summa (decimal) of prh_saatmineResponseType.arved.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.response.arved.item.hyvSummaValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "hyv_summa_valuuta"
+          }
+        ],
+        "path": "prh-saatmine-response.response.arved.item.hyvSummaValuuta",
+        "short": "hyv_summa_valuuta",
+        "definition": "Wire element hyv_summa_valuuta (valuutaType) of prh_saatmineResponseType.arved.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "prh-saatmine-response.response.arved.item.arveSalvestatud",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_salvestatud"
+          }
+        ],
+        "path": "prh-saatmine-response.response.arved.item.arveSalvestatud",
+        "short": "arve_salvestatud",
+        "definition": "Wire element arve_salvestatud (boolean) of prh_saatmineResponseType.arved.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "prh-saatmine-response.response.arved.item.vead",
+        "path": "prh-saatmine-response.response.arved.item.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of prh_saatmineResponseType.arved.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

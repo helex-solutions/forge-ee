@@ -1,0 +1,115 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "raviteenuste-loetelu-ppa-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "raviteenuste_loetelu_ppa"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/raviteenuste-loetelu-ppa-request",
+  "version": "0.1.0",
+  "name": "RaviteenusteLoeteluPpaRequest",
+  "title": "RaviteenusteLoeteluPpaRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the raviteenuste_loetelu_ppa message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/raviteenuste-loetelu-ppa-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "raviteenuste-loetelu-ppa-request",
+        "path": "raviteenuste-loetelu-ppa-request",
+        "short": "RaviteenusteLoeteluPpaRequest (X-Road wire message)",
+        "definition": "Wire shape of the raviteenuste_loetelu_ppa message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-request.request",
+        "path": "raviteenuste-loetelu-ppa-request.request",
+        "short": "request",
+        "definition": "Wire element request (raviteenuste_loetelu_ppaRequestType) of raviteenuste_loetelu_ppa. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-request.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-request.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of raviteenuste_loetelu_ppaRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-request.request.raviteenuseAlguskuupaevAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "raviteenuse_alguskuupaev_alates"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-request.request.raviteenuseAlguskuupaevAlates",
+        "short": "raviteenuse_alguskuupaev_alates",
+        "definition": "Wire element raviteenuse_alguskuupaev_alates (date) of raviteenuste_loetelu_ppaRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "raviteenuste-loetelu-ppa-request.request.raviteenuseAlguskuupaevKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "raviteenuse_alguskuupaev_kuni"
+          }
+        ],
+        "path": "raviteenuste-loetelu-ppa-request.request.raviteenuseAlguskuupaevKuni",
+        "short": "raviteenuse_alguskuupaev_kuni",
+        "definition": "Wire element raviteenuse_alguskuupaev_kuni (date) of raviteenuste_loetelu_ppaRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

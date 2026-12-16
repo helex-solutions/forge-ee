@@ -1,0 +1,166 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-loetelu-ta-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tvl_loetelu_taResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-ta-response",
+  "version": "0.1.0",
+  "name": "TvlLoeteluTaResponse",
+  "title": "TvlLoeteluTaResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the tvl_loetelu_taResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-ta-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-loetelu-ta-response",
+        "path": "tvl-loetelu-ta-response",
+        "short": "TvlLoeteluTaResponse (X-Road wire message)",
+        "definition": "Wire shape of the tvl_loetelu_taResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-loetelu-ta-response.request",
+        "path": "tvl-loetelu-ta-response.request",
+        "short": "request",
+        "definition": "Wire element request (tvl_loetelu_taRequestType) of tvl_loetelu_taResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-ta-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "tvl-loetelu-ta-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (eeIsikukoodType) of tvl_loetelu_taRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 13,
+        "constraint": [
+          {
+            "key": "ee-isikukood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([eE]{2})?\\d{11}",
+            "expression": "$this.matches('^([eE]{2})?\\\\d{11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-ta-response"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-ta-response.request.staatus",
+        "path": "tvl-loetelu-ta-response.request.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (tvlStaatusTaType) of tvl_loetelu_taRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-staatus-ta"
+        }
+      },
+      {
+        "id": "tvl-loetelu-ta-response.request.tvPerioodAlgus",
+        "path": "tvl-loetelu-ta-response.request.tvPerioodAlgus",
+        "short": "tvPerioodAlgus",
+        "definition": "Wire element tvPerioodAlgus (date) of tvl_loetelu_taRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-ta-response.request.tvPerioodLopp",
+        "path": "tvl-loetelu-ta-response.request.tvPerioodLopp",
+        "short": "tvPerioodLopp",
+        "definition": "Wire element tvPerioodLopp (date) of tvl_loetelu_taRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-ta-response.response",
+        "path": "tvl-loetelu-ta-response.response",
+        "short": "response",
+        "definition": "Wire element response (tvl_loetelu_taResponseType) of tvl_loetelu_taResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-loetelu-ta-response.response.tvlidTa",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tvlid_ta"
+          }
+        ],
+        "path": "tvl-loetelu-ta-response.response.tvlidTa",
+        "short": "tvlid_ta",
+        "definition": "Wire element tvlid_ta (tvlLoeteluTaType) of tvl_loetelu_taResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-loetelu-ta"
+          }
+        ]
+      }
+    ]
+  }
+}

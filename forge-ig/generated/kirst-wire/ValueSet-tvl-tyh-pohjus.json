@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "TvlTyhPohjusVs",
+  "id": "tvl-tyh-pohjus",
+  "title": "TVL tühistamise põhjus",
+  "description": "Every code of tvlTyhPohjusType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-tyh-pohjus",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tvl-tyh-pohjus"
+      }
+    ]
+  }
+}

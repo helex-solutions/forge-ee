@@ -1,0 +1,332 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "immunisation-notice",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/notice/immunisation-notice",
+  "version": "0.1.0",
+  "name": "ImmunisationNotice",
+  "title": "Immunisation notice (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A notice of an immunisation to the national health information system, as meds hands it to the ledger. One entry of the request message of the event immunisation-notice (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/notice/immunisation-notice",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "immunisation-notice",
+        "path": "immunisation-notice",
+        "short": "Immunisation notice (message model)",
+        "definition": "A notice of an immunisation to the national health information system, as meds hands it to the ledger. One entry of the request message of the event immunisation-notice (IXE.17 § The message)."
+      },
+      {
+        "id": "immunisation-notice.immunisationId",
+        "path": "immunisation-notice.immunisationId",
+        "short": "Immunisation",
+        "definition": "The local id of the immunisation.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.patient",
+        "path": "immunisation-notice.patient",
+        "short": "Patient",
+        "definition": "Who was immunised.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.encounter",
+        "path": "immunisation-notice.encounter",
+        "short": "Encounter",
+        "definition": "The encounter of the immunisation.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.vaccineCode",
+        "path": "immunisation-notice.vaccineCode",
+        "short": "Vaccine",
+        "definition": "The vaccine product.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.atc",
+        "path": "immunisation-notice.atc",
+        "short": "ATC",
+        "definition": "The vaccine's ATC code.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.lotNumber",
+        "path": "immunisation-notice.lotNumber",
+        "short": "Lot",
+        "definition": "The vaccine lot number.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.expirationDate",
+        "path": "immunisation-notice.expirationDate",
+        "short": "Expires",
+        "definition": "When the lot expires.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.doseNumber",
+        "path": "immunisation-notice.doseNumber",
+        "short": "Dose number",
+        "definition": "The dose's number in the series.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.seriesDoses",
+        "path": "immunisation-notice.seriesDoses",
+        "short": "Series doses",
+        "definition": "How many doses the series has.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.targetDisease",
+        "path": "immunisation-notice.targetDisease",
+        "short": "Target disease",
+        "definition": "The diseases the vaccine protects against.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.occurrence",
+        "path": "immunisation-notice.occurrence",
+        "short": "Occurrence",
+        "definition": "When the vaccine was given.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.site",
+        "path": "immunisation-notice.site",
+        "short": "Site",
+        "definition": "Where on the body the vaccine was given.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.route",
+        "path": "immunisation-notice.route",
+        "short": "Route",
+        "definition": "How the vaccine was given.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.performer",
+        "path": "immunisation-notice.performer",
+        "short": "Performer",
+        "definition": "Who gave the vaccine.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.location",
+        "path": "immunisation-notice.location",
+        "short": "Location",
+        "definition": "Where the vaccine was given.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.reasonCode",
+        "path": "immunisation-notice.reasonCode",
+        "short": "Reason",
+        "definition": "Why the vaccine was given, as its display.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.doseQuantity",
+        "path": "immunisation-notice.doseQuantity",
+        "short": "Dose quantity",
+        "definition": "The amount of vaccine given.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.doseQuantity.value",
+        "path": "immunisation-notice.doseQuantity.value",
+        "short": "Value",
+        "definition": "The amount.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.doseQuantity.unit",
+        "path": "immunisation-notice.doseQuantity.unit",
+        "short": "Unit",
+        "definition": "The unit of the amount.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.nextDoseDate",
+        "path": "immunisation-notice.nextDoseDate",
+        "short": "Next dose",
+        "definition": "When the next dose is due.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.signingMethod",
+        "path": "immunisation-notice.signingMethod",
+        "short": "Signing method",
+        "definition": "How the notice was signed; absent on a cancel.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.signedContainer",
+        "path": "immunisation-notice.signedContainer",
+        "short": "Signed container",
+        "definition": "The signed container, as IxeSigning/{id}.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "immunisation-notice.nationalDocumentId",
+        "path": "immunisation-notice.nationalDocumentId",
+        "short": "National document",
+        "definition": "The national document id; empty on the first submit.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

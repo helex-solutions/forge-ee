@@ -1,0 +1,124 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-diagnoosid-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "diagnoosidResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-diagnoosid-response",
+  "version": "0.1.0",
+  "name": "RetsDiagnoosidResponse",
+  "title": "Diagnooside loetelu",
+  "status": "draft",
+  "experimental": false,
+  "description": "Diagnooside loetelu. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `diagnoosidResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-diagnoosid-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-diagnoosid-response",
+        "path": "rets-diagnoosid-response",
+        "short": "Diagnooside loetelu",
+        "definition": "Diagnooside loetelu. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `diagnoosidResponse`."
+      },
+      {
+        "id": "rets-diagnoosid-response.paring",
+        "path": "rets-diagnoosid-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (diagnoosidRequestType) of diagnoosidResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-diagnoosid-response.paring.diagnoosiKood",
+        "path": "rets-diagnoosid-response.paring.diagnoosiKood",
+        "short": "diagnoosiKood",
+        "definition": "Wire element diagnoosiKood (diagnoosiKoodType) of diagnoosidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-diagnoosid-response.paring.diagnoosiNimetus",
+        "path": "rets-diagnoosid-response.paring.diagnoosiNimetus",
+        "short": "diagnoosiNimetus",
+        "definition": "Wire element diagnoosiNimetus (diagnoosiNimetusType) of diagnoosidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-diagnoosid-response.keha",
+        "path": "rets-diagnoosid-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (diagnoosidResponseType) of diagnoosidResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-diagnoosid-response.keha.diagnoos",
+        "path": "rets-diagnoosid-response.keha.diagnoos",
+        "short": "diagnoos",
+        "definition": "Wire element diagnoos (diagnoosiLoeteluArrayType) of diagnoosidResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-diagnoosi-loetelu-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-diagnoosid-response.keha.vead",
+        "path": "rets-diagnoosid-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of diagnoosidResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

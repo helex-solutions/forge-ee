@@ -1,0 +1,92 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-atc-info-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "atc_info"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info-request",
+  "version": "0.1.0",
+  "name": "RetsAtcInfoRequest",
+  "title": "Toimeainete otsimine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Toimeainete otsimine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `atc_info`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-atc-info-request",
+        "path": "rets-atc-info-request",
+        "short": "Toimeainete otsimine",
+        "definition": "Toimeainete otsimine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `atc_info`."
+      },
+      {
+        "id": "rets-atc-info-request.keha",
+        "path": "rets-atc-info-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (ATCInfoRequestType) of atc_info. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-atc-info-request.keha.ATCKood",
+        "path": "rets-atc-info-request.keha.ATCKood",
+        "short": "ATCKood",
+        "definition": "Wire element ATCKood (ATCKoodType) of ATCInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-atc-info-request.keha.ATCNimetusEst",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ATCNimetus_est"
+          }
+        ],
+        "path": "rets-atc-info-request.keha.ATCNimetusEst",
+        "short": "ATCNimetus_est",
+        "definition": "Wire element ATCNimetus_est (ATCNimetusType) of ATCInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 500
+      }
+    ]
+  }
+}

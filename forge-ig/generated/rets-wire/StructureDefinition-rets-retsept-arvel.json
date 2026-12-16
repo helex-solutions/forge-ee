@@ -1,0 +1,107 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsept-arvel",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "invoicing"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-arvel",
+  "version": "0.1.0",
+  "name": "RetsRetseptArvel",
+  "title": "RetsRetseptArvel (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type retseptArvelType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-arvel",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsept-arvel",
+        "path": "rets-retsept-arvel",
+        "short": "RetsRetseptArvel (X-Road wire type)",
+        "definition": "Wire shape of the schema type retseptArvelType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-retsept-arvel.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retsept-arvel.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of retseptArvelType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-arvel.soodustatudSumma",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "soodustatud_summa"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-retsept-arvel.soodustatudSumma",
+        "short": "soodustatud_summa",
+        "definition": "Wire element soodustatud_summa (hindType) of retseptArvelType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-arvel.soodustatudSummaValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "soodustatud_summaValuuta"
+          }
+        ],
+        "path": "rets-retsept-arvel.soodustatudSummaValuuta",
+        "short": "soodustatud_summaValuuta",
+        "definition": "Wire element soodustatud_summaValuuta (valuutaType) of retseptArvelType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-valuuta"
+        }
+      }
+    ]
+  }
+}

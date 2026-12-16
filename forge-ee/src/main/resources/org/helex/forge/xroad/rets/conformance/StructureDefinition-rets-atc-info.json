@@ -1,0 +1,82 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-atc-info",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info",
+  "version": "0.1.0",
+  "name": "RetsAtcInfo",
+  "title": "RetsAtcInfo (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type atc_infoType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-atc-info",
+        "path": "rets-atc-info",
+        "short": "RetsAtcInfo (X-Road wire type)",
+        "definition": "Wire shape of the schema type atc_infoType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-atc-info.ATCKood",
+        "path": "rets-atc-info.ATCKood",
+        "short": "ATCKood",
+        "definition": "Wire element ATCKood (ATCKoodType) of atc_infoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-atc-info.ATCNimi",
+        "path": "rets-atc-info.ATCNimi",
+        "short": "ATCNimi",
+        "definition": "Wire element ATCNimi (ATCNimetusType) of atc_infoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 500
+      },
+      {
+        "id": "rets-atc-info.toimeained",
+        "path": "rets-atc-info.toimeained",
+        "short": "toimeained",
+        "definition": "Wire element toimeained (toimeaineArrayType) of atc_infoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-toimeaine-array"
+          }
+        ]
+      }
+    ]
+  }
+}

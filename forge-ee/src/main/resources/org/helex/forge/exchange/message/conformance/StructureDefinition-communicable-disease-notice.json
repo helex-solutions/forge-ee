@@ -1,0 +1,761 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "communicable-disease-notice",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/notice/communicable-disease-notice",
+  "version": "0.1.0",
+  "name": "CommunicableDiseaseNotice",
+  "title": "Communicable disease notice (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A notice of a communicable disease to the health authority, as doc hands it to the ledger. One entry of the request message of the event communicable-disease-notice (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/notice/communicable-disease-notice",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "communicable-disease-notice",
+        "path": "communicable-disease-notice",
+        "short": "Communicable disease notice (message model)",
+        "definition": "A notice of a communicable disease to the health authority, as doc hands it to the ledger. One entry of the request message of the event communicable-disease-notice (IXE.17 § The message)."
+      },
+      {
+        "id": "communicable-disease-notice.documentId",
+        "path": "communicable-disease-notice.documentId",
+        "short": "Document",
+        "definition": "The local id of the notice document.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.kind",
+        "path": "communicable-disease-notice.kind",
+        "short": "Kind",
+        "definition": "Whether the disease is suspected or confirmed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.patient",
+        "path": "communicable-disease-notice.patient",
+        "short": "Patient",
+        "definition": "Who has the disease.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.encounter",
+        "path": "communicable-disease-notice.encounter",
+        "short": "Encounter",
+        "definition": "The encounter the notice was written in.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseCode",
+        "path": "communicable-disease-notice.diseaseCode",
+        "short": "Disease",
+        "definition": "The notified disease.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseCode.system",
+        "path": "communicable-disease-notice.diseaseCode.system",
+        "short": "System",
+        "definition": "The code system of the disease code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseCode.code",
+        "path": "communicable-disease-notice.diseaseCode.code",
+        "short": "Code",
+        "definition": "The disease code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseCode.display",
+        "path": "communicable-disease-notice.diseaseCode.display",
+        "short": "Display",
+        "definition": "The disease display.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseCode.listVersion",
+        "path": "communicable-disease-notice.diseaseCode.listVersion",
+        "short": "List version",
+        "definition": "The version of the disease list.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.onsetDate",
+        "path": "communicable-disease-notice.onsetDate",
+        "short": "Onset",
+        "definition": "When the disease began.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diagnosisDate",
+        "path": "communicable-disease-notice.diagnosisDate",
+        "short": "Diagnosed",
+        "definition": "When the disease was diagnosed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.confirmationMethod",
+        "path": "communicable-disease-notice.confirmationMethod",
+        "short": "Confirmation method",
+        "definition": "How the diagnosis was confirmed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.labResultDocuments",
+        "path": "communicable-disease-notice.labResultDocuments",
+        "short": "Lab results",
+        "definition": "The laboratory results that confirmed the diagnosis.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.labResultDocuments.reference",
+        "path": "communicable-disease-notice.labResultDocuments.reference",
+        "short": "Report",
+        "definition": "The DiagnosticReport of the result.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.labResultDocuments.documentRoot",
+        "path": "communicable-disease-notice.labResultDocuments.documentRoot",
+        "short": "Document root",
+        "definition": "The root of the result document's national id.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.labResultDocuments.documentId",
+        "path": "communicable-disease-notice.labResultDocuments.documentId",
+        "short": "Document",
+        "definition": "The result document's national id.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.labResultDocuments.confirmedOn",
+        "path": "communicable-disease-notice.labResultDocuments.confirmedOn",
+        "short": "Confirmed on",
+        "definition": "The day the result confirmed the diagnosis.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.organism",
+        "path": "communicable-disease-notice.organism",
+        "short": "Organism",
+        "definition": "The causative organism.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.admittedAt",
+        "path": "communicable-disease-notice.admittedAt",
+        "short": "Admitted",
+        "definition": "The day the patient was admitted.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.careEpisodeNumber",
+        "path": "communicable-disease-notice.careEpisodeNumber",
+        "short": "Care episode",
+        "definition": "The national number of the care episode: its root as the urn:oid: system, the number as the value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Identifier"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific",
+        "path": "communicable-disease-notice.diseaseSpecific",
+        "short": "Disease-specific",
+        "definition": "What the doctor entered for the disease.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.immunisationStatus",
+        "path": "communicable-disease-notice.diseaseSpecific.immunisationStatus",
+        "short": "Immunisation status",
+        "definition": "The patient's immunisation against the disease.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.immunisationStatus.status",
+        "path": "communicable-disease-notice.diseaseSpecific.immunisationStatus.status",
+        "short": "Status",
+        "definition": "The immunisation status.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.immunisationStatus.lastDate",
+        "path": "communicable-disease-notice.diseaseSpecific.immunisationStatus.lastDate",
+        "short": "Last dose",
+        "definition": "The day of the last dose.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.immunisationStatus.doses",
+        "path": "communicable-disease-notice.diseaseSpecific.immunisationStatus.doses",
+        "short": "Doses",
+        "definition": "How many doses were given.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.pregnancy",
+        "path": "communicable-disease-notice.diseaseSpecific.pregnancy",
+        "short": "Pregnancy",
+        "definition": "The patient's pregnancy.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.pregnancy.pregnant",
+        "path": "communicable-disease-notice.diseaseSpecific.pregnancy.pregnant",
+        "short": "Pregnant",
+        "definition": "Whether the patient is pregnant.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.pregnancy.weeks",
+        "path": "communicable-disease-notice.diseaseSpecific.pregnancy.weeks",
+        "short": "Weeks",
+        "definition": "Completed weeks of pregnancy.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.pregnancy.days",
+        "path": "communicable-disease-notice.diseaseSpecific.pregnancy.days",
+        "short": "Days",
+        "definition": "Days beyond the completed weeks.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.route",
+        "path": "communicable-disease-notice.diseaseSpecific.route",
+        "short": "Route",
+        "definition": "How the disease was transmitted.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.route.kind",
+        "path": "communicable-disease-notice.diseaseSpecific.route.kind",
+        "short": "Kind",
+        "definition": "The kind of transmission route.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.route.code",
+        "path": "communicable-disease-notice.diseaseSpecific.route.code",
+        "short": "Code",
+        "definition": "The transmission route.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.route.text",
+        "path": "communicable-disease-notice.diseaseSpecific.route.text",
+        "short": "Text",
+        "definition": "The route as free text.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.travel",
+        "path": "communicable-disease-notice.diseaseSpecific.travel",
+        "short": "Travel",
+        "definition": "Travel before the disease began.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.travel.country",
+        "path": "communicable-disease-notice.diseaseSpecific.travel.country",
+        "short": "Country",
+        "definition": "The country travelled to, alpha-3.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.travel.from",
+        "path": "communicable-disease-notice.diseaseSpecific.travel.from",
+        "short": "From",
+        "definition": "When the stay began.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.travel.to",
+        "path": "communicable-disease-notice.diseaseSpecific.travel.to",
+        "short": "To",
+        "definition": "When the stay ended.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.animalBite",
+        "path": "communicable-disease-notice.diseaseSpecific.animalBite",
+        "short": "Animal bite",
+        "definition": "An animal bite behind the disease.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.animalBite.kind",
+        "path": "communicable-disease-notice.diseaseSpecific.animalBite.kind",
+        "short": "Kind",
+        "definition": "The kind of contact with the animal.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.animalBite.date",
+        "path": "communicable-disease-notice.diseaseSpecific.animalBite.date",
+        "short": "Date",
+        "definition": "When the bite happened.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.animalBite.species",
+        "path": "communicable-disease-notice.diseaseSpecific.animalBite.species",
+        "short": "Species",
+        "definition": "The animal species.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.animalBite.place",
+        "path": "communicable-disease-notice.diseaseSpecific.animalBite.place",
+        "short": "Place",
+        "definition": "Where the bite happened.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.animalBite.placeEhak",
+        "path": "communicable-disease-notice.diseaseSpecific.animalBite.placeEhak",
+        "short": "Place code",
+        "definition": "The administrative code of the place.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.animalBite.firstVisit",
+        "path": "communicable-disease-notice.diseaseSpecific.animalBite.firstVisit",
+        "short": "First visit",
+        "definition": "When the patient first sought care.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.diseaseSpecific.animalBite.observed",
+        "path": "communicable-disease-notice.diseaseSpecific.animalBite.observed",
+        "short": "Observed",
+        "definition": "Whether the animal was observed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.socioEconomicStatus",
+        "path": "communicable-disease-notice.socioEconomicStatus",
+        "short": "Socio-economic status",
+        "definition": "The patient's socio-economic status.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.socioEconomicStatus.status",
+        "path": "communicable-disease-notice.socioEconomicStatus.status",
+        "short": "Status",
+        "definition": "The socio-economic status.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.socioEconomicStatus.occupation",
+        "path": "communicable-disease-notice.socioEconomicStatus.occupation",
+        "short": "Occupation",
+        "definition": "The patient's occupation.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.socioEconomicStatus.workplace",
+        "path": "communicable-disease-notice.socioEconomicStatus.workplace",
+        "short": "Workplace",
+        "definition": "The patient's workplace.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.socioEconomicStatus.school",
+        "path": "communicable-disease-notice.socioEconomicStatus.school",
+        "short": "School",
+        "definition": "The patient's school.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.episode",
+        "path": "communicable-disease-notice.episode",
+        "short": "Episode",
+        "definition": "The episode of care the notice belongs to.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.condition",
+        "path": "communicable-disease-notice.condition",
+        "short": "Condition",
+        "definition": "The Condition the notice is about.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.author",
+        "path": "communicable-disease-notice.author",
+        "short": "Author",
+        "definition": "Who authored the notice.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.signingMethod",
+        "path": "communicable-disease-notice.signingMethod",
+        "short": "Signing method",
+        "definition": "How the notice was signed; absent on a cancel.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.signedContainer",
+        "path": "communicable-disease-notice.signedContainer",
+        "short": "Signed container",
+        "definition": "The signed container, as IxeSigning/{id}.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "communicable-disease-notice.nationalDocumentId",
+        "path": "communicable-disease-notice.nationalDocumentId",
+        "short": "National document",
+        "definition": "The national document id; empty on the first submit.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

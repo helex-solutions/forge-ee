@@ -1,0 +1,59 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "registry-submission",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/registry/registry-submission",
+  "version": "0.1.0",
+  "name": "RegistrySubmission",
+  "title": "Registry submission (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A submission to a national registry, as ixe's registry dispatcher hands it to the ledger. One entry of the request message of the event registry-submission (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/registry/registry-submission",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "registry-submission",
+        "path": "registry-submission",
+        "short": "Registry submission (message model)",
+        "definition": "A submission to a national registry, as ixe's registry dispatcher hands it to the ledger. One entry of the request message of the event registry-submission (IXE.17 § The message)."
+      },
+      {
+        "id": "registry-submission.submissionId",
+        "path": "registry-submission.submissionId",
+        "short": "Submission",
+        "definition": "The local id of the registry submission.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "registry-submission.profileId",
+        "path": "registry-submission.profileId",
+        "short": "Profile",
+        "definition": "The local id of the registry profile.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      }
+    ]
+  }
+}

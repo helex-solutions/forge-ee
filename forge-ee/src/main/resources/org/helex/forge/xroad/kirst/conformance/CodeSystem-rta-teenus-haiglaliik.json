@@ -1,0 +1,41 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaTeenusHaiglaliikCs",
+  "id": "rta-teenus-haiglaliik",
+  "title": "Haiglaliik",
+  "description": "Codes rtaTeenusHaiglaliikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-teenus-haiglaliik",
+  "concept": [
+    {
+      "code": "0004",
+      "display": "Piirkondlik haigla"
+    },
+    {
+      "code": "0005",
+      "display": "Keskhaigla"
+    },
+    {
+      "code": "0006",
+      "display": "Üldhaigla"
+    },
+    {
+      "code": "0007",
+      "display": "Kohalikud haiglad"
+    },
+    {
+      "code": "0008",
+      "display": "Valikupartner"
+    },
+    {
+      "code": "0009",
+      "display": "Perearst"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 6
+}

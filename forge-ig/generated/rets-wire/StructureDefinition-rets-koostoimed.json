@@ -1,0 +1,144 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-koostoimed",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostoimed",
+  "version": "0.1.0",
+  "name": "RetsKoostoimed",
+  "title": "RetsKoostoimed (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type koostoimedType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostoimed",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-koostoimed",
+        "path": "rets-koostoimed",
+        "short": "RetsKoostoimed (X-Road wire type)",
+        "definition": "Wire shape of the schema type koostoimedType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-koostoimed.klassifikatsioon",
+        "path": "rets-koostoimed.klassifikatsioon",
+        "short": "klassifikatsioon",
+        "definition": "Wire element klassifikatsioon (string) of koostoimedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoimed.tagajarg",
+        "path": "rets-koostoimed.tagajarg",
+        "short": "tagajarg",
+        "definition": "Wire element tagajarg (string) of koostoimedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoimed.soovitus",
+        "path": "rets-koostoimed.soovitus",
+        "short": "soovitus",
+        "definition": "Wire element soovitus (string) of koostoimedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoimed.link",
+        "path": "rets-koostoimed.link",
+        "short": "link",
+        "definition": "Wire element link (string) of koostoimedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoimed.taiendavKoostoime",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "taiendav_koostoime"
+          }
+        ],
+        "path": "rets-koostoimed.taiendavKoostoime",
+        "short": "taiendav_koostoime",
+        "definition": "Wire element taiendav_koostoime (boolean) of koostoimedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoimed.toimeained",
+        "path": "rets-koostoimed.toimeained",
+        "short": "toimeained",
+        "definition": "Wire element toimeained (toimeaine_detail_simpleArrayType) of koostoimedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-toimeaine-detail-simple-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoimed.seotudRetseptid",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "seotud_retseptid"
+          }
+        ],
+        "path": "rets-koostoimed.seotudRetseptid",
+        "short": "seotud_retseptid",
+        "definition": "Wire element seotud_retseptid (koostoimeRetseptidArrayType) of koostoimedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostoime-retseptid-array"
+          }
+        ]
+      }
+    ]
+  }
+}

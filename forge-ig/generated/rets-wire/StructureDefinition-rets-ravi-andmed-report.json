@@ -1,0 +1,238 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-ravi-andmed-report",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravi-andmed-report",
+  "version": "0.1.0",
+  "name": "RetsRaviAndmedReport",
+  "title": "RetsRaviAndmedReport (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type raviAndmedReportType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravi-andmed-report",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-ravi-andmed-report",
+        "path": "rets-ravi-andmed-report",
+        "short": "RetsRaviAndmedReport (X-Road wire type)",
+        "definition": "Wire shape of the schema type raviAndmedReportType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-ravi-andmed-report.toimeaine",
+        "path": "rets-ravi-andmed-report.toimeaine",
+        "short": "toimeaine",
+        "definition": "Wire element toimeaine (atc_info_mispType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info-misp"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravi-andmed-report.ravimvormiNimetus",
+        "path": "rets-ravi-andmed-report.ravimvormiNimetus",
+        "short": "ravimvormiNimetus",
+        "definition": "Wire element ravimvormiNimetus (ravimvormNimetusType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravi-andmed-report.ravimvormiKood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-ravi-andmed-report.ravimvormiKood",
+        "short": "ravimvormiKood",
+        "definition": "Wire element ravimvormiKood (ravimvormKoodType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-ravi-andmed-report.preparaatKood",
+        "path": "rets-ravi-andmed-report.preparaatKood",
+        "short": "preparaatKood",
+        "definition": "Wire element preparaatKood (preparaatKoodType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-ravi-andmed-report.preparaatNimetus",
+        "path": "rets-ravi-andmed-report.preparaatNimetus",
+        "short": "preparaatNimetus",
+        "definition": "Wire element preparaatNimetus (preparaatNimetusType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 200
+      },
+      {
+        "id": "rets-ravi-andmed-report.preparaadiKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_kogus"
+          }
+        ],
+        "path": "rets-ravi-andmed-report.preparaadiKogus",
+        "short": "preparaadi_kogus",
+        "definition": "Wire element preparaadi_kogus (yhikute_kogusType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravi-andmed-report.yhikuteKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_kogus"
+          }
+        ],
+        "path": "rets-ravi-andmed-report.yhikuteKogus",
+        "short": "yhikute_kogus",
+        "definition": "Wire element yhikute_kogus (yhikute_kogusType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravi-andmed-report.yhikuteYhik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_yhik"
+          }
+        ],
+        "path": "rets-ravi-andmed-report.yhikuteYhik",
+        "short": "yhikute_yhik",
+        "definition": "Wire element yhikute_yhik (yhikType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravi-andmed-report.yhikuteMahuKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_mahu_kogus"
+          }
+        ],
+        "path": "rets-ravi-andmed-report.yhikuteMahuKogus",
+        "short": "yhikute_mahu_kogus",
+        "definition": "Wire element yhikute_mahu_kogus (yhikute_kogusType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravi-andmed-report.yhikuteMahuYhik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_mahu_yhik"
+          }
+        ],
+        "path": "rets-ravi-andmed-report.yhikuteMahuYhik",
+        "short": "yhikute_mahu_yhik",
+        "definition": "Wire element yhikute_mahu_yhik (yhikType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravi-andmed-report.soodusmaar",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-soodusmaar"
+          }
+        ],
+        "path": "rets-ravi-andmed-report.soodusmaar",
+        "short": "soodusmaar",
+        "definition": "Wire element soodusmaar (soodusmaarType) of raviAndmedReportType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-soodusmaar-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 0, 50, 75, 90, 100",
+            "expression": "$this in (0 | 50 | 75 | 90 | 100)",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravi-andmed-report"
+          }
+        ]
+      }
+    ]
+  }
+}

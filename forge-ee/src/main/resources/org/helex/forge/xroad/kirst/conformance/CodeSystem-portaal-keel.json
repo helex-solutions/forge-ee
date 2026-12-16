@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "PortaalKeelCs",
+  "id": "portaal-keel",
+  "title": "Portaali keel",
+  "description": "Codes portaalKeelType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/portaal-keel",
+  "concept": [
+    {
+      "code": "ET",
+      "display": "Eesti"
+    },
+    {
+      "code": "EN",
+      "display": "Inglise"
+    },
+    {
+      "code": "RU",
+      "display": "Vene"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

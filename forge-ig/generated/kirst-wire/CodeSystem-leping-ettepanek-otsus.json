@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "LepingEttepanekOtsusCs",
+  "id": "leping-ettepanek-otsus",
+  "title": "Rahalise lisa halduri otsus ettepanekule",
+  "description": "Codes lepingEttepanekOtsusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/leping-ettepanek-otsus",
+  "concept": [
+    {
+      "code": "1",
+      "display": "Aktsepteeritud"
+    },
+    {
+      "code": "2",
+      "display": "Osaliselt aktsepteeritud"
+    },
+    {
+      "code": "3",
+      "display": "Tagasilükatud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

@@ -1,0 +1,81 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-toimeaine-detail-simple",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-toimeaine-detail-simple",
+  "version": "0.1.0",
+  "name": "RetsToimeaineDetailSimple",
+  "title": "RetsToimeaineDetailSimple (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type toimeaine_detail_simpleType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-toimeaine-detail-simple",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-toimeaine-detail-simple",
+        "path": "rets-toimeaine-detail-simple",
+        "short": "RetsToimeaineDetailSimple (X-Road wire type)",
+        "definition": "Wire shape of the schema type toimeaine_detail_simpleType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-toimeaine-detail-simple.toimeaineKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_kood"
+          }
+        ],
+        "path": "rets-toimeaine-detail-simple.toimeaineKood",
+        "short": "toimeaine_kood",
+        "definition": "Wire element toimeaine_kood (toimeaineKoodType) of toimeaine_detail_simpleType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-toimeaine-detail-simple.toimeaineNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_nimi"
+          }
+        ],
+        "path": "rets-toimeaine-detail-simple.toimeaineNimi",
+        "short": "toimeaine_nimi",
+        "definition": "Wire element toimeaine_nimi (toimeaineNimiType) of toimeaine_detail_simpleType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 250
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsMuutmisePohjusKoodCs",
+  "id": "rets-muutmise-pohjus-kood",
+  "title": "Muutmise põhjus",
+  "description": "Codes muutmisePohjusKoodType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-muutmise-pohjus-kood",
+  "concept": [
+    {
+      "code": "AM01",
+      "display": "AM01"
+    },
+    {
+      "code": "AM02",
+      "display": "AM02"
+    },
+    {
+      "code": "AM03",
+      "display": "AM03"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

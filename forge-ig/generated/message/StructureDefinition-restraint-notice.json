@@ -1,0 +1,358 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "restraint-notice",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/restraint/restraint-notice",
+  "version": "0.1.0",
+  "name": "RestraintNotice",
+  "title": "Restraint notice (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A notice of a restraint to the health authority (IXE.36), as psy hands it to the ledger. One entry of the request message of the event restraint-notice (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/restraint/restraint-notice",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "restraint-notice",
+        "path": "restraint-notice",
+        "short": "Restraint notice (message model)",
+        "definition": "A notice of a restraint to the health authority (IXE.36), as psy hands it to the ledger. One entry of the request message of the event restraint-notice (IXE.17 § The message)."
+      },
+      {
+        "id": "restraint-notice.restraintId",
+        "path": "restraint-notice.restraintId",
+        "short": "Restraint",
+        "definition": "The local id of the restraint record.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.provider",
+        "path": "restraint-notice.provider",
+        "short": "Provider",
+        "definition": "The provider the restraint happened at, as the authority knows it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.unit",
+        "path": "restraint-notice.unit",
+        "short": "Unit",
+        "definition": "The ward, as a reference.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.patient",
+        "path": "restraint-notice.patient",
+        "short": "Patient",
+        "definition": "Who was restrained.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.patient.identifier",
+        "path": "restraint-notice.patient.identifier",
+        "short": "Identifier",
+        "definition": "The patient's national identifier.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.patient.birthDate",
+        "path": "restraint-notice.patient.birthDate",
+        "short": "Birth date",
+        "definition": "As recorded.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.patient.gender",
+        "path": "restraint-notice.patient.gender",
+        "short": "Gender",
+        "definition": "As recorded.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.types",
+        "path": "restraint-notice.types",
+        "short": "Measures",
+        "definition": "Each restraint measure with its time.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.types.type",
+        "path": "restraint-notice.types.type",
+        "short": "Measure",
+        "definition": "The restraint measure.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.types.startedAt",
+        "path": "restraint-notice.types.startedAt",
+        "short": "Started",
+        "definition": "When it started.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.types.endedAt",
+        "path": "restraint-notice.types.endedAt",
+        "short": "Ended",
+        "definition": "When it ended; the authority refuses a notice with a measure still running.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.durationMinutes",
+        "path": "restraint-notice.durationMinutes",
+        "short": "Duration",
+        "definition": "Continuous minutes of restraint.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.reasonCategories",
+        "path": "restraint-notice.reasonCategories",
+        "short": "Reason categories",
+        "definition": "Why the patient was restrained.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.decidedBy",
+        "path": "restraint-notice.decidedBy",
+        "short": "Decided by",
+        "definition": "The doctor who decided.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.decidedBy.practitionerCode",
+        "path": "restraint-notice.decidedBy.practitionerCode",
+        "short": "Practitioner code",
+        "definition": "The doctor's national code.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.decidedBy.name",
+        "path": "restraint-notice.decidedBy.name",
+        "short": "Name",
+        "definition": "The doctor's name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.involuntaryEpisode",
+        "path": "restraint-notice.involuntaryEpisode",
+        "short": "Involuntary episode",
+        "definition": "The involuntary treatment episode the restraint belongs to.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.involuntaryEpisode.legalBasis",
+        "path": "restraint-notice.involuntaryEpisode.legalBasis",
+        "short": "Legal basis",
+        "definition": "The legal basis of the episode.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.involuntaryEpisode.startedAt",
+        "path": "restraint-notice.involuntaryEpisode.startedAt",
+        "short": "Started",
+        "definition": "When the episode started.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.checks",
+        "path": "restraint-notice.checks",
+        "short": "Checks",
+        "definition": "The observation checks of the restraint.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.checks.due",
+        "path": "restraint-notice.checks.due",
+        "short": "Due",
+        "definition": "Checks due.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.checks.done",
+        "path": "restraint-notice.checks.done",
+        "short": "Done",
+        "definition": "Checks done.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.checks.missed",
+        "path": "restraint-notice.checks.missed",
+        "short": "Missed",
+        "definition": "Checks missed.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.debriefDone",
+        "path": "restraint-notice.debriefDone",
+        "short": "Debrief done",
+        "definition": "Whether the debrief was held.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "restraint-notice.reportedBy",
+        "path": "restraint-notice.reportedBy",
+        "short": "Reported by",
+        "definition": "Who reported the notice.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

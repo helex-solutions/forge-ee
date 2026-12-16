@@ -1,0 +1,319 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "birth-registration",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/birth/birth-registration",
+  "version": "0.1.0",
+  "name": "BirthRegistration",
+  "title": "Birth registration (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A newborn's registration with the population register, as mat hands it to the ledger. One entry of the request message of the event birth-registration (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/birth/birth-registration",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "birth-registration",
+        "path": "birth-registration",
+        "short": "Birth registration (message model)",
+        "definition": "A newborn's registration with the population register, as mat hands it to the ledger. One entry of the request message of the event birth-registration (IXE.17 § The message)."
+      },
+      {
+        "id": "birth-registration.newbornRecord",
+        "path": "birth-registration.newbornRecord",
+        "short": "Newborn record",
+        "definition": "The local newborn record, as NewbornRecord/{id}.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.newborn",
+        "path": "birth-registration.newborn",
+        "short": "Newborn",
+        "definition": "The newborn's Patient.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth",
+        "path": "birth-registration.birth",
+        "short": "Birth",
+        "definition": "The facts of the birth.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.at",
+        "path": "birth-registration.birth.at",
+        "short": "Born at",
+        "definition": "When the child was born.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.place",
+        "path": "birth-registration.birth.place",
+        "short": "Place",
+        "definition": "Where the child was born.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.place.provider",
+        "path": "birth-registration.birth.place.provider",
+        "short": "Provider",
+        "definition": "The provider the birth happened at.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.place.location",
+        "path": "birth-registration.birth.place.location",
+        "short": "Location",
+        "definition": "The ward of the birth.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.order",
+        "path": "birth-registration.birth.order",
+        "short": "Birth order",
+        "definition": "The child's order within a multiple birth.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.multiplicity",
+        "path": "birth-registration.birth.multiplicity",
+        "short": "Multiplicity",
+        "definition": "How many children were born in the delivery.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.sex",
+        "path": "birth-registration.birth.sex",
+        "short": "Sex",
+        "definition": "The newborn's sex, as recorded.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.weightGrams",
+        "path": "birth-registration.birth.weightGrams",
+        "short": "Weight",
+        "definition": "Birth weight in grams.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.lengthCm",
+        "path": "birth-registration.birth.lengthCm",
+        "short": "Length",
+        "definition": "Birth length in centimetres.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.gestationWeeks",
+        "path": "birth-registration.birth.gestationWeeks",
+        "short": "Gestation",
+        "definition": "Completed weeks of gestation.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.birth.liveBirth",
+        "path": "birth-registration.birth.liveBirth",
+        "short": "Live birth",
+        "definition": "Whether the child was born alive.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.mother",
+        "path": "birth-registration.mother",
+        "short": "Mother",
+        "definition": "The newborn's mother.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.mother.personalCode",
+        "path": "birth-registration.mother.personalCode",
+        "short": "Personal code",
+        "definition": "The mother's national personal code, when she has one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.mother.name",
+        "path": "birth-registration.mother.name",
+        "short": "Name",
+        "definition": "The mother's name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.mother.name.family",
+        "path": "birth-registration.mother.name.family",
+        "short": "Family name",
+        "definition": "The mother's family name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.mother.name.given",
+        "path": "birth-registration.mother.name.given",
+        "short": "Given names",
+        "definition": "The mother's given names.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.attendedBy",
+        "path": "birth-registration.attendedBy",
+        "short": "Attended by",
+        "definition": "Who attended the birth.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.attendedBy.practitioner",
+        "path": "birth-registration.attendedBy.practitioner",
+        "short": "Practitioner",
+        "definition": "The attending practitioner.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "birth-registration.attendedBy.name",
+        "path": "birth-registration.attendedBy.name",
+        "short": "Name",
+        "definition": "The attending practitioner's name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

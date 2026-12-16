@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "TaotlusStaatusVs",
+  "id": "taotlus-staatus",
+  "title": "Taotluse staatus",
+  "description": "Every code of taotlusStaatusType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/taotlus-staatus",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/taotlus-staatus"
+      }
+    ]
+  }
+}

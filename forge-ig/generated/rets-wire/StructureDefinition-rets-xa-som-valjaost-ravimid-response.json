@@ -1,0 +1,155 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-xa-som-valjaost-ravimid-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "xa_som_valjaost_ravimidResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "statistics"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-som-valjaost-ravimid-response",
+  "version": "0.1.0",
+  "name": "RetsXaSomValjaostRavimidResponse",
+  "title": "Sotsiaalministeeriumi ravimiosakonna päring",
+  "status": "draft",
+  "experimental": false,
+  "description": "Sotsiaalministeeriumi ravimiosakonna päring. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_som_valjaost_ravimidResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-som-valjaost-ravimid-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-xa-som-valjaost-ravimid-response",
+        "path": "rets-xa-som-valjaost-ravimid-response",
+        "short": "Sotsiaalministeeriumi ravimiosakonna päring",
+        "definition": "Sotsiaalministeeriumi ravimiosakonna päring. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_som_valjaost_ravimidResponse`."
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-response.paring",
+        "path": "rets-xa-som-valjaost-ravimid-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (xaSOMValjaostRavimidRequestType) of xa_som_valjaost_ravimidResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-response.paring.aasta",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-xa-som-valjaost-ravimid-response.paring.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (xaAastaType) of xaSOMValjaostRavimidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-response.paring.kuuAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kuu_alates"
+          }
+        ],
+        "path": "rets-xa-som-valjaost-ravimid-response.paring.kuuAlates",
+        "short": "kuu_alates",
+        "definition": "Wire element kuu_alates (xaKuuType) of xaSOMValjaostRavimidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-response.paring.kuuKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kuu_kuni"
+          }
+        ],
+        "path": "rets-xa-som-valjaost-ravimid-response.paring.kuuKuni",
+        "short": "kuu_kuni",
+        "definition": "Wire element kuu_kuni (xaKuuType) of xaSOMValjaostRavimidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-response.keha",
+        "path": "rets-xa-som-valjaost-ravimid-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (xaSOMValjaostRavimidResponseType) of xa_som_valjaost_ravimidResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-response.keha.read",
+        "path": "rets-xa-som-valjaost-ravimid-response.keha.read",
+        "short": "read",
+        "definition": "Wire element read (xaResponseReadArrayType) of xaSOMValjaostRavimidResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-response-read-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-response.keha.vead",
+        "path": "rets-xa-som-valjaost-ravimid-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of xaSOMValjaostRavimidResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

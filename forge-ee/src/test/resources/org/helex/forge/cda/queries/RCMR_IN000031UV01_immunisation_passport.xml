@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RCMR_IN000031UV01 xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2007-09/processable/multicacheschemas/RCMR_IN000031UV01.xsd" ITSVersion="XML_1.0">
+	<!-- STANDARD: Immuniseerimispassi päring -->
+	<!-- MALL: "TIS HL7 V3 sõnumi metaandme" -->
+	<!-- Eestis kehtestatud standard ja selle OID (konstant) [1] -->
+	<!-- Root "1.3.6.1.4.1.28284.6.1.1" näitab, et tegu on E-Tervise meditsiinidokumentide standardiga. „Extension” näitab konkreetset standardit ja versiooni -->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.282.1"/>
+	<!-- sõnumi OID ja number ehk sõnumi unikaalne identifikaator. Iga TTO-l tuleb root kohale panna oma sõnumi OID ja extension kohale järjekorranumber [1] -->
+	<id root="SonumOID" extension="SonumID"/>
+	<!-- sõnumi koostamise aeg [1] -->
+	<creationTime value="20151126130232"/>
+	<!-- HL7 versiooni number (konstant) [1] -->
+	<versionCode code="V3-2007-09"/>
+	<!-- HL7 interaktsiooni number (konstant) [1] -->
+	<interactionId root="2.16.840.1.113883" extension="RCMR_IN000031UV01"/>
+	<!-- sõnumi käsitluse režiim, võimalikud väärtused: P (production), T (training), D (debugging). (sisuliselt konstant) [1] -->
+	<processingCode code="P"/>
+	<!-- sõnumi käsitluse viis, võimalikud väärtused: A (Archive), I (Initial load), R (Restore from Archive), T (Current processing). (sisuliselt konstant) [1] -->
+	<processingModeCode code="T"/>
+	<!-- ootus vastamisele, võimalikud väärtused: AL (Always), NE (Never), ER (Error, reject only). (sisuliselt konstant) [1] -->
+	<acceptAckCode code="AL"/>
+	<!-- sõnumi järjekorranumber. eHL hetkel ei toeta. (konstant) [1] -->
+	<sequenceNumber value="123"/>
+	<!-- sõnumi saaja: Immuniseerimise teenused, lühend "IMM" (konstant) [1] -->
+	<receiver typeCode="RCV">
+		<device classCode="DEV" determinerCode="INSTANCE">
+			<id root="1.3.6.1.4.1.28284.6.2.2.18.5" extension="IMM"/>
+		</device>
+	</receiver>
+	<!-- sõnumi saatja: TTO infosüsteem või Patsiendiportaal. Tuleb täita saataja OID. [1] -->
+	<sender typeCode="SND">
+		<device classCode="DEV" determinerCode="INSTANCE">
+			<!-- Saatja OID. Antud näites on kasutatud OIDi "Kuressaare Haigala SA"."TIS"."Sõnumi saatja/saaja" -->
+			<id root="1.3.6.1.4.1.28284.1.28.2.5"/>
+		</device>
+	</sender>
+	<!-- sõnumi sisu liik. Võimalikud väärtused: -->
+	<!-- INT intent, PRP proposal, RMD recommendation, APT appointment, ARQ appointment request, PRMS promise, RQO request, EVN event (occurrence) [1] -->
+	<controlActProcess moodCode="RQO">
+		<!-- MALL: Volitatud töötaja volitus [0..1] -->
+		<!-- dokumendi number, volituse number E-Tervise dokumendihalduse süsteeemis. OID registreeritakse E-Tervises. -->
+		<reasonCode code="201502989" codeSystem="OIDnr" codeSystemName="Dokumendihalduse süsteem">
+			<translation>
+				<qualifier>
+					<!-- volituse liik, volitatud töötaja volituse liik: -->
+					<!-- 1 - lihtkirjalik avaldus -->
+					<!-- 2 - notariaalselt kinnitatud usaldusisiku volitus -->
+					<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.3.21.3" codeSystemName="Volitatud töötaja volituse liik" displayName="lihtkirjalik avaldus"/>
+				</qualifier>
+			</translation>
+		</reasonCode>
+		<!-- MALL: "Päringu autor_isik" või "Päringu autor_arst" või "Päringu autor_abiarst" [Üks nendest on kohustuslik] -->
+		<!-- Tervishoiutöötaja, abiarst, patsient ise või patsiendi esindaja -->
+		<!-- Näites on autoriks tervishoiutöötaja ehk kasutatud malli "Päringu autor_arst" -->
+		<authorOrPerformer typeCode="PRF">
+			<assignedPerson>
+				<!-- tervishoiutöötaja kood, isikukoodi OID 1.3.6.1.4.1.28284.6.2.2.1 ja extension-s on isikukood või tervishoiutöötaja kood koos OID-ga 1.3.6.1.4.1.28284.6.2.4.9 või abiarsti Eesti isikukood koos OID-ga 1.3.6.1.4.1.28284.6.2.4.103 [1] -->
+				<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90008"/>
+				<assignedPerson>
+					<!-- päringu tegija ees- ja perekonnanimi [1] -->
+					<name>
+						<given>Mart</given>
+						<family>Palk</family>
+					</name>
+					<!-- Mall: Eriala -->
+					<!-- eriala kood ja nimetus -->
+					<asLicensedEntity classCode="LIC">
+						<id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E300" assigningAuthorityName="peremeditsiin"/>
+					</asLicensedEntity>
+				</assignedPerson>
+				<!-- Mall "Päringu autor_arst" jätkub ... -->
+				<representedOrganization>
+					<!-- asutuse registrikood. Tuleb väljendada kas OID-ga 1.3.6.1.4.1.28284.4 või 1.3.6.1.4.1.28284.6.2.4.1 -->
+					<!-- ja lisada juurde extension reale asutuse registrikood kood. Antud näites "Kuresaare haigla SA" registrikood. [1] -->
+					<id root="1.3.6.1.4.1.28284.4" extension="90004059"/>
+					<!-- tervishoiuasutuse nimetus [1] -->
+					<name>Kuresaare haigla SA</name>
+				</representedOrganization>
+			</assignedPerson>
+		</authorOrPerformer>
+		<!-- MALL: Sisestaja -->
+		<dataEnterer>
+			<!-- tegevuse toimumise kuupäev- ja kellaaeg formaadis AAAAKKPPTTMMSS [1] -->
+			<time value="20151126130004"/>
+			<!-- isik/kasutaja, kes andmed sisestas -->
+			<assignedPerson>
+				<!-- isiku kood või tervishoiutöötaja kood [1] -->
+				<!-- isiku isikukood koos OID-ga 1.3.6.1.4.1.28284.6.2.2.1 või tervishoiutöötaja kood koos OID-ga 1.3.6.1.4.1.28284.6.2.4.9 või abiarsti Eesti isikukood koos OID-ga 1.3.6.1.4.1.28284.6.2.4.103 -->
+				<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90008"/>
+				<!-- isiku ees- ja perekonnanimi [1] -->
+				<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+					<name>
+						<!-- eesnimi -->
+						<given>Mart</given>
+						<!-- perekonnanimi -->
+						<family>Palk</family>
+					</name>
+				</assignedPerson>
+				<!-- TTO registrikood. Tuleb väljendada OID-ga 1.3.6.1.4.1.28284.4 või 1.3.6.1.4.1.28284.6.2.4.1 -->
+				<representedOrganization>
+					<!-- asutuse registrikood [1] -->
+					<id root="1.3.6.1.4.1.28284.4" extension="90004059"/>
+					<!-- asutuse nimetus [1] -->
+					<name>Kuresaare haigla SA</name>
+				</representedOrganization>
+			</assignedPerson>
+		</dataEnterer>
+		<!-- SÕNUMI SISU -->
+		<!-- MALL: Immuniseerimispassi andmete päring [1] -->
+		<queryByParameter>
+			<!-- MALL: Päringu identifikaator. Vastava TTO poolt antud päringu identifikaator koos OID-ga [1] -->
+			<queryId root="ParinguOID" extension="ParinguID"/>
+			<!-- MALL: Patsiendi identifikaator [1] -->
+			<patient.id>
+				<value root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			</patient.id>
+			<!-- MALL: Viidaregistri kande tüüp (konstant) [1] -->
+			<!-- näitab, mis liiki väljavõtet päriti (toimingu tüübi piirang). Antud näite korral "imm_summary" - päriti immuniseerimispassi -->
+			<serviceEvent.code>
+				<value code="imm_summary" codeSystem="1.3.6.1.4.1.28284.6.2.2.32.10"/>
+			</serviceEvent.code>
+		</queryByParameter>
+	</controlActProcess>
+</RCMR_IN000031UV01>

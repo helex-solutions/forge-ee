@@ -1,0 +1,59 @@
+[versions]
+java = "25"
+lombok = "1.18.48"
+# Jackson 3 (tools.jackson.*). java.time and Optional support are built into databind 3.
+jackson = "3.3.0"
+# The annotations stay on the 2.x line (com.fasterxml.jackson.annotation), versioned by minor only
+# ("2.23"): the version jackson-databind 3.3.0 itself depends on.
+jackson-annotations = "2.23"
+jakarta-validation = "3.1.0"
+junit = "6.1.3"
+assertj = "3.27.7"
+picocli = "4.7.7"
+javapoet = "1.13.0"
+# Tests only. MUST equal the palantirJavaFormat version in the root build's spotless block:
+# the committed generated sources are JavaPoet output put through this formatter, and the
+# byte-identity tests reproduce that pipeline in-process.
+palantir-java-format = "2.103.0"
+# 5.6.x: brings httpcore5 5.4.x (the 5.3.x line has open CVEs). Consumers on an older managed
+# version are pulled up by Gradle conflict resolution.
+httpclient5 = "5.6.5"
+# forge-ee (the CDA): Jakarta XML Binding generates the CDA classes at build time (xjc) and binds them at run time.
+jaxb = "4.0.9"
+jakarta-xml-bind = "4.0.4"
+# forge-ee CDA tests only: XSLT 3 engine + ISO Schematron compiler for the national rule sets.
+saxon = "13.1"
+schxslt2 = "1.11.2"
+
+[libraries]
+# Jackson
+jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson" }
+jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version.ref = "jackson-annotations" }
+jackson-dataformat-xml = { module = "tools.jackson.dataformat:jackson-dataformat-xml", version.ref = "jackson" }
+
+# HTTP transport of the X-Road REST client (forge-xroad only)
+httpclient5 = { module = "org.apache.httpcomponents.client5:httpclient5", version.ref = "httpclient5" }
+
+# XML binding (forge-ee, the CDA)
+jakarta-xml-bind-api = { module = "jakarta.xml.bind:jakarta.xml.bind-api", version.ref = "jakarta-xml-bind" }
+jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime", version.ref = "jaxb" }
+jaxb-xjc = { module = "org.glassfish.jaxb:jaxb-xjc", version.ref = "jaxb" }
+saxon-he = { module = "net.sf.saxon:Saxon-HE", version.ref = "saxon" }
+schxslt2 = { module = "name.dmaus.schxslt:schxslt2", version.ref = "schxslt2" }
+
+# Jakarta validation
+jakarta-validation-api = { module = "jakarta.validation:jakarta.validation-api", version.ref = "jakarta-validation" }
+
+# Lombok
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+
+# Testing
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+
+# CLI
+picocli = { module = "info.picocli:picocli", version.ref = "picocli" }
+picocli-codegen = { module = "info.picocli:picocli-codegen", version.ref = "picocli" }
+javapoet = { module = "com.squareup:javapoet", version.ref = "javapoet" }
+palantir-java-format = { module = "com.palantir.javaformat:palantir-java-format", version.ref = "palantir-java-format" }

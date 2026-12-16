@@ -1,0 +1,85 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaTeenusTyypCs",
+  "id": "rta-teenus-tyyp",
+  "title": "Teenuse tüüp",
+  "description": "Codes rtaTeenusTyypType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-teenus-tyyp",
+  "concept": [
+    {
+      "code": "1",
+      "display": "Ambulatoorne v.a päevaravi"
+    },
+    {
+      "code": "2",
+      "display": "Statsionaarne"
+    },
+    {
+      "code": "3",
+      "display": "Vältimatu hambaravi üle 19-aastastele"
+    },
+    {
+      "code": "4",
+      "display": "Hambaravi alla 19-aastastele"
+    },
+    {
+      "code": "10",
+      "display": "Hambaproteesimine alla 19-aastastele"
+    },
+    {
+      "code": "11",
+      "display": "Ortodontia alla 19-aastastele"
+    },
+    {
+      "code": "13",
+      "display": "Koolitervishoid"
+    },
+    {
+      "code": "14",
+      "display": "Ennetus (v.a koolitervishoid)"
+    },
+    {
+      "code": "15",
+      "display": "Statsionaarne taastusravi"
+    },
+    {
+      "code": "16",
+      "display": "Ambulatoorne taastusravi"
+    },
+    {
+      "code": "17",
+      "display": "Perearsti ja pereõe teenused"
+    },
+    {
+      "code": "18",
+      "display": "Iseseisev statsionaarne õendusabi"
+    },
+    {
+      "code": "19",
+      "display": "Päevaravi ja päevakirurgia"
+    },
+    {
+      "code": "20",
+      "display": "Koduõendus"
+    },
+    {
+      "code": "33",
+      "display": "Hambaravi vähemalt 19-aastastele"
+    },
+    {
+      "code": "34",
+      "display": "Meditsiinilisel näidustusel üldanesteesias hambaravi"
+    },
+    {
+      "code": "35",
+      "display": "Elupuhune hambaravi"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 17
+}

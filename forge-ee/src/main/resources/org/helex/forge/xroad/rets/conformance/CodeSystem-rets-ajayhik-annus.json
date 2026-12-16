@@ -1,0 +1,41 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsAjayhikAnnusCs",
+  "id": "rets-ajayhik-annus",
+  "title": "Mis ajaühikus",
+  "description": "Codes ajayhikAnnusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-ajayhik-annus",
+  "concept": [
+    {
+      "code": "TU",
+      "display": "tund"
+    },
+    {
+      "code": "PV",
+      "display": "päev"
+    },
+    {
+      "code": "WK",
+      "display": "nädal"
+    },
+    {
+      "code": "KK",
+      "display": "kuu"
+    },
+    {
+      "code": "KV",
+      "display": "kvartal"
+    },
+    {
+      "code": "AA",
+      "display": "aasta"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 6
+}

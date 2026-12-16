@@ -1,0 +1,57 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "wire-total-digits",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-bind"
+    }
+  ],
+  "url": "https://helex.org/fhir/StructureDefinition/wire-total-digits",
+  "name": "WireTotalDigits",
+  "title": "Wire total digits",
+  "status": "draft",
+  "description": "The schema's xsd:totalDigits facet: the most significant digits a decimal value may have. FHIR has no element or core extension for it (the fraction digits travel in the core maxDecimalPlaces extension), so it is recorded here and not enforced by FHIR validation.",
+  "fhirVersion": "5.0.0",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "expression": "ElementDefinition",
+      "type": "element"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Wire total digits",
+        "definition": "The schema's xsd:totalDigits facet: the most significant digits a decimal value may have. FHIR has no element or core extension for it (the fraction digits travel in the core maxDecimalPlaces extension), so it is recorded here and not enforced by FHIR validation."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://helex.org/fhir/StructureDefinition/wire-total-digits"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      }
+    ]
+  }
+}

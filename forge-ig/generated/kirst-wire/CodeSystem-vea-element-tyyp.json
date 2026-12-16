@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "VeaElementTyypCs",
+  "id": "vea-element-tyyp",
+  "title": "the inline list on VeaElement.tyyp (3 codes)",
+  "description": "Codes the inline list on VeaElement.tyyp restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/vea-element-tyyp",
+  "concept": [
+    {
+      "code": "E",
+      "display": "Viga"
+    },
+    {
+      "code": "W",
+      "display": "Hoiatus"
+    },
+    {
+      "code": "I",
+      "display": "Info"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

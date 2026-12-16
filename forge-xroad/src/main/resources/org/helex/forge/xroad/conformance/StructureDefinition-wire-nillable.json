@@ -1,0 +1,57 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "wire-nillable",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-bind"
+    }
+  ],
+  "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+  "name": "WireNillable",
+  "title": "Wire nillable",
+  "status": "draft",
+  "description": "The schema declares this element nillable=\"true\": the registry may send it as an empty element carrying xsi:nil=\"true\" rather than leaving it out. A logical model has no notion of nil -- both read as absent -- so this records the schema fact for readers of the guide and writers of the message.",
+  "fhirVersion": "5.0.0",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "expression": "ElementDefinition",
+      "type": "element"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Wire nillable",
+        "definition": "The schema declares this element nillable=\"true\": the registry may send it as an empty element carrying xsi:nil=\"true\" rather than leaving it out. A logical model has no notion of nil -- both read as absent -- so this records the schema fact for readers of the guide and writers of the message."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://helex.org/fhir/StructureDefinition/wire-nillable"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      }
+    ]
+  }
+}

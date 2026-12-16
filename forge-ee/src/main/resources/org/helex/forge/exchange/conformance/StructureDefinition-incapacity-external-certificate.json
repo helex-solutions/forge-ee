@@ -1,0 +1,378 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "incapacity-external-certificate",
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-external-certificate",
+  "version": "0.2.0",
+  "name": "IncapacityExternalCertificate",
+  "title": "Externally issued incapacity certificate (exchange model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A certificate read back from the registry, which may have been issued by a different provider. Read-only: nothing local is derived from it beyond display.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-external-certificate",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "incapacity-external-certificate",
+        "path": "incapacity-external-certificate",
+        "short": "Externally issued incapacity certificate (exchange model)",
+        "definition": "A certificate read back from the registry, which may have been issued by a different provider. Read-only: nothing local is derived from it beyond display."
+      },
+      {
+        "id": "incapacity-external-certificate.registryId",
+        "path": "incapacity-external-certificate.registryId",
+        "short": "Registry id",
+        "definition": "The identifier the registry holds this certificate under.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.certificateNumber",
+        "path": "incapacity-external-certificate.certificateNumber",
+        "short": "Certificate number",
+        "definition": "The number printed on the certificate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.certificateType",
+        "path": "incapacity-external-certificate.certificateType",
+        "short": "Certificate type",
+        "definition": "Which kind of certificate it is. The SPI record still calls this field tvlType.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.reasonCode",
+        "path": "incapacity-external-certificate.reasonCode",
+        "short": "Reason",
+        "definition": "Why the patient was exempt from work.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.exemptionStartDate",
+        "path": "incapacity-external-certificate.exemptionStartDate",
+        "short": "Exempt from",
+        "definition": "First day of the exemption.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.exemptionEndDate",
+        "path": "incapacity-external-certificate.exemptionEndDate",
+        "short": "Exempt until",
+        "definition": "Last day of the exemption, where it has ended.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.diagnosisCode",
+        "path": "incapacity-external-certificate.diagnosisCode",
+        "short": "Diagnosis",
+        "definition": "The diagnosis underlying the exemption.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.issuingOrganisation",
+        "path": "incapacity-external-certificate.issuingOrganisation",
+        "short": "Issued by (organisation)",
+        "definition": "The organisation that issued the certificate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.issuingOrganisationCode",
+        "path": "incapacity-external-certificate.issuingOrganisationCode",
+        "short": "Issuing organisation code",
+        "definition": "The registry's code for the issuing organisation.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.issuingPractitioner",
+        "path": "incapacity-external-certificate.issuingPractitioner",
+        "short": "Issued by (practitioner)",
+        "definition": "The practitioner who issued the certificate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.issuingPractitionerName",
+        "path": "incapacity-external-certificate.issuingPractitionerName",
+        "short": "Issuing practitioner name",
+        "definition": "The issuing practitioner's name as the registry holds it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.issuingPractitionerSpeciality",
+        "path": "incapacity-external-certificate.issuingPractitionerSpeciality",
+        "short": "Issuing practitioner speciality",
+        "definition": "The speciality the issuing practitioner acted under.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.registryStatus",
+        "path": "incapacity-external-certificate.registryStatus",
+        "short": "Registry status",
+        "definition": "The status the certificate holds in the registry.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.subjectIdCode",
+        "path": "incapacity-external-certificate.subjectIdCode",
+        "short": "Subject id code",
+        "definition": "National personal code of the person the certificate was issued for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.subjectName",
+        "path": "incapacity-external-certificate.subjectName",
+        "short": "Subject name",
+        "definition": "Name of the person the certificate was issued for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.caredPersonIdCode",
+        "path": "incapacity-external-certificate.caredPersonIdCode",
+        "short": "Cared-for person id code",
+        "definition": "National personal code of the dependent being cared for, on a care certificate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.caredPersonName",
+        "path": "incapacity-external-certificate.caredPersonName",
+        "short": "Cared-for person name",
+        "definition": "Name of the dependent being cared for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.caredPersonBirthDate",
+        "path": "incapacity-external-certificate.caredPersonBirthDate",
+        "short": "Cared-for person birth date",
+        "definition": "Birth date of the dependent being cared for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.primaryRegistryId",
+        "path": "incapacity-external-certificate.primaryRegistryId",
+        "short": "Primary certificate registry id",
+        "definition": "Registry id of the first certificate in the series, where this one continues another.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.workAccidentDate",
+        "path": "incapacity-external-certificate.workAccidentDate",
+        "short": "Work accident date",
+        "definition": "When the work accident happened, where the exemption follows one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.childbirthDate",
+        "path": "incapacity-external-certificate.childbirthDate",
+        "short": "Childbirth date",
+        "definition": "When the birth happened, on a maternity certificate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.nonComplianceDate",
+        "path": "incapacity-external-certificate.nonComplianceDate",
+        "short": "Non-compliance date",
+        "definition": "When the patient was recorded as not following the treatment regime.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.nonComplianceReason",
+        "path": "incapacity-external-certificate.nonComplianceReason",
+        "short": "Non-compliance reason",
+        "definition": "Why the patient was recorded as not following the treatment regime.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.lighterWorkConditions",
+        "path": "incapacity-external-certificate.lighterWorkConditions",
+        "short": "Lighter-work conditions",
+        "definition": "The lighter-work conditions prescribed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.lighterWorkDays",
+        "path": "incapacity-external-certificate.lighterWorkDays",
+        "short": "Lighter-work days",
+        "definition": "Days spent on lighter work. The registry declares this element on one certificate type only.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.closingDecisionCode",
+        "path": "incapacity-external-certificate.closingDecisionCode",
+        "short": "Closing decision",
+        "definition": "The decision the certificate was closed with.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-external-certificate.closingDecisionDate",
+        "path": "incapacity-external-certificate.closingDecisionDate",
+        "short": "Closing decision date",
+        "definition": "When the closing decision was taken.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

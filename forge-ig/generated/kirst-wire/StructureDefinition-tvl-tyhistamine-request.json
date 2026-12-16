@@ -1,0 +1,84 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-tyhistamine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tvl_tyhistamine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-tyhistamine-request",
+  "version": "0.1.0",
+  "name": "TvlTyhistamineRequest",
+  "title": "TvlTyhistamineRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the tvl_tyhistamine message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-tyhistamine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-tyhistamine-request",
+        "path": "tvl-tyhistamine-request",
+        "short": "TvlTyhistamineRequest (X-Road wire message)",
+        "definition": "Wire shape of the tvl_tyhistamine message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-tyhistamine-request.request",
+        "path": "tvl-tyhistamine-request.request",
+        "short": "request",
+        "definition": "Wire element request (tvl_tyhistamineRequestType) of tvl_tyhistamine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-tyhistamine-request.request.testimine",
+        "path": "tvl-tyhistamine-request.request.testimine",
+        "short": "testimine",
+        "definition": "Wire element testimine (boolean) of tvl_tyhistamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "tvl-tyhistamine-request.request.tvl",
+        "path": "tvl-tyhistamine-request.request.tvl",
+        "short": "tvl",
+        "definition": "Wire element tvl (tvlArstiltTyhistamineType) of tvl_tyhistamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arstilt-tyhistamine"
+          }
+        ]
+      }
+    ]
+  }
+}

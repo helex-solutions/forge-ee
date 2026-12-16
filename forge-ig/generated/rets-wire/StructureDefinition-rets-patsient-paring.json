@@ -1,0 +1,78 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-patsient-paring",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "committee-decision"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsient-paring",
+  "version": "0.1.0",
+  "name": "RetsPatsientParing",
+  "title": "RetsPatsientParing (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type patsientParingType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsient-paring",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-patsient-paring",
+        "path": "rets-patsient-paring",
+        "short": "RetsPatsientParing (X-Road wire type)",
+        "definition": "Wire shape of the schema type patsientParingType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-patsient-paring.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-patsient-paring.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (isikukoodType) of patsientParingType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-patsient-paring.seisuga",
+        "path": "rets-patsient-paring.seisuga",
+        "short": "seisuga",
+        "definition": "Wire element seisuga (date) of patsientParingType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rta_teenusedResponse xmlns="http://kirst.x-road.eu">
+  <request/>
+  <response>
+    <teenused>
+      <item>
+        <teenusKood>7A</teenusKood>
+        <teenusKoodNimi>Üldarsti vastuvõtt</teenusKoodNimi>
+        <teenusGrupp>TTL</teenusGrupp>
+        <teenusGruppNimi>Tervishoiuteenuste loetelu</teenusGruppNimi>
+        <kehtibAlatesKp>2026-01-01</kehtibAlatesKp>
+        <kehtibKuniKp>2026-12-31</kehtibKuniKp>
+        <loeteluKp>2020-01-01</loeteluKp>
+        <teenusKuuluvusNimi>Eriarstiabi</teenusKuuluvusNimi>
+        <teenusHind>24.35</teenusHind>
+        <teenusHindValuuta>EUR</teenusHindValuuta>
+        <drg>
+          <drgKaal>1.0500</drgKaal>
+          <drgAlampiir>10.00</drgAlampiir>
+          <drgYlempiir>120.00</drgYlempiir>
+        </drg>
+        <tunnus1>A</tunnus1>
+        <tunnus2>B</tunnus2>
+        <teenusHulk>1</teenusHulk>
+        <haiglaliigid>
+          <item>
+            <haiglaliik>KH</haiglaliik>
+            <haiglaliikNimi>Keskhaigla</haiglaliikNimi>
+            <kehtibAlatesKp>2026-01-01</kehtibAlatesKp>
+            <kehtibKuniKp>2026-12-31</kehtibKuniKp>
+          </item>
+        </haiglaliigid>
+        <tingimused>
+          <item>
+            <tunnus>MAX</tunnus>
+            <kehtibAlatesKp>2026-01-01</kehtibAlatesKp>
+            <kehtibKuniKp>2026-12-31</kehtibKuniKp>
+            <arvePiires>true</arvePiires>
+            <seotudTeenusKood>3006</seotudTeenusKood>
+            <seotudTeenusKoodNimi>Seotud teenus</seotudTeenusKoodNimi>
+            <kogus>2.000</kogus>
+            <paevad>30</paevad>
+            <diagnoosid>J06.9</diagnoosid>
+          </item>
+        </tingimused>
+      </item>
+    </teenused>
+    <vead/>
+  </response>
+</rta_teenusedResponse>

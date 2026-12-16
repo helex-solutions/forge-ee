@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "EsmaneVoiJargCs",
+  "id": "esmane-voi-jarg",
+  "title": "esmaneVoiJargType (2 codes)",
+  "description": "Codes esmaneVoiJargType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/esmane-voi-jarg",
+  "concept": [
+    {
+      "code": "E",
+      "display": "Esmane leht"
+    },
+    {
+      "code": "J",
+      "display": "Järgleht"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

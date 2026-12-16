@@ -1,0 +1,36 @@
+Logical: RestraintNotice
+Id: restraint-notice
+Title: "Restraint notice (message model)"
+Description: "A notice of a restraint to the health authority (IXE.36), as psy hands it to the ledger. One entry of the request message of the event restraint-notice (IXE.17 § The message)."
+* ^url = "https://helex.org/fhir/ixe/StructureDefinition/message/restraint/restraint-notice"
+* ^version = "0.1.0"
+* ^status = #draft
+* ^experimental = false
+* ^extension[0].url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics"
+* ^extension[0].valueCode = #can-be-target
+
+* restraintId 1..1 string "Restraint" "The local id of the restraint record."
+* provider 1..1 string "Provider" "The provider the restraint happened at, as the authority knows it."
+* unit 0..1 string "Unit" "The ward, as a reference."
+* patient 1..1 BackboneElement "Patient" "Who was restrained."
+* patient.identifier 1..1 string "Identifier" "The patient's national identifier."
+* patient.birthDate 0..1 string "Birth date" "As recorded."
+* patient.gender 0..1 string "Gender" "As recorded."
+* types 1..* BackboneElement "Measures" "Each restraint measure with its time."
+* types.type 1..1 string "Measure" "The restraint measure."
+* types.startedAt 1..1 dateTime "Started" "When it started."
+* types.endedAt 0..1 dateTime "Ended" "When it ended; the authority refuses a notice with a measure still running."
+* durationMinutes 1..1 integer64 "Duration" "Continuous minutes of restraint."
+* reasonCategories 0..* string "Reason categories" "Why the patient was restrained."
+* decidedBy 1..1 BackboneElement "Decided by" "The doctor who decided."
+* decidedBy.practitionerCode 1..1 string "Practitioner code" "The doctor's national code."
+* decidedBy.name 0..1 string "Name" "The doctor's name."
+* involuntaryEpisode 0..1 BackboneElement "Involuntary episode" "The involuntary treatment episode the restraint belongs to."
+* involuntaryEpisode.legalBasis 1..1 string "Legal basis" "The legal basis of the episode."
+* involuntaryEpisode.startedAt 1..1 dateTime "Started" "When the episode started."
+* checks 1..1 BackboneElement "Checks" "The observation checks of the restraint."
+* checks.due 1..1 integer "Due" "Checks due."
+* checks.done 1..1 integer "Done" "Checks done."
+* checks.missed 1..1 integer "Missed" "Checks missed."
+* debriefDone 1..1 boolean "Debrief done" "Whether the debrief was held."
+* reportedBy 1..1 string "Reported by" "Who reported the notice."

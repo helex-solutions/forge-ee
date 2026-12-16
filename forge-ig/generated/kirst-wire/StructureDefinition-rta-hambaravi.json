@@ -1,0 +1,82 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-hambaravi",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-hambaravi",
+  "version": "0.1.0",
+  "name": "RtaHambaravi",
+  "title": "RtaHambaravi (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Dental detail on a submitted service line: tooth-formula range (hambavalemAlates/hambavalemKuni) and the DMF index code.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-hambaravi",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-hambaravi",
+        "path": "rta-hambaravi",
+        "short": "RtaHambaravi (X-Road wire type)",
+        "definition": "Dental detail on a submitted service line: tooth-formula range (hambavalemAlates/hambavalemKuni) and the DMF index code."
+      },
+      {
+        "id": "rta-hambaravi.hambavalemAlates",
+        "path": "rta-hambaravi.hambavalemAlates",
+        "short": "hambavalemAlates",
+        "definition": "Wire element hambavalemAlates (untyped) of rtaHambaraviType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 3
+      },
+      {
+        "id": "rta-hambaravi.hambavalemKuni",
+        "path": "rta-hambaravi.hambavalemKuni",
+        "short": "hambavalemKuni",
+        "definition": "Wire element hambavalemKuni (untyped) of rtaHambaraviType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 3
+      },
+      {
+        "id": "rta-hambaravi.dmfKood",
+        "path": "rta-hambaravi.dmfKood",
+        "short": "dmfKood",
+        "definition": "Wire element dmfKood (integer) of rtaHambaraviType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      }
+    ]
+  }
+}

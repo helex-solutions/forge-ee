@@ -1,0 +1,69 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-apteek-display",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-apteek-display",
+  "version": "0.1.0",
+  "name": "RetsApteekDisplay",
+  "title": "RetsApteekDisplay (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type apteekDisplayType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-apteek-display",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-apteek-display",
+        "path": "rets-apteek-display",
+        "short": "RetsApteekDisplay (X-Road wire type)",
+        "definition": "Wire shape of the schema type apteekDisplayType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-apteek-display.tegevuskohaKood",
+        "path": "rets-apteek-display.tegevuskohaKood",
+        "short": "tegevuskohaKood",
+        "definition": "Wire element tegevuskohaKood (apteekTegevuskohaKoodType) of apteekDisplayType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-apteek-display.proviisorKood",
+        "path": "rets-apteek-display.proviisorKood",
+        "short": "proviisorKood",
+        "definition": "Wire element proviisorKood (proviisorKoodType) of apteekDisplayType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      }
+    ]
+  }
+}

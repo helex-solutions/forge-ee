@@ -1,0 +1,90 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "paa-info-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "paa_info"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "personal-advisor"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-info-request",
+  "version": "0.1.0",
+  "name": "PaaInfoRequest",
+  "title": "PaaInfoRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the paa_info message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-info-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "paa-info-request",
+        "path": "paa-info-request",
+        "short": "PaaInfoRequest (X-Road wire message)",
+        "definition": "Wire shape of the paa_info message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "paa-info-request.request",
+        "path": "paa-info-request.request",
+        "short": "request",
+        "definition": "Wire element request (paa_infoRequestType) of paa_info. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-request.request.aasta",
+        "path": "paa-info-request.request.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (integer) of paa_infoRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "paa-info-request.request.ttoKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_kood"
+          }
+        ],
+        "path": "paa-info-request.request.ttoKood",
+        "short": "tto_kood",
+        "definition": "Wire element tto_kood (string) of paa_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

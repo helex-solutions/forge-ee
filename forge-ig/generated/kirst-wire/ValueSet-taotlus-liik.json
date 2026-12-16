@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "TaotlusLiikVs",
+  "id": "taotlus-liik",
+  "title": "Taotluse liik",
+  "description": "Every code of taotlusLiikType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/taotlus-liik",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/taotlus-liik"
+      }
+    ]
+  }
+}

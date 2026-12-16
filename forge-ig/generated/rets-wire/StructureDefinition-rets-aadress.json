@@ -1,0 +1,125 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-aadress",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-aadress",
+  "version": "0.1.0",
+  "name": "RetsAadress",
+  "title": "RetsAadress (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type aadressType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-aadress",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-aadress",
+        "path": "rets-aadress",
+        "short": "RetsAadress (X-Road wire type)",
+        "definition": "Wire shape of the schema type aadressType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-aadress.ehak",
+        "path": "rets-aadress.ehak",
+        "short": "ehak",
+        "definition": "Wire element ehak (string) of aadressType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-aadress.tanav",
+        "path": "rets-aadress.tanav",
+        "short": "tanav",
+        "definition": "Wire element tanav (untyped) of aadressType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 64
+      },
+      {
+        "id": "rets-aadress.maja",
+        "path": "rets-aadress.maja",
+        "short": "maja",
+        "definition": "Wire element maja (untyped) of aadressType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 3
+      },
+      {
+        "id": "rets-aadress.korter",
+        "path": "rets-aadress.korter",
+        "short": "korter",
+        "definition": "Wire element korter (untyped) of aadressType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 8
+      },
+      {
+        "id": "rets-aadress.indeks",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "rets-aadress.indeks",
+        "short": "indeks",
+        "definition": "Wire element indeks (untyped) of aadressType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 5,
+        "constraint": [
+          {
+            "key": "rets-aadress-indeks-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\d{5}",
+            "expression": "$this.matches('^\\\\d{5}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-aadress"
+          }
+        ]
+      }
+    ]
+  }
+}

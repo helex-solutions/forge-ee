@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "AarveTyypCs",
+  "id": "aarve-tyyp",
+  "title": "aarveTyypType (2 codes)",
+  "description": "Codes aarveTyypType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/aarve-tyyp",
+  "concept": [
+    {
+      "code": "T",
+      "display": "TVH arveldusarve"
+    },
+    {
+      "code": "M",
+      "display": "Muude (va TVH) hüvitiste arveldusarve"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

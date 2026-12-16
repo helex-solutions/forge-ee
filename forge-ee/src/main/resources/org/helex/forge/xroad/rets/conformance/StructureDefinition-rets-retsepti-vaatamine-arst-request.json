@@ -1,0 +1,129 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsepti-vaatamine-arst-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retsepti_vaatamine_arst"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-vaatamine-arst-request",
+  "version": "0.1.0",
+  "name": "RetsRetseptiVaatamineArstRequest",
+  "title": "Retseptide vaatamine arstile",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retseptide vaatamine arstile. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `retsepti_vaatamine_arst`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-vaatamine-arst-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsepti-vaatamine-arst-request",
+        "path": "rets-retsepti-vaatamine-arst-request",
+        "short": "Retseptide vaatamine arstile",
+        "definition": "Retseptide vaatamine arstile. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `retsepti_vaatamine_arst`."
+      },
+      {
+        "id": "rets-retsepti-vaatamine-arst-request.keha",
+        "path": "rets-retsepti-vaatamine-arst-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptiVaatamineArstRequestType) of retsepti_vaatamine_arst. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-vaatamine-arst-request.keha.koostaja",
+        "path": "rets-retsepti-vaatamine-arst-request.keha.koostaja",
+        "short": "koostaja",
+        "definition": "Wire element koostaja (koostajaAndmedRequest) of retseptiVaatamineArstRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed-request"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-vaatamine-arst-request.keha.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retsepti-vaatamine-arst-request.keha.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of retseptiVaatamineArstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsepti-vaatamine-arst-request.keha.patsientKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsient_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retsepti-vaatamine-arst-request.keha.patsientKood",
+        "short": "patsient_kood",
+        "definition": "Wire element patsient_kood (isikukoodType) of retseptiVaatamineArstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retsepti-vaatamine-arst-request.keha.preparaatKood",
+        "path": "rets-retsepti-vaatamine-arst-request.keha.preparaatKood",
+        "short": "preparaatKood",
+        "definition": "Wire element preparaatKood (preparaatKoodType) of retseptiVaatamineArstRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      }
+    ]
+  }
+}

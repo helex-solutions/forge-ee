@@ -1,0 +1,140 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "leping-rahaline-lisa",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-rahaline-lisa",
+  "version": "0.1.0",
+  "name": "LepingRahalineLisa",
+  "title": "LepingRahalineLisa (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A financial-annex header on a contract: which annex (lepinguLiik × aasta × poolaasta), its name, and — for a proposal — its status and response deadline. The annex rows are fetched separately via RahalineLisaDetailRequest.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-rahaline-lisa",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "leping-rahaline-lisa",
+        "path": "leping-rahaline-lisa",
+        "short": "LepingRahalineLisa (X-Road wire type)",
+        "definition": "A financial-annex header on a contract: which annex (lepinguLiik × aasta × poolaasta), its name, and — for a proposal — its status and response deadline. The annex rows are fetched separately via RahalineLisaDetailRequest."
+      },
+      {
+        "id": "leping-rahaline-lisa.lepinguLiik",
+        "path": "leping-rahaline-lisa.lepinguLiik",
+        "short": "Contract kind",
+        "definition": "Contract kind (lepinguLiikType: 2 üldarstiabi, 3 eriarstiabi, …).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/lepingu-liik"
+        }
+      },
+      {
+        "id": "leping-rahaline-lisa.aasta",
+        "path": "leping-rahaline-lisa.aasta",
+        "short": "Annex year",
+        "definition": "Annex year.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "leping-rahaline-lisa-aasta-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\d{4}",
+            "expression": "$this.toString().matches('^\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-rahaline-lisa"
+          }
+        ]
+      },
+      {
+        "id": "leping-rahaline-lisa.poolaasta",
+        "path": "leping-rahaline-lisa.poolaasta",
+        "short": "Half-year",
+        "definition": "Half-year (rtaPoolaastaType: 1 / 2 / Y full year).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-poolaasta"
+        }
+      },
+      {
+        "id": "leping-rahaline-lisa.nimi",
+        "path": "leping-rahaline-lisa.nimi",
+        "short": "Annex name",
+        "definition": "Annex name.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "leping-rahaline-lisa.ettepanekuStaatus",
+        "path": "leping-rahaline-lisa.ettepanekuStaatus",
+        "short": "Proposal status",
+        "definition": "Proposal status (lepingEttepanekStaatusType).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-ettepanek-staatus"
+        }
+      },
+      {
+        "id": "leping-rahaline-lisa.vastamiseTahtaeg",
+        "path": "leping-rahaline-lisa.vastamiseTahtaeg",
+        "short": "Proposal response deadline",
+        "definition": "Proposal response deadline.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

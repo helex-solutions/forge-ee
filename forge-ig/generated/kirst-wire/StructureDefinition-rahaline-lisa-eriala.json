@@ -1,0 +1,67 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rahaline-lisa-eriala",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-eriala",
+  "version": "0.1.0",
+  "name": "RahalineLisaEriala",
+  "title": "RahalineLisaEriala (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The specialty (eriala) on an annex row: code + name.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-eriala",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rahaline-lisa-eriala",
+        "path": "rahaline-lisa-eriala",
+        "short": "RahalineLisaEriala (X-Road wire type)",
+        "definition": "The specialty (eriala) on an annex row: code + name."
+      },
+      {
+        "id": "rahaline-lisa-eriala.kood",
+        "path": "rahaline-lisa-eriala.kood",
+        "short": "kood",
+        "definition": "Wire element kood (string) of rahalineLisaErialaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-eriala.nimi",
+        "path": "rahaline-lisa-eriala.nimi",
+        "short": "nimi",
+        "definition": "Wire element nimi (string) of rahalineLisaErialaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

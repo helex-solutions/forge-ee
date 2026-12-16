@@ -1,0 +1,171 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retseptide-loetelu-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retseptide_loetelu_apteekResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-loetelu-response",
+  "version": "0.1.0",
+  "name": "RetsRetseptideLoeteluResponse",
+  "title": "Retseptide loetelu apteegile",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retseptide loetelu apteegile. Response body of Retseptikeskus. The schema gives this one shape to 4 operations, carried as the <keha> of `retseptide_loetelu_apteekResponse`, `retseptide_loetelu_arstResponse`, `retseptide_loetelu_patsientResponse`, `retseptide_loetelu_patsient_ntResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-loetelu-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retseptide-loetelu-response",
+        "path": "rets-retseptide-loetelu-response",
+        "short": "Retseptide loetelu apteegile",
+        "definition": "Retseptide loetelu apteegile. Response body of Retseptikeskus. The schema gives this one shape to 4 operations, carried as the <keha> of `retseptide_loetelu_apteekResponse`, `retseptide_loetelu_arstResponse`, `retseptide_loetelu_patsientResponse`, `retseptide_loetelu_patsient_ntResponse`."
+      },
+      {
+        "id": "rets-retseptide-loetelu-response.paring",
+        "path": "rets-retseptide-loetelu-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (retseptideLoeteluApteekRequestType) of retseptide_loetelu_apteekResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-loetelu-response.paring.apteek",
+        "path": "rets-retseptide-loetelu-response.paring.apteek",
+        "short": "apteek",
+        "definition": "Wire element apteek (apteekType) of retseptideLoeteluApteekRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-apteek"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-loetelu-response.paring.patsientKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsient_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retseptide-loetelu-response.paring.patsientKood",
+        "short": "patsient_kood",
+        "definition": "Wire element patsient_kood (isikukoodType) of retseptideLoeteluApteekRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retseptide-loetelu-response.paring.ostjaKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ostja_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retseptide-loetelu-response.paring.ostjaKood",
+        "short": "ostja_kood",
+        "definition": "Wire element ostja_kood (isikukoodType) of retseptideLoeteluApteekRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retseptide-loetelu-response.paring.koostatud",
+        "path": "rets-retseptide-loetelu-response.paring.koostatud",
+        "short": "koostatud",
+        "definition": "Wire element koostatud (ajavahemikType) of retseptideLoeteluApteekRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-loetelu-response.keha",
+        "path": "rets-retseptide-loetelu-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptideLoeteluResponseType) of retseptide_loetelu_apteekResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-loetelu-response.keha.retsept",
+        "path": "rets-retseptide-loetelu-response.keha.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (retseptiAndmedArrayType) of retseptideLoeteluResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-loetelu-response.keha.vead",
+        "path": "rets-retseptide-loetelu-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of retseptideLoeteluResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

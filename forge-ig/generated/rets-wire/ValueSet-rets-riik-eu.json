@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "RetsRiikEuVs",
+  "id": "rets-riik-eu",
+  "title": "Riik",
+  "description": "Every code of riikEUType.",
+  "url": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-riik-eu",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-riik-eu"
+      }
+    ]
+  }
+}

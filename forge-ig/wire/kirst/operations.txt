@@ -1,0 +1,217 @@
+# Operation elements of the KIRST service schema to generate wire models for.
+# One top-level xsd:element name per line; the Response element is listed separately
+# because request and response are separate models with opposite namespacing.
+#
+# Scope: all 62 operations the portType declares. Every one has both a request and a
+# Response top-level element, so there is no partial family here.
+#
+# On the families that already have hand-written Java. erk, leping and rta hold ~50
+# hand-written records in forge-ee (org.helex.forge.xroad.kirst), transcribed by hand
+# from this same schema.
+# Listing their operations here generates their MODELS -- which is what $validate checks a
+# body against, and what proves the generated layer reproduces them -- but it does not by
+# itself replace that Java: :forge-ig-gen:generateWireRecords is a separate manual task.
+#
+# The per-family sub-package routing that task needed landed in #124: the single
+# fixedSubPackage("tvl") this layer was wired with could not express it, and the routing
+# table in forge-ig/wire/kirst/java-packages.txt now does, assigning each model to the
+# family that reaches it (tvl 153, rta 47, leping 27, erk 11, common 6). So a run is safe:
+# it writes 190 records and preserves the 54 that are hand-written, matching packages
+# rather than colliding in one.
+#
+# What still blocks RETIRING those 54 is not packaging. They carry 36 behaviour methods
+# the generator does not produce -- static factories, null-safe list accessors, the
+# Vead.hasError / RtaDokVastus.accepted predicates -- plus 4 NS constants, and a downstream
+# consumer's three kirst adapters call those members at 65 call sites. Deleting them is a breaking
+# change to a published jar, so it needs a decision on where the behaviour goes first.
+#
+# `#@family <token>` declares the wire-family of the operations that follow it, and a BLANK
+# line clears it. That is why an untagged block publishes no family rather than inheriting
+# the one above it: the paragraph breaks this file is already organised into are the family
+# boundaries, so a block nobody has glossed needs no sentinel of its own to stay honest.
+# The token is published in a logical model's `wire-family` extension, so it is a decision
+# about the service, not a guess from an operation's name prefix -- those degenerate here
+# (62 kirst calls give 31 name-prefix groups, 18 of them singletons).
+
+#@family incapacity-certificate
+# Incapacity certificates (TVL) -- the family the layer was built on.
+tvl_loetelu2
+tvl_loetelu2Response
+tvl_loetelu_arst2
+tvl_loetelu_arst2Response
+tvl_loetelu_ta
+tvl_loetelu_taResponse
+tvl_registreerimine
+tvl_registreerimineResponse
+tvl_muutmine
+tvl_muutmineResponse
+tvl_taiendamine
+tvl_taiendamineResponse
+tvl_sulgemine
+tvl_sulgemineResponse
+tvl_tyhistamine
+tvl_tyhistamineResponse
+
+#@family insurance-status
+# Insurance status. kindlustatus answers for one person; kindlustatus_nt is the
+# named-list form. Both are reads, so nothing here is on a write path.
+kindlustatus
+kindlustatusResponse
+kindlustatus_nt
+kindlustatus_ntResponse
+
+#@family insurance-cover
+# The rest of the insurance picture: what a person's cover rests on, their cover history,
+# and the social-insurance view.
+kindlustusalus
+kindlustusalusResponse
+kindlustused
+kindlustusedResponse
+kindlustused2
+kindlustused2Response
+sots_kindlustus
+sots_kindlustusResponse
+
+#@family ehic
+# European Health Insurance Card (erk): application, print run, print feedback.
+erkkaardi_taotlus2
+erkkaardi_taotlus2Response
+erkkaardi_trykk_info
+erkkaardi_trykk_infoResponse
+erkkaardi_trykk_tagasiside
+erkkaardi_trykk_tagasisideResponse
+
+#@family contract
+# Contracts with the health insurance fund, their financial annexes and the proposal exchange.
+leping
+lepingResponse
+leping_ettepanek_logi
+leping_ettepanek_logiResponse
+leping_ettepanek_saatmine
+leping_ettepanek_saatmineResponse
+leping_ettepanek_vaatamine
+leping_ettepanek_vaatamineResponse
+leping_rahaline_lisa
+leping_rahaline_lisaResponse
+
+#@family treatment-invoice
+# Treatment invoices (rta) and what a course of treatment cost.
+rta_detail
+rta_detailResponse
+rta_koond_arve_info
+rta_koond_arve_infoResponse
+rta_saatmine
+rta_saatmineResponse
+rta_teenused
+rta_teenusedResponse
+rta_tyhistus
+rta_tyhistusResponse
+ravi_maksumus
+ravi_maksumusResponse
+koond_arve_info
+koond_arve_infoResponse
+hambaravi_arve_info
+hambaravi_arve_infoResponse
+raviteenuste_loetelu_ppa
+raviteenuste_loetelu_ppaResponse
+proteesiravi
+proteesiraviResponse
+
+#@family gp-patient-list
+# GP patient lists (nimistu): the list itself, its changes, and adding or removing a person.
+nimistu
+nimistuResponse
+nimistu_koond_info
+nimistu_koond_infoResponse
+nimistu_muudatused
+nimistu_muudatusedResponse
+nimistusse_lisamine
+nimistusse_lisamineResponse
+nimistust_kustutamine
+nimistust_kustutamineResponse
+
+#@family personal-advisor
+# Personal-advisor (paa) case work: the case, the doctor's confirmation, and the two
+# submission paths. These two operations are the schema's only users of an xsd:group, whose
+# 15 elements the generator dropped until it learned to resolve a group ref.
+paa_info
+paa_infoResponse
+paa_kinnitamine_arst
+paa_kinnitamine_arstResponse
+paa_saatmine_arst
+paa_saatmine_arstResponse
+paa_saatmine_audiitor
+paa_saatmine_audiitorResponse
+
+#@family chronic-care
+# Chronic-care case management (mp_khj).
+mp_khj_isiku_lisamine
+mp_khj_isiku_lisamineResponse
+mp_khj_loetelu
+mp_khj_loeteluResponse
+mp_khj_saatmine
+mp_khj_saatmineResponse
+
+#@family dental
+# Dental (hrh) submissions.
+hrh_jaak
+hrh_jaakResponse
+hrh_saatmine
+hrh_saatmineResponse
+
+#@family prevention
+# Prevention (kp) submissions.
+kp_liikumine
+kp_liikumineResponse
+kp_saatmine
+kp_saatmineResponse
+
+#@family prescription
+# Prescription-related (prh) submissions.
+prh_saatmine
+prh_saatmineResponse
+
+#@family gp-quality-system
+# The GP quality system (PKS). Base-data read: a practice's quality-programme target
+# groups and the activities each should receive in an assessment year.
+#
+# The token is NOT derived from the operation name, which says only `pks`. It is the
+# English name the domain documentation gives the term -- "PKS (GP Quality System)"
+# -- which is why this block could be tagged at all. It sat untagged through #129 on
+# purpose: wire-family is published, and nothing in THIS repo says what pks expands to,
+# so the alternative was shipping a guess that would have read as a decision.
+pks_loetelu
+pks_loeteluResponse
+
+#@family waiting-list
+# Waiting-list / tender (vkl) exchanges.
+vkl_info
+vkl_infoResponse
+vkl_pakkumine
+vkl_pakkumineResponse
+vkl_registreerimine
+vkl_registreerimineResponse
+
+#@family application-certificate
+# Applications and certificates a person or provider asks for.
+taotlus_loetelu
+taotlus_loeteluResponse
+taotlus_saatmine
+taotlus_saatmineResponse
+toend_tellimine
+toend_tellimineResponse
+ti_tv1
+ti_tv1Response
+
+#@family reference-read
+# Person, patient and company reference reads, and the account-change write.
+isiku_andmed
+isiku_andmedResponse
+patsiendi_info
+patsiendi_infoResponse
+ettevotja_andmed
+ettevotja_andmedResponse
+ettevotja_kontaktisikud
+ettevotja_kontaktisikudResponse
+muuda_kontot
+muuda_kontotResponse

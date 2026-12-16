@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TeenusTunnusCs",
+  "id": "teenus-tunnus",
+  "title": "teenusTunnusType (2 codes)",
+  "description": "Codes teenusTunnusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/teenus-tunnus",
+  "concept": [
+    {
+      "code": "TEEN",
+      "display": "Teenus"
+    },
+    {
+      "code": "NCSP",
+      "display": "NCSP"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

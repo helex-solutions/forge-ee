@@ -1,0 +1,140 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "erk-kaart-vaade",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "ehic"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erk-kaart-vaade",
+  "version": "0.1.0",
+  "name": "ErkKaartVaade",
+  "title": "ErkKaartVaade (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A view of one issued European Health Insurance Card: its number, the validity window, the current lifecycle status, and where/when it was sent.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erk-kaart-vaade",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "erk-kaart-vaade",
+        "path": "erk-kaart-vaade",
+        "short": "ErkKaartVaade (X-Road wire type)",
+        "definition": "A view of one issued European Health Insurance Card: its number, the validity window, the current lifecycle status, and where/when it was sent."
+      },
+      {
+        "id": "erk-kaart-vaade.number",
+        "path": "erk-kaart-vaade.number",
+        "short": "Card number",
+        "definition": "Card number.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erk-kaart-vaade.kehtivAlates",
+        "path": "erk-kaart-vaade.kehtivAlates",
+        "short": "Valid-from date",
+        "definition": "Valid-from date.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "erk-kaart-vaade.kehtivKuni",
+        "path": "erk-kaart-vaade.kehtivKuni",
+        "short": "Valid-until date",
+        "definition": "Valid-until date.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "erk-kaart-vaade.staatus",
+        "path": "erk-kaart-vaade.staatus",
+        "short": "Lifecycle status",
+        "definition": "Lifecycle status (kaartStaatus: E0001 Registreeritud / E0012 Trükkimisel / E0016 Tervisekassas / E0017 Kehtetu / E0018 Kehtiv).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/kaart-staatus"
+        }
+      },
+      {
+        "id": "erk-kaart-vaade.kuhuSaadetud",
+        "path": "erk-kaart-vaade.kuhuSaadetud",
+        "short": "Dispatch channel",
+        "definition": "Dispatch channel (erkKuhuSaadetudType: kiri by post / byroo to bureau).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/erk-kuhu-saadetud"
+        }
+      },
+      {
+        "id": "erk-kaart-vaade.kuhuAadress",
+        "path": "erk-kaart-vaade.kuhuAadress",
+        "short": "Address the card was sent to",
+        "definition": "Address the card was sent to (igaAadressType).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/iga-aadress"
+          }
+        ]
+      },
+      {
+        "id": "erk-kaart-vaade.saatmiseAeg",
+        "path": "erk-kaart-vaade.saatmiseAeg",
+        "short": "Registration / dispatch date",
+        "definition": "Registration / dispatch date.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

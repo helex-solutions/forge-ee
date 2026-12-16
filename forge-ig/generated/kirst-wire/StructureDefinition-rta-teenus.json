@@ -1,0 +1,207 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-teenus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus",
+  "version": "0.1.0",
+  "name": "RtaTeenus",
+  "title": "RtaTeenus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One service line submitted on a raviarve. The xsd:all content model is order-insensitive; teenusKogus is mandatory.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-teenus",
+        "path": "rta-teenus",
+        "short": "RtaTeenus (X-Road wire type)",
+        "definition": "One service line submitted on a raviarve. The xsd:all content model is order-insensitive; teenusKogus is mandatory."
+      },
+      {
+        "id": "rta-teenus.teenusJrk",
+        "path": "rta-teenus.teenusJrk",
+        "short": "teenusJrk",
+        "definition": "Wire element teenusJrk (integer) of rtaTeenusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus.teenusKood",
+        "path": "rta-teenus.teenusKood",
+        "short": "teenusKood",
+        "definition": "Wire element teenusKood (string) of rtaTeenusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus.teenusKp",
+        "path": "rta-teenus.teenusKp",
+        "short": "teenusKp",
+        "definition": "Wire element teenusKp (date) of rtaTeenusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus.teenusKellaaeg",
+        "path": "rta-teenus.teenusKellaaeg",
+        "short": "teenusKellaaeg",
+        "definition": "Wire element teenusKellaaeg (time) of rtaTeenusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "time"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus.teenusKogus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 3
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-total-digits",
+            "valueInteger": 8
+          }
+        ],
+        "path": "rta-teenus.teenusKogus",
+        "short": "teenusKogus",
+        "definition": "Wire element teenusKogus (untyped) of rtaTeenusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus.emo",
+        "path": "rta-teenus.emo",
+        "short": "emo",
+        "definition": "Wire element emo (boolean) of rtaTeenusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus.teenusKoefVaartus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 3
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-total-digits",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rta-teenus.teenusKoefVaartus",
+        "short": "teenusKoefVaartus",
+        "definition": "Wire element teenusKoefVaartus (rtaKoefitsiendiVaartusType) of rtaTeenusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus.teenusOsutaja",
+        "path": "rta-teenus.teenusOsutaja",
+        "short": "The medical professional who performed the service",
+        "definition": "The medical professional who performed the service.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus.teenusOsutaja.arstiKood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "rta-teenus.teenusOsutaja.arstiKood",
+        "short": "Doctor's code, as an unconstrained string",
+        "definition": "The doctor's code. Left a bare string on purpose: the schema declares this one element type=\"arstiKood\", and no such type exists -- every other site in the WSDL writes type=\"arstiKoodType\", which restricts the string to 5-6 characters matching ([DdNnMmTtGgHh]\\d{5}). The reference is a typo in the registry's own schema. Narrowing it here would mean guessing that intent and then rejecting a value the registry itself accepts, so the facets are absent by the schema's doing and the generator says so on every run.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNnMmTtGgHh]\\d{5})",
+            "expression": "$this.matches('^([DdNnMmTtGgHh]\\\\d{5})$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus.hambaravi",
+        "path": "rta-teenus.hambaravi",
+        "short": "hambaravi",
+        "definition": "Wire element hambaravi (rtaHambaraviType) of rtaTeenusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-hambaravi"
+          }
+        ]
+      }
+    ]
+  }
+}

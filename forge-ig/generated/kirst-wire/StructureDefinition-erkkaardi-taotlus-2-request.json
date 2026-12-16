@@ -1,0 +1,134 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "erkkaardi-taotlus-2-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "erkkaardi_taotlus2"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "ehic"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaardi-taotlus-2-request",
+  "version": "0.1.0",
+  "name": "ErkkaardiTaotlus2Request",
+  "title": "ErkkaardiTaotlus2Request (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Query (and, when kinnita != 0, request) a person's European Health Insurance Cards (EHIC / ERK). EHIC Phase 4a uses this operation READ-ONLY: to list the cards already issued to the card owner.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaardi-taotlus-2-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "erkkaardi-taotlus-2-request",
+        "path": "erkkaardi-taotlus-2-request",
+        "short": "ErkkaardiTaotlus2Request (X-Road wire message)",
+        "definition": "Query (and, when kinnita != 0, request) a person's European Health Insurance Cards (EHIC / ERK). EHIC Phase 4a uses this operation READ-ONLY: to list the cards already issued to the card owner."
+      },
+      {
+        "id": "erkkaardi-taotlus-2-request.request",
+        "path": "erkkaardi-taotlus-2-request.request",
+        "short": "The query parameters",
+        "definition": "The query parameters.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-request.request.seotudIsikud",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "seotud_isikud"
+          }
+        ],
+        "path": "erkkaardi-taotlus-2-request.request.seotudIsikud",
+        "short": "Whether to also return ERK info for related persons",
+        "definition": "Whether to also return ERK info for related persons (seotud_isikud).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-request.request.omanik",
+        "path": "erkkaardi-taotlus-2-request.request.omanik",
+        "short": "The card owner",
+        "definition": "The card owner (isikLihtType).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-request.request.byroo",
+        "path": "erkkaardi-taotlus-2-request.request.byroo",
+        "short": "Tervisekassa bureau",
+        "definition": "Tervisekassa bureau (byroodEnumType).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/byrood-enum"
+        }
+      },
+      {
+        "id": "erkkaardi-taotlus-2-request.request.aadress",
+        "path": "erkkaardi-taotlus-2-request.request.aadress",
+        "short": "Mailing address for a new card",
+        "definition": "Mailing address for a new card (igaAadressType).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/iga-aadress"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-taotlus-2-request.request.kinnita",
+        "path": "erkkaardi-taotlus-2-request.request.kinnita",
+        "short": "Confirm flag",
+        "definition": "Confirm flag: 0 = query only (no card is ordered), non-zero = confirm.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "meaningWhenMissing": "Absent means 0 (the schema default)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "vkl-registreerimine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "vkl_registreerimineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "waiting-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-registreerimine-response",
+  "version": "0.1.0",
+  "name": "VklRegistreerimineResponse",
+  "title": "VklRegistreerimineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the vkl_registreerimineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-registreerimine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "vkl-registreerimine-response",
+        "path": "vkl-registreerimine-response",
+        "short": "VklRegistreerimineResponse (X-Road wire message)",
+        "definition": "Wire shape of the vkl_registreerimineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "vkl-registreerimine-response.request",
+        "path": "vkl-registreerimine-response.request",
+        "short": "request",
+        "definition": "Wire element request (vkl_registreerimineRequestType) of vkl_registreerimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-registreerimine-response.request.omanik",
+        "path": "vkl-registreerimine-response.request.omanik",
+        "short": "omanik",
+        "definition": "Wire element omanik (isikLihtType) of vkl_registreerimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "vkl-registreerimine-response.request.makseperiood",
+        "path": "vkl-registreerimine-response.request.makseperiood",
+        "short": "makseperiood",
+        "definition": "Wire element makseperiood (vklMakseperioodType) of vkl_registreerimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/vkl-makseperiood"
+        }
+      },
+      {
+        "id": "vkl-registreerimine-response.response",
+        "path": "vkl-registreerimine-response.response",
+        "short": "response",
+        "definition": "Wire element response (vkl_registreerimineResponseType) of vkl_registreerimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-registreerimine-response.response.lepinguId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lepingu_id"
+          }
+        ],
+        "path": "vkl-registreerimine-response.response.lepinguId",
+        "short": "lepingu_id",
+        "definition": "Wire element lepingu_id (string) of vkl_registreerimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "vkl-registreerimine-response.response.lepinguNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lepingu_number"
+          }
+        ],
+        "path": "vkl-registreerimine-response.response.lepinguNumber",
+        "short": "lepingu_number",
+        "definition": "Wire element lepingu_number (string) of vkl_registreerimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "vkl-registreerimine-response.response.teated",
+        "path": "vkl-registreerimine-response.response.teated",
+        "short": "teated",
+        "definition": "Wire element teated (veadLoeteluType) of vkl_registreerimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ravi-maksumus-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "ravi_maksumusResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ravi-maksumus-response",
+  "version": "0.1.0",
+  "name": "RaviMaksumusResponse",
+  "title": "RaviMaksumusResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The person's treatment-cost history for the period.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ravi-maksumus-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ravi-maksumus-response",
+        "path": "ravi-maksumus-response",
+        "short": "RaviMaksumusResponse (X-Road wire message)",
+        "definition": "The person's treatment-cost history for the period."
+      },
+      {
+        "id": "ravi-maksumus-response.request",
+        "path": "ravi-maksumus-response.request",
+        "short": "request",
+        "definition": "Wire element request (ravi_maksumusRequestType) of ravi_maksumusResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "ravi-maksumus-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.request.arveAlustamineAlates",
+        "path": "ravi-maksumus-response.request.arveAlustamineAlates",
+        "short": "arveAlustamineAlates",
+        "definition": "Wire element arveAlustamineAlates (date) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.request.arveAlustamineKuni",
+        "path": "ravi-maksumus-response.request.arveAlustamineKuni",
+        "short": "arveAlustamineKuni",
+        "definition": "Wire element arveAlustamineKuni (date) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.request.arveHkId",
+        "path": "ravi-maksumus-response.request.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.request.ttoRegKood",
+        "path": "ravi-maksumus-response.request.ttoRegKood",
+        "short": "ttoRegKood",
+        "definition": "Wire element ttoRegKood (string) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.request.arstiKood",
+        "path": "ravi-maksumus-response.request.arstiKood",
+        "short": "arstiKood",
+        "definition": "Wire element arstiKood (string) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.request.erialaKood",
+        "path": "ravi-maksumus-response.request.erialaKood",
+        "short": "erialaKood",
+        "definition": "Wire element erialaKood (string) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response",
+        "path": "ravi-maksumus-response.response",
+        "short": "The cost-history invoices plus any messages",
+        "definition": "The cost-history invoices plus any messages.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved",
+        "path": "ravi-maksumus-response.response.arved",
+        "short": "The list of cost-history invoices",
+        "definition": "The list of cost-history invoices; each item element is arve.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve",
+        "path": "ravi-maksumus-response.response.arved.arve",
+        "short": "arve",
+        "definition": "One treatment invoice in the person's cost-history returned by ravi_maksumus: identity, period dates, performing doctor (arst) and provider (tto), total, speciality, lead diagnosis, plus the enriched diagnoses, DRG and priced service lines.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.arveHkId",
+        "path": "ravi-maksumus-response.response.arved.arve.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of ravi_maksumusResponseType.arved.arve. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.raviarveNumber",
+        "path": "ravi-maksumus-response.response.arved.arve.raviarveNumber",
+        "short": "raviarveNumber",
+        "definition": "Wire element raviarveNumber (string) of ravi_maksumusResponseType.arved.arve. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.arveAlustamiseKuupaev",
+        "path": "ravi-maksumus-response.response.arved.arve.arveAlustamiseKuupaev",
+        "short": "arveAlustamiseKuupaev",
+        "definition": "Wire element arveAlustamiseKuupaev (date) of ravi_maksumusResponseType.arved.arve. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.arveLopetamiseKuupaev",
+        "path": "ravi-maksumus-response.response.arved.arve.arveLopetamiseKuupaev",
+        "short": "arveLopetamiseKuupaev",
+        "definition": "Wire element arveLopetamiseKuupaev (date) of ravi_maksumusResponseType.arved.arve. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.arveEsitamiseKuupaev",
+        "path": "ravi-maksumus-response.response.arved.arve.arveEsitamiseKuupaev",
+        "short": "arveEsitamiseKuupaev",
+        "definition": "Wire element arveEsitamiseKuupaev (date) of ravi_maksumusResponseType.arved.arve. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.arst",
+        "path": "ravi-maksumus-response.response.arved.arve.arst",
+        "short": "The performing doctor",
+        "definition": "The performing doctor, code plus name.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/arst-liht"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.tto",
+        "path": "ravi-maksumus-response.response.arved.arve.tto",
+        "short": "The healthcare provider",
+        "definition": "The healthcare provider, registry code plus name.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/jur-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.arveSumma",
+        "path": "ravi-maksumus-response.response.arved.arve.arveSumma",
+        "short": "arveSumma",
+        "definition": "Wire element arveSumma (decimal) of ravi_maksumusResponseType.arved.arve. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.eriala",
+        "path": "ravi-maksumus-response.response.arved.arve.eriala",
+        "short": "eriala",
+        "definition": "Wire element eriala (string) of ravi_maksumusResponseType.arved.arve. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.diagnoos",
+        "path": "ravi-maksumus-response.response.arved.arve.diagnoos",
+        "short": "diagnoos",
+        "definition": "Wire element diagnoos (string) of ravi_maksumusResponseType.arved.arve. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.arveDiagnoosid",
+        "path": "ravi-maksumus-response.response.arved.arve.arveDiagnoosid",
+        "short": "The enriched diagnoses list wrapper",
+        "definition": "The enriched diagnoses list wrapper.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-diagnoosid-detail"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.drg",
+        "path": "ravi-maksumus-response.response.arved.arve.drg",
+        "short": "drg",
+        "definition": "Wire element drg (rtaDrgType) of ravi_maksumusResponseType.arved.arve. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-drg"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.arved.arve.arveTeenused",
+        "path": "ravi-maksumus-response.response.arved.arve.arveTeenused",
+        "short": "The priced service-lines list wrapper",
+        "definition": "The priced service-lines list wrapper.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenused-detail"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-response.response.vead",
+        "path": "ravi-maksumus-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of ravi_maksumusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

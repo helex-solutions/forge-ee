@@ -1,0 +1,33 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RaviTyypCs",
+  "id": "ravi-tyyp",
+  "title": "raviTyypType (4 codes)",
+  "description": "Codes raviTyypType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/ravi-tyyp",
+  "concept": [
+    {
+      "code": "A",
+      "display": "Ambulatoorne või päevaravi"
+    },
+    {
+      "code": "H",
+      "display": "Statsionaarne ravi"
+    },
+    {
+      "code": "AT",
+      "display": "Ambulatoorne taastusravi"
+    },
+    {
+      "code": "HT",
+      "display": "Statsionaarne taastusravi"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

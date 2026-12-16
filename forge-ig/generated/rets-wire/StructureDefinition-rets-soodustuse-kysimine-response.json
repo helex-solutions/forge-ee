@@ -1,0 +1,162 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-soodustuse-kysimine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "soodustuse_kysimineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reimbursement"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodustuse-kysimine-response",
+  "version": "0.1.0",
+  "name": "RetsSoodustuseKysimineResponse",
+  "title": "Soodustuse küsimine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Soodustuse küsimine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `soodustuse_kysimineResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodustuse-kysimine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-soodustuse-kysimine-response",
+        "path": "rets-soodustuse-kysimine-response",
+        "short": "Soodustuse küsimine",
+        "definition": "Soodustuse küsimine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `soodustuse_kysimineResponse`."
+      },
+      {
+        "id": "rets-soodustuse-kysimine-response.paring",
+        "path": "rets-soodustuse-kysimine-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (soodustuseKysimineRequestType) of soodustuse_kysimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-response.paring.koostaja",
+        "path": "rets-soodustuse-kysimine-response.paring.koostaja",
+        "short": "koostaja",
+        "definition": "Wire element koostaja (koostajaAndmedInputType) of soodustuseKysimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed-input"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-response.paring.retsept",
+        "path": "rets-soodustuse-kysimine-response.paring.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (retseptiAndmed2Type) of soodustuseKysimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-2"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-response.paring.patsient",
+        "path": "rets-soodustuse-kysimine-response.paring.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (patsiendiAndmedType) of soodustuseKysimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-andmed"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-response.paring.ravi",
+        "path": "rets-soodustuse-kysimine-response.paring.ravi",
+        "short": "ravi",
+        "definition": "Wire element ravi (raviAndmed_mispType) of soodustuseKysimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravi-andmed-misp"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-response.keha",
+        "path": "rets-soodustuse-kysimine-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (soodustuseKysimineResponseType) of soodustuse_kysimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-response.keha.patsient",
+        "path": "rets-soodustuse-kysimine-response.keha.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (patsiendiAndmedStaatus) of soodustuseKysimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-andmed-staatus"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-response.keha.soodusmaar",
+        "path": "rets-soodustuse-kysimine-response.keha.soodusmaar",
+        "short": "soodusmaar",
+        "definition": "Wire element soodusmaar (soodusmaarArrayType) of soodustuseKysimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodusmaar-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-response.keha.vead",
+        "path": "rets-soodustuse-kysimine-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of soodustuseKysimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

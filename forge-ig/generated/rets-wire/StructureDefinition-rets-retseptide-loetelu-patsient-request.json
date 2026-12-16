@@ -1,0 +1,71 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retseptide-loetelu-patsient-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retseptide_loetelu_patsient"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-loetelu-patsient-request",
+  "version": "0.1.0",
+  "name": "RetsRetseptideLoeteluPatsientRequest",
+  "title": "Retseptid",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retseptid. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptide_loetelu_patsient`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-loetelu-patsient-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retseptide-loetelu-patsient-request",
+        "path": "rets-retseptide-loetelu-patsient-request",
+        "short": "Retseptid",
+        "definition": "Retseptid. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptide_loetelu_patsient`."
+      },
+      {
+        "id": "rets-retseptide-loetelu-patsient-request.keha",
+        "path": "rets-retseptide-loetelu-patsient-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptideLoeteluPatsientRequestType) of retseptide_loetelu_patsient. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-loetelu-patsient-request.keha.koostatud",
+        "path": "rets-retseptide-loetelu-patsient-request.keha.koostatud",
+        "short": "koostatud",
+        "definition": "Wire element koostatud (ajavahemikType) of retseptideLoeteluPatsientRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "paa-logi",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "personal-advisor"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-logi",
+  "version": "0.1.0",
+  "name": "PaaLogi",
+  "title": "PaaLogi (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type paa_logiType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-logi",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "paa-logi",
+        "path": "paa-logi",
+        "short": "PaaLogi (X-Road wire type)",
+        "definition": "Wire shape of the schema type paa_logiType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "paa-logi.viimaneSalvestaja",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "viimane_salvestaja"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "paa-logi.viimaneSalvestaja",
+        "short": "viimane_salvestaja",
+        "definition": "Wire element viimane_salvestaja (eeIsikukoodType) of paa_logiType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 13,
+        "constraint": [
+          {
+            "key": "ee-isikukood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([eE]{2})?\\d{11}",
+            "expression": "$this.matches('^([eE]{2})?\\\\d{11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-logi"
+          }
+        ]
+      },
+      {
+        "id": "paa-logi.viimaneAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "viimane_aeg"
+          }
+        ],
+        "path": "paa-logi.viimaneAeg",
+        "short": "viimane_aeg",
+        "definition": "Wire element viimane_aeg (dateTime) of paa_logiType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      }
+    ]
+  }
+}

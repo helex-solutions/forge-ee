@@ -1,0 +1,115 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ti-tv-1-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "ti_tv1"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "application-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ti-tv-1-request",
+  "version": "0.1.0",
+  "name": "TiTv1Request",
+  "title": "TiTv1Request (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the ti_tv1 message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ti-tv-1-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ti-tv-1-request",
+        "path": "ti-tv-1-request",
+        "short": "TiTv1Request (X-Road wire message)",
+        "definition": "Wire shape of the ti_tv1 message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "ti-tv-1-request.request",
+        "path": "ti-tv-1-request.request",
+        "short": "request",
+        "definition": "Wire element request (ti_tv1RequestType) of ti_tv1. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-request.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "ti-tv-1-request.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of ti_tv1RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-request.request.algKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "alg_kp"
+          }
+        ],
+        "path": "ti-tv-1-request.request.algKp",
+        "short": "alg_kp",
+        "definition": "Wire element alg_kp (date) of ti_tv1RequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ti-tv-1-request.request.loppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lopp_kp"
+          }
+        ],
+        "path": "ti-tv-1-request.request.loppKp",
+        "short": "lopp_kp",
+        "definition": "Wire element lopp_kp (date) of ti_tv1RequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

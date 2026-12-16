@@ -1,0 +1,3176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--<?xml-stylesheet type="text/xsl" href="../../Schema/XSL/saatekiri.xsl"?>-->
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/saatekiri.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Mall: Tehniline dokumendi tüüp  [1] -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Mall: Standardi versiooni number [1]: Saatekiri ambulatoorsele vastuvõtule, versioon nr 3-->
+	<!--Märksõna muudatuste otsinguks = Versioon 3-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.63.3.3"/>
+	<!-- Mall: Dokumendi number [1]-->
+	<!-- OID ja dokumendi number peavad moodustama unikaalse kombinatsiooni üle kõikide DL dokumentide-->
+	<id root="DokumendiNumbriOID" extension="DokumendiNumber"/>
+	<!-- Mall: Dokumendi tüüp: Saatekiri esmasele ambulatoorsele vastuvõtule [1] Versioon 3 muudetud: dokumendi tüübi klassifikaator-->
+	<code code="63.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.6" codeSystemName="Dokumendi tüüp" displayName="Saatekiri ambulatoorsele vastuvõtule"/>
+	<!-- Mall: Pealkiri [1] Versioon 3 muudetud-->
+	<title>Saatekiri ambulatoorsele vastuvõtule</title>
+	<!-- Dokumendi kinnitamise aeg (Mall: Koostamise aeg) [1] : sekundi täpsuses -->
+	<effectiveTime value="20160401115800"/>
+	<!--Mall: Konfidentsiaalsus [1]-->
+	<!-- konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule. Versioon 3 lisatud-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.2" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<!--konfidentsiaalsuse tunnus arstile. Versioon 3 lisatud-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!-- Mall: Keel  [1]-->
+	<languageCode code="EST"/>
+	<!--Mall: Haigusjuhtumi number [0..1] Versioon 3 lisatud-->
+	<setId root="HaigusjuhtumiNumbriOID" extension="HaigusjuhtumiNumber"/>
+	<!--Mall: Versiooni number [1]-->
+	<versionNumber value="1"/>
+	<!-- Mall: Patsient_saatekiri [1]-->
+	<recordTarget typeCode="RCT">
+		<!-- dokumendiga seotud patsiendi roll [1]-->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- isikukood või tundmatu isiku kood [1]-->
+			<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+			<!-- näites on toodud Eesti isikukoodi OID ja Eesti isikukood -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!--tegelik elukoht  [0..1]-->
+			<addr use="PHYS">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<!--maakond-->
+				<county>Harju maakond</county>
+				<!--vald/linn-->
+				<city>Tallinn</city>
+				<!-- streetAddressLine kasutatakse mitte-struktureeritud aadressi korral-->
+				<!--<streetAddressLine>Eesti, Harju maakond, Tallinn, Toompuiestee 30-25, 50706</streetAddressLine>-->
+				<!--Tänav-->
+				<streetName>Toompuiestee</streetName>
+				<!--maja nr-->
+				<houseNumber>30</houseNumber>
+				<!--korter-->
+				<additionalLocator>25</additionalLocator>
+				<!-- EHAK klassifikaatori kood-->
+				<unitID>0614</unitID>
+				<!--postiindeks-->
+				<postalCode>10149</postalCode>
+			</addr>
+			<!--kontaktandmed [1..mitu] Versioon 3 lisatud-->
+			<telecom value="tel:+3725000010"/>
+			<telecom value="mailto:patsient.test@example.com"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!--ees- ja perekonnanimi [0..1]-->
+				<name>
+					<given>Ly</given>
+					<family>Cuusk</family>
+				</name>
+				<!-- sugu [1]-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.2" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg [0..1]-->
+				<birthTime value="19890505"/>
+				<!--Mall: Muud osalejad [0..*] Patsiendile määratud eestkostja, lapse korral tema vanema või hooldaja andmed. Versioon 3 lisatud-->
+				<guardian classCode="GUARD">
+					<!-- muu osaleja kood ja OID [1]-->
+					<!-- OID sõltub, kas tegu on Eesti isikukoodi omava isiku või välisriigi isikuga. Näites on kasutatud Eesti isikukoodi OIDi-->
+					<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+					<!-- osaluse tüüp [1]-->
+					<code code="PARENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.7.1" codeSystemName="Osaluse liik" displayName="Lapsevanem"/>
+					<!-- muu osaleja ees-ja parekonnanimi [1]-->
+					<guardianPerson>
+						<name>
+							<!--eesnimi-->
+							<given>Kati</given>
+							<!--perekonnanimi-->
+							<family>Cuusk</family>
+						</name>
+					</guardianPerson>
+					<!-- kontaktisiku nimi lõpp-->
+				</guardian>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- Mall: Tervishoiutöötaja_autor [1] - dokumendi koostaja ehk suunaja-->
+	<author typeCode="AUT">
+		<!-- seotud objekti loomise kuupäev ja kellaaeg (dokumendi kinnitamise aeg) [1]-->
+		<time value="20160323115800"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- tervishoiutöötaja registreerimistõendi number või Eesti isikukood. Kasutades Eesti isikukoodi, on OID: 1.3.6.1.4.1.28284.6.2.2.1  - kontrollida eelnevalt kas TIS on lisatud võimalus saata meditsiinidokumente mitte-tervishoiutöötajatel. [1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+			<!--Mall: Eriala [0..1] Versioon 3 lisatud -->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!-- eriala kood ja nimetus-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E300" assigningAuthorityName="peremeditsiin"/>
+			</ext:asLicencedEntity>
+			<!-- tervishoiutöötaja tüüp (tehniline)  [1]-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!-- kontaktandmed [0..mitu] Versioon 3 lisatud -->
+			<telecom value="tel:+3725000010"/>
+			<telecom value="mailto:perearst.test@example.org"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<!-- ees-ja perekonnanimi  [1]-->
+				<name>
+					<given>Mari</given>
+					<family>Kuusk</family>
+				</name>
+			</assignedPerson>
+			<!-- MALL: Tervishoiuasutus_autor [1]-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--asutuse äriregistrikood. OID näitab, et asutus on THA-s registreeritud  [1] -->
+				<id root="1.3.6.1.4.1.28284.4" extension="88888888"/>
+				<!-- asutuse nimi  [1]-->
+				<name>Perearstikeskus X</name>
+				<!-- asutuse kontaktandmed algus  [1..mitu] -->
+				<telecom value="tel:+3725000010"/>
+				<telecom value="mailto:info.perearstikeskus@example.org"/>
+				<!-- asutuse aadress või konkreetse korpuse (praksise) tegevuskoha aadress  [1]-->
+				<addr use="PHYS">
+					<!--3-kohaline riigi tähtkood Riikide klassifikaatorist-->
+					<country>EST</country>
+					<!--maakonna nimi-->
+					<county>Harjumaa</county>
+					<!--omavalitsus (vald või omavalitsuslik linn)-->
+					<city>Tallinn</city>
+					<!--asula (küla, alevik, alev, vallasisene linn) ja linnaosa-->
+					<precinct>Mustamäe linnaosa</precinct>
+					<!--liikluspind-->
+					<streetName>Sütiste tee</streetName>
+					<!--<streetNameBase></streetNameBase>  - maaüksuse nimi (võib olla kohanimi)-->
+					<!--aadressi number-->
+					<houseNumber>19</houseNumber>
+					<!--<additionalLocator></additionalLocator> - korteri, kabineti number-->
+					<!--EHAK klassifikaatori kood või ADS aadressi identifikaator (ADR-ID)-->
+					<unitID>0482</unitID>
+					<!--„EHAK“ või „ADR-ID“-->
+					<unitType>ADR-ID</unitType>
+					<!--postiindeks-->
+					<postalCode>13419</postalCode>
+					<!-- <streetAddressLine></streetAddressLine> - Aadressi osa, mida ei ole võimalik struktureeritult edastada-->
+				</addr>
+				<!-- asutuse aadress lõpp-->
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!--Mall: Vastutaja [1]-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- asutuse äriregistrikood-->
+				<id root="1.3.6.1.4.1.28284.4" extension="88888888"/>
+				<!-- vastutaja asutuse nimetus -->
+				<name>Perearstikeskus X</name>
+				<!-- asutuse kontaktandmed algus  [0..1] Versioon 3 lisatud-->
+				<telecom value="tel:+3725000010"/>
+				<!-- asutuse juriidiline aadress  [1] Versioon 3 lisatud-->
+				<addr use="PHYS">
+					<!--3-kohaline riigi tähtkood Riikide klassifikaatorist-->
+					<country>EST</country>
+					<!--maakonna nimi-->
+					<county>Harjumaa</county>
+					<!--omavalitsus (vald või omavalitsuslik linn)-->
+					<city>Tallinn</city>
+					<!--asula (küla, alevik, alev, vallasisene linn) ja linnaosa-->
+					<precinct>Mustamäe linnaosa</precinct>
+					<!--liikluspind-->
+					<streetName>Sütiste tee</streetName>
+					<!--<streetNameBase></streetNameBase>  - maaüksuse nimi (võib olla kohanimi)-->
+					<!--aadressi number-->
+					<houseNumber>19</houseNumber>
+					<!--<additionalLocator></additionalLocator> - korteri, kabineti number-->
+					<!--EHAK klassifikaatori kood või ADS aadressi identifikaator (ADR-ID)-->
+					<unitID>0482</unitID>
+					<!--„EHAK“ või „ADR-ID“-->
+					<unitType>ADR-ID</unitType>
+					<!--postiindeks-->
+					<postalCode>13419</postalCode>
+					<!-- <streetAddressLine></streetAddressLine> - Aadressi osa, mida ei ole võimalik struktureeritult edastada-->
+				</addr>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!--Mall: Kontaktisik [0..mitu] Versioon 3 lisatud -->
+	<participant typeCode="NOT">
+		<associatedEntity classCode="PRS">
+			<!-- kontaktisiku isikukood [0..1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="39107077773"/>
+			<!-- kontaktisiku seos patsiendiga [1]-->
+			<code code="11" codeSystem="1.3.6.1.4.1.28284.6.2.3.5.2" codeSystemName="Patsiendi kontaktisikute liigid" displayName="muu sugulane"/>
+			<!-- kontaktandmed [1..mitu]-->
+			<telecom value="tel:+37250000004"/>
+			<!-- kontaktisiku ees-ja perekonnanimi [1]-->
+			<associatedPerson>
+				<name>
+					<family>Cuusk</family>
+					<given>Janec</given>
+				</name>
+			</associatedPerson>
+		</associatedEntity>
+	</participant>
+	<!--Mall: Dokumendi kehtivuse ajavahemik [1] Versioon 3 lisatud -->
+	<documentationOf typeCode="DOC">
+		<serviceEvent classCode="DOCCLIN" moodCode="EVN">
+			<!-- Dokumendi number [1], sama mis /ClinicalDocument/id -->
+			<id root="DokumendiNumbriOID" extension="DokumendiNumber"/>
+			<!-- Dokumendi liik [1], sama mis /ClinicalDocument/code -->
+			<code code="63.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.6" codeSystemName="Dokumendi tüüp" displayName="Saatekiri ambulatoorsele vastuvõtule"/>
+			<!-- kehtivuse ajavahemik [1] -->
+			<effectiveTime xsi:type="IVL_TS">
+				<!-- Kehtivuse algusaeg. Kui dokument hakkab kehtima koostamise hetkest, siis sama mis /ClinicalDocument/effectiveTime/@value -->
+				<low value="20160401"/>
+				<!-- Kehtivuse lõpuaeg -->
+				<high value="20160531"/>
+			</effectiveTime>
+		</serviceEvent>
+	</documentationOf>
+	<!-- Mall: Seotud dokument [0..1]
+		  RPLC - asendatakse dokument uue versiooniga
+		  <relatedDocument typeCode="RPLC">
+			  <parentDocument>
+				  dokumendi number ja OID [1]
+				  <id root="DokumendiNumbriOID" extension="DokumendiNumber"/>
+				  versiooni number [1]
+				  <versionNumber value="1"/>
+			  </parentDocument>
+		  </relatedDocument>
+-->
+	<!--Mall: Koondhaigusjuht_saatekiri [1] Versioon 3 lisatud -->
+	<componentOf>
+		<encompassingEncounter>
+			<!--haigusjuhtumi number, sama, mis clinicalDocument/setId. Kui puudub, siis <id nullFlavor="NI"/>-->
+			<id root="HaigusjuhtumiNumbriOID" extension="HaigusjuhtumiNumber"/>
+			<!-- haigusjuhtumi liik [1] -->
+			<code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.2" codeSystemName="Haigusjuhu tüüp" displayName="Ambulatoorne"/>
+			<!-- edastatakse tühi element-->
+			<effectiveTime nullFlavor="NI"/>
+		</encompassingEncounter>
+	</componentOf>
+	<!-- SISUOSA ALGUS -->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!--Suunaja andmed Versioon 3 maha võetud: suunajaks on dokumendi autor-->
+			<!-- Mall: Anamnees [1] Versioon 3 muudetud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "ANAM"-->
+					<code code="ANAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Anamnees"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Anamnees</title>
+					<text>
+						<!-- paragraph ID="ANAMSUM" Versioon 3 maha võetud-->
+						<list ID="ANMALIST">
+							<!--anamnees [1]-->
+							<item ID="ANA">
+								<caption>Anamnees</caption>
+								<content>Anamneesi tekst </content>
+							</item>
+							<!-- item ID="STAT" Versioon 3 maha võetud-->
+							<!--Teadaolevad allergiad [0..1] Versioon 3 lisatud-->
+							<item ID="ALL">
+								<caption>Teadaolevad allergiad</caption>
+								<content>Teadaolevad allergiad - tekst</content>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Ravimiskeemi sektsioon [0..1] Versioon 3 lisatud-->
+					<component>
+						<section classCode="DOCSECT" moodCode="EVN">
+							<!-- mis tüüpi sektsiooniga on tegu. DRUGSCH -->
+							<code code="DRUGSCH" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Raviskeem"/>
+							<!-- sektsiooni pealkiri -->
+							<title>Raviskeem</title>
+							<!--sektsiooni sisu inimloetaval kujul [1]-->
+							<text>
+								<paragraph>
+									<content>
+							Ravimi andmete tüüp: Retsept
+							Ravimi kasutamise periood: 11.12.2015 - 21.01.2016, Ravimi kasutamise perioodi kirjeldus
+							ATC ja sisaldus: J01CA04 Amoxicillinum 20 mg
+							Ravimpreparaat: Ravimpreparaadi nimetus
+							Ravimvorm: õhukese polümeerikattega tablett
+							Ühekordne annus:750 mg
+							Manustamine:2 x ööpäevas
+							Väljastamise kuupäev: 11.12.2015
+							Annustamise info: kirjeldus
+									</content>
+								</paragraph>
+								<paragraph>
+									<content>
+							Ravimi andmete tüüp: Tervishoiutöötaja poolt patsiendile väljastatud
+							Ravimi kasutamise periood: 11.12.2015 - 21.01.2016, Ravimi kasutamise perioodi kirjeldus
+							ATC ja sisaldus: J01CA04 Amoxicillinum 20 mg
+							Ravimpreparaat: Ravimpreparaadi nimetus
+							Ravimvorm: õhukese polümeerikattega tablett
+							Ühekordne annus:750 mg
+							Manustamine:2 x ööpäevas
+							Väljastamise kuupäev: 11.12.2015
+							Annustamise info: kirjeldus
+							</content>
+								</paragraph>
+								<paragraph>
+									<content>
+							Ravimi andmete tüüp: Ütluspõhised ravimid 
+							Ravimi kasutamise periood: 11.12.2015 - 21.01.2016, Ravimi kasutamise perioodi kirjeldus
+							ATC ja sisaldus: J01CA04 Amoxicillinum 20 mg
+							Ravimpreparaat: Ravimpreparaadi nimetus
+							Ravimvorm: õhukese polümeerikattega tablett
+							Ühekordne annus:750 mg
+							Manustamine:2 x ööpäevas
+							Väljastamise kuupäev: 11.12.2015
+							Annustamise info: kirjeldus
+							</content>
+								</paragraph>
+							</text>
+							<!--Mall: Ravimiskeem [1..*]-->
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi andmete tüüp (tehniline) [1] "PRE" retsept või "ASK" ütluspõhine ravim või "CURE" Tervishoiutöötaja poolt väljastatud ravim -->
+									<code code="PRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.3" codeSystemName="Ravimi andmete tüüp" displayName="Retsept"/>
+									<!--manustamise ajavahemik [0..1] - kui on teada täpne kuupäevade vahemik-->
+									<effectiveTime xsi:type="IVL_TS">
+										<low value="20151211"/>
+										<high value="20160121"/>
+									</effectiveTime>
+									<!--manustamisviis [0..1] -->
+									<routeCode code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="suukaudu">
+										<!--muu korral vabatekstiväli
+									<originalText>muu manustamisviisi kirjeldus</originalText>-->
+									</routeCode>
+									<!-- ühekordne annus [0..1]-->
+									<doseQuantity value="750" unit="mg"/>
+									<!-- manustamiskordade arv [0..1]-->
+									<rateQuantity value="2" unit="ööpäevas"/>
+									<!-- ravimvorm  [0..1]-->
+									<administrationUnitCode code="1256" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.16" codeSystemName="Ravimvormid" displayName="õhukese polümeerikattega tablett"/>
+									<!-- toimeaine ja sisaldus  [0..1]. Täidetud peab olema kas toimeaine ATC kood või ravimpreparaadi nimetus-->
+									<!--kui toimeaine nimetus puudub, siis edastatakse tühi element:
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND" nullFlavor="NI"/>
+										</manufacturedProduct>
+									</consumable>-->
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<code code="J01CA04" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC" displayName="Amoxicillinum">
+													<originalText>20 mg</originalText>
+												</code>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<!--väljastamise aeg [0..1]-->
+									<participant typeCode="DIST">
+										<time value="20151211"/>
+										<!--väljastamise aja tähendus (tehniline) [1]-->
+										<participantRole classCode="SDLOC" nullFlavor="NI"/>
+									</participant>
+									<!--Mall: Ravimpreparaadi nimetus [0..1]. Täidetud peab olema kas toimeaine ATC kood või ravimpreparaadi nimetus-->
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<!--ravimpreparaadi nimetus [1]-->
+														<name>Ravimpreparaadi nimetus</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+									<!-- Mall: Annustamise vabatekstiline info patsiendile [0..1]-->
+									<entryRelationship typeCode="SUBJ" inversionInd="true">
+										<act classCode="ACT" moodCode="INT">
+											<!--IHE mallid (tehniline) [2]-->
+											<templateId root='2.16.840.1.113883.10.20.1.49'/>
+											<templateId root='1.3.6.1.4.1.19376.1.5.3.1.4.3'/>
+											<!--annustamise kirjelduse mõiste (tehniline) [1]-->
+											<code code="PINSTRUCT" codeSystem="1.3.6.1.4.1.19376.1.5.3.2" codeSystemName="IHEActCode"/>
+											<!--kirjeldus [1]-->
+											<text>kirjeldus</text>
+											<!--staatus (tehniline) [1]-->
+											<statusCode code="completed"/>
+										</act>
+									</entryRelationship>
+									<!--mall: Ravimi manustamise perioodi kirjeldus [0..1] - kui ei ole teada täpne kuupäevade vahemik-->
+									<entryRelationship typeCode="SUBJ">
+										<act classCode="PCPR" moodCode="EVN">
+											<!--ravimi kasutamise perioodi mõiste [1]-->
+											<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+												<qualifier>
+													<value code="103335007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Periood"/>
+												</qualifier>
+											</code>
+											<!--kirjeldus [1]-->
+											<text>Ravimi kasutamise perioodi kirjeldus</text>
+										</act>
+									</entryRelationship>
+								</substanceAdministration>
+							</entry>
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi andmete tüüp (tehniline) [1] "PRE" retsept või "ASK" ütluspõhine ravim või "CURE" Tervishoiutöötaja poolt väljastatud ravim -->
+									<code code="ASK" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.3" codeSystemName="Ravimi andmete tüüp" displayName="Ütluspõhine ravim"/>
+									<!--manustamise ajavahemik [0..1] - kui on teada täpne kuupäevade vahemik-->
+									<effectiveTime xsi:type="IVL_TS">
+										<low value="20151211"/>
+										<high value="20160121"/>
+									</effectiveTime>
+									<!--manustamisviis [0..1] -->
+									<routeCode code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="suukaudu">
+										<!--muu korral vabatekstiväli
+									<originalText>muu manustamisviisi kirjeldus</originalText>-->
+									</routeCode>
+									<!-- ühekordne annus [0..1]-->
+									<doseQuantity value="750" unit="mg"/>
+									<!-- manustamiskordade arv [0..1]-->
+									<rateQuantity value="2" unit="ööpäevas"/>
+									<!-- ravimvorm  [0..1]-->
+									<administrationUnitCode code="1256" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.16" codeSystemName="Ravimvormid" displayName="õhukese polümeerikattega tablett"/>
+									<!-- toimeaine ja sisaldus  [0..1]. Täidetud peab olema kas toimeaine ATC kood või ravimpreparaadi nimetus-->
+									<!--kui toimeaine nimetus puudub, siis edastatakse tühi element:
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND" nullFlavor="NI"/>
+										</manufacturedProduct>
+									</consumable>-->
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<code code="J01CA04" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC" displayName="Amoxicillinum">
+													<originalText>20 mg</originalText>
+												</code>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<!--väljastamise aeg [0..1]-->
+									<participant typeCode="DIST">
+										<time value="20151211"/>
+										<!--väljastamise aja tähendus (tehniline) [1]-->
+										<participantRole classCode="SDLOC" nullFlavor="NI"/>
+									</participant>
+									<!--Mall: Ravimpreparaadi nimetus [0..1]. Täidetud peab olema kas toimeaine ATC kood või ravimpreparaadi nimetus-->
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<!--ravimpreparaadi nimetus [1]-->
+														<name>Ravimpreparaadi nimetus</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+									<!-- Mall: Annustamise vabatekstiline info patsiendile [0..1]-->
+									<entryRelationship typeCode="SUBJ" inversionInd="true">
+										<act classCode="ACT" moodCode="INT">
+											<!--IHE mallid (tehniline) [2]-->
+											<templateId root='2.16.840.1.113883.10.20.1.49'/>
+											<templateId root='1.3.6.1.4.1.19376.1.5.3.1.4.3'/>
+											<!--annustamise kirjelduse mõiste (tehniline) [1]-->
+											<code code="PINSTRUCT" codeSystem="1.3.6.1.4.1.19376.1.5.3.2" codeSystemName="IHEActCode"/>
+											<!--kirjeldus [1]-->
+											<text>kirjeldus</text>
+											<!--staatus (tehniline) [1]-->
+											<statusCode code="completed"/>
+										</act>
+									</entryRelationship>
+									<!--mall: Ravimi manustamise perioodi kirjeldus [0..1] - kui ei ole teada täpne kuupäevade vahemik-->
+									<entryRelationship typeCode="SUBJ">
+										<act classCode="PCPR" moodCode="EVN">
+											<!--ravimi kasutamise perioodi mõiste [1]-->
+											<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+												<qualifier>
+													<value code="103335007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Periood"/>
+												</qualifier>
+											</code>
+											<!--kirjeldus [1]-->
+											<text>Ravimi kasutamise perioodi kirjeldus</text>
+										</act>
+									</entryRelationship>
+								</substanceAdministration>
+							</entry>
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi andmete tüüp (tehniline) [1] "PRE" retsept või "ASK" ütluspõhine ravim või "CURE" Tervishoiutöötaja poolt väljastatud ravim -->
+									<code code="CURE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.3" codeSystemName="Ravimi andmete tüüp" displayName="Tervishoiutöötaja poolt patsiendile väljastatud"/>
+									<!--manustamise ajavahemik [0..1] - kui on teada täpne kuupäevade vahemik-->
+									<effectiveTime xsi:type="IVL_TS">
+										<low value="20151211"/>
+										<high value="20160121"/>
+									</effectiveTime>
+									<!--manustamisviis [0..1] -->
+									<routeCode code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="suukaudu">
+										<!--muu korral vabatekstiväli
+									<originalText>muu manustamisviisi kirjeldus</originalText>-->
+									</routeCode>
+									<!-- ühekordne annus [0..1]-->
+									<doseQuantity value="750" unit="mg"/>
+									<!-- manustamiskordade arv [0..1]-->
+									<rateQuantity value="2" unit="ööpäevas"/>
+									<!-- ravimvorm  [0..1]-->
+									<administrationUnitCode code="1256" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.16" codeSystemName="Ravimvormid" displayName="õhukese polümeerikattega tablett"/>
+									<!-- toimeaine ja sisaldus  [0..1]. Täidetud peab olema kas toimeaine ATC kood või ravimpreparaadi nimetus-->
+									<!--kui toimeaine nimetus puudub, siis edastatakse tühi element:
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND" nullFlavor="NI"/>
+										</manufacturedProduct>
+									</consumable>-->
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<code code="J01CA04" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC" displayName="Amoxicillinum">
+													<originalText>20 mg</originalText>
+												</code>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<!--väljastamise aeg [0..1]-->
+									<participant typeCode="DIST">
+										<time value="20151211"/>
+										<!--väljastamise aja tähendus (tehniline) [1]-->
+										<participantRole classCode="SDLOC" nullFlavor="NI"/>
+									</participant>
+									<!--Mall: Ravimpreparaadi nimetus [0..1]. Täidetud peab olema kas toimeaine ATC kood või ravimpreparaadi nimetus-->
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<!--ravimpreparaadi nimetus [1]-->
+														<name>Ravimpreparaadi nimetus</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+									<!-- Mall: Annustamise vabatekstiline info patsiendile [0..1]-->
+									<entryRelationship typeCode="SUBJ" inversionInd="true">
+										<act classCode="ACT" moodCode="INT">
+											<!--IHE mallid (tehniline) [2]-->
+											<templateId root='2.16.840.1.113883.10.20.1.49'/>
+											<templateId root='1.3.6.1.4.1.19376.1.5.3.1.4.3'/>
+											<!--annustamise kirjelduse mõiste (tehniline) [1]-->
+											<code code="PINSTRUCT" codeSystem="1.3.6.1.4.1.19376.1.5.3.2" codeSystemName="IHEActCode"/>
+											<!--kirjeldus [1]-->
+											<text>kirjeldus</text>
+											<!--staatus (tehniline) [1]-->
+											<statusCode code="completed"/>
+										</act>
+									</entryRelationship>
+									<!--mall: Ravimi manustamise perioodi kirjeldus [0..1] - kui ei ole teada täpne kuupäevade vahemik-->
+									<entryRelationship typeCode="SUBJ">
+										<act classCode="PCPR" moodCode="EVN">
+											<!--ravimi kasutamise perioodi mõiste [1]-->
+											<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+												<qualifier>
+													<value code="103335007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Periood"/>
+												</qualifier>
+											</code>
+											<!--kirjeldus [1]-->
+											<text>Ravimi kasutamise perioodi kirjeldus</text>
+										</act>
+									</entryRelationship>
+								</substanceAdministration>
+							</entry>
+						</section>
+					</component>
+					<!--Mall: Ravimi kõrvaltoime sektsioon [0..1] Versioon 3 lisatud-->
+					<component>
+						<section classCode="DOCSECT" moodCode="EVN">
+							<!-- mis tüüpi sektsiooniga on tegu . "INTOL" [1]-->
+							<code code="INTOL" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Teadaolevad ravimite kõrvaltoimed"/>
+							<!-- sektsiooni pealkiri [1]-->
+							<title>Teadaolevad ravimite kõrvaltoimed</title>
+							<!--sektsiooni sisu inimloetaval kujul [1]-->
+							<text>
+								<paragraph>
+									<content>
+									ATC või ravimpreparaadi nimi: J01CA04 Amoxicillinum
+									Avaldumise aeg: 05.02.2016
+									Avaldumisvorm: kõrvaltoime avaldusmisvormi kirjeldus 
+									</content>
+								</paragraph>
+								<paragraph>
+									<content>
+									ATC või ravimpreparaadi nimi: Preparaadi nimetus
+									Avaldumise aeg: 05.02.2016
+									Avaldumisvorm: kõrvaltoime avaldusmisvormi kirjeldus 
+									</content>
+								</paragraph>
+							</text>
+							<!--Mall: Ravimi kõrvaltoime[1..*]-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--ravimi kõrvalnähu avaldumise mõiste (tehniline) [1]-->
+									<code code="401207004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kõrvalnähu avaldumine"/>
+									<!--kõrvaltoime avaldumisvorm [1]-->
+									<text>kõrvaltoime avaldusmisvormi kirjeldus</text>
+									<!--kõrvaltoime ilmnemise kuupäev [1]-->
+									<effectiveTime value="20160205"/>
+									<!--Mall: Toimeaine [0..1]. Täidetud peab olema kas toimeaine või ravimpreparaadi nimetus-->
+									<entryRelationship typeCode="RSON">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable typeCode="CSM">
+												<manufacturedProduct classCode="MANU">
+													<!--toimaine kood ja nimetus [1]-->
+													<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+														<code code="J01CA04" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC" displayName="Amoxicillinum"/>
+													</manufacturedMaterial>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+								</observation>
+							</entry>
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--SNOMED mõiste: Ravimi kõrvalnähu avaldumine (tehniline) [1]-->
+									<code code="401207004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kõrvalnähu avaldumine"/>
+									<!--kõrvaltoime avaldumisvorm [1]-->
+									<text>kõrvaltoime avaldusmisvormi kirjeldus</text>
+									<!--kõrvaltoime ilmnemise kuupäev [1]-->
+									<effectiveTime value="20160205"/>
+									<!--Mall: Ravimpreparaadi nimetus [0..1]. Täidetud peab olema kas toimeaine ATC kood või ravimpreparaadi nimetus-->
+									<entryRelationship typeCode="RSON">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable typeCode="CSM">
+												<manufacturedProduct classCode="MANU">
+													<!--Ravimpreparaadi nimetus [1]-->
+													<manufacturedLabeledDrug>
+														<name>Preparaadi nimetus</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--Mall: Objektiivse leiu sektsioon [0..1] Versioon 3 lisatud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "OBJFIND"-->
+					<code code="OBJFIND" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Objektiivne leid"/>
+					<!-- sektsiooni pealkiri [1] -->
+					<title>Objektiivne leid</title>
+					<!-- tekstiline kirjeldus [1]-->
+					<text>
+						<list>
+							<caption>Antropomeetrilised näitajad</caption>
+							<item>
+								<caption>kehakaal</caption>
+								<content>45 kg (04.01.2016)</content>
+							</item>
+							<item>
+								<caption>pikkus</caption>
+								<content>151 cm (04.01.2016)</content>
+							</item>
+							<item>
+								<caption>KMI</caption>
+								<content>19.74 kg/m2 (04.01.2016)</content>
+								<content>KMI kirjeldus</content>
+							</item>
+							<item>
+								<caption>vööümbermõõt</caption>
+								<content>61 cm (04.01.2016)</content>
+							</item>
+							<item>
+								<caption>kaelaümbermõõt</caption>
+								<content>40 cm (04.01.2016)</content>
+							</item>
+						</list>
+						<list>
+							<caption>Objektiivne leid, 04.01.2016</caption>
+							<item>
+								<caption>Üldseisund</caption>
+								<content>üldseisundi vabatekstiline kirjeldus</content>
+							</item>
+							<item>
+								<caption>Nahk</caption>
+								<content>Normaalne</content>
+							</item>
+							<item>
+								<caption>Limaskestad</caption>
+								<content>Leid: Limaskestade vabatekstiline kirjeldus</content>
+							</item>
+							<item>
+								<caption>Lümfisüsteem</caption>
+								<content>Leid: Lümfisüsteemi vabatekstiline kirjeldus</content>
+							</item>
+							<item>
+								<caption>Kõrva-, nina- ja neelusüsteem</caption>
+								<content>Leid: kõrva-, nina- ja neelusüsteemi vabatekstiline kirjeldus</content>
+							</item>
+							<item>
+								<caption>Kilpnääre</caption>
+								<content>Leid: Kilpnäärme vabatekstiline kirjeldus</content>
+							</item>
+							<item>
+								<caption>Silma/nägemise leid</caption>
+								<content>Leid: muu nägemise leiu olemasolul vabatekstiline kirjeldus: sh vaatevälja ulatus mõõdetuna sõrmperimeetria alusel; hindamine Donders`i meetodil; kontrastitundlikkus</content>
+								<content>
+								Korrigeerimata monokulaarne 
+								parem silm -2.5 
+								vasak silm -3.5 
+								korrigeerimata binokulaarselt -3.5 
+								Korrigeeritult monokulaarne 
+								parem silm 0 
+								vasak silm -0.25 
+								korrigeeritult binokulaarselt -0.25 
+								Teostaja: Mari Maa,  E340 - radioloogia, SA Põhja-Eesti Regionaalhaigla (90006399)
+								</content>
+							</item>
+							<item>
+								<caption>Süda ja veresoonkond</caption>
+								<content>Leid: Südame ja veresoonkonna vabatekstiline kirjeldus</content>
+								<content>
+								vererõhk - parem käsi 
+									süstoolne 165 mmHg 	
+									diastoolne 110 mmHg 
+								vererõhk - vasak käsi 
+									süstoolne 165 mmHg 
+									diastoolne 110 mmHg 
+								Pulss ehk löögisagedus 65 lööki/min 
+								</content>
+							</item>
+							<item>
+								<caption>Hingamissüsteem</caption>
+								<content>Leid: Hingamissüsteemi vabatekstiline kirjeldus</content>
+								<content>
+									Vali norskamine - Ei 
+									Sage väsimus - Jah
+									Uneaegsed hingamisseisakud - Ei
+									Visuaalne mandibulaarne retrognaatia - Ei
+								</content>
+							</item>
+							<item>
+								<caption>Seedesüsteem</caption>
+								<content>Leid: seedesüsteemi vabatekstiline kirjeldus</content>
+								<content>
+								suu limaskest/suuõõs vabatekstiline kirjeldus 
+								hambad vabatekstiline kirjeldus 
+								kõhu palpatsiooni leid vabatekstiline kirjeldus 
+								</content>
+							</item>
+							<item>
+								<caption>Närvisüsteem</caption>
+								<content>Leid: Närvisüsteemi vabatekstiline kirjeldus</content>
+								<content>
+								teadvus ja vaimsed võimed vabatekstiline kirjeldus 
+								meningeaalsündroom vabatekstiline kirjeldus 
+								motoorika vabatekstiline kirjeldus 
+								naha tundlikkus vabatekstiline kirjeldus 
+								tasakaal vabatekstiline kirjeldus 
+								kraniaalnärvidd vabatekstiline kirjeldus 
+								</content>
+							</item>
+							<item>
+								<caption>Luu-, liiges- ja lihassüsteem</caption>
+								<content>Leid: Luu-, liiges- ja lihassüsteemi vabatekstiline kirjeldus</content>
+								<content>
+								lihased vabatekstiline kirjeldus 
+								lihasjõud vabatekstiline kirjeldus 
+								liigesed vabatekstiline kirjeldus 
+								</content>
+							</item>
+							<item>
+								<caption>Rinnanäärmete leid</caption>
+								<content>Leid: Rinnanäärmete leiu vabatekstiline kirjeldus</content>
+							</item>
+							<item>
+								<caption>Kuse- ja suguelundid</caption>
+								<content>Leid: Kuse-ja suguelundite vabatekstiline kirjeldus</content>
+							</item>
+							<item>
+								<caption>Psüühiline seisund</caption>
+								<content>Leid: Psüühilise seisundi vabatekstiline kirjeldus</content>
+								<content>
+								orienteeritus: orienteeritus vabatekstiline kirjeldus 
+								psüühika: psüühika vabatekstiline kirjeldus 
+								</content>
+							</item>
+						</list>
+						<list>
+							<caption>Funktsioonide hindamine, 04.01.2016</caption>
+							<item>
+								<caption>Nägemine</caption>
+								<content>
+							hinnangu kirjeldus: Nägemise kirjeldus    
+							Abivahend(-id)  kasutamine/vajadus:  Nägemise abivahend(-id)  kasutamine/vajadus    
+							</content>
+							</item>
+							<item>
+								<caption>Kuulmine</caption>
+								<content>
+							hinnangu kirjeldus: Kuulmise kirjeldus    
+							Abivahend(-id)  kasutamine/vajadus:  Kuulmise abivahend(-id)  kasutamine/vajadus    
+							</content>
+							</item>
+							<item>
+								<caption>Kõne</caption>
+								<content>
+							hinnangu kirjeldus: Kõne kirjeldus    
+							Abivahend(-id)  kasutamine/vajadus:  Kõne abivahend(-id)  kasutamine/vajadus    
+							</content>
+							</item>
+							<item>
+								<caption>Motoorika</caption>
+								<content>
+							hinnangu kirjeldus: Motoorika kirjeldus    
+							Abivahend(-id)  kasutamine/vajadus:  Motoorika abivahend(-id)  kasutamine/vajadus    
+							</content>
+							</item>
+							<item>
+								<caption>Liikumine</caption>
+								<content>
+							hinnangu kirjeldus: Liikumise kirjeldus    
+							Abivahend(-id)  kasutamine/vajadus:  Liikumise abivahend(-id)  kasutamine/vajadus    
+							</content>
+							</item>
+							<item>
+								<caption>Hingamine</caption>
+								<content>
+									hinnangu kirjeldus: Liikumise kirjeldus    
+									Abivahend(-id)  kasutamine/vajadus:  Liikumise abivahend(-id)  kasutamine/vajadus    
+								</content>
+							</item>
+						</list>
+					</text>
+					<!-- Mall: Kaal  [0..1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- eristab mis liiki kasvu andmetega on tegemist: kehakaal [363809009 Usual body weight (observable entity)]-->
+							<code code="363809009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kehakaal"/>
+							<text>Kehakaalu kirjeldus</text>
+							<!-- mõõtmise aeg-->
+							<effectiveTime value="20160104"/>
+							<!-- kehakaal g või kg -->
+							<value xsi:type="PQ" value="45" unit="kg"/>
+						</observation>
+					</entry>
+					<!-- Mall: Pikkus [0..1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- eristab mis liiki kasvu andmetega on tegemist (pikkus)-->
+							<code code="50373000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pikkus"/>
+							<text>Pikkuse kirjeldus</text>
+							<!-- mõõtmise aeg-->
+							<effectiveTime value="20160104"/>
+							<!-- pikkus (cm) -->
+							<value xsi:type="PQ" value="151" unit="cm"/>
+						</observation>
+					</entry>
+					<!-- Mall: KMI [0..1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- eristab mis liiki kasvu andmetega on tegemist (KMI)-->
+							<code code="60621009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kehamassi indeks"/>
+							<text>KMI kirjeldus</text>
+							<!--arvutamise aeg-->
+							<effectiveTime value="20160104"/>
+							<!-- KMI (arvutuslik)-->
+							<value xsi:type="RTO_PQ_PQ">
+								<numerator value="45" unit="kg"/>
+								<denominator value="2.2801" unit="m2"/>
+							</value>
+						</observation>
+					</entry>
+					<!--Mall: Terviseandmed - Vööümbermõõt [0..1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--vööümbermõõt [276361009 waist circumference (observable entity)]-->
+							<code code="276361009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vööümbermõõt"/>
+							<text>Vööümbermõõdu kirjeldus</text>
+							<!-- mõõtmise aeg-->
+							<effectiveTime value="20160104"/>
+							<!-- pikkus (cm) -->
+							<value xsi:type="PQ" value="61" unit="cm"/>
+						</observation>
+					</entry>
+					<!-- Mall: Kaelaümbermõõt algus  [0..1] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="420236003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kaelaümbermõõt"/>
+							<text>Kaelaümbermõõdu kirjeldus</text>
+							<!-- mõõtmise aeg-->
+							<effectiveTime value="20160104"/>
+							<!-- ümbermõõt (cm) -->
+							<value xsi:type="PQ" value="40" unit="cm"/>
+						</observation>
+					</entry>
+					<!--Mall: Objektiivne leid [0..*]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--staatuse mõiste : SNOMED: 64049009 examined for [1]-->
+							<code code="64049009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Staatus"/>
+							<!--staatus (lõplik) [1]-->
+							<statusCode code="completed"/>
+							<!-- läbivaatuse kuupäev [1]-->
+							<effectiveTime value="20160104"/>
+							<!-- Mall: Objektiivne leid - Üldseisund [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Üldseisundi mõiste [1]: ConceptId: 363789004 General characteristic of patient -->
+									<code code="363789004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Üldseisund"/>
+									<!--kirjeldus vabatekstina [1]-->
+									<text>Üldseisundi kirjeldus 1</text>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Nahk [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Naha mõiste [1]: ConceptId: 364528001 skin observable -->
+									<code code="364528001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Nahk"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Naha kirjeldus 1</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Limaskestad [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Limaskestade mõiste [1]: 364550000 Mucosal observable -->
+									<code code="364550000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Limaskestad"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Limaskestade kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Lümfisüsteem [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Lümfisüsteemi mõiste [1]: 364108009 lymph node observable -->
+									<code code="364108009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lümfisüsteem"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Lümfisüsteemi kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Kõrva-, nina- ja neelusüsteem [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Kõrva-, nina- ja neelusüsteemi mõiste [1]: 363989006 ear, nose / throat observable -->
+									<code code="363989006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kõrva-, nina- ja neelusüsteem"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Kõrva-, nina- ja neelusüsteemi kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Kilpnääre [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Kilpnäärme mõiste [1]: ConceptId: 364388004 thyroid gland observable-->
+									<code code="364388004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kilpnääre"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Kilpnäärme kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Silma/nägemise leid [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Silma/nägemise leiu mõiste [1]: ConceptId: 363926002 Eye/vision observable-->
+									<code code="363926002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Silma/nägemise leid"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>muu nägemise leiu olemasolul vabatekstiline kirjeldus: sh vaatevälja ulatus mõõdetuna sõrmperimeetria alusel; hindamine Donders`i meetodil; kontrastitundlikkus;</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+									<!--Mall: Toimingu teostaja [0..1]-->
+									<performer typeCode="PRF">
+										<!-- toimingu teostaja roll [1] -->
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.4" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<!--toimingu teostaja kood [1]: isikukood või tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="41010101010"/>
+											<!--Mall: Eriala [0..1]-->
+											<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+												<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E340" assigningAuthorityName="radioloogia"/>
+											</ext:asLicencedEntity>
+											<!--toimingu teostaja nimi [1]-->
+											<assignedPerson>
+												<name>
+													<given>Mari</given>
+													<family>Maa</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<!--toimingu teostaja asutuse kood [1]-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!--toimingu teostaja asutuse nimetus [1]-->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+									<!--Mall: Silma/nägemise leid [0..1]-->
+									<!--korrigeerimata monokulaarne - parem silm-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--(korrigeerimata) parema silma/nägemise leiu mõiste [1]:  Visual acuity - right eye (observable entity)    ConceptId:  386709002-->
+											<code code="386709002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeerimata monokulaarne silma/nägemise leid - parem silm"/>
+											<!--tulemus [1]-->
+											<value xsi:type="PQ" value="0.5"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Silma/nägemise leid [0..1]-->
+									<!--korrigeerimata monokulaarne - vasak silm-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--(korrigeerimata) vasaku silma/nägemise leiu mõiste [1]:  Visual acuity - left eye (observable entity)   ConceptId:  386708005-->
+											<code code="386708005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeerimata monokulaarne silma/nägemise leid - vasak silm"/>
+											<!--tulemus [1]-->
+											<value xsi:type="PQ" value="0.4"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Silma/nägemise leid [0..1]-->
+									<!--korrigeerrimata binokulaarne-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--(korrigeerimata) binokulaarse silma/nägemise leiu mõiste [1]:  ConceptId: 420050001 Uncorrected visual acuity (observable entity) -->
+											<code code="420050001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeerimata binokulaarne silma/nägemise leid"/>
+											<!--tulemus [1]-->
+											<value xsi:type="PQ" value="0.5"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Silma/nägemise leid [0..1]-->
+									<!--korrigeeritult monokulaarne - parem silm-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--korrigeeritud silma/nägemise leiu mõiste [1]: Corrected visual acuity - right eye (observable entity)  ConceptId:  397535006-->
+											<code code="397535006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeeritult monokulaarne silma/nägemise leid - parem silm"/>
+											<!--tulemus [1]-->
+											<value xsi:type="PQ" value="0.9"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Silma/nägemise leid [0..1]-->
+									<!--korrigeeritult monokulaarne - vasak silm-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--korrigeeritud silma/nägemise leiu mõiste [1]: Corrected visual acuity - left eye (observable entity) (397534005)-->
+											<code code="397534005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeeritult monokulaarne silma/nägemise leid - vasak silm"/>
+											<!--tulemus [1]-->
+											<value xsi:type="PQ" value="1.0"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Silma/nägemise leid [0..1]-->
+									<!--korrigeeritult binokulaarne-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--korrigeerimata silma/nägemise leiu mõiste [1]:  Corrected visual acuity (observable entity)   	ConceptId: 	397536007 -->
+											<code code="397536007" codeSystem="2.16.840.1.11883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeeritult binokulaarne silma/nägemise leid"/>
+											<!--tulemus [1]-->
+											<value xsi:type="PQ" value="1.0"/>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Süda ja veresoonkond [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Südame ja veresoonkonna mõiste [1]: ConceptId 364066008 cardiovascular observable-->
+									<code code="364066008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Süda ja veresoonkond"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Süda ja veresoonkonna kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+									<!-- Mall: Vererõhk [1]  -->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--Vererõhku mõiste ConceptId: 392570002  Blood pressure finding (finding) -->
+											<code code="392570002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vererõhk"/>
+											<!--Mall: Vererõhk: süstoolne või diastoolne, parem käsi-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--Süstoolse vererõhu mõiste: 271649006 Systolic BP (süstoolne)-->
+													<code code="271649006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Süstoolne"/>
+													<!--Tulemus [mmHg]-->
+													<value xsi:type="PQ" value="163" unit="mmHg"/>
+													<!--mõõtmise koht [1]: parem käsi/vasak käsi:
+												parem käsi	Entire right hand (body structure)	368455003-->
+													<targetSiteCode code="368455003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="parem käsi"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Vererõhk: süstoolne või diastoolne, parem käsi-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--Diastoolse vererõhu mõiste: 271650006 Diastolic BP (diastoolne)-->
+													<code code="271650006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diastoolne"/>
+													<!--Tulemus [mmHg]-->
+													<value xsi:type="PQ" value="109" unit="mmHg"/>
+													<!--mõõtmise koht [1]: parem käsi/vasak käsi:
+												parem käsi	Entire right hand (body structure)	368455003-->
+													<targetSiteCode code="368455003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="parem käsi"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Vererõhk: süstoolne või diastoolne, vasak käsi-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--Süstoolse vererõhu mõiste: 271649006 Systolic BP (süstoolne)-->
+													<code code="271649006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Süstoolne"/>
+													<!--Tulemus [mmHg]-->
+													<value xsi:type="PQ" value="160" unit="mmHg"/>
+													<!--mõõtmise koht [1]: parem käsi/vasak käsi:
+vasak käsi	Entire left hand (body structure) 	368456002-->
+													<targetSiteCode code="368456002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="vasak käsi"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Vererõhk: süstoolne või diastoolne, vasak käsi-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--Diastoolse vererõhu mõiste: 271650006 Diastolic BP (diastoolne)-->
+													<code code="271650006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diastoolne"/>
+													<!--Tulemus [mmHg]-->
+													<value xsi:type="PQ" value="100" unit="mmHg"/>
+													<!--mõõtmise koht [1]: parem käsi/vasak käsi:
+vasak käsi	Entire left hand (body structure) 	368456002-->
+													<targetSiteCode code="368456002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="vasak käsi"/>
+												</observation>
+											</entryRelationship>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Pulss [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--Pulsi ehk löögisageduse mõiste Heart rate (observable entity) ConceptId: 364075005 -->
+											<code code="364075005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pulss ehk löögisagedus"/>
+											<!--Pulss (lööki/minutis)-->
+											<value xsi:type="PQ" value="65" unit="l/min"/>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall:Objektiivne leid - Hingamissüsteem [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Hingamissüsteemi mõiste [1]: ConceptId: 364048003 respiratory observable -->
+									<code code="364048003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hingamissüsteem"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Hingamissüsteemi vabatekstiline kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+									<!-- Vali norskamine -->
+									<entryRelationship typeCode="REFR">
+										<!-- negationInd="false" - vali norskamine esineb : negationInd="true" - vali norskamine ei esine  -->
+										<observation classCode="OBS" moodCode="EVN" negationInd="true">
+											<code code="SNOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="Vali norskamine"/>
+										</observation>
+									</entryRelationship>
+									<!-- Sage väsimus -->
+									<entryRelationship typeCode="REFR">
+										<!-- negationInd="false" - sage väsimus esineb : negationInd="true" - sage väsimus ei esine-->
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<code code="TIRED" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="Sage väsimus"/>
+										</observation>
+									</entryRelationship>
+									<!-- Uneaegsed hingamisseisakud -->
+									<entryRelationship typeCode="REFR">
+										<!-- negationInd="false" - uneaegsed hingamisseisakud esineb : negationInd="true" - uneaegsed hingamisseisakud ei esine -->
+										<observation classCode="OBS" moodCode="EVN" negationInd="true">
+											<code code="BRHALTS" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="Uneaegsed hingamisseisakud"/>
+										</observation>
+									</entryRelationship>
+									<!-- Visuaalne mandibulaarne retrognaatia -->
+									<entryRelationship typeCode="REFR">
+										<!-- negationInd="false" - visuaalne mandibulaarne retrognaatia esineb : negationInd="true" - visuaalne mandibulaarne retrognaatia ei esine -->
+										<observation classCode="OBS" moodCode="EVN" negationInd="true">
+											<code code="VMR" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="Visuaalne mandibulaarne retrognaatia"/>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Seedesüsteem [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Seedesüsteemi mõiste [1]: ConceptId: 364142000 digestive system observable -->
+									<code code="364142000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Seedesüsteem"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Seedesüsteemi vabatekstiline kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+									<!--suu limaskest/suuõõs-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- mõiste 'ORCAV_MUC' - suu limaskest/suuõõs Läbivaatuse liigi klassifikaatorist-->
+											<code code="ORCAV_MUC" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="suu limaskest/suuõõs"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+									<!--hambad-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- mõiste 'TEETH' - hambad Läbivaatuse liigi klassifikaatorist-->
+											<code code="TEETH" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="hambad"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+									<!--kõhu palpatsiooni leid-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- mõiste 'ABDPALP' - kõhu palpatsiooni leid Läbivaatuse liigi klassifikaatorist-->
+											<code code="ABDPALP" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="kõhu palpatsiooni leid"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Närvisüsteem [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Närvisüsteemi mõiste [1]: ConceptId: 363820009 neurological observable -->
+									<code code="363820009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Närvisüsteem"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Närvisüsteemi vabatekstiline kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+									<!--teadvus ja vaimsed võimed-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- mõiste 'MENTABIL' - teadvus ja vaimsed võimed Läbivaatuse liigi klassifikaatorist-->
+											<code code="MENTABIL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="teadvus ja vaimsed võimed"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+									<!--meningeaalsündroom-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- mõiste 'MENGSYND' - meningeaalsündroom tundlikkus Läbivaatuse liigi klassifikaatorist-->
+											<code code="MENGSYND" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="meningeaalsündroom"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+									<!--motoorika-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- mõiste 'MOTORFU' - motoorika Läbivaatuse liigi klassifikaatorist-->
+											<code code="MOTORFU" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="motoorika"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+									<!--naha tundlikkus	-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--  mõiste 'SKINSENS' - naha tundlikkus Läbivaatuse liigi klassifikaatorist-->
+											<code code="SKINSENS" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="naha tundlikkus"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+									<!--tasakaal-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- mõiste 'BALABIL' - tasakaal Läbivaatuse liigi klassifikaatorist-->
+											<code code="BALABIL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="tasakaal"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+									<!--kraniaalnärvid-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- mõiste 'CRANNERV' - kraniaalnärvid Läbivaatuse liigi klassifikaatorist-->
+											<code code="CRANNERV" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="kraniaalnärvid"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Luu- liiges- ja lihassüsteem [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Luu- liiges- ja lihasüsteemi mõiste [1]: ConceptId: 364561008 musculoskeletal observable -->
+									<code code="364561008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Luu- liiges- ja lihassüsteem"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Luu- liiges- ja lihassüsteemi kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+									<!--lihased-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- lihaste mõiste 'MUSCL' - lihased Läbivaatuse liigi klassifikaatorist-->
+											<code code="MUSCL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="lihased"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+									<!--lihasjõud-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- lihasjõu mõiste 'MUSCLPOW' - lihasjõud Läbivaatuse liigi klassifikaatorist-->
+											<code code="MUSCLPOW" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="lihasjõud"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+									<!--liigesed-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- liigeste mõiste 'JOIWNT' - liigesed Läbivaatuse liigi klassifikaatorist-->
+											<code code="JOIWNT" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="liigesed"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Rinnanäärmete leid [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Rinnanäärmete mõiste [1]: ConceptId: 364370007 breast observable -->
+									<code code="364370007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Rinnanäärmete leid"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Rinnanäärmete kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Kuse- ja suguelundid [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Kuse- ja suguelundid mõiste [1]: ConceptId: 364178005 Urogenital observable -->
+									<code code="364178005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kuse- ja suguelundid"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Kuse-ja suguelundite kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Objektiivne leid - Psüühiline seisund [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Psüühilise seisundi mõiste [1]: 363870007 mental state, behaviour / psychosocial function observable -->
+									<code code="363870007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Psüühiline seisund"/>
+									<!--Mall: Objektiivse leiu hinnang [1]-->
+									<!--leiu kirjeldus [0..1] - leiu korral kohustuslik-->
+									<text>Psüühilise seisundi kirjeldus</text>
+									<!--hinnang - leid või normaalne [1]-->
+									<interpretationCode code="FINDING" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.2" codeSystemName="Läbivaatuse valikvastused" displayName="leid"/>
+									<!--orienteeritus-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--orienteerituse mõiste 'ORIENTATION' - orienteeritus Läbivaatuse liigi klassifikaatorist-->
+											<code code="ORIENTATION" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="orienteeritus"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+									<!--psüühika-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--psüühika mõiste 'PSYCHE' - psüühika Läbivaatuse liigi klassifikaatorist-->
+											<code code="PSYCHE" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="psüühika"/>
+											<text>vabatekstiline kirjeldus</text>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<!--Mall: Funktsioonide hindamine [0..*]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--funktsioonide hindamise mõiste : Functional observable (observable entity) ConceptId: 364644000 [1]-->
+							<code code="364644000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Funktsioonide hindamine"/>
+							<!--staatus (lõplik) [1]-->
+							<statusCode code="completed"/>
+							<!-- läbivaatuse kuupäev [1]-->
+							<effectiveTime value="20160104"/>
+							<!-- Mall: Funktsioon [0..1] - nägemine -->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--nägemise mõiste [1]: FUNCVIS	nägemine Läbivaatuse liigi klassifikaatorist -->
+									<code code="FUNCVIS" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="nägemine"/>
+									<!--kirjeldus vabatekstina [1]-->
+									<text>Nägemise kirjeldus</text>
+									<!--Abivahend(-id)  kasutamine/vajadus [0..*]-->
+									<entryRelationship typeCode="COMP">
+										<supply classCode="SPLY" moodCode="EVN">
+											<!--Valikus klassifikaatorist "Mootorsõidukijuhi meditsiinilised piirangud" koodi "01" alamkoodid-->
+											<code code="01.06" codeSystem="1.3.6.1.4.1.28284.6.2.1.260.1" codeSystemName="Mootorsõidukijuhi meditsiinilised piirangud" displayName="Prillid või kontaktläätsed"/>
+											<!--vabatekst vajadusel veel lisaks [0..1]. näiteks: talutava korrektsiooni saamiseks võib kasutada prille või kontaktläätsi, mille tugevus on:  pluss või miinus N dioptrit-->
+											<text>kasutamine/vajadus</text>
+										</supply>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Funktsioon [0..1] - kuulmine -->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--nägemise mõiste [1]: FUNCHEAR	kuulmine Läbivaatuse liigi klassifikaatorist -->
+									<code code="FUNCHEAR" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="kuulmine"/>
+									<!--kirjeldus vabatekstina [1]-->
+									<text>Kuulmise kirjeldus</text>
+									<!--Abivahend(-id)  kasutamine/vajadus [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<supply classCode="SPLY" moodCode="EVN">
+											<!--Valikus klassifikaatorist "Mootorsõidukijuhi meditsiinilised piirangud" koodi "02" alamkoodid-->
+											<code code="02.01" codeSystem="1.3.6.1.4.1.28284.6.2.1.260.1" codeSystemName="Mootorsõidukijuhi meditsiinilised piirangud" displayName="Kuuldeaparaat ühe kõrva jaoks"/>
+											<!--vabatekst vajadusel veel lisaks [0..1]-->
+											<text>kasutamine/vajadus</text>
+										</supply>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Funktsioon [0..1] - kõne -->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--nägemise mõiste [1]: FUNCSPEE	kõne Läbivaatuse liigi klassifikaatorist -->
+									<code code="FUNCSPEE" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="kõne"/>
+									<!--kirjeldus vabatekstina [1]-->
+									<text>Kõne kirjeldus</text>
+									<!--Abivahend(-id)  kasutamine/vajadus [0..1]-->
+									<entryRelationship typeCode="REFR">
+										<supply classCode="SPLY" moodCode="EVN">
+											<!--vabatekst-->
+											<text>Kõne abivahend(-id)  kasutamine/vajadus</text>
+										</supply>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Funktsioon [0..1] - motoorika -->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--nägemise mõiste [1]: FUNCMOTO	motoorika  Läbivaatuse liigi klassifikaatorist -->
+									<code code="FUNCMOTO" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="motoorika"/>
+									<!--kirjeldus vabatekstina [1]-->
+									<text>Motoorika kirjeldus</text>
+									<!--Abivahend(-id)  kasutamine/vajadus [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<supply classCode="SPLY" moodCode="EVN">
+											<!--Kasutatakse vaid kood "03.01"Käeprotees/-ortoos -->
+											<code code="03.01" codeSystem="1.3.6.1.4.1.28284.6.2.1.260.1" codeSystemName="Mootorsõidukijuhi meditsiinilised piirangud" displayName="Käeprotees/-ortoos"/>
+											<!--vabatekst vajadusel veel lisaks [0..1]-->
+											<text>kasutamine/vajadus</text>
+										</supply>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Funktsioon [0..1] - liikumine -->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--nägemise mõiste [1]: FUNCMOV - liikumine Läbivaatuse liigi klassifikaatorist -->
+									<code code="FUNCMOV" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="liikumine"/>
+									<!--kirjeldus vabatekstina [1]-->
+									<text>Liikumise kirjeldus</text>
+									<!--Abivahend(-id)  kasutamine/vajadus [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<supply classCode="SPLY" moodCode="EVN">
+											<!--Kasutatakse vaid kood "03.01"Käeprotees/-ortoos -->
+											<code code="03.02" codeSystem="1.3.6.1.4.1.28284.6.2.1.260.1" codeSystemName="Mootorsõidukijuhi meditsiinilised piirangud" displayName="Jalaprotees/-ortoos"/>
+											<!--vabatekst vajadusel veel lisaks [0..1]-->
+											<text>kasutamine/vajadus</text>
+										</supply>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Funktsioon [0..1] - hingamine -->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--hingamise mõiste [1]: FUNCRESP - hingamine Läbivaatuse liigi klassifikaatorist -->
+									<code code="FUNCRESP" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.3" codeSystemName="Läbivaatuse liik" displayName="hingamine"/>
+									<!--kirjeldus vabatekstina [1]-->
+									<text>Hingamise kirjeldus</text>
+									<!--Abivahend(-id)  kasutamine/vajadus [0..2]-->
+									<entryRelationship typeCode="COMP">
+										<supply classCode="SPLY" moodCode="EVN">
+											<code code="B" codeSystem="1.3.6.1.4.1.28284.6.2.1.304.1" codeSystemName="Abivahendid funktsioonide toetamiseks" displayName="intraoraalne aparaat uneapnoe raviks"/>
+										</supply>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- Mall: Lõplik kliiniline diagnoos [1] Versioon 3 muudetud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "DGN"-->
+					<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Lõplik kliiniline diagnoos"/>
+					<!-- sektsiooni pealkiri [1]  -->
+					<title>Lõplik kliiniline diagnoos</title>
+					<!-- tekstilise kirjelduse algus-->
+					<text>
+						<paragraph>
+							<content>
+Põhihaigus :  C18.8 Käärsoole osalt kattuvate paikmete pahaloomuline kasvaja,  + 
+
+Patomorfoloogiline diagnoos: Kood1 ASC-US /määratlemata mitteneopl.atüüpilise lameepiteeli rakud
+Residuaaltuumor: R1 mikroskoopiline residuaaltuumor
+Patomorfoloogiline diagnoos: Aplaasia
+
+Pahaloomulise kasvaja levik: pT4b cN2b pM1b 
+Pahaloomulise kasvaja staadium: IIA2
+Lümfovaskulaarne invasioon: Esineb lümfovaskulaarne invasioon
+
+Põhihaiguse tüsistused: 
+Maolaienemus K31.0 Äge maolaienemus  
+
+Kaasuvad haigused: K22.2 Söögitoruummistus - 
+
+Välispõhjus:
+ X79 Tahtlik enesekahjustus tömbi esemega  
+ Y90.1 Vere alkoholisisaldus on 20-39 mg/100 ml 
+
+					</content>
+						</paragraph>
+					</text>
+					<!-- tekstilise kirjelduse lõpp -->
+					<!-- Mall: Põhihaiguse diagnoos [1].-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- observation liik (tehniline) "DGN" [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus (tehniline): lõplik [1]-->
+							<statusCode code="completed"/>
+							<!-- diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1]-->
+							<value code="C18.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Käärsoole osalt kattuvate paikmete pahaloomuline kasvaja" xsi:type="CD">
+								<!-- arsti sõnaline diagnoos [1]-->
+								<originalText>Käärsoole pahaloomuline kasvaja </originalText>
+								<!-- Mall: Diagnoosi statistline liik [1]-->
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="+"/>
+								</qualifier>
+							</value>
+							<!-- diagnoosi liik (põhihaigus "MAIN") [1]-->
+							<interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Põhihaigus"/>
+							<!--Mall: Patomorfoloogiline diagnoos [0..*] Versioon 3: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- observation liik (tehniline) "DGN" [1]-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus (tehniline): lõplik [1]-->
+									<statusCode code="completed"/>
+									<!--  diagnoosi kood ja nimetus [1]-->
+									<!--Patomorfoloogiline lõppdiagnoos (OID algusega 1.3.6.1.4.1.28284.6.2.1.275) või rinnanäärme histoloogia tulemus (OID algusega 1.3.6.1.4.1.28284.6.2.1.272) või günekotsütoloogilise uuringu tulemus (OID algusega 1.3.6.1.4.1.28284.6.2.1.265)-->
+									<value code="kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.275.1" codeSystemName="Patomorfoloogiline lõppdiagnoos" displayName="M8210/3 Adenokartsinoom in situ adenomatoosses polüübis" xsi:type="CD"/>
+									<!-- diagnoosi liik (patomorfoloogiline diagnoos "PAT") [1]-->
+									<interpretationCode code="PAT" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Patomorfoloogiline diagnoos"/>
+									<!--Mall: Residuaaltuumor [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--residuaaltuumori mõiste [1]-->
+											<code code="17964000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="residuaaltuumor"/>
+											<!--residuaaltuumor [1]-->
+											<value code="C" codeSystem="1.3.6.1.4.1.28284.6.2.1.297.1" codeSystemName="Residuaaltuumor" displayName="R1 - mikroskoopiline" xsi:type="CD"/>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Patomorfoloogiline diagnoos-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- observation liik (tehniline) "DGN" [1]-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus (tehniline): lõplik [1]-->
+									<statusCode code="completed"/>
+									<!--  diagnoosi kood ja nimetus [1]. Juhul kui ei ole võimalik määrata diagnoosi patomorfoloogilise diagnoosi loendist (loendi esimeses osas publitseeritakse ainult jämesooleskriiningu diagnoosid), siis võib koodi jätta täitmata ning lisada info kirjelduse välja. 
+									Patomorfoloogilise diagnoosi loend saab täies mahus valmis 2016. aasta lõpuks.  -->
+									<!--Patomorfoloogiline lõppdiagnoos (OID algusega 1.3.6.1.4.1.28284.6.2.1.275) või rinnanäärme histoloogia tulemus (OID algusega 1.3.6.1.4.1.28284.6.2.1.272) või günekotsütoloogilise uuringu tulemus (OID algusega 1.3.6.1.4.1.28284.6.2.1.265)-->
+									<value code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.275.1" codeSystemName="Patomorfoloogiline lõppdiagnoos" displayName="Aplaasia" xsi:type="CD"/>
+									<!-- diagnoosi liik (patomorfoloogiline diagnoos "PAT") [1]-->
+									<interpretationCode code="PAT" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Patomorfoloogiline diagnoos"/>
+									<!--Mall: Residuaaltuumor [0..1]-->
+								</observation>
+							</entryRelationship>
+							<!--Mall: Pahaloomulise kasvaja levik [0..1] Versioon 3: tõstetud eraldi entry alt põhihaiguse või kaasuva haiguse alla -->
+							<!--Määratakse ainult pahaloomulise kasvaja korral-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- observation liik (tehniline) "DGN" [1]-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik [1]-->
+									<statusCode code="completed"/>
+									<!-- pahaloomulise kasvaja levik TNM järgi [0..3]-->
+									<!--T [0..1]-->
+									<!--Versioon 3: muudetud TNM esitust, uued loendid-->
+									<value code="038" codeSystem="1.3.6.1.4.1.28284.6.2.1.294.1" codeSystemName="Pahaloomulise kasvaja levik TNM järgi" displayName="T4b" xsi:type="CD">
+										<!--T prefiks : kui T olemas, siis on kohustuslik-->
+										<qualifier>
+											<value code="B" codeSystem="1.3.6.1.4.1.28284.6.2.1.295.1" codeSystemName="TNM määramise prefiksid" displayName="p"/>
+										</qualifier>
+									</value>
+									<!--N [0..1]-->
+									<value code="063" codeSystem="1.3.6.1.4.1.28284.6.2.1.294.1" codeSystemName="Pahaloomulise kasvaja levik TNM järgi" displayName="N2b" xsi:type="CD">
+										<!--N prefiks : kui N olemas, siis on kohustuslik-->
+										<qualifier>
+											<value code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.295.1" codeSystemName="TNM määramise prefiksid" displayName="c"/>
+										</qualifier>
+									</value>
+									<!--M [0..1]-->
+									<value code="073" codeSystem="1.3.6.1.4.1.28284.6.2.1.294.1" codeSystemName="Pahaloomulise kasvaja levik TNM järgi" displayName="M1b" xsi:type="CD">
+										<!--M prefiks : kui M olemas, siis on kohustuslik-->
+										<qualifier>
+											<value code="B" codeSystem="1.3.6.1.4.1.28284.6.2.1.295.1" codeSystemName="TNM määramise prefiksid" displayName="p"/>
+										</qualifier>
+									</value>
+									<!-- histoloogiline diferentseerumise aste [0..1]-->
+									<value code="G1" codeSystem="1.3.6.1.4.1.28284.6.2.1.42.1" codeSystemName="Histoloogiline diferentseerumise aste" displayName="Kõrge diferentseerumine (aste 1)" xsi:type="CD"/>
+									<!-- pahaloomulise kasvaja staadium [0..1] Versioon 3: value/qualifier alamelemendist tõstetud value elementi -->
+									<value code="18" codeSystem="1.3.6.1.4.1.28284.6.2.1.296.1" codeSystemName="Pahaloomulise kasvaja staadium" displayName="IIA2" xsi:type="CD"/>
+									<!-- diagnoosi liik (pahaloomuline kasvaja "TNM" [1]) -->
+									<interpretationCode code="TNM" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Vähkkasvaja diagnoosi TNM-i näitajad"/>
+									<!--Mall: Lümfovaskulaarne invasioon [0..1]. Versioon 3: lisatud -->
+									<entryRelationship typeCode="COMP">
+										<!--atribuut negationInd="false" või selle atribuudi puudumine näitab, et esineb lümfovaskulaarset invasiooni-->
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<!--lümfovaskulaarse invasiooni olemasolu mõiste [1]-->
+											<code code="395553001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="lümfovaskulaarse invasiooni olemasolu"/>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<!-- Mall: Põhihaiguse tüsistus [0..*] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- observation liik (tehniline) "DGN" [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus (tehniline): lõplik [1]-->
+							<statusCode code="completed"/>
+							<!-- diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1]-->
+							<value code="K31.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Äge maolaienemus" xsi:type="CD">
+								<!-- arsti sõnaline diagnoos [1] -->
+								<originalText>Maolaienemus</originalText>
+							</value>
+							<!-- diagnoosi liik (põhihaiguse tüsistus "MAIN_COMPL") [1]-->
+							<interpretationCode code="MAIN_COMPL" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Põhihaiguse tüsistus"/>
+						</observation>
+					</entry>
+					<!--Mall: Kaasuv haigus [0..*] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- observation liik (tehniline) "DGN" [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus (tehniline): lõplik [1]-->
+							<statusCode code="completed"/>
+							<!-- diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1]-->
+							<value code="K22.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Söögitoruummistus" xsi:type="CD">
+								<!-- arsti sõnaline diagnoos [1] -->
+								<originalText>Söögitoru ummistunud</originalText>
+								<!-- Mall: Diagnoosi statistline liik [1]-->
+								<qualifier>
+									<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="-"/>
+								</qualifier>
+							</value>
+							<!-- diagnoosi liik (kaasuv haigus "BY_ILLNESS") [1] -->
+							<interpretationCode code="BY_ILLNESS" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Kaasuv haigus"/>
+							<!--Mall: Patomorfoloogilise diagnoosi kood [0..*] Versioon 3: lisatud-->
+							<!--Mall: Pahaloomulise kasvaja levik [0..1] Versioon 3: tõstetud eraldi entry alt põhihaiguse või kaasuva haiguse alla -->
+						</observation>
+					</entry>
+					<!--Mall: Välispõhjus [0..*] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- observation liik (tehniline) "DGN" [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus (tehniline): lõplik [1]-->
+							<statusCode code="completed"/>
+							<!--  diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1]-->
+							<value code="X79" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Tahtlik enesekahjustus tömbi esemega" xsi:type="CD">
+						</value>
+							<!-- diagnoosi liik (välispõhjus "OUTER") [1]-->
+							<interpretationCode code="OUTER" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Välispõhjus"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- Mall: Suunamine (vastuvõtule pöördumine) [1] : prioriteedi andmed, asutuse ja tervishoiutöötaja andmed, soovitused broneerimiseks, Versioon 3 muudetud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "DIR"-->
+					<code code="DIR" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="vastuvõtule pöördumine"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Suunamine</title>
+					<text>
+						CITO! põhjendus vabatekstina
+						Kuhu suunatud:
+						asutus: SA Tartu Ülikooli Kliinikum (12345678), 
+						Tartu, Puusepa 1A, Kabinet: nr 523
+						tervishoiutöötaja: Peeter Paan (D90002)
+						Soovitused broneerimiseks: soovitused broneerimiseks kirjeldus
+					</text>
+					<!--Mall: Prioriteet [1]-->
+					<entry typeCode="COMP">
+						<encounter classCode="ENC" moodCode="RQO">
+							<!-- prioriteedi tunnus [1] code = "S" puhul on tegemist CITO! saatekirjaga, "R" puhul tavalisega -->
+							<priorityCode codeSystem="2.16.840.1.113883.11.16866" codeSystemName="ActPriority" code="S" displayName="Stat">
+								<!-- prioriteedi põhjendus [0..1] -->
+								<originalText>põhjendus vabatekstina</originalText>
+							</priorityCode>
+							<!-- Mall: Asutus, kuhu suunatakse [0..1] : asutus, kuhu patsient suunatakse (soovituslikult)-->
+							<performer typeCode="PRF">
+								<!-- asutuse roll (tehniline) [1] -->
+								<modeCode code="TRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.4" codeSystemName="Tervishoiutöötaja roll" displayName="ravi teostav asutus/allüksus"/>
+								<assignedEntity>
+									<!--HL7 järgi kohustuslik element, ei kasutata standardis. nullFlavor="NI"-->
+									<id nullFlavor="NI"/>
+									<representedOrganization>
+										<!-- äriregistri kood [0..1] -->
+										<id root="1.3.6.1.4.1.28284.4" extension="12345678"/>
+										<!-- nimi [1]-->
+										<name>SA Tartu Ülikooli Kliinikum</name>
+										<!-- kontaktandmed : registratuuri kontakt [0..mitu]-->
+										<telecom value="tel:+372 5 000 011"/>
+										<!-- aadress, kus tegevust teostatakse [0..1]-->
+										<addr use="PHYS">
+											<country>EST</country>
+											<county>Tartumaa</county>
+											<city>Tartu</city>
+											<!--<streetAddressLine>Puusepa 1A </streetAddressLine>-->
+											<streetName>Puusepa</streetName>
+											<houseNumber>1A</houseNumber>
+											<additionalLocator>Kabinet 523</additionalLocator>
+											<unitID>49576</unitID>
+											<postalCode>50700</postalCode>
+										</addr>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!-- Mall: Spetsialist, kelle juurde suunatakse [0..1] : spetsialist, kelle juurde patsient suunatakse (soovituslikult) -->
+							<performer typeCode="PRF">
+								<!-- spetsialisti roll (tehniline) [1] -->
+								<modeCode code="DIR" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.4" codeSystemName="Tervishoiutöötaja roll" displayName="spetsialist, kelle juurde suunatakse"/>
+								<assignedEntity>
+									<!-- spetsialisti kood: tervishoiutöötaja/-spetsialisti registreerimistõendi number või isikukood. Spetsialisti kood ei ole Eesti standardi järgi kohustuslik, 
+									kuid element assignedEntity/id on HL7 järgi kohustuslik. Kui spetsialisti koodi ei soovita edastada, tuleb kasutada tühja elementi: <id nullFlavor="NI"/>-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90002"/>
+									<!--spetsialisti tüüp (tehniline) - Kui soovitakse edastada vaid eriala, kuhu suunatakse, siis spetsialisti tüüpi ei edastata ning tuleb kasutada tühja elementi: <code nullFlavor="NI"/> [1]-->
+									<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+									<!--Mall: Eriala [0..1] : eriala, kuhu suunatakse-->
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<!-- eriala kood ja nimetus [1] -->
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E140" assigningAuthorityName="gastroenteroloogia"/>
+									</ext:asLicencedEntity>
+									<!-- kontaktandmed [0..mitu] -->
+									<telecom value="tel:+372 5 000 011"/>
+									<telecom value="mailto:tervishoiuasutus@example.org"/>
+									<!--ees-ja perekonnanimi - kui soovitakse edastada vaid eriala, kuhu suunatakse, siis spetsialisti nime ei edastata ning tuleb kasutada tühja elementi: <assignedPerson nullFlavor="NI"/> [1] -->
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<given>Peeter</given>
+											<family>Paan</family>
+										</name>
+									</assignedPerson>
+								</assignedEntity>
+							</performer>
+							<!--Mall: Soovitused broneerimiseks [0..1] Versioon 3 lisatud-->
+							<entryRelationship typeCode="REFR">
+								<!--REG - Registration PRP- Proposal -->
+								<act classCode="REG" moodCode="PRP">
+									<!--patsiendi registreerimise mõiste (tehniline) [1]-->
+									<code code="184047000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Patsiendi registreerimine "/>
+									<!--soovitused broneerimiseks [1]-->
+									<text>soovitused broneerimiseks kirjeldus</text>
+								</act>
+							</entryRelationship>
+						</encounter>
+					</entry>
+				</section>
+			</component>
+			<!-- Mall: Suunamine teenusele sektsioon [1], Versioon 3 muudetud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "DIR_SERVICE"-->
+					<code code="DIR_SERVICE" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="suunamine teenusele"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Suunamine</title>
+					<!-- tekstilise kirjelduse algus-->
+					<text>
+						<paragraph>
+							<content>
+						Teenus: gastroenteroloogi vastuvõtt
+					</content>
+						</paragraph>
+					</text>
+					<!-- tekstilise kirjelduse lõpp -->
+					<!-- Mall: Suunamine teenusele [1]-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="RQO">
+							<!--teenuse kood ja nimetus [1] Versioon 3: muudetud loend-->
+							<code code="AGE001" codeSystem="1.3.6.1.4.1.28284.6.2.1.293.1" codeSystemName="Ambulatoorsed vastuvõtud" displayName="gastroenteroloogi vastuvõtt"/>
+						</procedure>
+					</entry>
+					<!-- uuringu lõpp-->
+				</section>
+			</component>
+			<!--Mall:Suunamise põhjuse sektsioon [1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "DIR_PURPOSE"-->
+					<code code="DIR_PURPOSE" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="suunamise eesmärk"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Suunamise eesmärk</title>
+					<!-- Suunatud konsultatsiooni eesmärk ALGUS -->
+					<text styleCode="formatted">
+						<paragraph>
+							<content ID="REFCAUSE">	
+								Suunamise eesmärgi kirjeldus: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque ut dictum risus. Sed bibendum fermentum luctus. Aenean lacinia nisi consequat magna luctus, ut tempor nisl sollicitudin. Nullam feugiat luctus tellus, non accumsan nisl malesuada vel. Nulla facilisi. Vivamus semper fringilla urna vel malesuada. Fusce non elementum neque, a vehicula libero. Nunc mollis molestie ante, sed consectetur nibh scelerisque eu. Nam vitae nisi in felis aliquam pretium. In vitae quam rutrum, porta eros sed, dignissim ante. Pellentesque cursus lacus est, ac lobortis massa luctus consectetur. Nam venenatis elementum orci quis auctor. Ut venenatis enim a gravida mattis. Donec et sapien tincidunt, tincidunt dolor ac, pulvinar sapien. Aliquam ligula nibh, elementum suscipit luctus a, malesuada non justo. Ut ac suscipit ipsum, eget feugiat ante. Praesent consequat tortor a tempus pulvinar
+							</content>
+						</paragraph>
+					</text>
+					<!-- Suunatud konsultatsiooni eesmärk LÕPP -->
+				</section>
+			</component>
+			<!--VARASEMAD UURINGUD-->
+			<!-- Uuringud ja protseduurid  [0..1], Versioon 3 muudetud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1]  "PROC"-->
+					<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Uuringud ja protseduurid"/>
+					<!-- sektsiooni pealkiri  [1]-->
+					<title>Uuringud ja protseduurid</title>
+					<!-- tekstilise kirjelduse algus [1]-->
+					<text>
+						<paragraph>
+							<content>
+						Aeg : 10.02.2016 12:34:59 
+						Uuring / protseduur : Kolposkoopia
+						Tulemus: Reid 0-2
+						Kirjeldus: Kolposkoopia uuringu kirjeldus
+							</content>
+						</paragraph>
+						<paragraph>
+							<content>
+						Aeg : 17.02.2016 12:50:00
+						Uuring / protseduur : Elektrogardiograafia
+						Kirjeldus: EKG uuringu kirjeldus
+						Manus: manusenimetus.pdf
+ 							</content>
+						</paragraph>
+					</text>
+					<!-- Mall: Uuring/Protseduur [1..*]-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- uuringu kood ja nimetus [1] Haigekassa hinnakirja järgi-->
+							<code code="7563" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakiri" displayName="Kolposkoopia">
+								<!--uuringu alternatiivkood [0..1] SNOMED CT-->
+								<translation code="392003006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kolposkoopia"/>
+							</code>
+							<!-- uuringu kirjeldus [0..1]-->
+							<text>Kolposkoopia uuringu kirjeldus</text>
+							<!--staatus [0..1]-->
+							<statusCode code="completed"/>
+							<!--toimumise aeg [1]-->
+							<effectiveTime value="20160210123459"/>
+							<!--Mall: Uuringu tulemus [0..1] Versioon 3 lisatud-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--observation liik (tehniline) [1]. Alati "PROC"-->
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Uuring"/>
+									<!--uuringu tulemus[1]-->
+									<value xsi:type="CD" code="VastuseKood" codeSystem="1.3.6.1.4.1.28284.6.2.1.263.1" codeSystemName="Kolposkoopia uuringu vastus" displayName="Reid 0-2"/>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Manuse viide) [0..1] : viide PDF-le, mis on lisatud saatekirjale
+							<entryRelationship typeCode="SUBJ">
+								<observationMedia classCode="OBS" moodCode="EVN">
+									Manuse identifikaator: sama, mis MIME kodeeringust Content-ID
+									<id root="1.3.6.1.4.1.28284.1.26.2.6.2.2.8.123"/>
+									Manuse tüüp: sama, mis MIME kodeeringus Content-Type
+									<value mediaType="application/pdf">
+										Manuse nimetus koos laiendiga: sama, mis MIME kodeeringus Content-Location
+										<reference value="manusenimetus.pdf"/>
+									</value>
+								</observationMedia>
+							</entryRelationship>-->
+						</procedure>
+					</entry>
+					<!-- Mall: Uuring/Protseduur-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- uuringu kood ja nimetus [1] Haigekassa hinnakirja järgi-->
+							<code code="6320" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakiri" displayName="Elektrogardiograafia">
+								<!--uuringu alternatiivkood [0..1] SNOMED CT-->
+								<translation code="70878000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Electrocardiogram, rhythm"/>
+							</code>
+							<!-- uuringu kirjeldus [0..1]-->
+							<text>EKG uuringu kirjeldus</text>
+							<!--staatus [0..1]-->
+							<statusCode code="completed"/>
+							<!--toimumise aeg [1] -->
+							<effectiveTime value="20160217125000"/>
+							<!--Mall: Uuringu tulemus [0..1]
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									observation liik (tehniline) [1]. Alati "PROC"
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									uuringu tulemus[1]
+									<value xsi:type="CD" code="VastuseKood" codeSystem="OID" codeSystemName="Klassifikaatori nimetus" displayName="Vastuse nimetus"/>
+								</observation>
+							</entryRelationship>-->
+							<!--Mall: Manuse viide) [0..1] : viide PDF-le, mis on lisatud saatekirjale MIME kodeeringus-->
+							<entryRelationship typeCode="SUBJ">
+								<observationMedia classCode="OBS" moodCode="EVN">
+									<!--Manuse identifikaator [1]: sama, mis MIME kodeeringust Content-ID-->
+									<id root="1.3.6.1.4.1.28284.1.26.2.6.2.2.8.123"/>
+									<!--Manuse tüüp [1]: sama, mis MIME kodeeringus Content-Type-->
+									<value mediaType="application/pdf">
+										<!--Manuse nimetus koos laiendiga [1]: sama, mis MIME kodeeringus Content-Location-->
+										<reference value="manusenimetus.pdf"/>
+									</value>
+								</observationMedia>
+							</entryRelationship>
+						</procedure>
+					</entry>
+				</section>
+			</component>
+			<!-- Mall: Endoskoopia uuringu sektsioon [0..1] Versioon 3 lisatud -->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1]  "PROC"-->
+					<code code="ENDO" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Endoskoopia uuringud"/>
+					<!-- sektsiooni pealkiri  [1]-->
+					<title>Endoskoopia uuringu sektsioon</title>
+					<!-- sektskiooni sisu [1] -->
+					<text>
+						<table>
+							<tbody>
+								<tr>
+									<th>Sektsioonid</th>
+								</tr>
+								<tr>
+									<td>Koloskoopia uuringu sektsioon</td>
+								</tr>
+							</tbody>
+						</table>
+					</text>
+					<!-- Mall: Koloskoopia uuringu sektsioon [0..1] -->
+					<component>
+						<section>
+							<code code="KOLO" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Koloskoopia uuringud"/>
+							<!-- sektsiooni pealkiri  [1]-->
+							<title>Koloskoopia uuringu sektsioon</title>
+							<!-- tekstilise kirjelduse algus [1]-->
+							<text>
+								<paragraph>
+									<content>
+										Uuring: 07.03.2016 09:05 Sõeluuringu koloskoopia
+										Ravimenetluse kirjeldus: Ravimenetluse kirjeldus
+										Ravimenetluse nimetus: 
+										Biopsia
+										Endoskoopiline polüpektoomia (kuni 5 polüüpi)
+										Uuringu kvalitatiivsed näitajad:
+										Soole ettevalmistuse kvaliteet: hea
+										Umbsoolde jõudmine : ei jõutud
+										Koloskoobi väljatoomise aeg: 5 min
+										Tulemus: polüüp, leiu täpsustus
+										Leiu paige: umbsool, leiu paikme kirjeldus
+										Polüüp:
+										Polüübi koe endoskoopiline hinnang : visuaalselt on kude hüperplastiline polüüp
+										Kuju: pindmine
+										Polüübi suurus: 5 mm
+										Polüübi eemaldamine: eemaldamine mittetäielikult või tükkhaaval
+										Koeproov saadetud histoloogiasse: ei
+										Protseduuri tüsistus : verejooks, Rohke verejooks
+									</content>
+								</paragraph>
+								<paragraph>
+									<content>
+										Uuring: 07.02.2016 09:05 Sõeluuringu koloskoopia
+										Tulemus: Protseduuri ei teostatud , patsient ei nõustunud koloskoopia uuringuga
+									</content>
+								</paragraph>
+							</text>
+							<!-- Mall: Koloskoopia uuring [1..*]-->
+							<entry typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- uuringu kood ja nimetus [1] : Haigekassa hinnakirja järgi -->
+									<code code="7597" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Sõeluuringu koloskoopia">
+										<!-- Ravimenetlus algus[0..1] -->
+										<!-- Ravimenetluse kirjeldus [0..1] -->
+										<originalText>Ravimenetluse kirjeldus</originalText>
+										<!-- Ravimenetluse kood ja nimetus [0..*] -->
+										<qualifier>
+											<value code="7552" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Histoloogilise koematerjali võtmine endoskoopial (kuni 5 tükki)"/>
+										</qualifier>
+										<qualifier>
+											<value code="7569" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Endoskoopiline polüpektoomia (kuni 5 polüüpi)"/>
+										</qualifier>
+										<!-- Ravimenetlus lõpp -->
+									</code>
+									<!--staatus (tehniline) [1]-->
+									<statusCode code="completed"/>
+									<!-- teostamise aeg [1]-->
+									<effectiveTime value="201603070905"/>
+									<!--Mall: Koloskoopia teostamine [0..1]-->
+									<entryRelationship typeCode="SPRT">
+										<observation classCode="OBS" moodCode="DEF">
+											<!-- observation liik (tehniline) -->
+											<code code="PROC_QUAL_INDIC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Uuringu kvalitatiivsed näitajad"/>
+											<!-- Mall: Soole ettevalmistuse kvaliteet [1] -->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- observation liik (tehniline) -->
+													<!-- 473205007 Assessment of effectiveness of bowel preparation (procedure) -->
+													<code code="473205007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Soole ettevalmistuse kvaliteet"/>
+													<!-- soole ettevalmistuse kood ja nimetus -->
+													<value xsi:type="CD" code="B" codeSystem="1.3.6.1.4.1.28284.6.2.1.285.1" codeSystemName="Soole ettevalmistus" displayName="hea"/>
+												</observation>
+											</entryRelationship>
+											<!-- Mall: Umbsoolde jõudmine [1] -->
+											<entryRelationship typeCode="COMP">
+												<!-- negationInd="true" : ei jõutud, negationInd="false" : jõuti -->
+												<observation classCode="OBS" moodCode="EVN" negationInd="true">
+													<!-- observation liik (tehniline) -->
+													<code code="REACH_CECUM" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Umbsoolde jõudmine"/>
+												</observation>
+											</entryRelationship>
+											<!-- Mall: Koloskoobi väljatoomise aeg [1] -->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- observation liik (tehniline) -->
+													<code code="REM_OF_COLO" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Koloskoobi väljatoomise aeg"/>
+													<!-- koloskoobi väljatoomise aeg (aeg minutites täisarvuna) -->
+													<value xsi:type="PQ" value="5" unit="min"/>
+												</observation>
+											</entryRelationship>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Koloskoopia uuringu tulemus (Koloskoopia uuringu leid) [0..*]-->
+									<entryRelationship typeCode="GEVL">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]. Alati "PROC"-->
+											<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Uuring"/>
+											<!-- uuringu leiu täpsustus [0..1] -->
+											<text>leiu täpsustus</text>
+											<!--uuringu leid [1]-->
+											<value xsi:type="CD" code="D" codeSystem="1.3.6.1.4.1.28284.6.2.1.286.1" codeSystemName="Uuringu leid" displayName="polüüp"/>
+											<!-- leiu paige [0..1] -->
+											<targetSiteCode code="181256004" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.3" codeSystemName="Proovimaterjali uuringu paige" displayName="umbsool">
+												<!-- leiu paikme kirjeldus [0..1] -->
+												<originalText>leiu paikme kirjeldus</originalText>
+											</targetSiteCode>
+											<!-- kui ainult leiu paikme vabatekstiline kirjeldus, siis kujul
+											<targetSiteCode>
+												<originalText>leiu paikme kirjeldus</originalText>
+											</targetSiteCode>												
+											-->
+											<!-- Mall: Polüüp [0..*]  - Kui uuringu leiuks oli polüüp, siis kohustuslik [1..*] -->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- polüüp (tehniline) [1] -->
+													<code code="41329004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Polüüp"/>
+													<!-- polüübi koe endoskoopiline hinnang [1] -->
+													<value xsi:type="CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.288.1" codeSystemName="Polüübi koe hinnang" displayName="visuaalselt on kude hüperplastiline polüüp"/>
+													<!-- Mall: Kuju [1] -->
+													<entryRelationship typeCode="COMP">
+														<observation classCode="OBS" moodCode="EVN">
+															<!-- kuju (tehniline) -->
+															<code code="300842002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kuju"/>
+															<!-- kuju kood ja nimetus -->
+															<value xsi:type="CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.287.1" codeSystemName="Polüübi kuju" displayName="pindmine"/>
+														</observation>
+													</entryRelationship>
+													<!-- Mall: Polüübi suurus [1] -->
+													<entryRelationship typeCode="COMP">
+														<observation classCode="OBS" moodCode="EVN">
+															<!-- polüübi suurus (tehniline) -->
+															<code code="372258008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Polüübi suurus"/>
+															<!-- suurus -->
+															<value xsi:type="PQ" value="5" unit="mm"/>
+														</observation>
+													</entryRelationship>
+													<!-- Mall: Polüübi eemaldamine [1] -->
+													<entryRelationship typeCode="COMP">
+														<procedure classCode="PROC" moodCode="EVN">
+															<!-- protseduuri liik (tehniline) [1] -->
+															<code code="82035006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Polüübi eemaldamine"/>
+															<!-- polüübi eemaldamise täielikkuse kood ja nimetus [1] -->
+															<methodCode code="B" codeSystem="1.3.6.1.4.1.28284.6.2.1.289.1" codeSystemName="Polüübi eemaldamise täielikkus" displayName="eemaldamine mittetäielikult või tükkhaaval"/>
+														</procedure>
+													</entryRelationship>
+												</observation>
+											</entryRelationship>
+											<!-- Mall: Histoloogia tellimus [0..1] -->
+											<entryRelationship typeCode="REFR">
+												<!-- negationInd="true" : koeproovi ei saadetud histoloogiasse, negationInd="false" koeproov saadeti histoloogiasse-->
+												<act classCode="SPCTRT" moodCode="EVN" negationInd="true">
+													<!-- sündmuse liik (tehniline) -->
+													<!-- Tissue sent for histology (situation) SCTID: 168395004 -->
+													<code code="168395004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Koeproov saadetud histoloogiasse"/>
+												</act>
+											</entryRelationship>
+										</observation>
+									</entryRelationship>
+									<!-- Mall: Tüsistus [0..1] -->
+									<entryRelationship typeCode="CAUS">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--  observation liik (tehniline) -->
+											<code code="116224001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Protseduuri tüsistus">
+												<qualifier>
+													<name code="276218009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Protseduuri tüüp"/>
+													<value code="73761001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Koloskoopia"/>
+												</qualifier>
+											</code>
+											<!-- tüsistuse kirjeldus [0..1] -->
+											<text>Rohke verejooks</text>
+											<!-- tüsistuse kood ja nimetus [1..*] -->
+											<value xsi:type="CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.290.1" codeSystemName="Koloskoopia uuringu tüsistused" displayName="verejooks"/>
+										</observation>
+									</entryRelationship>
+								</procedure>
+							</entry>
+							<!-- Mall: Koloskoopia uuring ( uuring ära jäänud /katkestatud) -->
+							<entry typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- uuringu kood ja nimetus [1] -->
+									<code code="7597" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Sõeluuringu koloskoopia"/>
+									<!--staatus [1] -->
+									<statusCode code="completed"/>
+									<!-- teostamise aeg [1]-->
+									<effectiveTime value="201602070905"/>
+									<!--Mall: Teostamata koloskoopia [0..1] -->
+									<entryRelationship typeCode="GEVL">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) -->
+											<!-- Valik
+												416237000 - Protseduuri ei teostatud (Procedure not done (situation))
+												394908001 - Protseduur peatati (Procedure stopped (situation))
+											-->
+											<code code="416237000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Protseduuri ei teostatud"/>
+											<!--Uuringu ära jäämise või katkemise põhjus [1]-->
+											<value xsi:type="CD" code="C1" codeSystem="1.3.6.1.4.1.28284.6.2.1.284.1" codeSystemName="Teostamata koloskoopia põhjus" displayName="patsient ei nõustunud koloskoopia uuringuga"/>
+										</observation>
+									</entryRelationship>
+								</procedure>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!-- Mall: Radioloogilise uuringu sektsioon [0..1] Versioon 3 lisatud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "RG_PROC" - "Radioloogia uuringud"-->
+					<code code="RG_PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Radioloogilised uuringud"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Radioloogilised uuringud</title>
+					<!-- sektsiooni sisu inimloetaval kujul [1]-->
+					<text>
+						<paragraph>
+							<content>
+							Uuring: 12.05.2014 12:30 Röntgenülesvõte rindkere piirkonnast (üks ülesvõte)
+							Uuringu liik: röntgenuuring
+							Kehapiirkond: rindkere
+							Tulemus: normist kõrvalekallet ei leitud
+							
+							Uuringu kirjeldus: Diafragmad terava kontuuriga. Lateraalsed siinused vabad. Mediastiinum iseärasusteta. Kopsudes koldeid ega alveolaarset tihenemist ei leia.
+							Radiatsiooni tase: 0.002 mSv 
+							Tulemus: normist kõrvalekallet ei leitud
+							
+							Uuringu kirjeldus: Kirjeldus 2
+							Tulemus: normist kõrvalekallet ei leitud
+							
+							Accession Number: HRGHRG1131123007
+							SUID: HRGH131123120024						
+							</content>
+						</paragraph>
+					</text>
+					<!--Mall: Radioloogiline uuring [1..*]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--accessionNumber [0..1]. Struktuur: http://pub.e-tervis.ee/manuals/Digipildi%20s%C3%BCsteemis%20kasutatav%20uuringu%20registreerimise%20struktuur/1. Peab olema määratud kas accessionNumber või SUID juhul, kui ülesvõte on konventeeritud DICOM formaati -->
+							<id root="1.3.6.1.4.1.28284.6.2.4.90" extension="HRGHRG1131123007"/>
+							<!--SUID [0..1] Peab olema määratud kas accessionNumber või SUID juhul, kui ülesvõte on konventeeritud DICOM formaati -->
+							<id root="1.3.6.1.4.1.28284.6.2.4.38" extension="HRGH131123120024"/>
+							<!-- uuringu kood ja nimetus [1..*] - klassifikaator: Haigekassa hinnakiri-->
+							<code code="7903" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Röntgenülesvõte rindkere piirkonnast (üks ülesvõte)">
+								<!--Kui uuringut on vaja kirjeldada mitme HK hinnakirja koodiga, siis ülejäänud koodid kirjeldatakse qualifier elemendina
+								<qualifier>
+									<value code="7903" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Röntgenülesvõte rindkere piirkonnast (üks ülesvõte)"/>
+								</qualifier>-->
+								<!--uuring meditsiiniradioloogia ja nukleaarmeditsiini protseduuride loetelu järgi kirjeldatakse alternatiivkoodina [0..1] - klassifikaator: Radioloogiline uuring-->
+								<translation code="RGRK029" codeSystem="1.3.6.1.4.1.28284.6.2.1.82.3" codeSystemName="Radioloogiline uuring" displayName="Rindkere röntgenülesvõte, seistes (otseülesvõte PA)"/>
+							</code>
+							<!--vastuse staatus [1]-->
+							<statusCode code="completed"/>
+							<!--uuringu aeg [1] ehk pildi tegemise aeg. Kui tehakse mitu pilti, siis esimese pildi tegemise aeg-->
+							<effectiveTime value="201603121230"/>
+							<!--uuringu konsensuslik vastus [0..1]. Kasutatakse ka juhul, kui uuringul on vaid üks hindaja. Kohustuslik sõeluuringu patsiendi põhi-(mammogramm) ja ka lisauuringute (ultraheli, MRT) korral.-->
+							<value xsi:type="CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.262.1" codeSystemName="Radioloogilise uuringu tulemus" displayName="normist kõrvalekallet ei leitud"/>
+							<!--uuringu liik [0..1]-->
+							<methodCode code="363680008" codeSystem="1.3.6.1.4.1.28284.6.2.1.298.1" codeSystemName="Radioloogilise uuringu liik" displayName="röntgenuuring"/>
+							<!--kehapiirkond [0..*] -->
+							<targetSiteCode code="51185008" displayName="rindkere" codeSystem="1.3.6.1.4.1.28284.6.2.1.299.1" codeSystemName="Kehapiirkond"/>
+							<!--Mall: Radiatsiooni tase [0..1]-->
+							<entryRelationship typeCode="CAUS">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--radiatsiooni taseme mõiste [1] (tehniline)-->
+									<code code="RAD" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Radiatsiooni tase"/>
+									<!--radiatsiooni tase [1]-->
+									<text>0.002 mSv</text>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Radioloogilise uuringu vastus [1..*]-->
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--observation liik (tehniline) [1]: PROC - Uuring-->
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Uuring"/>
+									<!--uuringu kirjeldus [0..1]. Esimese hindaja puhul kohustuslik-->
+									<text>Diafragmad terava kontuuriga. Lateraalsed siinused vabad. Mediastiinum iseärasusteta. Kopsudes koldeid ega alveolaarset tihenemist ei leia</text>
+									<!--uuringu tulemus [0..1]. Kasutatakse juhul, kui uuringul on mitu hindajat-->
+									<value xsi:type="CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.262.1" codeSystemName="Radioloogilise uuringu tulemus" displayName="normist kõrvalekallet ei leitud"/>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Radioloogilise uuringu vastus-->
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--observation liik (tehniline) [1]: PROC - Uuring-->
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Uuring"/>
+									<!--uuringu kirjeldus [0..1]. Esimese hindaja puhul kohustuslik-->
+									<text>Kirjeldus 2</text>
+									<!--uuringu tulemus [0..1]. Kasutatakse juhul, kui uuringul on mitu hindajat-->
+									<value xsi:type="CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.262.1" codeSystemName="Radioloogilise uuringu tulemus" displayName="normist kõrvalekallet ei leitud"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!--Mall: Patoloogia uuringud sektsioon [0..1] Versioon 3 lisatud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "PAT_PROC" - "Patoloogia uuringud"-->
+					<code code="PAT_PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Patoloogia uuringud"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Patoloogia uuringud</title>
+					<!-- sektsiooni sisu inimloetaval kujul [1]-->
+					<text>
+						<paragraph>
+							<content>
+Proovivõtmise aeg: 13.03.2016 09:05
+Uuring: 66800 - Hematoksüliin-eosiin värvinguga biopsiamaterjali uuring
+Uuringu tulemus: CLUE rakud; põletik; ASC-US
+Uuringu paige: Umbsool
+Proovimaterjal: Peennõelbiopsia
+Proovimaterjali märkus: 2 x 0,6 cm koetükk, fikseeritud 10% formaliinis
+Patomorfoloogiline kirjeldus: Preparaadis on näha kahekoldelist perikoolilise rasvkoe ja seroosa invasiooniga rohket kasvajakudet, mis koosneb atüüpilistest tubulaarsetest ja kribroossetest näärmestruktuuridest ning suurtest limakogumitest.
+					</content>
+						</paragraph>
+					</text>
+					<!--Mall: Patoloogia uuring [1..*], Versioon 4 muudetud-->
+					<!--patoloogia uuring Cx-PAP-test-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- uuringu kood ja nimetus [1] - LOINC-->
+							<code code="Kood" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Hematoksüliin-eosiin värvinguga biopsiamaterjali uuring">
+								<!--uuringu alternatiivkood ja nimetus [0..*] - Haigekassa hinnakirjakood.  Versioon 4: muudetud kordsus 0..* -->
+								<translation code="66800" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Hematoksüliin-eosiin värvinguga biopsiamaterjali uuring"/>
+							</code>
+							<!--vastuse staatus [1]-->
+							<statusCode code="completed"/>
+							<!--uuringu tulemus [0..*] Klassifiakaator: Günekotsütoloogilise uuringu tulemus (1.3.6.1.4.1.28284.6.2.1.265) või Rinnanäärme histoloogia tulemus (1.3.6.1.4.1.28284.6.2.1.272) või Patomorfoloogiline lõppdiagnoos (1.3.6.1.4.1.28284.6.2.1.275)-->
+							<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="CLUE rakud"/>
+							<value xsi:type="CD" code="B2.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="Põletik"/>
+							<value xsi:type="CD" code="D1.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="ASC-US"/>
+							<!--Versioon 4: mall: Proovinõu eemaldatud, malli atribuudid tõstetud Patoloogia uuringu malli-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:specimenNatural>
+									<!--Proovimaterjali tüüp meditsiinilaborites [1]-->
+									<ext:code code="FNA" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.3" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Peennõelbiopsia"/>
+									<!--proovimaterjali märkus [0..1]-->
+									<ext:desc>2 x 0,6 cm koetükk, fikseeritud 10% formaliinis</ext:desc>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="201603130905"/>
+										<!--uuringu paige [1]-->
+										<ext:targetSiteCode code="181256004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Umbsool">
+											<!--uuringu paikme tõlkekood [1]-->
+											<ext:translation code="181256004" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.1" codeSystemName="Proovimaterjali uuringu paige" displayName="Umbsool"/>
+										</ext:targetSiteCode>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--Mall: Patomorfoloogiline kirjeldus [1..*]-->
+							<!--Varem teostatud patoloogia uuringu tulemuse kirjeldus vabatekstiväljal. 
+						Juhul kui vastava uuringu põhjal määratud patomorfoloogilist diagnoosi saab dokumenteerida vastavast klassifikaatorist, siis esitatakse see diagnooside sektsioonis ning eraldi kirjelduse alla enam ei lisata. -->
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--observation liik (tehniline) [1]: PROC - Uuring-->
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Uuring"/>
+									<!--uuringu kirjeldus [1]-->
+									<text>Preparaadis on näha kahekoldelist perikoolilise rasvkoe ja seroosa invasiooniga rohket kasvajakudet, mis koosneb atüüpilistest tubulaarsetest ja kribroossetest näärmestruktuuridest ning suurtest limakogumitest.</text>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!--Mall: Operatsiooni sektsioon [0..1] Versioon 3 lisatud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- mis tüüpi sektsiooniga on tegu "SUR" -->
+					<code code="SUR" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Operatsioonid"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Operatsioonid</title>
+					<!-- tekstilise kirjelduse algus-->
+					<text>
+						<paragraph>
+							<content>
+							Operatsiooni kood ja nimetus: DJD20 - Ninavaheseina plastiline korrektsioon, ZXD10 - plaaniline protseduur
+							Operatsiooni alternatiivkood:  041011 - Septoplastika
+							Operatsiooni kirjeldus: Plaaniline ninaseina plastiline korrektsioon 
+							Toimumise kuupäev:13.01.2016
+							Anesteesia liik: endotrahheaalne anesteesia
+ </content>
+						</paragraph>
+						<paragraph>
+							<content>
+							Operatsiooni kood ja nimetus: DHB50 - Konhoplastika, parem pool, kuumuse kasutamine
+							Operatsiooni alternatiivkood:  021008 - Submukoosne konhotoomia
+							Operatsiooni kirjeldus: Plaaniline ninaseina plastiline korrektsioon 
+							Toimumise kuupäev:13.12.2015
+							Anesteesia liik: endotrahheaalne anesteesia
+  </content>
+						</paragraph>
+					</text>
+					<!-- tekstilise kirjelduse lõpp -->
+					<!-- operatsioon 1 algus-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- operatsiooni koodid NCSP järgi-->
+							<!-- põhi NCSP kood-->
+							<code code="DJD20" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.5" codeSystemName="NCSP EE" displayName="Ninavaheseina plastiline korrektsioon">
+								<!-- täiendavad ja lisakoodid-->
+								<qualifier>
+									<value code="ZXD10" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.5" codeSystemName="NCSP EE" displayName="Plaaniline protseduur"/>
+								</qualifier>
+								<!--alterantiivkoodistikus operatsiooni kood-->
+								<translation code="41011" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" codeSystemVersion="2016 jaanuar" displayName="Septoplastika"/>
+							</code>
+							<!-- operatsiooni kirjeldus-->
+							<text>
+							Plaaniline ninaseina plastiline korrektsioon.
+							</text>
+							<!-- operatsiooni toimumise aeg-->
+							<effectiveTime value="20160113"/>
+							<!-- Anesteesia liigi kood ja nimetus -->
+							<methodCode code="A01" codeSystem="2.16.840.1.113883.12.19.1" codeSystemName="Anesteesia liik" displayName="endotrahheaalne anesteesia"/>
+						</procedure>
+					</entry>
+					<!-- operatsioon 1 lõpp-->
+					<!-- operatsioon 2 algus-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- operatsiooni koodid NCSP järgi-->
+							<!-- põhi NCSP kood-->
+							<code code="DHB50" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.5" codeSystemName="NCSP EE" displayName="Konhoplastika">
+								<!-- täiendavad ja lisakoodid-->
+								<qualifier>
+									<value code="ZXA00" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.5" codeSystemName="NCSP EE" displayName="Parem pool"/>
+								</qualifier>
+								<qualifier>
+									<value code="ZXC60" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.5" codeSystemName="NCSP EE" displayName="Kuumuse kasutamine"/>
+								</qualifier>
+								<!--alterantiivkoodistikus operatsiooni kood-->
+								<translation code="21008" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" codeSystemVersion="2016 jaanuar" displayName="Submukoosne konhotoomia"/>
+							</code>
+							<!-- operatsiooni toimumise aeg-->
+							<effectiveTime value="20151213"/>
+							<!-- Anesteesia liigi kood ja nimetus -->
+							<methodCode code="A01" codeSystem="2.16.840.1.113883.12.19.1" codeSystemName="Anesteesia liik" displayName="endotrahheaalne anesteesia"/>
+						</procedure>
+					</entry>
+					<!-- operatsioon 2 lõpp-->
+				</section>
+			</component>
+			<!-- Mall: Analüüsi sektsioon [0..1], Versioon 3 muudetud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- mis tüüpi sektsiooniga on tegu "ANA"-->
+					<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Laboratoorsed uuringud"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Laboratoorsed uuringud</title>
+					<!-- analüüside esitamine tabeli kuju algus -->
+					<text>
+						<table>
+							<thead>
+								<tr>
+									<th>Analüüs</th>
+									<th>Parameeter</th>
+									<th>Referentsväärtus, otsustuspiir ja ühik</th>
+									<th>Proovi võtmise aeg</th>
+									<th>Tulemus</th>
+									<th>Tulemuse tõlgendus</th>
+									<th>Soetud tulemus</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td rowspan="9">B-CBC</td>
+									<td>B-WBC</td>
+									<td>4.0 - 10.0 10*9/L</td>
+									<td rowspan="9">10.03.2016 10:30</td>
+									<td>7.95</td>
+									<td/>
+									<td rowspan="9"/>
+								</tr>
+								<tr>
+									<td>B-RBC</td>
+									<td>4.5 - 6.0 10*12/L</td>
+									<td>4.69</td>
+									<td/>
+								</tr>
+								<tr>
+									<td>B-HGB</td>
+									<td>130 - 180 g/L</td>
+									<td>75</td>
+									<td/>
+								</tr>
+								<tr>
+									<td>B-Hct</td>
+									<td>0.40 - 0.52 L/L</td>
+									<td>0.41</td>
+									<td/>
+								</tr>
+								<tr>
+									<td>B-MCV</td>
+									<td>80.0 - 98.0 fL</td>
+									<td>87.4</td>
+									<td/>
+								</tr>
+								<tr>
+									<td>B-MCH</td>
+									<td>28.0 - 34.0 pg</td>
+									<td>31.6</td>
+									<td/>
+								</tr>
+								<tr>
+									<td>B-MCHC</td>
+									<td>320-360 g/L</td>
+									<td>361</td>
+									<td/>
+								</tr>
+								<tr>
+									<td>B-Plt</td>
+									<td>150-400 10*9/L</td>
+									<td>265</td>
+									<td/>
+								</tr>
+								<tr>
+									<td>B-Pct</td>
+									<td>0.17 - 0.35 %</td>
+									<td>0.32</td>
+									<td/>
+								</tr>
+								<tr>
+									<td>fS,fP-Gluc</td>
+									<td/>
+									<td> &gt;=7.0 mmol/L diabeedile diagnostiline</td>
+									<td>10.03.2016 09:30</td>
+									<td>7.68 mmol/L</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>XXX-Aerobic culture</td>
+									<td/>
+									<td/>
+									<td>10.03.2016 09:30</td>
+									<td>Staphylococcus aureus ss. Aureus</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td rowspan="7">Is-Ab panel</td>
+									<td>Is-Linezolid MIC</td>
+									<td/>
+									<td rowspan="7">10.03.2016 14:30:00</td>
+									<td>Tundlik</td>
+									<td>2 μg/ml</td>
+									<td rowspan="7">Staphylococcus aureus ss. Aureus</td>
+								</tr>
+								<tr>
+									<td>Is-Vancomycin MIC</td>
+									<td/>
+									<td>Tundlik</td>
+									<td>1 μg/ml</td>
+								</tr>
+								<tr>
+									<td>Is-Clindamycin MIC</td>
+									<td/>
+									<td>Tundlik</td>
+									<td>0.25 μg/ml</td>
+								</tr>
+								<tr>
+									<td>Is-Gentamicin</td>
+									<td/>
+									<td>Tundlik</td>
+									<td>0.5 μg/ml</td>
+								</tr>
+								<tr>
+									<td>Is-TMP+SMX"</td>
+									<td/>
+									<td>Tundlik</td>
+									<td>1 μg/ml</td>
+								</tr>
+								<tr>
+									<td>Is-Erythromycin MIC</td>
+									<td/>
+									<td>Tundlik</td>
+									<td>0.25 μg/ml</td>
+								</tr>
+								<tr>
+									<td>Is-Oxacillin MIC</td>
+									<td/>
+									<td>Tundlik</td>
+									<td>0.25 μg/ml</td>
+								</tr>
+							</tbody>
+						</table>
+					</text>
+					<!--Versioon 3 viidud samale kujule nagu epikriisides-->
+					<!-- Mall: Analüüs [1..*] : B-CBC-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood ja nimetus [1] - LOINC-->
+							<code code="58410" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="B-CBC"/>
+							<!--vastuse staatus [1]-->
+							<statusCode code="completed"/>
+							<!--vastuse aeg [1]-->
+							<effectiveTime value="201603111030"/>
+							<!--Mall: Proovi võtmise aeg [1] Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="201603101030"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--Mall: Analüüsi parameeter [1..*] : B-WBC-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--analüüsi parameetri kood [1]-->
+									<code code="6690-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="B-WBC"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--vastuse staatus. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--vastuse aeg. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--analüüsi tulemus [0..1]-->
+											<value xsi:type="PQ" value="7.95" unit="10^9/L"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="10*9/L">
+												<low value="4.0" inclusive="true"/>
+												<high value="10.0" inclusive="false"/>
+											</value>
+											<!--N - Normal-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter: B-RBC-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="789-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="B-RBC"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--vastuse staatus. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--vastuse aeg. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--analüüsi tulemus [0..1]-->
+											<value xsi:type="PQ" value="4.69" unit="10*12/L"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="10*12/L">
+												<low value="4.5" inclusive="true"/>
+												<high value="6.0" inclusive="true"/>
+											</value>
+											<!--N - Normal-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter: B-HGB-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="718-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="B-HGB"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--vastuse staatus. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--vastuse aeg. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--analüüsi tulemus [0..1]-->
+											<value xsi:type="PQ" value="75" unit="g/L"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="g/L">
+												<low value="130" inclusive="true"/>
+												<high value="180" inclusive="true"/>
+											</value>
+											<!--N - Normal-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter: B-Hct-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="4544-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="B-Hct"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--vastuse staatus. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--vastuse aeg. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--analüüsi tulemus [0..1]-->
+											<value xsi:type="PQ" value="0.41" unit="L/L"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="L/L">
+												<low value="0.40" inclusive="true"/>
+												<high value="0.52" inclusive="true"/>
+											</value>
+											<!--N - Normal-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter: B-MCV-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="787-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="B-MCV"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--vastuse staatus. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--vastuse aeg. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--analüüsi tulemus [0..1]-->
+											<value xsi:type="PQ" value="87.4" unit="fL"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="fL">
+												<low value="80.0" inclusive="true"/>
+												<high value="98.0" inclusive="true"/>
+											</value>
+											<!--N - Normal-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter: B-MCH-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="785-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="B-MCH"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--vastuse staatus. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--vastuse aeg. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--analüüsi tulemus [0..1]-->
+											<value xsi:type="PQ" value="31.6" unit="pg"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="pg">
+												<low value="28.0" inclusive="true"/>
+												<high value="34.0" inclusive="true"/>
+											</value>
+											<!--N - Normal-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter: B-MCHC-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="786-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="B-MCHC"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--vastuse staatus. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--vastuse aeg. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--analüüsi tulemus [0..1]-->
+											<value xsi:type="PQ" value="361" unit="g/L"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+										</observation>
+									</entryRelationship>
+									<!--Analüüsi referentsväärtus [0..1]-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="g/L">
+												<low value="320" inclusive="true"/>
+												<high value="360" inclusive="true"/>
+											</value>
+											<!--N - Normal-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter: B-Plt-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="777-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="B-Plt"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--vastuse staatus. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--vastuse aeg. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--analüüsi tulemus [0..1]-->
+											<value xsi:type="PQ" value="265" unit="10*9/L"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+										</observation>
+									</entryRelationship>
+									<!--Analüüsi referentsväärtus [0..1]-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="10*9/L">
+												<low value="150" inclusive="true"/>
+												<high value="400" inclusive="true"/>
+											</value>
+											<!--N - Normal-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter: B-Pct-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="51637-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="B-Pct"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--vastuse staatus. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--vastuse aeg. Analüüsil on üks vastuse aeg ning kirjeldatud mallis "Analüüs"-->
+											<!--analüüsi tulemus [0..1]-->
+											<value xsi:type="PQ" value="0.32" unit="%"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="%">
+												<low value="0.17" inclusive="true"/>
+												<high value="0.35" inclusive="true"/>
+											</value>
+											<!--N - Normal-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Seotud analüüsitulemus [0..1]
+							viide mõne muu analüüsi tulemusele 
+							<reference typeCode="SUBJ">
+								<externalObservation classCode="OBS" moodCode="EVN">
+									<code xsi:type="CD" code="113961008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Staphylococcus aureus ss. Aureus">
+										<translation xsi:type="CD" code="113961008" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.1" codeSystemName="Mikrobioloogilise uuringu vastus" displayName="Staphylococcus aureus ss. Aureus"/>
+									</code>
+								</externalObservation>
+							</reference>-->
+						</procedure>
+					</entry>
+					<!--Mall: Analüüs: fS,fP-Gluc-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood LOINC [1]-->
+							<code code="14771-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="fS,fP-Gluc"/>
+							<!--vastuse staatus [1]-->
+							<statusCode code="completed"/>
+							<!--vastuse aeg [1]-->
+							<effectiveTime value="201603111030"/>
+							<!--Mall: Proovi võtmise aeg [1] Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="201603101045"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--Mall: Analüüsi parameeter [1..*]-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- kui analüüsil parameeter puudub, siis code="ANA"-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--tulemus [0..1]-->
+											<value xsi:type="PQ" value="7.68" unit="mmol/L"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi otsustuspiir [0..1]: >=7.0 diabeedile diagnostiline-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<text>diabeedile diagnostiline</text>
+											<value xsi:type="IVL_PQ" unit="mmol/L">
+												<low value="7.0" inclusive="true"/>
+											</value>
+											<!--A - Abnormal-->
+											<interpretationCode code="A"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Seotud analüüsitulemus [0..1]-->
+							<!--viide mõne muu analüüsi tulemusele 
+							<reference typeCode="SUBJ">
+								<externalObservation classCode="OBS" moodCode="EVN">
+									<code xsi:type="CD" code="113961008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Staphylococcus aureus ss. Aureus">
+										<translation xsi:type="CD" code="113961008" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.1" codeSystemName="Mikrobioloogilise uuringu vastus" displayName="Staphylococcus aureus ss. Aureus"/>
+									</code>
+								</externalObservation>
+							</reference>-->
+						</procedure>
+					</entry>
+					<!-- Mall: Analüüs : XXX-Aerobic culture-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood LOINC [1]-->
+							<code code="634-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="XXX-Aerobic culture">
+								<!--analüüsi alternatiivkood [0..*] - Haigekassa hinnakirjakood-->
+								<translation code="66510" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Bioloogilise materjali aeroobne külv põhisöötme(te)le"/>
+							</code>
+							<!--vastuse staatus [1]-->
+							<statusCode code="completed"/>
+							<!--vastuse aeg [1]-->
+							<effectiveTime value="20160311143000"/>
+							<!--Mall: Proovi võtmise aeg [1] Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="201603101045"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--Mall: Analüüsi parameeter [1..*]-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- kui analüüsil parameeter puudub, siis code="ANA"-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="CD" code="113961008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Staphylococcus aureus ss. Aureus">
+												<translation xsi:type="CD" code="113961008" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.1" codeSystemName="Mikrobioloogilise uuringu vastus" displayName="Staphylococcus aureus ss. Aureus"/>
+											</value>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Seotud analüüsitulemus [0..1]-->
+							<!-- viide mõne muu analüüsi tulemusele 
+							<reference typeCode="SUBJ">
+								<externalObservation classCode="OBS" moodCode="EVN">
+									<code xsi:type="CD" code="113961008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Staphylococcus aureus ss. Aureus">
+										<translation xsi:type="CD" code="113961008" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.1" codeSystemName="Mikrobioloogilise uuringu vastus" displayName="Staphylococcus aureus ss. Aureus"/>
+									</code>
+								</externalObservation>
+							</reference>-->
+						</procedure>
+					</entry>
+					<!-- Mall: Analüüs :Is-Ab panel-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood ja nimetus [1] - LOINC-->
+							<code code="29576-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Is-Ab panel">
+								<!--analüüsi alternatiivkood ja nimetus [0..*] - Haigekassa hinnakirjakood-->
+								<translation code="66530" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.8" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Ravimitundlikkuse määramine diskdifusiooni meetodil kuni kuue preparaadi suhtes"/>
+							</code>
+							<!--vastuse staatus [1]-->
+							<statusCode code="completed"/>
+							<!--vastuse aeg [1]-->
+							<effectiveTime value="20160311143000"/>
+							<!--Mall: Proovi võtmise aeg [1] Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="201603101100"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--Mall: Analüüsi parameeter [1..*] : Is-Linezolid MIC-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--analüüsi parameetri kood [1]-->
+									<code code="29254-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Is-Linezolid MIC"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>2 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter [1..*] : Is-Vancomycin MIC-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--analüüsi parameetri kood [1]-->
+									<code code="524-9" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Is-Vancomycin MIC"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>1 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter [1..*] : Is-Clindamycin MIC-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--analüüsi parameetri kood [1]-->
+									<code code="193-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Is-Clindamycin MIC"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>0.25 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter [1..*] : Is-Gentamicin-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--analüüsi parameetri kood [1]-->
+									<code code="268-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Is-Gentamicin"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>0.5 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter [1..*] : Is-TMP+SMX-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--analüüsi parameetri kood [1]-->
+									<code code="517-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Is-TMP+SMX"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>1 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter [1..*] : Is-Erythromycin MIC-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--analüüsi parameetri kood [1]-->
+									<code code="233-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Is-Erythromycin MIC"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>0.25 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+								</observation>
+							</entryRelationship>
+							<!--Mall: Analüüsi parameeter [1..*] : Is-Oxacillin MIC-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--analüüsi parameetri kood [1]-->
+									<code code="383-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Is-Oxacillin MIC"/>
+									<!--Mall: Analüüsi vastus [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>0.25 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Analüüsi referentsväärtus [0..1]-->
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Seotud analüüsitulemus [0..1]-->
+							<!-- viide mikrobioloogia külvi tulemusele -->
+							<reference typeCode="SUBJ">
+								<externalObservation classCode="OBS" moodCode="EVN">
+									<code xsi:type="CD" code="113961008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Staphylococcus aureus ss. Aureus">
+										<translation xsi:type="CD" code="113961008" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.1" codeSystemName="Mikrobioloogilise uuringu vastus" displayName="Staphylococcus aureus ss. Aureus"/>
+									</code>
+								</externalObservation>
+							</reference>
+						</procedure>
+					</entry>
+				</section>
+			</component>
+			<!--Mall: Märkused [0..1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- Sektsiooni üldandmed?-->
+					<!-- mis tüüpi sektsiooniga on tegu -->
+					<code code="INFO" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Märkused"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Märkused</title>
+					<!-- tekstiline kirjeldus algus-->
+					<text styleCode="formatted">
+						<paragraph ID="INFO">
+							<!-- kirjeldus -->
+							<content>Arsti poolt lisatud märkus saatekirjale.</content>
+						</paragraph>
+					</text>
+					<!-- tekstiline kirjeldus lõpp-->
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP -->
+</ClinicalDocument>

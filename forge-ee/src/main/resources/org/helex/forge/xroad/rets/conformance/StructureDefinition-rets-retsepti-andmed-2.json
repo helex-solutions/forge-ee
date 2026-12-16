@@ -1,0 +1,120 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsepti-andmed-2",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-2",
+  "version": "0.1.0",
+  "name": "RetsRetseptiAndmed2",
+  "title": "RetsRetseptiAndmed2 (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type retseptiAndmed2Type, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-2",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsepti-andmed-2",
+        "path": "rets-retsepti-andmed-2",
+        "short": "RetsRetseptiAndmed2 (X-Road wire type)",
+        "definition": "Wire shape of the schema type retseptiAndmed2Type, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-retsepti-andmed-2.retseptiLiik",
+        "path": "rets-retsepti-andmed-2.retseptiLiik",
+        "short": "retseptiLiik",
+        "definition": "Wire element retseptiLiik (retseptiLiikType) of retseptiAndmed2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-retsepti-liik"
+        }
+      },
+      {
+        "id": "rets-retsepti-andmed-2.koostamiseAeg",
+        "path": "rets-retsepti-andmed-2.koostamiseAeg",
+        "short": "koostamiseAeg",
+        "definition": "Wire element koostamiseAeg (date) of retseptiAndmed2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-andmed-2.tavaretsept",
+        "path": "rets-retsepti-andmed-2.tavaretsept",
+        "short": "tavaretsept",
+        "definition": "Wire element tavaretsept (tavaretseptAndmedType) of retseptiAndmed2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tavaretsept-andmed"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-andmed-2.myygiluba",
+        "path": "rets-retsepti-andmed-2.myygiluba",
+        "short": "myygiluba",
+        "definition": "Wire element myygiluba (untyped) of retseptiAndmed2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-andmed-2.myygiluba.taotlusePohjusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "taotluse_pohjus_kood"
+          }
+        ],
+        "path": "rets-retsepti-andmed-2.myygiluba.taotlusePohjusKood",
+        "short": "taotluse_pohjus_kood",
+        "definition": "Wire element taotluse_pohjus_kood (mlTaotlusePohjusKoodType) of retseptiAndmed2Type.myygiluba. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-ml-taotluse-pohjus-kood"
+        }
+      }
+    ]
+  }
+}

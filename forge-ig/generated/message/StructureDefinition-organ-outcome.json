@@ -1,0 +1,137 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "organ-outcome",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/donation/organ-outcome",
+  "version": "0.1.0",
+  "name": "OrganOutcome",
+  "title": "Organ outcome (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The outcome of a donated organ as the donation centre reports it, received through the ledger. One entry of the request message of the event organ-donation.organ-outcome (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/donation/organ-outcome",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "organ-outcome",
+        "path": "organ-outcome",
+        "short": "Organ outcome (message model)",
+        "definition": "The outcome of a donated organ as the donation centre reports it, received through the ledger. One entry of the request message of the event organ-donation.organ-outcome (IXE.17 § The message)."
+      },
+      {
+        "id": "organ-outcome.centreCaseId",
+        "path": "organ-outcome.centreCaseId",
+        "short": "Centre case",
+        "definition": "The donation centre's id of the case.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "organ-outcome.caseId",
+        "path": "organ-outcome.caseId",
+        "short": "Case",
+        "definition": "The local id of the donation case.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "organ-outcome.organ",
+        "path": "organ-outcome.organ",
+        "short": "Organ",
+        "definition": "The organ.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "organ-outcome.laterality",
+        "path": "organ-outcome.laterality",
+        "short": "Laterality",
+        "definition": "Which side the organ is from.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "organ-outcome.kind",
+        "path": "organ-outcome.kind",
+        "short": "Kind",
+        "definition": "What happened to the organ.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "organ-outcome.centre",
+        "path": "organ-outcome.centre",
+        "short": "Centre",
+        "definition": "The centre that reported the outcome.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "organ-outcome.at",
+        "path": "organ-outcome.at",
+        "short": "At",
+        "definition": "When it happened.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "organ-outcome.reason",
+        "path": "organ-outcome.reason",
+        "short": "Reason",
+        "definition": "Why, where the outcome gives one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

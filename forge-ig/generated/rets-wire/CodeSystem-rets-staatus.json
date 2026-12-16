@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsStaatusCs",
+  "id": "rets-staatus",
+  "title": "Retsepti staatus",
+  "description": "Codes staatusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-staatus",
+  "concept": [
+    {
+      "code": "00",
+      "display": "VÄLJA KIRJUTATUD"
+    },
+    {
+      "code": "10",
+      "display": "MÜÜDUD"
+    },
+    {
+      "code": "20",
+      "display": "BRONEERITUD APTEEGIS"
+    },
+    {
+      "code": "99",
+      "display": "ANNULLEERITUD"
+    },
+    {
+      "code": "30",
+      "display": "BRONEERITUD (PÜSI)"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

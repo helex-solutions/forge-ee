@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "KontaktisikRollCs",
+  "id": "kontaktisik-roll",
+  "title": "Kontaktisiku roll",
+  "description": "Codes kontaktisikRollType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/kontaktisik-roll",
+  "concept": [
+    {
+      "code": "0001",
+      "display": "Raviarvete menetlus"
+    },
+    {
+      "code": "0002",
+      "display": "Ravikvaliteet"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

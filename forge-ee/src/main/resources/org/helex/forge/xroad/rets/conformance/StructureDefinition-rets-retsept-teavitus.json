@@ -1,0 +1,374 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsept-teavitus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-teavitus",
+  "version": "0.1.0",
+  "name": "RetsRetseptTeavitus",
+  "title": "RetsRetseptTeavitus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type retseptTeavitusType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-teavitus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsept-teavitus",
+        "path": "rets-retsept-teavitus",
+        "short": "RetsRetseptTeavitus (X-Road wire type)",
+        "definition": "Wire shape of the schema type retseptTeavitusType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-retsept-teavitus.yldine",
+        "path": "rets-retsept-teavitus.yldine",
+        "short": "yldine",
+        "definition": "Wire element yldine (untyped) of retseptTeavitusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.yldine.retseptiNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "retsepti_number"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retsept-teavitus.yldine.retseptiNumber",
+        "short": "retsepti_number",
+        "definition": "Wire element retsepti_number (retseptinumberType) of retseptTeavitusType.yldine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-teavitus.yldine.sisestamiseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "sisestamise_aeg"
+          }
+        ],
+        "path": "rets-retsept-teavitus.yldine.sisestamiseAeg",
+        "short": "sisestamise_aeg",
+        "definition": "Wire element sisestamise_aeg (dateTime) of retseptTeavitusType.yldine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.yldine.kehtivKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kehtiv_kuni"
+          }
+        ],
+        "path": "rets-retsept-teavitus.yldine.kehtivKuni",
+        "short": "kehtiv_kuni",
+        "definition": "Wire element kehtiv_kuni (date) of retseptTeavitusType.yldine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.yldine.kordsus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-retsepti-kordsus"
+          }
+        ],
+        "path": "rets-retsept-teavitus.yldine.kordsus",
+        "short": "kordsus",
+        "definition": "Wire element kordsus (retseptiKordsusType) of retseptTeavitusType.yldine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-retsepti-kordsus-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 1, 2, 3, 6",
+            "expression": "$this in (1 | 2 | 3 | 6)",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-teavitus"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.patsient",
+        "path": "rets-retsept-teavitus.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (untyped) of retseptTeavitusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.patsient.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retsept-teavitus.patsient.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (isikukoodType) of retseptTeavitusType.patsient. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retsept-teavitus.patsient.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "rets-retsept-teavitus.patsient.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of retseptTeavitusType.patsient. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.patsient.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "rets-retsept-teavitus.patsient.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (string) of retseptTeavitusType.patsient. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.tto",
+        "path": "rets-retsept-teavitus.tto",
+        "short": "tto",
+        "definition": "Wire element tto (untyped) of retseptTeavitusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.tto.koostaja",
+        "path": "rets-retsept-teavitus.tto.koostaja",
+        "short": "koostaja",
+        "definition": "Wire element koostaja (untyped) of retseptTeavitusType.tto. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.tto.koostaja.juriidilineIsik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "juriidiline_isik"
+          }
+        ],
+        "path": "rets-retsept-teavitus.tto.koostaja.juriidilineIsik",
+        "short": "juriidiline_isik",
+        "definition": "Wire element juriidiline_isik (untyped) of retseptTeavitusType.tto.koostaja. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.tto.koostaja.juriidilineIsik.ttoKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_kood"
+          }
+        ],
+        "path": "rets-retsept-teavitus.tto.koostaja.juriidilineIsik.ttoKood",
+        "short": "tto_kood",
+        "definition": "Wire element tto_kood (ttoKoodType) of retseptTeavitusType.tto.koostaja.juriidiline_isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.tto.koostaja.juriidilineIsik.ttoNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_nimi"
+          }
+        ],
+        "path": "rets-retsept-teavitus.tto.koostaja.juriidilineIsik.ttoNimi",
+        "short": "tto_nimi",
+        "definition": "Wire element tto_nimi (jurIsikuNimiType) of retseptTeavitusType.tto.koostaja.juriidiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 80
+      },
+      {
+        "id": "rets-retsept-teavitus.tto.koostaja.fyysilineIsik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "fyysiline_isik"
+          }
+        ],
+        "path": "rets-retsept-teavitus.tto.koostaja.fyysilineIsik",
+        "short": "fyysiline_isik",
+        "definition": "Wire element fyysiline_isik (untyped) of retseptTeavitusType.tto.koostaja. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.tto.koostaja.fyysilineIsik.drKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "rets-retsept-teavitus.tto.koostaja.fyysilineIsik.drKood",
+        "short": "dr_kood",
+        "definition": "Wire element dr_kood (arstiKoodType) of retseptTeavitusType.tto.koostaja.fyysiline_isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "rets-arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNn]\\d{5})|([Mm]\\d{4,5})",
+            "expression": "$this.matches('^([DdNn]\\\\d{5})|([Mm]\\\\d{4,5})$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-teavitus"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-teavitus.tto.koostaja.fyysilineIsik.drNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_nimi"
+          }
+        ],
+        "path": "rets-retsept-teavitus.tto.koostaja.fyysilineIsik.drNimi",
+        "short": "dr_nimi",
+        "definition": "Wire element dr_nimi (string) of retseptTeavitusType.tto.koostaja.fyysiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsepti-annulleerimine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "annulleerimineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-lifecycle"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-annulleerimine-response",
+  "version": "0.1.0",
+  "name": "RetsRetseptiAnnulleerimineResponse",
+  "title": "Retsepti või meditsiiniseadme kaardi annulleerimine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retsepti või meditsiiniseadme kaardi annulleerimine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `annulleerimineResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-annulleerimine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsepti-annulleerimine-response",
+        "path": "rets-retsepti-annulleerimine-response",
+        "short": "Retsepti või meditsiiniseadme kaardi annulleerimine",
+        "definition": "Retsepti või meditsiiniseadme kaardi annulleerimine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `annulleerimineResponse`."
+      },
+      {
+        "id": "rets-retsepti-annulleerimine-response.paring",
+        "path": "rets-retsepti-annulleerimine-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (retseptiAnnulleerimineRequestType) of annulleerimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-annulleerimine-response.paring.koostaja",
+        "path": "rets-retsepti-annulleerimine-response.paring.koostaja",
+        "short": "koostaja",
+        "definition": "Wire element koostaja (koostajaAndmedCommentRequest) of retseptiAnnulleerimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed-comment-request"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-annulleerimine-response.paring.annulleerija",
+        "path": "rets-retsepti-annulleerimine-response.paring.annulleerija",
+        "short": "annulleerija",
+        "definition": "Wire element annulleerija (koostajaAndmedCommentRequest) of retseptiAnnulleerimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed-comment-request"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-annulleerimine-response.paring.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retsepti-annulleerimine-response.paring.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of retseptiAnnulleerimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsepti-annulleerimine-response.paring.annulleerimisePohjusKood",
+        "path": "rets-retsepti-annulleerimine-response.paring.annulleerimisePohjusKood",
+        "short": "annulleerimisePohjusKood",
+        "definition": "Wire element annulleerimisePohjusKood (annulleerimisePohjusKoodType) of retseptiAnnulleerimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-annulleerimise-pohjus-kood"
+        }
+      },
+      {
+        "id": "rets-retsepti-annulleerimine-response.keha",
+        "path": "rets-retsepti-annulleerimine-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptiAnnulleerimineResponseType) of annulleerimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-annulleerimine-response.keha.annulleeritud",
+        "path": "rets-retsepti-annulleerimine-response.keha.annulleeritud",
+        "short": "annulleeritud",
+        "definition": "Wire element annulleeritud (boolean) of retseptiAnnulleerimineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-annulleerimine-response.keha.vead",
+        "path": "rets-retsepti-annulleerimine-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of retseptiAnnulleerimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

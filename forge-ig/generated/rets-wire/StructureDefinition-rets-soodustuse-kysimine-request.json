@@ -1,0 +1,110 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-soodustuse-kysimine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "soodustuse_kysimine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reimbursement"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodustuse-kysimine-request",
+  "version": "0.1.0",
+  "name": "RetsSoodustuseKysimineRequest",
+  "title": "Soodustuse küsimine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Soodustuse küsimine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `soodustuse_kysimine`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodustuse-kysimine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-soodustuse-kysimine-request",
+        "path": "rets-soodustuse-kysimine-request",
+        "short": "Soodustuse küsimine",
+        "definition": "Soodustuse küsimine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `soodustuse_kysimine`."
+      },
+      {
+        "id": "rets-soodustuse-kysimine-request.keha",
+        "path": "rets-soodustuse-kysimine-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (soodustuseKysimineRequestType) of soodustuse_kysimine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-request.keha.koostaja",
+        "path": "rets-soodustuse-kysimine-request.keha.koostaja",
+        "short": "koostaja",
+        "definition": "Wire element koostaja (koostajaAndmedInputType) of soodustuseKysimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed-input"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-request.keha.retsept",
+        "path": "rets-soodustuse-kysimine-request.keha.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (retseptiAndmed2Type) of soodustuseKysimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-2"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-request.keha.patsient",
+        "path": "rets-soodustuse-kysimine-request.keha.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (patsiendiAndmedType) of soodustuseKysimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-andmed"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-kysimine-request.keha.ravi",
+        "path": "rets-soodustuse-kysimine-request.keha.ravi",
+        "short": "ravi",
+        "definition": "Wire element ravi (raviAndmed_mispType) of soodustuseKysimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravi-andmed-misp"
+          }
+        ]
+      }
+    ]
+  }
+}

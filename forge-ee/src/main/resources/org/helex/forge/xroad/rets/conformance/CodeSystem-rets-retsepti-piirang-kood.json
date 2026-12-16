@@ -1,0 +1,21 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsRetseptiPiirangKoodCs",
+  "id": "rets-retsepti-piirang-kood",
+  "title": "Retsepti piirang",
+  "description": "Codes retsepti_piirangKoodType restricts an element to. One value of this list is omitted because FHIR's code primitive cannot carry it, so elements bind this preferred rather than required.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-retsepti-piirang-kood",
+  "concept": [
+    {
+      "code": "X",
+      "display": "Suletud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 1
+}

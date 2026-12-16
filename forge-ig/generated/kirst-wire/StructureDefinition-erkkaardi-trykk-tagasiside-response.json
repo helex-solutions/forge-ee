@@ -1,0 +1,182 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "erkkaardi-trykk-tagasiside-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "erkkaardi_trykk_tagasisideResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "ehic"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaardi-trykk-tagasiside-response",
+  "version": "0.1.0",
+  "name": "ErkkaardiTrykkTagasisideResponse",
+  "title": "ErkkaardiTrykkTagasisideResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the erkkaardi_trykk_tagasisideResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaardi-trykk-tagasiside-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "erkkaardi-trykk-tagasiside-response",
+        "path": "erkkaardi-trykk-tagasiside-response",
+        "short": "ErkkaardiTrykkTagasisideResponse (X-Road wire message)",
+        "definition": "Wire shape of the erkkaardi_trykk_tagasisideResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "erkkaardi-trykk-tagasiside-response.request",
+        "path": "erkkaardi-trykk-tagasiside-response.request",
+        "short": "request",
+        "definition": "Wire element request (erkkaardi_trykk_tagasisideRequestType) of erkkaardi_trykk_tagasisideResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-trykk-tagasiside-response.request.batchId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "batch_id"
+          }
+        ],
+        "path": "erkkaardi-trykk-tagasiside-response.request.batchId",
+        "short": "batch_id",
+        "definition": "Wire element batch_id (string) of erkkaardi_trykk_tagasisideRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-trykk-tagasiside-response.request.postituskoht",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/kirst/ValueSet/erkkaart-postituskoht"
+          }
+        ],
+        "path": "erkkaardi-trykk-tagasiside-response.request.postituskoht",
+        "short": "postituskoht",
+        "definition": "Wire element postituskoht (erkkaartPostituskohtType) of erkkaardi_trykk_tagasisideRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "erkkaart-postituskoht-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 1, 2",
+            "expression": "$this in (1 | 2)",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaardi-trykk-tagasiside-response"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-trykk-tagasiside-response.response",
+        "path": "erkkaardi-trykk-tagasiside-response.response",
+        "short": "response",
+        "definition": "Wire element response (erkkaardi_trykk_tagasisideResponseType) of erkkaardi_trykk_tagasisideResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-trykk-tagasiside-response.response.salvestatud",
+        "path": "erkkaardi-trykk-tagasiside-response.response.salvestatud",
+        "short": "salvestatud",
+        "definition": "Wire element salvestatud (boolean) of erkkaardi_trykk_tagasisideResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-trykk-tagasiside-response.response.okRidu",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ok_ridu"
+          }
+        ],
+        "path": "erkkaardi-trykk-tagasiside-response.response.okRidu",
+        "short": "ok_ridu",
+        "definition": "Wire element ok_ridu (integer) of erkkaardi_trykk_tagasisideResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-trykk-tagasiside-response.response.nokRidu",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nok_ridu"
+          }
+        ],
+        "path": "erkkaardi-trykk-tagasiside-response.response.nokRidu",
+        "short": "nok_ridu",
+        "definition": "Wire element nok_ridu (integer) of erkkaardi_trykk_tagasisideResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-trykk-tagasiside-response.response.vead",
+        "path": "erkkaardi-trykk-tagasiside-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of erkkaardi_trykk_tagasisideResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "content-ref",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/content-ref",
+  "version": "0.1.0",
+  "name": "ContentRef",
+  "title": "ContentRef (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type ContentRef, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/content-ref",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "content-ref",
+        "path": "content-ref",
+        "short": "ContentRef (X-Road wire type)",
+        "definition": "Wire shape of the schema type ContentRef, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "content-ref.value",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-form",
+            "valueCode": "text"
+          }
+        ],
+        "path": "content-ref.value",
+        "short": "value",
+        "definition": "The service schema describes this element as: \"Reference for the binary attachment\".",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "base64Binary"
+          }
+        ]
+      },
+      {
+        "id": "content-ref.href",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-form",
+            "valueCode": "attribute"
+          }
+        ],
+        "path": "content-ref.href",
+        "short": "href",
+        "definition": "Wire element href (string) of ContentRef. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "hrh-teenus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "dental"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/hrh-teenus",
+  "version": "0.1.0",
+  "name": "HrhTeenus",
+  "title": "HrhTeenus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type hrh_teenusType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/hrh-teenus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "hrh-teenus",
+        "path": "hrh-teenus",
+        "short": "HrhTeenus (X-Road wire type)",
+        "definition": "Wire shape of the schema type hrh_teenusType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "hrh-teenus.teenuseKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "teenuse_kood"
+          }
+        ],
+        "path": "hrh-teenus.teenuseKood",
+        "short": "teenuse_kood",
+        "definition": "Wire element teenuse_kood (untyped) of hrh_teenusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 5
+      },
+      {
+        "id": "hrh-teenus.teenuseKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "teenuse_kogus"
+          }
+        ],
+        "path": "hrh-teenus.teenuseKogus",
+        "short": "teenuse_kogus",
+        "definition": "Wire element teenuse_kogus (untyped) of hrh_teenusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "minValueInteger": 1,
+        "maxValueInteger": 99
+      },
+      {
+        "id": "hrh-teenus.hambavalemAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "hambavalem_alates"
+          }
+        ],
+        "path": "hrh-teenus.hambavalemAlates",
+        "short": "hambavalem_alates",
+        "definition": "Wire element hambavalem_alates (untyped) of hrh_teenusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 3
+      },
+      {
+        "id": "hrh-teenus.hambavalemKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "hambavalem_kuni"
+          }
+        ],
+        "path": "hrh-teenus.hambavalemKuni",
+        "short": "hambavalem_kuni",
+        "definition": "Wire element hambavalem_kuni (untyped) of hrh_teenusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 3
+      },
+      {
+        "id": "hrh-teenus.DMFKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "DMF_kood"
+          }
+        ],
+        "path": "hrh-teenus.DMFKood",
+        "short": "DMF_kood",
+        "definition": "Wire element DMF_kood (integer) of hrh_teenusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      }
+    ]
+  }
+}

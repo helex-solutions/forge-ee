@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsRetseptiKinnitamineResponseParingKtNoustumineCs",
+  "id": "rets-retsepti-kinnitamine-response-paring-kt-noustumine",
+  "title": "the inline list on RetsRetseptiKinnitamineResponse.paring.ktNoustumine (2 codes)",
+  "description": "Codes the inline list on RetsRetseptiKinnitamineResponse.paring.ktNoustumine restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-retsepti-kinnitamine-response-paring-kt-noustumine",
+  "concept": [
+    {
+      "code": "J",
+      "display": "Nõustun"
+    },
+    {
+      "code": "E",
+      "display": "Ei nõustu"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

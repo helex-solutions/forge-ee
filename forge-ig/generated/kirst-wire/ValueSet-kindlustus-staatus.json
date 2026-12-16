@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "KindlustusStaatusVs",
+  "id": "kindlustus-staatus",
+  "title": "kindlustusStaatusType (6 codes)",
+  "description": "Every code of kindlustusStaatusType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/kindlustus-staatus",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/kindlustus-staatus"
+      }
+    ]
+  }
+}

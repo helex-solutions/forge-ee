@@ -1,0 +1,69 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaTeenusTunnus2Cs",
+  "id": "rta-teenus-tunnus-2",
+  "title": "Teenuse lisatunnus 2",
+  "description": "Codes rtaTeenusTunnus2Type restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-teenus-tunnus-2",
+  "concept": [
+    {
+      "code": "EMO_P",
+      "display": "Rahaline EMO teenus (kui samal päeval on osutatud teenused 2201-2207)"
+    },
+    {
+      "code": "EMO_T",
+      "display": "0-hinnaga EMO teenus"
+    },
+    {
+      "code": "HRH",
+      "display": "Hambavalemi kasutuse tunnus"
+    },
+    {
+      "code": "HRH_1",
+      "display": "Hambavalem alates"
+    },
+    {
+      "code": "HRH_2",
+      "display": "Hambavalem alates hambavalem kuni"
+    },
+    {
+      "code": "HRH_3",
+      "display": "Hambavalem alates, hambavalem alates hambavalem kuni"
+    },
+    {
+      "code": "HRH_4",
+      "display": "DMF indeks"
+    },
+    {
+      "code": "LRH",
+      "display": "Laste hambavalem"
+    },
+    {
+      "code": "LRH_1",
+      "display": "Laste Hambavalem alates"
+    },
+    {
+      "code": "LRH_3",
+      "display": "Laste Hambavalem alates, hambavalem alates hambavalem kuni"
+    },
+    {
+      "code": "PRH",
+      "display": "Proteesid"
+    },
+    {
+      "code": "PRH_1",
+      "display": "Proteesi Hambavalem alates"
+    },
+    {
+      "code": "PRH_3",
+      "display": "Proteesi Hambavalem alates, hambavalem alates hambavalem kuni"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 13
+}

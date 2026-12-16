@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsRavikuuriTyypCs",
+  "id": "rets-ravikuuri-tyyp",
+  "title": "Ravikuuri tüüp",
+  "description": "Codes ravikuuriTyypType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-ravikuuri-tyyp",
+  "concept": [
+    {
+      "code": "F",
+      "display": "Fikseeritud"
+    },
+    {
+      "code": "P",
+      "display": "Pidev"
+    },
+    {
+      "code": "V",
+      "display": "Vajadusel"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TvlStaatusTaCs",
+  "id": "tvl-staatus-ta",
+  "title": "tvlStaatusTaType (3 codes)",
+  "description": "Codes tvlStaatusTaType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tvl-staatus-ta",
+  "concept": [
+    {
+      "code": "oote",
+      "display": "Arsti poolt lõpetamata"
+    },
+    {
+      "code": "vavo",
+      "display": "Vastuvõetud"
+    },
+    {
+      "code": "tooa",
+      "display": "Tööandja andmete ootel"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

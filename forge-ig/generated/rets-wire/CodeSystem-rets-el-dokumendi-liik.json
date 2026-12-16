@@ -1,0 +1,49 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsElDokumendiLiikCs",
+  "id": "rets-el-dokumendi-liik",
+  "title": "EL dokumendi liik",
+  "description": "Codes ElDokumendiLiikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-el-dokumendi-liik",
+  "concept": [
+    {
+      "code": "E112",
+      "display": "E112"
+    },
+    {
+      "code": "E123",
+      "display": "E123"
+    },
+    {
+      "code": "EHIC",
+      "display": "EHIC"
+    },
+    {
+      "code": "REPL",
+      "display": "REPL"
+    },
+    {
+      "code": "DA1",
+      "display": "DA1"
+    },
+    {
+      "code": "S2",
+      "display": "S2"
+    },
+    {
+      "code": "S037",
+      "display": "S037"
+    },
+    {
+      "code": "S045",
+      "display": "S045"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 8
+}

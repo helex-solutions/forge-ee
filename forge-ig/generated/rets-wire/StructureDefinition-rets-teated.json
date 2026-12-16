@@ -1,0 +1,106 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-teated",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-teated",
+  "version": "0.1.0",
+  "name": "RetsTeated",
+  "title": "RetsTeated (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type teatedType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-teated",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-teated",
+        "path": "rets-teated",
+        "short": "RetsTeated (X-Road wire type)",
+        "definition": "Wire shape of the schema type teatedType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-teated.teade",
+        "path": "rets-teated.teade",
+        "short": "teade",
+        "definition": "Wire element teade (untyped) of teatedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-teated.teade.tyyp",
+        "path": "rets-teated.teade.tyyp",
+        "short": "tyyp",
+        "definition": "Wire element tyyp (string) of teatedType.teade. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-teated.teade.klass",
+        "path": "rets-teated.teade.klass",
+        "short": "klass",
+        "definition": "Wire element klass (string) of teatedType.teade. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-teated.teade.number",
+        "path": "rets-teated.teade.number",
+        "short": "number",
+        "definition": "Wire element number (string) of teatedType.teade. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-teated.teade.tekst",
+        "path": "rets-teated.teade.tekst",
+        "short": "tekst",
+        "definition": "Wire element tekst (string) of teatedType.teade. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

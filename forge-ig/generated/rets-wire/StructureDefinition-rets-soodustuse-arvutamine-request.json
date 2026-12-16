@@ -1,0 +1,260 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-soodustuse-arvutamine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "soodustuse_arvutamine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reimbursement"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodustuse-arvutamine-request",
+  "version": "0.1.0",
+  "name": "RetsSoodustuseArvutamineRequest",
+  "title": "Soodustuse arvutamine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Soodustuse arvutamine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `soodustuse_arvutamine`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodustuse-arvutamine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-soodustuse-arvutamine-request",
+        "path": "rets-soodustuse-arvutamine-request",
+        "short": "Soodustuse arvutamine",
+        "definition": "Soodustuse arvutamine. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `soodustuse_arvutamine`."
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha",
+        "path": "rets-soodustuse-arvutamine-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (soodustuseArvutamineRequestType) of soodustuse_arvutamine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha.patsiendiIsikukood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsiendi_isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-soodustuse-arvutamine-request.keha.patsiendiIsikukood",
+        "short": "patsiendi_isikukood",
+        "definition": "Wire element patsiendi_isikukood (isikukoodType) of soodustuseArvutamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha.retseptid",
+        "path": "rets-soodustuse-arvutamine-request.keha.retseptid",
+        "short": "retseptid",
+        "definition": "Wire element retseptid (untyped) of soodustuseArvutamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha.retseptid.item",
+        "path": "rets-soodustuse-arvutamine-request.keha.retseptid.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of soodustuseArvutamineRequestType.retseptid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha.retseptid.item.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-soodustuse-arvutamine-request.keha.retseptid.item.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of soodustuseArvutamineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha.retseptid.item.jrkNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "jrk_number"
+          }
+        ],
+        "path": "rets-soodustuse-arvutamine-request.keha.retseptid.item.jrkNumber",
+        "short": "jrk_number",
+        "definition": "Wire element jrk_number (nonNegativeInteger) of soodustuseArvutamineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha.retseptid.item.preparaatKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaat_kood"
+          }
+        ],
+        "path": "rets-soodustuse-arvutamine-request.keha.retseptid.item.preparaatKood",
+        "short": "preparaat_kood",
+        "definition": "Wire element preparaat_kood (preparaatKoodType) of soodustuseArvutamineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha.retseptid.item.originaalideArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "originaalide_arv"
+          }
+        ],
+        "path": "rets-soodustuse-arvutamine-request.keha.retseptid.item.originaalideArv",
+        "short": "originaalide_arv",
+        "definition": "Wire element originaalide_arv (yhikute_kogusType) of soodustuseArvutamineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha.retseptid.item.originaaliHind",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "originaali_hind"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-soodustuse-arvutamine-request.keha.retseptid.item.originaaliHind",
+        "short": "originaali_hind",
+        "definition": "Wire element originaali_hind (hindType) of soodustuseArvutamineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha.retseptid.item.originaaliHindValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "originaali_hind_valuuta"
+          }
+        ],
+        "path": "rets-soodustuse-arvutamine-request.keha.retseptid.item.originaaliHindValuuta",
+        "short": "originaali_hind_valuuta",
+        "definition": "Wire element originaali_hind_valuuta (valuutaType) of soodustuseArvutamineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-valuuta"
+        }
+      },
+      {
+        "id": "rets-soodustuse-arvutamine-request.keha.retseptid.item.soodusmaar",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-soodusmaar"
+          }
+        ],
+        "path": "rets-soodustuse-arvutamine-request.keha.retseptid.item.soodusmaar",
+        "short": "soodusmaar",
+        "definition": "Wire element soodusmaar (soodusmaarType) of soodustuseArvutamineRequestType.retseptid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-soodusmaar-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 0, 50, 75, 90, 100",
+            "expression": "$this in (0 | 50 | 75 | 90 | 100)",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodustuse-arvutamine-request"
+          }
+        ]
+      }
+    ]
+  }
+}

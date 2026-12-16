@@ -1,0 +1,159 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-ravi-andmed-2",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-lifecycle"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravi-andmed-2",
+  "version": "0.1.0",
+  "name": "RetsRaviAndmed2",
+  "title": "RetsRaviAndmed2 (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type raviAndmed2Type, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravi-andmed-2",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-ravi-andmed-2",
+        "path": "rets-ravi-andmed-2",
+        "short": "RetsRaviAndmed2 (X-Road wire type)",
+        "definition": "Wire shape of the schema type raviAndmed2Type, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-ravi-andmed-2.diagnoosiKood",
+        "path": "rets-ravi-andmed-2.diagnoosiKood",
+        "short": "diagnoosiKood",
+        "definition": "Wire element diagnoosiKood (diagnoosiKoodType) of raviAndmed2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-ravi-andmed-2.toimeaine",
+        "path": "rets-ravi-andmed-2.toimeaine",
+        "short": "toimeaine",
+        "definition": "Wire element toimeaine (atc_infoType) of raviAndmed2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravi-andmed-2.ravimvormiKood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-ravi-andmed-2.ravimvormiKood",
+        "short": "ravimvormiKood",
+        "definition": "Wire element ravimvormiKood (ravimvormKoodType) of raviAndmed2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-ravi-andmed-2.preparaatKood",
+        "path": "rets-ravi-andmed-2.preparaatKood",
+        "short": "preparaatKood",
+        "definition": "Wire element preparaatKood (preparaatKoodType) of raviAndmed2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-ravi-andmed-2.preparaadiKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_kogus"
+          }
+        ],
+        "path": "rets-ravi-andmed-2.preparaadiKogus",
+        "short": "preparaadi_kogus",
+        "definition": "Wire element preparaadi_kogus (yhikute_kogusType) of raviAndmed2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravi-andmed-2.yhikuteKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_kogus"
+          }
+        ],
+        "path": "rets-ravi-andmed-2.yhikuteKogus",
+        "short": "yhikute_kogus",
+        "definition": "Wire element yhikute_kogus (yhikute_kogusType) of raviAndmed2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravi-andmed-2.yhikuteYhik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_yhik"
+          }
+        ],
+        "path": "rets-ravi-andmed-2.yhikuteYhik",
+        "short": "yhikute_yhik",
+        "definition": "Wire element yhikute_yhik (yhikType) of raviAndmed2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

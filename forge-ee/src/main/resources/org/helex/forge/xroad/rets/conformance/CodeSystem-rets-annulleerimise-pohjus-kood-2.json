@@ -1,0 +1,57 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsAnnulleerimisePohjusKood2Cs",
+  "id": "rets-annulleerimise-pohjus-kood-2",
+  "title": "Annulleerimise põhjus",
+  "description": "Codes annulleerimisePohjusKood2Type restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-annulleerimise-pohjus-kood-2",
+  "concept": [
+    {
+      "code": "AN01",
+      "display": "Raviskeemi muudatus: soovimatu koos- või kõrvaltoime"
+    },
+    {
+      "code": "AN02",
+      "display": "Raviskeemi muudatus: puudub oodatud ravitulemus"
+    },
+    {
+      "code": "AN03",
+      "display": "Raviskeemi muudatus: täpsustunud diagnoos"
+    },
+    {
+      "code": "AN04",
+      "display": "Ravi dubleeriv retsept"
+    },
+    {
+      "code": "AN05",
+      "display": "Ravi/MS kasutamise lõpetamine: ravivajaduse lõppemine"
+    },
+    {
+      "code": "AN06",
+      "display": "Ekslik vormistamine"
+    },
+    {
+      "code": "AN07",
+      "display": "Narkootilise retsepti erandkorras annulleerimine"
+    },
+    {
+      "code": "AN08",
+      "display": "Ravi lõpetamine: ravimiskeemist eemaldamine"
+    },
+    {
+      "code": "AN98",
+      "display": "*Süsteemne annulleerimine: kehtivuse kaotamine"
+    },
+    {
+      "code": "AN99",
+      "display": "*Süsteemne annulleerimine: patsiendi surm"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 10
+}

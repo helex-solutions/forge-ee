@@ -1,0 +1,58 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-tegevuskoht-list-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tegevuskohad_list"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tegevuskoht-list-request",
+  "version": "0.1.0",
+  "name": "RetsTegevuskohtListRequest",
+  "title": "Apteegi tegevuskohad",
+  "status": "draft",
+  "experimental": false,
+  "description": "Apteegi tegevuskohad. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `tegevuskohad_list`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tegevuskoht-list-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-tegevuskoht-list-request",
+        "path": "rets-tegevuskoht-list-request",
+        "short": "Apteegi tegevuskohad",
+        "definition": "Apteegi tegevuskohad. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `tegevuskohad_list`."
+      },
+      {
+        "id": "rets-tegevuskoht-list-request.keha",
+        "path": "rets-tegevuskoht-list-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (tegevuskohtListRequestType) of tegevuskohad_list. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      }
+    ]
+  }
+}

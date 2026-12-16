@@ -1,0 +1,105 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "incapacity-cancellation-request",
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-cancellation-request",
+  "version": "0.1.0",
+  "name": "IncapacityCancellationRequest",
+  "title": "Incapacity cancellation request (exchange model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Withdraw a certificate the registry has accepted, because it should not have been issued.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-cancellation-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "incapacity-cancellation-request",
+        "path": "incapacity-cancellation-request",
+        "short": "Incapacity cancellation request (exchange model)",
+        "definition": "Withdraw a certificate the registry has accepted, because it should not have been issued."
+      },
+      {
+        "id": "incapacity-cancellation-request.idempotencyKey",
+        "path": "incapacity-cancellation-request.idempotencyKey",
+        "short": "Idempotency key",
+        "definition": "As on registration: a retry re-sends the same key and the adapter replays the cached outcome.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-cancellation-request.certificateId",
+        "path": "incapacity-cancellation-request.certificateId",
+        "short": "Certificate",
+        "definition": "Local id of the certificate being cancelled.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-cancellation-request.registryId",
+        "path": "incapacity-cancellation-request.registryId",
+        "short": "Registry id",
+        "definition": "The identifier the registry assigned when it accepted the certificate.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-cancellation-request.practitionerCode",
+        "path": "incapacity-cancellation-request.practitionerCode",
+        "short": "Practitioner code",
+        "definition": "The code the registry knows the cancelling practitioner by.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-cancellation-request.practitionerSpeciality",
+        "path": "incapacity-cancellation-request.practitionerSpeciality",
+        "short": "Practitioner speciality",
+        "definition": "The cancelling practitioner's speciality.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-cancellation-request.cancellationReasonCode",
+        "path": "incapacity-cancellation-request.cancellationReasonCode",
+        "short": "Cancellation reason",
+        "definition": "Why the certificate is being withdrawn.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

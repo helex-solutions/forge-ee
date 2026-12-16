@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RCMR_IN000005UV01 xmlns="urn:hl7-org:v3" xmlns:sch="http://www.ascc.net/xml/schematron" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE/processable/multicacheschemas/RCMR_IN000005UV01.xsd" ITSVersion="XML_1.0">
+	<!-- Standard: ST_Staatuse muutmine ilma sisuta, versioon 7 -->
+	<!--Märksõna muudatuste otsinguks = Versioon 7-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.25.7"/>
+	<!--Sõnumi unikaalne identifikaator -->
+	<id root="SonumOID" extension="SonumID"/>
+	<!-- Sõnumi loomise aeg -->
+	<creationTime value="20160205114723"/>
+	<!-- Kasutatav HL7 versioon -->
+	<versionCode code="V3-2006-NORMATIVE"/>
+	<!-- Sündmuse identifikaator -->
+	<interactionId root="2.16.840.1.113883" extension="RCMR_IN000005UV01"/>
+	<!-- Saatmise režiim: P (production), T (training), D (debugging)  -->
+	<processingCode code="T"/>
+	<!-- Saatmise viis: A (Archive), I (Initial load), R (Restore from Archive), T (Current processing) -->
+	<processingModeCode code="T"/>
+	<!-- Vastusesõnumi saatmine: AL (Always), NE (Never), ER (Error, reject only) -->
+	<acceptAckCode code="AL"/>
+	<!-- Sõnumi järjekorranumber. eHL hetkel ei toeta. -->
+	<sequenceNumber value="123"/>
+	<!-- Sõnumi saaja -->
+	<receiver typeCode="RCV">
+		<device classCode="DEV" determinerCode="INSTANCE">
+			<id root="1.3.6.1.4.1.28284.6.2.2.18.2" extension="TL"/>
+		</device>
+	</receiver>
+	<!-- Sõnumi saatja -->
+	<sender typeCode="SND">
+		<device classCode="DEV" determinerCode="INSTANCE">
+			<id root="2.16.840.1.113883.2.4.99.2" extension="kliinikum.ee"/>
+			<id root="service" extension="HAIGLA1"/>
+			<softwareName>Keskregister</softwareName>
+		</device>
+	</sender>
+	<!-- Lisaandmed 
+	<attentionLine>
+		<keyWordText>loginId</keyWordText>
+		<value xsi:type="ST">JANJ</value>
+	</attentionLine>-->
+	<!-- Sõnum -->
+	<controlActProcess moodCode="INT">
+		<!-- Andmed sõnumi koostamise aluseks olnud info sisestaja ja tegevuse aja kohta -->
+		<!--Mall: Autor_arst või Autor_isik-->
+		<authorOrPerformer typeCode="AUT">
+			<!--Dokumendi staatuse muutmise aeg [1]-->
+			<time value="20160205114723"/>
+			<assignedPerson>
+				<!--  tervishoiutöötaja kood [1]. kui ei ole teada, edastatakse tühi identifikaator <id nullFlavor="NI"/> (lubatud vaid dokumendi "Vastus saatekirjale" edastamisel)-->
+				<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+				<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+					<!--tervishoiutöötaja ees- ja perekonnanimi [0..1] ; isiku ees-ja perekonnanimi [1]-->
+					<name>
+						<!-- eesnimi -->
+						<given>Mari</given>
+						<!--  perekonnanimi-->
+						<family>Kuusk</family>
+					</name>
+				</assignedPerson>
+				<representedOrganization>
+					<!--  TTO registrikood või asutuse registrikood [1] -->
+					<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+					<!--TTO nimi [0..1] või muu asutuse nimi [1]-->
+					<name>SA Põhja-Eesti Regionaalhaigla</name>
+				</representedOrganization>
+			</assignedPerson>
+		</authorOrPerformer>
+		<!--Mall: Sisestaja [0..1]
+		<dataEnterer>
+			Dokumendi staatuse muutmise aeg [1]
+			<time value="20160205114723"/>
+			<assignedPerson>
+				tervishoiutöötaja või isiku kood [1]
+				<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+				isiku ees-ja perekonnanimi [1]
+				<assignedPerson>
+					<name>
+						<given>Mari</given>
+						<family>Kuusk</family>
+					</name>
+				</assignedPerson>
+				<representedOrganization>
+					asutuse registrikood [0..1]
+					<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+					asutuse nimi [0..1]
+					<name>SA Põhja-Eesti Regionaalhaigla</name>
+				</representedOrganization>
+			</assignedPerson>
+		</dataEnterer>-->
+		<!-- Sõnumi sisu -->
+		<subject>
+			<!-- kliiniline dokument -->
+			<clinicalDocument xsi:nil="false">
+				<!-- Mall: Standardi versiooni number [0..1] Kui staatuse muutmise sõnumisse see märgitakse, siis TIS kontrollib, et oleks sama, mis oli dokumendi salvestamise toimingu sõnumis. ei ole kohustuslik
+				<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.1.3"/>-->
+				<!-- Mall: Dokumendi number [1]. TIS kontrollib, et oleks sama, mis oli dokumendi salvestamise toimingu sõnumis.-->
+				<id root="DokumendiNumbriOID" extension="111"/>
+				<!-- Mall: Dokumendi tüüp [1]. TIS kontrollib, et oleks sama, mis oli dokumendi salvestamise toimingu sõnumis-->
+				<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+				<!-- Mall: Dokumendi staatus [1] : "nullified" või "obsolete"-->
+				<statusCode code="nullified"/>
+				<!-- Mall: Koostamise aeg [1] TIS-s salvestatud algse dokumendi koostamise aeg. Kui staatuse muutmise sõnumisse see märgitakse, siis TIS kontrollib, et oleks sama, mis oli dokumendi salvestamise toimingu sõnumis. Kui ei ole teada, edastatakse tühi element kujul <effectiveTime nullFlavor="NI"/> : sel juhul TIS vastavust ei kontrolli -->
+				<!--<effectiveTime value="20100422150550"/>-->
+				<effectiveTime nullFlavor="NI"/>
+				<!--Mall: Avamise kuupäev [0..1]
+				<availabilityTime value="20070426"/>-->
+				<!--Mall: Konfidentsiaalsus [0..1] ei ole kohustuslik
+				konfidentsiaalsuse tunnus patsiendile
+				<confidentialityCode code="V" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="suletud">
+				konfidentsiaalsuse tunnus eestkostjale/usaldusisikule
+				<translation code="R" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="piiratud" />
+				konfidentsiaalsuse tunnus arstile
+				<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud" />
+					dokumendi vastuse konfidentsiaalsus patsiendile [0..1], saab määrata vaid dokumendis "Saatekiri e-konsultatsioonile"
+					<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.73.1" codeSystemName="Vastuse konfidentsiaalsus patsiendile" displayName="avatud"/>
+				</confidentialityCode>-->
+				<!-- Mall: Keel [0..1]  ei ole kohustuslik
+				<languageCode code="EST"/>-->
+				<!-- Mall: Haigusjuhtumi number [0..1] Kui staatuse muutmise sõnumisse see märgitakse, siis TIS kontrollib, et oleks sama, mis oli dokumendi salvestamise toimingu sõnumis 
+				<setId root="1.3.6.1.4.1.28284.6.2.4.3" extension="31 100"/>-->
+				<!-- Mall: Versiooni number [0..1]. Tühistatakse alati viimane versioon, ei pea edastama. ei ole kohustuslik
+				<versionNumber value="1"/>-->
+				<!-- Mall: Patsient_toiming [1] -->
+				<recordTarget typeCode="RCT">
+					<patient classCode="PAT">
+						<!-- patsiendi kood ja OID [1] .TIS kontrollib, et oleks sama, mis oli dokumendi salvestamise toimingu sõnumis -->
+						<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+						<!-- staatus (alati "A") [1]-->
+						<statusCode code="A"/>
+						<patientPerson>
+							<!-- patsiendi nimi  [0..1]-->
+							<name>
+								<!--eesnimi -->
+								<given>Ly</given>
+								<!--pereneimi-->
+								<family>Cuusk</family>
+							</name>
+							<!-- Mall: Muud osalejad  [0..mitu] (eestkostja / lapsevanem)
+							<guardian classCode="GUARD">
+								<guardianPerson>
+									muu osaleja isikukood [1]
+									 OID sõltub, kas tegu on Eesti isikukoodi omava isiku või välisriigi isikuga
+									<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+									muu osaleja nimi [1]
+									<name>
+										eesnimi
+										<given>Kati</given>
+										perekonnanimi
+										<family>Cuusk</family>
+									</name>
+								</guardianPerson>
+							</guardian>-->
+						</patientPerson>
+					</patient>
+				</recordTarget>
+				<!-- Mall: Tervishoiutöötaja_autor [1] või Autor (puudub) [1]-->
+				<author typeCode="AUT">
+					<!-- TIS-s salvestatud algse dokumendi koostamise aeg [1]. Kui ei ole teada, edastatakse tühi element kujul <effectiveTime nullFlavor="NI"/>-->
+					<!--<time value="20100422150550"/>-->
+					<time nullFlavor="NI"/>
+					<assignedAuthor classCode="ASSIGNED">
+						<!-- TIS-s salvestatud algse dokumendi koostaja ehk tervishoiutöötaja registrikood [1]. Kui staatuse muutmise sõnumisse see märgitakse, siis TIS kontrollib, et oleks sama, mis oli dokumendi salvestamise toimingu sõnumis. Kui ei ole teada, edastatakse tühi element kujul <id nullFlavor="NI"/> : sel juhul TIS vastavust ei kontrolli -->
+						<!--<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D99999"/>-->
+						<id nullFlavor="NI"/>
+						<!-- tehniline klassifikaator "Tervishoiutöötaja tüüp" [0..1] ei ole kohustuslik
+						<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>-->
+						<!--tervishoiutöötaja nimi [0..1]
+						<assignedPerson>
+							<name>
+								tervishoiutöötaja eesnimi 
+								<given>Mari</given>
+								tervishoiutöötaja perekonnanimi
+								<family>Mänd</family>
+							</name>
+						</assignedPerson>-->
+						<!--Mall: Tervishoiuasutus_autor [1]-->
+						<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+							<!--asutuse registrikood [1] TIS kontrollib, et oleks sama, mis oli dokumendi salvestamise toimingu sõnumis-->
+							<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+							<!--asutuse litsentsi kood [0..1]
+							<id root="1.3.6.1.4.1.28284.1" extension="L12345"/>
+							-->
+							<!-- asutuse nimetus [1]-->
+							<name>SA Põhja-Eesti Regionaalhaigla</name>
+							<!-- asutuse kontaktandmed [0..mitu] 
+							<telecom value="tel:+3725000001"/>
+							<telecom value="info.haigla@example.org"/>-->
+							<!-- asutuse aadress [1]-->
+							<addr use="PHYS">
+								<country>EST</country>
+								<county>Harju</county>
+								<city>Tallinn</city>
+								<!--struktureerimata aadress
+								<streetAddressLine>J.Sütiste 19</streetAddressLine>-->
+								<streetName>J.Sütiste</streetName>
+								<houseNumber>19</houseNumber>
+								<unitID>0784</unitID>
+								<postalCode>50700</postalCode>
+							</addr>
+						</representedOrganization>
+					</assignedAuthor>
+				</author>
+				<!-- Mall: Vastutaja_RCMR [1]-->
+				<custodian typeCode="CST">
+					<assignedCustodian>
+						<representedOrganization>
+							<!-- vastutaja asutuse registrikood [1]-->
+							<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+							<!--asutuse litsentsi kood [0..1]
+							<id root="1.3.6.1.4.1.28284.1" extension="L12345"/>-->
+							<!-- vastutaja asutuse nimetus [1] -->
+							<name>SA Põhja-Eesti Regionaalhaigla</name>
+							<!-- asutuse kontaktandmed [0..mitu] 
+							<telecom value="tel:+3725000001"/>
+							<telecom value="info.haigla@example.org"/>-->
+							<!-- asutuse aadress [0..1]
+							<addr use="PHYS">
+								<country>EST</country>
+								<county>Harju</county>
+								<city>Tallinn</city>
+								struktureerimata aadress
+								<streetAddressLine>J.Sütiste 19</streetAddressLine>
+								<streetName>J.Sütiste</streetName>
+								<houseNumber>19</houseNumber>
+								<unitID>0784</unitID>
+								<postalCode>50700</postalCode>
+							</addr>-->
+						</representedOrganization>
+					</assignedCustodian>
+				</custodian>
+				<!--Mall: Saatekirja number [0..1]
+				<inFulfillmentOf typeCode="FLFS">
+					<order classCode="ACT" moodCode="RQO">
+						saatekirja number [1]
+						<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="101"/>
+						 dokumendi tüüp [1]
+						<code code="63" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendindi tüüp" displayName="Saatekirja tüübi nimi"/>
+					</order>
+				</inFulfillmentOf>-->
+				<!--Mall: Dokumendi kehtivuse ajavahemik [1] Kasutatakse ainult saatekirjal
+				<documentationOf typeCode="DOC">
+					<event xsi:type="ext:RCMR_IN000006UV01_Extension.ActReference" HL7-ClassName="ACT" HL7-Domain="MFMT_RM002000" realmCode="EE" classCode="DOCCLIN" moodCode="EVN">
+						Dokumendi number [1], sama mis /ClinicalDocument/id
+						<id root="DokumendiNumberOID" extension="DokumendiNumber"/>
+						Dokumendi liik [1], sama mis /ClinicalDocument/code 
+						<code code="63.3.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.6" codeSystemName="Dokumendi tüüp" displayName="Saatekiri esmasele ambulatoorsele vastuvõtule"/>
+						kehtivuse ajavahemik [1] 
+						<ext:effectiveTime xsi:type="ext:IVL_TS">
+						Kehtivuse algusaeg. Kui dokument hakkab kehtima koostamise hetkest, siis sama mis /ClinicalDocument/effectiveTime/@value 
+							<ext:low value="20160401"/>
+						Kehtivuse lõpuaeg
+							<ext:high value="20160531"/>
+						</ext:effectiveTime>
+					</event>
+				</documentationOf>-->
+				<!--seotud dokument [0..mitu]
+				<relatedDocument typeCode="RPLC">
+					<parentDocument>
+						seotud dokumendi number
+						<id root="DokumendiNumbriOID" extension="111"/>
+						seotud dokumendi versioon
+						<versionNumber value="1"/>
+					</parentDocument>
+				</relatedDocument>-->
+				<!-- Mall: koondhaigusjuht (RCMR) [0..1]  või mall Tervisekontroll [0..1] või mall NAKIS_Haigestumine [0..1]
+				<componentOf>
+					<encounterEvent classCode="ENC" moodCode="EVN">
+						haigusjuhtumi nr Kui staatuse muutmise sõnumisse see märgitakse, siis TIS kontrollib, et oleks sama, mis oli dokumendi salvestamise toimingu sõnumis 
+						<id root="HaigusjuhtumiOID" extension="31 100"/>
+						haigusjuhtumi algus- ja lõppkuupäev . saatekirjal ei edastata.
+						<effectiveTime>
+							<low value="20070131"/>
+							<high value="20070215"/>
+						</effectiveTime>
+					</encounterEvent>
+				</componentOf>-->
+				<!--MALL: Surma tühistamise põhjus [0..1]. Versioon 7 lisatud. Kasutatakse surma teatise ja kiirabikaardi tühistamisel-->
+				<!--Vajalik juhul, kui dokumendi tühistamine toob kaasa surma fakti lõpliku tühistamise (isiku kohta ei ole TIS-i ka muude dokumentidega surma andmeid edastatud) ja isiku surma peab Rahvastikuregistris ja Surma Põhjuste Registris tühistama
+				<documentationOf>
+					<event>
+						sündmuse id puudub [1] , alati nullFlavor = "NI"
+						<id nullFlavor="NI"/>
+						sündmuse liik [1], alati  "DEATH_NULLIFIED_REASON" - Surma fakti tühistamise põhjus 
+						<code code="DEATH_NULLIFIED_REASON" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.8" codeSystemName="Sündmuse liik" displayName="Surma tühistamise põhjus">
+							põhjus surma tühistamiseks [1]. Põhjuse edastab TTIS RR-sse
+							<originalText>Surma andmed edastati vale inimese kohta</originalText>
+						</code>
+					</event>
+				</documentationOf>-->
+			</clinicalDocument>
+		</subject>
+	</controlActProcess>
+</RCMR_IN000005UV01>

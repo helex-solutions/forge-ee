@@ -1,0 +1,71 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "vkl-pakkumine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "vkl_pakkumine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "waiting-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-pakkumine-request",
+  "version": "0.1.0",
+  "name": "VklPakkumineRequest",
+  "title": "VklPakkumineRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the vkl_pakkumine message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-pakkumine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "vkl-pakkumine-request",
+        "path": "vkl-pakkumine-request",
+        "short": "VklPakkumineRequest (X-Road wire message)",
+        "definition": "Wire shape of the vkl_pakkumine message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "vkl-pakkumine-request.request",
+        "path": "vkl-pakkumine-request.request",
+        "short": "request",
+        "definition": "Wire element request (vkl_pakkumineRequestType) of vkl_pakkumine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-pakkumine-request.request.omanik",
+        "path": "vkl-pakkumine-request.request.omanik",
+        "short": "omanik",
+        "definition": "Wire element omanik (isikLihtType) of vkl_pakkumineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      }
+    ]
+  }
+}

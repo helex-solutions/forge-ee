@@ -1,0 +1,93 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-vastus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-vastus",
+  "version": "0.1.0",
+  "name": "RtaVastus",
+  "title": "RtaVastus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The priced result: DRG block, totals, per-line cost.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-vastus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-vastus",
+        "path": "rta-vastus",
+        "short": "RtaVastus (X-Road wire type)",
+        "definition": "The priced result: DRG block, totals, per-line cost."
+      },
+      {
+        "id": "rta-vastus.drg",
+        "path": "rta-vastus.drg",
+        "short": "drg",
+        "definition": "Wire element drg (rtaDrgType) of rtaVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-drg"
+          }
+        ]
+      },
+      {
+        "id": "rta-vastus.arveSummad",
+        "path": "rta-vastus.arveSummad",
+        "short": "arveSummad",
+        "definition": "Wire element arveSummad (rtaSummadType) of rtaVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-summad"
+          }
+        ]
+      },
+      {
+        "id": "rta-vastus.arveTeenused",
+        "path": "rta-vastus.arveTeenused",
+        "short": "The priced service-lines wrapper",
+        "definition": "The priced service-lines wrapper.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-vastused"
+          }
+        ]
+      },
+      {
+        "id": "rta-vastus.lepinguKoefitsiendid",
+        "path": "rta-vastus.lepinguKoefitsiendid",
+        "short": "lepinguKoefitsiendid",
+        "definition": "Wire element lepinguKoefitsiendid (rtaKoefitsiendidType) of rtaVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-koefitsiendid"
+          }
+        ]
+      }
+    ]
+  }
+}

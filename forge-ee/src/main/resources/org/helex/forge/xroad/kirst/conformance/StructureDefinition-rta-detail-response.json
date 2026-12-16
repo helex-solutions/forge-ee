@@ -1,0 +1,124 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-detail-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "rta_detailResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-detail-response",
+  "version": "0.1.0",
+  "name": "RtaDetailResponse",
+  "title": "RtaDetailResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The priced invoice.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-detail-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-detail-response",
+        "path": "rta-detail-response",
+        "short": "RtaDetailResponse (X-Road wire message)",
+        "definition": "The priced invoice."
+      },
+      {
+        "id": "rta-detail-response.request",
+        "path": "rta-detail-response.request",
+        "short": "request",
+        "definition": "Wire element request (rta_detailRequestType) of rta_detailResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail-response.request.arveHkId",
+        "path": "rta-detail-response.request.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of rta_detailRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail-response.request.arveNumber",
+        "path": "rta-detail-response.request.arveNumber",
+        "short": "arveNumber",
+        "definition": "Wire element arveNumber (rtaRaviarveNumberType) of rta_detailRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rta-detail-response.response",
+        "path": "rta-detail-response.response",
+        "short": "The priced invoice plus any messages",
+        "definition": "The priced invoice plus any messages.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail-response.response.raviarve",
+        "path": "rta-detail-response.response.raviarve",
+        "short": "raviarve",
+        "definition": "Wire element raviarve (rtaDetailType) of rta_detailResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-detail"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail-response.response.vead",
+        "path": "rta-detail-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of rta_detailResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

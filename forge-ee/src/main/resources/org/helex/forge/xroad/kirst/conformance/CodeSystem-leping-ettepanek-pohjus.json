@@ -1,0 +1,33 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "LepingEttepanekPohjusCs",
+  "id": "leping-ettepanek-pohjus",
+  "title": "Rahalise lisa ettepaneku põhjus",
+  "description": "Codes lepingEttepanekPohjusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/leping-ettepanek-pohjus",
+  "concept": [
+    {
+      "code": "1",
+      "display": "RJKM muutus"
+    },
+    {
+      "code": "2",
+      "display": "Spetsialisti lisandumine"
+    },
+    {
+      "code": "3",
+      "display": "Kättesaadavuse parandamiseks"
+    },
+    {
+      "code": "4",
+      "display": "Muu põhjus"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

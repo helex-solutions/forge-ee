@@ -1,0 +1,33 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TvlPuudubOigusPohjusCs",
+  "id": "tvl-puudub-oigus-pohjus",
+  "title": "the inline list on TvlPuudubOigus.pohjus (4 codes)",
+  "description": "Codes the inline list on TvlPuudubOigus.pohjus restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tvl-puudub-oigus-pohjus",
+  "concept": [
+    {
+      "code": "TO",
+      "display": "Töötamine töövabastuse ajal"
+    },
+    {
+      "code": "PU",
+      "display": "Puhkus"
+    },
+    {
+      "code": "HHL",
+      "display": "Haigus- või hooldusleht kergema töö ajal"
+    },
+    {
+      "code": "MUU",
+      "display": "Muud põhjused (kasutusel Tervisekassa poolt erandkorras)"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

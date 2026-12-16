@@ -1,0 +1,131 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "leping-ettepanek-detail-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "leping_ettepanek_vaatamine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-detail-request",
+  "version": "0.1.0",
+  "name": "LepingEttepanekDetailRequest",
+  "title": "LepingEttepanekDetailRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the leping_ettepanek_vaatamine message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-detail-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "leping-ettepanek-detail-request",
+        "path": "leping-ettepanek-detail-request",
+        "short": "LepingEttepanekDetailRequest (X-Road wire message)",
+        "definition": "Wire shape of the leping_ettepanek_vaatamine message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "leping-ettepanek-detail-request.request",
+        "path": "leping-ettepanek-detail-request.request",
+        "short": "request",
+        "definition": "Wire element request (lepingEttepanekDetailRequestType) of leping_ettepanek_vaatamine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-request.request.lepinguLiik",
+        "path": "leping-ettepanek-detail-request.request.lepinguLiik",
+        "short": "lepinguLiik",
+        "definition": "Wire element lepinguLiik (lepinguLiikType) of lepingEttepanekDetailRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/lepingu-liik"
+        }
+      },
+      {
+        "id": "leping-ettepanek-detail-request.request.aasta",
+        "path": "leping-ettepanek-detail-request.request.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (untyped) of lepingEttepanekDetailRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "leping-ettepanek-detail-request-request-aasta-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\d{4}",
+            "expression": "$this.toString().matches('^\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-detail-request"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-detail-request.request.poolaasta",
+        "path": "leping-ettepanek-detail-request.request.poolaasta",
+        "short": "poolaasta",
+        "definition": "Wire element poolaasta (rtaPoolaastaType) of lepingEttepanekDetailRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-poolaasta"
+        }
+      },
+      {
+        "id": "leping-ettepanek-detail-request.request.versioon",
+        "path": "leping-ettepanek-detail-request.request.versioon",
+        "short": "versioon",
+        "definition": "Wire element versioon (lepingVersioonType) of lepingEttepanekDetailRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-versioon"
+        }
+      }
+    ]
+  }
+}

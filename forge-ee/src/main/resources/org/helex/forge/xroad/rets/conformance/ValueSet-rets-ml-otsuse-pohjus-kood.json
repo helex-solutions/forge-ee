@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "RetsMlOtsusePohjusKoodVs",
+  "id": "rets-ml-otsuse-pohjus-kood",
+  "title": "Müügiloa taotluse negatiivse otsuse põhjenduse kood",
+  "description": "Every code of mlOtsusePohjusKoodType.",
+  "url": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-ml-otsuse-pohjus-kood",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-ml-otsuse-pohjus-kood"
+      }
+    ]
+  }
+}

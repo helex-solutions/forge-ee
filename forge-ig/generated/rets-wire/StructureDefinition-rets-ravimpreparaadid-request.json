@@ -1,0 +1,100 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-ravimpreparaadid-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "ravimpreparaadid"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimpreparaadid-request",
+  "version": "0.1.0",
+  "name": "RetsRavimpreparaadidRequest",
+  "title": "Ravimpreparaadid",
+  "status": "draft",
+  "experimental": false,
+  "description": "Ravimpreparaadid. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `ravimpreparaadid`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimpreparaadid-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-ravimpreparaadid-request",
+        "path": "rets-ravimpreparaadid-request",
+        "short": "Ravimpreparaadid",
+        "definition": "Ravimpreparaadid. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `ravimpreparaadid`."
+      },
+      {
+        "id": "rets-ravimpreparaadid-request.keha",
+        "path": "rets-ravimpreparaadid-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (ravimpreparaadidRequestType) of ravimpreparaadid. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimpreparaadid-request.keha.ATCKood",
+        "path": "rets-ravimpreparaadid-request.keha.ATCKood",
+        "short": "ATCKood",
+        "definition": "Wire element ATCKood (ATCKoodType) of ravimpreparaadidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-ravimpreparaadid-request.keha.preparaatKood",
+        "path": "rets-ravimpreparaadid-request.keha.preparaatKood",
+        "short": "preparaatKood",
+        "definition": "Wire element preparaatKood (preparaatKoodType) of ravimpreparaadidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-ravimpreparaadid-request.keha.preparaatNimetus",
+        "path": "rets-ravimpreparaadid-request.keha.preparaatNimetus",
+        "short": "preparaatNimetus",
+        "definition": "Wire element preparaatNimetus (preparaatNimetusType) of ravimpreparaadidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 200
+      }
+    ]
+  }
+}

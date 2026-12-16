@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "LepingupartnerCs",
+  "id": "lepingupartner",
+  "title": "Lepingupartner",
+  "description": "Codes lepingupartnerType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/lepingupartner",
+  "concept": [
+    {
+      "code": "74000091",
+      "display": "Tervisekassa"
+    },
+    {
+      "code": "70001952",
+      "display": "Sotsiaalministeerium"
+    },
+    {
+      "code": "70006292",
+      "display": "Tervise Arengu Instituut"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

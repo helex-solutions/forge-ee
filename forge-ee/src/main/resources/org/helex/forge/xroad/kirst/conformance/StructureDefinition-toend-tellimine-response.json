@@ -1,0 +1,310 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "toend-tellimine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "toend_tellimineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "application-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/toend-tellimine-response",
+  "version": "0.1.0",
+  "name": "ToendTellimineResponse",
+  "title": "ToendTellimineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the toend_tellimineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/toend-tellimine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "toend-tellimine-response",
+        "path": "toend-tellimine-response",
+        "short": "ToendTellimineResponse (X-Road wire message)",
+        "definition": "Wire shape of the toend_tellimineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "toend-tellimine-response.request",
+        "path": "toend-tellimine-response.request",
+        "short": "request",
+        "definition": "Wire element request (toend_tellimineRequestType) of toend_tellimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "toend-tellimine-response.request.toendiLiik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toendi_liik"
+          }
+        ],
+        "path": "toend-tellimine-response.request.toendiLiik",
+        "short": "toendi_liik",
+        "definition": "Wire element toendi_liik (toendLiikType) of toend_tellimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/toend-liik"
+        }
+      },
+      {
+        "id": "toend-tellimine-response.request.toendiKeel",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toendi_keel"
+          }
+        ],
+        "path": "toend-tellimine-response.request.toendiKeel",
+        "short": "toendi_keel",
+        "definition": "Wire element toendi_keel (dokKeelType) of toend_tellimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/dok-keel"
+        }
+      },
+      {
+        "id": "toend-tellimine-response.request.portaaliKeel",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "portaali_keel"
+          }
+        ],
+        "path": "toend-tellimine-response.request.portaaliKeel",
+        "short": "portaali_keel",
+        "definition": "Wire element portaali_keel (portaalKeelType) of toend_tellimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/portaal-keel"
+        }
+      },
+      {
+        "id": "toend-tellimine-response.request.toendiKanal",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toendi_kanal"
+          }
+        ],
+        "path": "toend-tellimine-response.request.toendiKanal",
+        "short": "toendi_kanal",
+        "definition": "Wire element toendi_kanal (toendKanalType) of toend_tellimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/toend-kanal"
+        }
+      },
+      {
+        "id": "toend-tellimine-response.request.dokNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dok_number"
+          }
+        ],
+        "path": "toend-tellimine-response.request.dokNumber",
+        "short": "dok_number",
+        "definition": "Wire element dok_number (string) of toend_tellimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "toend-tellimine-response.request.perioodAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "periood_alates"
+          }
+        ],
+        "path": "toend-tellimine-response.request.perioodAlates",
+        "short": "periood_alates",
+        "definition": "Wire element periood_alates (date) of toend_tellimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "toend-tellimine-response.request.perioodKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "periood_kuni"
+          }
+        ],
+        "path": "toend-tellimine-response.request.perioodKuni",
+        "short": "periood_kuni",
+        "definition": "Wire element periood_kuni (date) of toend_tellimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "toend-tellimine-response.request.omanik",
+        "path": "toend-tellimine-response.request.omanik",
+        "short": "omanik",
+        "definition": "Wire element omanik (isikLihtType) of toend_tellimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "toend-tellimine-response.response",
+        "path": "toend-tellimine-response.response",
+        "short": "response",
+        "definition": "Wire element response (toend_tellimineResponseType) of toend_tellimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "toend-tellimine-response.response.manused",
+        "path": "toend-tellimine-response.response.manused",
+        "short": "manused",
+        "definition": "Wire element manused (untyped) of toend_tellimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "toend-tellimine-response.response.manused.item",
+        "path": "toend-tellimine-response.response.manused.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of toend_tellimineResponseType.manused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "toend-tellimine-response.response.manused.item.failiNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "faili_nimi"
+          }
+        ],
+        "path": "toend-tellimine-response.response.manused.item.failiNimi",
+        "short": "faili_nimi",
+        "definition": "Wire element faili_nimi (string) of toend_tellimineResponseType.manused.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "toend-tellimine-response.response.manused.item.dokumendiSisu",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dokumendi_sisu"
+          }
+        ],
+        "path": "toend-tellimine-response.response.manused.item.dokumendiSisu",
+        "short": "dokumendi_sisu",
+        "definition": "Wire element dokumendi_sisu (ContentRef) of toend_tellimineResponseType.manused.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/content-ref"
+          }
+        ]
+      },
+      {
+        "id": "toend-tellimine-response.response.teated",
+        "path": "toend-tellimine-response.response.teated",
+        "short": "teated",
+        "definition": "Wire element teated (veadLoeteluType) of toend_tellimineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

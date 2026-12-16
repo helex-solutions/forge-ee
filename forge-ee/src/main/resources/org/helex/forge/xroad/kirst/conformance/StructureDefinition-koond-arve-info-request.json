@@ -1,0 +1,126 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "koond-arve-info-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "koond_arve_info"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/koond-arve-info-request",
+  "version": "0.1.0",
+  "name": "KoondArveInfoRequest",
+  "title": "KoondArveInfoRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the koond_arve_info message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/koond-arve-info-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "koond-arve-info-request",
+        "path": "koond-arve-info-request",
+        "short": "KoondArveInfoRequest (X-Road wire message)",
+        "definition": "Wire shape of the koond_arve_info message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "koond-arve-info-request.request",
+        "path": "koond-arve-info-request.request",
+        "short": "request",
+        "definition": "Wire element request (koond_arve_infoRequestType) of koond_arve_info. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-request.request.koondarveTyyp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koondarve_tyyp"
+          }
+        ],
+        "path": "koond-arve-info-request.request.koondarveTyyp",
+        "short": "koondarve_tyyp",
+        "definition": "Wire element koondarve_tyyp (untyped) of koond_arve_infoRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/koond-arve-info-request-request-koondarve-tyyp"
+        }
+      },
+      {
+        "id": "koond-arve-info-request.request.alates",
+        "path": "koond-arve-info-request.request.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of koond_arve_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-request.request.kuni",
+        "path": "koond-arve-info-request.request.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of koond_arve_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "koond-arve-info-request.request.arveNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_number"
+          }
+        ],
+        "path": "koond-arve-info-request.request.arveNumber",
+        "short": "arve_number",
+        "definition": "Wire element arve_number (string) of koond_arve_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

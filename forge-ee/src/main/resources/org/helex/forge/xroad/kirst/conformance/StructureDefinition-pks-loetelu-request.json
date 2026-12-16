@@ -1,0 +1,142 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "pks-loetelu-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "pks_loetelu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "gp-quality-system"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/pks-loetelu-request",
+  "version": "0.1.0",
+  "name": "PksLoeteluRequest",
+  "title": "PksLoeteluRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the pks_loetelu message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/pks-loetelu-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "pks-loetelu-request",
+        "path": "pks-loetelu-request",
+        "short": "PksLoeteluRequest (X-Road wire message)",
+        "definition": "Wire shape of the pks_loetelu message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "pks-loetelu-request.request",
+        "path": "pks-loetelu-request.request",
+        "short": "request",
+        "definition": "Wire element request (pks_loeteluRequestType) of pks_loetelu. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-request.request.nimistuKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistu_kood"
+          }
+        ],
+        "path": "pks-loetelu-request.request.nimistuKood",
+        "short": "nimistu_kood",
+        "definition": "Wire element nimistu_kood (nimistuKoodType) of pks_loeteluRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/pks-loetelu-request"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-request.request.aasta",
+        "path": "pks-loetelu-request.request.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (integer) of pks_loeteluRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-request.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "pks-loetelu-request.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (igaIsikukoodType) of pks_loeteluRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "pks-loetelu-request.request.ryhmaKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ryhma_kood"
+          }
+        ],
+        "path": "pks-loetelu-request.request.ryhmaKood",
+        "short": "ryhma_kood",
+        "definition": "Wire element ryhma_kood (string) of pks_loeteluRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

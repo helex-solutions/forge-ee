@@ -1,0 +1,84 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsepti-andmed-digi",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-lifecycle"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-digi",
+  "version": "0.1.0",
+  "name": "RetsRetseptiAndmedDigi",
+  "title": "RetsRetseptiAndmedDigi (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type retseptiAndmedDigi, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-digi",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsepti-andmed-digi",
+        "path": "rets-retsepti-andmed-digi",
+        "short": "RetsRetseptiAndmedDigi (X-Road wire type)",
+        "definition": "Wire shape of the schema type retseptiAndmedDigi, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-retsepti-andmed-digi.retseptiLiik",
+        "path": "rets-retsepti-andmed-digi.retseptiLiik",
+        "short": "retseptiLiik",
+        "definition": "Wire element retseptiLiik (retseptiLiikType) of retseptiAndmedDigi. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-retsepti-liik"
+        }
+      },
+      {
+        "id": "rets-retsepti-andmed-digi.koostamiseAeg",
+        "path": "rets-retsepti-andmed-digi.koostamiseAeg",
+        "short": "koostamiseAeg",
+        "definition": "Wire element koostamiseAeg (date) of retseptiAndmedDigi. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-andmed-digi.tavaretsept",
+        "path": "rets-retsepti-andmed-digi.tavaretsept",
+        "short": "tavaretsept",
+        "definition": "Wire element tavaretsept (tavaretseptAndmedDigiType) of retseptiAndmedDigi. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tavaretsept-andmed-digi"
+          }
+        ]
+      }
+    ]
+  }
+}

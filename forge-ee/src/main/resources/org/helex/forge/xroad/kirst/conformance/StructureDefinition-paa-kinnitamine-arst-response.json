@@ -1,0 +1,97 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "paa-kinnitamine-arst-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "paa_kinnitamine_arstResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "personal-advisor"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-kinnitamine-arst-response",
+  "version": "0.1.0",
+  "name": "PaaKinnitamineArstResponse",
+  "title": "PaaKinnitamineArstResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the paa_kinnitamine_arstResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-kinnitamine-arst-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "paa-kinnitamine-arst-response",
+        "path": "paa-kinnitamine-arst-response",
+        "short": "PaaKinnitamineArstResponse (X-Road wire message)",
+        "definition": "Wire shape of the paa_kinnitamine_arstResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "paa-kinnitamine-arst-response.request",
+        "path": "paa-kinnitamine-arst-response.request",
+        "short": "request",
+        "definition": "Wire element request (paa_kinnitamine_arstRequestType) of paa_kinnitamine_arstResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-kinnitamine-arst-response.request.aasta",
+        "path": "paa-kinnitamine-arst-response.request.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (integer) of paa_kinnitamine_arstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "paa-kinnitamine-arst-response.response",
+        "path": "paa-kinnitamine-arst-response.response",
+        "short": "response",
+        "definition": "Wire element response (paa_kinnitamine_arstResponseType) of paa_kinnitamine_arstResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "paa-kinnitamine-arst-response.response.teated",
+        "path": "paa-kinnitamine-arst-response.response.teated",
+        "short": "teated",
+        "definition": "Wire element teated (veadLoeteluType) of paa_kinnitamine_arstResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

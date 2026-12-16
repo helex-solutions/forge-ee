@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaKoefitsiendiLiikCs",
+  "id": "rta-koefitsiendi-liik",
+  "title": "Koef.liik",
+  "description": "Codes rtaKoefitsiendiLiikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-koefitsiendi-liik",
+  "concept": [
+    {
+      "code": "ZLKF",
+      "display": "Lepingus määratud erikoefitsient"
+    },
+    {
+      "code": "ZYLT",
+      "display": "Ületöö"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

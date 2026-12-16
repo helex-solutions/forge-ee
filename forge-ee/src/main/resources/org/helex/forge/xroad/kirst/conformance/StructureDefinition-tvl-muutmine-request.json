@@ -1,0 +1,84 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-muutmine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tvl_muutmine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-muutmine-request",
+  "version": "0.1.0",
+  "name": "TvlMuutmineRequest",
+  "title": "TvlMuutmineRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the tvl_muutmine message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-muutmine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-muutmine-request",
+        "path": "tvl-muutmine-request",
+        "short": "TvlMuutmineRequest (X-Road wire message)",
+        "definition": "Wire shape of the tvl_muutmine message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-muutmine-request.request",
+        "path": "tvl-muutmine-request.request",
+        "short": "request",
+        "definition": "Wire element request (tvl_muutmineRequestType) of tvl_muutmine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-muutmine-request.request.testimine",
+        "path": "tvl-muutmine-request.request.testimine",
+        "short": "testimine",
+        "definition": "Wire element testimine (boolean) of tvl_muutmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "tvl-muutmine-request.request.tvl",
+        "path": "tvl-muutmine-request.request.tvl",
+        "short": "tvl",
+        "definition": "Wire element tvl (tvlArstiltMuutmineType) of tvl_muutmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arstilt-muutmine"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,977 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RiikCs",
+  "id": "riik",
+  "title": "riikType (240 codes)",
+  "description": "Codes riikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/riik",
+  "concept": [
+    {
+      "code": "AD",
+      "display": "Andorra"
+    },
+    {
+      "code": "AE",
+      "display": "Utd.Arab Emir."
+    },
+    {
+      "code": "AF",
+      "display": "Afghanistan"
+    },
+    {
+      "code": "AG",
+      "display": "Antigua/Barbuda"
+    },
+    {
+      "code": "AI",
+      "display": "Anguilla"
+    },
+    {
+      "code": "AL",
+      "display": "Albania"
+    },
+    {
+      "code": "AM",
+      "display": "Armenia"
+    },
+    {
+      "code": "AN",
+      "display": "Dutch Antilles"
+    },
+    {
+      "code": "AO",
+      "display": "Angola"
+    },
+    {
+      "code": "AQ",
+      "display": "Antarctica"
+    },
+    {
+      "code": "AR",
+      "display": "Argentina"
+    },
+    {
+      "code": "AS",
+      "display": "Samoa, America"
+    },
+    {
+      "code": "AT",
+      "display": "Austria"
+    },
+    {
+      "code": "AU",
+      "display": "Australia"
+    },
+    {
+      "code": "AW",
+      "display": "Aruba"
+    },
+    {
+      "code": "AZ",
+      "display": "Azerbaijan"
+    },
+    {
+      "code": "BA",
+      "display": "Bosnia-Herz."
+    },
+    {
+      "code": "BB",
+      "display": "Barbados"
+    },
+    {
+      "code": "BD",
+      "display": "Bangladesh"
+    },
+    {
+      "code": "BE",
+      "display": "Belgium"
+    },
+    {
+      "code": "BF",
+      "display": "Burkina Faso"
+    },
+    {
+      "code": "BG",
+      "display": "Bulgaria"
+    },
+    {
+      "code": "BH",
+      "display": "Bahrain"
+    },
+    {
+      "code": "BI",
+      "display": "Burundi"
+    },
+    {
+      "code": "BJ",
+      "display": "Benin"
+    },
+    {
+      "code": "BM",
+      "display": "Bermuda"
+    },
+    {
+      "code": "BN",
+      "display": "Brunei Daruss."
+    },
+    {
+      "code": "BO",
+      "display": "Bolivia"
+    },
+    {
+      "code": "BR",
+      "display": "Brazil"
+    },
+    {
+      "code": "BS",
+      "display": "Bahamas"
+    },
+    {
+      "code": "BT",
+      "display": "Bhutan"
+    },
+    {
+      "code": "BV",
+      "display": "Bouvet Islands"
+    },
+    {
+      "code": "BW",
+      "display": "Botswana"
+    },
+    {
+      "code": "BY",
+      "display": "Belarus"
+    },
+    {
+      "code": "BZ",
+      "display": "Belize"
+    },
+    {
+      "code": "CA",
+      "display": "Canada"
+    },
+    {
+      "code": "CC",
+      "display": "Coconut Islands"
+    },
+    {
+      "code": "CD",
+      "display": "Dem. Rep. Congo"
+    },
+    {
+      "code": "CF",
+      "display": "CAR"
+    },
+    {
+      "code": "CG",
+      "display": "Rep.of Congo"
+    },
+    {
+      "code": "CH",
+      "display": "Switzerland"
+    },
+    {
+      "code": "CI",
+      "display": "Cote d'Ivoire"
+    },
+    {
+      "code": "CK",
+      "display": "Cook Islands"
+    },
+    {
+      "code": "CL",
+      "display": "Chile"
+    },
+    {
+      "code": "CM",
+      "display": "Cameroon"
+    },
+    {
+      "code": "CN",
+      "display": "China"
+    },
+    {
+      "code": "CO",
+      "display": "Colombia"
+    },
+    {
+      "code": "CR",
+      "display": "Costa Rica"
+    },
+    {
+      "code": "CS",
+      "display": "Serbia/Monten."
+    },
+    {
+      "code": "CU",
+      "display": "Cuba"
+    },
+    {
+      "code": "CV",
+      "display": "Cape Verde"
+    },
+    {
+      "code": "CX",
+      "display": "Christmas Islnd"
+    },
+    {
+      "code": "CY",
+      "display": "Cyprus"
+    },
+    {
+      "code": "CZ",
+      "display": "Czech Republic"
+    },
+    {
+      "code": "DE",
+      "display": "Germany"
+    },
+    {
+      "code": "DJ",
+      "display": "Djibouti"
+    },
+    {
+      "code": "DK",
+      "display": "Denmark"
+    },
+    {
+      "code": "DM",
+      "display": "Dominica"
+    },
+    {
+      "code": "DO",
+      "display": "Dominican Rep."
+    },
+    {
+      "code": "DZ",
+      "display": "Algeria"
+    },
+    {
+      "code": "EC",
+      "display": "Ecuador"
+    },
+    {
+      "code": "EE",
+      "display": "Eesti"
+    },
+    {
+      "code": "EG",
+      "display": "Egypt"
+    },
+    {
+      "code": "EH",
+      "display": "West Sahara"
+    },
+    {
+      "code": "ER",
+      "display": "Eritrea"
+    },
+    {
+      "code": "ES",
+      "display": "Spain"
+    },
+    {
+      "code": "ET",
+      "display": "Ethiopia"
+    },
+    {
+      "code": "FI",
+      "display": "Finland"
+    },
+    {
+      "code": "FJ",
+      "display": "Fiji"
+    },
+    {
+      "code": "FK",
+      "display": "Falkland Islnds"
+    },
+    {
+      "code": "FM",
+      "display": "Micronesia"
+    },
+    {
+      "code": "FO",
+      "display": "Faroe Islands"
+    },
+    {
+      "code": "FR",
+      "display": "France"
+    },
+    {
+      "code": "GA",
+      "display": "Gabon"
+    },
+    {
+      "code": "GB",
+      "display": "United Kingdom"
+    },
+    {
+      "code": "GD",
+      "display": "Grenada"
+    },
+    {
+      "code": "GE",
+      "display": "Georgia"
+    },
+    {
+      "code": "GF",
+      "display": "French Guayana"
+    },
+    {
+      "code": "GH",
+      "display": "Ghana"
+    },
+    {
+      "code": "GI",
+      "display": "Gibraltar"
+    },
+    {
+      "code": "GL",
+      "display": "Greenland"
+    },
+    {
+      "code": "GM",
+      "display": "Gambia"
+    },
+    {
+      "code": "GN",
+      "display": "Guinea"
+    },
+    {
+      "code": "GP",
+      "display": "Guadeloupe"
+    },
+    {
+      "code": "GQ",
+      "display": "Equatorial Guin"
+    },
+    {
+      "code": "GR",
+      "display": "Greece"
+    },
+    {
+      "code": "GS",
+      "display": "S. Sandwich Ins"
+    },
+    {
+      "code": "GT",
+      "display": "Guatemala"
+    },
+    {
+      "code": "GU",
+      "display": "Guam"
+    },
+    {
+      "code": "GW",
+      "display": "Guinea-Bissau"
+    },
+    {
+      "code": "GY",
+      "display": "Guyana"
+    },
+    {
+      "code": "HK",
+      "display": "Hong Kong"
+    },
+    {
+      "code": "HM",
+      "display": "Heard/McDon.Isl"
+    },
+    {
+      "code": "HN",
+      "display": "Honduras"
+    },
+    {
+      "code": "HR",
+      "display": "Croatia"
+    },
+    {
+      "code": "HT",
+      "display": "Haiti"
+    },
+    {
+      "code": "HU",
+      "display": "Hungary"
+    },
+    {
+      "code": "ID",
+      "display": "Indonesia"
+    },
+    {
+      "code": "IE",
+      "display": "Ireland"
+    },
+    {
+      "code": "IL",
+      "display": "Israel"
+    },
+    {
+      "code": "IN",
+      "display": "India"
+    },
+    {
+      "code": "IO",
+      "display": "Brit.Ind.Oc.Ter"
+    },
+    {
+      "code": "IQ",
+      "display": "Iraq"
+    },
+    {
+      "code": "IR",
+      "display": "Iran"
+    },
+    {
+      "code": "IS",
+      "display": "Iceland"
+    },
+    {
+      "code": "IT",
+      "display": "Italy"
+    },
+    {
+      "code": "JM",
+      "display": "Jamaica"
+    },
+    {
+      "code": "JO",
+      "display": "Jordan"
+    },
+    {
+      "code": "JP",
+      "display": "Japan"
+    },
+    {
+      "code": "KE",
+      "display": "Kenya"
+    },
+    {
+      "code": "KG",
+      "display": "Kyrgyzstan"
+    },
+    {
+      "code": "KH",
+      "display": "Cambodia"
+    },
+    {
+      "code": "KI",
+      "display": "Kiribati"
+    },
+    {
+      "code": "KM",
+      "display": "Comoros"
+    },
+    {
+      "code": "KN",
+      "display": "St Kitts and Nevis"
+    },
+    {
+      "code": "KP",
+      "display": "North Korea"
+    },
+    {
+      "code": "KR",
+      "display": "South Korea"
+    },
+    {
+      "code": "KW",
+      "display": "Kuwait"
+    },
+    {
+      "code": "KY",
+      "display": "Cayman Islands"
+    },
+    {
+      "code": "KZ",
+      "display": "Kazakhstan"
+    },
+    {
+      "code": "LA",
+      "display": "Laos"
+    },
+    {
+      "code": "LB",
+      "display": "Lebanon"
+    },
+    {
+      "code": "LC",
+      "display": "St. Lucia"
+    },
+    {
+      "code": "LI",
+      "display": "Liechtenstein"
+    },
+    {
+      "code": "LK",
+      "display": "Sri Lanka"
+    },
+    {
+      "code": "LR",
+      "display": "Liberia"
+    },
+    {
+      "code": "LS",
+      "display": "Lesotho"
+    },
+    {
+      "code": "LT",
+      "display": "Lithuania"
+    },
+    {
+      "code": "LU",
+      "display": "Luxembourg"
+    },
+    {
+      "code": "LV",
+      "display": "Latvia"
+    },
+    {
+      "code": "LY",
+      "display": "Libya"
+    },
+    {
+      "code": "MA",
+      "display": "Morocco"
+    },
+    {
+      "code": "MC",
+      "display": "Monaco"
+    },
+    {
+      "code": "MD",
+      "display": "Moldova"
+    },
+    {
+      "code": "MG",
+      "display": "Madagascar"
+    },
+    {
+      "code": "MH",
+      "display": "Marshall Islnds"
+    },
+    {
+      "code": "MK",
+      "display": "Macedonia"
+    },
+    {
+      "code": "ML",
+      "display": "Mali"
+    },
+    {
+      "code": "MM",
+      "display": "Burma"
+    },
+    {
+      "code": "MN",
+      "display": "Mongolia"
+    },
+    {
+      "code": "MO",
+      "display": "Macau"
+    },
+    {
+      "code": "MP",
+      "display": "N.Mariana Islnd"
+    },
+    {
+      "code": "MQ",
+      "display": "Martinique"
+    },
+    {
+      "code": "MR",
+      "display": "Mauretania"
+    },
+    {
+      "code": "MS",
+      "display": "Montserrat"
+    },
+    {
+      "code": "MT",
+      "display": "Malta"
+    },
+    {
+      "code": "MU",
+      "display": "Mauritius"
+    },
+    {
+      "code": "MV",
+      "display": "Maldives"
+    },
+    {
+      "code": "MW",
+      "display": "Malawi"
+    },
+    {
+      "code": "MX",
+      "display": "Mexico"
+    },
+    {
+      "code": "MY",
+      "display": "Malaysia"
+    },
+    {
+      "code": "MZ",
+      "display": "Mozambique"
+    },
+    {
+      "code": "NA",
+      "display": "Namibia"
+    },
+    {
+      "code": "NC",
+      "display": "New Caledonia"
+    },
+    {
+      "code": "NE",
+      "display": "Niger"
+    },
+    {
+      "code": "NF",
+      "display": "Norfolk Islands"
+    },
+    {
+      "code": "NG",
+      "display": "Nigeria"
+    },
+    {
+      "code": "NI",
+      "display": "Nicaragua"
+    },
+    {
+      "code": "NL",
+      "display": "Netherlands"
+    },
+    {
+      "code": "NO",
+      "display": "Norway"
+    },
+    {
+      "code": "NP",
+      "display": "Nepal"
+    },
+    {
+      "code": "NR",
+      "display": "Nauru"
+    },
+    {
+      "code": "NU",
+      "display": "Niue"
+    },
+    {
+      "code": "NZ",
+      "display": "New Zealand"
+    },
+    {
+      "code": "OM",
+      "display": "Oman"
+    },
+    {
+      "code": "PA",
+      "display": "Panama"
+    },
+    {
+      "code": "PE",
+      "display": "Peru"
+    },
+    {
+      "code": "PF",
+      "display": "Frenc.Polynesia"
+    },
+    {
+      "code": "PG",
+      "display": "Pap. New Guinea"
+    },
+    {
+      "code": "PH",
+      "display": "Philippines"
+    },
+    {
+      "code": "PK",
+      "display": "Pakistan"
+    },
+    {
+      "code": "PL",
+      "display": "Poland"
+    },
+    {
+      "code": "PM",
+      "display": "St.Pier, Miquel."
+    },
+    {
+      "code": "PN",
+      "display": "Pitcairn Islnds"
+    },
+    {
+      "code": "PR",
+      "display": "Puerto Rico"
+    },
+    {
+      "code": "PS",
+      "display": "Palestine"
+    },
+    {
+      "code": "PT",
+      "display": "Portugal"
+    },
+    {
+      "code": "PW",
+      "display": "Palau"
+    },
+    {
+      "code": "PY",
+      "display": "Paraguay"
+    },
+    {
+      "code": "QA",
+      "display": "Qatar"
+    },
+    {
+      "code": "RE",
+      "display": "Reunion"
+    },
+    {
+      "code": "RO",
+      "display": "Romania"
+    },
+    {
+      "code": "RU",
+      "display": "Russian Fed."
+    },
+    {
+      "code": "RW",
+      "display": "Rwanda"
+    },
+    {
+      "code": "SA",
+      "display": "Saudi Arabia"
+    },
+    {
+      "code": "SB",
+      "display": "Solomon Islands"
+    },
+    {
+      "code": "SC",
+      "display": "Seychelles"
+    },
+    {
+      "code": "SD",
+      "display": "Sudan"
+    },
+    {
+      "code": "SE",
+      "display": "Sweden"
+    },
+    {
+      "code": "SG",
+      "display": "Singapore"
+    },
+    {
+      "code": "SH",
+      "display": "Saint Helena"
+    },
+    {
+      "code": "SI",
+      "display": "Slovenia"
+    },
+    {
+      "code": "SJ",
+      "display": "Svalbard"
+    },
+    {
+      "code": "SK",
+      "display": "Slovakia"
+    },
+    {
+      "code": "SL",
+      "display": "Sierra Leone"
+    },
+    {
+      "code": "SM",
+      "display": "San Marino"
+    },
+    {
+      "code": "SN",
+      "display": "Senegal"
+    },
+    {
+      "code": "SO",
+      "display": "Somalia"
+    },
+    {
+      "code": "SR",
+      "display": "Suriname"
+    },
+    {
+      "code": "ST",
+      "display": "S.Tome,Principe"
+    },
+    {
+      "code": "SV",
+      "display": "El Salvador"
+    },
+    {
+      "code": "SY",
+      "display": "Syria"
+    },
+    {
+      "code": "SZ",
+      "display": "Swaziland"
+    },
+    {
+      "code": "TC",
+      "display": "Turksh Caicosin"
+    },
+    {
+      "code": "TD",
+      "display": "Chad"
+    },
+    {
+      "code": "TF",
+      "display": "French S.Territ"
+    },
+    {
+      "code": "TG",
+      "display": "Togo"
+    },
+    {
+      "code": "TH",
+      "display": "Thailand"
+    },
+    {
+      "code": "TJ",
+      "display": "Tajikistan"
+    },
+    {
+      "code": "TK",
+      "display": "Tokelau Islands"
+    },
+    {
+      "code": "TL",
+      "display": "East Timor"
+    },
+    {
+      "code": "TM",
+      "display": "Turkmenistan"
+    },
+    {
+      "code": "TN",
+      "display": "Tunisia"
+    },
+    {
+      "code": "TO",
+      "display": "Tonga"
+    },
+    {
+      "code": "TP",
+      "display": "East Timor"
+    },
+    {
+      "code": "TR",
+      "display": "Turkey"
+    },
+    {
+      "code": "TT",
+      "display": "Trinidad,Tobago"
+    },
+    {
+      "code": "TV",
+      "display": "Tuvalu"
+    },
+    {
+      "code": "TW",
+      "display": "Taiwan"
+    },
+    {
+      "code": "TZ",
+      "display": "Tanzania"
+    },
+    {
+      "code": "UA",
+      "display": "Ukraine"
+    },
+    {
+      "code": "UG",
+      "display": "Uganda"
+    },
+    {
+      "code": "UM",
+      "display": "Minor Outl.Isl."
+    },
+    {
+      "code": "US",
+      "display": "USA"
+    },
+    {
+      "code": "UY",
+      "display": "Uruguay"
+    },
+    {
+      "code": "UZ",
+      "display": "Uzbekistan"
+    },
+    {
+      "code": "VA",
+      "display": "Vatican City"
+    },
+    {
+      "code": "VC",
+      "display": "St. Vincent"
+    },
+    {
+      "code": "VE",
+      "display": "Venezuela"
+    },
+    {
+      "code": "VG",
+      "display": "Brit.Virgin Is."
+    },
+    {
+      "code": "VI",
+      "display": "Amer.Virgin Is."
+    },
+    {
+      "code": "VN",
+      "display": "Vietnam"
+    },
+    {
+      "code": "VU",
+      "display": "Vanuatu"
+    },
+    {
+      "code": "WF",
+      "display": "Wallis, Futuna"
+    },
+    {
+      "code": "WS",
+      "display": "Samoa"
+    },
+    {
+      "code": "YE",
+      "display": "Yemen"
+    },
+    {
+      "code": "YT",
+      "display": "Mayotte"
+    },
+    {
+      "code": "ZA",
+      "display": "South Africa"
+    },
+    {
+      "code": "ZM",
+      "display": "Zambia"
+    },
+    {
+      "code": "ZW",
+      "display": "Zimbabwe"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 240
+}

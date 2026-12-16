@@ -1,0 +1,169 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-patsiendi-andmed-digi",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-lifecycle"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-andmed-digi",
+  "version": "0.1.0",
+  "name": "RetsPatsiendiAndmedDigi",
+  "title": "RetsPatsiendiAndmedDigi (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type patsiendiAndmedDigiType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-andmed-digi",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-patsiendi-andmed-digi",
+        "path": "rets-patsiendi-andmed-digi",
+        "short": "RetsPatsiendiAndmedDigi (X-Road wire type)",
+        "definition": "Wire shape of the schema type patsiendiAndmedDigiType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-patsiendi-andmed-digi.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "rets-patsiendi-andmed-digi.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (eesnimiType) of patsiendiAndmedDigiType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 40
+      },
+      {
+        "id": "rets-patsiendi-andmed-digi.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "rets-patsiendi-andmed-digi.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (perenimiType) of patsiendiAndmedDigiType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 40
+      },
+      {
+        "id": "rets-patsiendi-andmed-digi.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-patsiendi-andmed-digi.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (isikukoodType) of patsiendiAndmedDigiType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-patsiendi-andmed-digi.riik",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 3
+          }
+        ],
+        "path": "rets-patsiendi-andmed-digi.riik",
+        "short": "riik",
+        "definition": "Wire element riik (riikType) of patsiendiAndmedDigiType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "meaningWhenMissing": "Absent means EST (the schema default).",
+        "maxLength": 3
+      },
+      {
+        "id": "rets-patsiendi-andmed-digi.sugu",
+        "path": "rets-patsiendi-andmed-digi.sugu",
+        "short": "sugu",
+        "definition": "Wire element sugu (suguType) of patsiendiAndmedDigiType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-sugu"
+        }
+      },
+      {
+        "id": "rets-patsiendi-andmed-digi.synniaeg",
+        "path": "rets-patsiendi-andmed-digi.synniaeg",
+        "short": "synniaeg",
+        "definition": "Wire element synniaeg (date) of patsiendiAndmedDigiType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-patsiendi-andmed-digi.esitatudELDokument",
+        "path": "rets-patsiendi-andmed-digi.esitatudELDokument",
+        "short": "esitatudELDokument",
+        "definition": "Wire element esitatudELDokument (esitatudELDokumentType) of patsiendiAndmedDigiType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-esitatud-el-dokument"
+          }
+        ]
+      }
+    ]
+  }
+}

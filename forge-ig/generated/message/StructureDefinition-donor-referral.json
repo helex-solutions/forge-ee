@@ -1,0 +1,59 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "donor-referral",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/donation/donor-referral",
+  "version": "0.1.0",
+  "name": "DonorReferral",
+  "title": "Donor referral (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A potential organ donor referred to the donation centre, or the referral cancelled, as ixe hands it to the ledger. One entry of the request message of the event organ-donation.donor-referral (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/donation/donor-referral",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "donor-referral",
+        "path": "donor-referral",
+        "short": "Donor referral (message model)",
+        "definition": "A potential organ donor referred to the donation centre, or the referral cancelled, as ixe hands it to the ledger. One entry of the request message of the event organ-donation.donor-referral (IXE.17 § The message)."
+      },
+      {
+        "id": "donor-referral.caseId",
+        "path": "donor-referral.caseId",
+        "short": "Case",
+        "definition": "The local id of the donation case.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "donor-referral.reason",
+        "path": "donor-referral.reason",
+        "short": "Reason",
+        "definition": "Why the referral is cancelled; cancel only.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

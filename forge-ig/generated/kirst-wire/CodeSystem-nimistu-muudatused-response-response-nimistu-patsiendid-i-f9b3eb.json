@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "NimistuMuudatusedResponseResponseNimistuPatsiendidIf9B3EbCs",
+  "id": "nimistu-muudatused-response-response-nimistu-patsiendid-i-f9b3eb",
+  "title": "the inline list on NimistuMuudatusedResponse.response.nimistu.patsiendid.item.suund (2 codes)",
+  "description": "Codes the inline list on NimistuMuudatusedResponse.response.nimistu.patsiendid.item.suund restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/nimistu-muudatused-response-response-nimistu-patsiendid-i-f9b3eb",
+  "concept": [
+    {
+      "code": "SISSE",
+      "display": "Patsient tuli nimistusse"
+    },
+    {
+      "code": "VALJA",
+      "display": "Patsient lahkus nimistust"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

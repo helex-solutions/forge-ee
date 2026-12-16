@@ -1,0 +1,195 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kontaktisik",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reference-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktisik",
+  "version": "0.1.0",
+  "name": "Kontaktisik",
+  "title": "Kontaktisik (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type kontaktisikType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktisik",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kontaktisik",
+        "path": "kontaktisik",
+        "short": "Kontaktisik (X-Road wire type)",
+        "definition": "Wire shape of the schema type kontaktisikType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kontaktisik.isikuandmed",
+        "path": "kontaktisik.isikuandmed",
+        "short": "isikuandmed",
+        "definition": "Wire element isikuandmed (untyped) of kontaktisikType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kontaktisik.isikuandmed.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "kontaktisik.isikuandmed.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (eeIsikukoodType) of kontaktisikType.isikuandmed. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 13,
+        "constraint": [
+          {
+            "key": "ee-isikukood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([eE]{2})?\\d{11}",
+            "expression": "$this.matches('^([eE]{2})?\\\\d{11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktisik"
+          }
+        ]
+      },
+      {
+        "id": "kontaktisik.isikuandmed.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "kontaktisik.isikuandmed.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (string) of kontaktisikType.isikuandmed. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kontaktisik.isikuandmed.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "kontaktisik.isikuandmed.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of kontaktisikType.isikuandmed. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kontaktisik.sidevahendid",
+        "path": "kontaktisik.sidevahendid",
+        "short": "sidevahendid",
+        "definition": "Wire element sidevahendid (sideVahendid2Type) of kontaktisikType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/side-vahendid-2"
+          }
+        ]
+      },
+      {
+        "id": "kontaktisik.roll",
+        "path": "kontaktisik.roll",
+        "short": "roll",
+        "definition": "Wire element roll (kontaktisikRollType) of kontaktisikType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/kontaktisik-roll"
+        }
+      },
+      {
+        "id": "kontaktisik.markus",
+        "path": "kontaktisik.markus",
+        "short": "markus",
+        "definition": "Wire element markus (untyped) of kontaktisikType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 40
+      },
+      {
+        "id": "kontaktisik.kehtibAlatesKp",
+        "path": "kontaktisik.kehtibAlatesKp",
+        "short": "kehtibAlatesKp",
+        "definition": "Wire element kehtibAlatesKp (date) of kontaktisikType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kontaktisik.kehtibKuniKp",
+        "path": "kontaktisik.kehtibKuniKp",
+        "short": "kehtibKuniKp",
+        "definition": "Wire element kehtibKuniKp (date) of kontaktisikType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

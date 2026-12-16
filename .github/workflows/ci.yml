@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      priority:
+        description: 'Critical build: jump the self-hosted queue via a reserved priority runner and preempt lower-priority runs'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Spotless + build + test
+    # Runner: GitHub-hosted whenever the repository is public; the self-hosted pool only while it is
+    # private. A workflow file cannot protect a runner by itself — a pull request from a fork runs
+    # the fork's copy of this file and can name any label — so the self-hosted runner group must not
+    # allow public repositories (Settings → Actions → Runner groups), and outside contributors'
+    # runs need approval (Settings → Actions → General).
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || (inputs.priority && fromJSON('["self-hosted", "Linux", "priority"]') || fromJSON('["self-hosted", "Linux"]')) }}
+    # Everything Forge builds against is on Maven Central, so the job needs no package token and a
+    # pull request from a fork builds like any other.
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK + Gradle
+        uses: ./.github/actions/forge-build-setup
+
+      - name: Spotless check
+        run: ./gradlew spotlessCheck --no-daemon --warning-mode=none
+
+      - name: Build + test
+        run: ./gradlew build --no-daemon --warning-mode=none
+        env:
+          # The country-neutral Forge modules come from GitHub Packages (build.gradle.kts).
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Reads org.helex.forge:* (published from helex-solutions/forge): read:packages only.
+          ORG_REPO_TOKEN: ${{ secrets.PR_PACKAGES_TOKEN }}
+
+      - name: Upload test reports
+        if: failure()
+        # Diagnostics for an already-failing job: an artifact storage-quota blip
+        # ("Artifact storage quota has been hit" — the quota is org-wide, so this
+        # repo can hit it through no fault of its own) must not mask the real
+        # test failure behind an upload error.
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: '**/build/reports/tests/'
+          retention-days: 7
+
+  naming:
+    # Runner as in `test` above.
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || fromJSON('["self-hosted", "Linux"]') }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The term lists live in repository secrets, not in the repository (scripts/check-naming.sh).
+      # A fork's pull request gets no secrets, so the gate skips there; on main a missing list fails.
+      - name: Naming gate (files)
+        env:
+          FORGE_NAMING_PRODUCTS: ${{ secrets.FORGE_NAMING_PRODUCTS }}
+          FORGE_NAMING_ORGANISATIONS: ${{ secrets.FORGE_NAMING_ORGANISATIONS }}
+          REQUIRE: ${{ github.event_name == 'push' && '--require' || '' }}
+        run: ./scripts/check-naming.sh $REQUIRE
+      - name: Naming gate (pull request title, body and commit messages)
+        if: github.event_name == 'pull_request'
+        env:
+          FORGE_NAMING_PRODUCTS: ${{ secrets.FORGE_NAMING_PRODUCTS }}
+          FORGE_NAMING_ORGANISATIONS: ${{ secrets.FORGE_NAMING_ORGANISATIONS }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          BASE=$(git merge-base "origin/$BASE_REF" HEAD)
+          {
+            printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY"
+            git log --format='%B' "$BASE..HEAD^2" 2>/dev/null || git log --format='%B' "$BASE..HEAD"
+          } | ./scripts/check-naming.sh --stdin

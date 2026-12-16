@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "RetsElDokumendiLiikVs",
+  "id": "rets-el-dokumendi-liik",
+  "title": "EL dokumendi liik",
+  "description": "Every code of ElDokumendiLiikType.",
+  "url": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-el-dokumendi-liik",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-el-dokumendi-liik"
+      }
+    ]
+  }
+}

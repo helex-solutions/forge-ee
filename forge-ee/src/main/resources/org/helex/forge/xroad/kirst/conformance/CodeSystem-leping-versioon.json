@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "LepingVersioonCs",
+  "id": "leping-versioon",
+  "title": "Lepingu versioon",
+  "description": "Codes lepingVersioonType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/leping-versioon",
+  "concept": [
+    {
+      "code": "L01",
+      "display": "Allkirjastatud leping"
+    },
+    {
+      "code": "L04",
+      "display": "Pakkumus"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

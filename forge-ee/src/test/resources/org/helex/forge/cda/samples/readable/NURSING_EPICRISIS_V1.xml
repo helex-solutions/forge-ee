@@ -1,0 +1,2728 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--<?xml-stylesheet type="text/xsl" href="../Schema/XSL/oendusepikriis.xsl"?>-->
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.0/XSL/oendusepikriis.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns:epsos="urn:epsos-org:ep:medication" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Mall: Tehniline dokumendi tüüp  [1] -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Mall: Standardi versiooni number [1]: Kodu- ja iseseisva statsionaarse õenduse epikriis, versioon nr 1-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.312.1"/>
+	<!-- Mall: Dokumendi number [1]-->
+	<!-- OID ja dokumendi number peavad moodustama unikaalse kombinatsiooni üle kõikide DL dokumentide-->
+	<id root="DokumendiNumbriOID" extension="DokumendiNumber"/>
+	<!-- Mall: Dokumendi tüüp: õendusepikriis [1]-->
+	<code code="94" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.9" codeSystemName="Dokumendi tüüp" displayName="Kodu- ja iseseisva statsionaarse õenduse epikriis"/>
+	<!-- Mall: Pealkiri [1]-->
+	<title>Kodu- ja iseseisva statsionaarse õenduse epikriis</title>
+	<!--Mall: Dokumendi staatus [1] : active - kinnitamata ; completed - kinnitatud, õendusepikriisil kohustuslik-->
+	<ext:statusCode ext:code="active"/>
+	<!-- Mall: Koostamise aeg [1]-->
+	<effectiveTime value="20180710124015"/>
+	<!--Mall: Konfidentsiaalsus [1]-->
+	<!-- konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<!--konfidentsiaalsuse tunnus arstile-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!-- Mall: Keel  [1]-->
+	<languageCode code="EST"/>
+	<!--Mall: Haigusjuhtumi number [1] - õendusloo number-->
+	<!-- Õendusloo OID ja number peavad moodustama unikaalse kombinatsiooni üle kõikide DL õenduslugude-->
+	<setId root="OenduslooNumbriOID" extension="OenduslooNumber"/>
+	<!--Mall: Versiooni number [1]-->
+	<versionNumber value="1"/>
+	<!--Mall: Patsient_oendusepikriis [1]-->
+	<recordTarget typeCode="RCT">
+		<!-- isiku roll dokumendis (tehniline).  "PAT" - patsient -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi kood ja OID  [1]-->
+			<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga. Näites on kasutatud Eesti isikukoodi OID-i-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!--tegelik elukoht  [0..1]-->
+			<addr use="PHYS">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<!--maakond-->
+				<county>Harju maakond</county>
+				<!--vald/linn-->
+				<city>Tallinn</city>
+				<!-- streetAddressLine kasutatakse mitte-struktureeritud aadressi korral-->
+				<!--<streetAddressLine>Eesti, Harju maakond, Tallinn, Toompuiestee 30-25, 50706</streetAddressLine>-->
+				<!--Tänav-->
+				<streetName>Toompuiestee</streetName>
+				<!--maja nr-->
+				<houseNumber>30</houseNumber>
+				<!--korter-->
+				<additionalLocator>25</additionalLocator>
+				<!-- EHAK klassifikaatori kood-->
+				<unitID>0614</unitID>
+				<!--postiindeks-->
+				<postalCode>10149</postalCode>
+			</addr>
+			<!--koduõendusteenuse osutamise koht [0..1] - Täidetakse kodusõendusteenuse osutamise puhul juhul, kui teenuse osutamise koht erineb tegelikust elukohast. Märgitakse aadress tänava ja asula täpsusega.-->
+			<addr use="H">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<!--maakond-->
+				<county>Harju maakond</county>
+				<!--vald/linn-->
+				<city>Tallinn</city>
+				<!--Tänav-->
+				<streetName>E.Vilde tee</streetName>
+			</addr>
+			<!--kontaktandmed [0..*]-->
+			<telecom value="tel:+37250000005"/>
+			<telecom value="mailto:patsient.test@example.org"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- ees- ja perekonnanimi  [0..1]-->
+				<name>
+					<given>Ly</given>
+					<family>Cuusk</family>
+				</name>
+				<!-- sugu  [1]-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg  [0..1]-->
+				<birthTime value="19890505"/>
+				<!--Mall: Muud osalejad [0..*]-->
+				<!--Muu osaleja haigusjuhtumis (eestkostja / lapsevanem) -->
+				<guardian classCode="GUARD">
+					<!-- muu osaleja kood ja OID [1]-->
+					<!-- OID sõltub, kas tegu on Eesti isikukoodi omava isiku või välisriigi isikuga. Näites on kasutatud Eesti isikukoodi OIDi-->
+					<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+					<!-- osaluse tüüp [1]-->
+					<code code="PARENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.7.1" codeSystemName="Osaluse tüüp" displayName="Lapsevanem"/>
+					<!-- muu osaleja ees-ja parekonnanimi [1]-->
+					<guardianPerson>
+						<name>
+							<!--eesnimi-->
+							<given>Kati</given>
+							<!--perekonnanimi-->
+							<family>Cuusk</family>
+						</name>
+					</guardianPerson>
+					<!-- kontaktisiku nimi lõpp-->
+				</guardian>
+				<!--suhtluskeel [1] : Kood loendist "Keelte klassifikaator" 1.3.6.1.4.1.28284.6.2.3.4 -->
+				<languageCommunication>
+					<languageCode code="EST"/>
+				</languageCommunication>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- Mall: Tervishoiutöötaja_autor [1]-->
+	<author typeCode="AUT">
+		<!-- seotud objekti loomise kuupäev ja kellaaeg (dokumendi koostamise aeg) [1]-->
+		<time value="20180710124015"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- tervishoiutöötaja (arsti) kood  [1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="N12345"/>
+			<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+			<!--Mall: Eriala [0..1]-->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!-- eriala kood ja nimetus-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="N500" assigningAuthorityName="õde"/>
+			</ext:asLicencedEntity>
+			<!-- laienduse lõpp-->
+			<!-- tervishoiutöötaja tüüp (tehniline)  [1]-->
+			<code code="NURSE" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="õde"/>
+			<!-- tervishoiutöötaja kontaktandmed  [0..*] -->
+			<telecom value="tel:+372500009"/>
+			<telecom value="mailto:ode.test@example.org"/>
+			<!-- ees-ja perekonnanimi  [1]-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Mari</given>
+					<!-- perekonnanimi-->
+					<family>Mänd</family>
+				</name>
+			</assignedPerson>
+			<!-- MALL: Tervishoiuasutus_autor [1]-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--asutuse kood. OID näitab, et asutus on THA-s registreeritud  [1] -->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- asutuse nimi  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<!-- asutuse kontaktandmed  [0..*] -->
+				<telecom value="tel:+3725000001"/>
+				<telecom value="mailto:info.haigla@example.org"/>
+				<!-- asutuse aadress või konkreetse korpuse (praksise) tegevuskoha aadress  [1]-->
+				<addr use="PHYS">
+					<!-- riigi kood -->
+					<country>EST</country>
+					<!-- maakond-->
+					<county>Harju maakond</county>
+					<!-- linn/vald-->
+					<city>Tallinn</city>
+					<!-- kasutatakse struktureerimata aadressi korral-->
+					<!--<streetAddressLine>Eesti, Harju maakond, J.Sütiste 19, 50700</streetAddressLine>-->
+					<!-- tänav/küla-->
+					<streetName>J.Sütiste</streetName>
+					<!--maja nr-->
+					<houseNumber>19</houseNumber>
+					<!--EHAKi kood-->
+					<unitID>0784</unitID>
+					<!-- postiindeks-->
+					<postalCode>13419</postalCode>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- Mall: Vastutaja [1]-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse (TTO) registrikood  [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- vastutaja asutuse nimetus  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<!-- asutuse kontaktandmed algus  [0..1] -->
+				<telecom value="tel:+3725000010"/>
+				<!-- asutuse juriidiline aadress  [1] -->
+				<addr use="PHYS">
+					<!--3-kohaline riigi tähtkood Riikide klassifikaatorist-->
+					<country>EST</country>
+					<!--maakonna nimi-->
+					<county>Harjumaa</county>
+					<!--omavalitsus (vald või omavalitsuslik linn)-->
+					<city>Tallinn</city>
+					<!--asula (küla, alevik, alev, vallasisene linn) ja linnaosa-->
+					<precinct>Mustamäe linnaosa</precinct>
+					<!--liikluspind-->
+					<streetName>Sütiste tee</streetName>
+					<!--<streetNameBase></streetNameBase>  - maaüksuse nimi (võib olla kohanimi)-->
+					<!--aadressi number-->
+					<houseNumber>19</houseNumber>
+					<!--<additionalLocator></additionalLocator> - korteri, kabineti number-->
+					<!--EHAKi kood-->
+					<unitID>0784</unitID>
+					<!--postiindeks-->
+					<postalCode>13419</postalCode>
+					<!-- <streetAddressLine></streetAddressLine> - Aadressi osa, mida ei ole võimalik struktureeritult edastada-->
+				</addr>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!--Mall: Kontaktisik [1..*]-->
+	<participant typeCode="NOT">
+		<associatedEntity classCode="PRS">
+			<!-- kontaktisiku isikukood ja OID  [0..1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="39107077773"/>
+			<!-- kontaktisiku liik (seos patsiendiga)  [1]-->
+			<code code="11" codeSystem="1.3.6.1.4.1.28284.6.2.3.5.2" codeSystemName="Patsiendi kontaktisikud" displayName="muu sugulane"/>
+			<!-- kontaktid  [1..*]-->
+			<telecom value="tel:+37250000004"/>
+			<!-- kontaktisiku ees-ja perekonnanimi [1]-->
+			<associatedPerson>
+				<name>
+					<family>Cuusk</family>
+					<given>Janec</given>
+				</name>
+			</associatedPerson>
+		</associatedEntity>
+	</participant>
+	<!-- Mall: Seotud dokument [0..1]
+		  RPLC - asendatakse dokument uue versiooniga
+		  <relatedDocument typeCode="RPLC">
+			  <parentDocument>
+				  dokumendi number ja OID [1]
+				  <id root="DokumendiNumbriOID" extension="113"/>
+				  versiooni number [1]
+				  <versionNumber value="1"/>
+			  </parentDocument>
+		  </relatedDocument>
+-->
+	<!--Mall: Saatekirja number [0..1]-->
+	<inFulfillmentOf typeCode="FLFS">
+		<order classCode="ACT" moodCode="RQO">
+			<!-- saatekirja number [1]-->
+			<id root="SaatekirjaNumbriOID" extension="SaatekirjaNumber"/>
+			<!-- dokumendi tüüp [1]-->
+			<code code="63.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.9" codeSystemName="Dokumendindi tüüp" displayName="Saatekiri õendusabiteenusele"/>
+		</order>
+	</inFulfillmentOf>
+	<!--Mall: Koondhaigusjuht [1]-->
+	<componentOf>
+		<encompassingEncounter>
+			<!-- haigusjuhtumi number ja OID [1] -->
+			<!-- Õendusloo OID ja õendusloo number peavad moodustama unikaalse kombinatsiooni üle kõikide DL haigusjuhtude-->
+			<id root="OenduslooNumbriOID" extension="OenduslooNumber"/>
+			<!-- haigusjuhtumi liik [1] : Määratakse, kas tegemist on iseseisva statsionaarse õendusabiteenuse või koduõendusteenusega : HH - koduõendus, ISNC - iseseisev statsionaarne õendusabi-->
+			<code code="HH" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.3" codeSystemName="Haigusjuhu tüüp" displayName="Koduõendus"/>
+			<!-- haigusjuhtumi algus- ja lõppaeg [1] : Õendusabi osutamise alguse ja lõpu aeg kellaaja täpsuses aaaakkpphhmmss -->
+			<effectiveTime>
+				<!-- haigusjuhtumi alguskuupäev ja kellaaeg-->
+				<low value="20180611123500"/>
+				<!-- haigusjuhtumi lõppkuupäev ja kellaaeg. Kui edastatakse kinnitamata Kodu- ja iseseisva statsionaarse õenduse epikriis, siis lõppkuupäev ja kellaaeg võib puududa.-->
+				<high value="20180710124000"/>
+			</effectiveTime>
+		</encompassingEncounter>
+	</componentOf>
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!-- MALL: Anamnees [0..1] : märgitakse teadaolevad allergiad-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) "ANAM" [1]-->
+					<code code="ANAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Anamnees, diagnoosi põhjendus ja haiguse kulg"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Anamnees, diagnoosi põhjendus ja haiguse kulg</title>
+					<!-- anamnees [0..1]-->
+					<text>
+						<list ID="ANMALIST">
+							<!--Teadaolevad allergiad [0..1] -->
+							<item ID="ALL">
+								<caption>Teadaolevad allergiad</caption>
+								<content>Äge reaktsioon joodile</content>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Ravimiskeemi sektsioon [0..1]-->
+					<component>
+						<section classCode="DOCSECT" moodCode="EVN">
+							<!-- mis tüüpi sektsiooniga on tegu. DRUGSCH -->
+							<code code="DRUGSCH" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Raviskeem"/>
+							<!-- sektsiooni pealkiri -->
+							<title>Raviskeem</title>
+							<!--sektsiooni sisu inimloetaval kujul [1]-->
+							<text>
+								<paragraph>
+									<content>
+							Ravimi info allikas: Retsept
+							
+							ATC: S01ED83 timolool + brinsolamiid
+							Ravimpreparaat: AZARGA
+							Selgitus: Selgituse tekst
+							Ravimvorm: silmatilgad, suspensioon
+							Ravikuuri tüüp: Fikseeritud 
+							Ravikuuri pikkus: 7 päeva
+							Toimeained:
+								timolool 5 mg/1 ml + brinsolamiid 10 mg/1 ml
+							Annustamine:
+								Ühekordne annus: 3 tilka
+								Manustamiskordade arv :1 x päevas
+								Hommik: jah
+								Manustamisviis: okulaarne
+							 	Ravimi manustamise aeg: 10.07.2018
+							 	</content>
+								</paragraph>
+								<paragraph>
+									<content>
+							Ravimi info allikas: Retsept
+									
+							 ATC: C01BD01 amiodaroon
+							Ravimpreparaat: AMIOKORDIN
+							Selgitus: Selgituse tekst
+							Ravimvorm: tablett
+							Ravikuuri tüüp: pidev 
+
+							Toimeained:
+								amiodaroon 200 mg
+							Annustamine:
+								Perioodi pikkus: 5 päeva
+								Ühekordne annus: 1 tablett
+								Manustamiskordade arv :1 x päevas
+								Hommik: jah
+								
+								Perioodi pikkus: 2 päeva
+								Ühekordne annus: 0 tablett
+								Manustamiskordade arv :0 x päevas
+
+								Selgitus: Nädalavahetusel ravimit ei võeta
+								Manustamisviis: suukaudne
+							 	Ravimi manustamise aeg: 11.06.2018 - 10.07.2018
+							 	
+									</content>
+								</paragraph>
+								<paragraph>
+									<content>
+							Ravimi andmete tüüp: Tervishoiutöötaja poolt patsiendile väljastatud
+							ATC: B01AB05 naatriumenoksapariin
+							Ravimpreparaat: CLEXANE
+							Selgitus: Selgituse tekst
+							Ravimvorm: süstelahus süstlis
+							Ravikuuri tüüp: Fikseeritud 
+							Ravikuuri pikkus: 1 päev
+							Toimeained:
+								naatriumenoksapariin 8000 RÜ / 0.8 ML
+							Annustamine:
+								Ühekordne annus: 8000 RÜ
+								Manustamiskordade arv :1 x päevas
+								Hommik: jah
+								Lõuna: ei
+								Õhtu: ei
+								Öö: ei
+								Periood: 10 päeva
+								Selgitus: koostaja poolt sisestatud täiendavad selgitused
+								Manustamisviis: nahaaluselt
+							 	Ravimi manustamise aeg: 15.03.2016
+							</content>
+								</paragraph>
+								<paragraph>
+									<content>
+							Ravimi andmete tüüp: Ütluspõhised ravimid 
+							Ravimpreparaat: FASTUM
+							Ravimvorm: geel
+							</content>
+								</paragraph>
+							</text>
+							<!--Mall: Ravimiskeem [1..*]-->
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi info allikas (tehniline) [1] "PRE" retsept või "ASK" ütluspõhine ravim või "CURE" Tervishoiutöötaja poolt väljastatud ravim , "NEED" - manustamist vajav ravim, "ADM" - manustatud ravimid -->
+									<code code="ADM" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.4" codeSystemName="Ravimi andmete tüüp" displayName="Manustatud ravimid"/>
+									<!--selgitus [0..1]-->
+									<text>selgituse tekst</text>
+									<!--manustamise aeg või ajavahemik [0..1] - kui on teada täpne kuupäev või kuupäevade vahemik-->
+									<effectiveTime value="20180710"/>
+									<!--manustamisviis [0..1]-->
+									<routeCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="muu">
+										<originalText>okulaarne</originalText>
+									</routeCode>
+									<!-- ravimvorm  [0..1]-->
+									<administrationUnitCode code="1193" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.18" codeSystemName="Ravimvormid" displayName="silmatilgad, suspensioon"/>
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<!--ATC kood ja nimetus [0..1] Täidetud peab olema kas ATC kood ja nimetus või ravimpreparaadi nimetus-->
+												<code code="S01ED83" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC kood" displayName="timolol + brinsolamiid"/>
+												<!--Mall: toimeaine [0..*]-->
+												<epsos:ingredient classCode="ACTI">
+													<epsos:quantity>
+														<!--toimeaine sisaldus [1], ühik: ER_Ühikud_mahu-_ja_massiühikud-->
+														<epsos:numerator unit="MG" value="5" xsi:type="epsos:PQ"/>
+														<!--toimeaine mahu sisaldus [1], ühik: ER_Ühikud_mahu-_ja_massiühikud. Kui puudub antud toimeaine korral, siis unit = "1", value = "1"-->
+														<epsos:denominator unit="1" value="1" xsi:type="epsos:PQ"/>
+													</epsos:quantity>
+													<!--toimeaine kood [1]-->
+													<epsos:ingredient classCode="MMAT" determinerCode="KIND">
+														<epsos:code code="10533" codeSystem="1.3.6.1.4.1.28284.6.2.4.46" codeSystemName="Toimeaine kood" displayName="timolool"/>
+													</epsos:ingredient>
+												</epsos:ingredient>
+												<epsos:ingredient classCode="ACTI">
+													<epsos:quantity>
+														<!--toimeaine sisaldus [1], ühik: ER_Ühikud_mahu-_ja_massiühikud-->
+														<epsos:numerator unit="MG" value="10" xsi:type="epsos:PQ"/>
+														<!--toimeaine mahu sisaldus [1], ühik: ER_Ühikud_mahu-_ja_massiühikud. Kui puudub antud toimeaine korral, siis unit = "1", value = "1"-->
+														<epsos:denominator unit="ML" value="1" xsi:type="epsos:PQ"/>
+													</epsos:quantity>
+													<!--toimeaine kood [1]-->
+													<epsos:ingredient classCode="MMAT" determinerCode="KIND">
+														<epsos:code code="10905" codeSystem="1.3.6.1.4.1.28284.6.2.4.46" codeSystemName="Toimeaine kood" displayName="brinsolamiid"/>
+													</epsos:ingredient>
+												</epsos:ingredient>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<!--kui ATC kood ja nimetus ning toimeained puuduvad, siis edastatakse tühi element
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND" nullFlavor="NI"/>
+										</manufacturedProduct>
+									</consumable>-->
+									<!--Mall: Ravimpreparaadi nimetus [0..1]. Täidetud peab olema kas ATC kood kood ja nimetus või ravimpreparaadi nimetus-->
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<!--ravimpreparaadi nimetus [1]-->
+														<name>AZARGA</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+									<!--Mall: Ravikuuri tüüp ja pikkus [0..1] -->
+									<entryRelationship typeCode="COMP">
+										<encounter classCode="SBADM" moodCode="RQO">
+											<!--ravikuuri tüüp [1]-->
+											<code code="F" codeSystem="1.3.6.1.4.1.28284.6.2.1.280.2" codeSystemName="ER_Ravikuuritüüp" displayName="Fikseeritud"/>
+											<!--kogu ravikuuri pikkus [0..1] päevades, ühik alati "d" (UCUM) -->
+											<effectiveTime xsi:type="IVL_TS">
+												<width value="7" unit="d"/>
+											</effectiveTime>
+											<!--Mall: Ravimiskeemi annustamine [1..*] -->
+											<entryRelationship typeCode="COMP">
+												<substanceAdministration classCode="SBADM" moodCode="EVN">
+													<!--periood [0..1] päevades
+											<effectiveTime xsi:type="PIVL_TS">
+												<period value="7" unit="d"/>
+											</effectiveTime>-->
+													<!-- ühekordne annus [1], ühik : ER_Ühikud_annustamine-->
+													<doseQuantity value="3" unit="TI"/>
+													<!-- manustamiskordade arv [0..1], ühik: ER_Ühikud_aja-->
+													<rateQuantity value="1" unit="PV"/>
+													<!--consumable/manufacturedProducut/manufacturedMaterial : HL7 kohustuslik element [1]-->
+													<consumable>
+														<manufacturedProduct>
+															<manufacturedMaterial nullFlavor="NA"/>
+														</manufacturedProduct>
+													</consumable>
+													<!--Mall: Ravimi manustamine hommikul, lõunal, õhtul, öösel [0..4]-->
+													<!--hommik : JAH-->
+													<entryRelationship typeCode="SUBJ">
+														<!-- manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"-->
+														<act classCode="PCPR" moodCode="EVN" negationInd="false">
+															<!--ravimi kasutamise aja mõiste [1]-->
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<!--73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö-->
+																<qualifier>
+																	<value code="73775008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hommik"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+													<!--lõuna : EI
+											<entryRelationship typeCode="SUBJ">
+												manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"
+												<act classCode="PCPR" moodCode="EVN" negationInd="true">
+													ravimi kasutamise aja mõiste [1]
+													<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+														73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö
+														<qualifier>
+															<value code="71997007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lõuna"/>
+														</qualifier>
+													</code>
+												</act>
+											</entryRelationship>-->
+													<!--õhtu: EI
+											<entryRelationship typeCode="SUBJ">
+												manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"
+												<act classCode="PCPR" moodCode="EVN" negationInd="true">
+													ravimi kasutamise aja mõiste
+													<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+														73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö
+														<qualifier>
+															<value code="3157002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Õhtu"/>
+														</qualifier>
+													</code>
+												</act>
+											</entryRelationship>-->
+													<!--öö : EI
+											<entryRelationship typeCode="SUBJ">
+												manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"
+												<act classCode="PCPR" moodCode="EVN" negationInd="true">
+													ravimi kasutamise aja mõiste[1]
+													<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+														73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö
+														<qualifier>
+															<value code="2546009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Öö"/>
+														</qualifier>
+													</code>
+												</act>
+											</entryRelationship>-->
+												</substanceAdministration>
+											</entryRelationship>
+										</encounter>
+									</entryRelationship>
+								</substanceAdministration>
+							</entry>
+							<!--Mall: Ravimiskeem [1..*]-->
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi info allikas (tehniline) [1] "PRE" retsept või "ASK" ütluspõhine ravim või "CURE" Tervishoiutöötaja poolt väljastatud ravim , "NEED" - manustamist vajav ravim, "ADM" - manustatud ravimid -->
+									<code code="ADM" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.4" codeSystemName="Ravimi andmete tüüp" displayName="Manustatud ravimid"/>
+									<!--selgitus [0..1]-->
+									<text>Nädalavahetustel ravimit ei võta</text>
+									<!--manustamise aeg või ajavahemik [0..1] - kui on teada täpne kuupäev või kuupäevade vahemik-->
+									<effectiveTime xsi:type="IVL_TS">
+										<low value="20180611"/>
+										<high value="20180710"/>
+									</effectiveTime>
+									<!--manustamisviis [0..1]-->
+									<routeCode code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="suukaudu">
+										<!--muu korral vabatekstiväli   <originalText>muu manustamisviisi kirjeldus</originalText>-->
+									</routeCode>
+									<!-- ravimvorm  [0..1]-->
+									<administrationUnitCode code="738" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.18" codeSystemName="Ravimvormid" displayName="tablett"/>
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<!--ATC kood ja nimetus [0..1] Täidetud peab olema kas ATC kood kood ja nimetus või ravimpreparaadi nimetus-->
+												<code code="C01BD01" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC kood" displayName="amiodaroon"/>
+												<!--Mall: toimeaine [0..*]-->
+												<epsos:ingredient classCode="ACTI">
+													<epsos:quantity>
+														<!--toimeaine sisaldus [1], ühik: ER_Ühikud_mahu-_ja_massiühikud-->
+														<epsos:numerator unit="MG" value="200" xsi:type="epsos:PQ"/>
+														<!--toimeaine mahu sisaldus [1], ühik: ER_Ühikud_mahu-_ja_massiühikud. Kui puudub antud toimeaine korral, siis unit = "1", value = "1"-->
+														<epsos:denominator unit="1" value="1" xsi:type="epsos:PQ"/>
+													</epsos:quantity>
+													<!--toimeaine kood [1]-->
+													<epsos:ingredient classCode="MMAT" determinerCode="KIND">
+														<epsos:code code="11381" codeSystem="1.3.6.1.4.1.28284.6.2.4.46" codeSystemName="Toimeaine kood" displayName="amiodaroon"/>
+													</epsos:ingredient>
+												</epsos:ingredient>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<!--kui ATC kood ja nimetus ning toimeained puuduvad, siis edastatakse tühi element
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND" nullFlavor="NI"/>
+										</manufacturedProduct>
+									</consumable>-->
+									<!--Mall: Ravimpreparaadi nimetus [0..1]. Täidetud peab olema kas ATC kood kood ja nimetus või ravimpreparaadi nimetus-->
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<!--ravimpreparaadi nimetus [1]-->
+														<name>AMIOKORDIN</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+									<!--Mall: Ravikuuri tüüp ja pikkus [0..1]-->
+									<entryRelationship typeCode="SUBJ">
+										<encounter classCode="SBADM" moodCode="RQO">
+											<!--ravikuuri tüüp [1]-->
+											<code code="P" codeSystem="1.3.6.1.4.1.28284.6.2.1.280.2" codeSystemName="ER_Ravikuuritüüp" displayName="Pidev"/>
+											<!--kogu ravikuuri pikkus [0..1] päevades, ühik alati "d" (UCUM) 
+											<effectiveTime xsi:type="IVL_TS">
+												<width value="7" unit="d"/>
+											</effectiveTime>-->
+											<!--Mall: Ravimiskeemi annustamine [1..*] -->
+											<entryRelationship typeCode="COMP">
+												<substanceAdministration classCode="SBADM" moodCode="EVN">
+													<!--periood [0..1] päevades-->
+													<effectiveTime xsi:type="PIVL_TS">
+														<period value="5" unit="d"/>
+													</effectiveTime>
+													<!-- ühekordne annus [1], ühik : ER_Ühikud_annustamine-->
+													<doseQuantity value="1" unit="TA"/>
+													<!-- manustamiskordade arv [0..1], ühik: ER_Ühikud_aja-->
+													<rateQuantity value="1" unit="PV"/>
+													<!--consumable/manufacturedProducut/manufacturedMaterial : HL7 kohustuslik element [1]-->
+													<consumable>
+														<manufacturedProduct>
+															<manufacturedMaterial nullFlavor="NA"/>
+														</manufacturedProduct>
+													</consumable>
+													<!--Mall: Ravimi manustamine hommikul, lõunal, õhtul, öösel [0..4]-->
+													<!--hommik : JAH-->
+													<entryRelationship typeCode="SUBJ">
+														<!-- manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"-->
+														<act classCode="PCPR" moodCode="EVN" negationInd="false">
+															<!--ravimi kasutamise aja mõiste [1]-->
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<!--73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö-->
+																<qualifier>
+																	<value code="73775008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hommik"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+													<!--lõuna : EI
+											<entryRelationship typeCode="SUBJ">
+												manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"
+												<act classCode="PCPR" moodCode="EVN" negationInd="true">
+													ravimi kasutamise aja mõiste [1]
+													<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+														73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö
+														<qualifier>
+															<value code="71997007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lõuna"/>
+														</qualifier>
+													</code>
+												</act>
+											</entryRelationship>-->
+													<!--õhtu: EI
+											<entryRelationship typeCode="SUBJ">
+												manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"
+												<act classCode="PCPR" moodCode="EVN" negationInd="true">
+													ravimi kasutamise aja mõiste
+													<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+														73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö
+														<qualifier>
+															<value code="3157002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Õhtu"/>
+														</qualifier>
+													</code>
+												</act>
+											</entryRelationship>-->
+													<!--öö : EI
+											<entryRelationship typeCode="SUBJ">
+												manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"
+												<act classCode="PCPR" moodCode="EVN" negationInd="true">
+													ravimi kasutamise aja mõiste[1]
+													<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+														73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö
+														<qualifier>
+															<value code="2546009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Öö"/>
+														</qualifier>
+													</code>
+												</act>
+											</entryRelationship>-->
+												</substanceAdministration>
+											</entryRelationship>
+											<!--Mall: Ravimiskeemi annustamine [1..*] -->
+											<entryRelationship typeCode="COMP">
+												<substanceAdministration classCode="SBADM" moodCode="EVN">
+													<!--periood [0..1] päevades-->
+													<effectiveTime xsi:type="PIVL_TS">
+														<period value="2" unit="d"/>
+													</effectiveTime>
+													<!-- ühekordne annus [1], ühik : ER_Ühikud_annustamine-->
+													<doseQuantity value="0" unit="TA"/>
+													<!-- manustamiskordade arv [0..1], ühik: ER_Ühikud_aja-->
+													<rateQuantity value="0" unit="PV"/>
+													<!--consumable/manufacturedProducut/manufacturedMaterial : HL7 kohustuslik element [1]-->
+													<consumable>
+														<manufacturedProduct>
+															<manufacturedMaterial nullFlavor="NA"/>
+														</manufacturedProduct>
+													</consumable>
+													<!--Mall: Ravimi manustamine hommikul, lõunal, õhtul, öösel [0..4]-->
+													<!--hommik : EI
+											<entryRelationship typeCode="SUBJ">
+												manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"
+												<act classCode="PCPR" moodCode="EVN" negationInd="true">
+													ravimi kasutamise aja mõiste [1]
+													<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+														73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö
+														<qualifier>
+															<value code="73775008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hommik"/>
+														</qualifier>
+													</code>
+												</act>
+											</entryRelationship>-->
+													<!--lõuna : EI
+											<entryRelationship typeCode="SUBJ">
+												manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"
+												<act classCode="PCPR" moodCode="EVN" negationInd="true">
+													ravimi kasutamise aja mõiste [1]
+													<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+														73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö
+														<qualifier>
+															<value code="71997007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lõuna"/>
+														</qualifier>
+													</code>
+												</act>
+											</entryRelationship>-->
+													<!--õhtu: EI
+											<entryRelationship typeCode="SUBJ">
+												manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"
+												<act classCode="PCPR" moodCode="EVN" negationInd="true">
+													ravimi kasutamise aja mõiste
+													<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+														73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö
+														<qualifier>
+															<value code="3157002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Õhtu"/>
+														</qualifier>
+													</code>
+												</act>
+											</entryRelationship>-->
+													<!--öö : EI
+											<entryRelationship typeCode="SUBJ">
+												manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"
+												<act classCode="PCPR" moodCode="EVN" negationInd="true">
+													ravimi kasutamise aja mõiste[1]
+													<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+														73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö
+														<qualifier>
+															<value code="2546009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Öö"/>
+														</qualifier>
+													</code>
+												</act>
+											</entryRelationship>-->
+												</substanceAdministration>
+											</entryRelationship>
+										</encounter>
+									</entryRelationship>
+								</substanceAdministration>
+							</entry>
+							<!--Mall: Ravimiskeem [1..*]-->
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi info allikas (tehniline) [1] "PRE" retsept või "ASK" ütluspõhine ravim või "CURE" Tervishoiutöötaja poolt väljastatud ravim , "NEED" - manustamist vajav ravim, "ADM" - manustatud ravimid -->
+									<code code="ADM" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.4" codeSystemName="Ravimi andmete tüüp" displayName="Manustatud ravimid"/>
+									<!--selgitus [0..1]
+									<text>koostaja poolt sisestatud täiendavad selgitused</text>-->
+									<!--manustamise aeg või ajavahemik [0..1] - kui on teada täpne kuupäev või kuupäevade vahemik-->
+									<!--manustamisviis [0..1]-->
+									<!-- ravimvorm  [0..1]-->
+									<administrationUnitCode code="1448" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.18" codeSystemName="Ravimvormid" displayName="süstelahus süstlis"/>
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<!--ATC kood ja nimetus [0..1]-->
+												<code code="B01AB05" codeSystem="2.16.840.1.113883.6.73" codeSystemName="Anatomical Therapeutic Chemical" displayName="naatriumenoksapariin "/>
+												<!--Mall: toimeaine [0..*]-->
+												<epsos:ingredient classCode="ACTI">
+													<epsos:quantity>
+														<!--toimeaine sisaldus [1], ühik: ER_Ühikud_mahu-_ja_massiühikud-->
+														<epsos:numerator unit="RÜ" value="8000" xsi:type="epsos:PQ"/>
+														<!--toimeaine mahu sisaldus [1], ühik: ER_Ühikud_mahu-_ja_massiühikud. Kui puudub antud toimeaine korral, siis unit = "1", value = "1"-->
+														<epsos:denominator unit="ML" value="0.8" xsi:type="epsos:PQ"/>
+													</epsos:quantity>
+													<!--toimeaine kood [1]-->
+													<epsos:ingredient classCode="MMAT" determinerCode="KIND">
+														<epsos:code code="12116" codeSystem="1.3.6.1.4.1.28284.6.2.4.46" codeSystemName="Toimeaine kood" displayName="naatriumenoksapariin "/>
+													</epsos:ingredient>
+												</epsos:ingredient>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<!--kui ATC kood ja nimetus ning toimeained puuduvad, siis edastatakse tühi element
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND" nullFlavor="NI"/>
+										</manufacturedProduct>
+									</consumable>-->
+									<!--Mall: Ravimpreparaadi nimetus [0..1]. Täidetud peab olema kas ATC kood kood ja nimetus või ravimpreparaadi nimetus-->
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<!--ravimpreparaadi nimetus [1]-->
+														<name>CLEXANE</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+									<!--Mall: Ravikuuri tüüp ja pikkus [0..1] -->
+									<entryRelationship typeCode="SUBJ">
+										<encounter classCode="SBADM" moodCode="RQO">
+											<!--ravikuuri tüüp /rts:retsept/maaratudRavi/annustamine/ravikuuri_tyyp  ravikuuriTyypType-->
+											<code code="F" codeSystem="1.3.6.1.4.1.28284.6.2.1.280.2" codeSystemName="ER_Ravikuuritüüp" displayName="Fikseeritud"/>
+											<!--ravikuuri pikkus [0..1] päevades-->
+											<effectiveTime xsi:type="IVL_TS">
+												<width value="1" unit="d"/>
+											</effectiveTime>
+											<!--Mall: Ravimiskeemi annustamine [1..*] -->
+											<entryRelationship typeCode="COMP">
+												<substanceAdministration classCode="SBADM" moodCode="EVN">
+													<!--manustamise aeg või ajavahemik [0..1] - kui on teada täpne kuupäev või kuupäevade vahemik-->
+													<effectiveTime xsi:type="IVL_TS" value="20160315"/>
+													<!--periood [0..1] päevades-->
+													<effectiveTime xsi:type="PIVL_TS">
+														<period value="1" unit="d"/>
+													</effectiveTime>
+													<!--manustamisviis [0..1]-->
+													<routeCode code="H" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="nahaaluselt">
+														<!--muu korral vabatekstiväli   <originalText>muu manustamisviisi kirjeldus</originalText>-->
+													</routeCode>
+													<!-- ühekordne annus [1], ühik : ER_Ühikud_annustamine-->
+													<doseQuantity value="8000" unit="RÜ"/>
+													<!-- manustamiskordade arv [0..1], ühik: ER_Ühikud_aja-->
+													<rateQuantity value="1" unit="PV"/>
+													<!--consumable/manufacturedProducut/manufacturedMaterial : HL7 kohustuslik element [1]-->
+													<consumable>
+														<manufacturedProduct>
+															<manufacturedMaterial nullFlavor="NA"/>
+														</manufacturedProduct>
+													</consumable>
+													<!--mall: Ravimi manustamise perioodi kirjeldus [0..1] - kui ei ole teada täpne kuupäevade vahemik-->
+													<!--Mall: Ravimi manustamine hommikul, lõunal, õhtul, öösel [0..4]-->
+													<!--hommik : JAH-->
+													<entryRelationship typeCode="SUBJ">
+														<!-- manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"-->
+														<act classCode="PCPR" moodCode="EVN" negationInd="false">
+															<!--ravimi kasutamise aja mõiste[1]-->
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<!--73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö-->
+																<qualifier>
+																	<value code="73775008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hommik"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+													<!--lõuna : EI-->
+													<entryRelationship typeCode="SUBJ">
+														<!-- manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"-->
+														<act classCode="PCPR" moodCode="EVN" negationInd="true">
+															<!--ravimi kasutamise aja mõiste[1]-->
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<!--73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö-->
+																<qualifier>
+																	<value code="71997007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lõuna"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+													<!--õhtu: EI-->
+													<entryRelationship typeCode="SUBJ">
+														<!-- manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"-->
+														<act classCode="PCPR" moodCode="EVN" negationInd="true">
+															<!--ravimi kasutamise aja mõiste[1]-->
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<!--73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö-->
+																<qualifier>
+																	<value code="3157002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Õhtu"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+													<!--öö : EI-->
+													<entryRelationship typeCode="SUBJ">
+														<!-- manustamise tõeväärtus : JAH = negationInd="false" ; EI = negationInd="true"-->
+														<act classCode="PCPR" moodCode="EVN" negationInd="true">
+															<!--ravimi kasutamise aja mõiste[1]-->
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<!--73775008 - hommik ; 71997007 - lõuna, 3157002 - õhtu, 2546009 - öö-->
+																<qualifier>
+																	<value code="2546009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Öö"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+												</substanceAdministration>
+											</entryRelationship>
+										</encounter>
+									</entryRelationship>
+								</substanceAdministration>
+							</entry>
+							<!--Mall: Ravimiskeem [1..*]-->
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi info allikas (tehniline) [1] "PRE" retsept või "ASK" ütluspõhine ravim või "CURE" Tervishoiutöötaja poolt väljastatud ravim , "NEED" - manustamist vajav ravim, "ADM" - manustatud ravimid -->
+									<code code="ADM" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.4" codeSystemName="Ravimi andmete tüüp" displayName="Manustatud ravimid"/>
+									<!--selgitus [0..1]-->
+									<text>koostaja poolt sisestatud täiendavad selgitused</text>
+									<!--manustamise aeg või ajavahemik [0..1] - kui on teada täpne kuupäev või kuupäevade vahemik-->
+									<!--manustamisviis [0..1]-->
+									<routeCode code="L" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="välispidiselt">
+										<!--muu korral vabatekstiväli   <originalText>muu manustamisviisi kirjeldus</originalText>-->
+									</routeCode>
+									<!-- ravimvorm  [0..1]-->
+									<administrationUnitCode code="10004" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.18" codeSystemName="Ravimvormid" displayName="geel"/>
+									<!--kui ATC kood ja nimetus ning toimeained puuduvad, siis edastatakse tühi element-->
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND" nullFlavor="NI"/>
+										</manufacturedProduct>
+									</consumable>
+									<!--Mall: Ravimpreparaadi nimetus [0..1]. Täidetud peab olema kas ATC kood kood ja nimetus või ravimpreparaadi nimetus-->
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<!--ravimpreparaadi nimetus [1]-->
+														<name>FASTUM</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+									<!--Mall: Ravikuuri tüüp ja pikkus [0..1]-->
+								</substanceAdministration>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!-- MALL: Ohutegurite sektsioon [1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!--sektsiooni kood (tehniline) [1]: alati "RISK_FACTOR"-->
+					<code code="RISK_FACTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Ohutegurid"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Ohutegurid</title>
+					<!--sektsiooni sisu inimloetaval kujul [1]-->
+					<text>
+						<list>
+							<item>
+								<caption>MRSA kandlus</caption>
+								<content>ei</content>
+							</item>
+							<item>
+								<caption>ESBL kandlus</caption>
+								<content>ei ole teada</content>
+							</item>
+						</list>
+					</text>
+					<!--Mall: MRSA kandlus [1]-->
+					<entry>
+						<!--MRSA kandlus [1] : @negationInd="false" : JAH ; @negationInd="true" : EI  ; @nullFlavor="NI" : "ei ole teada". Vaikimisi on "ei ole teada".-->
+						<observation classCode="OBS" moodCode="EVN" negationInd="true">
+							<!--MRSA kandja mõiste (tehniline) [1]: 432415000 |Methicillin resistant staphylococcus aureus carrier (finding)| -->
+							<code code="432415000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="MRSA kandja"/>
+						</observation>
+					</entry>
+					<!--Mall: ESBL kandlus [1]-->
+					<entry>
+						<!--ESBL kandlus [1] : @negationInd="false" : JAH ; @negationInd="true" : EI  ; @nullFlavor="NI" : "ei ole teada". Vaikimisi on "ei ole teada".-->
+						<observation classCode="OBS" moodCode="EVN" nullFlavor="NI">
+							<!--ESBL kandja mõiste (tehniline) [1] 762988003 |Extended spectrum beta-lactamase producing bacteria carrier (finding)| -->
+							<code code="762988003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="ESBL kandja"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL: Antropomeetriliste näitajate sektsioon [0..1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "OBJFIND"-->
+					<code code="METRICS" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Antropomeetrilised näitajad"/>
+					<!-- sektsiooni pealkiri [1] -->
+					<title>Antropomeetrilised näitajad</title>
+					<!-- tekstiline kirjeldus algus [1]-->
+					<text>
+						<list>
+							<caption>Antropomeetrilised näitajad</caption>
+							<item>
+								<caption>vanus</caption>
+								<content>28 a</content>
+							</item>
+							<item>
+								<caption>kehakaal</caption>
+								<content>95.3 kg (11.06.2018)</content>
+							</item>
+							<item>
+								<caption>pikkus</caption>
+								<content>171 cm (11.06.2018)</content>
+							</item>
+							<item>
+								<caption>KMI</caption>
+								<content>32.59 kg/m2 (11.06.2018)</content>
+							</item>
+							<item>
+								<caption>vööümbermõõt</caption>
+								<content>102 cm (11.06.2018)</content>
+							</item>
+						</list>
+					</text>
+					<!-- tekstiline kirjeldus lõpp-->
+					<!-- MALL: Vanus  [0..1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--uuringu mõiste [1] (tehniline): SNOMED CT:  424144002 Vanus (Current chronological age (observable entity))-->
+							<code code="424144002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vanus"/>
+							<!--vanus aastates a-anno (http://unitsofmeasure.org/ucum.html#iso1000) -->
+							<value xsi:type="PQ" unit="a" value="28"/>
+						</observation>
+					</entry>
+					<!-- MALL: Kaal [0..*] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- uuringu mõiste (tehniline) [1]: SNOMED CT: 363809009 Kehakaal  (Usual body weight (observable entity))-->
+							<code code="363809009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kehakaal"/>
+							<!-- mõõtmise kuupäev [1]-->
+							<effectiveTime value="20180711"/>
+							<!-- uuringu tulemus [1]: kehakaal g või kg -->
+							<value xsi:type="PQ" value="95.3" unit="kg"/>
+						</observation>
+					</entry>
+					<!-- MALL: Kehapikkus  [0..*]  -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- uuringu mõiste (tehniline) [1]: SNOMED CT:  50373000 Pikkus (Body height measure)-->
+							<code code="50373000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pikkus"/>
+							<!-- mõõtmise kuupäev [1]-->
+							<effectiveTime value="20180611"/>
+							<!-- uuringu tulemus [1]: pikkus (cm) -->
+							<value xsi:type="PQ" value="171" unit="cm"/>
+						</observation>
+					</entry>
+					<!-- MALL: KMI  [0..*] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- uuringu mõiste (tehniline) [1]: SNOMED CT:  60621009 Kehamassi indeks (Body mass index)-->
+							<code code="60621009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kehamassiindeks"/>
+							<!--arvutamise kuupäev [1]-->
+							<effectiveTime value="20180611"/>
+							<!-- tulemus [1]: KMI (arvutuslik)-->
+							<value xsi:type="RTO_PQ_PQ">
+								<!--kaal-->
+								<numerator value="95.3" unit="kg"/>
+								<!-- pikkus meetrites ruudus -->
+								<denominator value="2.9241" unit="m2"/>
+							</value>
+						</observation>
+					</entry>
+					<!-- MALL: Terviseandmed - Vööümbermõõt  [0..*]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- uuringu mõiste (tehniline) [1]: SNOMED CT: 276361009 vööümbermõõt  (waist circumference (observable entity))-->
+							<code code="276361009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vööümbermõõt"/>
+							<!-- mõõtmise  kuupäev [1]-->
+							<effectiveTime value="20180611"/>
+							<!-- uuringu tulemus [1]: pikkus (cm) -->
+							<value xsi:type="PQ" value="102" unit="cm"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL: Tervisekäitumise sektsioon [0..1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!--sektsiooni kood (tehniline) [1]: alati "228272008"-->
+					<code code="228272008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Tervisekäitumine"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Tervisekäitumine</title>
+					<!--sektsiooni sisu inimloetaval kujul [1]-->
+					<text>
+						<list>
+							<item>
+								<caption>Märkused</caption>
+								<content>Suitsetab umbes 1,5 pakki päevas</content>
+							</item>
+							<item>
+								<caption>Suitsetamine</caption>
+								<content>igapäevasuitsetaja</content>
+							</item>
+							<item>
+								<caption>Alkoholi tarvitamine</caption>
+								<content>4 - skoori kirjeldus</content>
+							</item>
+							<item>
+								<caption>Narkootiliste või psühhotroopsete ainete tarvitamine</caption>
+								<content>Ei</content>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Tervisekäitumine [1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--tervisekäitumise mõiste (tehniline) [1]: SNOMED CT: 228272008 Tervisekäitumine (Health-related behavior (observable entity))-->
+							<code code="228272008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Tervisekäitumine"/>
+							<!--märkused [0..1]-->
+							<text>Suitsetab umbes 1,5 pakki päevas</text>
+							<!--Mall: Suitsetamine [1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- suitsetamise mõiste (tehniline) [1]: SNOMED CT: 229819007 Suitsetamine (Tobacco use and exposure (observable entity))-->
+									<code code="229819007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Suitsetamine"/>
+									<!--suitsetamine [1]-->
+									<value xsi:type="CD" code="Kood" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="igapäevasuitsetaja">
+										<translation code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.322.1" codeSystemName="Suitsetamisharjumused" displayName="igapäevasuitsetaja"/>
+									</value>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Alkoholi tarvitamine [1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- AUDIT skoori mõiste (tehniline) [1]: SNOMED CT: 763256006 AUDIT skoor (Alcohol Use Disorders Identification Test - Consumption score (observable entity))-->
+									<code code="763256006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="AUDIT skoor"/>
+									<!--AUDIT skoori kirjeldus [0..1]-->
+									<text>skoori kirjeldus</text>
+									<!--AUDIT skoor [1]-->
+									<value xsi:type="INT" value="4"/>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Narkootiliste või psühhotroopsete ainete tarvitamine [1]-->
+							<entryRelationship typeCode="COMP">
+								<!--Narkootiliste või psühhotroopsete ainete tarvitamine [1] : @negationInd="false" : JAH ; @negationInd="true" : EI -->
+								<observation classCode="OBS" moodCode="EVN" negationInd="true">
+									<!--ravimite väärtarvituse mõiste (tehniline) [1] : SNOMED CT:   228366006 Ravimite väärtarvitus (Finding relating to drug misuse behavior (finding))-->
+									<code code="228366006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimite väärtarvitus"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL: Kahjustusega lõppenud kukkumise sektsioon [0..1]-->
+			<!--Info viimase teenuse käigus toimunud kukkumise kohta, mis lõppes kahjustusega. Kui kukkumine ei lõppenud kahjustusega, siis andmeplokki ei täideta-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!--sektsiooni kood (tehniline) [1]: alati "INJ_FALL"-->
+					<code code="INJ_FALL" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Kahjustusega lõppenud kukkumine"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Kahjustusega lõppenud kukkumine</title>
+					<!--sektsiooni sisu inimloetaval kujul [1]-->
+					<text>
+						<paragraph>
+							<content>
+								Kukkumise aeg: 30.06.2018
+								Kahjustuse raskus: vähene kahjustus
+								Kukkumise põhjus: toetuspinna kadumine
+								Täpsustus: kukkumine toolilt								
+								</content>
+						</paragraph>
+					</text>
+					<!--Mall: Kahjustusega lõppenud kukkumine [1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--kahjustusega lõppenud kukkumise mõiste (tehniline) [1]: SNOMED CT: 419945001 Traumaatilise kahjustusega lõppenud juhtum (Traumatic injury due to event (disorder)) + 1912002  Kukkumine (Fall (event))-->
+							<code code="419945001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Traumaatilise kahjustusega lõppenud juhtum">
+								<qualifier>
+									<value code="1912002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kukkumine"/>
+								</qualifier>
+							</code>
+							<!--kukkumise kuupäev [1] - viimase teenusel viibimisel aset leidnud kahjustusega lõppenud kukkumise kuupäev formaadis aaaakkpp-->
+							<effectiveTime value="20180630"/>
+							<!--kukkumise põhjus [0..mitu] : viimase teenusel viibimisel aset leidnud kahjustusega lõppenud kukkumise põhjus-->
+							<reasonCode code="242399008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Toetuspinna kadumine">
+								<translation code="242399008" codeSystem="1.3.6.1.4.1.28284.6.2.1.335.1" codeSystemName="Kukkumise põhjus" displayName="Toetuspinna kadumine"/>
+							</reasonCode>
+							<!--kukkumise täpsustus [0..1] : viimase teenusel viibimisel aset leidnud kahjustusega lõppenud kukkumise koht -->
+							<value code="83468000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Toolilt kukkumine" xsi:type="CD">
+								<translation code="83468000" codeSystem="1.3.6.1.4.1.28284.6.2.1.337.1" codeSystemName="Kukkumist täpsustavad andmed" displayName="Toolilt kukkumine" xsi:type="CD"/>
+							</value>
+							<!-- MALL: Kahjustuse raskus kukkumisel [1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--kahjustuse raskuse mõiste (tehniline) [1]: 405146003  Füüsilise vigastuse raskusaste (Physical injury status (observable entity))-->
+									<code code="405146003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Füüsilise vigastuse raskusaste"/>
+									<!--kahjustuse raskusaste [1] : viimase teenusel viibimisel aset leidnud kahjustusega lõppenud kukkumise tagajärjel tekkinud kahjustuse raskus-->
+									<value code="255604002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kerge" xsi:type="CD">
+										<translation code="255604002" codeSystem="1.3.6.1.4.1.28284.6.2.1.334.1" codeSystemName="Kahjustuse raskusaste" displayName="Kerge" xsi:type="CD"/>
+									</value>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL: Ohutusmeetmete kasutamise sektsioon [0..1]-->
+			<component>
+				<section>
+					<!--sektsiooni kood (tehniline) [1]: alati "370775006" . SNOMED CT: 370775006 Ohutust tagava vahendi kasutamine (Application of safety device (procedure)) -->
+					<code code="370775006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ohutust tagava vahendi kasutamine"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Ohutusmeetmete kasutamine</title>
+					<!--sektsiooni sisu inimloetaval kujul [1]-->
+					<text>
+						<paragraph>
+							<content>
+								Tüüp: nimetus
+								Ajaline kestvus: 1:30:45
+								Kordade arv : 2						
+								</content>
+						</paragraph>
+					</text>
+					<!--MALL: Ohutusmeetmete kasutamine [1..*]-->
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<!--ohutusmeetmete kasutamise mõiste [1] : SNOMED CT: 370775006 Ohutust tagava vahendi kasutamine (Application of safety device (procedure)) -->
+							<code code="370775006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ohutust tagava vahendi kasutamine"/>
+							<!--ajaline kestus [1] struktuur aaaakkpphhmmss, aaaakkpp kohale märgitakse 00000000 -->
+							<effectiveTime>
+								<!-- 1 h 30 min 45 sekundit-->
+								<width value="00000000013045"/>
+							</effectiveTime>
+							<!--ohutusmeetme tüüp [1..mitu]-->
+							<value xsi:type="CD" code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.343.1" codeSystemName="Ohutusmeetme tüüp" displayName="nimetus">
+								<!--ohutusmeetme tüübi täpsustus [0..1]: "muu" ohutusmeetme tüübi korral -->
+								<originalText>Täpsustus</originalText>
+							</value>
+							<!--kordade arv, täisarv [1]-->
+							<value xsi:type="INT" value="1"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL:  Invasiivse vahendi sektsioon [0..1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!--sektsiooni kood (tehniline) [1]: alati "63653004" Biomeditsiiniline seade (Biomedical device (physical object))-->
+					<code code="63653004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Biomeditsiiniline seade"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Invasiivne vahend</title>
+					<!--sektsiooni sisu inimloetaval kujul [1]-->
+					<text>
+						<table>
+							<tbody>
+								<tr>
+									<th>Märkused</th>
+									<th>Paigaldamise kuupäev</th>
+									<th>Tüüp</th>
+									<th>Suurus</th>
+									<th>Materjal</th>
+									<th>Ümbruse kirjeldus</th>
+									<th>Eemdaldamise kuupäev</th>
+									<th>Eemaldamise põhjus</th>
+									<th>Viimse korrastamise kuupäev ja kellaaeg</th>
+								</tr>
+								<tr>
+									<td>Märkused invasiivsete vahendite kohta</td>
+									<td>10.06.2018</td>
+									<td>Epitsüstostoom</td>
+									<td>14 Ch/Fr</td>
+									<td>silikoon</td>
+									<td>Ümbrus puhas, põletiku tunnusteta</td>
+									<td/>
+									<td/>
+									<td>10.07.2018 09:30:43</td>
+								</tr>
+								<tr>
+									<td>Patsient keeldub uue perifeerse veenikanüüli paigaldamisest</td>
+									<td>09.07.2018</td>
+									<td>Perifeerne veenikanüül</td>
+									<td>20 G</td>
+									<td/>
+									<td>Ümbruse kirjeldus</td>
+									<td>10.07.2018</td>
+									<td>Patsient eemaldas ise</td>
+									<td/>
+								</tr>
+							</tbody>
+						</table>
+					</text>
+					<!--Mall: Invasiivne vahend [1..*]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--biomeditsiinilise seadme mõiste (tehniline) [1]: SNOMED CT: 63653004 Biomeditsiiniline seade (Biomedical device (physical object))-->
+							<code code="63653004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Biomeditsiiniline seade"/>
+							<!--märkused [0..1] : Täiendavad märkused, kuhu saab lisada infot aspiratsiooni sageduse, niisutamisvajaduse, eritise koguse, dreeni asukoha, kasutatavate abivahendite jms kohta.-->
+							<text>Märkused invasiivsete vahendite kohta</text>
+							<!--paigaldamise kuupäev [1]-->
+							<effectiveTime value="20180610"/>
+							<!--tüüp [1]-->
+							<value xsi:type="CD" code="12.3.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.331.1" codeSystemName="Invasiivse vahendi tüüp" displayName="Epitsüstostoom"/>
+							<!--Mall: Suurus [0..1], täidetakse ainult kusepõie püsikateetri, perifeerse veenikanüüli ja trahheakanüüli puhul-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- mõõdu mõiste (tehniline) [1]: SNOMED CT: 255506008 Mõõt (Dimensions (qualifier value))-->
+									<code code="255506008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Mõõt"/>
+									<!--suurus ja mõõtühik [1]-->
+									<value xsi:type="PQ" value="14" unit="Ch/Fr"/>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Materjal [0..1], Kusepõie püsikateetri või epitsüstostoomi  materjal, märgitakse ainult kusepõie püsikateetri ja epitsüstoomi korral-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- materjali mõiste (tehniline) [1]: 260769002 Material (substance)-->
+									<code code="260769002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Materjal"/>
+									<!-- materjal [1..*]-->
+									<value xsi:type="CD" code="04" codeSystem="1.3.6.1.4.1.28284.6.2.1.326.1" codeSystemName="Materjal" displayName="Lateks"/>
+									<value xsi:type="CD" code="07" codeSystem="1.3.6.1.4.1.28284.6.2.1.326.1" codeSystemName="Materjal" displayName="Silikoon kattega"/>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Ümbruse kirjeldus [0..1]. Täidetakse ainult stoomide ja dreeni puhul.-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--naha välimuse mõiste (tehniline) [1] : SNOMED CT: 225545000 Naha välimus (Finding of appearance of skin (finding))-->
+									<code code="225545000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Naha välimus"/>
+									<!--ümbruse kirjeldus [1]-->
+									<text>Ümbrus puhas, põletiku tunnusteta</text>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Vahendi eemaldamine [0..1] 
+							<entryRelationship typeCode="COMP">
+								<act classCode="ACT" moodCode="EVN">
+									vahendi eemaldamise mõiste (tehniline) [1]: SNOMED CT: 128538000 Vahendi eemaldamine (Removal of device (procedure))
+									<code code="128538000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vahendi eemaldamine"/>
+									eemaldamise kuupäev [0..1]. Kusepõie püsikateetri ja perifeerse veeni kanüüli puhul on eemaldamise kuupäeva märkimine kohustuslik, kui invasiivne vahend on eemaldatud.
+									<effectiveTime value="20170521"/>
+									eemaldamise põhjus [0..1]. Kusepõie püsikateetri ja perifeerse veenikanüüli puhul on eemaldamise põhjuse märkimine kohustuslik, kui invasiivne vahend on eemaldatud
+									<reasonCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.325.1" codeSystemName="Eemaldamise põhjus" displayName="ravivajaduse lõppemine"/>
+								</act>
+							</entryRelationship>-->
+							<!--Mall: Viimase korrastamise aeg [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<act classCode="ACT" moodCode="EVN">
+									<!--invasiivse vahendi hooldamise mõiste (tehniline) [1] SNOMED CT: 370771002 Invasiivse vahendi hooldamine (Maintenance of invasive device (procedure)) + täpsustus 118575009 Kuupäev ja kellaaeg (Date AND time of day (property) (qualifier value))-->
+									<code code="370771002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Invasiivse vahendi hooldamine">
+										<qualifier>
+											<value code="118575009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kuupäev ja kellaaeg"/>
+										</qualifier>
+									</code>
+									<!--viimase korrastamise aeg [1] :sekundi täpsuses, struktuur: aaaakkpphhmmss
+Andmeväljale märgitakse:
+* viimane trahhea kanüüli puhastamise kuupäev
+* stoomi ümbruse korrastamise kuupäev ja kellaaeg
+* viimane stoomikoti vahetamise kuupäev ja kellaaeg
+* sondi korrastamise kuupäev
+-->
+									<effectiveTime value="20180710093043"/>
+								</act>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--biomeditsiinilise seadme mõiste (tehniline) [1]: SNOMED CT: 63653004 Biomeditsiiniline seade (Biomedical device (physical object))-->
+							<code code="63653004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Biomeditsiiniline seade"/>
+							<!--märkused [0..1] : Täiendavad märkused, kuhu saab lisada infot aspiratsiooni sageduse, niisutamisvajaduse, eritise koguse, dreeni asukoha, kasutatavate abivahendite jms kohta.-->
+							<text>Patsient keeldub uue perifeerse veenikanüüli paigaldamisest</text>
+							<!--paigaldamise kuupäev [1]-->
+							<effectiveTime value="20180709"/>
+							<!--tüüp [1]-->
+							<value xsi:type="CD" code="12.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.331.1" codeSystemName="Invasiivse vahendi tüüp" displayName="Perifeerne veenikanüül"/>
+							<!--Mall: Suurus [0..1], täidetakse ainult kusepõie püsikateetri, perifeerse veenikanüüli ja trahheakanüüli puhul-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- mõõdu mõiste (tehniline) [1]: SNOMED CT: 255506008 Mõõt (Dimensions (qualifier value))-->
+									<code code="255506008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Mõõt"/>
+									<!--suurus ja mõõtühik [1]-->
+									<value xsi:type="PQ" value="20" unit="G"/>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Materjal [0..*], Kusepõie püsikateetri või epitsüstostoomi  materjal, märgitakse ainult kusepõie püsikateetri ja epitsüstoomi korral-->
+							<!--Mall: Ümbruse kirjeldus [0..1]. Täidetakse ainult stoomide ja dreeni puhul.-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--naha välimuse mõiste (tehniline) [1] : SNOMED CT: 225545000 Naha välimus (Finding of appearance of skin (finding))-->
+									<code code="225545000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Naha välimus"/>
+									<!--ümbruse kirjeldus [1]-->
+									<text>Ümbruse kirjeldus</text>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Vahendi eemaldamine [0..1] -->
+							<entryRelationship typeCode="COMP">
+								<act classCode="ACT" moodCode="EVN">
+									<!--vahendi eemaldamise mõiste (tehniline) [1]: SNOMED CT: 128538000 Vahendi eemaldamine (Removal of device (procedure))-->
+									<code code="128538000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vahendi eemaldamine"/>
+									<!--eemaldamise kuupäev [0..1]. Kusepõie püsikateetri ja perifeerse veeni kanüüli puhul on eemaldamise kuupäeva märkimine kohustuslik, kui invasiivne vahend on eemaldatud-->
+									<effectiveTime value="20180710"/>
+									<!--eemaldamise põhjus [0..1]. Kusepõie püsikateetri ja perifeerse veenikanüüli puhul on eemaldamise põhjuse märkimine kohustuslik, kui invasiivne vahend on eemaldatud-->
+									<reasonCode code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.325.1" codeSystemName="Eemaldamise põhjus" displayName="patsient eemaldas ise"/>
+								</act>
+							</entryRelationship>
+							<!--Mall: Viimase korrastamise aeg [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<act classCode="ACT" moodCode="EVN">
+								<!--invasiivse vahendi hooldamise mõiste (tehniline) [1] SNOMED CT: 370771002 Invasiivse vahendi hooldamine (Maintenance of invasive device (procedure)) + täpsustus 118575009 Kuupäev ja kellaaeg (Date AND time of day (property) (qualifier value))-->
+									<code code="370771002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Invasiivse vahendi hooldamine">
+										<qualifier>
+											<value code="118575009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kuupäev ja kellaaeg"/>
+										</qualifier>
+									</code>
+									<!--viimase korrastamise aeg [1] :sekundi täpsuses, struktuur: aaaakkpphhmmss
+Andmeväljale märgitakse:
+* viimane trahhea kanüüli puhastamise kuupäev
+* stoomi ümbruse korrastamise kuupäev ja kellaaeg
+* viimane stoomikoti vahetamise kuupäev ja kellaaeg
+* sondi korrastamise kuupäev
+-->
+									<effectiveTime value="20180710093043"/>
+								</act>
+							</entryRelationship>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL:  Teenusel tekkinud lamatiste sektsioon [1]-->
+			<component>
+				<section>
+					<!--sektsiooni kood (tehniline) [1]: alati "446262006" Nursing home acquired pressure ulcer (disorder)-->
+					<code code="446262006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Õendusabiteenuse käigus tekkinud lamatis"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Teenusel tekkinud lamatised</title>
+					<!--sektsiooni sisu inimloetaval kujul [1]-->
+					<text>
+						<paragraph>
+							<content>Teenusel viibimisel tekkis lamatisi : JAH</content>
+						</paragraph>
+						<table>
+							<tbody>
+								<tr>
+									<th>Tekke kuupäev ja kellaaeg</th>
+									<th>Aste</th>
+								</tr>
+								<tr>
+									<td>18.06.2018  10:30:00</td>
+									<td>I aste</td>
+								</tr>
+							</tbody>
+						</table>
+					</text>
+					<!-- MALL: Teenusel tekkinud lamatiste tõeväärtus [1] -->
+					<entry typeCode="COMP">
+						<!-- teenusel tekkinud lamatiste tõeväärtus: negationInd = "false" : JAH ; negationInd= "true" : EI -->
+						<observation classCode="OBS" moodCode="EVN" negationInd="false">
+							<!--teenusel tekkinud lamatise mõiste (tehniline) [1]:  SNOMED CT: 446262006 Õendusabiteenuse käigus tekkinud lamatis (Nursing home acquired pressure ulcer (disorder))-->
+							<code code="446262006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Õendusabiteenuse käigus tekkinud lamatis"/>
+							<!--MALL: Teenusel tekkinud lamatis [0..mitu] , kohustuslik, kui tekkis lamatisi st lamatiste tõeväärtus negationInd = "false"-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- lamatise mõiste (tehniline) [1]: 399912005 Lamatis (Pressure ulcer (disorder)) -->
+									<code code="399912005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lamatis"/>
+									<!-- tekkimise aeg [1], teenusel tekkinud lamatise tekkimise aeg minuti täpsuses, formaadis aaaakkpphhmm -->
+									<effectiveTime value="201705131030"/>
+									<!--Mall: Lamatise aste [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- aste mõiste (tehniline) [1]: SNOMED CT: 420592002 Lamatise aste (Pressure ulcer stage (observable entity))-->
+											<code code="420592002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lamatise aste"/>
+											<!-- aste  [1] :lamatise aste EPUAP/NPUAP klassifikatsiooni alusel-->
+											<value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.340.1" codeSystemName="Lamatise aste" displayName="I aste – mittekahvatuv punetus"/>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL: Lõplik kliiniline diagnoos [1] -->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "DGN"-->
+					<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Lõplik kliiniline diagnoos"/>
+					<!-- sektsiooni pealkiri [1]  -->
+					<title>Lõplik kliiniline diagnoos</title>
+					<!-- tekstilise kirjelduse algus-->
+					<text>
+						<paragraph>
+							<content>
+Põhihaigus :  C18.8 Käärsoole osalt kattuvate paikmete pahaloomuline kasvaja,  + 
+
+Põhihaiguse tüsistused: 
+Maolaienemus K31.0 Äge maolaienemus  
+
+Kaasuvad haigused: K22.2 Söögitoruummistus - 
+
+Välispõhjus:
+ X79 Tahtlik enesekahjustus tömbi esemega  
+ Y90.1 Vere alkoholisisaldus on 20-39 mg/100 ml 
+
+					</content>
+						</paragraph>
+					</text>
+					<!-- tekstilise kirjelduse lõpp -->
+					<!-- Mall: Põhihaiguse diagnoos [1].-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- observation liik (tehniline) "DGN" [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus (tehniline): lõplik [1]-->
+							<statusCode code="completed"/>
+							<!-- diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1]-->
+							<value code="C18.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Käärsoole osalt kattuvate paikmete pahaloomuline kasvaja" xsi:type="CD">
+								<!-- arsti sõnaline diagnoos [1]-->
+								<originalText>Käärsoole pahaloomuline kasvaja </originalText>
+								<!-- Mall: Diagnoosi statistline liik [1]-->
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="+"/>
+								</qualifier>
+							</value>
+							<!-- diagnoosi liik (põhihaigus "MAIN") [1]-->
+							<interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Põhihaigus"/>
+						</observation>
+					</entry>
+					<!-- Mall: Põhihaiguse tüsistus [0..*] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- observation liik (tehniline) "DGN" [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus (tehniline): lõplik [1]-->
+							<statusCode code="completed"/>
+							<!-- diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1]-->
+							<value code="K31.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Äge maolaienemus" xsi:type="CD">
+								<!-- arsti sõnaline diagnoos [1] -->
+								<originalText>Maolaienemus</originalText>
+							</value>
+							<!-- diagnoosi liik (põhihaiguse tüsistus "MAIN_COMPL") [1]-->
+							<interpretationCode code="MAIN_COMPL" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Põhihaiguse tüsistus"/>
+						</observation>
+					</entry>
+					<!--Mall: Kaasuv haigus [0..*] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- observation liik (tehniline) "DGN" [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus (tehniline): lõplik [1]-->
+							<statusCode code="completed"/>
+							<!-- diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1]-->
+							<value code="K22.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Söögitoruummistus" xsi:type="CD">
+								<!-- arsti sõnaline diagnoos [1] -->
+								<originalText>Söögitoru ummistunud</originalText>
+								<!-- Mall: Diagnoosi statistline liik [1]-->
+								<qualifier>
+									<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="-"/>
+								</qualifier>
+							</value>
+							<!-- diagnoosi liik (kaasuv haigus "BY_ILLNESS") [1] -->
+							<interpretationCode code="BY_ILLNESS" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Kaasuv haigus"/>
+						</observation>
+					</entry>
+					<!--Mall: Välispõhjus [0..*] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- observation liik (tehniline) "DGN" [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus (tehniline): lõplik [1]-->
+							<statusCode code="completed"/>
+							<!--  diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1]-->
+							<value code="X79" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Tahtlik enesekahjustus tömbi esemega" xsi:type="CD">
+						</value>
+							<!-- diagnoosi liik (välispõhjus "OUTER") [1]-->
+							<interpretationCode code="OUTER" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.2" codeSystemName="Diagnoosi liik" displayName="Välispõhjus"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL: Terviseseisundi ülevaate ÕE sektsioon [1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1]  386053000 Hindamine (Evaluation procedure (procedure)) -->
+					<code code="386053000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hindamine"/>
+					<!-- sektsiooni pealkiri  [1]-->
+					<title>Patsiendi terviseseisundi ülevaade</title>
+					<!-- tekstilise kirjelduse algus [1]-->
+					<text>
+						<table>
+							<tbody>
+								<tr>
+									<th>Terviseseisundi hindamine</th>
+									<th>10.07.2018</th>
+								</tr>
+								<tr>
+									<td>Suhtlemine, kuulmine, nägemine: märkused</td>
+									<td>Täiendavad märkused patsiendi suhtlemise, kuulmise ja nägemise hinnangu osas</td>
+								</tr>
+								<tr>
+									<td>Suhtlemine, kuulmine, nägemine: kasutatavad abivahendid, meditsiiniseadmed</td>
+									<td>prillid</td>
+								</tr>
+								<tr>
+									<td>Eneseväljendamine</td>
+									<td>tavaliselt arusaadav – raske leida sõnu või lõpetada mõtteid, aga kui anda aega, vajab vaid vähest abi või ei vaja üldse</td>
+								</tr>
+								<tr>
+									<td>Võime teistest aru saada</td>
+									<td>saab aru – selge arusaamine</td>
+								</tr>
+								<tr>
+									<td>Kuulmine</td>
+									<td>kuuleb normaalselt - kuuleb normaalset kõnet, uksekella, televiisorit</td>
+								</tr>
+								<tr>
+									<td>Nägemine</td>
+									<td>näeb normaalselt - näeb peeneid detaile, kaasa arvatud tavalist kirja ajalehes / raamatus</td>
+								</tr>
+								<tr>
+									<td>Südametegevus, kehatemperatuur, hingamine, valu: märkused</td>
+									<td>Täiendavad märkused patsiendi südametegevuse, kehatemperatuuri, hingamise, valu hinnangu osas</td>
+								</tr>
+								<tr>
+									<td>Südametegevus, kehatemperatuur, hingamine, valu: kasutatavad abivahendid, meditsiiniseadmed</td>
+									<td>vererõhuaparaat</td>
+								</tr>
+								<tr>
+									<td>Pulss</td>
+									<td>74 lööki/min</td>
+								</tr>
+								<tr>
+									<td>Kehatemperatuur</td>
+									<td>36.8 Cel</td>
+								</tr>
+								<tr>
+									<td>Vererõhk</td>
+									<td>140 mmHg/ 87 mmHg, vasak käsi</td>
+								</tr>
+								<tr>
+									<td>Tursed</td>
+									<td>jah, tursed pahkluudel</td>
+								</tr>
+								<tr>
+									<td>Hingamissagedus</td>
+									<td>14 korda/min</td>
+								</tr>
+								<tr>
+									<td>SpO2</td>
+									<td>98 %</td>
+								</tr>
+								<tr>
+									<td>Kasutab hapnikravi, hapniku manustamise kogus</td>
+									<td>jah, 12-13 l/min</td>
+								</tr>
+								<tr>
+									<td>Valuskaala</td>
+									<td>2</td>
+								</tr>
+								<tr>
+									<td>Valu sagedus</td>
+									<td>esineb, kuid ei esinenud viimase 3 päeva jooksul</td>
+								</tr>
+								<tr>
+									<td>Valu liik</td>
+									<td>krooniline</td>
+								</tr>
+								<tr>
+									<td>Valu täpsustav kirjeldus</td>
+									<td>valu seljas</td>
+								</tr>
+								<tr>
+									<td>Esile kutsuv faktor</td>
+									<td>füüsiline pingutus, muu, täpsustage : valu esile kutsuva faktori vabatekstiline kirjeldus</td>
+								</tr>
+								<tr>
+									<td>Valu leevendusvõtted</td>
+									<td>massaaž, muu, täpsustage: alu leevendusvõtete vabatekstiline kirjeldus</td>
+								</tr>
+								<tr>
+									<td>Igapäevatoimingud: märkused</td>
+									<td>Täiendavad märkused igapäevatoimingute ja instrumentaalsete igapäevatoimingute osas</td>
+								</tr>
+								<tr>
+									<td>Igapäevatoimingud: kasutatavad abivahendid, meditsiiniseadmed</td>
+									<td>kepp</td>
+								</tr>
+								<tr>
+									<td>Üle keha pesemine</td>
+									<td>Sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses</td>
+								</tr>
+								<tr>
+									<td>Isiklik hügieen</td>
+									<td>Sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses</td>
+								</tr>
+								<tr>
+									<td>Ülakeha riietamine</td>
+									<td>Piiratud abi - vajas juhendamist seoses käte-jalgade liikumisega või füüsilist abi ilma keharaskust toetamata</td>
+								</tr>
+								<tr>
+									<td>Alakeha riietamine</td>
+									<td>Piiratud abi - vajas juhendamist seoses käte-jalgade liikumisega või füüsilist abi ilma keharaskust toetamata</td>
+								</tr>
+								<tr>
+									<td>Kõndimine</td>
+									<td>Piiratud abi - vajas juhendamist seoses käte-jalgade liikumisega või füüsilist abi ilma keharaskust toetamata</td>
+								</tr>
+								<tr>
+									<td>Liikumine</td>
+									<td>Sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses</td>
+								</tr>
+								<tr>
+									<td>Liikuvus voodis</td>
+									<td>Sõltumatu - ei vajanud abi, korraldamist ega järelevalvet üheski tegevuses</td>
+								</tr>
+								<tr>
+									<td>Kukkumise risk</td>
+									<td>mõõdukas</td>
+								</tr>
+								<tr>
+									<td>Siirdumine tualetti</td>
+									<td>Sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses</td>
+								</tr>
+								<tr>
+									<td>Tualeti kasutamine</td>
+									<td>Sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses</td>
+								</tr>
+								<tr>
+									<td>Urotrakti leid</td>
+									<td>jah, põietühjendamisraskus</td>
+								</tr>
+								<tr>
+									<td>Sooletrakti leid</td>
+									<td>jah, defekatsioon probleemideta</td>
+								</tr>
+								<tr>
+									<td>Iste sagedus</td>
+									<td>4 korda nädalas</td>
+								</tr>
+								<tr>
+									<td>Söömine</td>
+									<td>Sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses</td>
+								</tr>
+								<tr>
+									<td>Suuõõne probleemid</td>
+									<td>jah, ülemised proteesid</td>
+								</tr>
+								<tr>
+									<td>Toitumine</td>
+									<td>sööb regulaarselt</td>
+								</tr>
+								<tr>
+									<td>Toitumise piirangute kirjeldus</td>
+									<td/>
+								</tr>
+								<tr>
+									<td>Kognitiivne ja vaimse tervise seisund - märkused</td>
+									<td>Täiendavad märkused kognitiivse ja vaimse tervise seisundi osas</td>
+								</tr>
+								<tr>
+									<td>Mälu</td>
+									<td>mälu on korras</td>
+								</tr>
+								<tr>
+									<td>Depressiivsuse hindamise skoor</td>
+									<td>7 - skoori kirjledus</td>
+								</tr>
+								<tr>
+									<td>Üldise ärevuse hindamise skoor</td>
+									<td>5 - skoori kirjledus</td>
+								</tr>
+								<tr>
+									<td>Agorafoobia-paanika hindamise skoor</td>
+									<td>1 - skoori kirjledus</td>
+								</tr>
+								<tr>
+									<td>Sotsiaalärevuse hindamise skoor</td>
+									<td>0 - skoori kirjledus</td>
+								</tr>
+								<tr>
+									<td>Asteenia hindamise skoor</td>
+									<td>5 - skoori kirjledus</td>
+								</tr>
+								<tr>
+									<td>Insomnia hindamise skoor</td>
+									<td>3 - skoori kirjledus</td>
+								</tr>
+								<tr>
+									<td>Käitumine</td>
+									<td>probleeme ei esine</td>
+								</tr>
+								<tr>
+									<td>Magamine</td>
+									<td>uinumisprobleeme ei ole, täiendavad märkused magamise osas, une kestus ööpäevas: 8 h</td>
+								</tr>
+								<tr>
+									<td>Naha seisundi märkused</td>
+									<td>Täiendavad märkused naha seisundi osas</td>
+								</tr>
+								<tr>
+									<td>Haav/haavand</td>
+									<td>
+									Asukoht: Vasaku sääre eespinna alumine kolmandik
+									Pikkus, laius, sügavus: 20x14.5x1
+									Kirjeldus: Vasaku sääre eespinnal alumises kolmandikus paiknev haavand. 
+											Patsiendi sõnul tegu kroonilise haavandiga, mida on ravitud 2 aastat. Haavandi suurus teenuse jooksul muutunud ei ole. 
+											Haavandi ümbrus kergelt punetav, ääred kohati matsereerunud. 
+									Hooldusel kasutatud vahendid: Prontosan puhastusvedelik, prontosan-X geel
+									Viimane hoolduse aeg: 10.07.2018
+									</td>
+								</tr>
+								<tr>
+									<td>Lamatised</td>
+									<td>
+									Asukoht: Ristluupiirkonna nahk
+									Pikkus, laius: 2x3
+									Aste: II aste – osaline nahakihtide kahjustus
+									Kirjeldus: Lamatise suurus vähenemas, ümbrus punetuseta, eritis minimaalne. Mepilex Lite surve vähendamiseks, minimaalse eritise kogumiseks. 
+									Hooldusel kasutatud vahendid: Mepilex Lite plaaster
+									Viimane hoolduse aeg: 10.07.2018
+									Tekkeriski hindamise skoor: 18 - skoori kirjeldus
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</text>
+					<!-- Mall:Terviseseisundi hindamine [1..mitu]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--hindamise mõiste [1]  SNOMED CT: 386053000 Hindamine (Evaluation procedure (procedure)) -->
+							<code code="386053000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hindamine"/>
+							<!--terviseseisundi hindamise aeg-->
+							<effectiveTime value="20180710"/>
+							<!-- Mall: Terviseseisund - suhtlemine, kuulmine, nägemine [1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- funktsionaalse seisundi mõiste (tehniline) [1] : SNOMED CT: 118228005 Funktsionaalne seisund (Functional finding (finding)) -->
+									<code code="118228005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Funktsionaalne seisund"/>
+									<!-- märkused [0..1]-->
+									<text>Täiendavad märkused patsiendi suhtlemise, kuulmise ja nägemise hinnangu osas</text>
+									<!--Mall: Eneseväljendus [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<!-- eneseväljendusvõime mõiste (tehniline) [1]: SNOMED CT: 365075001 Eneseväljendusvõime (Finding related to ability to use self-expression (finding))-->
+											<code code="365075001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Eneseväljendusvõime"/>
+											<!-- hinnang eneseväljendusele [1]-->
+											<value xsi:type="CD" code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.332.1" codeSystemName="Hinnang eneseväljendusele" displayName="tavaliselt arusaadav – raske leida sõnu või lõpetada mõtteid, aga kui anda aega, vajab vaid vähest abi või ei vaja üldse"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Võime teistest aru saada [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<!-- arusaamisvõime mõiste (tehniline) [1]: SNOMED CT: 385337002 Arusaamisvõime (Finding related to ability to comprehend (finding))-->
+											<code code="385337002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Arusaamisvõime"/>
+											<!-- võime teistest aru saada [1]-->
+											<value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.351.1" codeSystemName="Hinnang võimele teistest aru saada" displayName="saab aru – selge arusaamine"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Kuulmine [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<!-- kuulmise mõiste (tehniline) [1]: SNOMED CT: 118230007 Kuulmine (Hearing finding (finding))-->
+											<code code="118230007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kuulmine"/>
+											<!-- hinnang kuulmisele [1]-->
+											<value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.338.1" codeSystemName="Hinnang kuulmisele" displayName="kuuleb normaalselt - kuuleb normaalset kõnet, uksekella, televiisorit"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Nägemine [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<!-- nägemise mõiste (tehniline) [1]: SNOMED CT: 301978000 Nägemine (Finding of vision of eye (finding))-->
+											<code code="301978000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Nägemine"/>
+											<!-- hinnang nägemisele [1]-->
+											<value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.342.1" codeSystemName="Hinnang nägemisele" displayName="näeb normaalselt - näeb peeneid detaile, kaasa arvatud tavalist kirja ajalehes / raamatus"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Abivahendid ja meditsiiniseadmed [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<!-- meditsiiniseadme ja abivahendi mõiste (tehniline) [1]: 272181003 Clinical equipment and/or device (physical object)-->
+											<code code="272181003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Meditsiiniseade ja abivahend"/>
+											<!--kasutatav meditsiiniseade [1..*], loendist meditsiiniseadme/abivahendid koodid nägemise, kuulmise, suhtlemise alajaotustest -->
+											<value xsi:type="CD" code="50121007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Prillid">
+												<translation code="50121007" codeSystem="1.3.6.1.4.1.28284.6.2.1.321.1" codeSystemName="Abivahendid ja meditsiiniseadmed" displayName="Prillid" xsi:type="CD"/>
+											</value>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Terviseseisund - südametegevus, kehatemperatuur, hingamine, valu [1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--elutähtsate näitajate mõiste [1] : SNOMED CT: 118227000 Elutähtsad näitajad (Vital signs finding (finding)) -->
+									<code code="118227000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Elutähtsad näitajad"/>
+									<!-- märkused [0..1]-->
+									<text>Märkused</text>
+									<!--Mall: Kehatemperatuur [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- kehatemperatuuri mõiste (tehniline) [1]: SNOMED CT: 386725007 Kehatemperatuur (Body temperature (observable entity)) -->
+											<code code="386725007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kehatemperatuur"/>
+											<!-- kehatemperatuur kraadides, 0.1 täpsusega [1], ühik alati "Cel"-->
+											<value xsi:type="PQ" value="36.8" unit="Cel"/>
+										</observation>
+									</entryRelationship>
+									<!-- Mall: Vererõhk [1]  -->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--Vererõhku mõiste ConceptId: 392570002  Blood pressure finding (finding) -->
+											<code code="392570002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vererõhk"/>
+											<!--Mall: Vererõhk: süstoolne või diastoolne, parem käsi
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													Süstoolse vererõhu mõiste: 271649006 Systolic BP (süstoolne)
+													<code code="271649006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Süstoolne"/>
+													Tulemus [mmHg]
+													<value xsi:type="PQ" value="163" unit="mmHg"/>
+													mõõtmise koht [1]: parem käsi/vasak käsi:
+												parem käsi	Entire right hand (body structure)	368455003
+													<targetSiteCode code="368455003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="parem käsi"/>
+												</observation>
+											</entryRelationship>
+											Mall: Vererõhk: süstoolne või diastoolne, parem käsi
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													Diastoolse vererõhu mõiste: 271650006 Diastolic BP (diastoolne)
+													<code code="271650006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diastoolne"/>
+													Tulemus [mmHg]
+													<value xsi:type="PQ" value="109" unit="mmHg"/>
+													mõõtmise koht [1]: parem käsi/vasak käsi:
+												parem käsi	Entire right hand (body structure)	368455003
+													<targetSiteCode code="368455003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="parem käsi"/>
+												</observation>
+											</entryRelationship>-->
+											<!--Mall: Vererõhk: süstoolne või diastoolne, vasak käsi-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--Süstoolse vererõhu mõiste: 271649006 Systolic BP (süstoolne)-->
+													<code code="271649006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Süstoolne"/>
+													<!--Tulemus [mmHg]-->
+													<value xsi:type="PQ" value="140" unit="mmHg"/>
+													<!--mõõtmise koht [1]: parem käsi/vasak käsi: vasak käsi	Entire left hand (body structure) 	368456002-->
+													<targetSiteCode code="368456002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="vasak käsi"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Vererõhk: süstoolne või diastoolne, vasak käsi-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--Diastoolse vererõhu mõiste: 271650006 Diastolic BP (diastoolne)-->
+													<code code="271650006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diastoolne"/>
+													<!--Tulemus [mmHg]-->
+													<value xsi:type="PQ" value="87" unit="mmHg"/>
+													<!--mõõtmise koht [1]: parem käsi/vasak käsi: vasak käsi	Entire left hand (body structure) 	368456002-->
+													<targetSiteCode code="368456002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="vasak käsi"/>
+												</observation>
+											</entryRelationship>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Pulss [1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--Pulsi ehk löögisageduse mõiste Heart rate (observable entity) ConceptId: 364075005 -->
+											<code code="364075005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pulss ehk löögisagedus"/>
+											<!--Pulss (lööki/minutis)-->
+											<value xsi:type="PQ" value="74" unit="1/min"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Tursed [1]-->
+									<entryRelationship typeCode="COMP">
+										<!-- tursete esinemise tõeväärtus [1]: negationInd="true" : EI, negationInd="false" : JAH-->
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<!-- turse mõiste (tehniline) [1]: SNOMED CT: 267038008 Turse (Edema (finding))-->
+											<code code="267038008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Turse"/>
+											<targetSiteCode>
+												<!--asukoha kirjeldus [0..1]. täidetakse ja kohustuslik juhul, kui esineb turseid - jah-->
+												<originalText>tursed pahkluudel</originalText>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Hingamissagedus [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<!-- hingamissageduse mõiste (tehniline) [1]: SNOMED CT: 86290005 Hingamissagedus (Respiratory rate (observable entity)) -->
+											<code code="86290005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hindamissagedus"/>
+											<!-- hingamissagedus [1] : mitu korda minutis, ühik alati "1/min". Hingamissageduse kuvamisel kuvatakse ühik "korda/min"-->
+											<value xsi:type="PQ" value="14" unit="1/min"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: SpO2 [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- saturatsiooni mõiste (tehniline) [1]: SNOMED CT: 431314004 Saturatsioon (Peripheral oxygen saturation (observable entity)) -->
+											<code code="431314004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Saturatsioon"/>
+											<!-- hapniku saturatsioon % [1] -->
+											<value xsi:type="PQ" unit="%" value="98"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Hapnikravi [1]-->
+									<entryRelationship typeCode="COMP">
+										<!-- hapnikravi tõeväärtus [1]: negationInd="true" : EI, negationInd="false" : JAH-->
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<!-- lisahapniku kasutamise mõiste (tehniline) [1]: SNOMED CT: 371825009 Patsient kasutab lisahapnikku (Patient on oxygen (finding))-->
+											<code code="371825009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Patsient kasutab lisahapnikku"/>
+											<!-- hapniku manustamise kogus [0..1]. reaalarv või täisarv või vahemik. Täidetakse juhul, kui kasutab hapnikravi = jah, ühik alati "l/min" -->
+											<value xsi:type="IVL_PQ">
+												<low value="12" unit="l/min"/>
+												<high value="13" unit="l/min"/>
+											</value>
+											<!--ilma vahemikuta näide:
+											<value xsi:type="PQ" unit="l/min" value="12.5"/> -->
+										</observation>
+									</entryRelationship>
+									<!-- Mall:Valu [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- valu mõiste [1]  SNOMED CT: 406189006 Valu (Pain observable (observable entity))-->
+											<code code="406189006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Valu"/>
+											<!-- valu täpsustav kirjeldus[0..1], täidetakse, kui valuskaala > 0 -->
+											<text>Valu seljas</text>
+											<!--Valu esile kutsuv tegur [0..*], täidetakse, kui valuskaala > 0-->
+											<reasonCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.348.1" codeSystemName="Valu esile kutsuv tegur" displayName="füüsiline pingutus"/>
+											<reasonCode code="10" codeSystem="1.3.6.1.4.1.28284.6.2.1.348.1" codeSystemName="Valu esile kutsuv tegur" displayName="muu, täpsustage">
+												<!--valu esile kutsuva teguri kirjeldus [0..1], juhul, kui loendist valiti "muu, täpsustage"-->
+												<originalText>valu esile kutsuva teguri vabatekstiline kirjeldus</originalText>
+											</reasonCode>
+											<!--valuskaala [1] - valu hinnang skaalal 0-10. Kui hinnang > 0, siis märgitakse epikriisile täpsustavad andmed valu kohta. Kui hinnang = 0, siis teisi andmeväljasid valu plokist ei täideta.-->
+											<value xsi:type="INT" value="1"/>
+											<!--Mall: Valu esinemise sagedus [0..1], täidetakse, kui valuskaala > 0. Märgitakse kui sageli valu esineb-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--valu esinemise sageduse mõiste [1] : SNOMED CT: 700469003 Valu esinemise sagedus (Frequency of pain symptom (observable entity))-->
+													<code code="700469003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Valu esinemise sagedus"/>
+													<!--valu esinemise sagedus [1]-->
+													<value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.350.1" codeSystemName="Valu esinemise sagedus" displayName="esineb, kuid ei esinenud viimase 3 päeva jooksul"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Valu liik [0..1], täidetakse, kui valuskaala > 0-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--valu liigi mõiste [1] : SNOMED CT: 301369003 Valu liik (Finding of pattern of pain (finding))-->
+													<code code="301369003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Valu liik"/>
+													<!--valu liik [1..mitu]-->
+													<value xsi:type="CD" code="82423001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Krooniline valu">
+														<translation code="82423001" codeSystem="1.3.6.1.4.1.28284.6.2.1.347.1" codeSystemName="Valu liik" displayName="Krooniline valu" xsi:type="CD"/>
+													</value>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Valu leevendusvõtted [0..1], täidetakse, kui valuskaala > 0-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--valu leevendusvõtte mõiste [1] SNOMED CT: 425831002 Valu leevendusvõte(Pain characterized by relieving factor (finding))-->
+													<code code="425831002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Valu leevendusvõte"/>
+													<!--valu leevendusvõte [1..mitu]-->
+													<value xsi:type="CD" code="2.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.349.1" codeSystemName="Valu leevendusvõtted" displayName="massaaž"/>
+													<value xsi:type="CD" code="2.13" codeSystem="1.3.6.1.4.1.28284.6.2.1.349.1" codeSystemName="Valu leevendusvõtted" displayName="muu, täpsusta">
+														<!--Valu leevendusvõtte kirjeldus  [0..1], täidetakse ,kui loendist on valitud  "muu, täpsusta  [0..1]-->
+														<originalText>Valu leevendusvõtted "Muu" valiku korral</originalText>
+													</value>
+												</observation>
+											</entryRelationship>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Abivahendid ja meditsiiniseadmed [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN" negationInd="false">
+											<!-- meditsiiniseadme ja abivahendi mõiste (tehniline) [1]: 272181003 Clinical equipment and/or device (physical object)-->
+											<code code="272181003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Meditsiiniseade ja abivahend"/>
+											<!--kasutatav meditsiiniseade [1..*]-->
+											<value xsi:type="CD" code="334980009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Inhalaator">
+												<translation code="334980009" codeSystem="1.3.6.1.4.1.28284.6.2.1.321.1" codeSystemName="Abivahendid ja meditsiiniseadmed" displayName="Inhalaator" xsi:type="CD"/>
+											</value>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Terviseseisund - igapäevatoimingud [1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- igapäevaelu toimingute sooritamise mõiste [1] : SNOMED CT: 284545001 Igapäevaelu toimingute sooritamine (Ability to perform activities of everyday life (observable entity)) -->
+									<code code="284545001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igapäevaelu toimingute sooritamine"/>
+									<!-- märkused [0..1]-->
+									<text>Märkused</text>
+									<!--Mall: Üle keha pesemine [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- enda pesemise mõiste (tehniline) [1]: SNOMED CT: 284785009 Enda pesemine (Ability to wash self (observable entity))-->
+											<code code="284785009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Enda pesemine"/>
+											<!-- üle keha pesemine [1]-->
+											<value xsi:type="CD" code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.333.1" codeSystemName="Kõrvalise abi vajadus" displayName="Sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Isiklik hügieen [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- hügieenitoimingute sooritamise mõiste (tehniline) [1]: SNOMED CT: 284779002 Hügieenitoimingute sooritamine (Ability to perform personal hygiene activity (observable entity)) -->
+											<code code="284779002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hügieenitoimingute sooritamine"/>
+											<!-- isiklik hügieen [1]-->
+											<value xsi:type="CD" code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.333.1" codeSystemName="Kõrvalise abi vajadus" displayName="Sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Ülakeha riietamine [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- ülakeha riietamise mõiste (tehniline) [1]: SNOMED CT: 700460004 Ülakeha riietamine (Ability to dress upper body (observable entity)) -->
+											<code code="700460004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ülakeha riietamine"/>
+											<!-- ülakeha riietamine [1]-->
+											<value xsi:type="CD" code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.333.1" codeSystemName="Kõrvalise abi vajadus" displayName="Piiratud abi - vajas juhendamist seoses käte-jalgade liikumisega või füüsilist abi ilma keharaskust toetamata"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Alakeha riietamine [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- alakeha riietamise mõiste (tehniline) [1]: SNOMED CT: 700459009 Alakeha riietamine (Ability to dress lower body (observable entity)) -->
+											<code code="700459009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Alakeha riietamine"/>
+											<!-- alakeha riietamine [1]-->
+											<value xsi:type="CD" code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.333.1" codeSystemName="Kõrvalise abi vajadus" displayName="Piiratud abi - vajas juhendamist seoses käte-jalgade liikumisega või füüsilist abi ilma keharaskust toetamata"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Kõndimine [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- kõndimise mõiste (tehniline) [1]: SNOMED CT: 7282097004 Kõndimine (Ability to walk (observable entity))-->
+											<code code="282097004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kõndimine"/>
+											<!-- kõndimine [1]-->
+											<value xsi:type="CD" code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.333.1" codeSystemName="Kõrvalise abi vajadus" displayName="Piiratud abi - vajas juhendamist seoses käte-jalgade liikumisega või füüsilist abi ilma keharaskust toetamata"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Liikumine [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- liikumise mõiste (tehniline) [1]: SNOMED CT: 301438001 Liikumine (Ability to mobilize (observable entity)) -->
+											<code code="301438001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Liikumine"/>
+											<!-- liikumine [1]-->
+											<value xsi:type="CD" code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.333.1" codeSystemName="Kõrvalise abi vajadus" displayName="Sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Liikuvus voodis [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- siirdumise mõiste (tehniline) [1]: SNOMED CT: 301680009 Liikuvus voodis (Ability to move in bed (observable entity)) -->
+											<code code="301680009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Siirdumine"/>
+											<!-- liikuvus voodis [1]-->
+											<value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.333.1" codeSystemName="Kõrvalise abi vajadus" displayName="Sõltumatu - ei vajanud abi, korraldamist ega järelevalvet üheski tegevuses"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Kukkumise risk [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- kukkumise riski mõiste (tehniline) [1]: SNOMED CT: 129839007 (At risk for falls (finding))-->
+											<code code="129839007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kukkumise risk"/>
+											<!-- kukkumise risk [1]-->
+											<value xsi:type="CD" code="332721351000132106" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Mõõdukas kukkumise risk">
+												<translation code="332721351000132106" codeSystem="1.3.6.1.4.1.28284.6.2.1.336.1" codeSystemName="Hinnang kukkumise riskile" displayName="Mõõdukas kukkumise risk" xsi:type="CD"/>
+											</value>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Eritamine [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--eritamise mõiste (tehniline) [1] : SNOMED CT: 63911002 Eritamine (Excretory function (observable entity))-->
+											<code code="63911002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Eritamine"/>
+											<!--Mall: Siirdumine tualetti [0..1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- tualetti liikumise mõiste (tehniline) [1]: SNOMED CT: 714892009 Liikumine tualetti (Ability to transfer from chair to toilet (observable entity))-->
+													<code code="714892009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Liikumine tualetti"/>
+													<!--siirdumine tualetti [1]-->
+													<value xsi:type="CD" code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.333.1" codeSystemName="Kõrvalise abi vajadus" displayName="sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Tualeti kasutamine [0..1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- eritamistoimingute sooritamise mõiste (tehniline) [1]: SNOMED CT: 284899001 Eritamistoimingute sooritamine (Ability to perform toileting activities (observable entity))-->
+													<code code="284899001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Eritamistoimingute sooritamine"/>
+													<!--tualeti kasutamine [1]-->
+													<value xsi:type="CD" code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.333.1" codeSystemName="Kõrvalise abi vajadus" displayName="sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Urotrakti leid [1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- urotrakti leiu mõiste (tehniline) [1]: SNOMED CT: 249273002 Urotrakti leid (Finding of urinary tract proper (finding))-->
+													<code code="249273002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Urotrakti leid"/>
+													<!--urotrakti leid [1..*]-->
+													<value xsi:type="CD" code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.323.1" codeSystemName="Urotrakti leid" displayName="põietühjendamisraskus"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Sooletrakti leid [1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- sooletrakti leiu mõiste (tehniline) [1]: SNOMED CT: 386617003 Sooletrakti leid (Digestive system finding (finding))-->
+													<code code="386617003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Sooletrakti leid"/>
+													<!-- sooletrakti leid [1..*]-->
+													<value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.324.1" codeSystemName="Sooletrakti leid" displayName="defekatsioon probleemideta"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Iste sagedus [0..1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- iste sageduse mõiste (tehniline) [1] : SNOMED CT: 249521002 Iste sagedus (Frequency of bowel action (observable entity))-->
+													<code code="249521002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Iste sagedus"/>
+													<!--iste sagedus [1], ühik UCUM: d -päevas, wk - nädalas-->
+													<value xsi:type="PQ" value="4" unit="wk"/>
+												</observation>
+											</entryRelationship>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Söömine ja joomine [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- söömise, joomise, toitmise mõiste (tehniline) [1] : 364645004 Söömine, joomine, toitmine (Eating feeding / drinking observable (observable entity)) -->
+											<code code="364645004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Söömine, joomine, toitmine"/>
+											<!--Mall: Söömine [0..1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- söömise mõiste (tehniline) [1]: SNOMED CT: 288843005 Söömine (Eating abilities (observable entity))-->
+													<code code="288843005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Söömine"/>
+													<!--söömine [1]-->
+													<value xsi:type="CD" code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.333.1" codeSystemName="Kõrvalise abi vajadus" displayName="Sõltumatu, ainult korralduslik abi - vajas ainult eseme või seadme asetamist käeulatusse, ei vajanud füüsilist abi või järelvalvet üheski tegevuses"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Suuõõne probleemid [1]-->
+											<entryRelationship typeCode="COMP">
+												<!--Suuõõne probleemid [1] : @negationInd="false" : JAH ; @negationInd="true" : EI -->
+												<observation classCode="OBS" moodCode="EVN" negationInd="false">
+													<!--suuõõne probleemi mõiste (tehniline) [1]: SNOMED CT: 300255008 Suuõõne probleem (Oral cavity problem (finding))-->
+													<code code="300255008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Suuõõne probleem"/>
+													<!--kirjeldus [0..1] . Kui märgitud suuõõne probleem "jah", siis kirjeldatakse täpsemalt patsiendil esinevaid suuõõne probleeme, sh märgitakse andmed proteeside kohta-->
+													<text>Gingiviit, patsiendil on hambaproteesid</text>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Toitumine [0..1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- toitumise mõiste (tehniline) [1]: SNOMED CT: 364646003 Toitumine (Characteristics of eating (observable entity))-->
+													<code code="364646003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Toitumine"/>
+													<!--toitumise piirangute kirjeldus [0..1] - Patsiendil esinevate toitumise piirangute vabatekstiline kirjeldus. Täidetakse juhul, kui toitumise loendist valitud "toitumise piirangud"-->
+													<text>toitumise piirangute kirjeldus</text>
+													<!-- toitumine [1..*]-->
+													<value xsi:type="CD" code="289141003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Sööb regulaarselt">
+														<translation code="289141003" codeSystem="1.3.6.1.4.1.28284.6.2.1.345.1" codeSystemName="Hinnang toitumisele" displayName="Sööb regulaarselt" xsi:type="CD"/>
+													</value>
+												</observation>
+											</entryRelationship>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Abivahendid ja meditsiiniseadmed [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- meditsiiniseadme ja abivahendi mõiste (tehniline) [1]: SNOMED CT: 272181003 Meditsiiniseade ja abivahend (Clinical equipment and/or device (physical object))-->
+											<code code="272181003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Meditsiiniseade ja abivahend"/>
+											<!--kasutatav meditsiiniseade [1..*]-->
+											<value xsi:type="CD" code="467158009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Duššitool">
+												<translation code="467158009" codeSystem="1.3.6.1.4.1.28284.6.2.1.321.1" codeSystemName="Abivahendid ja meditsiiniseadmed" displayName="Duššitool" xsi:type="CD"/>
+											</value>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Terviseseisund - Kognitiivne ja vaimse tervise seisund [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- vaimse funktsiooni mõiste [1] : SNOMED CT: 285231000 Vaimsed funktsioonid (Mental function (observable entity)) -->
+									<code code="285231000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vaimsed funktsioonid"/>
+									<!-- märkused [0..1]-->
+									<text>Täiendavad märkused kognitiivse ja vaimse tervise seisundi osas</text>
+									<!--Mall: Mälu [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- mälu mõiste (tehniline) [1]: SNOMED CT: 363887009 Mälu (Memory observable (observable entity)) -->
+											<code code="363887009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Mälu"/>
+											<!-- hinnang mälule [1..*]-->
+											<value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.341.1" codeSystemName="Hinnang mälule" displayName="mälu on korras"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Emotsionaalse enesetunde skoor [0..6]-->
+									<!--Mall: Emotsionaalse enesetunde skoor (Depressiivsuse hindamise skoor)-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- depressiivsuse hindamise skoori mõiste (tehniline) [1]: SNOMED CT: 35489007 Depressioon (Depressive disorder (disorder)) + 280434008 Alamskaala skoor (Subscale score (qualifier value)) -->
+											<code code="35489007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Depressioon">
+												<qualifier>
+													<value code="280434008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Alamskaala skoor"/>
+												</qualifier>
+											</code>
+											<!--skoori kirjeldus [0..1]-->
+											<text>skoori kirjeldus</text>
+											<!--depressiivsuse hindamise skoor [1]-->
+											<value xsi:type="INT" value="7"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Emotsionaalse enesetunde skoor (Üldise ärevuse hindamise skoor) -->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- üldise ärevuse hindamise skoori mõiste (tehniline) [1]: SNOMED CT: 197480006 Ärevus (Anxiety disorder (disorder)) + 280434008 Alamskaala skoor (Subscale score (qualifier value)) -->
+											<code code="197480006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ärevus">
+												<qualifier>
+													<value code="280434008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Alamskaala skoor"/>
+												</qualifier>
+											</code>
+											<!--skoori kirjeldus [0..1]-->
+											<text>skoori kirjeldus</text>
+											<!--üldise ärevuse hindamise skoor [1]-->
+											<value xsi:type="INT" value="5"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Emotsionaalse enesetunde skoor (Agorafoobia-paanika hindamise skoor)-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- agorafoobia-paanika hindamise skoori mõiste (tehniline) [1]: SNOMED CT: 191722009 Agorafoobia paanikahoogudega Agoraphobia with panic attacks (disorder)) + 280434008 Alamskaala skoor (Subscale score (qualifier value)) -->
+											<code code="191722009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Agorafoobia paanikahoogudega">
+												<qualifier>
+													<value code="280434008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Alamskaala skoor"/>
+												</qualifier>
+											</code>
+											<!--skoori kirjeldus [0..1]-->
+											<text>skoori kirjeldus</text>
+											<!--agorafoobia-paanika hindamise skoor [1]-->
+											<value xsi:type="INT" value="1"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Emotsionaalse enesetunde skoor (Sotsiaalärevuse hindamise skoor)-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- sotsiaalärevuse hindamise skoori mõiste (tehniline) [1]: SNOMED CT: 25501002 Sotsiaalfoobia (Social phobia (disorder)) + 280434008 Alamskaala skoor (Subscale score (qualifier value)) -->
+											<code code="25501002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Sotsiaalfoobia">
+												<qualifier>
+													<value code="280434008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Alamskaala skoor"/>
+												</qualifier>
+											</code>
+											<!--skoori kirjeldus [0..1]-->
+											<text>skoori kirjeldus</text>
+											<!--sotsiaalärevuse hindamise skoor  [1]-->
+											<value xsi:type="INT" value="0"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Emotsionaalse enesetunde skoor (Asteenia hindamise skoor)-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- asteenia hindamise skoori mõiste (tehniline) [1]: SNOMED CT: 13791008 Asteenia (Asthenia (finding)) + 280434008 Alamskaala skoor (Subscale score (qualifier value)) -->
+											<code code="13791008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Asteenia">
+												<qualifier>
+													<value code="280434008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Alamskaala skoor"/>
+												</qualifier>
+											</code>
+											<!--skoori kirjeldus [0..1]-->
+											<text>skoori kirjeldus</text>
+											<!-- asteenia hindamise skoor  [1]-->
+											<value xsi:type="INT" value="5"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Emotsionaalse enesetunde skoor (Insomnia hindamise skoor)-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- insomnia hindamise skoori mõiste (tehniline) [1]: SNOMED CT: 193462001 Insomnia (Insomnia (disorder)) + 280434008 Alamskaala skoor (Subscale score (qualifier value)) -->
+											<code code="193462001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Insomnia">
+												<qualifier>
+													<value code="280434008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Alamskaala skoor"/>
+												</qualifier>
+											</code>
+											<!--skoori kirjeldus [0..1]-->
+											<text>skoori kirjeldus</text>
+											<!-- insomnia hindamise skoor  [1]-->
+											<value xsi:type="INT" value="3"/>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Käitumine [0..1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- hinnang käitumisele mõiste (tehniline) [1]: SNOMED CT: 363896009 Hinnang käitumisele (Behavior observable (observable entity)) -->
+											<code code="363896009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hinnang käitumisele"/>
+											<!-- hinnang käitumisele  [1]-->
+											<value xsi:type="CD" code="51746009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Probleemideta käitumine">
+												<translation code="51746009" codeSystem="1.3.6.1.4.1.28284.6.2.1.339.1" codeSystemName="Hinnang käitumisele" displayName="Probleemideta käitumine" xsi:type="CD"/>
+											</value>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Terviseseisund - Magamine [0..1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- hinnang unele mõiste [1] : SNOMED CT: 363817001 Hinnang unele (Sleep related observable (observable entity)) -->
+									<code code="363817001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hinnang unele"/>
+									<!-- märkused [0..1]-->
+									<text>Täiendavad märkused magamise osas</text>
+									<!--magamise hinnang [1], hinnang magamisega seotud probleemide esinemisele-->
+									<value xsi:type="CD" code="314939008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Probleeme ei esine">
+										<translation code="314939008" codeSystem="1.3.6.1.4.1.28284.6.2.1.346.1" codeSystemName="Hinnang unele" displayName="Probleeme ei esine" xsi:type="CD"/>
+									</value>
+									<!--Mall: Une kestus [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- une kestuse mõiste (tehniline) [1]: SNOMED CT: 248263006 Une kestus (Duration of sleep (observable entity)) -->
+											<code code="248263006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Une kestus"/>
+											<!-- une kestus ööpäevas[1], tundides -->
+											<value xsi:type="PQ" unit="h" value="8"/>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<!-- Mall: Terviseseisund - naha seisund [1]-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- naha seisundi mõiste [1] : SNOMED CT: 422000003 Naha seisund (Skin condition (observable entity)) -->
+									<code code="422000003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Naha seisund"/>
+									<!-- märkused [0..1] - naha seisundiga seotud vabatekstilised märkused-->
+									<text>Täiendavad märkused naha seisundi osas</text>
+									<!--Mall: Lamatise tekkeriski hindamise skoor [1]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- lamatise tekkeriski hindamise skoori mõiste (tehniline) [1]: 443428004 Lamatise tekkeriski skoor Bradeni skaalal-->
+											<code code="443428004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lamatise tekkeriski skoor Bradeni skaalal"/>
+											<!--skoori kirjeldus [0..1]-->
+											<text>skoori kirjeldus</text>
+											<!-- skoor [1], täisarv : Lamatise tekkeriski hindamise skoor Bradeni skaala alusel. Vajalik õendusindikaatorite arvutamiseks. Mida väiksem, seda kõrgem tekkerisk.-->
+											<value xsi:type="INT" value="18"/>
+										</observation>
+									</entryRelationship>
+									<!-- Mall: Haav või haavand [0..*]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- haava mõiste (tehniline) [1] : SNOMED CT: 416462003 Haav (Wound (disorder)) -->
+											<code code="416462003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Haav"/>
+											<!-- kirjeldus [0..1]-->
+											<text>Vasaku sääre eespinnal alumises kolmandikus paiknev haavand. 
+											Patsiendi sõnul tegu kroonilise haavandiga, mida on ravitud 2 aastat. Haavandi suurus teenuse jooksul muutunud ei ole. 
+											Haavandi ümbrus kergelt punetav, ääred kohati matsereerunud. </text>
+											<!--hooldusel kasutatud vahendid [1]-->
+											<methodCode>
+												<originalText>Prontosan puhastusvedelik, prontosan-X geel</originalText>
+											</methodCode>
+											<!--asukoha kirjeldus [1]-->
+											<targetSiteCode>
+												<originalText>Vasaku sääre eespinna alumine kolmandik</originalText>
+											</targetSiteCode>
+											<!--Mall: Pikkus [1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- pikkuse mõiste (tehniline) [1]: SNOMED CT: 410668003 Pikkus (Length property (qualifier value)) -->
+													<code code="410668003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pikkus"/>
+													<!-- pikkus[1] , reaalarv, ühik "cm"-->
+													<value xsi:type="PQ" unit="cm" value="20"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Laius [1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- laiuse mõiste (tehniline) [1]: SNOMED CT: 103355008 Laius (Width (qualifier value))-->
+													<code code="103355008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Laius"/>
+													<!-- laius [1], reaalarv, ühik "cm"-->
+													<value xsi:type="PQ" unit="cm" value="14.5"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Sügavus [0..1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- sügavuse mõiste (tehniline) [1]: SNOMED CT: 131197000 Sügavus (Depth (qualifier value)) -->
+													<code code="131197000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Sügavus"/>
+													<!-- sügavus [1] , reaalarv, ühik cm või mm-->
+													<value xsi:type="PQ" unit="cm" value="1"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Haava/haavandi põhi [1] : haava/haavandi põhja tüüp-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- haava põhja mõiste (tehniline) [1]: SNOMED CT: 1191000124107 Haava põhi (Wound bed appearance (observable entity)) -->
+													<code code="1191000124107" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Haava põhi"/>
+													<!-- põhja tüüp [1..mitu]-->
+													<value xsi:type="CD" code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.344.1" codeSystemName="Haava või haavandi põhi" displayName="kollane faas"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Viimase hoolduse kuupäev [1]-->
+											<entryRelationship typeCode="COMP">
+												<act classCode="ACT" moodCode="EVN">
+													<!-- hoolduse mõiste (tehniline) [1] : SNOMED CT: 225365006 Hooldusrežiim (Care regime (regime/therapy)) + 6493001 Hiljutine (Recent (qualifier value))-->
+													<code code="225365006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hooldusrežiim">
+														<qualifier>
+															<value code="6493001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hiljutine"/>
+														</qualifier>
+													</code>
+													<!--viimase hoolduse kuupäev [1], struktuur: aaaakkpp-->
+													<effectiveTime value="20180710"/>
+												</act>
+											</entryRelationship>
+										</observation>
+									</entryRelationship>
+									<!-- Mall: Lamatis [0..*]-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!-- lamatise mõiste (tehniline) [1]: 399912005 Lamatis -->
+											<code code="399912005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lamatis"/>
+											<!-- kirjeldus [0..1] : Vajadusel saab märkida lamatise sügavust, põhja, ümbruse, haavaeritise kirjeldust jm-->
+											<text>Lamatise suurus vähenemas, ümbrus punetuseta, eritis minimaalne. Mepilex Lite surve vähendamiseks, minimaalse eritise kogumiseks.</text>
+											<!--hooldusel kasutatud vahendid [1]-->
+											<methodCode>
+												<originalText>Mepilex Lite plaaster</originalText>
+											</methodCode>
+											<!--asukoha kirjeldus [1]-->
+											<targetSiteCode>
+												<originalText>ristluupiirkonna nahk</originalText>
+											</targetSiteCode>
+											<!--Mall: Pikkus [1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- pikkuse mõiste (tehniline) [1]: SNOMED CT: 410668003 Pikkus (Length property (qualifier value)) -->
+													<code code="410668003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pikkus"/>
+													<!-- pikkus, reaalarv [1]-->
+													<value xsi:type="PQ" unit="cm" value="2"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Laius [1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- laiuse mõiste (tehniline) [1]: SNOMED CT: 103355008 Laius (Width (qualifier value))-->
+													<code code="103355008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Laius"/>
+													<!-- laius, reaalarv [1]-->
+													<value xsi:type="PQ" unit="cm" value="3"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Lamatise aste [1]-->
+											<entryRelationship typeCode="COMP">
+												<observation classCode="OBS" moodCode="EVN">
+													<!-- aste mõiste (tehniline) [1]: SNOMED CT: 420592002 Lamatise aste (Pressure ulcer stage (observable entity))-->
+													<code code="420592002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lamatise aste"/>
+													<!-- aste  [1] :lamatise aste EPUAP/NPUAP klassifikatsiooni alusel-->
+													<value xsi:type="CD" code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.340.1" codeSystemName="Lamatise aste" displayName="II aste – osaline nahakihtide kahjustus"/>
+												</observation>
+											</entryRelationship>
+											<!--Mall: Viimase hoolduse kuupäev [1]-->
+											<entryRelationship typeCode="REFR">
+												<act classCode="ACT" moodCode="EVN">
+													<!-- hoolduse mõiste (tehniline) [1] : SNOMED CT: 225365006 Hooldusrežiim (Care regime (regime/therapy)) + 6493001 Hiljutine (Recent (qualifier value))-->
+													<code code="225365006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hooldusrežiim">
+														<qualifier>
+															<value code="6493001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hiljutine"/>
+														</qualifier>
+													</code>
+													<!--viimase hoolduse kuupäev [1]-->
+													<effectiveTime value="20180710"/>
+												</act>
+											</entryRelationship>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL: Ülevaade patsiendile osutatud konsultatsioonidest ja koduvisiitidest [0..1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1]  "NURSING_CONSULT"-->
+					<code code="NURSING_CONSULT" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Ülevaade osutatud konsultatsioonidest ja koduvisiitidest"/>
+					<!-- sektsiooni pealkiri  [1]-->
+					<title>Ülevaade osutatud konsultatsioonidest ja koduvisiitidest</title>
+					<!-- sektskiooni sisu [1] -->
+					<text>
+						<paragraph>
+							<content>Teostatud koduviitide arv: 8 </content>
+						</paragraph>
+						<table>
+							<tbody>
+								<tr>
+									<th>Konsultatsiooni aeg</th>
+									<th>Eesmärk/Põhjus</th>
+									<th>Otsus/Tulemus</th>
+									<th>Teostaja</th>
+								</tr>
+								<tr>
+									<td>10.07.2018</td>
+									<td>Konsultatsiooni eesmärgi/põhjuse vabatekstiline kirjeldus</td>
+									<td>Konsultatsiooni tulemuse vabatekstiline kirjeldus</td>
+									<td>Mari Mänd (N12345), õde</td>
+								</tr>
+							</tbody>
+						</table>
+					</text>
+					<!--Teostatud koduvisiitide arv [0..1]-->
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- teostatud koduvisiitide arvu mõiste (tehniline) [1] : SNOMED CT: 439708006 Koduvisiit (Home visit (procedure)) + 252109000 Kordade arv (Number of times (qualifier value))-->
+							<code code="439708006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Koduvisiit">
+								<qualifier>
+									<value code="252109000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kordade arv"/>
+								</qualifier>
+							</code>
+							<!--teostatud koduvisiitide arv [1] : Teenuse jooksul teostatud koduvisiitide arv, täisarv -->
+							<value xsi:type="INT" value="8"/>
+						</observation>
+					</entry>
+					<!--Konsultatsioon [0..*]-->
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<!--konsultatsiooni mõiste (tehniline) [1] : SNOMED CT: 11429006 Konsultatsioon (Consultation (procedure))-->
+							<code code="11429006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Konsultatsioon"/>
+							<!--kosultatsiooni kuupäev [1] : Konsultatsiooni teostamise kuupäev , struktuur: aaaakkpp-->
+							<effectiveTime value="20180710"/>
+							<!--eesmärk/põhjus [1] : Konsultatsiooni eesmärgi/põhjuse vabatekstiline kirjeldus-->
+							<reasonCode>
+								<originalText>Konsultatsiooni eesmärgi/põhjuse vabatekstiline kirjeldus</originalText>
+							</reasonCode>
+							<!--otsus / tulemus [1] : Konsultatsiooni tulemuse vabatekstiline kirjeldus-->
+							<value xsi:type="ED">Konsultatsiooni tulemuse vabatekstiline kirjeldus</value>
+							<!--MALL: Konsultatsiooni teostaja [1]-->
+							<performer typeCode="PRF">
+								<assignedEntity classCode="ASSIGNED">
+									<!--tervishoiutöötaja registreerimistõendi number / mitte-tervishoiutöötaja isikukood [1]-->
+									<!--Tervishoiutöötaja koodi OID: 1.3.6.1.4.1.28284.6.2.4.9
+									tervishoiuteenuse osutamisel osalev tervishoiutöötaja registreeringut mitteomava isiku OID: 1.3.6.1.4.1.28284.6.2.4.103-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="N12345"/>
+									<!--ameti kood ja nimetus [1]-->
+									<code codeSystem="1.3.6.1.4.1.28284.6.2.3.1.2" code="5322" codeSystemName="Ametite klassifikaator" displayName="hooldaja (kodus)"/>
+									<!--ees- ja perekonnanimi [1]-->
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<given>Mari</given>
+											<family>Mänd</family>
+										</name>
+									</assignedPerson>
+								</assignedEntity>
+							</performer>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!--MALL: Õendusabiteenuse tegevuste sektsioon [1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "NURSE_SUM" -->
+					<code code="NURSE_SUM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Patsiendile osutatud õendusabiteenuse tegevused"/>
+					<!-- sektsiooni pealkiri [1] -->
+					<title>Patsiendile osutatud õendusabiteenuse tegevused</title>
+					<!-- sektskiooni sisu [1] -->
+					<text>
+						<table>
+							<tbody>
+								<tr>
+									<th>Tegevus</th>
+									<th>Kirjeldus</th>
+									<th>Sagedus</th>
+								</tr>
+								<tr>
+									<td>INR mõõtmine</td>
+									<td>INR soovitatav väärtus 2,0 - 3,0</td>
+									<td>1 x nädalas</td>
+								</tr>
+								<tr>
+									<td>pereliikmete juhendamine ja õpetamine</td>
+									<td>juhendada pereliikmeid kuidas patsienti igapäevatoimingutes abistada</td>
+									<td/>
+								</tr>
+							</tbody>
+						</table>
+					</text>
+					<!--MALL: Õendusabiteenuse tegevus[1..mitu]-->
+					<entry typeCode="COMP">
+						<!--MALL: Õendusabiteenuse tegevus[1..mitu]-->
+						<observation classCode="OBS" moodCode="RQO">
+							<!-- tegevus [1]-->
+							<code code="20107" codeSystem="1.3.6.1.4.1.28284.6.2.1.328.1" codeSystemName="Õendusabiteenuse tegevused" displayName="INR mõõtmine"/>
+							<!--kirjeldus [0..1]-->
+							<text>INR soovitatav väärtus 2,0 - 3,0</text>
+							<!--sagedus : value - sageduse arv ajaühikus, unit -  ajaühik UCUM-s (min - minutis, h - tunnis, d- ööpäevas, wk - nädalas, mo - kuus, y - aastas) [0..1]-->
+							<value xsi:type="PIVL_TS">
+								<period value="1" unit="wk"/>
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!-- tegevus [1]-->
+							<code code="403" codeSystem="1.3.6.1.4.1.28284.6.2.1.328.1" codeSystemName="Õendusabiteenuse tegevused" displayName="pereliikmete juhendamine ja õpetamine"/>
+							<!--kirjeldus [0..1]-->
+							<text>juhendada pereliikmeid kuidas patsienti igapäevatoimingutes abistada</text>
+							<!--sagedus : value - sageduse arv ajaühikus, unit -  ajaühik UCUM-s (min - minutis, h - tunnis, d- ööpäevas, wk - nädalas, mo - kuus, y - aastas) [0..1]-->
+							<!--<value xsi:type="PIVL_TS">
+								<period value="1" unit="wk"/>
+							</value>-->
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL: Soovitused edaspidiseks ÕE sektsioon [1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1]:  "NURSE_REGIME" -->
+					<code code="REGIME" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Reziimi ja ravialased soovitused"/>
+					<!-- sektsiooni pealkiri [1] -->
+					<title>Tähelepanekud ja soovitused edaspidiseks</title>
+					<!-- sektsiooni sisu [1] -->
+					<text>
+						<paragraph>
+							<caption>Soovitused perearstile</caption>
+							<content>Vabatekstilised soovitused perearstile</content>
+						</paragraph>
+						<paragraph>
+							<caption>Soovitused patsiendile, lähedasele</caption>
+							<content>Vabatekstilised soovitused patsiendile/lähedastele</content>
+						</paragraph>
+						<paragraph>
+							<caption>Patsient vajab järgnevat tervishoiuteenust</caption>
+							<content>Jah</content>
+						</paragraph>
+						<paragraph>
+							<caption>Patsient vajab järgnevat sotsiaalteenust</caption>
+							<content>Jah</content>
+						</paragraph>
+					</text>
+					<!--MALL: Soovitused [0..2]-->
+					<!--Soovitused perearstile [0..1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!-- soovituse mõiste [1] : SNOMED CT: 427272008 Soovitused arstile (Recommendation to physician (procedure))-->
+							<code code="427272008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Soovitused arstile"/>
+							<!-- soovitused [1] : Vabatekstilised soovitused-->
+							<text>Vabatekstilised soovitused perearstile</text>
+						</observation>
+					</entry>
+					<!-- Soovitused patsiendile/lähedastele [0..1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!-- soovituse mõiste [1] : SNOMED CT: 183049006 Soovitused patsiendile (Patient given advice (situation))-->
+							<code code="183049006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Soovitused patsiendile"/>
+							<!-- soovitused [1] : Vabatekstilised soovitused-->
+							<text>Vabatekstilised soovitused patsiendile/lähedastele</text>
+						</observation>
+					</entry>
+					<!--MALL: Vajadus järgneva teenuse järele [2]-->
+					<!--Vajadus järgneva tervishoiuteenuse järele-->
+					<entry typeCode="COMP">
+						<!--vajaduse tõeväärtus [1]: negationInd = "false" : JAH ; negationInd = "true" : EI -->
+						<observation classCode="OBS" moodCode="RQO" negationInd="false">
+							<!-- vajaduse mõiste [1] : SNOMED CT: 224891009 Tervishoiuteenused (Healthcare services (qualifier value)) + 103325001 Patsiendi vajadus (Patient need for (contextual qualifier))-->
+							<code code="224891009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Tervishoiuteenused">
+								<qualifier>
+									<value code="103325001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Patsiendi vajadus"/>
+								</qualifier>
+							</code>
+						</observation>
+					</entry>
+					<!--Vajadus järgneva sotsiaalhoolekandeteenuse järele-->
+					<entry typeCode="COMP">
+						<!--vajaduse tõeVajadus järgneva sotsiaalhoolekandeteenuse järeleväärtus [1]: negationInd = "false" : JAH ; negationInd = "true" : EI -->
+						<observation classCode="OBS" moodCode="RQO" negationInd="false">
+							<!-- vajaduse mõiste [1] SNOMED CT: 310134006 Sotsiaalteenused (Social services (qualifier value)) + 103325001 Patsiendi vajadus (Patient need for (contextual qualifier))-->
+							<code code="310134006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Sotsiaalteenused">
+								<qualifier>
+									<value code="103325001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Patsiendi vajadus"/>
+								</qualifier>
+							</code>
+						</observation>
+					</entry>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>

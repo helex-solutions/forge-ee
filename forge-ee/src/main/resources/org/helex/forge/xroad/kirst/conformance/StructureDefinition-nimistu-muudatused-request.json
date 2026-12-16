@@ -1,0 +1,119 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "nimistu-muudatused-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "nimistu_muudatused"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "gp-patient-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-muudatused-request",
+  "version": "0.1.0",
+  "name": "NimistuMuudatusedRequest",
+  "title": "NimistuMuudatusedRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the nimistu_muudatused message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-muudatused-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "nimistu-muudatused-request",
+        "path": "nimistu-muudatused-request",
+        "short": "NimistuMuudatusedRequest (X-Road wire message)",
+        "definition": "Wire shape of the nimistu_muudatused message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "nimistu-muudatused-request.request",
+        "path": "nimistu-muudatused-request.request",
+        "short": "request",
+        "definition": "Wire element request (nimistu_muudatusedRequestType) of nimistu_muudatused. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-request.request.perearst",
+        "path": "nimistu-muudatused-request.request.perearst",
+        "short": "perearst",
+        "definition": "Wire element perearst (eeIsikLihtType) of nimistu_muudatusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ee-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-request.request.nimistu",
+        "path": "nimistu-muudatused-request.request.nimistu",
+        "short": "nimistu",
+        "definition": "Wire element nimistu (nimistuKoodType) of nimistu_muudatusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-muudatused-request"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-request.request.alates",
+        "path": "nimistu-muudatused-request.request.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of nimistu_muudatusedRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-muudatused-request.request.kuni",
+        "path": "nimistu-muudatused-request.request.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of nimistu_muudatusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

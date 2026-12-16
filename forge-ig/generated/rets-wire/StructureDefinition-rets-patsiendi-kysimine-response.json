@@ -1,0 +1,136 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-patsiendi-kysimine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "patsiendi_infoResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "committee-decision"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-kysimine-response",
+  "version": "0.1.0",
+  "name": "RetsPatsiendiKysimineResponse",
+  "title": "Patsiendi info",
+  "status": "draft",
+  "experimental": false,
+  "description": "Patsiendi info. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `patsiendi_infoResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-kysimine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-patsiendi-kysimine-response",
+        "path": "rets-patsiendi-kysimine-response",
+        "short": "Patsiendi info",
+        "definition": "Patsiendi info. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `patsiendi_infoResponse`."
+      },
+      {
+        "id": "rets-patsiendi-kysimine-response.paring",
+        "path": "rets-patsiendi-kysimine-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (patsiendiKysimineRequestType) of patsiendi_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-patsiendi-kysimine-response.paring.patsient",
+        "path": "rets-patsiendi-kysimine-response.paring.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (patsientParingType) of patsiendiKysimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsient-paring"
+          }
+        ]
+      },
+      {
+        "id": "rets-patsiendi-kysimine-response.paring.aadressiga",
+        "path": "rets-patsiendi-kysimine-response.paring.aadressiga",
+        "short": "aadressiga",
+        "definition": "Wire element aadressiga (boolean) of patsiendiKysimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rets-patsiendi-kysimine-response.keha",
+        "path": "rets-patsiendi-kysimine-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (patsiendiKysimineResponseType) of patsiendi_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-patsiendi-kysimine-response.keha.patsient",
+        "path": "rets-patsiendi-kysimine-response.keha.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (patsiendiAndmedStaatus) of patsiendiKysimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-andmed-staatus"
+          }
+        ]
+      },
+      {
+        "id": "rets-patsiendi-kysimine-response.keha.aadress",
+        "path": "rets-patsiendi-kysimine-response.keha.aadress",
+        "short": "aadress",
+        "definition": "Wire element aadress (aadressType) of patsiendiKysimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-aadress"
+          }
+        ]
+      },
+      {
+        "id": "rets-patsiendi-kysimine-response.keha.vead",
+        "path": "rets-patsiendi-kysimine-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of patsiendiKysimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

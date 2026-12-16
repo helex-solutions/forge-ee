@@ -1,0 +1,117 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "mp-haigus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "chronic-care"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-haigus",
+  "version": "0.1.0",
+  "name": "MpHaigus",
+  "title": "MpHaigus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type mp_haigusType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-haigus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "mp-haigus",
+        "path": "mp-haigus",
+        "short": "MpHaigus (X-Road wire type)",
+        "definition": "Wire shape of the schema type mp_haigusType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "mp-haigus.haiguseNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "haiguse_nimi"
+          }
+        ],
+        "path": "mp-haigus.haiguseNimi",
+        "short": "haiguse_nimi",
+        "definition": "Wire element haiguse_nimi (string) of mp_haigusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-haigus.haigusOlemas",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "haigus_olemas"
+          }
+        ],
+        "path": "mp-haigus.haigusOlemas",
+        "short": "haigus_olemas",
+        "definition": "Wire element haigus_olemas (boolean) of mp_haigusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "mp-haigus.haigeJalgimisel",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "haige_jalgimisel"
+          }
+        ],
+        "path": "mp-haigus.haigeJalgimisel",
+        "short": "haige_jalgimisel",
+        "definition": "Wire element haige_jalgimisel (boolean) of mp_haigusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "mp-haigus.ravimiMyykKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravimi_myyk_kp"
+          }
+        ],
+        "path": "mp-haigus.ravimiMyykKp",
+        "short": "ravimi_myyk_kp",
+        "definition": "Wire element ravimi_myyk_kp (date) of mp_haigusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

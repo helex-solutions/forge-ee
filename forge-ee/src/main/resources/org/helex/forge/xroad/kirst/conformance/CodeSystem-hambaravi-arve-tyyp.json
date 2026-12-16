@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "HambaraviArveTyypCs",
+  "id": "hambaravi-arve-tyyp",
+  "title": "hambaravi_arve_tyypType (2 codes)",
+  "description": "Codes hambaravi_arve_tyypType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/hambaravi-arve-tyyp",
+  "concept": [
+    {
+      "code": "ZPRH",
+      "display": "Hambaproteeside hüvitis"
+    },
+    {
+      "code": "ZHRH",
+      "display": "Hambaravihüvitis"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

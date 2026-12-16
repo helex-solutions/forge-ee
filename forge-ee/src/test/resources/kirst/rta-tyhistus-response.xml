@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rta_tyhistusResponse xmlns="http://kirst.x-road.eu">
+  <request/>
+  <response>
+    <raviarveTyhistused>
+      <item>
+        <arveHkId>HK-99001234</arveHkId>
+        <arveStaatus>99</arveStaatus>
+        <arveNumber>INV-2026-000042</arveNumber>
+        <vead>
+          <item>
+            <tyyp>I</tyyp>
+            <kood>INFO009</kood>
+            <teade>Arve tühistatud</teade>
+          </item>
+        </vead>
+      </item>
+    </raviarveTyhistused>
+  </response>
+</rta_tyhistusResponse>

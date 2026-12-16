@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "VklStaatusVs",
+  "id": "vkl-staatus",
+  "title": "vklStaatusType (5 codes)",
+  "description": "Every code of vklStaatusType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/vkl-staatus",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/vkl-staatus"
+      }
+    ]
+  }
+}

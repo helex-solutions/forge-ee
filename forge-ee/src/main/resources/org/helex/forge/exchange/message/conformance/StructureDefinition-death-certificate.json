@@ -1,0 +1,696 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "death-certificate",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/notice/death-certificate",
+  "version": "0.1.0",
+  "name": "DeathCertificate",
+  "title": "Death certificate (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A medical certificate of death to the national health information system, as doc hands it to the ledger. One entry of the request message of the event death-certificate (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/notice/death-certificate",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "death-certificate",
+        "path": "death-certificate",
+        "short": "Death certificate (message model)",
+        "definition": "A medical certificate of death to the national health information system, as doc hands it to the ledger. One entry of the request message of the event death-certificate (IXE.17 § The message)."
+      },
+      {
+        "id": "death-certificate.documentId",
+        "path": "death-certificate.documentId",
+        "short": "Document",
+        "definition": "The local id of the certificate document.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.patient",
+        "path": "death-certificate.patient",
+        "short": "Patient",
+        "definition": "Who died.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.encounter",
+        "path": "death-certificate.encounter",
+        "short": "Encounter",
+        "definition": "The encounter the certificate was written in.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.deathTime",
+        "path": "death-certificate.deathTime",
+        "short": "Time of death",
+        "definition": "When the person died.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.foundTime",
+        "path": "death-certificate.foundTime",
+        "short": "Time found",
+        "definition": "When the body was found.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place",
+        "path": "death-certificate.place",
+        "short": "Place",
+        "definition": "Where the person died.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.code",
+        "path": "death-certificate.place.code",
+        "short": "Code",
+        "definition": "The kind of place.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.display",
+        "path": "death-certificate.place.display",
+        "short": "Display",
+        "definition": "The kind of place as text.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.address",
+        "path": "death-certificate.place.address",
+        "short": "Address",
+        "definition": "The address of the place.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.address.countyCode",
+        "path": "death-certificate.place.address.countyCode",
+        "short": "County code",
+        "definition": "The county's administrative code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.address.county",
+        "path": "death-certificate.place.address.county",
+        "short": "County",
+        "definition": "The county.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.address.municipalityCode",
+        "path": "death-certificate.place.address.municipalityCode",
+        "short": "Municipality code",
+        "definition": "The municipality's administrative code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.address.municipality",
+        "path": "death-certificate.place.address.municipality",
+        "short": "Municipality",
+        "definition": "The municipality.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.address.street",
+        "path": "death-certificate.place.address.street",
+        "short": "Street",
+        "definition": "The street.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.address.houseNumber",
+        "path": "death-certificate.place.address.houseNumber",
+        "short": "House number",
+        "definition": "The house number.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.address.postalCode",
+        "path": "death-certificate.place.address.postalCode",
+        "short": "Postal code",
+        "definition": "The postal code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.organisation",
+        "path": "death-certificate.place.organisation",
+        "short": "Institution",
+        "definition": "The institution the person died at.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.organisation.reference",
+        "path": "death-certificate.place.organisation.reference",
+        "short": "Organisation",
+        "definition": "The institution's Organization.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.organisation.type",
+        "path": "death-certificate.place.organisation.type",
+        "short": "Type",
+        "definition": "The type of the reference.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.organisation.unit",
+        "path": "death-certificate.place.organisation.unit",
+        "short": "Unit",
+        "definition": "The ward.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.organisation.code",
+        "path": "death-certificate.place.organisation.code",
+        "short": "Code",
+        "definition": "The institution's registry code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.organisation.name",
+        "path": "death-certificate.place.organisation.name",
+        "short": "Name",
+        "definition": "The institution's name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.place.text",
+        "path": "death-certificate.place.text",
+        "short": "Text",
+        "definition": "The place as free text.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.manner",
+        "path": "death-certificate.manner",
+        "short": "Manner",
+        "definition": "The manner of death.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.determinationMethod",
+        "path": "death-certificate.determinationMethod",
+        "short": "Determination method",
+        "definition": "How the cause of death was determined.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.causeAuthor",
+        "path": "death-certificate.causeAuthor",
+        "short": "Cause author",
+        "definition": "Who determined the cause of death.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.causes",
+        "path": "death-certificate.causes",
+        "short": "Causes",
+        "definition": "The lines of the cause of death.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.causes.line",
+        "path": "death-certificate.causes.line",
+        "short": "Line",
+        "definition": "The line of the certificate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.causes.code",
+        "path": "death-certificate.causes.code",
+        "short": "Code",
+        "definition": "The cause.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.causes.text",
+        "path": "death-certificate.causes.text",
+        "short": "Text",
+        "definition": "The cause as free text.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.causes.interval",
+        "path": "death-certificate.causes.interval",
+        "short": "Interval",
+        "definition": "The interval from onset to death.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.causes.interval.start",
+        "path": "death-certificate.causes.interval.start",
+        "short": "Start",
+        "definition": "When the cause began.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.causes.interval.end",
+        "path": "death-certificate.causes.interval.end",
+        "short": "End",
+        "definition": "When the cause ended.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.autopsy",
+        "path": "death-certificate.autopsy",
+        "short": "Autopsy",
+        "definition": "Whether an autopsy was done.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal",
+        "path": "death-certificate.perinatal",
+        "short": "Perinatal",
+        "definition": "The perinatal part of the certificate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.mother",
+        "path": "death-certificate.perinatal.mother",
+        "short": "Mother",
+        "definition": "The mother of the child.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.mother.reference",
+        "path": "death-certificate.perinatal.mother.reference",
+        "short": "Patient",
+        "definition": "The mother's Patient.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.mother.identifier",
+        "path": "death-certificate.perinatal.mother.identifier",
+        "short": "Identifier",
+        "definition": "The mother's national identifier.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.mother.identifierRoot",
+        "path": "death-certificate.perinatal.mother.identifierRoot",
+        "short": "Identifier root",
+        "definition": "The root of the mother's identifier.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.mother.given",
+        "path": "death-certificate.perinatal.mother.given",
+        "short": "Given name",
+        "definition": "The mother's given name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.mother.family",
+        "path": "death-certificate.perinatal.mother.family",
+        "short": "Family name",
+        "definition": "The mother's family name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.deathTiming",
+        "path": "death-certificate.perinatal.deathTiming",
+        "short": "Death timing",
+        "definition": "When the child died relative to birth.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.macerated",
+        "path": "death-certificate.perinatal.macerated",
+        "short": "Macerated",
+        "definition": "Whether the stillborn child was macerated.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.newbornTiming",
+        "path": "death-certificate.perinatal.newbornTiming",
+        "short": "Newborn timing",
+        "definition": "The term of the birth.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.gestationWeeks",
+        "path": "death-certificate.perinatal.gestationWeeks",
+        "short": "Gestation",
+        "definition": "Completed weeks of gestation.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.childrenBorn",
+        "path": "death-certificate.perinatal.childrenBorn",
+        "short": "Children born",
+        "definition": "How many children were born in the delivery.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.perinatal.weightGrams",
+        "path": "death-certificate.perinatal.weightGrams",
+        "short": "Weight",
+        "definition": "Birth weight in grams.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.certifier",
+        "path": "death-certificate.certifier",
+        "short": "Certifier",
+        "definition": "The doctor who certified the death.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.signingMethod",
+        "path": "death-certificate.signingMethod",
+        "short": "Signing method",
+        "definition": "How the notice was signed; absent on a cancel.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.signedContainer",
+        "path": "death-certificate.signedContainer",
+        "short": "Signed container",
+        "definition": "The signed container, as IxeSigning/{id}.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-certificate.nationalDocumentId",
+        "path": "death-certificate.nationalDocumentId",
+        "short": "National document",
+        "definition": "The national document id; empty on the first submit.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

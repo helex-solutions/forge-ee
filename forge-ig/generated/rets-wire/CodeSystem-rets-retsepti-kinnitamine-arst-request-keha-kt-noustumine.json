@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsRetseptiKinnitamineArstRequestKehaKtNoustumineCs",
+  "id": "rets-retsepti-kinnitamine-arst-request-keha-kt-noustumine",
+  "title": "the inline list on RetsRetseptiKinnitamineArstRequest.keha.ktNoustumine (2 codes)",
+  "description": "Codes the inline list on RetsRetseptiKinnitamineArstRequest.keha.ktNoustumine restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-retsepti-kinnitamine-arst-request-keha-kt-noustumine",
+  "concept": [
+    {
+      "code": "J",
+      "display": "Nõustun"
+    },
+    {
+      "code": "E",
+      "display": "Ei nõustu"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

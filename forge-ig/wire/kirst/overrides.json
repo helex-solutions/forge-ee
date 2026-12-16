@@ -1,0 +1,683 @@
+{
+  "_comment": [
+    "Per-service overrides for gen-xroad-fsh.py (IXE.03 AC-3): the only hand-maintained part",
+    "of the generated wire layer, and configuration rather than code. Generation never fails",
+    "on a weak schema element, so an empty file here still produces a complete model set --",
+    "it just produces one whose prose states schema facts instead of meaning.",
+    "",
+    "  models.<xsdType>    = { title, description }",
+    "  elements.<Model>.<path> or elements.<wireLocalName> = { short, definition }",
+    "  types.<Model>.<wireLocalName> = a FHIR primitive, to narrow a weak element",
+    "  names.<xsdType>     = the FSH Logical name, when the derived one is wrong or collides",
+    "",
+    "An `elements` key with no dot matches that wire local name in every model, which is how",
+    "  one entry documents isikukood everywhere it appears.",
+    "  fields.<Model>.<wireLocalName> or fields.<wireLocalName> = the JAVA field name",
+    "",
+    "On `fields`: forge-model-gen takes the Java field name from the FSH path segment and the",
+    "XML name from the wire-name extension, independently. So an entry here gives a generated",
+    "record house-convention accessors while it still reads and writes the registry's element.",
+    "Without an entry the Java name is the de-snaked wire name, so a model stays faithful to",
+    "its schema by default and only the fields someone has decided about diverge."
+  ],
+  "models": {
+    "erkIsikType": {
+      "description": "One person in an erkkaardi_taotlus2 result: their identity, the insurance-coverage flags, and the cards issued to them. Note the coverage fields are not plain booleans in the WSDL — onPikkKindlustatus is a date, onLyhikeKindlustatus is a string, only onELKindlustatus is boolean."
+    },
+    "erkKaartVaadeType": {
+      "description": "A view of one issued European Health Insurance Card: its number, the validity window, the current lifecycle status, and where/when it was sent."
+    },
+    "erkkaardi_taotlus2RequestType": {
+      "description": "Query (and, when kinnita != 0, request) a person's European Health Insurance Cards (EHIC / ERK). EHIC Phase 4a uses this operation READ-ONLY: to list the cards already issued to the card owner."
+    },
+    "erkkaardi_taotlus2ResponseType": {
+      "description": "The ERK / EHIC card-query result."
+    },
+    "igaAadressType": {
+      "description": "A postal address as carried by KIRST operations: a country plus the optional locality / street breakdown and the postal index. Shared value type (used both on the request path, e.g. a card's mailing address, and on the read path, e.g. where an issued card was sent)."
+    },
+    "isikLihtType": {
+      "description": "A person's basic identity as carried by KIRST operations: the national id plus (optionally) the name components. Shared across operations that name a person (card owner, insured person, family doctor, …)."
+    },
+    "koondarveType": {
+      "description": "One base document (raviarve) with its number, contract partner, creation date, speciality and total, plus the settlement documents (arveldus[]) that reference it. Returned by rta_koond_arve_info for a period; the EMR reconciles each document against the treatment invoices its arveldus settle."
+    },
+    "lepingRahalineLisaType": {
+      "description": "A financial-annex header on a contract: which annex (lepinguLiik × aasta × poolaasta), its name, and — for a proposal — its status and response deadline. The annex rows are fetched separately via RahalineLisaDetailRequest."
+    },
+    "lepingVastusType": {
+      "description": "One contract header returned by the query: number, validity window, and its financial annexes (rahalisedLisad)."
+    },
+    "lepingudRequestType": {
+      "description": "Query a partner's contract(s) and their financial annexes from KIRST."
+    },
+    "lepingudResponseType": {
+      "description": "The contract query result."
+    },
+    "rahalineLisaAsukohtType": {
+      "description": "The place of service (teenusKoht) on an annex row: EHAK code(s) + name(s)."
+    },
+    "rahalineLisaDetailRequestType": {
+      "description": "Fetch the detail rows of a single financial annex. The annex is keyed by lepinguLiik × aasta × poolaasta × versioon."
+    },
+    "rahalineLisaDetailResponseType": {
+      "description": "The annex-detail result."
+    },
+    "rahalineLisaErialaType": {
+      "description": "The specialty (eriala) on an annex row: code + name."
+    },
+    "rahalineLisaRidaType": {
+      "description": "One row of a financial annex: a planned volume/amount for a specialty (eriala) at a place of service (teenusKoht), plus the realised figures (tegelik, and the year-to-date tegelikAasta). Rows form a tree via reaId / ylemineId (parent row id)."
+    },
+    "rahalineLisaTegelikType": {
+      "description": "The realised figures (tegelik) on an annex row: treatment-case count, amount, and average cost per case."
+    },
+    "ravi_maksumusRequestType": {
+      "description": "Query one person's treatment-cost history (invoices, services, DRG and sums) for an invoice-start period. The remaining filters are optional."
+    },
+    "ravi_maksumusResponseType": {
+      "description": "The person's treatment-cost history for the period."
+    },
+    "rtaArstType": {
+      "description": "Performing + referring doctor on a raviarve."
+    },
+    "rtaArveldusType": {
+      "description": "One settlement document in the koondarve (consolidated-invoice) layer. kaTyyp is the document type (RE arve / RK kreedit / NA nõue / NX / PA perioodiarve / PX); kaKuluperiood is its cost period."
+    },
+    "rtaDetailType": {
+      "description": "One treatment invoice in its priced, fully-enriched form: identity, routing, status, totals (arveSummad), contract coefficients, provider + speciality names, doctor, patient, diagnoses, DRG and per-line cost, plus the settlement documents (arveldus) that reference it. Returned by rta_detail."
+    },
+    "rtaDiagnoosDetailType": {
+      "description": "One diagnosis on a priced invoice, enriched with its name (diagnoosNimi)."
+    },
+    "rtaDiagnoosType": {
+      "description": "One diagnosis: role (liikDiagnoos P/K/V), ICD code, severity."
+    },
+    "rtaDokVastusType": {
+      "description": "The payer's per-invoice submission result: assigned id (arveHkId), status, priced result (raviarveVastus), and messages (vead). Correlated to the submitted invoice by arveJrk."
+    },
+    "rtaDrgType": {
+      "description": "The payer DRG result on a priced raviarve."
+    },
+    "rtaElDokAndmedType": {
+      "description": "The entitlement-document data of a patient insured in another EU member state, carried on a raviarve."
+    },
+    "rtaHambaraviType": {
+      "description": "Dental detail on a submitted service line: tooth-formula range (hambavalemAlates/hambavalemKuni) and the DMF index code."
+    },
+    "rtaKoefitsiendidType": {
+      "description": "The contract-coefficient list wrapper (response-path)."
+    },
+    "rtaKoefitsientType": {
+      "description": "One contract coefficient applied to the priced result."
+    },
+    "rtaPatsientType": {
+      "description": "Patient identity on a raviarve."
+    },
+    "rtaSummadType": {
+      "description": "Invoice totals; arveSumma is the payer-accepted amount."
+    },
+    "rtaTeenus2Type": {
+      "description": "One price-list row returned by rta_teenused: the coded service and its name, group, validity window, membership, unit price and currency, optional DRG bounds, extra flags, bed/treatment-day count, the hospital-types it applies to (haiglaliigid) and its special conditions (tingimused). The xsd:all content model is order-insensitive."
+    },
+    "rtaTeenusDetailType": {
+      "description": "One priced service line on a detail invoice: the coded service plus its name, quantity, coefficients, cost, performing doctor, DRG weight (osakaal) and dental detail. The xsd:all content model is order-insensitive."
+    },
+    "rtaTeenusHaiglaType": {
+      "description": "One hospital-type (haiglaliik) a price-list service is tied to, with its name and validity window. The xsd:all content model is order-insensitive. Only haiglaliik is mandatory."
+    },
+    "rtaTeenusTingimusType": {
+      "description": "One special condition (tunnus) governing a price-list service: validity window, per-invoice scope, related service, allowed quantity / days and related diagnoses. The xsd:all content model is order-insensitive. Only tunnus is mandatory."
+    },
+    "rtaTeenusType": {
+      "description": "One service line submitted on a raviarve. The xsd:all content model is order-insensitive; teenusKogus is mandatory."
+    },
+    "rtaTeenusVastusType": {
+      "description": "One priced service line returned by the payer."
+    },
+    "rtaTyhistusType": {
+      "description": "One invoice to cancel at the payer: the payer-assigned id (arveHkId) and the reason code (tyhistatudPohjus = rtaPohjendusType TP001–TP011). A cancelled invoice stays at the payer with arveStaatus=99."
+    },
+    "rtaTyhistusVastusType": {
+      "description": "The payer's per-invoice cancellation result: the id (arveHkId), the resulting status (arveStaatus=99 when cancelled), the provider number (arveNumber) and any messages (vead)."
+    },
+    "rtaType": {
+      "description": "One treatment invoice (raviarve) submitted to KIRST: header + doctor + patient + diagnoses + service lines."
+    },
+    "rtaVastusType": {
+      "description": "The priced result: DRG block, totals, per-line cost."
+    },
+    "rta_detailRequestType": {
+      "description": "Read one treatment invoice in its priced form (including settlement docs) by the payer id (arveHkId) or the provider number (arveNumber)."
+    },
+    "rta_detailResponseType": {
+      "description": "The priced invoice."
+    },
+    "rta_koondArveInfoRequestType": {
+      "description": "List the payer's consolidated invoices (koondarve) and their settlement documents for a period. Every request field is optional; the payer filters on whichever are supplied."
+    },
+    "rta_koondArveInfoResponseType": {
+      "description": "The payer's consolidated invoices for the period."
+    },
+    "rta_saatmineRequestType": {
+      "description": "Submit one or more treatment invoices to KIRST. See the kindlustatus adapter for the same rule)."
+    },
+    "rta_saatmineResponseType": {
+      "description": "The payer's submission result."
+    },
+    "rta_teenusedRequestType": {
+      "description": "Query the payer service price-list (TTL / DRG service groups) with its conditions. Every request field is optional; the payer filters on whichever are supplied."
+    },
+    "rta_teenusedResponseType": {
+      "description": "The payer price-list rows for the query."
+    },
+    "rta_tyhistusRequestType": {
+      "description": "Cancel one or more submitted treatment invoices."
+    },
+    "rta_tyhistusResponseType": {
+      "description": "The payer's cancellation result."
+    },
+    "veaElementType": {
+      "description": "One KIRST processing message."
+    },
+    "veadLoeteluType": {
+      "description": "The KIRST error/warning/info list carried on most responses."
+    }
+  },
+  "elements": {
+    "ErkIsik.isik": {
+      "short": "The person",
+      "definition": "The person (isikLihtType)."
+    },
+    "ErkIsik.kaart": {
+      "short": "The cards issued to the person",
+      "definition": "The cards issued to the person (erkKaartVaadeType)."
+    },
+    "ErkIsik.onELKindlustatus": {
+      "short": "Whether the person has EU insurance coverage",
+      "definition": "Whether the person has EU insurance coverage (xsd:boolean)."
+    },
+    "ErkIsik.onLyhikeKindlustatus": {
+      "short": "Short-term insurance marker",
+      "definition": "Short-term insurance marker (xsd:string)."
+    },
+    "ErkIsik.onPikkKindlustatus": {
+      "short": "Long-term insurance date",
+      "definition": "Long-term (national) insurance date, when covered (xsd:date)."
+    },
+    "ErkKaartVaade.kehtivAlates": {
+      "short": "Valid-from date",
+      "definition": "Valid-from date."
+    },
+    "ErkKaartVaade.kehtivKuni": {
+      "short": "Valid-until date",
+      "definition": "Valid-until date."
+    },
+    "ErkKaartVaade.kuhuAadress": {
+      "short": "Address the card was sent to",
+      "definition": "Address the card was sent to (igaAadressType)."
+    },
+    "ErkKaartVaade.kuhuSaadetud": {
+      "short": "Dispatch channel",
+      "definition": "Dispatch channel (erkKuhuSaadetudType: kiri by post / byroo to bureau)."
+    },
+    "ErkKaartVaade.number": {
+      "short": "Card number",
+      "definition": "Card number."
+    },
+    "ErkKaartVaade.saatmiseAeg": {
+      "short": "Registration / dispatch date",
+      "definition": "Registration / dispatch date."
+    },
+    "ErkKaartVaade.staatus": {
+      "short": "Lifecycle status",
+      "definition": "Lifecycle status (kaartStaatus: E0001 Registreeritud / E0012 Trükkimisel / E0016 Tervisekassas / E0017 Kehtetu / E0018 Kehtiv)."
+    },
+    "ErkkaardiTaotlus2Request.request": {
+      "short": "The query parameters",
+      "definition": "The query parameters."
+    },
+    "ErkkaardiTaotlus2Request.request.aadress": {
+      "short": "Mailing address for a new card",
+      "definition": "Mailing address for a new card (igaAadressType)."
+    },
+    "ErkkaardiTaotlus2Request.request.byroo": {
+      "short": "Tervisekassa bureau",
+      "definition": "Tervisekassa bureau (byroodEnumType)."
+    },
+    "ErkkaardiTaotlus2Request.request.kinnita": {
+      "short": "Confirm flag",
+      "definition": "Confirm flag: 0 = query only (no card is ordered), non-zero = confirm."
+    },
+    "ErkkaardiTaotlus2Request.request.omanik": {
+      "short": "The card owner",
+      "definition": "The card owner (isikLihtType)."
+    },
+    "ErkkaardiTaotlus2Request.request.seotudIsikud": {
+      "short": "Whether to also return ERK info for related persons",
+      "definition": "Whether to also return ERK info for related persons (seotud_isikud)."
+    },
+    "ErkkaardiTaotlus2Response.response": {
+      "short": "The queried persons plus the fault / dispatch fields",
+      "definition": "The queried persons plus the fault / dispatch fields."
+    },
+    "ErkkaardiTaotlus2Response.response.aadress": {
+      "short": "Where a newly ordered card would be sent",
+      "definition": "Where a newly ordered card would be sent (igaAadressType)."
+    },
+    "ErkkaardiTaotlus2Response.response.byroo": {
+      "short": "Bureau a newly ordered card would be sent to",
+      "definition": "Bureau a newly ordered card would be sent to (byroodEnumType)."
+    },
+    "ErkkaardiTaotlus2Response.response.faultCode": {
+      "short": "Fault code",
+      "definition": "Fault code, when the query failed."
+    },
+    "ErkkaardiTaotlus2Response.response.faultString": {
+      "short": "Fault message",
+      "definition": "Fault message, when the query failed."
+    },
+    "ErkkaardiTaotlus2Response.response.isikud": {
+      "short": "The queried persons and their cards",
+      "definition": "The queried persons and their cards (erkIsikudType)."
+    },
+    "ErkkaardiTaotlus2Response.response.teade": {
+      "short": "Free-text message",
+      "definition": "Free-text message."
+    },
+    "ErkkaardiTaotlus2Response.response.tohibTeiseleTaotleda": {
+      "short": "Date from which the person may apply on another's behalf",
+      "definition": "Date from which the person may apply on another's behalf (xsd:date)."
+    },
+    "IgaAadress.ehak": {
+      "short": "Settlement classifier code",
+      "definition": "Settlement classifier code."
+    },
+    "IgaAadress.indeks": {
+      "short": "Postal index",
+      "definition": "Postal index."
+    },
+    "IgaAadress.korter": {
+      "short": "Apartment number",
+      "definition": "Apartment number."
+    },
+    "IgaAadress.linn": {
+      "short": "City",
+      "definition": "City, for a foreign address."
+    },
+    "IgaAadress.maakond": {
+      "short": "County",
+      "definition": "County, for a foreign address."
+    },
+    "IgaAadress.maja": {
+      "short": "House number or farm name",
+      "definition": "House number or farm name."
+    },
+    "IgaAadress.riik": {
+      "short": "Country",
+      "definition": "Country (riikType)."
+    },
+    "IgaAadress.riikTekst": {
+      "short": "Free-text country",
+      "definition": "Free-text country."
+    },
+    "IgaAadress.tanav": {
+      "short": "Street",
+      "definition": "Street."
+    },
+    "IsikLiht.firstName": {
+      "short": "Given name",
+      "definition": "Given name."
+    },
+    "IsikLiht.idCode": {
+      "short": "National identification code",
+      "definition": "National identification code (igaIsikukoodType)."
+    },
+    "IsikLiht.lastName": {
+      "short": "Family name",
+      "definition": "Family name."
+    },
+    "Koondarve.arveldus": {
+      "short": "The settlement documents that reference this base document",
+      "definition": "The settlement documents that reference this base document."
+    },
+    "LepingRahalineLisa.aasta": {
+      "short": "Annex year",
+      "definition": "Annex year."
+    },
+    "LepingRahalineLisa.ettepanekuStaatus": {
+      "short": "Proposal status",
+      "definition": "Proposal status (lepingEttepanekStaatusType)."
+    },
+    "LepingRahalineLisa.lepinguLiik": {
+      "short": "Contract kind",
+      "definition": "Contract kind (lepinguLiikType: 2 üldarstiabi, 3 eriarstiabi, …)."
+    },
+    "LepingRahalineLisa.nimi": {
+      "short": "Annex name",
+      "definition": "Annex name."
+    },
+    "LepingRahalineLisa.poolaasta": {
+      "short": "Half-year",
+      "definition": "Half-year (rtaPoolaastaType: 1 / 2 / Y full year)."
+    },
+    "LepingRahalineLisa.vastamiseTahtaeg": {
+      "short": "Proposal response deadline",
+      "definition": "Proposal response deadline."
+    },
+    "LepingVastus.rahalisedLisad": {
+      "short": "The financial-annex list wrapper",
+      "definition": "The financial-annex list wrapper."
+    },
+    "LepingudRequest.request": {
+      "short": "The contract query criteria",
+      "definition": "The contract query criteria."
+    },
+    "LepingudRequest.request.aasta": {
+      "short": "Contract year",
+      "definition": "Contract year."
+    },
+    "LepingudRequest.request.lepinguNr": {
+      "short": "Contract number",
+      "definition": "Contract number."
+    },
+    "LepingudRequest.request.versioon": {
+      "short": "Contract version",
+      "definition": "Contract version — L01 signed / L04 proposal (lepingVersioonType)."
+    },
+    "LepingudResponse.response": {
+      "short": "The returned contracts plus the processing messages",
+      "definition": "The returned contracts plus the processing messages."
+    },
+    "LepingudResponse.response.lepingud": {
+      "short": "The contract list wrapper",
+      "definition": "The contract list wrapper."
+    },
+    "RahalineLisaDetailRequest.request": {
+      "short": "The annex key",
+      "definition": "The annex key."
+    },
+    "RahalineLisaDetailRequest.request.aasta": {
+      "short": "Annex year",
+      "definition": "Annex year."
+    },
+    "RahalineLisaDetailRequest.request.lepinguLiik": {
+      "short": "Contract kind",
+      "definition": "Contract kind (lepinguLiikType)."
+    },
+    "RahalineLisaDetailRequest.request.poolaasta": {
+      "short": "Half-year",
+      "definition": "Half-year (rtaPoolaastaType: 1 / 2 / Y)."
+    },
+    "RahalineLisaDetailRequest.request.versioon": {
+      "short": "Version",
+      "definition": "Version (lepingVersioonType: L01 signed / L04 proposal)."
+    },
+    "RahalineLisaDetailResponse.response": {
+      "short": "The annex detail plus the processing messages",
+      "definition": "The annex detail plus the processing messages."
+    },
+    "RahalineLisaDetailResponse.response.rahalineLisaDetail": {
+      "short": "The annex-row list wrapper",
+      "definition": "The annex-row list wrapper."
+    },
+    "RahalineLisaRida.eriala": {
+      "short": "Specialty",
+      "definition": "Specialty."
+    },
+    "RahalineLisaRida.reaId": {
+      "short": "Row identifier",
+      "definition": "Row identifier."
+    },
+    "RahalineLisaRida.rjArv": {
+      "short": "Planned number of treatment cases",
+      "definition": "Planned number of treatment cases."
+    },
+    "RahalineLisaRida.rjProtsent1Pa": {
+      "short": "Share of cases in the first half-year",
+      "definition": "Share (%) of cases in the first half-year."
+    },
+    "RahalineLisaRida.rjkm": {
+      "short": "Planned average cost per case",
+      "definition": "Planned average cost per case."
+    },
+    "RahalineLisaRida.summa": {
+      "short": "Planned row amount",
+      "definition": "Planned row amount."
+    },
+    "RahalineLisaRida.teenusKoht": {
+      "short": "Place of service",
+      "definition": "Place of service."
+    },
+    "RahalineLisaRida.tegelik": {
+      "short": "Realised figures",
+      "definition": "Realised figures."
+    },
+    "RahalineLisaRida.tegelikAasta": {
+      "short": "Realised figures for the full year",
+      "definition": "Realised figures for the full year."
+    },
+    "RahalineLisaRida.valuuta": {
+      "short": "Row amount currency",
+      "definition": "Row amount currency (valuutaType: EUR / EEK)."
+    },
+    "RahalineLisaRida.ylemineId": {
+      "short": "Parent-row identifier",
+      "definition": "Parent-row identifier (tree grouping)."
+    },
+    "RahalineLisaTegelik.rjArv": {
+      "short": "Realised number of treatment cases",
+      "definition": "Realised number of treatment cases."
+    },
+    "RahalineLisaTegelik.rjkm": {
+      "short": "Realised average cost per case",
+      "definition": "Realised average cost per case."
+    },
+    "RahalineLisaTegelik.summa": {
+      "short": "Realised row amount",
+      "definition": "Realised row amount."
+    },
+    "RaviMaksumusRequest.request": {
+      "short": "The cost-history query filters",
+      "definition": "The cost-history query filters."
+    },
+    "RaviMaksumusResponse.response": {
+      "short": "The cost-history invoices plus any messages",
+      "definition": "The cost-history invoices plus any messages."
+    },
+    "RaviMaksumusResponse.response.arved": {
+      "short": "The list of cost-history invoices",
+      "definition": "The list of cost-history invoices; each item element is arve."
+    },
+    "RaviMaksumusResponse.response.arved.arve": {
+      "definition": "One treatment invoice in the person's cost-history returned by ravi_maksumus: identity, period dates, performing doctor (arst) and provider (tto), total, speciality, lead diagnosis, plus the enriched diagnoses, DRG and priced service lines."
+    },
+    "RaviMaksumusResponse.response.arved.arve.arst": {
+      "short": "The performing doctor",
+      "definition": "The performing doctor, code plus name."
+    },
+    "RaviMaksumusResponse.response.arved.arve.arveDiagnoosid": {
+      "short": "The enriched diagnoses list wrapper",
+      "definition": "The enriched diagnoses list wrapper."
+    },
+    "RaviMaksumusResponse.response.arved.arve.arveTeenused": {
+      "short": "The priced service-lines list wrapper",
+      "definition": "The priced service-lines list wrapper."
+    },
+    "RaviMaksumusResponse.response.arved.arve.tto": {
+      "short": "The healthcare provider",
+      "definition": "The healthcare provider, registry code plus name."
+    },
+    "Rta.arveDiagnoosid": {
+      "short": "The diagnoses list wrapper",
+      "definition": "The diagnoses list wrapper."
+    },
+    "Rta.arveTeenused": {
+      "short": "The service-lines list wrapper",
+      "definition": "The service-lines list wrapper."
+    },
+    "RtaDetail.arveDiagnoosid": {
+      "short": "The enriched diagnoses list wrapper",
+      "definition": "The enriched diagnoses list wrapper."
+    },
+    "RtaDetail.arveTeenused": {
+      "short": "The priced service-lines list wrapper",
+      "definition": "The priced service-lines list wrapper."
+    },
+    "RtaDetail.arveldus": {
+      "short": "The settlement documents referencing this invoice",
+      "definition": "The settlement documents referencing this invoice."
+    },
+    "RtaDetailRequest.request": {
+      "short": "The invoice to read",
+      "definition": "The invoice to read (by payer id or provider number)."
+    },
+    "RtaDetailResponse.response": {
+      "short": "The priced invoice plus any messages",
+      "definition": "The priced invoice plus any messages."
+    },
+    "RtaKoondArveInfoRequest.request": {
+      "short": "The query filters",
+      "definition": "The (all-optional) query filters."
+    },
+    "RtaKoondArveInfoResponse.response": {
+      "short": "The koondarve summaries plus any messages",
+      "definition": "The koondarve summaries plus any messages."
+    },
+    "RtaKoondArveInfoResponse.response.raviarved": {
+      "short": "The list of consolidated invoices",
+      "definition": "The list of consolidated invoices."
+    },
+    "RtaSaatmineRequest.request": {
+      "short": "Optional test flag + the invoices to send",
+      "definition": "Optional test flag + the invoices to send."
+    },
+    "RtaSaatmineRequest.request.raviarved": {
+      "short": "The list of invoices",
+      "definition": "The list of invoices."
+    },
+    "RtaSaatmineResponse.response": {
+      "short": "The per-invoice results",
+      "definition": "The per-invoice results."
+    },
+    "RtaSaatmineResponse.response.raviarved": {
+      "short": "The list of per-invoice results",
+      "definition": "The list of per-invoice results."
+    },
+    "RtaTeenus.teenusOsutaja": {
+      "short": "The medical professional who performed the service",
+      "definition": "The medical professional who performed the service."
+    },
+    "RtaTeenus.teenusOsutaja.arstiKood": {
+      "short": "Doctor's code, as an unconstrained string",
+      "definition": "The doctor's code. Left a bare string on purpose: the schema declares this one element type=\"arstiKood\", and no such type exists -- every other site in the WSDL writes type=\"arstiKoodType\", which restricts the string to 5-6 characters matching ([DdNnMmTtGgHh]\\d{5}). The reference is a typo in the registry's own schema. Narrowing it here would mean guessing that intent and then rejecting a value the registry itself accepts, so the facets are absent by the schema's doing and the generator says so on every run."
+    },
+    "RtaTeenus2.drg": {
+      "short": "DRG cost weight and the price band for this service",
+      "definition": "DRG cost weight and the price band (alampiir/ylempiir) for this service."
+    },
+    "RtaTeenus2.haiglaliigid": {
+      "short": "The hospital-types the service is tied to",
+      "definition": "The hospital-types the service is tied to."
+    },
+    "RtaTeenus2.tingimused": {
+      "short": "The service's special conditions",
+      "definition": "The service's special conditions."
+    },
+    "RtaTeenusDetail.teenusOsutaja": {
+      "short": "The medical professional who performed the service",
+      "definition": "The medical professional who performed the service — code plus name."
+    },
+    "RtaTeenusedRequest.request": {
+      "short": "The price-list query filters",
+      "definition": "The (all-optional) price-list query filters."
+    },
+    "RtaTeenusedResponse.response": {
+      "short": "The price-list rows plus any messages",
+      "definition": "The price-list rows plus any messages."
+    },
+    "RtaTeenusedResponse.response.teenused": {
+      "short": "The list of price-list rows",
+      "definition": "The list of price-list rows."
+    },
+    "RtaTyhistusRequest.request": {
+      "short": "The invoices to cancel",
+      "definition": "The invoices to cancel."
+    },
+    "RtaTyhistusRequest.request.raviarveTyhistused": {
+      "short": "The list of cancellations",
+      "definition": "The list of cancellations."
+    },
+    "RtaTyhistusResponse.response": {
+      "short": "The per-invoice cancellation results",
+      "definition": "The per-invoice cancellation results."
+    },
+    "RtaTyhistusResponse.response.raviarveTyhistused": {
+      "short": "The list of per-invoice results",
+      "definition": "The list of per-invoice results."
+    },
+    "RtaVastus.arveTeenused": {
+      "short": "The priced service-lines wrapper",
+      "definition": "The priced service-lines wrapper."
+    },
+    "VeaElement.element": {
+      "short": "The offending element name",
+      "definition": "The offending element name."
+    },
+    "VeaElement.kood": {
+      "short": "Message code",
+      "definition": "Message code."
+    },
+    "VeaElement.teade": {
+      "short": "Human-readable message",
+      "definition": "Human-readable message."
+    },
+    "VeaElement.tyyp": {
+      "short": "Message kind",
+      "definition": "Message kind — E viga / W hoiatus / I info."
+    }
+  },
+  "types": {},
+  "names": {},
+  "fields": {
+    "isikukood": "idCode",
+    "perenimi": "lastName",
+    "eesnimi": "firstName"
+  },
+  "java": {
+    "_comment": [
+      "Java sub-package policy for the generated wire records. Only the families that",
+      "earn their own package are listed; every other operation takes default_package.",
+      "A data type reached by operations of more than one package goes to shared_package,",
+      "which is the rule forge-ig/README.md states and the hand-written placement already",
+      "follows. Longest prefix wins. targets renames a CLASS only -- the package is",
+      "measured off the schema and cannot be declared here."
+    ],
+    "default_package": "tvl",
+    "shared_package": "common",
+    "packages": {
+      "erkkaardi": "erk",
+      "leping": "leping",
+      "rta_": "rta",
+      "ravi_maksumus": "rta"
+    },
+    "targets": {
+      "VeadLoetelu": "Vead",
+      "ErkkaardiTaotlus2Request": "ErkKaardiTaotlus2Request",
+      "ErkkaardiTaotlus2Response": "ErkKaardiTaotlus2Response",
+      "ErkKaartVaade": "ErkKaart",
+      "Koondarve": "RtaKoondarve"
+    },
+    "_targets_comment": [
+      "Renames, each pinning a class name this repo has used since the records were",
+      "hand-written, so migrating to the generated layer does not rename a type its",
+      "consumers already compile against. The model keeps the schema's name in the IG; only",
+      "the Java class differs, and the schema type each pins is named below.",
+      "VeadLoetelu=veadLoeteluType, ErkkaardiTaotlus2*=erkkaardi_taotlus2*Type (the schema",
+      "spells the family erkkaardi, one word; the Java has always capitalised the K),",
+      "ErkKaartVaade=erkKaartVaadeType, Koondarve=koondarveType (the Java has always carried",
+      "the rta prefix the schema leaves off). Each pairing was verified by comparing the",
+      "generated record's components, in order, against the hand-written one it replaces."
+    ]
+  }
+}

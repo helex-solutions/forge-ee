@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "KoondArveInfoRequestRequestKoondarveTyypVs",
+  "id": "koond-arve-info-request-request-koondarve-tyyp",
+  "title": "the inline list on KoondArveInfoRequest.request.koondarveTyyp (2 codes)",
+  "description": "Every code of the inline list on KoondArveInfoRequest.request.koondarveTyyp.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/koond-arve-info-request-request-koondarve-tyyp",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/koond-arve-info-request-request-koondarve-tyyp"
+      }
+    ]
+  }
+}

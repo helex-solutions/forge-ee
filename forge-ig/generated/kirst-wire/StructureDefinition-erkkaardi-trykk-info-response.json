@@ -1,0 +1,103 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "erkkaardi-trykk-info-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "erkkaardi_trykk_infoResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "ehic"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaardi-trykk-info-response",
+  "version": "0.1.0",
+  "name": "ErkkaardiTrykkInfoResponse",
+  "title": "ErkkaardiTrykkInfoResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the erkkaardi_trykk_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaardi-trykk-info-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "erkkaardi-trykk-info-response",
+        "path": "erkkaardi-trykk-info-response",
+        "short": "ErkkaardiTrykkInfoResponse (X-Road wire message)",
+        "definition": "Wire shape of the erkkaardi_trykk_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "erkkaardi-trykk-info-response.request",
+        "path": "erkkaardi-trykk-info-response.request",
+        "short": "request",
+        "definition": "Wire element request (erkkaardi_trykk_infoRequestType) of erkkaardi_trykk_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-trykk-info-response.request.batchId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "batch_id"
+          }
+        ],
+        "path": "erkkaardi-trykk-info-response.request.batchId",
+        "short": "batch_id",
+        "definition": "Wire element batch_id (string) of erkkaardi_trykk_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-trykk-info-response.response",
+        "path": "erkkaardi-trykk-info-response.response",
+        "short": "response",
+        "definition": "Wire element response (erkkaardi_trykk_infoResponseType) of erkkaardi_trykk_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "erkkaardi-trykk-info-response.response.batch",
+        "path": "erkkaardi-trykk-info-response.response.batch",
+        "short": "batch",
+        "definition": "Wire element batch (erkkaartBatchType) of erkkaardi_trykk_infoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaart-batch"
+          }
+        ]
+      }
+    ]
+  }
+}

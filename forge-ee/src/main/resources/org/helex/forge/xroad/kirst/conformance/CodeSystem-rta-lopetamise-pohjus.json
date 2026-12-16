@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaLopetamisePohjusCs",
+  "id": "rta-lopetamise-pohjus",
+  "title": "Lõpetamise põhjus",
+  "description": "Codes rtaLopetamisePohjusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-lopetamise-pohjus",
+  "concept": [
+    {
+      "code": "1",
+      "display": "Väljakirjutatud"
+    },
+    {
+      "code": "2",
+      "display": "Üleviidud teise haiglasse"
+    },
+    {
+      "code": "3",
+      "display": "Surnud"
+    },
+    {
+      "code": "31",
+      "display": "Surmatõendi väljastatud"
+    },
+    {
+      "code": "32",
+      "display": "Lahangule suunatud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

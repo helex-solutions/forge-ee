@@ -1,0 +1,88 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-atc-info-lower",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info-lower",
+  "version": "0.1.0",
+  "name": "RetsAtcInfoLower",
+  "title": "RetsAtcInfoLower (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type ATCInfoLowerType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info-lower",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-atc-info-lower",
+        "path": "rets-atc-info-lower",
+        "short": "RetsAtcInfoLower (X-Road wire type)",
+        "definition": "Wire shape of the schema type ATCInfoLowerType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-atc-info-lower.ATCKood",
+        "path": "rets-atc-info-lower.ATCKood",
+        "short": "ATCKood",
+        "definition": "Wire element ATCKood (ATCKoodType) of ATCInfoLowerType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-atc-info-lower.ATCNimetusEst",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ATCNimetus_est"
+          }
+        ],
+        "path": "rets-atc-info-lower.ATCNimetusEst",
+        "short": "ATCNimetus_est",
+        "definition": "Wire element ATCNimetus_est (ATCNimetusType) of ATCInfoLowerType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 500
+      },
+      {
+        "id": "rets-atc-info-lower.toimeaine",
+        "path": "rets-atc-info-lower.toimeaine",
+        "short": "toimeaine",
+        "definition": "Wire element toimeaine (toimeaine_detailArrayType) of ATCInfoLowerType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-toimeaine-detail-array"
+          }
+        ]
+      }
+    ]
+  }
+}

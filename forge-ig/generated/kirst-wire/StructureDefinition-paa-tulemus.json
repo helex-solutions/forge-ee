@@ -1,0 +1,86 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "paa-tulemus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "personal-advisor"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-tulemus",
+  "version": "0.1.0",
+  "name": "PaaTulemus",
+  "title": "PaaTulemus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type paa_tulemusType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/paa-tulemus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "paa-tulemus",
+        "path": "paa-tulemus",
+        "short": "PaaTulemus (X-Road wire type)",
+        "definition": "Wire shape of the schema type paa_tulemusType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "paa-tulemus.punktideSumma",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "punktide_summa"
+          }
+        ],
+        "path": "paa-tulemus.punktideSumma",
+        "short": "punktide_summa",
+        "definition": "Wire element punktide_summa (integer) of paa_tulemusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "paa-tulemus.tase",
+        "path": "paa-tulemus.tase",
+        "short": "tase",
+        "definition": "Wire element tase (string) of paa_tulemusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "paa-tulemus.lisatase",
+        "path": "paa-tulemus.lisatase",
+        "short": "lisatase",
+        "definition": "Wire element lisatase (string) of paa_tulemusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

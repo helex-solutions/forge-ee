@@ -1,0 +1,136 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-registreerimine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tvl_registreerimineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-registreerimine-response",
+  "version": "0.1.0",
+  "name": "TvlRegistreerimineResponse",
+  "title": "TvlRegistreerimineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the tvl_registreerimineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-registreerimine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-registreerimine-response",
+        "path": "tvl-registreerimine-response",
+        "short": "TvlRegistreerimineResponse (X-Road wire message)",
+        "definition": "Wire shape of the tvl_registreerimineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-registreerimine-response.request",
+        "path": "tvl-registreerimine-response.request",
+        "short": "request",
+        "definition": "Wire element request (tvl_registreerimineRequestType) of tvl_registreerimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-registreerimine-response.request.testimine",
+        "path": "tvl-registreerimine-response.request.testimine",
+        "short": "testimine",
+        "definition": "Wire element testimine (boolean) of tvl_registreerimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "tvl-registreerimine-response.request.tvl",
+        "path": "tvl-registreerimine-response.request.tvl",
+        "short": "tvl",
+        "definition": "Wire element tvl (tvlArstilt2Type) of tvl_registreerimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arstilt-2"
+          }
+        ]
+      },
+      {
+        "id": "tvl-registreerimine-response.response",
+        "path": "tvl-registreerimine-response.response",
+        "short": "response",
+        "definition": "Wire element response (tvl_registreerimineResponseType) of tvl_registreerimineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-registreerimine-response.response.tvl",
+        "path": "tvl-registreerimine-response.response.tvl",
+        "short": "tvl",
+        "definition": "Wire element tvl (untyped) of tvl_registreerimineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-registreerimine-response.response.tvl.tvlId",
+        "path": "tvl-registreerimine-response.response.tvl.tvlId",
+        "short": "tvlId",
+        "definition": "Wire element tvlId (string) of tvl_registreerimineResponseType.tvl. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-registreerimine-response.response.vead",
+        "path": "tvl-registreerimine-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of tvl_registreerimineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

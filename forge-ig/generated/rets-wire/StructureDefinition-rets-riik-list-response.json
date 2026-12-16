@@ -1,0 +1,84 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-riik-list-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "riik_listResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-riik-list-response",
+  "version": "0.1.0",
+  "name": "RetsRiikListResponse",
+  "title": "Riigid",
+  "status": "draft",
+  "experimental": false,
+  "description": "Riigid. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `riik_listResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-riik-list-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-riik-list-response",
+        "path": "rets-riik-list-response",
+        "short": "Riigid",
+        "definition": "Riigid. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `riik_listResponse`."
+      },
+      {
+        "id": "rets-riik-list-response.paring",
+        "path": "rets-riik-list-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (riikListRequestType) of riik_listResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-riik-list-response.keha",
+        "path": "rets-riik-list-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (riikListResponseType) of riik_listResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-riik-list-response.keha.item",
+        "path": "rets-riik-list-response.keha.item",
+        "short": "item",
+        "definition": "Wire element item (string) of riikListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

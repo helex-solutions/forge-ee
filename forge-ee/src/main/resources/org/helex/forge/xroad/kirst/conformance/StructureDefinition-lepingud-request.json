@@ -1,0 +1,101 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "lepingud-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "leping"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/lepingud-request",
+  "version": "0.1.0",
+  "name": "LepingudRequest",
+  "title": "LepingudRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Query a partner's contract(s) and their financial annexes from KIRST.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/lepingud-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "lepingud-request",
+        "path": "lepingud-request",
+        "short": "LepingudRequest (X-Road wire message)",
+        "definition": "Query a partner's contract(s) and their financial annexes from KIRST."
+      },
+      {
+        "id": "lepingud-request.request",
+        "path": "lepingud-request.request",
+        "short": "The contract query criteria",
+        "definition": "The contract query criteria.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "lepingud-request.request.aasta",
+        "path": "lepingud-request.request.aasta",
+        "short": "Contract year",
+        "definition": "Contract year.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "lepingud-request.request.lepinguNr",
+        "path": "lepingud-request.request.lepinguNr",
+        "short": "Contract number",
+        "definition": "Contract number.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "lepingud-request.request.versioon",
+        "path": "lepingud-request.request.versioon",
+        "short": "Contract version",
+        "definition": "Contract version — L01 signed / L04 proposal (lepingVersioonType).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-versioon"
+        }
+      }
+    ]
+  }
+}

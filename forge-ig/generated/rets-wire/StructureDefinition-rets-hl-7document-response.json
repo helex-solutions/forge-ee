@@ -1,0 +1,144 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-hl-7document-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "hl7documentResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "hl7-envelope"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-hl-7document-response",
+  "version": "0.1.0",
+  "name": "RetsHl7documentResponse",
+  "title": "HL7 dokument",
+  "status": "draft",
+  "experimental": false,
+  "description": "HL7 dokument. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `hl7documentResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-hl-7document-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-hl-7document-response",
+        "path": "rets-hl-7document-response",
+        "short": "HL7 dokument",
+        "definition": "HL7 dokument. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `hl7documentResponse`."
+      },
+      {
+        "id": "rets-hl-7document-response.paring",
+        "path": "rets-hl-7document-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (hl7documentRequestType) of hl7documentResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-hl-7document-response.paring.HL7encoding",
+        "path": "rets-hl-7document-response.paring.HL7encoding",
+        "short": "HL7encoding",
+        "definition": "Wire element HL7encoding (hl7encodingType) of hl7documentRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-hl-7encoding"
+        }
+      },
+      {
+        "id": "rets-hl-7document-response.paring.HL7document",
+        "path": "rets-hl-7document-response.paring.HL7document",
+        "short": "HL7document",
+        "definition": "Wire element HL7document (hl7documentType) of hl7documentRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-hl-7document-response.keha",
+        "path": "rets-hl-7document-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (hl7documentResponseType) of hl7documentResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-hl-7document-response.keha.HL7encoding",
+        "path": "rets-hl-7document-response.keha.HL7encoding",
+        "short": "HL7encoding",
+        "definition": "Wire element HL7encoding (hl7encodingType) of hl7documentResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-hl-7encoding"
+        }
+      },
+      {
+        "id": "rets-hl-7document-response.keha.HL7document",
+        "path": "rets-hl-7document-response.keha.HL7document",
+        "short": "HL7document",
+        "definition": "Wire element HL7document (hl7documentType) of hl7documentResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-hl-7document-response.keha.vead",
+        "path": "rets-hl-7document-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of hl7documentResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

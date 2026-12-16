@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Applied to the staged copy build/xjc/input (cda.xjb next to schema/), see build.gradle.kts.
+  xjc bindings for the national CDA R2 schema set (see forge-ee/README.md).
+  One Java package per XML namespace:
+    urn:hl7-org:v3        -> org.helex.forge.cda.v3   (POCD_MT000040, datatypes, StrucDoc narrative)
+    urn:hl7-EE-DL-Ext:v1  -> org.helex.forge.cda.ext  (the national extension elements)
+-->
+<jaxb:bindings version="3.0"
+               xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb"
+               xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <!-- The HL7 text types are mixed content derived from mixed content: BIN (abstract, text only)
+       -> ED (+ reference, thumbnail) -> ST -> ENXP / ADXP. By default xjc binds BIN's text to
+       nothing and ED as element-only, so every title, originalText and observation text would be
+       DROPPED on read. generateMixedExtensions gives those types the `content` list (text +
+       JAXBElements) that AD, EN and the StrucDoc narrative already get. -->
+  <jaxb:globalBindings generateMixedExtensions="true"/>
+  <jaxb:bindings schemaLocation="schema/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/POCD_MT000040_EE01.xsd" node="/xs:schema">
+    <jaxb:schemaBindings>
+      <jaxb:package name="org.helex.forge.cda.v3"/>
+    </jaxb:schemaBindings>
+    <!-- section, observationMedia and regionOfInterest carry both an `id` element (II) and an
+         `ID` attribute (the narrative anchor); xjc would name both `id`. -->
+    <jaxb:bindings node="//xs:attribute[@name='ID']" multiple="true">
+      <jaxb:property name="idAttribute"/>
+    </jaxb:bindings>
+  </jaxb:bindings>
+  <jaxb:bindings schemaLocation="schema/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd" node="/xs:schema">
+    <jaxb:schemaBindings>
+      <jaxb:package name="org.helex.forge.cda.ext"/>
+    </jaxb:schemaBindings>
+    <!-- Each extension type carries a fixed realmCode="EE" ATTRIBUTE next to the realmCode ELEMENT
+         it inherits from the infrastructure root; the two cannot share a Java property name. -->
+    <jaxb:bindings node="//xs:complexType/xs:complexContent/xs:extension/xs:attribute[@name='realmCode']" multiple="true">
+      <jaxb:property name="realmCodeAttribute"/>
+    </jaxb:bindings>
+  </jaxb:bindings>
+</jaxb:bindings>

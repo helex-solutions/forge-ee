@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rahaline-lisa-detail",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-detail",
+  "version": "0.1.0",
+  "name": "RahalineLisaDetail",
+  "title": "RahalineLisaDetail (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type rahalineLisaDetailType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-detail",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rahaline-lisa-detail",
+        "path": "rahaline-lisa-detail",
+        "short": "RahalineLisaDetail (X-Road wire type)",
+        "definition": "Wire shape of the schema type rahalineLisaDetailType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rahaline-lisa-detail.item",
+        "path": "rahaline-lisa-detail.item",
+        "short": "item",
+        "definition": "Wire element item (rahalineLisaRidaType) of rahalineLisaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-rida"
+          }
+        ]
+      }
+    ]
+  }
+}

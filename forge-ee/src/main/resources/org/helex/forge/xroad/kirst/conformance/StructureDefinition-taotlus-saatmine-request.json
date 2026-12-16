@@ -1,0 +1,175 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "taotlus-saatmine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "taotlus_saatmine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "application-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/taotlus-saatmine-request",
+  "version": "0.1.0",
+  "name": "TaotlusSaatmineRequest",
+  "title": "TaotlusSaatmineRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the taotlus_saatmine message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/taotlus-saatmine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "taotlus-saatmine-request",
+        "path": "taotlus-saatmine-request",
+        "short": "TaotlusSaatmineRequest (X-Road wire message)",
+        "definition": "Wire shape of the taotlus_saatmine message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "taotlus-saatmine-request.request",
+        "path": "taotlus-saatmine-request.request",
+        "short": "request",
+        "definition": "Wire element request (taotlus_saatmineRequestType) of taotlus_saatmine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "taotlus-saatmine-request.request.taotluseLiik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "taotluse_liik"
+          }
+        ],
+        "path": "taotlus-saatmine-request.request.taotluseLiik",
+        "short": "taotluse_liik",
+        "definition": "Wire element taotluse_liik (taotlusLiikType) of taotlus_saatmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/taotlus-liik"
+        }
+      },
+      {
+        "id": "taotlus-saatmine-request.request.riik",
+        "path": "taotlus-saatmine-request.request.riik",
+        "short": "riik",
+        "definition": "Wire element riik (riikType) of taotlus_saatmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/riik"
+        }
+      },
+      {
+        "id": "taotlus-saatmine-request.request.tekst",
+        "path": "taotlus-saatmine-request.request.tekst",
+        "short": "tekst",
+        "definition": "Wire element tekst (string) of taotlus_saatmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "taotlus-saatmine-request.request.manused",
+        "path": "taotlus-saatmine-request.request.manused",
+        "short": "manused",
+        "definition": "Wire element manused (untyped) of taotlus_saatmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "taotlus-saatmine-request.request.manused.item",
+        "path": "taotlus-saatmine-request.request.manused.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of taotlus_saatmineRequestType.manused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "taotlus-saatmine-request.request.manused.item.failiNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "faili_nimi"
+          }
+        ],
+        "path": "taotlus-saatmine-request.request.manused.item.failiNimi",
+        "short": "faili_nimi",
+        "definition": "Wire element faili_nimi (string) of taotlus_saatmineRequestType.manused.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "taotlus-saatmine-request.request.manused.item.dokumendiSisu",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dokumendi_sisu"
+          }
+        ],
+        "path": "taotlus-saatmine-request.request.manused.item.dokumendiSisu",
+        "short": "dokumendi_sisu",
+        "definition": "Wire element dokumendi_sisu (ContentRef) of taotlus_saatmineRequestType.manused.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/content-ref"
+          }
+        ]
+      }
+    ]
+  }
+}

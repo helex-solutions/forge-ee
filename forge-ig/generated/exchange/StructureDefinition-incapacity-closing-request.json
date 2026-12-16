@@ -1,0 +1,131 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "incapacity-closing-request",
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-closing-request",
+  "version": "0.1.0",
+  "name": "IncapacityClosingRequest",
+  "title": "Incapacity closing request (exchange model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Finalise a certificate: the exemption has ended and the registry should close it.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-closing-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "incapacity-closing-request",
+        "path": "incapacity-closing-request",
+        "short": "Incapacity closing request (exchange model)",
+        "definition": "Finalise a certificate: the exemption has ended and the registry should close it."
+      },
+      {
+        "id": "incapacity-closing-request.idempotencyKey",
+        "path": "incapacity-closing-request.idempotencyKey",
+        "short": "Idempotency key",
+        "definition": "As on registration: a retry re-sends the same key and the adapter replays the cached outcome.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-closing-request.certificateId",
+        "path": "incapacity-closing-request.certificateId",
+        "short": "Certificate",
+        "definition": "Local id of the certificate being closed.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-closing-request.registryId",
+        "path": "incapacity-closing-request.registryId",
+        "short": "Registry id",
+        "definition": "The identifier the registry assigned when it accepted the certificate.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-closing-request.practitionerCode",
+        "path": "incapacity-closing-request.practitionerCode",
+        "short": "Practitioner code",
+        "definition": "The code the registry knows the closing practitioner by.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-closing-request.practitionerSpeciality",
+        "path": "incapacity-closing-request.practitionerSpeciality",
+        "short": "Practitioner speciality",
+        "definition": "The closing practitioner's speciality.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-closing-request.closingDecisionCode",
+        "path": "incapacity-closing-request.closingDecisionCode",
+        "short": "Closing decision",
+        "definition": "What the practitioner decided when closing: fit to work, referred onward, and so on.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-closing-request.closingDecisionDate",
+        "path": "incapacity-closing-request.closingDecisionDate",
+        "short": "Closing decision date",
+        "definition": "When the closing decision was made.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-closing-request.exemptionEndDate",
+        "path": "incapacity-closing-request.exemptionEndDate",
+        "short": "Exempt until",
+        "definition": "Last day of the exemption as closed.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

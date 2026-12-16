@@ -1,0 +1,97 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-tyhistus-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "rta_tyhistusResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus-response",
+  "version": "0.1.0",
+  "name": "RtaTyhistusResponse",
+  "title": "RtaTyhistusResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The payer's cancellation result.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-tyhistus-response",
+        "path": "rta-tyhistus-response",
+        "short": "RtaTyhistusResponse (X-Road wire message)",
+        "definition": "The payer's cancellation result."
+      },
+      {
+        "id": "rta-tyhistus-response.request",
+        "path": "rta-tyhistus-response.request",
+        "short": "request",
+        "definition": "Wire element request (rta_tyhistusRequestType) of rta_tyhistusResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-tyhistus-response.request.raviarveTyhistused",
+        "path": "rta-tyhistus-response.request.raviarveTyhistused",
+        "short": "raviarveTyhistused",
+        "definition": "Wire element raviarveTyhistused (rtaTyhistusedType) of rta_tyhistusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistused"
+          }
+        ]
+      },
+      {
+        "id": "rta-tyhistus-response.response",
+        "path": "rta-tyhistus-response.response",
+        "short": "The per-invoice cancellation results",
+        "definition": "The per-invoice cancellation results.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-tyhistus-response.response.raviarveTyhistused",
+        "path": "rta-tyhistus-response.response.raviarveTyhistused",
+        "short": "The list of per-invoice results",
+        "definition": "The list of per-invoice results.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus-vastused"
+          }
+        ]
+      }
+    ]
+  }
+}

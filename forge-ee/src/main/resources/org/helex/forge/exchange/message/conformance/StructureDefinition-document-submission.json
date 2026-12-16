@@ -1,0 +1,1827 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "document-submission",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/document/document-submission",
+  "version": "0.2.0",
+  "name": "DocumentSubmission",
+  "title": "Document submission (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A clinical summary document handed to the national health information system, as cdr, nrs or mat hands it to the ledger. One entry of the request message of the events discharge-summary, nursing-summary and birth-summary (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/document/document-submission",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "document-submission",
+        "path": "document-submission",
+        "short": "Document submission (message model)",
+        "definition": "A clinical summary document handed to the national health information system, as cdr, nrs or mat hands it to the ledger. One entry of the request message of the events discharge-summary, nursing-summary and birth-summary (IXE.17 § The message)."
+      },
+      {
+        "id": "document-submission.summaryId",
+        "path": "document-submission.summaryId",
+        "short": "Summary",
+        "definition": "The local id of the summary.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.documentId",
+        "path": "document-submission.documentId",
+        "short": "Document",
+        "definition": "The local document of the summary.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.type",
+        "path": "document-submission.type",
+        "short": "Type",
+        "definition": "The summary type; absent on a withdraw.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.templateId",
+        "path": "document-submission.templateId",
+        "short": "Template",
+        "definition": "The national template the document is built on.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.nationalDocumentId",
+        "path": "document-submission.nationalDocumentId",
+        "short": "National document",
+        "definition": "The national document id, once there is one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.bundleUrl",
+        "path": "document-submission.bundleUrl",
+        "short": "Bundle URL",
+        "definition": "Where the document Bundle is read, as /fhir/Composition/{id}/$document.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header",
+        "path": "document-submission.header",
+        "short": "Header",
+        "definition": "The national header of the document, as the producer projected it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.documentType",
+        "path": "document-submission.header.documentType",
+        "short": "Document type",
+        "definition": "The national document type code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.templateRoot",
+        "path": "document-submission.header.templateRoot",
+        "short": "Template root",
+        "definition": "The root of the national template id.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.templateId",
+        "path": "document-submission.header.templateId",
+        "short": "Template",
+        "definition": "The national template id.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.patient",
+        "path": "document-submission.header.patient",
+        "short": "Patient",
+        "definition": "The patient the document is about.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.mother",
+        "path": "document-submission.header.mother",
+        "short": "Mother",
+        "definition": "The mother, on a birth summary.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.encounter",
+        "path": "document-submission.header.encounter",
+        "short": "Encounter",
+        "definition": "The encounter the document belongs to.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.author",
+        "path": "document-submission.header.author",
+        "short": "Author",
+        "definition": "Who authored the document, as a reference; the resolved national party travels in authorParty.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.providerSubunit",
+        "path": "document-submission.header.providerSubunit",
+        "short": "Provider subunit",
+        "definition": "The author's subunit.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.caseType",
+        "path": "document-submission.header.caseType",
+        "short": "Case type",
+        "definition": "The national case type.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.caseTypeSystem",
+        "path": "document-submission.header.caseTypeSystem",
+        "short": "Case type system",
+        "definition": "The code system of the case type.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.caseId",
+        "path": "document-submission.header.caseId",
+        "short": "Case",
+        "definition": "The local id of the case.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.caseStatus",
+        "path": "document-submission.header.caseStatus",
+        "short": "Case status",
+        "definition": "The status of the case.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.caseStart",
+        "path": "document-submission.header.caseStart",
+        "short": "Case start",
+        "definition": "When the case started.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.caseEnd",
+        "path": "document-submission.header.caseEnd",
+        "short": "Case end",
+        "definition": "When the case ended.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.bedDays",
+        "path": "document-submission.header.bedDays",
+        "short": "Bed-days",
+        "definition": "Inpatient bed-days of the case.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.urgency",
+        "path": "document-submission.header.urgency",
+        "short": "Urgency",
+        "definition": "The urgency code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.urgencyDisplay",
+        "path": "document-submission.header.urgencyDisplay",
+        "short": "Urgency display",
+        "definition": "The list's display of the urgency, where it differs from the stored one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.wayOfArrival",
+        "path": "document-submission.header.wayOfArrival",
+        "short": "Way of arrival",
+        "definition": "The way-of-arrival code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.wayOfArrivalDisplay",
+        "path": "document-submission.header.wayOfArrivalDisplay",
+        "short": "Way of arrival display",
+        "definition": "The list's display of the way of arrival, where it differs from the stored one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.dischargeReason",
+        "path": "document-submission.header.dischargeReason",
+        "short": "Discharge reason",
+        "definition": "The discharge reason code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.dischargeReasonDisplay",
+        "path": "document-submission.header.dischargeReasonDisplay",
+        "short": "Discharge reason display",
+        "definition": "The list's display of the discharge reason, where it differs from the stored one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.dischargeDisposition",
+        "path": "document-submission.header.dischargeDisposition",
+        "short": "Discharge disposition",
+        "definition": "Where the patient went on discharge.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.conditionAtDischarge",
+        "path": "document-submission.header.conditionAtDischarge",
+        "short": "Condition at discharge",
+        "definition": "The condition-at-discharge code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.conditionAtDischargeDisplay",
+        "path": "document-submission.header.conditionAtDischargeDisplay",
+        "short": "Condition at discharge display",
+        "definition": "The list's display of the condition at discharge, where it differs from the stored one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.treatmentType",
+        "path": "document-submission.header.treatmentType",
+        "short": "Treatment type",
+        "definition": "The treatment type code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.treatmentTypeDisplay",
+        "path": "document-submission.header.treatmentTypeDisplay",
+        "short": "Treatment type display",
+        "definition": "The list's display of the treatment type, where it differs from the stored one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.treatmentGoal",
+        "path": "document-submission.header.treatmentGoal",
+        "short": "Treatment goal",
+        "definition": "The treatment goal code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.treatmentGoalDisplay",
+        "path": "document-submission.header.treatmentGoalDisplay",
+        "short": "Treatment goal display",
+        "definition": "The list's display of the treatment goal, where it differs from the stored one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.confidentiality",
+        "path": "document-submission.header.confidentiality",
+        "short": "Confidentiality",
+        "definition": "R when restricted, else N.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.guardianFlag",
+        "path": "document-submission.header.guardianFlag",
+        "short": "Guardian flag",
+        "definition": "Whether the document is hidden from the guardian.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.doctorFlag",
+        "path": "document-submission.header.doctorFlag",
+        "short": "Doctor flag",
+        "definition": "Whether the document is hidden from other doctors.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.practitionerCode",
+        "path": "document-submission.header.practitionerCode",
+        "short": "Practitioner code",
+        "definition": "The responsible practitioner's national code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.speciality",
+        "path": "document-submission.header.speciality",
+        "short": "Speciality",
+        "definition": "The responsible practitioner's speciality code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.providerCode",
+        "path": "document-submission.header.providerCode",
+        "short": "Provider code",
+        "definition": "The provider's registry code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.authorCode",
+        "path": "document-submission.header.authorCode",
+        "short": "Author code",
+        "definition": "The author's national code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.authorSpeciality",
+        "path": "document-submission.header.authorSpeciality",
+        "short": "Author speciality",
+        "definition": "The author's national speciality code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.patientIdentifier",
+        "path": "document-submission.header.patientIdentifier",
+        "short": "Patient identifier",
+        "definition": "The patient's national personal code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.documentNumber",
+        "path": "document-submission.header.documentNumber",
+        "short": "Document number",
+        "definition": "The local document number.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.authoredTime",
+        "path": "document-submission.header.authoredTime",
+        "short": "Authored",
+        "definition": "When the document was signed off.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.mainDiagnosis",
+        "path": "document-submission.header.mainDiagnosis",
+        "short": "Main diagnosis",
+        "definition": "The main diagnosis of the case.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.mainDiagnosis.code",
+        "path": "document-submission.header.mainDiagnosis.code",
+        "short": "Code",
+        "definition": "The diagnosis code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.mainDiagnosis.display",
+        "path": "document-submission.header.mainDiagnosis.display",
+        "short": "Display",
+        "definition": "The diagnosis display.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.mainDiagnosis.description",
+        "path": "document-submission.header.mainDiagnosis.description",
+        "short": "Description",
+        "definition": "The diagnosis description.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.mainDiagnosis.statisticalKind",
+        "path": "document-submission.header.mainDiagnosis.statisticalKind",
+        "short": "Statistical kind",
+        "definition": "The statistical kind of the diagnosis.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.mainDiagnosis.diagnosisKind",
+        "path": "document-submission.header.mainDiagnosis.diagnosisKind",
+        "short": "Diagnosis kind",
+        "definition": "The kind of the diagnosis, MAIN.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.mainDiagnosis.condition",
+        "path": "document-submission.header.mainDiagnosis.condition",
+        "short": "Condition",
+        "definition": "The Condition the main diagnosis was read from, on a nursing summary.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.riskFactors",
+        "path": "document-submission.header.riskFactors",
+        "short": "Risk factors",
+        "definition": "The alert-organism carriage of the patient, on a nursing summary (RISK_FACTOR).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.riskFactors.mrsa",
+        "path": "document-submission.header.riskFactors.mrsa",
+        "short": "MRSA",
+        "definition": "MRSA carriage: yes, no or unknown.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.riskFactors.esbl",
+        "path": "document-submission.header.riskFactors.esbl",
+        "short": "ESBL",
+        "definition": "ESBL carriage: yes, no or unknown.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.authorParty",
+        "path": "document-submission.header.authorParty",
+        "short": "Author party",
+        "definition": "The author resolved as a national party, on a nursing summary — next to the author reference, not in its place.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.authorParty.code",
+        "path": "document-submission.header.authorParty.code",
+        "short": "Code",
+        "definition": "The author's national registry code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.authorParty.speciality",
+        "path": "document-submission.header.authorParty.speciality",
+        "short": "Speciality",
+        "definition": "The author's national speciality.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.authorParty.speciality.code",
+        "path": "document-submission.header.authorParty.speciality.code",
+        "short": "Code",
+        "definition": "The speciality code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.authorParty.speciality.display",
+        "path": "document-submission.header.authorParty.speciality.display",
+        "short": "Display",
+        "definition": "The speciality name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.authorParty.given",
+        "path": "document-submission.header.authorParty.given",
+        "short": "Given name",
+        "definition": "The author's given name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.authorParty.family",
+        "path": "document-submission.header.authorParty.family",
+        "short": "Family name",
+        "definition": "The author's family name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.provider",
+        "path": "document-submission.header.provider",
+        "short": "Provider",
+        "definition": "The provider resolved as a national party, on a nursing summary.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.provider.code",
+        "path": "document-submission.header.provider.code",
+        "short": "Code",
+        "definition": "The provider's registry code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.provider.name",
+        "path": "document-submission.header.provider.name",
+        "short": "Name",
+        "definition": "The provider's name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.provider.address",
+        "path": "document-submission.header.provider.address",
+        "short": "Address",
+        "definition": "The provider's address in the national address parts.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.provider.address.lines",
+        "path": "document-submission.header.provider.address.lines",
+        "short": "Lines",
+        "definition": "The address lines.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.provider.address.city",
+        "path": "document-submission.header.provider.address.city",
+        "short": "City",
+        "definition": "The city.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.provider.address.county",
+        "path": "document-submission.header.provider.address.county",
+        "short": "County",
+        "definition": "The county.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.provider.address.postalCode",
+        "path": "document-submission.header.provider.address.postalCode",
+        "short": "Postal code",
+        "definition": "The postal code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.provider.address.country",
+        "path": "document-submission.header.provider.address.country",
+        "short": "Country",
+        "definition": "The country.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.patientParty",
+        "path": "document-submission.header.patientParty",
+        "short": "Patient party",
+        "definition": "The patient resolved as a national party, on a nursing summary.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.patientParty.personalCode",
+        "path": "document-submission.header.patientParty.personalCode",
+        "short": "Personal code",
+        "definition": "The patient's national personal code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.patientParty.gender",
+        "path": "document-submission.header.patientParty.gender",
+        "short": "Gender",
+        "definition": "The patient's administrative gender.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.patientParty.birthDate",
+        "path": "document-submission.header.patientParty.birthDate",
+        "short": "Birth date",
+        "definition": "The patient's birth date as the Patient carries it; a string because it may be partial (YYYY, YYYY-MM).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.patientParty.given",
+        "path": "document-submission.header.patientParty.given",
+        "short": "Given name",
+        "definition": "The patient's given name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.patientParty.family",
+        "path": "document-submission.header.patientParty.family",
+        "short": "Family name",
+        "definition": "The patient's family name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.patientParty.languages",
+        "path": "document-submission.header.patientParty.languages",
+        "short": "Languages",
+        "definition": "The patient's communication languages.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings",
+        "path": "document-submission.header.findings",
+        "short": "Findings",
+        "definition": "The coded nursing findings of the stay, on a nursing summary; absent parts left out.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals",
+        "path": "document-submission.header.findings.vitals",
+        "short": "Vitals",
+        "definition": "The latest vital signs and body measurements.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.pulse",
+        "path": "document-submission.header.findings.vitals.pulse",
+        "short": "Pulse",
+        "definition": "The pulse.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.pulse.value",
+        "path": "document-submission.header.findings.vitals.pulse.value",
+        "short": "Value",
+        "definition": "The measured value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.pulse.unit",
+        "path": "document-submission.header.findings.vitals.pulse.unit",
+        "short": "Unit",
+        "definition": "The UCUM unit of the value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.pulse.at",
+        "path": "document-submission.header.findings.vitals.pulse.at",
+        "short": "At",
+        "definition": "When it was measured.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.systolic",
+        "path": "document-submission.header.findings.vitals.systolic",
+        "short": "Systolic",
+        "definition": "The systolic blood pressure.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.systolic.value",
+        "path": "document-submission.header.findings.vitals.systolic.value",
+        "short": "Value",
+        "definition": "The measured value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.systolic.unit",
+        "path": "document-submission.header.findings.vitals.systolic.unit",
+        "short": "Unit",
+        "definition": "The UCUM unit of the value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.systolic.at",
+        "path": "document-submission.header.findings.vitals.systolic.at",
+        "short": "At",
+        "definition": "When it was measured.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.diastolic",
+        "path": "document-submission.header.findings.vitals.diastolic",
+        "short": "Diastolic",
+        "definition": "The diastolic blood pressure.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.diastolic.value",
+        "path": "document-submission.header.findings.vitals.diastolic.value",
+        "short": "Value",
+        "definition": "The measured value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.diastolic.unit",
+        "path": "document-submission.header.findings.vitals.diastolic.unit",
+        "short": "Unit",
+        "definition": "The UCUM unit of the value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.diastolic.at",
+        "path": "document-submission.header.findings.vitals.diastolic.at",
+        "short": "At",
+        "definition": "When it was measured.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.temperature",
+        "path": "document-submission.header.findings.vitals.temperature",
+        "short": "Temperature",
+        "definition": "The body temperature.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.temperature.value",
+        "path": "document-submission.header.findings.vitals.temperature.value",
+        "short": "Value",
+        "definition": "The measured value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.temperature.unit",
+        "path": "document-submission.header.findings.vitals.temperature.unit",
+        "short": "Unit",
+        "definition": "The UCUM unit of the value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.temperature.at",
+        "path": "document-submission.header.findings.vitals.temperature.at",
+        "short": "At",
+        "definition": "When it was measured.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.respiration",
+        "path": "document-submission.header.findings.vitals.respiration",
+        "short": "Respiration",
+        "definition": "The respiratory rate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.respiration.value",
+        "path": "document-submission.header.findings.vitals.respiration.value",
+        "short": "Value",
+        "definition": "The measured value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.respiration.unit",
+        "path": "document-submission.header.findings.vitals.respiration.unit",
+        "short": "Unit",
+        "definition": "The UCUM unit of the value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.respiration.at",
+        "path": "document-submission.header.findings.vitals.respiration.at",
+        "short": "At",
+        "definition": "When it was measured.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.spo2",
+        "path": "document-submission.header.findings.vitals.spo2",
+        "short": "SpO2",
+        "definition": "The oxygen saturation.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.spo2.value",
+        "path": "document-submission.header.findings.vitals.spo2.value",
+        "short": "Value",
+        "definition": "The measured value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.spo2.unit",
+        "path": "document-submission.header.findings.vitals.spo2.unit",
+        "short": "Unit",
+        "definition": "The UCUM unit of the value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.spo2.at",
+        "path": "document-submission.header.findings.vitals.spo2.at",
+        "short": "At",
+        "definition": "When it was measured.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.height",
+        "path": "document-submission.header.findings.vitals.height",
+        "short": "Height",
+        "definition": "The body height.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.height.value",
+        "path": "document-submission.header.findings.vitals.height.value",
+        "short": "Value",
+        "definition": "The measured value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.height.unit",
+        "path": "document-submission.header.findings.vitals.height.unit",
+        "short": "Unit",
+        "definition": "The UCUM unit of the value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.height.at",
+        "path": "document-submission.header.findings.vitals.height.at",
+        "short": "At",
+        "definition": "When it was measured.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.weight",
+        "path": "document-submission.header.findings.vitals.weight",
+        "short": "Weight",
+        "definition": "The body weight.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.weight.value",
+        "path": "document-submission.header.findings.vitals.weight.value",
+        "short": "Value",
+        "definition": "The measured value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.weight.unit",
+        "path": "document-submission.header.findings.vitals.weight.unit",
+        "short": "Unit",
+        "definition": "The UCUM unit of the value.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.vitals.weight.at",
+        "path": "document-submission.header.findings.vitals.weight.at",
+        "short": "At",
+        "definition": "When it was measured.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.braden",
+        "path": "document-submission.header.findings.braden",
+        "short": "Braden",
+        "definition": "The latest Braden score.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.bradenAt",
+        "path": "document-submission.header.findings.bradenAt",
+        "short": "Braden at",
+        "definition": "When the Braden score was assessed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.wounds",
+        "path": "document-submission.header.findings.wounds",
+        "short": "Wounds",
+        "definition": "The wounds of the stay.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.wounds.pressureUlcer",
+        "path": "document-submission.header.findings.wounds.pressureUlcer",
+        "short": "Pressure ulcer",
+        "definition": "Whether the wound is a pressure ulcer.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.wounds.site",
+        "path": "document-submission.header.findings.wounds.site",
+        "short": "Site",
+        "definition": "The body site code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.wounds.stage",
+        "path": "document-submission.header.findings.wounds.stage",
+        "short": "Stage",
+        "definition": "The pressure-ulcer stage.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.wounds.at",
+        "path": "document-submission.header.findings.wounds.at",
+        "short": "At",
+        "definition": "When the wound was recorded.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.wounds.label",
+        "path": "document-submission.header.findings.wounds.label",
+        "short": "Label",
+        "definition": "The wound as text.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.devices",
+        "path": "document-submission.header.findings.devices",
+        "short": "Devices",
+        "definition": "The devices used in the stay.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.devices.code",
+        "path": "document-submission.header.findings.devices.code",
+        "short": "Code",
+        "definition": "The device code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.devices.display",
+        "path": "document-submission.header.findings.devices.display",
+        "short": "Display",
+        "definition": "The device display.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.devices.insertedAt",
+        "path": "document-submission.header.findings.devices.insertedAt",
+        "short": "Inserted",
+        "definition": "When the device was inserted.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.devices.removedAt",
+        "path": "document-submission.header.findings.devices.removedAt",
+        "short": "Removed",
+        "definition": "When the device was removed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.medicines",
+        "path": "document-submission.header.findings.medicines",
+        "short": "Medicines",
+        "definition": "The medicines of the stay.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.medicines.atc",
+        "path": "document-submission.header.findings.medicines.atc",
+        "short": "ATC",
+        "definition": "The ATC code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.medicines.name",
+        "path": "document-submission.header.findings.medicines.name",
+        "short": "Name",
+        "definition": "The medicine name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.findings.medicines.dosage",
+        "path": "document-submission.header.findings.medicines.dosage",
+        "short": "Dosage",
+        "definition": "The dosage as text.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.activities",
+        "path": "document-submission.header.activities",
+        "short": "Activities",
+        "definition": "The nurse's coded activities of the care-given section, on a nursing summary (NURSE_SUM).",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.activities.code",
+        "path": "document-submission.header.activities.code",
+        "short": "Code",
+        "definition": "The activity code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.activities.display",
+        "path": "document-submission.header.activities.display",
+        "short": "Display",
+        "definition": "The activity display.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.activities.note",
+        "path": "document-submission.header.activities.note",
+        "short": "Note",
+        "definition": "The note on the activity.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.activities.every",
+        "path": "document-submission.header.activities.every",
+        "short": "Every",
+        "definition": "The number of units between activities.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.header.activities.unit",
+        "path": "document-submission.header.activities.unit",
+        "short": "Unit",
+        "definition": "The unit of the frequency: d, wk or mo.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.signingMethod",
+        "path": "document-submission.signingMethod",
+        "short": "Signing method",
+        "definition": "How the document is signed; absent on a withdraw.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "document-submission.signedContainer",
+        "path": "document-submission.signedContainer",
+        "short": "Signed container",
+        "definition": "The signed container, as IxeSigning/{id}.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

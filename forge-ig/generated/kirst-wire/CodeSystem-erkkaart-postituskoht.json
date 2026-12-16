@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "ErkkaartPostituskohtCs",
+  "id": "erkkaart-postituskoht",
+  "title": "ERK kaardi postituskoht trükikojast (kas koju või Tervisekassa büroosse)",
+  "description": "Codes erkkaartPostituskohtType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/erkkaart-postituskoht",
+  "concept": [
+    {
+      "code": "1",
+      "display": "koju"
+    },
+    {
+      "code": "2",
+      "display": "büroosse"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

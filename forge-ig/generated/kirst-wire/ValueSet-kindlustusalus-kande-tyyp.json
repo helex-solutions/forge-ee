@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "KindlustusalusKandeTyypVs",
+  "id": "kindlustusalus-kande-tyyp",
+  "title": "Kande tüüp",
+  "description": "Every code of kindlustusalus_kande_tyypType.",
+  "url": "https://tervisekassa.ee/fhir/kirst/ValueSet/kindlustusalus-kande-tyyp",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/kirst/CodeSystem/kindlustusalus-kande-tyyp"
+      }
+    ]
+  }
+}

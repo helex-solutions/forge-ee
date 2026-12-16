@@ -1,0 +1,378 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "erkkaart-batch-item",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "ehic"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaart-batch-item",
+  "version": "0.1.0",
+  "name": "ErkkaartBatchItem",
+  "title": "ErkkaartBatchItem (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type erkkaartBatchItemType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaart-batch-item",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "erkkaart-batch-item",
+        "path": "erkkaart-batch-item",
+        "short": "ErkkaartBatchItem (X-Road wire type)",
+        "definition": "Wire shape of the schema type erkkaartBatchItemType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "erkkaart-batch-item.postituskoht",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/kirst/ValueSet/erkkaart-postituskoht"
+          }
+        ],
+        "path": "erkkaart-batch-item.postituskoht",
+        "short": "postituskoht",
+        "definition": "Wire element postituskoht (erkkaartPostituskohtType) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "erkkaart-postituskoht-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 1, 2",
+            "expression": "$this in (1 | 2)",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaart-batch-item"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch-item.byrooNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "byroo_number"
+          }
+        ],
+        "path": "erkkaart-batch-item.byrooNumber",
+        "short": "byroo_number",
+        "definition": "Wire element byroo_number (byroodEnumType) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/byrood-enum"
+        }
+      },
+      {
+        "id": "erkkaart-batch-item.kiriNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kiri_nimi"
+          }
+        ],
+        "path": "erkkaart-batch-item.kiriNimi",
+        "short": "kiri_nimi",
+        "definition": "Wire element kiri_nimi (string) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch-item.kiriRiik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kiri_riik"
+          }
+        ],
+        "path": "erkkaart-batch-item.kiriRiik",
+        "short": "kiri_riik",
+        "definition": "Wire element kiri_riik (string) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch-item.kiriMaakond",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kiri_maakond"
+          }
+        ],
+        "path": "erkkaart-batch-item.kiriMaakond",
+        "short": "kiri_maakond",
+        "definition": "Wire element kiri_maakond (string) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch-item.kiriLinn",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kiri_linn"
+          }
+        ],
+        "path": "erkkaart-batch-item.kiriLinn",
+        "short": "kiri_linn",
+        "definition": "Wire element kiri_linn (string) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch-item.kiriTanav",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kiri_tanav"
+          }
+        ],
+        "path": "erkkaart-batch-item.kiriTanav",
+        "short": "kiri_tanav",
+        "definition": "Wire element kiri_tanav (string) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch-item.kiriMaja",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kiri_maja"
+          }
+        ],
+        "path": "erkkaart-batch-item.kiriMaja",
+        "short": "kiri_maja",
+        "definition": "Wire element kiri_maja (string) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch-item.kiriKorter",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kiri_korter"
+          }
+        ],
+        "path": "erkkaart-batch-item.kiriKorter",
+        "short": "kiri_korter",
+        "definition": "Wire element kiri_korter (string) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch-item.kiriIndeks",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kiri_indeks"
+          }
+        ],
+        "path": "erkkaart-batch-item.kiriIndeks",
+        "short": "kiri_indeks",
+        "definition": "Wire element kiri_indeks (string) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch-item.kaartEesnimed",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kaart_eesnimed"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 1
+          }
+        ],
+        "path": "erkkaart-batch-item.kaartEesnimed",
+        "short": "kaart_eesnimed",
+        "definition": "Wire element kaart_eesnimed (untyped) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 35
+      },
+      {
+        "id": "erkkaart-batch-item.kaartPerenimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kaart_perenimi"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 1
+          }
+        ],
+        "path": "erkkaart-batch-item.kaartPerenimi",
+        "short": "kaart_perenimi",
+        "definition": "Wire element kaart_perenimi (untyped) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 40
+      },
+      {
+        "id": "erkkaart-batch-item.kaartSynniaeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kaart_synniaeg"
+          }
+        ],
+        "path": "erkkaart-batch-item.kaartSynniaeg",
+        "short": "kaart_synniaeg",
+        "definition": "Wire element kaart_synniaeg (date) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch-item.kaartIsikukood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kaart_isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "erkkaart-batch-item.kaartIsikukood",
+        "short": "kaart_isikukood",
+        "definition": "Wire element kaart_isikukood (untyped) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 20
+      },
+      {
+        "id": "erkkaart-batch-item.kaartKaardinr",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kaart_kaardinr"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 15
+          }
+        ],
+        "path": "erkkaart-batch-item.kaartKaardinr",
+        "short": "kaart_kaardinr",
+        "definition": "Wire element kaart_kaardinr (untyped) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 20
+      },
+      {
+        "id": "erkkaart-batch-item.kaartKehtibkuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kaart_kehtibkuni"
+          }
+        ],
+        "path": "erkkaart-batch-item.kaartKehtibkuni",
+        "short": "kaart_kehtibkuni",
+        "definition": "Wire element kaart_kehtibkuni (date) of erkkaartBatchItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

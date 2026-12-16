@@ -1,0 +1,173 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsepti-muutmine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retsepti_muutmineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-lifecycle"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-muutmine-response",
+  "version": "0.1.0",
+  "name": "RetsRetseptiMuutmineResponse",
+  "title": "Retsepti muutmine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retsepti muutmine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `retsepti_muutmineResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-muutmine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsepti-muutmine-response",
+        "path": "rets-retsepti-muutmine-response",
+        "short": "Retsepti muutmine",
+        "definition": "Retsepti muutmine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `retsepti_muutmineResponse`."
+      },
+      {
+        "id": "rets-retsepti-muutmine-response.paring",
+        "path": "rets-retsepti-muutmine-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (retseptiMuutmineRequestType) of retsepti_muutmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-muutmine-response.paring.muutja",
+        "path": "rets-retsepti-muutmine-response.paring.muutja",
+        "short": "muutja",
+        "definition": "Wire element muutja (koostajaAndmedCommentRequest) of retseptiMuutmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed-comment-request"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-muutmine-response.paring.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retsepti-muutmine-response.paring.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of retseptiMuutmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsepti-muutmine-response.paring.muutmisePohjusKood",
+        "path": "rets-retsepti-muutmine-response.paring.muutmisePohjusKood",
+        "short": "muutmisePohjusKood",
+        "definition": "Wire element muutmisePohjusKood (muutmisePohjusKoodType) of retseptiMuutmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-muutmise-pohjus-kood"
+        }
+      },
+      {
+        "id": "rets-retsepti-muutmine-response.paring.selgitus",
+        "path": "rets-retsepti-muutmine-response.paring.selgitus",
+        "short": "selgitus",
+        "definition": "Wire element selgitus (selgitusType) of retseptiMuutmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-muutmine-response.paring.annustamine",
+        "path": "rets-retsepti-muutmine-response.paring.annustamine",
+        "short": "annustamine",
+        "definition": "Wire element annustamine (annustamineType) of retseptiMuutmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-annustamine"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-muutmine-response.keha",
+        "path": "rets-retsepti-muutmine-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptiMuutmineResponseType) of retsepti_muutmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-muutmine-response.keha.muudetud",
+        "path": "rets-retsepti-muutmine-response.keha.muudetud",
+        "short": "muudetud",
+        "definition": "Wire element muudetud (boolean) of retseptiMuutmineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-muutmine-response.keha.vead",
+        "path": "rets-retsepti-muutmine-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of retseptiMuutmineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

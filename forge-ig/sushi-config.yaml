@@ -1,0 +1,42 @@
+# The IG is identified by the models it publishes, not by the repository that compiles
+# them: these are ixe's wire and exchange models, so the package id and canonical follow
+# the shipped `org.helex.emr.{module}` / `https://helex.org/fhir/{module}` convention that
+# the consuming application's other IGs already use. They are authored here because
+# Forge generates the Java from them at publish time and Forge is upstream of that application.
+id: org.helex.emr.ixe
+canonical: https://helex.org/fhir/ixe
+name: HelexEmrIxe
+title: Helex EMR — Integration Exchange
+description: |
+  FHIR Logical Models for the registry exchanges HelexEMR's Integration Exchange (IXE)
+  module speaks, in two kinds of layer that are deliberately not the same shape:
+
+  - WIRE models are registry-shaped, one layer per registry (kirst-wire, rets-wire), with the
+    wire-* extensions they cite in wire-common. Element names, nesting, order and cardinality are the
+    service schema's, they are generated from it by scripts/generators/gen-xroad-fsh.py,
+    and they carry the wire-direction / wire-name / wire-namespace extensions that
+    forge-model-gen reads to emit Jackson-annotated records. These are what $validate
+    checks a message against before it goes on the wire.
+  - EXCHANGE models (the exchange layer, and the ledger's message models in message) are
+    country-neutral, English, and hand-authored. They are what crosses
+    RabbitMQ between a clinical module and IXE, so no X-Road or registry naming reaches a
+    module that only wants to request a certificate.
+status: draft
+experimental: true
+version: 0.1.0
+fhirVersion: 5.0.0
+copyrightYear: 2026+
+releaseLabel: ci-build
+license: MIT
+jurisdiction: http://unstats.un.org/unsd/methods/m49/m49.htm#233 "Estonia (EST)"
+publisher:
+  name: Helex Solutions
+  url: https://helex.org
+
+pages:
+  index.md:
+    title: HelexEMR IXE IG
+
+menu:
+  Home: index.html
+  Artifacts: artifacts.html

@@ -1,0 +1,104 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-mlt-otsuseta-retseptid-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "mlt_otsuseta_retseptidResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "committee-decision"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-mlt-otsuseta-retseptid-response",
+  "version": "0.1.0",
+  "name": "RetsMltOtsusetaRetseptidResponse",
+  "title": "Müügiloa otsusete retseptide nimekiri",
+  "status": "draft",
+  "experimental": false,
+  "description": "Müügiloa otsusete retseptide nimekiri. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `mlt_otsuseta_retseptidResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-mlt-otsuseta-retseptid-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-mlt-otsuseta-retseptid-response",
+        "path": "rets-mlt-otsuseta-retseptid-response",
+        "short": "Müügiloa otsusete retseptide nimekiri",
+        "definition": "Müügiloa otsusete retseptide nimekiri. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `mlt_otsuseta_retseptidResponse`."
+      },
+      {
+        "id": "rets-mlt-otsuseta-retseptid-response.paring",
+        "path": "rets-mlt-otsuseta-retseptid-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (mltOtsusetaRetseptidRequestType) of mlt_otsuseta_retseptidResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuseta-retseptid-response.keha",
+        "path": "rets-mlt-otsuseta-retseptid-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (mltOtsusetaRetseptidResponseType) of mlt_otsuseta_retseptidResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuseta-retseptid-response.keha.retseptid",
+        "path": "rets-mlt-otsuseta-retseptid-response.keha.retseptid",
+        "short": "retseptid",
+        "definition": "Wire element retseptid (untyped) of mltOtsusetaRetseptidResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuseta-retseptid-response.keha.retseptid.retsept",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-mlt-otsuseta-retseptid-response.keha.retseptid.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (retseptinumberType) of mltOtsusetaRetseptidResponseType.retseptid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      }
+    ]
+  }
+}

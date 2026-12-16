@@ -1,0 +1,307 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "nimistu-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "nimistuResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "gp-patient-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-response",
+  "version": "0.1.0",
+  "name": "NimistuResponse",
+  "title": "NimistuResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the nimistuResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "nimistu-response",
+        "path": "nimistu-response",
+        "short": "NimistuResponse (X-Road wire message)",
+        "definition": "Wire shape of the nimistuResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "nimistu-response.request",
+        "path": "nimistu-response.request",
+        "short": "request",
+        "definition": "Wire element request (nimistuRequestType) of nimistuResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.request.perearst",
+        "path": "nimistu-response.request.perearst",
+        "short": "perearst",
+        "definition": "Wire element perearst (eeIsikLihtType) of nimistuRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ee-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.request.nimistu",
+        "path": "nimistu-response.request.nimistu",
+        "short": "nimistu",
+        "definition": "Wire element nimistu (nimistuKoodType) of nimistuRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-response"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.request.kuupaev",
+        "path": "nimistu-response.request.kuupaev",
+        "short": "kuupaev",
+        "definition": "Wire element kuupaev (date) of nimistuRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.request.pakk",
+        "path": "nimistu-response.request.pakk",
+        "short": "pakk",
+        "definition": "Wire element pakk (integer) of nimistuRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "meaningWhenMissing": "Absent means 1 (the schema default)."
+      },
+      {
+        "id": "nimistu-response.request.roll",
+        "path": "nimistu-response.request.roll",
+        "short": "roll",
+        "definition": "Wire element roll (arstNimistuSeosType) of nimistuRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "meaningWhenMissing": "Absent means P (the schema default).",
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/arst-nimistu-seos"
+        }
+      },
+      {
+        "id": "nimistu-response.response",
+        "path": "nimistu-response.response",
+        "short": "response",
+        "definition": "Wire element response (nimistuResponseType) of nimistuResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.response.faultCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "nimistu-response.response.faultCode",
+        "short": "faultCode",
+        "definition": "Wire element faultCode (string) of nimistuResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.response.faultString",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "nimistu-response.response.faultString",
+        "short": "faultString",
+        "definition": "Wire element faultString (string) of nimistuResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.response.perearst",
+        "path": "nimistu-response.response.perearst",
+        "short": "perearst",
+        "definition": "Wire element perearst (isikArstAegType) of nimistuResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-arst-aeg"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.response.abiarst",
+        "path": "nimistu-response.response.abiarst",
+        "short": "abiarst",
+        "definition": "Wire element abiarst (isikArstAegType) of nimistuResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-arst-aeg"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.response.nimistuKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistu_kood"
+          }
+        ],
+        "path": "nimistu-response.response.nimistuKood",
+        "short": "nimistu_kood",
+        "definition": "Wire element nimistu_kood (nimistuKoodType) of nimistuResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/nimistu-response"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.response.nimistu",
+        "path": "nimistu-response.response.nimistu",
+        "short": "nimistu",
+        "definition": "Wire element nimistu (untyped) of nimistuResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.response.nimistu.item",
+        "path": "nimistu-response.response.nimistu.item",
+        "short": "item",
+        "definition": "Wire element item (patsientType) of nimistuResponseType.nimistu. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/patsient"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.response.pakiNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "paki_number"
+          }
+        ],
+        "path": "nimistu-response.response.pakiNumber",
+        "short": "paki_number",
+        "definition": "Wire element paki_number (integer) of nimistuResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "nimistu-response.response.pakkideArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pakkide_arv"
+          }
+        ],
+        "path": "nimistu-response.response.pakkideArv",
+        "short": "pakkide_arv",
+        "definition": "Wire element pakkide_arv (integer) of nimistuResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      }
+    ]
+  }
+}

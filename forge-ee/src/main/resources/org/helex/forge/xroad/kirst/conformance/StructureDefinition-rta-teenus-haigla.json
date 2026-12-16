@@ -1,0 +1,97 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-teenus-haigla",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-haigla",
+  "version": "0.1.0",
+  "name": "RtaTeenusHaigla",
+  "title": "RtaTeenusHaigla (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One hospital-type (haiglaliik) a price-list service is tied to, with its name and validity window. The xsd:all content model is order-insensitive. Only haiglaliik is mandatory.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-haigla",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-teenus-haigla",
+        "path": "rta-teenus-haigla",
+        "short": "RtaTeenusHaigla (X-Road wire type)",
+        "definition": "One hospital-type (haiglaliik) a price-list service is tied to, with its name and validity window. The xsd:all content model is order-insensitive. Only haiglaliik is mandatory."
+      },
+      {
+        "id": "rta-teenus-haigla.haiglaliik",
+        "path": "rta-teenus-haigla.haiglaliik",
+        "short": "haiglaliik",
+        "definition": "Wire element haiglaliik (rtaTeenusHaiglaliikType) of rtaTeenusHaiglaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-teenus-haiglaliik"
+        }
+      },
+      {
+        "id": "rta-teenus-haigla.haiglaliikNimi",
+        "path": "rta-teenus-haigla.haiglaliikNimi",
+        "short": "haiglaliikNimi",
+        "definition": "Wire element haiglaliikNimi (string) of rtaTeenusHaiglaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-haigla.kehtibAlatesKp",
+        "path": "rta-teenus-haigla.kehtibAlatesKp",
+        "short": "kehtibAlatesKp",
+        "definition": "Wire element kehtibAlatesKp (date) of rtaTeenusHaiglaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-haigla.kehtibKuniKp",
+        "path": "rta-teenus-haigla.kehtibKuniKp",
+        "short": "kehtibKuniKp",
+        "definition": "Wire element kehtibKuniKp (date) of rtaTeenusHaiglaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

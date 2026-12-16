@@ -1,0 +1,123 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retseptide-info-teavitus-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retseptide_info_teavitusResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-info-teavitus-response",
+  "version": "0.1.0",
+  "name": "RetsRetseptideInfoTeavitusResponse",
+  "title": "Retseptide info teavituste jaoks",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retseptide info teavituste jaoks. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptide_info_teavitusResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-info-teavitus-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retseptide-info-teavitus-response",
+        "path": "rets-retseptide-info-teavitus-response",
+        "short": "Retseptide info teavituste jaoks",
+        "definition": "Retseptide info teavituste jaoks. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptide_info_teavitusResponse`."
+      },
+      {
+        "id": "rets-retseptide-info-teavitus-response.paring",
+        "path": "rets-retseptide-info-teavitus-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (retseptide_info_teavitusRequestType) of retseptide_info_teavitusResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-teavitus-response.paring.sisestatud",
+        "path": "rets-retseptide-info-teavitus-response.paring.sisestatud",
+        "short": "sisestatud",
+        "definition": "Wire element sisestatud (ajavahemikTsType) of retseptide_info_teavitusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik-ts"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-teavitus-response.keha",
+        "path": "rets-retseptide-info-teavitus-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptide_info_teavitusResponseType) of retseptide_info_teavitusResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-teavitus-response.keha.teated",
+        "path": "rets-retseptide-info-teavitus-response.keha.teated",
+        "short": "teated",
+        "definition": "Wire element teated (veadArrayType) of retseptide_info_teavitusResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-teavitus-response.keha.retseptid",
+        "path": "rets-retseptide-info-teavitus-response.keha.retseptid",
+        "short": "retseptid",
+        "definition": "Wire element retseptid (untyped) of retseptide_info_teavitusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-info-teavitus-response.keha.retseptid.retsept",
+        "path": "rets-retseptide-info-teavitus-response.keha.retseptid.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (retseptTeavitusType) of retseptide_info_teavitusResponseType.retseptid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-teavitus"
+          }
+        ]
+      }
+    ]
+  }
+}

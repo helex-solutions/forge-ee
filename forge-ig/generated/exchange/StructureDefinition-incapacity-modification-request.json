@@ -1,0 +1,287 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "incapacity-modification-request",
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-modification-request",
+  "version": "0.1.0",
+  "name": "IncapacityModificationRequest",
+  "title": "Incapacity modification request (exchange model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Change a certificate the registry has already accepted. The register shape minus the identifiers that cannot change.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-modification-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "incapacity-modification-request",
+        "path": "incapacity-modification-request",
+        "short": "Incapacity modification request (exchange model)",
+        "definition": "Change a certificate the registry has already accepted. The register shape minus the identifiers that cannot change."
+      },
+      {
+        "id": "incapacity-modification-request.idempotencyKey",
+        "path": "incapacity-modification-request.idempotencyKey",
+        "short": "Idempotency key",
+        "definition": "As on registration: a retry re-sends the same key and the adapter replays the cached outcome.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.tenantId",
+        "path": "incapacity-modification-request.tenantId",
+        "short": "Tenant",
+        "definition": "The organization the certificate belongs to.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.certificateId",
+        "path": "incapacity-modification-request.certificateId",
+        "short": "Certificate",
+        "definition": "Local id of the certificate being modified.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.registryId",
+        "path": "incapacity-modification-request.registryId",
+        "short": "Registry id",
+        "definition": "The identifier the registry assigned when it accepted the certificate.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.practitionerCode",
+        "path": "incapacity-modification-request.practitionerCode",
+        "short": "Practitioner code",
+        "definition": "The code the registry knows the modifying practitioner by.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.practitionerSpeciality",
+        "path": "incapacity-modification-request.practitionerSpeciality",
+        "short": "Practitioner speciality",
+        "definition": "The modifying practitioner's speciality.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.reasonCode",
+        "path": "incapacity-modification-request.reasonCode",
+        "short": "Reason",
+        "definition": "The revised reason for the exemption.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.exemptionStartDate",
+        "path": "incapacity-modification-request.exemptionStartDate",
+        "short": "Exempt from",
+        "definition": "The revised first day of the exemption.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.exemptionEndDate",
+        "path": "incapacity-modification-request.exemptionEndDate",
+        "short": "Exempt until",
+        "definition": "The revised last day of the exemption.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.diagnosisCode",
+        "path": "incapacity-modification-request.diagnosisCode",
+        "short": "Diagnosis",
+        "definition": "The revised diagnosis.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.treatmentType",
+        "path": "incapacity-modification-request.treatmentType",
+        "short": "Treatment type",
+        "definition": "The revised treatment type.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.caredPersonIdCode",
+        "path": "incapacity-modification-request.caredPersonIdCode",
+        "short": "Cared-for person national code",
+        "definition": "The revised national code of the person being cared for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.expectedBirthDate",
+        "path": "incapacity-modification-request.expectedBirthDate",
+        "short": "Expected date of birth",
+        "definition": "The revised expected date of birth.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.workAccident",
+        "path": "incapacity-modification-request.workAccident",
+        "short": "Caused by a work accident",
+        "definition": "Whether the incapacity arises from an accident at work.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.workAccidentDate",
+        "path": "incapacity-modification-request.workAccidentDate",
+        "short": "Work accident date",
+        "definition": "When the work accident happened.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.lighterWorkConditions",
+        "path": "incapacity-modification-request.lighterWorkConditions",
+        "short": "Lighter duties",
+        "definition": "The revised lighter duties.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.lighterWorkStartDate",
+        "path": "incapacity-modification-request.lighterWorkStartDate",
+        "short": "Lighter duties from",
+        "definition": "The revised first day the lighter duties apply.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.lighterWorkEndDate",
+        "path": "incapacity-modification-request.lighterWorkEndDate",
+        "short": "Lighter duties until",
+        "definition": "The revised last day the lighter duties apply.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.nonComplianceDate",
+        "path": "incapacity-modification-request.nonComplianceDate",
+        "short": "Non-compliance date",
+        "definition": "When the patient failed to follow the prescribed treatment.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-modification-request.nonComplianceReason",
+        "path": "incapacity-modification-request.nonComplianceReason",
+        "short": "Non-compliance reason",
+        "definition": "How the patient failed to follow the prescribed treatment.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

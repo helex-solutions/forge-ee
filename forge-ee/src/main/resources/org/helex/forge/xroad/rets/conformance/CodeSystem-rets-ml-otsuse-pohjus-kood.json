@@ -1,0 +1,53 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsMlOtsusePohjusKoodCs",
+  "id": "rets-ml-otsuse-pohjus-kood",
+  "title": "Müügiloa taotluse negatiivse otsuse põhjenduse kood",
+  "description": "Codes mlOtsusePohjusKoodType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-ml-otsuse-pohjus-kood",
+  "concept": [
+    {
+      "code": "ON01",
+      "display": "Taotletud ravimit ei või välja kirjutada korduvretseptil. Täpsem selgitus on saadetud arstile e-posti teel."
+    },
+    {
+      "code": "ON02",
+      "display": "Taotletud ravimit võib välja kirjutada ainult narkootilise ravimi retseptil. Täpsem selgitus on saadetud arstile e-posti teel."
+    },
+    {
+      "code": "ON03",
+      "display": "Puudub taotletud ravimi väljakirjutamise õigus. Täpsem selgitus on saadetud arstile e-posti teel."
+    },
+    {
+      "code": "ON04",
+      "display": "Taotletud ravimil on kehtiv müügiluba ning seda turustatakse Eestis. Ei vaja arsti taotlust."
+    },
+    {
+      "code": "ON05",
+      "display": "Taotletud ravimit saab nimetatud diagnoosikoodiga välja kirjutada erialaorganisatsiooni taotluse alusel. Ei vaja täiendavat arsti taotlust."
+    },
+    {
+      "code": "ON06",
+      "display": "Taotluses esinevad puudused, mis tuleb kõrvaldada. Täpsem selgitus on saadetud arstile e-posti teel."
+    },
+    {
+      "code": "ON07",
+      "display": "Taotluses puudub täpsustatud (lisaks valikvastusele) meditsiiniline põhjendus. Täpsem selgitus on saadetud arstile e-posti teel."
+    },
+    {
+      "code": "ON08",
+      "display": "Taotletud ravimi kogus ei ole põhjendatud. Täpsem selgitus on saadetud arstile e-posti teel."
+    },
+    {
+      "code": "ON09",
+      "display": "Ravimi kasutamine ei ole meditsiiniliselt põhjendatud. Täpsem selgitus koos otsusega on saadetud arstile e-posti teel."
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 9
+}

@@ -1,0 +1,41 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "KaTyypCs",
+  "id": "ka-tyyp",
+  "title": "kaTyypType (6 codes)",
+  "description": "Codes kaTyypType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/ka-tyyp",
+  "concept": [
+    {
+      "code": "RE",
+      "display": "Arve"
+    },
+    {
+      "code": "RK",
+      "display": "Kreedit-arve"
+    },
+    {
+      "code": "NA",
+      "display": "Nõue"
+    },
+    {
+      "code": "NX",
+      "display": "Nõude tühistamine"
+    },
+    {
+      "code": "PA",
+      "display": "Perioodiarved"
+    },
+    {
+      "code": "PX",
+      "display": "Perioodiarve tühistamine"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 6
+}

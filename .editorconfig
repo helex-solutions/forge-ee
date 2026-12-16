@@ -1,0 +1,30 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 120
+
+# YAML / JSON — 2 spaces (matches Liquibase/CI conventions)
+[*.{yml,yaml,json}]
+indent_size = 2
+
+# Markdown — preserve trailing whitespace (line breaks) and skip max-width
+[*.{md,mdx}]
+trim_trailing_whitespace = false
+max_line_length = off
+
+# Gradle Kotlin DSL
+[*.{kt,kts}]
+indent_size = 4
+
+# Shell scripts under scripts/
+[*.sh]
+indent_size = 2
+
+[Makefile]
+indent_style = tab

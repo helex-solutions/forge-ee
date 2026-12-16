@@ -1,0 +1,156 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-ravimvormid-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "ravimvormidResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimvormid-response",
+  "version": "0.1.0",
+  "name": "RetsRavimvormidResponse",
+  "title": "Ravimvormid",
+  "status": "draft",
+  "experimental": false,
+  "description": "Ravimvormid. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `ravimvormidResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimvormid-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-ravimvormid-response",
+        "path": "rets-ravimvormid-response",
+        "short": "Ravimvormid",
+        "definition": "Ravimvormid. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `ravimvormidResponse`."
+      },
+      {
+        "id": "rets-ravimvormid-response.paring",
+        "path": "rets-ravimvormid-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (ravimvormidRequestType) of ravimvormidResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimvormid-response.paring.ravimvormiKood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-ravimvormid-response.paring.ravimvormiKood",
+        "short": "ravimvormiKood",
+        "definition": "Wire element ravimvormiKood (ravimvormKoodType) of ravimvormidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-ravimvormid-response.paring.ravimvormiNimetus",
+        "path": "rets-ravimvormid-response.paring.ravimvormiNimetus",
+        "short": "ravimvormiNimetus",
+        "definition": "Wire element ravimvormiNimetus (ravimvormNimetusType) of ravimvormidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimvormid-response.keha",
+        "path": "rets-ravimvormid-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (ravimvormidResponseType) of ravimvormidResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimvormid-response.keha.ravimvormid",
+        "path": "rets-ravimvormid-response.keha.ravimvormid",
+        "short": "ravimvormid",
+        "definition": "Wire element ravimvormid (ravimvormArrayType) of ravimvormidResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimvorm-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimvormid-response.keha.list",
+        "path": "rets-ravimvormid-response.keha.list",
+        "short": "list",
+        "definition": "Wire element list (untyped) of ravimvormidResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimvormid-response.keha.list.item",
+        "path": "rets-ravimvormid-response.keha.list.item",
+        "short": "item",
+        "definition": "Wire element item (string) of ravimvormidResponseType.list. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimvormid-response.keha.vead",
+        "path": "rets-ravimvormid-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of ravimvormidResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

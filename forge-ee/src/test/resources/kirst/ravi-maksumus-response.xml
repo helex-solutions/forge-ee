@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ravi_maksumusResponse xmlns="http://kirst.x-road.eu">
+  <request/>
+  <response>
+    <arved>
+      <arve>
+        <arveHkId>HK-99001234</arveHkId>
+        <raviarveNumber>INV-2026-000042</raviarveNumber>
+        <arveAlustamiseKuupaev>2026-02-01</arveAlustamiseKuupaev>
+        <arveLopetamiseKuupaev>2026-02-03</arveLopetamiseKuupaev>
+        <arveEsitamiseKuupaev>2026-02-10</arveEsitamiseKuupaev>
+        <arst>
+          <arsti_kood>D12345</arsti_kood>
+          <nimi>Mari Maasikas</nimi>
+        </arst>
+        <tto>
+          <kood>10000000</kood>
+          <nimi>Näidiskliinik OÜ</nimi>
+        </tto>
+        <arveSumma>980.50</arveSumma>
+        <eriala>E300</eriala>
+        <diagnoos>J06.9</diagnoos>
+        <arveDiagnoosid>
+          <item>
+            <liikDiagnoos>P</liikDiagnoos>
+            <diagnoos>J06.9</diagnoos>
+            <diagnoosNimi>Äge ülemiste hingamisteede infektsioon</diagnoosNimi>
+            <raskusaste>1</raskusaste>
+          </item>
+        </arveDiagnoosid>
+        <drg>
+          <drgKood>F60A</drgKood>
+          <drgKoodNimi>DRG näidis</drgKoodNimi>
+          <drgPiirhind>500.00</drgPiirhind>
+          <drgMaksumus>480.50</drgMaksumus>
+          <drgOsakaal>0.9800</drgOsakaal>
+        </drg>
+        <arveTeenused>
+          <item>
+            <teenusJrk>1</teenusJrk>
+            <teenusTunnus>TEEN</teenusTunnus>
+            <teenusKp>2026-02-01</teenusKp>
+            <teenusKood>7A</teenusKood>
+            <teenusKoodNimi>Üldarsti vastuvõtt</teenusKoodNimi>
+            <teenusKogus>1.000</teenusKogus>
+            <teenusMaksumus>480.50</teenusMaksumus>
+            <teenusOsutaja>
+              <arstiKood>D12345</arstiKood>
+              <arstiNimi>Mari Maasikas</arstiNimi>
+            </teenusOsutaja>
+          </item>
+        </arveTeenused>
+      </arve>
+    </arved>
+    <vead/>
+  </response>
+</ravi_maksumusResponse>

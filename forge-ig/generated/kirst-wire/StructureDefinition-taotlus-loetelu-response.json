@@ -1,0 +1,97 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "taotlus-loetelu-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "taotlus_loeteluResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "application-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/taotlus-loetelu-response",
+  "version": "0.1.0",
+  "name": "TaotlusLoeteluResponse",
+  "title": "TaotlusLoeteluResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the taotlus_loeteluResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/taotlus-loetelu-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "taotlus-loetelu-response",
+        "path": "taotlus-loetelu-response",
+        "short": "TaotlusLoeteluResponse (X-Road wire message)",
+        "definition": "Wire shape of the taotlus_loeteluResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "taotlus-loetelu-response.request",
+        "path": "taotlus-loetelu-response.request",
+        "short": "request",
+        "definition": "Wire element request (taotlus_loeteluRequestType) of taotlus_loeteluResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "taotlus-loetelu-response.response",
+        "path": "taotlus-loetelu-response.response",
+        "short": "response",
+        "definition": "Wire element response (taotlus_loeteluResponseType) of taotlus_loeteluResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "taotlus-loetelu-response.response.taotlused",
+        "path": "taotlus-loetelu-response.response.taotlused",
+        "short": "taotlused",
+        "definition": "Wire element taotlused (untyped) of taotlus_loeteluResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "taotlus-loetelu-response.response.taotlused.item",
+        "path": "taotlus-loetelu-response.response.taotlused.item",
+        "short": "item",
+        "definition": "Wire element item (taotlusLoeteluItemType) of taotlus_loeteluResponseType.taotlused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/taotlus-loetelu-item"
+          }
+        ]
+      }
+    ]
+  }
+}

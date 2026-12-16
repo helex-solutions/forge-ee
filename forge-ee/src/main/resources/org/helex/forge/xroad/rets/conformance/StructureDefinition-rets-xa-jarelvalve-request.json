@@ -1,0 +1,326 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-xa-jarelvalve-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "xa_jarelvalve"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "statistics"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-jarelvalve-request",
+  "version": "0.1.0",
+  "name": "RetsXaJarelvalveRequest",
+  "title": "Terviseameti järelevalve päring",
+  "status": "draft",
+  "experimental": false,
+  "description": "Terviseameti järelevalve päring. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_jarelvalve`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-jarelvalve-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-xa-jarelvalve-request",
+        "path": "rets-xa-jarelvalve-request",
+        "short": "Terviseameti järelevalve päring",
+        "definition": "Terviseameti järelevalve päring. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_jarelvalve`."
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha",
+        "path": "rets-xa-jarelvalve-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (xaJarelvalveRequestType) of xa_jarelvalve. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.arstikood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 6
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.arstikood",
+        "short": "arstikood",
+        "definition": "Wire element arstikood (arstiRegNumType) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "rets-arsti-reg-num-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [dD]\\d{5}",
+            "expression": "$this.matches('^[dD]\\\\d{5}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-jarelvalve-request"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.diagnoos",
+        "path": "rets-xa-jarelvalve-request.keha.diagnoos",
+        "short": "diagnoos",
+        "definition": "Wire element diagnoos (xaDiagnoosKoodType) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.valjakAlgusKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "valjak_algus_kp"
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.valjakAlgusKp",
+        "short": "valjak_algus_kp",
+        "definition": "Wire element valjak_algus_kp (date) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.valjakLoppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "valjak_lopp_kp"
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.valjakLoppKp",
+        "short": "valjak_lopp_kp",
+        "definition": "Wire element valjak_lopp_kp (date) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.aasta",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (xaAastaType) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.atcValjak",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_valjak"
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.atcValjak",
+        "short": "atc_valjak",
+        "definition": "Wire element atc_valjak (xaATCKoodType) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.patsient",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (isikukoodType) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.preparaatValjak",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaat_valjak"
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.preparaatValjak",
+        "short": "preparaat_valjak",
+        "definition": "Wire element preparaat_valjak (xaPreparaatKoodType) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.ravimvormValjak",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravimvorm_valjak"
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.ravimvormValjak",
+        "short": "ravimvorm_valjak",
+        "definition": "Wire element ravimvorm_valjak (xaRavimvormKoodType) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.retseptistaatus",
+        "path": "rets-xa-jarelvalve-request.keha.retseptistaatus",
+        "short": "retseptistaatus",
+        "definition": "Wire element retseptistaatus (xaRetseptiStaatusType) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.ostja",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.ostja",
+        "short": "ostja",
+        "definition": "Wire element ostja (isikukoodType) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.myykAlgusKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "myyk_algus_kp"
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.myykAlgusKp",
+        "short": "myyk_algus_kp",
+        "definition": "Wire element myyk_algus_kp (date) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-jarelvalve-request.keha.myykLoppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "myyk_lopp_kp"
+          }
+        ],
+        "path": "rets-xa-jarelvalve-request.keha.myykLoppKp",
+        "short": "myyk_lopp_kp",
+        "definition": "Wire element myyk_lopp_kp (date) of xaJarelvalveRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

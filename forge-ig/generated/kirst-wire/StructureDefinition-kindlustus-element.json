@@ -1,0 +1,327 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kindlustus-element",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "insurance-cover"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustus-element",
+  "version": "0.1.0",
+  "name": "KindlustusElement",
+  "title": "KindlustusElement (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type kindlustusElementType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustus-element",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kindlustus-element",
+        "path": "kindlustus-element",
+        "short": "KindlustusElement (X-Road wire type)",
+        "definition": "Wire shape of the schema type kindlustusElementType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kindlustus-element.isikIsikukood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isik_isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "kindlustus-element.isikIsikukood",
+        "short": "isik_isikukood",
+        "definition": "Wire element isik_isikukood (igaIsikukoodType) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "kindlustus-element.isikEesnimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isik_eesnimi"
+          }
+        ],
+        "path": "kindlustus-element.isikEesnimi",
+        "short": "isik_eesnimi",
+        "definition": "Wire element isik_eesnimi (string) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.isikPerenimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isik_perenimi"
+          }
+        ],
+        "path": "kindlustus-element.isikPerenimi",
+        "short": "isik_perenimi",
+        "definition": "Wire element isik_perenimi (string) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.kindlustajaKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kindlustaja_kood"
+          }
+        ],
+        "path": "kindlustus-element.kindlustajaKood",
+        "short": "kindlustaja_kood",
+        "definition": "Wire element kindlustaja_kood (string) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.kindlustajaNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kindlustaja_nimi"
+          }
+        ],
+        "path": "kindlustus-element.kindlustajaNimi",
+        "short": "kindlustaja_nimi",
+        "definition": "Wire element kindlustaja_nimi (string) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.liik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/kirst/ValueSet/kindlustusliik"
+          }
+        ],
+        "path": "kindlustus-element.liik",
+        "short": "liik",
+        "definition": "Wire element liik (kindlustusliikType) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "kindlustusliik-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57",
+            "expression": "$this in (1 | 2 | 3 | 4 | 5 | 6 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57)",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustus-element"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.aluseAlgus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "aluse_algus"
+          }
+        ],
+        "path": "kindlustus-element.aluseAlgus",
+        "short": "aluse_algus",
+        "definition": "Wire element aluse_algus (date) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.aluseL6pp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "aluse_l6pp"
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "kindlustus-element.aluseL6pp",
+        "short": "aluse_l6pp",
+        "definition": "Wire element aluse_l6pp (date) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.kindlustuseAlgus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kindlustuse_algus"
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "kindlustus-element.kindlustuseAlgus",
+        "short": "kindlustuse_algus",
+        "definition": "Wire element kindlustuse_algus (date) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.kindlustuseL6pp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kindlustuse_l6pp"
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "kindlustus-element.kindlustuseL6pp",
+        "short": "kindlustuse_l6pp",
+        "definition": "Wire element kindlustuse_l6pp (date) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.peatatudAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "peatatud_alates"
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "kindlustus-element.peatatudAlates",
+        "short": "peatatud_alates",
+        "definition": "Wire element peatatud_alates (date) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.peatatudKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "peatatud_kuni"
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-nillable",
+            "valueBoolean": true
+          }
+        ],
+        "path": "kindlustus-element.peatatudKuni",
+        "short": "peatatud_kuni",
+        "definition": "Wire element peatatud_kuni (date) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustus-element.staatus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 1
+          }
+        ],
+        "path": "kindlustus-element.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (kindlustusStaatusType) of kindlustusElementType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "maxLength": 1,
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/kindlustus-staatus"
+        }
+      }
+    ]
+  }
+}

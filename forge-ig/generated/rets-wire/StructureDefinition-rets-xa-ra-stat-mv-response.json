@@ -1,0 +1,154 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-xa-ra-stat-mv-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "xa_ra_stat_mvResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "statistics"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-ra-stat-mv-response",
+  "version": "0.1.0",
+  "name": "RetsXaRaStatMvResponse",
+  "title": "Ravimiameti retseptide statistika",
+  "status": "draft",
+  "experimental": false,
+  "description": "Ravimiameti retseptide statistika. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_ra_stat_mvResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-ra-stat-mv-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-xa-ra-stat-mv-response",
+        "path": "rets-xa-ra-stat-mv-response",
+        "short": "Ravimiameti retseptide statistika",
+        "definition": "Ravimiameti retseptide statistika. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_ra_stat_mvResponse`."
+      },
+      {
+        "id": "rets-xa-ra-stat-mv-response.paring",
+        "path": "rets-xa-ra-stat-mv-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (xaRaStatMvRequestType) of xa_ra_stat_mvResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ra-stat-mv-response.paring.realiseerimiseAlgusKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "realiseerimise_algus_kp"
+          }
+        ],
+        "path": "rets-xa-ra-stat-mv-response.paring.realiseerimiseAlgusKp",
+        "short": "realiseerimise_algus_kp",
+        "definition": "Wire element realiseerimise_algus_kp (date) of xaRaStatMvRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ra-stat-mv-response.paring.realiseerimiseLoppKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "realiseerimise_lopp_kp"
+          }
+        ],
+        "path": "rets-xa-ra-stat-mv-response.paring.realiseerimiseLoppKp",
+        "short": "realiseerimise_lopp_kp",
+        "definition": "Wire element realiseerimise_lopp_kp (date) of xaRaStatMvRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ra-stat-mv-response.paring.apteekKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "apteek_kood"
+          }
+        ],
+        "path": "rets-xa-ra-stat-mv-response.paring.apteekKood",
+        "short": "apteek_kood",
+        "definition": "Wire element apteek_kood (xaApteekKoodType) of xaRaStatMvRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ra-stat-mv-response.keha",
+        "path": "rets-xa-ra-stat-mv-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (xaRaStatMvResponseType) of xa_ra_stat_mvResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ra-stat-mv-response.keha.read",
+        "path": "rets-xa-ra-stat-mv-response.keha.read",
+        "short": "read",
+        "definition": "Wire element read (xaResponseReadArrayType) of xaRaStatMvResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-response-read-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-ra-stat-mv-response.keha.vead",
+        "path": "rets-xa-ra-stat-mv-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of xaRaStatMvResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

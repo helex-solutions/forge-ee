@@ -1,0 +1,186 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-mlt-otsuse-saatmine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "mlt_otsuse_saatmineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "committee-decision"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-mlt-otsuse-saatmine-response",
+  "version": "0.1.0",
+  "name": "RetsMltOtsuseSaatmineResponse",
+  "title": "Müügiloa otsuse saatmine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Müügiloa otsuse saatmine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `mlt_otsuse_saatmineResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-mlt-otsuse-saatmine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-mlt-otsuse-saatmine-response",
+        "path": "rets-mlt-otsuse-saatmine-response",
+        "short": "Müügiloa otsuse saatmine",
+        "definition": "Müügiloa otsuse saatmine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `mlt_otsuse_saatmineResponse`."
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-response.paring",
+        "path": "rets-mlt-otsuse-saatmine-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (mltOtsuseSaatmineRequestType) of mlt_otsuse_saatmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-response.paring.otsused",
+        "path": "rets-mlt-otsuse-saatmine-response.paring.otsused",
+        "short": "otsused",
+        "definition": "Wire element otsused (untyped) of mltOtsuseSaatmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-response.paring.otsused.otsus",
+        "path": "rets-mlt-otsuse-saatmine-response.paring.otsused.otsus",
+        "short": "otsus",
+        "definition": "Wire element otsus (myygiloaOtsusType) of mltOtsuseSaatmineRequestType.otsused. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-myygiloa-otsus"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-response.keha",
+        "path": "rets-mlt-otsuse-saatmine-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (mltOtsuseSaatmineResponseType) of mlt_otsuse_saatmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-response.keha.teated",
+        "path": "rets-mlt-otsuse-saatmine-response.keha.teated",
+        "short": "teated",
+        "definition": "Wire element teated (untyped) of mltOtsuseSaatmineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-response.keha.teated.teade",
+        "path": "rets-mlt-otsuse-saatmine-response.keha.teated.teade",
+        "short": "teade",
+        "definition": "Wire element teade (untyped) of mltOtsuseSaatmineResponseType.teated. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-response.keha.teated.teade.retsept",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-mlt-otsuse-saatmine-response.keha.teated.teade.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (retseptinumberType) of mltOtsuseSaatmineResponseType.teated.teade. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-response.keha.teated.teade.tyyp",
+        "path": "rets-mlt-otsuse-saatmine-response.keha.teated.teade.tyyp",
+        "short": "tyyp",
+        "definition": "Wire element tyyp (veaTyypType) of mltOtsuseSaatmineResponseType.teated.teade. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-vea-tyyp"
+        }
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-response.keha.teated.teade.kood",
+        "path": "rets-mlt-otsuse-saatmine-response.keha.teated.teade.kood",
+        "short": "kood",
+        "definition": "Wire element kood (string) of mltOtsuseSaatmineResponseType.teated.teade. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-mlt-otsuse-saatmine-response.keha.teated.teade.selgitus",
+        "path": "rets-mlt-otsuse-saatmine-response.keha.teated.teade.selgitus",
+        "short": "selgitus",
+        "definition": "Wire element selgitus (selgitusType) of mltOtsuseSaatmineResponseType.teated.teade. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

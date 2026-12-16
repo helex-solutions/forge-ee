@@ -1,0 +1,8 @@
+StructureDefinition-wire-direction.json
+StructureDefinition-wire-family.json
+StructureDefinition-wire-form.json
+StructureDefinition-wire-name.json
+StructureDefinition-wire-namespace.json
+StructureDefinition-wire-nillable.json
+StructureDefinition-wire-total-digits.json
+StructureDefinition-wire-value-set.json

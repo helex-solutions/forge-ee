@@ -1,0 +1,149 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-arstilt-tyhistamine",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arstilt-tyhistamine",
+  "version": "0.1.0",
+  "name": "TvlArstiltTyhistamine",
+  "title": "TvlArstiltTyhistamine (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlArstiltTyhistamineType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arstilt-tyhistamine",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-arstilt-tyhistamine",
+        "path": "tvl-arstilt-tyhistamine",
+        "short": "TvlArstiltTyhistamine (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlArstiltTyhistamineType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-arstilt-tyhistamine.tvlId",
+        "path": "tvl-arstilt-tyhistamine.tvlId",
+        "short": "tvlId",
+        "definition": "Wire element tvlId (string) of tvlArstiltTyhistamineType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arstilt-tyhistamine.arst",
+        "path": "tvl-arstilt-tyhistamine.arst",
+        "short": "arst",
+        "definition": "Wire element arst (untyped) of tvlArstiltTyhistamineType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arstilt-tyhistamine.arst.arstiKood",
+        "path": "tvl-arstilt-tyhistamine.arst.arstiKood",
+        "short": "arstiKood",
+        "definition": "Wire element arstiKood (string) of tvlArstiltTyhistamineType.arst. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arstilt-tyhistamine.arst.telefon",
+        "path": "tvl-arstilt-tyhistamine.arst.telefon",
+        "short": "telefon",
+        "definition": "Wire element telefon (telefonType) of tvlArstiltTyhistamineType.arst. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arstilt-tyhistamine"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arstilt-tyhistamine.arst.arstiEriala",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "tvl-arstilt-tyhistamine.arst.arstiEriala",
+        "short": "arstiEriala",
+        "definition": "Wire element arstiEriala (arstiErialaType) of tvlArstiltTyhistamineType.arst. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4,
+        "constraint": [
+          {
+            "key": "arsti-eriala-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [eEnN]\\d{3}",
+            "expression": "$this.matches('^[eEnN]\\\\d{3}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arstilt-tyhistamine"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arstilt-tyhistamine.tvlTyhPohjus",
+        "path": "tvl-arstilt-tyhistamine.tvlTyhPohjus",
+        "short": "tvlTyhPohjus",
+        "definition": "Wire element tvlTyhPohjus (tvlTyhPohjusType) of tvlArstiltTyhistamineType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-tyh-pohjus"
+        }
+      }
+    ]
+  }
+}

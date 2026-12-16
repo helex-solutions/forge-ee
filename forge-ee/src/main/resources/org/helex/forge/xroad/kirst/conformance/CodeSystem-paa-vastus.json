@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "PaaVastusCs",
+  "id": "paa-vastus",
+  "title": "paa_vastusType (2 codes)",
+  "description": "Codes paa_vastusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/paa-vastus",
+  "concept": [
+    {
+      "code": "JAH",
+      "display": "Jah"
+    },
+    {
+      "code": "EI",
+      "display": "Ei"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

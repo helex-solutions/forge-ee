@@ -1,0 +1,364 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-koostoime-list-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "koostoime_listResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostoime-list-response",
+  "version": "0.1.0",
+  "name": "RetsKoostoimeListResponse",
+  "title": "Toimeainete koostoime info",
+  "status": "draft",
+  "experimental": false,
+  "description": "Toimeainete koostoime info. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `koostoime_listResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostoime-list-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-koostoime-list-response",
+        "path": "rets-koostoime-list-response",
+        "short": "Toimeainete koostoime info",
+        "definition": "Toimeainete koostoime info. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `koostoime_listResponse`."
+      },
+      {
+        "id": "rets-koostoime-list-response.paring",
+        "path": "rets-koostoime-list-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (koostoimeListRequestType) of koostoime_listResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.patsiendiIsikukood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsiendi_isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-koostoime-list-response.paring.patsiendiIsikukood",
+        "short": "patsiendi_isikukood",
+        "definition": "Wire element patsiendi_isikukood (isikukoodType) of koostoimeListRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.toimeained",
+        "path": "rets-koostoime-list-response.paring.toimeained",
+        "short": "toimeained",
+        "definition": "Wire element toimeained (untyped) of koostoimeListRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.toimeained.item",
+        "path": "rets-koostoime-list-response.paring.toimeained.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of koostoimeListRequestType.toimeained. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.toimeained.item.toimeaineKood1",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_kood1"
+          }
+        ],
+        "path": "rets-koostoime-list-response.paring.toimeained.item.toimeaineKood1",
+        "short": "toimeaine_kood1",
+        "definition": "Wire element toimeaine_kood1 (string) of koostoimeListRequestType.toimeained.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.toimeained.item.toimeaineKood2",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_kood2"
+          }
+        ],
+        "path": "rets-koostoime-list-response.paring.toimeained.item.toimeaineKood2",
+        "short": "toimeaine_kood2",
+        "definition": "Wire element toimeaine_kood2 (string) of koostoimeListRequestType.toimeained.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.toimeained.item.toimeaineKood3",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "toimeaine_kood3"
+          }
+        ],
+        "path": "rets-koostoime-list-response.paring.toimeained.item.toimeaineKood3",
+        "short": "toimeaine_kood3",
+        "definition": "Wire element toimeaine_kood3 (string) of koostoimeListRequestType.toimeained.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.toimeained.item.atcKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_kood"
+          }
+        ],
+        "path": "rets-koostoime-list-response.paring.toimeained.item.atcKood",
+        "short": "atc_kood",
+        "definition": "Wire element atc_kood (string) of koostoimeListRequestType.toimeained.item. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.toimeained.item.ravimvormiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravimvormi_kood"
+          }
+        ],
+        "path": "rets-koostoime-list-response.paring.toimeained.item.ravimvormiKood",
+        "short": "ravimvormi_kood",
+        "definition": "Wire element ravimvormi_kood (string) of koostoimeListRequestType.toimeained.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.preparaadid",
+        "path": "rets-koostoime-list-response.paring.preparaadid",
+        "short": "preparaadid",
+        "definition": "Wire element preparaadid (untyped) of koostoimeListRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.preparaadid.item",
+        "path": "rets-koostoime-list-response.paring.preparaadid.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of koostoimeListRequestType.preparaadid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.preparaadid.item.preparaadiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_kood"
+          }
+        ],
+        "path": "rets-koostoime-list-response.paring.preparaadid.item.preparaadiKood",
+        "short": "preparaadi_kood",
+        "definition": "Wire element preparaadi_kood (string) of koostoimeListRequestType.preparaadid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.ainultUuedKoostoimed",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ainult_uued_koostoimed"
+          }
+        ],
+        "path": "rets-koostoime-list-response.paring.ainultUuedKoostoimed",
+        "short": "ainult_uued_koostoimed",
+        "definition": "Wire element ainult_uued_koostoimed (boolean) of koostoimeListRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.paring.lisaTaiendavadKoostoimed",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lisa_taiendavad_koostoimed"
+          }
+        ],
+        "path": "rets-koostoime-list-response.paring.lisaTaiendavadKoostoimed",
+        "short": "lisa_taiendavad_koostoimed",
+        "definition": "Wire element lisa_taiendavad_koostoimed (boolean) of koostoimeListRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.keha",
+        "path": "rets-koostoime-list-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (koostoimeListResponseType) of koostoime_listResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.keha.koostoimed",
+        "path": "rets-koostoime-list-response.keha.koostoimed",
+        "short": "koostoimed",
+        "definition": "Wire element koostoimed (koostoimedArrayType) of koostoimeListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostoimed-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.keha.teated",
+        "path": "rets-koostoime-list-response.keha.teated",
+        "short": "teated",
+        "definition": "Wire element teated (untyped) of koostoimeListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.keha.teated.item",
+        "path": "rets-koostoime-list-response.keha.teated.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of koostoimeListResponseType.teated. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.keha.teated.item.kood",
+        "path": "rets-koostoime-list-response.keha.teated.item.kood",
+        "short": "kood",
+        "definition": "Wire element kood (string) of koostoimeListResponseType.teated.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-response.keha.teated.item.tekst",
+        "path": "rets-koostoime-list-response.keha.teated.item.tekst",
+        "short": "tekst",
+        "definition": "Wire element tekst (selgitusType) of koostoimeListResponseType.teated.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

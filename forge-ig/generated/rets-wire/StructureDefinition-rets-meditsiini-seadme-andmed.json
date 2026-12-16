@@ -1,0 +1,103 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-meditsiini-seadme-andmed",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reimbursement"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-meditsiini-seadme-andmed",
+  "version": "0.1.0",
+  "name": "RetsMeditsiiniSeadmeAndmed",
+  "title": "RetsMeditsiiniSeadmeAndmed (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type meditsiiniSeadmeAndmedType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-meditsiini-seadme-andmed",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-meditsiini-seadme-andmed",
+        "path": "rets-meditsiini-seadme-andmed",
+        "short": "RetsMeditsiiniSeadmeAndmed (X-Road wire type)",
+        "definition": "Wire shape of the schema type meditsiiniSeadmeAndmedType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-meditsiini-seadme-andmed.kogus",
+        "path": "rets-meditsiini-seadme-andmed.kogus",
+        "short": "kogus",
+        "definition": "Wire element kogus (nonNegativeInteger) of meditsiiniSeadmeAndmedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-meditsiini-seadme-andmed.koguseTyyp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koguse_tyyp"
+          }
+        ],
+        "path": "rets-meditsiini-seadme-andmed.koguseTyyp",
+        "short": "koguse_tyyp",
+        "definition": "Wire element koguse_tyyp (limiitkoguseTyypType) of meditsiiniSeadmeAndmedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-limiitkoguse-tyyp"
+        }
+      },
+      {
+        "id": "rets-meditsiini-seadme-andmed.kehtivus",
+        "path": "rets-meditsiini-seadme-andmed.kehtivus",
+        "short": "kehtivus",
+        "definition": "Wire element kehtivus (ajavahemikType) of meditsiiniSeadmeAndmedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      },
+      {
+        "id": "rets-meditsiini-seadme-andmed.kestvus",
+        "path": "rets-meditsiini-seadme-andmed.kestvus",
+        "short": "kestvus",
+        "definition": "Wire element kestvus (ajavahemikType) of meditsiiniSeadmeAndmedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      }
+    ]
+  }
+}

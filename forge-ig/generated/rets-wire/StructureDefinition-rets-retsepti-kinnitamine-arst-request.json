@@ -1,0 +1,146 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsepti-kinnitamine-arst-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retsepti_kinnitamine_arst"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-lifecycle"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-kinnitamine-arst-request",
+  "version": "0.1.0",
+  "name": "RetsRetseptiKinnitamineArstRequest",
+  "title": "Retsepti kinnitamine arsti poolt",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retsepti kinnitamine arsti poolt. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `retsepti_kinnitamine_arst`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-kinnitamine-arst-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsepti-kinnitamine-arst-request",
+        "path": "rets-retsepti-kinnitamine-arst-request",
+        "short": "Retsepti kinnitamine arsti poolt",
+        "definition": "Retsepti kinnitamine arsti poolt. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `retsepti_kinnitamine_arst`."
+      },
+      {
+        "id": "rets-retsepti-kinnitamine-arst-request.keha",
+        "path": "rets-retsepti-kinnitamine-arst-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptiKinnitamineArstRequestType) of retsepti_kinnitamine_arst. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-kinnitamine-arst-request.keha.koostaja",
+        "path": "rets-retsepti-kinnitamine-arst-request.keha.koostaja",
+        "short": "koostaja",
+        "definition": "Wire element koostaja (koostajaAndmedInputType) of retseptiKinnitamineArstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostaja-andmed-input"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-kinnitamine-arst-request.keha.retsept",
+        "path": "rets-retsepti-kinnitamine-arst-request.keha.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (retseptiAndmed2Type) of retseptiKinnitamineArstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-andmed-2"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-kinnitamine-arst-request.keha.patsient",
+        "path": "rets-retsepti-kinnitamine-arst-request.keha.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (patsiendiAndmedType) of retseptiKinnitamineArstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-andmed"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-kinnitamine-arst-request.keha.ravi",
+        "path": "rets-retsepti-kinnitamine-arst-request.keha.ravi",
+        "short": "ravi",
+        "definition": "Wire element ravi (raviAndmed_mispType) of retseptiKinnitamineArstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravi-andmed-misp"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-kinnitamine-arst-request.keha.soodusmaar",
+        "path": "rets-retsepti-kinnitamine-arst-request.keha.soodusmaar",
+        "short": "soodusmaar",
+        "definition": "Wire element soodusmaar (soodusmaarInfoType) of retseptiKinnitamineArstRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodusmaar-info"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-kinnitamine-arst-request.keha.ktNoustumine",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kt_noustumine"
+          }
+        ],
+        "path": "rets-retsepti-kinnitamine-arst-request.keha.ktNoustumine",
+        "short": "kt_noustumine",
+        "definition": "Wire element kt_noustumine (untyped) of retseptiKinnitamineArstRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-retsepti-kinnitamine-arst-request-keha-kt-noustumine"
+        }
+      }
+    ]
+  }
+}

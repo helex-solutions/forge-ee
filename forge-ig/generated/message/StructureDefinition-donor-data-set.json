@@ -1,0 +1,59 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "donor-data-set",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/donation/donor-data-set",
+  "version": "0.1.0",
+  "name": "DonorDataSet",
+  "title": "Donor data set (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A donor's data set sent to the donation centre, as ixe hands it to the ledger. One entry of the request message of the event organ-donation.donor-data-set (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/donation/donor-data-set",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "donor-data-set",
+        "path": "donor-data-set",
+        "short": "Donor data set (message model)",
+        "definition": "A donor's data set sent to the donation centre, as ixe hands it to the ledger. One entry of the request message of the event organ-donation.donor-data-set (IXE.17 § The message)."
+      },
+      {
+        "id": "donor-data-set.caseId",
+        "path": "donor-data-set.caseId",
+        "short": "Case",
+        "definition": "The local id of the donation case.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "donor-data-set.version",
+        "path": "donor-data-set.version",
+        "short": "Version",
+        "definition": "The version of the data set sent.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

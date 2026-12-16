@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "LiikDiagnoosCs",
+  "id": "liik-diagnoos",
+  "title": "liikDiagnoosType (3 codes)",
+  "description": "Codes liikDiagnoosType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/liik-diagnoos",
+  "concept": [
+    {
+      "code": "P",
+      "display": "Põhidiagnoos"
+    },
+    {
+      "code": "K",
+      "display": "Kaasuv diagnoos"
+    },
+    {
+      "code": "V",
+      "display": "Välispõhjus"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

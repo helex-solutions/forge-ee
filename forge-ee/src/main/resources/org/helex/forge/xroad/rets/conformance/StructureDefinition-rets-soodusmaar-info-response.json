@@ -1,0 +1,120 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-soodusmaar-info-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reimbursement"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodusmaar-info-response",
+  "version": "0.1.0",
+  "name": "RetsSoodusmaarInfoResponse",
+  "title": "RetsSoodusmaarInfoResponse (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type soodusmaarInfoResponseType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodusmaar-info-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-soodusmaar-info-response",
+        "path": "rets-soodusmaar-info-response",
+        "short": "RetsSoodusmaarInfoResponse (X-Road wire type)",
+        "definition": "Wire shape of the schema type soodusmaarInfoResponseType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-soodusmaar-info-response.soodusmaar",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-soodusmaar"
+          }
+        ],
+        "path": "rets-soodusmaar-info-response.soodusmaar",
+        "short": "soodusmaar",
+        "definition": "Wire element soodusmaar (soodusmaarType) of soodusmaarInfoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-soodusmaar-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 0, 50, 75, 90, 100",
+            "expression": "$this in (0 | 50 | 75 | 90 | 100)",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-soodusmaar-info-response"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodusmaar-info-response.vajalikudTingimused",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "vajalikud_tingimused"
+          }
+        ],
+        "path": "rets-soodusmaar-info-response.vajalikudTingimused",
+        "short": "vajalikud_tingimused",
+        "definition": "Wire element vajalikud_tingimused (vajalikud_tingimusedType) of soodusmaarInfoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodusmaar-info-response.vajalikudTingimusedText",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "vajalikud_tingimused_text"
+          }
+        ],
+        "path": "rets-soodusmaar-info-response.vajalikudTingimusedText",
+        "short": "vajalikud_tingimused_text",
+        "definition": "Wire element vajalikud_tingimused_text (selgitusType) of soodusmaarInfoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-soodusmaar-info-response.meditsiiniseade",
+        "path": "rets-soodusmaar-info-response.meditsiiniseade",
+        "short": "meditsiiniseade",
+        "definition": "Wire element meditsiiniseade (meditsiiniSeadmeAndmedType) of soodusmaarInfoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-meditsiini-seadme-andmed"
+          }
+        ]
+      }
+    ]
+  }
+}

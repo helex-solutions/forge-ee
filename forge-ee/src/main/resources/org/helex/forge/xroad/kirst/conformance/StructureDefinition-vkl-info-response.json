@@ -1,0 +1,180 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "vkl-info-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "vkl_infoResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "waiting-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-info-response",
+  "version": "0.1.0",
+  "name": "VklInfoResponse",
+  "title": "VklInfoResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the vkl_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-info-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "vkl-info-response",
+        "path": "vkl-info-response",
+        "short": "VklInfoResponse (X-Road wire message)",
+        "definition": "Wire shape of the vkl_infoResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "vkl-info-response.request",
+        "path": "vkl-info-response.request",
+        "short": "request",
+        "definition": "Wire element request (vkl_infoRequestType) of vkl_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-info-response.request.omanik",
+        "path": "vkl-info-response.request.omanik",
+        "short": "omanik",
+        "definition": "Wire element omanik (isikLihtType) of vkl_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "vkl-info-response.request.lepinguId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lepingu_id"
+          }
+        ],
+        "path": "vkl-info-response.request.lepinguId",
+        "short": "lepingu_id",
+        "definition": "Wire element lepingu_id (string) of vkl_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "vkl-info-response.request.lepingAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "leping_alates"
+          }
+        ],
+        "path": "vkl-info-response.request.lepingAlates",
+        "short": "leping_alates",
+        "definition": "Wire element leping_alates (date) of vkl_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "vkl-info-response.request.lepingKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "leping_kuni"
+          }
+        ],
+        "path": "vkl-info-response.request.lepingKuni",
+        "short": "leping_kuni",
+        "definition": "Wire element leping_kuni (date) of vkl_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "vkl-info-response.request.taisvolitus",
+        "path": "vkl-info-response.request.taisvolitus",
+        "short": "taisvolitus",
+        "definition": "Wire element taisvolitus (boolean) of vkl_infoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "vkl-info-response.response",
+        "path": "vkl-info-response.response",
+        "short": "response",
+        "definition": "Wire element response (vkl_infoResponseType) of vkl_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-info-response.response.lepingud",
+        "path": "vkl-info-response.response.lepingud",
+        "short": "lepingud",
+        "definition": "Wire element lepingud (untyped) of vkl_infoResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-info-response.response.lepingud.item",
+        "path": "vkl-info-response.response.lepingud.item",
+        "short": "item",
+        "definition": "Wire element item (vklLepingType) of vkl_infoResponseType.lepingud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-leping"
+          }
+        ]
+      }
+    ]
+  }
+}

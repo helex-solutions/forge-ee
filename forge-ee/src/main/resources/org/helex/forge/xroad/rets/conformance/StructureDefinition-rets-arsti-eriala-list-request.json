@@ -1,0 +1,58 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-arsti-eriala-list-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "arsti_erialad_list"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-arsti-eriala-list-request",
+  "version": "0.1.0",
+  "name": "RetsArstiErialaListRequest",
+  "title": "Arsti erialad",
+  "status": "draft",
+  "experimental": false,
+  "description": "Arsti erialad. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `arsti_erialad_list`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-arsti-eriala-list-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-arsti-eriala-list-request",
+        "path": "rets-arsti-eriala-list-request",
+        "short": "Arsti erialad",
+        "definition": "Arsti erialad. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `arsti_erialad_list`."
+      },
+      {
+        "id": "rets-arsti-eriala-list-request.keha",
+        "path": "rets-arsti-eriala-list-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (arstiErialaListRequestType) of arsti_erialad_list. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      }
+    ]
+  }
+}

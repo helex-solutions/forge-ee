@@ -1,0 +1,526 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-detail",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-detail",
+  "version": "0.1.0",
+  "name": "RtaDetail",
+  "title": "RtaDetail (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One treatment invoice in its priced, fully-enriched form: identity, routing, status, totals (arveSummad), contract coefficients, provider + speciality names, doctor, patient, diagnoses, DRG and per-line cost, plus the settlement documents (arveldus) that reference it. Returned by rta_detail.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-detail",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-detail",
+        "path": "rta-detail",
+        "short": "RtaDetail (X-Road wire type)",
+        "definition": "One treatment invoice in its priced, fully-enriched form: identity, routing, status, totals (arveSummad), contract coefficients, provider + speciality names, doctor, patient, diagnoses, DRG and per-line cost, plus the settlement documents (arveldus) that reference it. Returned by rta_detail."
+      },
+      {
+        "id": "rta-detail.arveHkId",
+        "path": "rta-detail.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.arveNumber",
+        "path": "rta-detail.arveNumber",
+        "short": "arveNumber",
+        "definition": "Wire element arveNumber (rtaRaviarveNumberType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rta-detail.arveldus",
+        "path": "rta-detail.arveldus",
+        "short": "The settlement documents referencing this invoice",
+        "definition": "The settlement documents referencing this invoice.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-arveldused"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.lepingupartner",
+        "path": "rta-detail.lepingupartner",
+        "short": "lepingupartner",
+        "definition": "Wire element lepingupartner (lepingupartnerType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/lepingupartner"
+        }
+      },
+      {
+        "id": "rta-detail.saabusHaiglast",
+        "path": "rta-detail.saabusHaiglast",
+        "short": "saabusHaiglast",
+        "definition": "Wire element saabusHaiglast (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.saabusHaiglastNimi",
+        "path": "rta-detail.saabusHaiglastNimi",
+        "short": "saabusHaiglastNimi",
+        "definition": "Wire element saabusHaiglastNimi (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.liikusHaiglasse",
+        "path": "rta-detail.liikusHaiglasse",
+        "short": "liikusHaiglasse",
+        "definition": "Wire element liikusHaiglasse (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.liikusHaiglasseNimi",
+        "path": "rta-detail.liikusHaiglasseNimi",
+        "short": "liikusHaiglasseNimi",
+        "definition": "Wire element liikusHaiglasseNimi (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.teenusKoht",
+        "path": "rta-detail.teenusKoht",
+        "short": "teenusKoht",
+        "definition": "Wire element teenusKoht (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.rahastamiseAllikas",
+        "path": "rta-detail.rahastamiseAllikas",
+        "short": "rahastamiseAllikas",
+        "definition": "Wire element rahastamiseAllikas (rtaRahastamiseAllikasType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-rahastamise-allikas"
+        }
+      },
+      {
+        "id": "rta-detail.arveTeenusTyyp",
+        "path": "rta-detail.arveTeenusTyyp",
+        "short": "arveTeenusTyyp",
+        "definition": "Wire element arveTeenusTyyp (rtaTeenusTyypType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-teenus-tyyp"
+        }
+      },
+      {
+        "id": "rta-detail.arveStaatus",
+        "path": "rta-detail.arveStaatus",
+        "short": "arveStaatus",
+        "definition": "Wire element arveStaatus (rtaStaatusType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-staatus"
+        }
+      },
+      {
+        "id": "rta-detail.algKp",
+        "path": "rta-detail.algKp",
+        "short": "algKp",
+        "definition": "Wire element algKp (date) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.loppKp",
+        "path": "rta-detail.loppKp",
+        "short": "loppKp",
+        "definition": "Wire element loppKp (date) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.loodudKp",
+        "path": "rta-detail.loodudKp",
+        "short": "loodudKp",
+        "definition": "Wire element loodudKp (date) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.tyhistatudKp",
+        "path": "rta-detail.tyhistatudKp",
+        "short": "tyhistatudKp",
+        "definition": "Wire element tyhistatudKp (date) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.tyhistatudPohjus",
+        "path": "rta-detail.tyhistatudPohjus",
+        "short": "tyhistatudPohjus",
+        "definition": "Wire element tyhistatudPohjus (rtaPohjendusType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-pohjendus"
+        }
+      },
+      {
+        "id": "rta-detail.arveSummad",
+        "path": "rta-detail.arveSummad",
+        "short": "arveSummad",
+        "definition": "Wire element arveSummad (rtaSummadType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-summad"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.lepinguKoefitsiendid",
+        "path": "rta-detail.lepinguKoefitsiendid",
+        "short": "lepinguKoefitsiendid",
+        "definition": "Wire element lepinguKoefitsiendid (rtaKoefitsiendidType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-koefitsiendid"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.esmaseArveHkId",
+        "path": "rta-detail.esmaseArveHkId",
+        "short": "esmaseArveHkId",
+        "definition": "Wire element esmaseArveHkId (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.ttoRegKood",
+        "path": "rta-detail.ttoRegKood",
+        "short": "ttoRegKood",
+        "definition": "Wire element ttoRegKood (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.ttoNimi",
+        "path": "rta-detail.ttoNimi",
+        "short": "ttoNimi",
+        "definition": "Wire element ttoNimi (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.eriala",
+        "path": "rta-detail.eriala",
+        "short": "eriala",
+        "definition": "Wire element eriala (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.erialaNimi",
+        "path": "rta-detail.erialaNimi",
+        "short": "erialaNimi",
+        "definition": "Wire element erialaNimi (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.saabumiseLiik",
+        "path": "rta-detail.saabumiseLiik",
+        "short": "saabumiseLiik",
+        "definition": "Wire element saabumiseLiik (rtaSaabumiseLiikType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-saabumise-liik"
+        }
+      },
+      {
+        "id": "rta-detail.lopetamisePohjus",
+        "path": "rta-detail.lopetamisePohjus",
+        "short": "lopetamisePohjus",
+        "definition": "Wire element lopetamisePohjus (rtaLopetamisePohjusType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-lopetamise-pohjus"
+        }
+      },
+      {
+        "id": "rta-detail.arst",
+        "path": "rta-detail.arst",
+        "short": "arst",
+        "definition": "Wire element arst (rtaArstType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-arst"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.valtimatuAbi",
+        "path": "rta-detail.valtimatuAbi",
+        "short": "valtimatuAbi",
+        "definition": "Wire element valtimatuAbi (boolean) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.saatekirjaNr",
+        "path": "rta-detail.saatekirjaNr",
+        "short": "saatekirjaNr",
+        "definition": "Wire element saatekirjaNr (string) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.tvlJuhtum",
+        "path": "rta-detail.tvlJuhtum",
+        "short": "tvlJuhtum",
+        "definition": "Wire element tvlJuhtum (rtaTvlJuhtumType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rta-detail.patsient",
+        "path": "rta-detail.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (rtaPatsientType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-patsient"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.elDokAndmed",
+        "path": "rta-detail.elDokAndmed",
+        "short": "elDokAndmed",
+        "definition": "Wire element elDokAndmed (rtaElDokAndmedType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-el-dok-andmed"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.arveDiagnoosid",
+        "path": "rta-detail.arveDiagnoosid",
+        "short": "The enriched diagnoses list wrapper",
+        "definition": "The enriched diagnoses list wrapper.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-diagnoosid-detail"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.drg",
+        "path": "rta-detail.drg",
+        "short": "drg",
+        "definition": "Wire element drg (rtaDrgType) of rtaDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-drg"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail.arveTeenused",
+        "path": "rta-detail.arveTeenused",
+        "short": "The priced service-lines list wrapper",
+        "definition": "The priced service-lines list wrapper.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenused-detail"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kp-liikumine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "kp_liikumineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prevention"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kp-liikumine-response",
+  "version": "0.1.0",
+  "name": "KpLiikumineResponse",
+  "title": "KpLiikumineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the kp_liikumineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kp-liikumine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kp-liikumine-response",
+        "path": "kp-liikumine-response",
+        "short": "KpLiikumineResponse (X-Road wire message)",
+        "definition": "Wire shape of the kp_liikumineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kp-liikumine-response.request",
+        "path": "kp-liikumine-response.request",
+        "short": "request",
+        "definition": "Wire element request (kp_liikumineRequestType) of kp_liikumineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kp-liikumine-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "kp-liikumine-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (eeIsikukoodType) of kp_liikumineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 13,
+        "constraint": [
+          {
+            "key": "ee-isikukood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([eE]{2})?\\d{11}",
+            "expression": "$this.matches('^([eE]{2})?\\\\d{11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kp-liikumine-response"
+          }
+        ]
+      },
+      {
+        "id": "kp-liikumine-response.request.kpId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kp_id"
+          }
+        ],
+        "path": "kp-liikumine-response.request.kpId",
+        "short": "kp_id",
+        "definition": "Wire element kp_id (string) of kp_liikumineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kp-liikumine-response.request.liikumineId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "liikumine_id"
+          }
+        ],
+        "path": "kp-liikumine-response.request.liikumineId",
+        "short": "liikumine_id",
+        "definition": "Wire element liikumine_id (string) of kp_liikumineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kp-liikumine-response.request.liikumineKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "liikumine_kp"
+          }
+        ],
+        "path": "kp-liikumine-response.request.liikumineKp",
+        "short": "liikumine_kp",
+        "definition": "Wire element liikumine_kp (date) of kp_liikumineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kp-liikumine-response.request.lisainfo",
+        "path": "kp-liikumine-response.request.lisainfo",
+        "short": "lisainfo",
+        "definition": "Wire element lisainfo (string) of kp_liikumineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kp-liikumine-response.response",
+        "path": "kp-liikumine-response.response",
+        "short": "response",
+        "definition": "Wire element response (kp_liikumineResponseType) of kp_liikumineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kp-liikumine-response.response.teated",
+        "path": "kp-liikumine-response.response.teated",
+        "short": "teated",
+        "definition": "Wire element teated (veadLoeteluType) of kp_liikumineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

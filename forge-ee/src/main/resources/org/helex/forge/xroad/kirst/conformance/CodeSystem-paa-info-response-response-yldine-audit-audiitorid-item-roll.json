@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "PaaInfoResponseResponseYldineAuditAudiitoridItemRollCs",
+  "id": "paa-info-response-response-yldine-audit-audiitorid-item-roll",
+  "title": "the inline list on PaaInfoResponse.response.yldine.audit.audiitorid.item.roll (3 codes)",
+  "description": "Codes the inline list on PaaInfoResponse.response.yldine.audit.audiitorid.item.roll restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/paa-info-response-response-yldine-audit-audiitorid-item-roll",
+  "concept": [
+    {
+      "code": "POHI",
+      "display": "Põhiaudiitor"
+    },
+    {
+      "code": "ABI",
+      "display": "Abiaudiitor"
+    },
+    {
+      "code": "KYLA",
+      "display": "Külalisaudiitor"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

@@ -1,0 +1,265 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-teenused-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "rta_teenusedResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenused-response",
+  "version": "0.1.0",
+  "name": "RtaTeenusedResponse",
+  "title": "RtaTeenusedResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The payer price-list rows for the query.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenused-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-teenused-response",
+        "path": "rta-teenused-response",
+        "short": "RtaTeenusedResponse (X-Road wire message)",
+        "definition": "The payer price-list rows for the query."
+      },
+      {
+        "id": "rta-teenused-response.request",
+        "path": "rta-teenused-response.request",
+        "short": "request",
+        "definition": "Wire element request (rta_teenusedRequestType) of rta_teenusedResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.request.teenusKood",
+        "path": "rta-teenused-response.request.teenusKood",
+        "short": "teenusKood",
+        "definition": "Wire element teenusKood (string) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.request.teenusGrupp",
+        "path": "rta-teenused-response.request.teenusGrupp",
+        "short": "teenusGrupp",
+        "definition": "Wire element teenusGrupp (string) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.request.teenusKuuluvus",
+        "path": "rta-teenused-response.request.teenusKuuluvus",
+        "short": "teenusKuuluvus",
+        "definition": "Wire element teenusKuuluvus (rtaTeenusKuuluvusType) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-teenus-kuuluvus"
+        }
+      },
+      {
+        "id": "rta-teenused-response.request.tunnus1",
+        "path": "rta-teenused-response.request.tunnus1",
+        "short": "tunnus1",
+        "definition": "Wire element tunnus1 (rtaTeenusTunnus1Type) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-teenus-tunnus-1"
+        }
+      },
+      {
+        "id": "rta-teenused-response.request.tunnus2",
+        "path": "rta-teenused-response.request.tunnus2",
+        "short": "tunnus2",
+        "definition": "Wire element tunnus2 (rtaTeenusTunnus2Type) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-teenus-tunnus-2"
+        }
+      },
+      {
+        "id": "rta-teenused-response.request.kehtivusKp",
+        "path": "rta-teenused-response.request.kehtivusKp",
+        "short": "kehtivusKp",
+        "definition": "Wire element kehtivusKp (date) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.request.muutusAlatesKp",
+        "path": "rta-teenused-response.request.muutusAlatesKp",
+        "short": "muutusAlatesKp",
+        "definition": "Wire element muutusAlatesKp (date) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.request.muutusKuniKp",
+        "path": "rta-teenused-response.request.muutusKuniKp",
+        "short": "muutusKuniKp",
+        "definition": "Wire element muutusKuniKp (date) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.request.loeteluAlatesKp",
+        "path": "rta-teenused-response.request.loeteluAlatesKp",
+        "short": "loeteluAlatesKp",
+        "definition": "Wire element loeteluAlatesKp (date) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.request.loeteluKuniKp",
+        "path": "rta-teenused-response.request.loeteluKuniKp",
+        "short": "loeteluKuniKp",
+        "definition": "Wire element loeteluKuniKp (date) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.request.teenusLoppKp",
+        "path": "rta-teenused-response.request.teenusLoppKp",
+        "short": "teenusLoppKp",
+        "definition": "Wire element teenusLoppKp (date) of rta_teenusedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.response",
+        "path": "rta-teenused-response.response",
+        "short": "The price-list rows plus any messages",
+        "definition": "The price-list rows plus any messages.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.response.teenused",
+        "path": "rta-teenused-response.response.teenused",
+        "short": "The list of price-list rows",
+        "definition": "The list of price-list rows.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.response.teenused.item",
+        "path": "rta-teenused-response.response.teenused.item",
+        "short": "item",
+        "definition": "Wire element item (rtaTeenus2Type) of rta_teenusedResponseType.teenused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-2"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenused-response.response.vead",
+        "path": "rta-teenused-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of rta_teenusedResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

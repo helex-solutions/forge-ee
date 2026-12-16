@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  tvl_loetelu_arst2Response — the doctor's view of one incapacity certificate.
+  Shaped from tvlArst2Type in kirst.wsdl: every element the schema declares is present and in
+  schema order, including the three the hand-written ixe parser has never read
+  (leheLopetamiseOtsus, tooOnnetuseAeg, synnituseAeg).
+-->
+<tvl_loetelu_arst2Response xmlns="http://kirst.x-road.eu">
+  <request>
+    <isikukood>38001010000</isikukood>
+    <tvlLiik>H</tvlLiik>
+    <alates>2026-01-01</alates>
+    <kuni>2026-03-31</kuni>
+  </request>
+  <response>
+    <tvlid>
+      <item>
+        <tvlId>900123</tvlId>
+        <tvlNumber>TVL-2026-0001</tvlNumber>
+        <tvlIsik>
+          <isikukood>38001010000</isikukood>
+          <perenimi>Tamm</perenimi>
+          <eesnimi>Jaan</eesnimi>
+        </tvlIsik>
+        <tvPeriood>
+          <alates>2026-02-02</alates>
+          <kuni>2026-02-13</kuni>
+        </tvPeriood>
+        <arst>
+          <arstiKood>D12345</arstiKood>
+          <perenimi>Kask</perenimi>
+          <eesnimi>Mari</eesnimi>
+          <telefon>+3725000000</telefon>
+          <arstiEriala>E300</arstiEriala>
+        </arst>
+        <tto>
+          <kood>10000001</kood>
+          <nimi>Tallinna Perearstikeskus</nimi>
+        </tto>
+        <esmaseTvlId>900100</esmaseTvlId>
+        <tvlLiik>H</tvlLiik>
+        <tvPohjus>1</tvPohjus>
+        <hooldatavIsik>
+          <isikukood>61202020000</isikukood>
+          <perenimi>Tamm</perenimi>
+          <eesnimi>Liis</eesnimi>
+          <synnikuupaev>2012-02-02</synnikuupaev>
+        </hooldatavIsik>
+        <diagnoos>J06.9</diagnoos>
+        <tooOnnetuseAeg>2026-02-01</tooOnnetuseAeg>
+        <synnituseAeg>2026-02-01</synnituseAeg>
+        <raviEiramine>
+          <aeg>2026-02-10</aeg>
+          <pohjus>Ravirezhiimi eiramine</pohjus>
+        </raviEiramine>
+        <kergemToo>
+          <tingimused>Kergem too neli tundi paevas</tingimused>
+          <paevadeArv>10</paevadeArv>
+        </kergemToo>
+        <leheLopetamiseOtsus>
+          <otsusKood>1</otsusKood>
+        </leheLopetamiseOtsus>
+      </item>
+    </tvlid>
+  </response>
+</tvl_loetelu_arst2Response>

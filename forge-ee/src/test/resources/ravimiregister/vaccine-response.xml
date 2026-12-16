@@ -1,0 +1,14 @@
+<vaktsiiniAnnusedResponse xmlns="http://ravimiregister.x-road.eu">
+    <keha>
+        <Item>
+            <nimi>Infanrix Hexa</nimi>
+            <kood>7654321</kood>
+            <ATC>J07CA09</ATC>
+            <toimeained>difteeria, teetanus, laateksed, poliomuelidi, B-hepatiit, Hib</toimeained>
+            <kogus>0,5 ml</kogus>
+            <pohitoimeaineKogus>0.5</pohitoimeaineKogus>
+            <pohitoimeaineYhik>ml</pohitoimeaineYhik>
+            <myygiloaHoidja>GlaxoSmithKline Biologicals S.A.</myygiloaHoidja>
+        </Item>
+    </keha>
+</vaktsiiniAnnusedResponse>

@@ -1,0 +1,80 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-kergem-too-loetelu",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-kergem-too-loetelu",
+  "version": "0.1.0",
+  "name": "TvlKergemTooLoetelu",
+  "title": "TvlKergemTooLoetelu (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlKergemTooLoeteluType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-kergem-too-loetelu",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-kergem-too-loetelu",
+        "path": "tvl-kergem-too-loetelu",
+        "short": "TvlKergemTooLoetelu (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlKergemTooLoeteluType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-kergem-too-loetelu.alates",
+        "path": "tvl-kergem-too-loetelu.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of tvlKergemTooLoeteluType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-kergem-too-loetelu.kuni",
+        "path": "tvl-kergem-too-loetelu.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of tvlKergemTooLoeteluType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-kergem-too-loetelu.toostVabastamiseAeg",
+        "path": "tvl-kergem-too-loetelu.toostVabastamiseAeg",
+        "short": "toostVabastamiseAeg",
+        "definition": "Wire element toostVabastamiseAeg (date) of tvlKergemTooLoeteluType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

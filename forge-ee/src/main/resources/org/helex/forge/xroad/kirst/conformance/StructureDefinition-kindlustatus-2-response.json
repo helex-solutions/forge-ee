@@ -1,0 +1,205 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kindlustatus-2-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "kindlustatus_ntResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "insurance-status"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustatus-2-response",
+  "version": "0.1.0",
+  "name": "Kindlustatus2Response",
+  "title": "Kindlustatus2Response (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the kindlustatus_ntResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustatus-2-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kindlustatus-2-response",
+        "path": "kindlustatus-2-response",
+        "short": "Kindlustatus2Response (X-Road wire message)",
+        "definition": "Wire shape of the kindlustatus_ntResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kindlustatus-2-response.request",
+        "path": "kindlustatus-2-response.request",
+        "short": "request",
+        "definition": "Wire element request (kindlustatus2RequestType) of kindlustatus_ntResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustatus-2-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "kindlustatus-2-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (igaIsikukoodType) of kindlustatus2RequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "kindlustatus-2-response.response",
+        "path": "kindlustatus-2-response.response",
+        "short": "response",
+        "definition": "Wire element response (kindlustatus2ResponseType) of kindlustatus_ntResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustatus-2-response.response.aeg",
+        "path": "kindlustatus-2-response.response.aeg",
+        "short": "aeg",
+        "definition": "The service schema describes this element as: \"Mis ajal kindlustatust vaadatakse\".",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustatus-2-response.response.isik",
+        "path": "kindlustatus-2-response.response.isik",
+        "short": "isik",
+        "definition": "Wire element isik (isikLihtType) of kindlustatus2ResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "kindlustatus-2-response.response.sugu",
+        "path": "kindlustatus-2-response.response.sugu",
+        "short": "sugu",
+        "definition": "Wire element sugu (suguType) of kindlustatus2ResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/sugu"
+        }
+      },
+      {
+        "id": "kindlustatus-2-response.response.synnikuupaev",
+        "path": "kindlustatus-2-response.response.synnikuupaev",
+        "short": "synnikuupaev",
+        "definition": "Wire element synnikuupaev (date) of kindlustatus2ResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustatus-2-response.response.kindlustatus",
+        "path": "kindlustatus-2-response.response.kindlustatus",
+        "short": "kindlustatus",
+        "definition": "Wire element kindlustatus (boolean) of kindlustatus2ResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "kindlustatus-2-response.response.perearstiInfo",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perearsti_info"
+          }
+        ],
+        "path": "kindlustatus-2-response.response.perearstiInfo",
+        "short": "perearsti_info",
+        "definition": "Wire element perearsti_info (untyped) of kindlustatus2ResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustatus-2-response.response.perearstiInfo.nimistu",
+        "path": "kindlustatus-2-response.response.perearstiInfo.nimistu",
+        "short": "nimistu",
+        "definition": "Wire element nimistu (nimistuKoodType) of kindlustatus2ResponseType.perearsti_info. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustatus-2-response"
+          }
+        ]
+      }
+    ]
+  }
+}

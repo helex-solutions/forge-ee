@@ -1,0 +1,605 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "death-notice",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/notice/death-notice",
+  "version": "0.1.0",
+  "name": "DeathNotice",
+  "title": "Death notice (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A death notice (Surmateatis, ST 1, national document type 89) to the national health information system, as the cdr death case hands it to the ledger. One entry of the request message of the event death-notice (IXE.28.1 § Ledger contracts, IXE.17 § The message). The operation, subject and idempotency key travel in the message header, not here.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/notice/death-notice",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "death-notice",
+        "path": "death-notice",
+        "short": "Death notice (message model)",
+        "definition": "A death notice (Surmateatis, ST 1, national document type 89) to the national health information system, as the cdr death case hands it to the ledger. One entry of the request message of the event death-notice (IXE.28.1 § Ledger contracts, IXE.17 § The message). The operation, subject and idempotency key travel in the message header, not here."
+      },
+      {
+        "id": "death-notice.caseId",
+        "path": "death-notice.caseId",
+        "short": "Death case",
+        "definition": "The id of the cdr death case.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.recordId",
+        "path": "death-notice.recordId",
+        "short": "Record",
+        "definition": "The id of the cdr death notice record; the subject is DeathNotice/{recordId}.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.documentId",
+        "path": "death-notice.documentId",
+        "short": "Document",
+        "definition": "The local id of the doc envelope that holds the signed body.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.patient",
+        "path": "death-notice.patient",
+        "short": "Patient",
+        "definition": "Who died.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.identifier",
+        "path": "death-notice.identifier",
+        "short": "Identifier",
+        "definition": "The person code the document is sent under, fixed on the record at its first sign-off and never re-keyed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.identifier.kind",
+        "path": "death-notice.identifier.kind",
+        "short": "Kind",
+        "definition": "estonian | foreign | stillborn | unknown.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.identifier.root",
+        "path": "death-notice.identifier.root",
+        "short": "Root",
+        "definition": "The OID of the code, by kind: …6.2.2.1, …6.2.2.16.<country>, …6.2.2.75 or …6.2.4.7.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.identifier.value",
+        "path": "death-notice.identifier.value",
+        "short": "Value",
+        "definition": "The code itself: the HL7 V3 id extension of recordTarget/patientRole/id.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.deathTime",
+        "path": "death-notice.deathTime",
+        "short": "Time of death",
+        "definition": "When the person died.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.foundTime",
+        "path": "death-notice.foundTime",
+        "short": "Time found",
+        "definition": "When the body was found.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place",
+        "path": "death-notice.place",
+        "short": "Place",
+        "definition": "Where the person died.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.code",
+        "path": "death-notice.place.code",
+        "short": "Code",
+        "definition": "The kind of place, on the list Suremispaik.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.display",
+        "path": "death-notice.place.display",
+        "short": "Display",
+        "definition": "The kind of place as text.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.address",
+        "path": "death-notice.place.address",
+        "short": "Address",
+        "definition": "The address of the place, to municipality level at least.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.address.countyCode",
+        "path": "death-notice.place.address.countyCode",
+        "short": "County code",
+        "definition": "The county's EHAK code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.address.county",
+        "path": "death-notice.place.address.county",
+        "short": "County",
+        "definition": "The county.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.address.municipalityCode",
+        "path": "death-notice.place.address.municipalityCode",
+        "short": "Municipality code",
+        "definition": "The municipality's EHAK code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.address.municipality",
+        "path": "death-notice.place.address.municipality",
+        "short": "Municipality",
+        "definition": "The municipality.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.address.street",
+        "path": "death-notice.place.address.street",
+        "short": "Street",
+        "definition": "The street.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.address.houseNumber",
+        "path": "death-notice.place.address.houseNumber",
+        "short": "House number",
+        "definition": "The house number.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.address.postalCode",
+        "path": "death-notice.place.address.postalCode",
+        "short": "Postal code",
+        "definition": "The postal code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.organisation",
+        "path": "death-notice.place.organisation",
+        "short": "Institution",
+        "definition": "The institution the person died at.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.organisation.reference",
+        "path": "death-notice.place.organisation.reference",
+        "short": "Organisation",
+        "definition": "The institution's Organization.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.organisation.type",
+        "path": "death-notice.place.organisation.type",
+        "short": "Type",
+        "definition": "The type of the reference.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.organisation.unit",
+        "path": "death-notice.place.organisation.unit",
+        "short": "Unit",
+        "definition": "The ward.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.organisation.code",
+        "path": "death-notice.place.organisation.code",
+        "short": "Code",
+        "definition": "The institution's registry code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.organisation.name",
+        "path": "death-notice.place.organisation.name",
+        "short": "Name",
+        "definition": "The institution's name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.place.text",
+        "path": "death-notice.place.text",
+        "short": "Text",
+        "definition": "The place as free text.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.identification",
+        "path": "death-notice.identification",
+        "short": "Identification",
+        "definition": "The identity document the deceased was identified by (ST section ID); mandatory for a foreign deceased, not filled for an Estonian personal code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.identification.documentKind",
+        "path": "death-notice.identification.documentKind",
+        "short": "Document kind",
+        "definition": "The kind of identity document, on the list Isikut tõendav dokument.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.identification.documentNumber",
+        "path": "death-notice.identification.documentNumber",
+        "short": "Document number",
+        "definition": "The number of the identity document.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.establisher",
+        "path": "death-notice.establisher",
+        "short": "Establisher",
+        "definition": "The practitioner who established the death: the caller.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.establisherRole",
+        "path": "death-notice.establisherRole",
+        "short": "Establisher role",
+        "definition": "doctor | nurse (author type list …6.2.2.15); a nurse only with the nursing-care privilege.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.signingMethod",
+        "path": "death-notice.signingMethod",
+        "short": "Signing method",
+        "definition": "How the notice was signed; absent on a cancel.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.signedContainer",
+        "path": "death-notice.signedContainer",
+        "short": "Signed container",
+        "definition": "The signed container, as IxeSigning/{id}, for a personal signing method.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.nationalDocumentId",
+        "path": "death-notice.nationalDocumentId",
+        "short": "National document",
+        "definition": "The national document id; empty on the first submit.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.version",
+        "path": "death-notice.version",
+        "short": "Version",
+        "definition": "The national version of the document: 1 on submit, raised by one on correct.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.cancel",
+        "path": "death-notice.cancel",
+        "short": "Cancel",
+        "definition": "Why the notice is cancelled; on a cancel only.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.cancel.ground",
+        "path": "death-notice.cancel.ground",
+        "short": "Ground",
+        "definition": "person-alive | unknown-person-reissue.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.cancel.reason",
+        "path": "death-notice.cancel.reason",
+        "short": "Reason",
+        "definition": "The free-text reason the national health IT centre requires on every cancel.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.cancel.removesDeathFact",
+        "path": "death-notice.cancel.removesDeathFact",
+        "short": "Removes death fact",
+        "definition": "Whether the message carries DEATH_NULLIFIED_REASON.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.cancel.application",
+        "path": "death-notice.cancel.application",
+        "short": "Application",
+        "definition": "The person's application to cancel; for person-alive only.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.cancel.application.receivedAt",
+        "path": "death-notice.cancel.application.receivedAt",
+        "short": "Received",
+        "definition": "When the application was received.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "death-notice.cancel.application.identityDocumentChecked",
+        "path": "death-notice.cancel.application.identityDocumentChecked",
+        "short": "Identity checked",
+        "definition": "Whether the applicant's identity document was checked.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      }
+    ]
+  }
+}

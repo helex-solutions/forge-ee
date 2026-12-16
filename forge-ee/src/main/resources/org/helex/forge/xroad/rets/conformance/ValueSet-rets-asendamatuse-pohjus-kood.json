@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "RetsAsendamatusePohjusKoodVs",
+  "id": "rets-asendamatuse-pohjus-kood",
+  "title": "Asendamatuse põhjus",
+  "description": "Every code of asendamatusePohjusKoodType.",
+  "url": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-asendamatuse-pohjus-kood",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-asendamatuse-pohjus-kood"
+      }
+    ]
+  }
+}

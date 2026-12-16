@@ -1,0 +1,80 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-tooandjalt-loetelu",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-tooandjalt-loetelu",
+  "version": "0.1.0",
+  "name": "TvlTooandjaltLoetelu",
+  "title": "TvlTooandjaltLoetelu (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlTooandjaltLoeteluType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-tooandjalt-loetelu",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-tooandjalt-loetelu",
+        "path": "tvl-tooandjalt-loetelu",
+        "short": "TvlTooandjaltLoetelu (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlTooandjaltLoeteluType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-tooandjalt-loetelu.tooOnnetuseAeg",
+        "path": "tvl-tooandjalt-loetelu.tooOnnetuseAeg",
+        "short": "tooOnnetuseAeg",
+        "definition": "Wire element tooOnnetuseAeg (date) of tvlTooandjaltLoeteluType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-tooandjalt-loetelu.kergemToo",
+        "path": "tvl-tooandjalt-loetelu.kergemToo",
+        "short": "kergemToo",
+        "definition": "Wire element kergemToo (tvlKergemTooLoeteluType) of tvlTooandjaltLoeteluType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-kergem-too-loetelu"
+          }
+        ]
+      },
+      {
+        "id": "tvl-tooandjalt-loetelu.puudubOigusHyvitisele",
+        "path": "tvl-tooandjalt-loetelu.puudubOigusHyvitisele",
+        "short": "puudubOigusHyvitisele",
+        "definition": "Wire element puudubOigusHyvitisele (tvlPuudubOigusType) of tvlTooandjaltLoeteluType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-puudub-oigus"
+          }
+        ]
+      }
+    ]
+  }
+}

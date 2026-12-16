@@ -1,0 +1,136 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-sulgemine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tvl_sulgemineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-sulgemine-response",
+  "version": "0.1.0",
+  "name": "TvlSulgemineResponse",
+  "title": "TvlSulgemineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the tvl_sulgemineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-sulgemine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-sulgemine-response",
+        "path": "tvl-sulgemine-response",
+        "short": "TvlSulgemineResponse (X-Road wire message)",
+        "definition": "Wire shape of the tvl_sulgemineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-sulgemine-response.request",
+        "path": "tvl-sulgemine-response.request",
+        "short": "request",
+        "definition": "Wire element request (tvl_sulgemineRequestType) of tvl_sulgemineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-sulgemine-response.request.testimine",
+        "path": "tvl-sulgemine-response.request.testimine",
+        "short": "testimine",
+        "definition": "Wire element testimine (boolean) of tvl_sulgemineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "tvl-sulgemine-response.request.tvl",
+        "path": "tvl-sulgemine-response.request.tvl",
+        "short": "tvl",
+        "definition": "Wire element tvl (tvlArstiltSulgemineType) of tvl_sulgemineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arstilt-sulgemine"
+          }
+        ]
+      },
+      {
+        "id": "tvl-sulgemine-response.response",
+        "path": "tvl-sulgemine-response.response",
+        "short": "response",
+        "definition": "Wire element response (tvl_sulgemineResponseType) of tvl_sulgemineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-sulgemine-response.response.tvl",
+        "path": "tvl-sulgemine-response.response.tvl",
+        "short": "tvl",
+        "definition": "Wire element tvl (untyped) of tvl_sulgemineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-sulgemine-response.response.tvl.tvlId",
+        "path": "tvl-sulgemine-response.response.tvl.tvlId",
+        "short": "tvlId",
+        "definition": "Wire element tvlId (string) of tvl_sulgemineResponseType.tvl. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-sulgemine-response.response.vead",
+        "path": "tvl-sulgemine-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of tvl_sulgemineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

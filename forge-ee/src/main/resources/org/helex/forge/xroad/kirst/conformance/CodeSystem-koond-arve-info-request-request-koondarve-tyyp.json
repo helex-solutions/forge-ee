@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "KoondArveInfoRequestRequestKoondarveTyypCs",
+  "id": "koond-arve-info-request-request-koondarve-tyyp",
+  "title": "the inline list on KoondArveInfoRequest.request.koondarveTyyp (2 codes)",
+  "description": "Codes the inline list on KoondArveInfoRequest.request.koondarveTyyp restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/koond-arve-info-request-request-koondarve-tyyp",
+  "concept": [
+    {
+      "code": "ZH",
+      "display": "Hambaravihüvitise arved"
+    },
+    {
+      "code": "ZP",
+      "display": "Proteesihüvitise arved"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

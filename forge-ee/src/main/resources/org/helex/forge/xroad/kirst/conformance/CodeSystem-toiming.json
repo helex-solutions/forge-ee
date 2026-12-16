@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "ToimingCs",
+  "id": "toiming",
+  "title": "Toimingutüüp",
+  "description": "Codes toimingType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/toiming",
+  "concept": [
+    {
+      "code": "C",
+      "display": "Lisa"
+    },
+    {
+      "code": "R",
+      "display": "Vaata"
+    },
+    {
+      "code": "U",
+      "display": "Muuda"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

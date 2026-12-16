@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "vead-loetelu",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu",
+  "version": "0.1.0",
+  "name": "VeadLoetelu",
+  "title": "VeadLoetelu (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The KIRST error/warning/info list carried on most responses.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "vead-loetelu",
+        "path": "vead-loetelu",
+        "short": "VeadLoetelu (X-Road wire type)",
+        "definition": "The KIRST error/warning/info list carried on most responses."
+      },
+      {
+        "id": "vead-loetelu.item",
+        "path": "vead-loetelu.item",
+        "short": "item",
+        "definition": "Wire element item (veaElementType) of veadLoeteluType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vea-element"
+          }
+        ]
+      }
+    ]
+  }
+}

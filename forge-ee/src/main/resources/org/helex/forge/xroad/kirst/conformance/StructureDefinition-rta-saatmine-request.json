@@ -1,0 +1,84 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-saatmine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "rta_saatmine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-saatmine-request",
+  "version": "0.1.0",
+  "name": "RtaSaatmineRequest",
+  "title": "RtaSaatmineRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Submit one or more treatment invoices to KIRST. See the kindlustatus adapter for the same rule).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-saatmine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-saatmine-request",
+        "path": "rta-saatmine-request",
+        "short": "RtaSaatmineRequest (X-Road wire message)",
+        "definition": "Submit one or more treatment invoices to KIRST. See the kindlustatus adapter for the same rule)."
+      },
+      {
+        "id": "rta-saatmine-request.request",
+        "path": "rta-saatmine-request.request",
+        "short": "Optional test flag + the invoices to send",
+        "definition": "Optional test flag + the invoices to send.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-saatmine-request.request.testimine",
+        "path": "rta-saatmine-request.request.testimine",
+        "short": "testimine",
+        "definition": "Wire element testimine (boolean) of rta_saatmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rta-saatmine-request.request.raviarved",
+        "path": "rta-saatmine-request.request.raviarved",
+        "short": "The list of invoices",
+        "definition": "The list of invoices.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/raviarved"
+          }
+        ]
+      }
+    ]
+  }
+}

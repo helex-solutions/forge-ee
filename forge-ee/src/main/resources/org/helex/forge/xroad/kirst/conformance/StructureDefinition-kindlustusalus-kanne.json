@@ -1,0 +1,201 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kindlustusalus-kanne",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "insurance-cover"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustusalus-kanne",
+  "version": "0.1.0",
+  "name": "KindlustusalusKanne",
+  "title": "KindlustusalusKanne (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type kindlustusalus_kanne, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustusalus-kanne",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kindlustusalus-kanne",
+        "path": "kindlustusalus-kanne",
+        "short": "KindlustusalusKanne (X-Road wire type)",
+        "definition": "Wire shape of the schema type kindlustusalus_kanne, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kindlustusalus-kanne.isik",
+        "path": "kindlustusalus-kanne.isik",
+        "short": "isik",
+        "definition": "Wire element isik (eeIsikLihtType) of kindlustusalus_kanne. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ee-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-kanne.aluseAlgus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "aluse_algus"
+          }
+        ],
+        "path": "kindlustusalus-kanne.aluseAlgus",
+        "short": "aluse_algus",
+        "definition": "Wire element aluse_algus (date) of kindlustusalus_kanne. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-kanne.liik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/kirst/ValueSet/kindlustusliik"
+          }
+        ],
+        "path": "kindlustusalus-kanne.liik",
+        "short": "liik",
+        "definition": "Wire element liik (kindlustusliikType) of kindlustusalus_kanne. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "kindlustusliik-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57",
+            "expression": "$this in (1 | 2 | 3 | 4 | 5 | 6 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57)",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustusalus-kanne"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-kanne.kindlustaja",
+        "path": "kindlustusalus-kanne.kindlustaja",
+        "short": "kindlustaja",
+        "definition": "Wire element kindlustaja (jurIsikLihtType) of kindlustusalus_kanne. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/jur-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-kanne.tyyp",
+        "path": "kindlustusalus-kanne.tyyp",
+        "short": "tyyp",
+        "definition": "Wire element tyyp (kindlustusalus_kande_tyypType) of kindlustusalus_kanne. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/kindlustusalus-kande-tyyp"
+        }
+      },
+      {
+        "id": "kindlustusalus-kanne.kandeAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kande_aeg"
+          }
+        ],
+        "path": "kindlustusalus-kanne.kandeAeg",
+        "short": "kande_aeg",
+        "definition": "Wire element kande_aeg (dateTime) of kindlustusalus_kanne. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-kanne.perAlgus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "per_algus"
+          }
+        ],
+        "path": "kindlustusalus-kanne.perAlgus",
+        "short": "per_algus",
+        "definition": "Wire element per_algus (date) of kindlustusalus_kanne. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-kanne.perLopp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "per_lopp"
+          }
+        ],
+        "path": "kindlustusalus-kanne.perLopp",
+        "short": "per_lopp",
+        "definition": "Wire element per_lopp (date) of kindlustusalus_kanne. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-kanne.tunnus",
+        "path": "kindlustusalus-kanne.tunnus",
+        "short": "tunnus",
+        "definition": "Wire element tunnus (string) of kindlustusalus_kanne. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

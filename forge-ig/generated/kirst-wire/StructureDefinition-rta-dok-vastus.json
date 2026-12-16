@@ -1,0 +1,154 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-dok-vastus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-dok-vastus",
+  "version": "0.1.0",
+  "name": "RtaDokVastus",
+  "title": "RtaDokVastus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The payer's per-invoice submission result: assigned id (arveHkId), status, priced result (raviarveVastus), and messages (vead). Correlated to the submitted invoice by arveJrk.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-dok-vastus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-dok-vastus",
+        "path": "rta-dok-vastus",
+        "short": "RtaDokVastus (X-Road wire type)",
+        "definition": "The payer's per-invoice submission result: assigned id (arveHkId), status, priced result (raviarveVastus), and messages (vead). Correlated to the submitted invoice by arveJrk."
+      },
+      {
+        "id": "rta-dok-vastus.arveJrk",
+        "path": "rta-dok-vastus.arveJrk",
+        "short": "arveJrk",
+        "definition": "Wire element arveJrk (integer) of rtaDokVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rta-dok-vastus.arveNumber",
+        "path": "rta-dok-vastus.arveNumber",
+        "short": "arveNumber",
+        "definition": "Wire element arveNumber (rtaRaviarveNumberType) of rtaDokVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rta-dok-vastus.loodudKp",
+        "path": "rta-dok-vastus.loodudKp",
+        "short": "loodudKp",
+        "definition": "Wire element loodudKp (date) of rtaDokVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-dok-vastus.arveHkId",
+        "path": "rta-dok-vastus.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of rtaDokVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-dok-vastus.arveStaatus",
+        "path": "rta-dok-vastus.arveStaatus",
+        "short": "arveStaatus",
+        "definition": "Wire element arveStaatus (rtaStaatusType) of rtaDokVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-staatus"
+        }
+      },
+      {
+        "id": "rta-dok-vastus.rahastamiseAllikas",
+        "path": "rta-dok-vastus.rahastamiseAllikas",
+        "short": "rahastamiseAllikas",
+        "definition": "Wire element rahastamiseAllikas (rtaRahastamiseAllikasType) of rtaDokVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-rahastamise-allikas"
+        }
+      },
+      {
+        "id": "rta-dok-vastus.raviarveVastus",
+        "path": "rta-dok-vastus.raviarveVastus",
+        "short": "raviarveVastus",
+        "definition": "Wire element raviarveVastus (rtaVastusType) of rtaDokVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-vastus"
+          }
+        ]
+      },
+      {
+        "id": "rta-dok-vastus.vead",
+        "path": "rta-dok-vastus.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of rtaDokVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

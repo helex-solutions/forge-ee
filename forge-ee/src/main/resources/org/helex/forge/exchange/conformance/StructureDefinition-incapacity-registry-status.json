@@ -1,0 +1,53 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "incapacity-registry-status",
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-registry-status",
+  "version": "0.1.0",
+  "name": "IncapacityRegistryStatus",
+  "title": "Incapacity registry status (exchange model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The registry's current view of one certificate, answering a status sync.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-registry-status",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "incapacity-registry-status",
+        "path": "incapacity-registry-status",
+        "short": "Incapacity registry status (exchange model)",
+        "definition": "The registry's current view of one certificate, answering a status sync."
+      },
+      {
+        "id": "incapacity-registry-status.registryStatus",
+        "path": "incapacity-registry-status.registryStatus",
+        "short": "Registry status",
+        "definition": "The status the certificate holds in the registry.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registry-status.lastModified",
+        "path": "incapacity-registry-status.lastModified",
+        "short": "Last modified",
+        "definition": "When the registry last changed the certificate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "instant"
+          }
+        ]
+      }
+    ]
+  }
+}

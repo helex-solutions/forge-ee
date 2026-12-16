@@ -1,0 +1,45 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "KindlustatuseOmadusedCs",
+  "id": "kindlustatuse-omadused",
+  "title": "kindlustatuseOmadusedType (7 codes)",
+  "description": "Codes kindlustatuseOmadusedType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/kindlustatuse-omadused",
+  "concept": [
+    {
+      "code": "1",
+      "display": "Töötaja"
+    },
+    {
+      "code": "2",
+      "display": "Vanaduspensionärina kindlustatud"
+    },
+    {
+      "code": "3",
+      "display": "Töövõimetuspensionärina kindlustatud"
+    },
+    {
+      "code": "4",
+      "display": "Eesti kindlustatuga võrdsustatud isik (E-vorm)"
+    },
+    {
+      "code": "5",
+      "display": "Õigus ainult vajaminevale arstiabile"
+    },
+    {
+      "code": "6",
+      "display": "Töötukassa kindlustusliigid"
+    },
+    {
+      "code": "8",
+      "display": "Omab ajutist kaitset"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 7
+}

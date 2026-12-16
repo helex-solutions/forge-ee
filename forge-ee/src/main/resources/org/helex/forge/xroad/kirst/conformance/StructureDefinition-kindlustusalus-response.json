@@ -1,0 +1,328 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kindlustusalus-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "kindlustusalusResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "insurance-cover"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustusalus-response",
+  "version": "0.1.0",
+  "name": "KindlustusalusResponse",
+  "title": "KindlustusalusResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the kindlustusalusResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustusalus-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kindlustusalus-response",
+        "path": "kindlustusalus-response",
+        "short": "KindlustusalusResponse (X-Road wire message)",
+        "definition": "Wire shape of the kindlustusalusResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kindlustusalus-response.request",
+        "path": "kindlustusalus-response.request",
+        "short": "request",
+        "definition": "Wire element request (kindlustusalusRequestType) of kindlustusalusResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.request.kanneJada",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kanne_jada"
+          }
+        ],
+        "path": "kindlustusalus-response.request.kanneJada",
+        "short": "kanne_jada",
+        "definition": "Wire element kanne_jada (untyped) of kindlustusalusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.request.kanneJada.item",
+        "path": "kindlustusalus-response.request.kanneJada.item",
+        "short": "item",
+        "definition": "Wire element item (kindlustusalus_kanne) of kindlustusalusRequestType.kanne_jada. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustusalus-kanne"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response",
+        "path": "kindlustusalus-response.response",
+        "short": "response",
+        "definition": "Wire element response (kindlustusalusResponseType) of kindlustusalusResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.kood",
+        "path": "kindlustusalus-response.response.kood",
+        "short": "kood",
+        "definition": "Wire element kood (string) of kindlustusalusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.teade",
+        "path": "kindlustusalus-response.response.teade",
+        "short": "teade",
+        "definition": "Wire element teade (string) of kindlustusalusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.okKanneteArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ok_kannete_arv"
+          }
+        ],
+        "path": "kindlustusalus-response.response.okKanneteArv",
+        "short": "ok_kannete_arv",
+        "definition": "Wire element ok_kannete_arv (integer) of kindlustusalusResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.infoKanneteArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "info_kannete_arv"
+          }
+        ],
+        "path": "kindlustusalus-response.response.infoKanneteArv",
+        "short": "info_kannete_arv",
+        "definition": "Wire element info_kannete_arv (integer) of kindlustusalusResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.pahadeKanneteArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pahade_kannete_arv"
+          }
+        ],
+        "path": "kindlustusalus-response.response.pahadeKanneteArv",
+        "short": "pahade_kannete_arv",
+        "definition": "Wire element pahade_kannete_arv (integer) of kindlustusalusResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.kanneJada",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kanne_jada"
+          }
+        ],
+        "path": "kindlustusalus-response.response.kanneJada",
+        "short": "kanne_jada",
+        "definition": "Wire element kanne_jada (untyped) of kindlustusalusResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.kanneJada.item",
+        "path": "kindlustusalus-response.response.kanneJada.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of kindlustusalusResponseType.kanne_jada. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.kanneJada.item.kanne",
+        "path": "kindlustusalus-response.response.kanneJada.item.kanne",
+        "short": "kanne",
+        "definition": "Wire element kanne (kindlustusalus_kanne) of kindlustusalusResponseType.kanne_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustusalus-kanne"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.kanneJada.item.vigaJada",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "viga_jada"
+          }
+        ],
+        "path": "kindlustusalus-response.response.kanneJada.item.vigaJada",
+        "short": "viga_jada",
+        "definition": "Wire element viga_jada (untyped) of kindlustusalusResponseType.kanne_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.kanneJada.item.vigaJada.item",
+        "path": "kindlustusalus-response.response.kanneJada.item.vigaJada.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of kindlustusalusResponseType.kanne_jada.item.viga_jada. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.kanneJada.item.vigaJada.item.tyyp",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 1
+          }
+        ],
+        "path": "kindlustusalus-response.response.kanneJada.item.vigaJada.item.tyyp",
+        "short": "tyyp",
+        "definition": "Wire element tyyp (untyped) of kindlustusalusResponseType.kanne_jada.item.viga_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 1
+      },
+      {
+        "id": "kindlustusalus-response.response.kanneJada.item.vigaJada.item.elementName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "element_name"
+          }
+        ],
+        "path": "kindlustusalus-response.response.kanneJada.item.vigaJada.item.elementName",
+        "short": "element_name",
+        "definition": "Wire element element_name (string) of kindlustusalusResponseType.kanne_jada.item.viga_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.kanneJada.item.vigaJada.item.kood",
+        "path": "kindlustusalus-response.response.kanneJada.item.vigaJada.item.kood",
+        "short": "kood",
+        "definition": "Wire element kood (string) of kindlustusalusResponseType.kanne_jada.item.viga_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kindlustusalus-response.response.kanneJada.item.vigaJada.item.kirjeldus",
+        "path": "kindlustusalus-response.response.kanneJada.item.vigaJada.item.kirjeldus",
+        "short": "kirjeldus",
+        "definition": "Wire element kirjeldus (string) of kindlustusalusResponseType.kanne_jada.item.viga_jada.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

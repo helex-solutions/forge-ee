@@ -1,0 +1,2010 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsept-var",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-var",
+  "version": "0.1.0",
+  "name": "RetsRetseptVar",
+  "title": "RetsRetseptVar (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type retseptVarType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-var",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsept-var",
+        "path": "rets-retsept-var",
+        "short": "RetsRetseptVar (X-Road wire type)",
+        "definition": "Wire shape of the schema type retseptVarType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-retsept-var.yldine",
+        "path": "rets-retsept-var.yldine",
+        "short": "yldine",
+        "definition": "Wire element yldine (untyped) of retseptVarType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.yldine.retseptiNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "retsepti_number"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retsept-var.yldine.retseptiNumber",
+        "short": "retsepti_number",
+        "definition": "Wire element retsepti_number (retseptinumberType) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-var.yldine.paberretseptiNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "paberretsepti_number"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retsept-var.yldine.paberretseptiNumber",
+        "short": "paberretsepti_number",
+        "definition": "Wire element paberretsepti_number (retseptinumberType) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-var.yldine.retseptiLiik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "retsepti_liik"
+          }
+        ],
+        "path": "rets-retsept-var.yldine.retseptiLiik",
+        "short": "retsepti_liik",
+        "definition": "Wire element retsepti_liik (retseptiLiikType) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-retsepti-liik"
+        }
+      },
+      {
+        "id": "rets-retsept-var.yldine.koostamiseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koostamise_aeg"
+          }
+        ],
+        "path": "rets-retsept-var.yldine.koostamiseAeg",
+        "short": "koostamise_aeg",
+        "definition": "Wire element koostamise_aeg (date) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.yldine.sisestamiseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "sisestamise_aeg"
+          }
+        ],
+        "path": "rets-retsept-var.yldine.sisestamiseAeg",
+        "short": "sisestamise_aeg",
+        "definition": "Wire element sisestamise_aeg (date) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.yldine.kehtivAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kehtiv_alates"
+          }
+        ],
+        "path": "rets-retsept-var.yldine.kehtivAlates",
+        "short": "kehtiv_alates",
+        "definition": "Wire element kehtiv_alates (date) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.yldine.kehtivKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kehtiv_kuni"
+          }
+        ],
+        "path": "rets-retsept-var.yldine.kehtivKuni",
+        "short": "kehtiv_kuni",
+        "definition": "Wire element kehtiv_kuni (date) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.yldine.staatus",
+        "path": "rets-retsept-var.yldine.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (staatusType) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-staatus"
+        }
+      },
+      {
+        "id": "rets-retsept-var.yldine.volitatus",
+        "path": "rets-retsept-var.yldine.volitatus",
+        "short": "volitatus",
+        "definition": "Wire element volitatus (volitusLiikType) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-volitus-liik"
+        }
+      },
+      {
+        "id": "rets-retsept-var.yldine.annulleerimisePohjusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "annulleerimise_pohjus_kood"
+          }
+        ],
+        "path": "rets-retsept-var.yldine.annulleerimisePohjusKood",
+        "short": "annulleerimise_pohjus_kood",
+        "definition": "Wire element annulleerimise_pohjus_kood (annulleerimisePohjusKood2Type) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-annulleerimise-pohjus-kood-2"
+        }
+      },
+      {
+        "id": "rets-retsept-var.yldine.annulleerimiseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "annulleerimise_aeg"
+          }
+        ],
+        "path": "rets-retsept-var.yldine.annulleerimiseAeg",
+        "short": "annulleerimise_aeg",
+        "definition": "Wire element annulleerimise_aeg (date) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.yldine.kordsus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-retsepti-kordsus"
+          }
+        ],
+        "path": "rets-retsept-var.yldine.kordsus",
+        "short": "kordsus",
+        "definition": "Wire element kordsus (retseptiKordsusType) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-retsepti-kordsus-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 1, 2, 3, 6",
+            "expression": "$this in (1 | 2 | 3 | 6)",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-var"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.yldine.valjastamiseAeg",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "valjastamise_aeg"
+          }
+        ],
+        "path": "rets-retsept-var.yldine.valjastamiseAeg",
+        "short": "valjastamise_aeg",
+        "definition": "Wire element valjastamise_aeg (date) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.yldine.ravikuuriKestus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravikuuri_kestus"
+          }
+        ],
+        "path": "rets-retsept-var.yldine.ravikuuriKestus",
+        "short": "ravikuuri_kestus",
+        "definition": "Wire element ravikuuri_kestus (ajavahemik2Type) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik-2"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.yldine.myygiluba",
+        "path": "rets-retsept-var.yldine.myygiluba",
+        "short": "myygiluba",
+        "definition": "Wire element myygiluba (myygilubaType) of retseptVarType.yldine. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-myygiluba"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.patsient",
+        "path": "rets-retsept-var.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (untyped) of retseptVarType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.patsient.riik",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 3
+          }
+        ],
+        "path": "rets-retsept-var.patsient.riik",
+        "short": "riik",
+        "definition": "Wire element riik (riikType) of retseptVarType.patsient. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 3
+      },
+      {
+        "id": "rets-retsept-var.patsient.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retsept-var.patsient.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (isikukoodType) of retseptVarType.patsient. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retsept-var.patsient.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "rets-retsept-var.patsient.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of retseptVarType.patsient. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.patsient.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "rets-retsept-var.patsient.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (string) of retseptVarType.patsient. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.patsient.synniaeg",
+        "path": "rets-retsept-var.patsient.synniaeg",
+        "short": "synniaeg",
+        "definition": "Wire element synniaeg (date) of retseptVarType.patsient. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.patsient.aadress",
+        "path": "rets-retsept-var.patsient.aadress",
+        "short": "aadress",
+        "definition": "Wire element aadress (string) of retseptVarType.patsient. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.patsient.kindlustatus",
+        "path": "rets-retsept-var.patsient.kindlustatus",
+        "short": "kindlustatus",
+        "definition": "Wire element kindlustatus (kindlustatusType) of retseptVarType.patsient. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-kindlustatus"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto",
+        "path": "rets-retsept-var.tto",
+        "short": "tto",
+        "definition": "Wire element tto (untyped) of retseptVarType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.koostaja",
+        "path": "rets-retsept-var.tto.koostaja",
+        "short": "koostaja",
+        "definition": "Wire element koostaja (untyped) of retseptVarType.tto. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.koostaja.juriidilineIsik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "juriidiline_isik"
+          }
+        ],
+        "path": "rets-retsept-var.tto.koostaja.juriidilineIsik",
+        "short": "juriidiline_isik",
+        "definition": "Wire element juriidiline_isik (untyped) of retseptVarType.tto.koostaja. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.koostaja.juriidilineIsik.ttoKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_kood"
+          }
+        ],
+        "path": "rets-retsept-var.tto.koostaja.juriidilineIsik.ttoKood",
+        "short": "tto_kood",
+        "definition": "Wire element tto_kood (ttoKoodType) of retseptVarType.tto.koostaja.juriidiline_isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.koostaja.juriidilineIsik.ttoNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_nimi"
+          }
+        ],
+        "path": "rets-retsept-var.tto.koostaja.juriidilineIsik.ttoNimi",
+        "short": "tto_nimi",
+        "definition": "Wire element tto_nimi (jurIsikuNimiType) of retseptVarType.tto.koostaja.juriidiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 80
+      },
+      {
+        "id": "rets-retsept-var.tto.koostaja.fyysilineIsik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "fyysiline_isik"
+          }
+        ],
+        "path": "rets-retsept-var.tto.koostaja.fyysilineIsik",
+        "short": "fyysiline_isik",
+        "definition": "Wire element fyysiline_isik (untyped) of retseptVarType.tto.koostaja. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.koostaja.fyysilineIsik.drKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "rets-retsept-var.tto.koostaja.fyysilineIsik.drKood",
+        "short": "dr_kood",
+        "definition": "Wire element dr_kood (arstiKoodType) of retseptVarType.tto.koostaja.fyysiline_isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "rets-arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNn]\\d{5})|([Mm]\\d{4,5})",
+            "expression": "$this.matches('^([DdNn]\\\\d{5})|([Mm]\\\\d{4,5})$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-var"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.koostaja.fyysilineIsik.drEriala",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_eriala"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-retsept-var.tto.koostaja.fyysilineIsik.drEriala",
+        "short": "dr_eriala",
+        "definition": "Wire element dr_eriala (arstiErialaType) of retseptVarType.tto.koostaja.fyysiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-retsept-var.tto.koostaja.fyysilineIsik.drTelefon",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_telefon"
+          }
+        ],
+        "path": "rets-retsept-var.tto.koostaja.fyysilineIsik.drTelefon",
+        "short": "dr_telefon",
+        "definition": "Wire element dr_telefon (telefonType) of retseptVarType.tto.koostaja.fyysiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "rets-telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-var"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.koostaja.fyysilineIsik.drNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_nimi"
+          }
+        ],
+        "path": "rets-retsept-var.tto.koostaja.fyysilineIsik.drNimi",
+        "short": "dr_nimi",
+        "definition": "Wire element dr_nimi (string) of retseptVarType.tto.koostaja.fyysiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.koostaja.fyysilineIsik.drEmail",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_email"
+          }
+        ],
+        "path": "rets-retsept-var.tto.koostaja.fyysilineIsik.drEmail",
+        "short": "dr_email",
+        "definition": "Wire element dr_email (emailType) of retseptVarType.tto.koostaja.fyysiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-email-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [^@]+@[^\\.]+\\..+",
+            "expression": "$this.matches('^[^@]+@[^\\\\.]+\\\\..+$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-var"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.annulleerija",
+        "path": "rets-retsept-var.tto.annulleerija",
+        "short": "annulleerija",
+        "definition": "Wire element annulleerija (untyped) of retseptVarType.tto. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.annulleerija.juriidilineIsik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "juriidiline_isik"
+          }
+        ],
+        "path": "rets-retsept-var.tto.annulleerija.juriidilineIsik",
+        "short": "juriidiline_isik",
+        "definition": "Wire element juriidiline_isik (untyped) of retseptVarType.tto.annulleerija. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.annulleerija.juriidilineIsik.ttoKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_kood"
+          }
+        ],
+        "path": "rets-retsept-var.tto.annulleerija.juriidilineIsik.ttoKood",
+        "short": "tto_kood",
+        "definition": "Wire element tto_kood (ttoKoodType) of retseptVarType.tto.annulleerija.juriidiline_isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.annulleerija.juriidilineIsik.ttoNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_nimi"
+          }
+        ],
+        "path": "rets-retsept-var.tto.annulleerija.juriidilineIsik.ttoNimi",
+        "short": "tto_nimi",
+        "definition": "Wire element tto_nimi (jurIsikuNimiType) of retseptVarType.tto.annulleerija.juriidiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 80
+      },
+      {
+        "id": "rets-retsept-var.tto.annulleerija.fyysilineIsik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "fyysiline_isik"
+          }
+        ],
+        "path": "rets-retsept-var.tto.annulleerija.fyysilineIsik",
+        "short": "fyysiline_isik",
+        "definition": "Wire element fyysiline_isik (untyped) of retseptVarType.tto.annulleerija. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.annulleerija.fyysilineIsik.drKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "rets-retsept-var.tto.annulleerija.fyysilineIsik.drKood",
+        "short": "dr_kood",
+        "definition": "Wire element dr_kood (arstiKoodType) of retseptVarType.tto.annulleerija.fyysiline_isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "rets-arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNn]\\d{5})|([Mm]\\d{4,5})",
+            "expression": "$this.matches('^([DdNn]\\\\d{5})|([Mm]\\\\d{4,5})$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-var"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tto.annulleerija.fyysilineIsik.drNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_nimi"
+          }
+        ],
+        "path": "rets-retsept-var.tto.annulleerija.fyysilineIsik.drNimi",
+        "short": "dr_nimi",
+        "definition": "Wire element dr_nimi (string) of retseptVarType.tto.annulleerija.fyysiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.apteek",
+        "path": "rets-retsept-var.apteek",
+        "short": "apteek",
+        "definition": "Wire element apteek (untyped) of retseptVarType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.apteek.valjastaja",
+        "path": "rets-retsept-var.apteek.valjastaja",
+        "short": "valjastaja",
+        "definition": "Wire element valjastaja (untyped) of retseptVarType.apteek. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.apteek.valjastaja.juriidilineIsik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "juriidiline_isik"
+          }
+        ],
+        "path": "rets-retsept-var.apteek.valjastaja.juriidilineIsik",
+        "short": "juriidiline_isik",
+        "definition": "Wire element juriidiline_isik (untyped) of retseptVarType.apteek.valjastaja. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.apteek.valjastaja.juriidilineIsik.omanikKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "omanik_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retsept-var.apteek.valjastaja.juriidilineIsik.omanikKood",
+        "short": "omanik_kood",
+        "definition": "Wire element omanik_kood (jurIsikuKoodType) of retseptVarType.apteek.valjastaja.juriidiline_isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retsept-var.apteek.valjastaja.juriidilineIsik.tegevuskohaKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tegevuskoha_kood"
+          }
+        ],
+        "path": "rets-retsept-var.apteek.valjastaja.juriidilineIsik.tegevuskohaKood",
+        "short": "tegevuskoha_kood",
+        "definition": "Wire element tegevuskoha_kood (apteekTegevuskohaKoodType) of retseptVarType.apteek.valjastaja.juriidiline_isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-var.apteek.valjastaja.juriidilineIsik.tegevuskohaNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tegevuskoha_nimi"
+          }
+        ],
+        "path": "rets-retsept-var.apteek.valjastaja.juriidilineIsik.tegevuskohaNimi",
+        "short": "tegevuskoha_nimi",
+        "definition": "Wire element tegevuskoha_nimi (string) of retseptVarType.apteek.valjastaja.juriidiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.apteek.valjastaja.fyysilineIsik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "fyysiline_isik"
+          }
+        ],
+        "path": "rets-retsept-var.apteek.valjastaja.fyysilineIsik",
+        "short": "fyysiline_isik",
+        "definition": "Wire element fyysiline_isik (untyped) of retseptVarType.apteek.valjastaja. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.apteek.valjastaja.fyysilineIsik.proviisorKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "proviisor_kood"
+          }
+        ],
+        "path": "rets-retsept-var.apteek.valjastaja.fyysilineIsik.proviisorKood",
+        "short": "proviisor_kood",
+        "definition": "Wire element proviisor_kood (proviisorKoodType) of retseptVarType.apteek.valjastaja.fyysiline_isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-var.apteek.valjastaja.fyysilineIsik.proviisorNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "proviisor_nimi"
+          }
+        ],
+        "path": "rets-retsept-var.apteek.valjastaja.fyysilineIsik.proviisorNimi",
+        "short": "proviisor_nimi",
+        "definition": "Wire element proviisor_nimi (string) of retseptVarType.apteek.valjastaja.fyysiline_isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.apteek.ostja",
+        "path": "rets-retsept-var.apteek.ostja",
+        "short": "ostja",
+        "definition": "Wire element ostja (untyped) of retseptVarType.apteek. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.apteek.ostja.riik",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 3
+          }
+        ],
+        "path": "rets-retsept-var.apteek.ostja.riik",
+        "short": "riik",
+        "definition": "Wire element riik (riikType) of retseptVarType.apteek.ostja. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 3
+      },
+      {
+        "id": "rets-retsept-var.apteek.ostja.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retsept-var.apteek.ostja.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (isikukoodType) of retseptVarType.apteek.ostja. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "maaratud_ravi"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi",
+        "short": "maaratud_ravi",
+        "definition": "Wire element maaratud_ravi (untyped) of retseptVarType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.diagnoos",
+        "path": "rets-retsept-var.maaratudRavi.diagnoos",
+        "short": "diagnoos",
+        "definition": "Wire element diagnoos (diagnoosiKoodType) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.toimeained",
+        "path": "rets-retsept-var.maaratudRavi.toimeained",
+        "short": "toimeained",
+        "definition": "Wire element toimeained (untyped) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.toimeained.toimeaine",
+        "path": "rets-retsept-var.maaratudRavi.toimeained.toimeaine",
+        "short": "toimeaine",
+        "definition": "Wire element toimeaine (toimeaine_mispType) of retseptVarType.maaratud_ravi.toimeained. The service schema carries no description for it.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-toimeaine-misp"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.atcKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_kood"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.atcKood",
+        "short": "atc_kood",
+        "definition": "Wire element atc_kood (ATCKoodType) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.atcNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_nimi"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.atcNimi",
+        "short": "atc_nimi",
+        "definition": "Wire element atc_nimi (ATCNimetusType) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 500
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.ravimvormiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravimvormi_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.ravimvormiKood",
+        "short": "ravimvormi_kood",
+        "definition": "Wire element ravimvormi_kood (ravimvormKoodType) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.ravimvormiNimetus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravimvormi_nimetus"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.ravimvormiNimetus",
+        "short": "ravimvormi_nimetus",
+        "definition": "Wire element ravimvormi_nimetus (ravimvormNimetusType) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.preparaadiInfo",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_info"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.preparaadiInfo",
+        "short": "preparaadi_info",
+        "definition": "Wire element preparaadi_info (untyped) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.preparaadiInfo.preparaadiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_kood"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.preparaadiInfo.preparaadiKood",
+        "short": "preparaadi_kood",
+        "definition": "Wire element preparaadi_kood (preparaatKoodType) of retseptVarType.maaratud_ravi.preparaadi_info. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.preparaadiInfo.preparaadiNimetus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_nimetus"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.preparaadiInfo.preparaadiNimetus",
+        "short": "preparaadi_nimetus",
+        "definition": "Wire element preparaadi_nimetus (preparaatNimetusType) of retseptVarType.maaratud_ravi.preparaadi_info. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 200
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.preparaadiInfo.kogus",
+        "path": "rets-retsept-var.maaratudRavi.preparaadiInfo.kogus",
+        "short": "kogus",
+        "definition": "Wire element kogus (decimal) of retseptVarType.maaratud_ravi.preparaadi_info. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.preparaadiInfo.asendamatusePohjusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "asendamatuse_pohjus_kood"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.preparaadiInfo.asendamatusePohjusKood",
+        "short": "asendamatuse_pohjus_kood",
+        "definition": "Wire element asendamatuse_pohjus_kood (asendamatusePohjusKoodType) of retseptVarType.maaratud_ravi.preparaadi_info. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-asendamatuse-pohjus-kood"
+        }
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.yhikuteKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_kogus"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.yhikuteKogus",
+        "short": "yhikute_kogus",
+        "definition": "Wire element yhikute_kogus (ravimikogusType) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimikogus"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.yhikuteMaht",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_maht"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.yhikuteMaht",
+        "short": "yhikute_maht",
+        "definition": "Wire element yhikute_maht (ravimikogusType) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimikogus"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.ekstemporaalKirjeldus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ekstemporaal_kirjeldus"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.ekstemporaalKirjeldus",
+        "short": "ekstemporaal_kirjeldus",
+        "definition": "Wire element ekstemporaal_kirjeldus (selgitusType) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.maaratudRavi.soodusmaar",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-soodusmaar"
+          }
+        ],
+        "path": "rets-retsept-var.maaratudRavi.soodusmaar",
+        "short": "soodusmaar",
+        "definition": "Wire element soodusmaar (soodusmaarType) of retseptVarType.maaratud_ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-soodusmaar-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 0, 50, 75, 90, 100",
+            "expression": "$this in (0 | 50 | 75 | 90 | 100)",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-var"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.annustamine",
+        "path": "rets-retsept-var.annustamine",
+        "short": "annustamine",
+        "definition": "Wire element annustamine (annustamineType) of retseptVarType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-annustamine"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.msKaart",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ms_kaart"
+          }
+        ],
+        "path": "rets-retsept-var.msKaart",
+        "short": "ms_kaart",
+        "definition": "Wire element ms_kaart (untyped) of retseptVarType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.msKaart.limKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lim_kogus"
+          }
+        ],
+        "path": "rets-retsept-var.msKaart.limKogus",
+        "short": "lim_kogus",
+        "definition": "Wire element lim_kogus (nonNegativeInteger) of retseptVarType.ms_kaart. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.msKaart.limKoguseTyyp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lim_koguse_tyyp"
+          }
+        ],
+        "path": "rets-retsept-var.msKaart.limKoguseTyyp",
+        "short": "lim_koguse_tyyp",
+        "definition": "Wire element lim_koguse_tyyp (string) of retseptVarType.ms_kaart. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.msKaart.limKoguseJaak",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lim_koguse_jaak"
+          }
+        ],
+        "path": "rets-retsept-var.msKaart.limKoguseJaak",
+        "short": "lim_koguse_jaak",
+        "definition": "Wire element lim_koguse_jaak (decimal) of retseptVarType.ms_kaart. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.msKaart.limKehtivus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lim_kehtivus"
+          }
+        ],
+        "path": "rets-retsept-var.msKaart.limKehtivus",
+        "short": "lim_kehtivus",
+        "definition": "Wire element lim_kehtivus (ajavahemikType) of retseptVarType.ms_kaart. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.msKaart.msKehtivus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ms_kehtivus"
+          }
+        ],
+        "path": "rets-retsept-var.msKaart.msKehtivus",
+        "short": "ms_kehtivus",
+        "definition": "Wire element ms_kehtivus (ajavahemikType) of retseptVarType.ms_kaart. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.valjastatud",
+        "path": "rets-retsept-var.valjastatud",
+        "short": "valjastatud",
+        "definition": "Wire element valjastatud (untyped) of retseptVarType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.atcKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_kood"
+          }
+        ],
+        "path": "rets-retsept-var.valjastatud.atcKood",
+        "short": "atc_kood",
+        "definition": "Wire element atc_kood (ATCKoodType) of retseptVarType.valjastatud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.atcNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_nimi"
+          }
+        ],
+        "path": "rets-retsept-var.valjastatud.atcNimi",
+        "short": "atc_nimi",
+        "definition": "Wire element atc_nimi (ATCNimetusType) of retseptVarType.valjastatud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 500
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.ravimvormiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravimvormi_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-retsept-var.valjastatud.ravimvormiKood",
+        "short": "ravimvormi_kood",
+        "definition": "Wire element ravimvormi_kood (ravimvormKoodType) of retseptVarType.valjastatud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.ravimvormiNimetus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravimvormi_nimetus"
+          }
+        ],
+        "path": "rets-retsept-var.valjastatud.ravimvormiNimetus",
+        "short": "ravimvormi_nimetus",
+        "definition": "Wire element ravimvormi_nimetus (ravimvormNimetusType) of retseptVarType.valjastatud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.preparaadiInfo",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_info"
+          }
+        ],
+        "path": "rets-retsept-var.valjastatud.preparaadiInfo",
+        "short": "preparaadi_info",
+        "definition": "Wire element preparaadi_info (untyped) of retseptVarType.valjastatud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.preparaadiInfo.preparaadiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_kood"
+          }
+        ],
+        "path": "rets-retsept-var.valjastatud.preparaadiInfo.preparaadiKood",
+        "short": "preparaadi_kood",
+        "definition": "Wire element preparaadi_kood (preparaatKoodType) of retseptVarType.valjastatud.preparaadi_info. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.preparaadiInfo.preparaadiNimetus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_nimetus"
+          }
+        ],
+        "path": "rets-retsept-var.valjastatud.preparaadiInfo.preparaadiNimetus",
+        "short": "preparaadi_nimetus",
+        "definition": "Wire element preparaadi_nimetus (preparaatNimetusType) of retseptVarType.valjastatud.preparaadi_info. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 200
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.preparaadiInfo.kogus",
+        "path": "rets-retsept-var.valjastatud.preparaadiInfo.kogus",
+        "short": "kogus",
+        "definition": "Wire element kogus (decimal) of retseptVarType.valjastatud.preparaadi_info. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.preparaadiInfo.yhikuteKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_kogus"
+          }
+        ],
+        "path": "rets-retsept-var.valjastatud.preparaadiInfo.yhikuteKogus",
+        "short": "yhikute_kogus",
+        "definition": "Wire element yhikute_kogus (ravimikogusType) of retseptVarType.valjastatud.preparaadi_info. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimikogus"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.preparaadiInfo.yhikuteMaht",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_maht"
+          }
+        ],
+        "path": "rets-retsept-var.valjastatud.preparaadiInfo.yhikuteMaht",
+        "short": "yhikute_maht",
+        "definition": "Wire element yhikute_maht (ravimikogusType) of retseptVarType.valjastatud.preparaadi_info. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimikogus"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.valjastatud.soodusmaar",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-soodusmaar"
+          }
+        ],
+        "path": "rets-retsept-var.valjastatud.soodusmaar",
+        "short": "soodusmaar",
+        "definition": "Wire element soodusmaar (soodusmaarType) of retseptVarType.valjastatud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-soodusmaar-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 0, 50, 75, 90, 100",
+            "expression": "$this in (0 | 50 | 75 | 90 | 100)",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept-var"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.hinnad",
+        "path": "rets-retsept-var.hinnad",
+        "short": "hinnad",
+        "definition": "Wire element hinnad (untyped) of retseptVarType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.hinnad.originaaliHind",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "originaali_hind"
+          }
+        ],
+        "path": "rets-retsept-var.hinnad.originaaliHind",
+        "short": "originaali_hind",
+        "definition": "Wire element originaali_hind (hindValuutaType) of retseptVarType.hinnad. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-hind-valuuta"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.hinnad.soodustatudSumma",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "soodustatud_summa"
+          }
+        ],
+        "path": "rets-retsept-var.hinnad.soodustatudSumma",
+        "short": "soodustatud_summa",
+        "definition": "Wire element soodustatud_summa (hindValuutaType) of retseptVarType.hinnad. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-hind-valuuta"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.hinnad.piirhind",
+        "path": "rets-retsept-var.hinnad.piirhind",
+        "short": "piirhind",
+        "definition": "Wire element piirhind (hindValuutaType) of retseptVarType.hinnad. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-hind-valuuta"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.hinnad.hinnakokkuleppeHind",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "hinnakokkuleppe_hind"
+          }
+        ],
+        "path": "rets-retsept-var.hinnad.hinnakokkuleppeHind",
+        "short": "hinnakokkuleppe_hind",
+        "definition": "Wire element hinnakokkuleppe_hind (hindValuutaType) of retseptVarType.hinnad. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-hind-valuuta"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.hinnad.soodustused",
+        "path": "rets-retsept-var.hinnad.soodustused",
+        "short": "soodustused",
+        "definition": "Wire element soodustused (retseptiSoodustusedType) of retseptVarType.hinnad. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-soodustused"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tekstid",
+        "path": "rets-retsept-var.tekstid",
+        "short": "tekstid",
+        "definition": "Wire element tekstid (untyped) of retseptVarType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tekstid.arstiSelgitus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arsti_selgitus"
+          }
+        ],
+        "path": "rets-retsept-var.tekstid.arstiSelgitus",
+        "short": "arsti_selgitus",
+        "definition": "Wire element arsti_selgitus (selgitusType) of retseptVarType.tekstid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tekstid.apteekriSelgitus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "apteekri_selgitus"
+          }
+        ],
+        "path": "rets-retsept-var.tekstid.apteekriSelgitus",
+        "short": "apteekri_selgitus",
+        "definition": "Wire element apteekri_selgitus (selgitusType) of retseptVarType.tekstid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.tekstid.meditsiinilisedTingimused",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "meditsiinilised_tingimused"
+          }
+        ],
+        "path": "rets-retsept-var.tekstid.meditsiinilisedTingimused",
+        "short": "meditsiinilised_tingimused",
+        "definition": "Wire element meditsiinilised_tingimused (string) of retseptVarType.tekstid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.metaandmed",
+        "path": "rets-retsept-var.metaandmed",
+        "short": "metaandmed",
+        "definition": "Wire element metaandmed (untyped) of retseptVarType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.metaandmed.sisestamineTs",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "sisestamine_ts"
+          }
+        ],
+        "path": "rets-retsept-var.metaandmed.sisestamineTs",
+        "short": "sisestamine_ts",
+        "definition": "Wire element sisestamine_ts (dateTime) of retseptVarType.metaandmed. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.metaandmed.annulleerimineTs",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "annulleerimine_ts"
+          }
+        ],
+        "path": "rets-retsept-var.metaandmed.annulleerimineTs",
+        "short": "annulleerimine_ts",
+        "definition": "Wire element annulleerimine_ts (dateTime) of retseptVarType.metaandmed. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsept-var.metaandmed.valjastamineTs",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "valjastamine_ts"
+          }
+        ],
+        "path": "rets-retsept-var.metaandmed.valjastamineTs",
+        "short": "valjastamine_ts",
+        "definition": "Wire element valjastamine_ts (dateTime) of retseptVarType.metaandmed. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      }
+    ]
+  }
+}

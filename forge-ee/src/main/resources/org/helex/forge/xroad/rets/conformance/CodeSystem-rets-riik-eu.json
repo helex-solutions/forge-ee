@@ -1,0 +1,141 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsRiikEuCs",
+  "id": "rets-riik-eu",
+  "title": "Riik",
+  "description": "Codes riikEUType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-riik-eu",
+  "concept": [
+    {
+      "code": "AUT",
+      "display": "AUSTRIA"
+    },
+    {
+      "code": "BEL",
+      "display": "BELGIA"
+    },
+    {
+      "code": "BGR",
+      "display": "BULGAARIA"
+    },
+    {
+      "code": "ESP",
+      "display": "HISPAANIA"
+    },
+    {
+      "code": "NLD",
+      "display": "HOLLAND"
+    },
+    {
+      "code": "HRV",
+      "display": "HORVAATIA"
+    },
+    {
+      "code": "IRL",
+      "display": "IIRIMAA"
+    },
+    {
+      "code": "ISL",
+      "display": "ISLAND"
+    },
+    {
+      "code": "ITA",
+      "display": "ITAALIA"
+    },
+    {
+      "code": "GRC",
+      "display": "KREEKA"
+    },
+    {
+      "code": "CYP",
+      "display": "KÜPROS"
+    },
+    {
+      "code": "LTU",
+      "display": "LEEDU"
+    },
+    {
+      "code": "LIE",
+      "display": "LIECHTENSTEIN"
+    },
+    {
+      "code": "LUX",
+      "display": "LUKSEMBURG"
+    },
+    {
+      "code": "LVA",
+      "display": "LÄTI"
+    },
+    {
+      "code": "MLT",
+      "display": "MALTA"
+    },
+    {
+      "code": "NOR",
+      "display": "NORRA"
+    },
+    {
+      "code": "POL",
+      "display": "POOLA"
+    },
+    {
+      "code": "PRT",
+      "display": "PORTUGAL"
+    },
+    {
+      "code": "FRA",
+      "display": "PRANTSUSMAA"
+    },
+    {
+      "code": "SWE",
+      "display": "ROOTSI"
+    },
+    {
+      "code": "ROU",
+      "display": "RUMEENIA"
+    },
+    {
+      "code": "DEU",
+      "display": "SAKSAMAA"
+    },
+    {
+      "code": "SVK",
+      "display": "SLOVAKKIA"
+    },
+    {
+      "code": "SVN",
+      "display": "SLOVEENIA"
+    },
+    {
+      "code": "FIN",
+      "display": "SOOME"
+    },
+    {
+      "code": "GBR",
+      "display": "SUURBRITANNIA"
+    },
+    {
+      "code": "CHE",
+      "display": "ŠVEITS"
+    },
+    {
+      "code": "DNK",
+      "display": "TAANI"
+    },
+    {
+      "code": "CZE",
+      "display": "TŠEHHI VABARIIK"
+    },
+    {
+      "code": "HUN",
+      "display": "UNGARI"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 31
+}

@@ -1,0 +1,123 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-drg",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-drg",
+  "version": "0.1.0",
+  "name": "RtaDrg",
+  "title": "RtaDrg (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The payer DRG result on a priced raviarve.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-drg",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-drg",
+        "path": "rta-drg",
+        "short": "RtaDrg (X-Road wire type)",
+        "definition": "The payer DRG result on a priced raviarve."
+      },
+      {
+        "id": "rta-drg.drgKood",
+        "path": "rta-drg.drgKood",
+        "short": "drgKood",
+        "definition": "Wire element drgKood (string) of rtaDrgType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-drg.drgKoodNimi",
+        "path": "rta-drg.drgKoodNimi",
+        "short": "drgKoodNimi",
+        "definition": "Wire element drgKoodNimi (string) of rtaDrgType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-drg.drgErand",
+        "path": "rta-drg.drgErand",
+        "short": "drgErand",
+        "definition": "Wire element drgErand (rtaDRGErandType) of rtaDrgType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-drg-erand"
+        }
+      },
+      {
+        "id": "rta-drg.drgPiirhind",
+        "path": "rta-drg.drgPiirhind",
+        "short": "drgPiirhind",
+        "definition": "Wire element drgPiirhind (decimal) of rtaDrgType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-drg.drgMaksumus",
+        "path": "rta-drg.drgMaksumus",
+        "short": "drgMaksumus",
+        "definition": "Wire element drgMaksumus (decimal) of rtaDrgType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-drg.drgOsakaal",
+        "path": "rta-drg.drgOsakaal",
+        "short": "drgOsakaal",
+        "definition": "Wire element drgOsakaal (decimal) of rtaDrgType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      }
+    ]
+  }
+}

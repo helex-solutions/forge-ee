@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "ToendKanalCs",
+  "id": "toend-kanal",
+  "title": "Tõendi kättetoimetamise viis",
+  "description": "Codes toendKanalType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/toend-kanal",
+  "concept": [
+    {
+      "code": "1",
+      "display": "PDF e-mailile isikukood@eesti.ee"
+    },
+    {
+      "code": "2",
+      "display": "PDF binaarmanusena"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

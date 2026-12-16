@@ -1,0 +1,280 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "waitlist-report",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/waitlist/waitlist-report",
+  "version": "0.1.0",
+  "name": "WaitlistReport",
+  "title": "Waitlist report (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A periodic waiting-list report to the health authority, as flow hands it to the ledger. One entry of the request message of the event waitlist-report (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/waitlist/waitlist-report",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "waitlist-report",
+        "path": "waitlist-report",
+        "short": "Waitlist report (message model)",
+        "definition": "A periodic waiting-list report to the health authority, as flow hands it to the ledger. One entry of the request message of the event waitlist-report (IXE.17 § The message)."
+      },
+      {
+        "id": "waitlist-report.runId",
+        "path": "waitlist-report.runId",
+        "short": "Run",
+        "definition": "The local id of the report run.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.periodStart",
+        "path": "waitlist-report.periodStart",
+        "short": "Period start",
+        "definition": "The first day the report covers.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.periodEnd",
+        "path": "waitlist-report.periodEnd",
+        "short": "Period end",
+        "definition": "The last day the report covers.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.snapshotAt",
+        "path": "waitlist-report.snapshotAt",
+        "short": "Snapshot",
+        "definition": "When the waiting list was read.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.channel",
+        "path": "waitlist-report.channel",
+        "short": "Channel",
+        "definition": "Whether the report is sent electronically or exported as a file.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.contentHash",
+        "path": "waitlist-report.contentHash",
+        "short": "Content hash",
+        "definition": "The hash of the report content.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.format",
+        "path": "waitlist-report.format",
+        "short": "Format",
+        "definition": "The report format.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.supersedes",
+        "path": "waitlist-report.supersedes",
+        "short": "Supersedes",
+        "definition": "The run this report replaces.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content",
+        "path": "waitlist-report.content",
+        "short": "Content",
+        "definition": "The rows of the report.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content.nationalSpecialty",
+        "path": "waitlist-report.content.nationalSpecialty",
+        "short": "National specialty",
+        "definition": "The national specialty of the row.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content.nationalService",
+        "path": "waitlist-report.content.nationalService",
+        "short": "National service",
+        "definition": "The national service of the row.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content.priority",
+        "path": "waitlist-report.content.priority",
+        "short": "Priority",
+        "definition": "The priority of the row.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content.waiting",
+        "path": "waitlist-report.content.waiting",
+        "short": "Waiting",
+        "definition": "Patients waiting.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content.medianWaitDays",
+        "path": "waitlist-report.content.medianWaitDays",
+        "short": "Median wait",
+        "definition": "The median wait in days.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content.maxWaitDays",
+        "path": "waitlist-report.content.maxWaitDays",
+        "short": "Maximum wait",
+        "definition": "The longest wait in days.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content.overMax",
+        "path": "waitlist-report.content.overMax",
+        "short": "Over maximum",
+        "definition": "Patients waiting longer than allowed.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content.added",
+        "path": "waitlist-report.content.added",
+        "short": "Added",
+        "definition": "Patients added in the period.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content.booked",
+        "path": "waitlist-report.content.booked",
+        "short": "Booked",
+        "definition": "Patients booked in the period.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "waitlist-report.content.removed",
+        "path": "waitlist-report.content.removed",
+        "short": "Removed",
+        "definition": "Patients removed in the period.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      }
+    ]
+  }
+}

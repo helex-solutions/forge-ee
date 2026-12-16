@@ -1,0 +1,111 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "unit-fate-report",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/blood/unit-fate-report",
+  "version": "0.1.0",
+  "name": "UnitFateReport",
+  "title": "Unit fate report (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The fate of a blood unit reported to the blood centre, as ixe hands it to the ledger. One entry of the request message of the event blood-unit-fate-report (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/blood/unit-fate-report",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "unit-fate-report",
+        "path": "unit-fate-report",
+        "short": "Unit fate report (message model)",
+        "definition": "The fate of a blood unit reported to the blood centre, as ixe hands it to the ledger. One entry of the request message of the event blood-unit-fate-report (IXE.17 § The message)."
+      },
+      {
+        "id": "unit-fate-report.din",
+        "path": "unit-fate-report.din",
+        "short": "DIN",
+        "definition": "The donation identification number of the unit.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "unit-fate-report.productCode",
+        "path": "unit-fate-report.productCode",
+        "short": "Product",
+        "definition": "The blood product code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "unit-fate-report.fate",
+        "path": "unit-fate-report.fate",
+        "short": "Fate",
+        "definition": "Whether the unit was transfused, discarded or returned to the centre.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "unit-fate-report.at",
+        "path": "unit-fate-report.at",
+        "short": "At",
+        "definition": "When the fate was recorded.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "unit-fate-report.reason",
+        "path": "unit-fate-report.reason",
+        "short": "Reason",
+        "definition": "Why the unit was discarded or returned.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "unit-fate-report.hospital",
+        "path": "unit-fate-report.hospital",
+        "short": "Hospital",
+        "definition": "The reporting hospital.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

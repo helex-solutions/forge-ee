@@ -1,0 +1,167 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-arst",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-arst",
+  "version": "0.1.0",
+  "name": "RtaArst",
+  "title": "RtaArst (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Performing + referring doctor on a raviarve.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-arst",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-arst",
+        "path": "rta-arst",
+        "short": "RtaArst (X-Road wire type)",
+        "definition": "Performing + referring doctor on a raviarve."
+      },
+      {
+        "id": "rta-arst.arstiKood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "rta-arst.arstiKood",
+        "short": "arstiKood",
+        "definition": "Wire element arstiKood (arstiKoodType) of rtaArstType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNnMmTtGgHh]\\d{5})",
+            "expression": "$this.matches('^([DdNnMmTtGgHh]\\\\d{5})$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-arst"
+          }
+        ]
+      },
+      {
+        "id": "rta-arst.arstiNimi",
+        "path": "rta-arst.arstiNimi",
+        "short": "arstiNimi",
+        "definition": "Wire element arstiNimi (string) of rtaArstType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-arst.arstiEriala",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rta-arst.arstiEriala",
+        "short": "arstiEriala",
+        "definition": "Wire element arstiEriala (arstiErialaType) of rtaArstType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4,
+        "constraint": [
+          {
+            "key": "arsti-eriala-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [eEnN]\\d{3}",
+            "expression": "$this.matches('^[eEnN]\\\\d{3}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-arst"
+          }
+        ]
+      },
+      {
+        "id": "rta-arst.arstiErialaNimi",
+        "path": "rta-arst.arstiErialaNimi",
+        "short": "arstiErialaNimi",
+        "definition": "Wire element arstiErialaNimi (string) of rtaArstType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-arst.suunanudArstiKood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "rta-arst.suunanudArstiKood",
+        "short": "suunanudArstiKood",
+        "definition": "Wire element suunanudArstiKood (arstiKoodType) of rtaArstType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNnMmTtGgHh]\\d{5})",
+            "expression": "$this.matches('^([DdNnMmTtGgHh]\\\\d{5})$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-arst"
+          }
+        ]
+      },
+      {
+        "id": "rta-arst.suunanudArstiNimi",
+        "path": "rta-arst.suunanudArstiNimi",
+        "short": "suunanudArstiNimi",
+        "definition": "Wire element suunanudArstiNimi (string) of rtaArstType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

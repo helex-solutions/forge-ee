@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "RetsAnnulleerimisePohjusKoodVs",
+  "id": "rets-annulleerimise-pohjus-kood",
+  "title": "Annulleerimise põhjus",
+  "description": "Every code of annulleerimisePohjusKoodType.",
+  "url": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-annulleerimise-pohjus-kood",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-annulleerimise-pohjus-kood"
+      }
+    ]
+  }
+}

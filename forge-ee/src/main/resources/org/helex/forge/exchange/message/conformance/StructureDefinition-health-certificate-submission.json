@@ -1,0 +1,124 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "health-certificate-submission",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/certificate/health-certificate-submission",
+  "version": "0.1.0",
+  "name": "HealthCertificateSubmission",
+  "title": "Health certificate submission (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A health certificate created, updated, suspended or cancelled at the national health information system, as cdr hands it to the ledger; the certificate's Composition travels as an entry of its own. One entry of the request message of the event health-certificate (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/certificate/health-certificate-submission",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "health-certificate-submission",
+        "path": "health-certificate-submission",
+        "short": "Health certificate submission (message model)",
+        "definition": "A health certificate created, updated, suspended or cancelled at the national health information system, as cdr hands it to the ledger; the certificate's Composition travels as an entry of its own. One entry of the request message of the event health-certificate (IXE.17 § The message)."
+      },
+      {
+        "id": "health-certificate-submission.submissionId",
+        "path": "health-certificate-submission.submissionId",
+        "short": "Submission",
+        "definition": "The local id of the submission.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "health-certificate-submission.certificateId",
+        "path": "health-certificate-submission.certificateId",
+        "short": "Certificate",
+        "definition": "The local id of the certificate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "health-certificate-submission.nationalId",
+        "path": "health-certificate-submission.nationalId",
+        "short": "National id",
+        "definition": "The national id of the certificate, once there is one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "health-certificate-submission.nationalVersion",
+        "path": "health-certificate-submission.nationalVersion",
+        "short": "National version",
+        "definition": "The national version of the certificate.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "health-certificate-submission.reason",
+        "path": "health-certificate-submission.reason",
+        "short": "Reason",
+        "definition": "Why the certificate is suspended or cancelled.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "health-certificate-submission.patientPersonalCode",
+        "path": "health-certificate-submission.patientPersonalCode",
+        "short": "Patient personal code",
+        "definition": "The patient's national personal code.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "health-certificate-submission.purpose",
+        "path": "health-certificate-submission.purpose",
+        "short": "Purpose",
+        "definition": "What the certificate is for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

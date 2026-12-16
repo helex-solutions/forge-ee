@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RRsicSeosedResponseType>
+    <response>
+        <cviga_kood>0</cviga_kood>
+        <cviga_tekst></cviga_tekst>
+        <seos>
+            <cisikukood>47102030045</cisikukood>
+            <croll>vanem</croll>
+            <csuund>isikWard</csuund>
+            <dkehtiv_alates>2015-06-15</dkehtiv_alates>
+            <dkehtiv_kuni>0000-00-00</dkehtiv_kuni>
+        </seos>
+        <seos>
+            <cisikukood>48801011223</cisikukood>
+            <croll>eestkostja</croll>
+            <csuund>isikWard</csuund>
+            <dkehtiv_alates>2024-01-10</dkehtiv_alates>
+            <dkehtiv_kuni>2030-12-31</dkehtiv_kuni>
+        </seos>
+    </response>
+</RRsicSeosedResponseType>

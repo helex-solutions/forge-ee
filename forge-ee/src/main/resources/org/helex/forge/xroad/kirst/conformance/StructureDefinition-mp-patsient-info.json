@@ -1,0 +1,170 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "mp-patsient-info",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "chronic-care"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-patsient-info",
+  "version": "0.1.0",
+  "name": "MpPatsientInfo",
+  "title": "MpPatsientInfo (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type mp_patsientInfoType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-patsient-info",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "mp-patsient-info",
+        "path": "mp-patsient-info",
+        "short": "MpPatsientInfo (X-Road wire type)",
+        "definition": "Wire shape of the schema type mp_patsientInfoType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "mp-patsient-info.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "mp-patsient-info.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (igaIsikukoodType) of mp_patsientInfoType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "mp-patsient-info.nimi",
+        "path": "mp-patsient-info.nimi",
+        "short": "nimi",
+        "definition": "Wire element nimi (untyped) of mp_patsientInfoType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 30
+      },
+      {
+        "id": "mp-patsient-info.vanus",
+        "path": "mp-patsient-info.vanus",
+        "short": "vanus",
+        "definition": "Wire element vanus (untyped) of mp_patsientInfoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 5,
+        "constraint": [
+          {
+            "key": "mp-patsient-info-vanus-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\d+",
+            "expression": "$this.matches('^\\\\d+$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-patsient-info"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-info.aadress",
+        "path": "mp-patsient-info.aadress",
+        "short": "aadress",
+        "definition": "Wire element aadress (string) of mp_patsientInfoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-info.telefon",
+        "path": "mp-patsient-info.telefon",
+        "short": "telefon",
+        "definition": "Wire element telefon (untyped) of mp_patsientInfoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 30
+      },
+      {
+        "id": "mp-patsient-info.kindlustusliik",
+        "path": "mp-patsient-info.kindlustusliik",
+        "short": "kindlustusliik",
+        "definition": "Wire element kindlustusliik (string) of mp_patsientInfoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-patsient-info.nimistuAlgseis",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistu_algseis"
+          }
+        ],
+        "path": "mp-patsient-info.nimistuAlgseis",
+        "short": "nimistu_algseis",
+        "definition": "Wire element nimistu_algseis (nimistuKoodType) of mp_patsientInfoType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-patsient-info"
+          }
+        ]
+      }
+    ]
+  }
+}

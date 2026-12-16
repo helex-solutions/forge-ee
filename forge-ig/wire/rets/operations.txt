@@ -1,0 +1,140 @@
+# Operation elements of the Retseptikeskus (digiretsept) service schema to generate wire
+# models for. One top-level xsd:element name per line; the Response element is listed
+# separately because request and response are separate models with opposite namespacing.
+#
+# Scope: all 46 operations the portType declares. Nothing hand-written models this registry
+# yet, so there is no staged migration to run -- the generated layer is the only wire shape
+# rets has ever had here, and scoping it to a subset would just be a gap to rediscover.
+#
+# rets names its body parts differently from KIRST: the payload is <keha> and a Response
+# echoes the query in <paring>, where KIRST uses <request>/<response>. That is passed to the
+# generator as --request-body/--response-body/--response-echo, not guessed.
+#
+# `#@family <token>` declares the wire-family of the operations that follow it, and a BLANK
+# line clears it. That is why an untagged block publishes no family rather than inheriting
+# the one above it: the paragraph breaks this file is already organised into are the family
+# boundaries, so a block nobody has glossed needs no sentinel of its own to stay honest.
+# The token is published in a logical model's `wire-family` extension, so it is a decision
+# about the service, not a guess from an operation's name prefix -- those degenerate here
+# (46 rets calls give 23 name-prefix groups, splitting one domain on morphology alone).
+
+#@family prescription-lifecycle
+# Prescription lifecycle: issue, confirm, change, validate, annul, reserve.
+annulleerimine
+annulleerimineResponse
+broneerimine
+broneerimineResponse
+retsepti_kinnitamine
+retsepti_kinnitamineResponse
+retsepti_kinnitamine_arst
+retsepti_kinnitamine_arstResponse
+retsepti_muutmine
+retsepti_muutmineResponse
+retseptide_valideerimine
+retseptide_valideerimineResponse
+
+#@family prescription-read
+# Reading prescriptions. The four retseptide_loetelu_* operations share one response body
+# type in the schema, so they compile to one model that names all four.
+retsepti_vaatamine_apteek
+retsepti_vaatamine_apteekResponse
+retsepti_vaatamine_arst
+retsepti_vaatamine_arstResponse
+retsepti_vaatamine_patsient
+retsepti_vaatamine_patsientResponse
+retseptideVaatamine
+retseptideVaatamineResponse
+retseptide_info_apteek
+retseptide_info_apteekResponse
+retseptide_info_arst
+retseptide_info_arstResponse
+retseptide_info_patsient
+retseptide_info_patsientResponse
+retseptide_info_patsient_nt
+retseptide_info_patsient_ntResponse
+retseptide_info_teavitus
+retseptide_info_teavitusResponse
+retseptide_info_var
+retseptide_info_varResponse
+retseptide_loetelu_apteek
+retseptide_loetelu_apteekResponse
+retseptide_loetelu_arst
+retseptide_loetelu_arstResponse
+retseptide_loetelu_patsient
+retseptide_loetelu_patsientResponse
+retseptide_loetelu_patsient_nt
+retseptide_loetelu_patsient_ntResponse
+
+#@family reimbursement
+# Reimbursement: what the state pays for a prescription.
+soodustuse_arvutamine
+soodustuse_arvutamineResponse
+soodustuse_kysimine
+soodustuse_kysimineResponse
+soodustuse_tapsustamine
+soodustuse_tapsustamineResponse
+
+#@family dispensing
+# Dispensing and the pharmacy's sales report.
+myygiinfo_maaramine
+myygiinfo_maaramineResponse
+myygiinfo_maaramine_vm
+myygiinfo_maaramine_vmResponse
+
+#@family invoicing
+# Invoicing the health insurance fund for dispensed prescriptions.
+koondarve_esitamine
+koondarve_esitamineResponse
+koondarve_koostamine
+koondarve_koostamineResponse
+
+#@family catalogue
+# Reference catalogues. koostoime_list_apteek answers with koostoime_listResponse, the same
+# element koostoime_list does, so it has no Response element of its own and is listed alone.
+arsti_erialad_list
+arsti_erialad_listResponse
+atc_info
+atc_infoResponse
+diagnoosid
+diagnoosidResponse
+koostoime_list
+koostoime_listResponse
+koostoime_list_apteek
+ravimpreparaadid
+ravimpreparaadidResponse
+ravimvorm_list
+ravimvorm_listResponse
+ravimvormid
+ravimvormidResponse
+riik_list
+riik_listResponse
+tegevuskohad_list
+tegevuskohad_listResponse
+
+#@family committee-decision
+# Prescriptions needing a committee decision, and the patient's own summary.
+mlt_otsuse_saatmine
+mlt_otsuse_saatmineResponse
+mlt_otsuseta_retseptid
+mlt_otsuseta_retseptidResponse
+patsiendi_info
+patsiendi_infoResponse
+
+#@family hl7-envelope
+# The HL7 envelope operation, kept in scope because its own wrapper is typed even though
+# what it carries is an opaque document.
+hl7document
+hl7documentResponse
+
+#@family statistics
+# Statistics and supervision extracts.
+xa_jarelvalve
+xa_jarelvalveResponse
+xa_ravimi_kasutus
+xa_ravimi_kasutusResponse
+xa_ra_stat_mv
+xa_ra_stat_mvResponse
+xa_sam_mk_stat
+xa_sam_mk_statResponse
+xa_som_valjaost_ravimid
+xa_som_valjaost_ravimidResponse

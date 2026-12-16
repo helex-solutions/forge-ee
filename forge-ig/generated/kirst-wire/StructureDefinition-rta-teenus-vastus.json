@@ -1,0 +1,201 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-teenus-vastus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-vastus",
+  "version": "0.1.0",
+  "name": "RtaTeenusVastus",
+  "title": "RtaTeenusVastus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One priced service line returned by the payer.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-vastus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-teenus-vastus",
+        "path": "rta-teenus-vastus",
+        "short": "RtaTeenusVastus (X-Road wire type)",
+        "definition": "One priced service line returned by the payer."
+      },
+      {
+        "id": "rta-teenus-vastus.teenusJrk",
+        "path": "rta-teenus-vastus.teenusJrk",
+        "short": "teenusJrk",
+        "definition": "Wire element teenusJrk (integer) of rtaTeenusVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-vastus.teenusKood",
+        "path": "rta-teenus-vastus.teenusKood",
+        "short": "teenusKood",
+        "definition": "Wire element teenusKood (string) of rtaTeenusVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-vastus.teenusKp",
+        "path": "rta-teenus-vastus.teenusKp",
+        "short": "teenusKp",
+        "definition": "Wire element teenusKp (date) of rtaTeenusVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-vastus.teenusKellaaeg",
+        "path": "rta-teenus-vastus.teenusKellaaeg",
+        "short": "teenusKellaaeg",
+        "definition": "Wire element teenusKellaaeg (time) of rtaTeenusVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "time"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-vastus.teenusPiirhind",
+        "path": "rta-teenus-vastus.teenusPiirhind",
+        "short": "teenusPiirhind",
+        "definition": "Wire element teenusPiirhind (decimal) of rtaTeenusVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-vastus.teenusKogus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 3
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-total-digits",
+            "valueInteger": 8
+          }
+        ],
+        "path": "rta-teenus-vastus.teenusKogus",
+        "short": "teenusKogus",
+        "definition": "Wire element teenusKogus (untyped) of rtaTeenusVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-vastus.emo",
+        "path": "rta-teenus-vastus.emo",
+        "short": "emo",
+        "definition": "Wire element emo (boolean) of rtaTeenusVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-vastus.teenusKoefVaartus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 3
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-total-digits",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rta-teenus-vastus.teenusKoefVaartus",
+        "short": "teenusKoefVaartus",
+        "definition": "Wire element teenusKoefVaartus (rtaKoefitsiendiVaartusType) of rtaTeenusVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-vastus.teenusKoef2Vaartus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 3
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-total-digits",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rta-teenus-vastus.teenusKoef2Vaartus",
+        "short": "teenusKoef2Vaartus",
+        "definition": "Wire element teenusKoef2Vaartus (rtaKoefitsiendiVaartusType) of rtaTeenusVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-vastus.teenusMaksumus",
+        "path": "rta-teenus-vastus.teenusMaksumus",
+        "short": "teenusMaksumus",
+        "definition": "Wire element teenusMaksumus (decimal) of rtaTeenusVastusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      }
+    ]
+  }
+}

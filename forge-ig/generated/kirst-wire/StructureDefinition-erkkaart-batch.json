@@ -1,0 +1,100 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "erkkaart-batch",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "ehic"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaart-batch",
+  "version": "0.1.0",
+  "name": "ErkkaartBatch",
+  "title": "ErkkaartBatch (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type erkkaartBatchType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaart-batch",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "erkkaart-batch",
+        "path": "erkkaart-batch",
+        "short": "ErkkaartBatch (X-Road wire type)",
+        "definition": "Wire shape of the schema type erkkaartBatchType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "erkkaart-batch.item",
+        "path": "erkkaart-batch.item",
+        "short": "item",
+        "definition": "Wire element item (erkkaartBatchItemType) of erkkaartBatchType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/erkkaart-batch-item"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch.batchId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "batch_id"
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-form",
+            "valueCode": "attribute"
+          }
+        ],
+        "path": "erkkaart-batch.batchId",
+        "short": "batch_id",
+        "definition": "Wire element batch_id (string) of erkkaartBatchType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "erkkaart-batch.rowCount",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "row_count"
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-form",
+            "valueCode": "attribute"
+          }
+        ],
+        "path": "erkkaart-batch.rowCount",
+        "short": "row_count",
+        "definition": "Wire element row_count (integer) of erkkaartBatchType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      }
+    ]
+  }
+}

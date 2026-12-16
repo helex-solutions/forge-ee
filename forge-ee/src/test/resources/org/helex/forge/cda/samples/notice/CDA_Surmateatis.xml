@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--<?xml-stylesheet type="text/xsl" href="../Schema/xsl/surmateatis.xsl"?>-->
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.0/XSL/surmateatis.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Standard: Surmateatis -->
+	<!-- MALL: Surma dokumendi (CDA) metaandmed [1] -->
+	<!-- MALL: Tehniline dokumendi tüüp (konstant) [1] -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- MALL: Standardi versiooni number. Surmateatis, versioon nr 1 [1] Standardi OID 1.3.6.1.4.1.28284.6.1.1.301.1-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.301.1"/>
+	<!-- MALL: Dokumendi number [1] -->
+	<!-- TIS-i edastatava dokumendi number, täidetakse TTO infosüsteemi poolt automaatselt -->
+	<id root="DokumendiNumberOID" extension="123"/>
+	<!-- MALL: Dokumendi tüüp [1] Surmateatise dokumendi tüübi koodiks on "89" -->
+	<code code="89" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.8" codeSystemName="Dokumendi tüüp" displayName="Surmateatis"/>
+	<!-- MALL: Pealkiri [1] -->
+	<title>Surmateatis</title>
+	<!-- MALL: Koostamise aeg formaadis AAAAKKPPTTMMSS [1] -->
+	<effectiveTime value="20160423142733"/>
+	<!-- MALL: Konfidentsiaalsus [1], Surmateatisel puudub vajadus määrata konfidentsiaalsust. Lisatud andmekoosseisu, kuna konfidentsiaalsus on CDA dokumendis kohustuslik. -->
+	<confidentialityCode nullFlavor="NI"/>
+	<!-- MALL: Keel [1] -->
+	<languageCode code="EST"/>
+	<!-- MALL: Versiooni number [1] -->
+	<versionNumber value="1"/>
+	<!-- MALL: Surnu [1] -->
+	<recordTarget typeCode="RCT">
+		<!-- dokumendiga seotud patsiendi roll [1]-->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- surnu kood ja OID [1] -->
+			<!-- Surnu Eesti isikukood OID-ga 1.3.6.1.4.1.28284.6.2.2.1 või surnult sündinud lapse kood OID-ga 1.3.6.1.4.1.28284.6.2.2.75 või välisriigi isiku kood (riikide lõikes) OID algusega 1.3.6.1.4.1.28284.6.2.2.16 või tundmatu kood OID algusega 1.3.6.1.4.1.28284.6.2.4.7 -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="32905059995"/>
+			<!-- sideaadress [0..1] -->
+			<addr use="PHYS">
+				<!-- riigi kood [1] : 3-kohaline riigi tähtkood Riikide klassifikaatorist-->
+				<country>EST</country>
+				<!-- maakond  [1] -->
+				<county>Harju maakond</county>
+				<!-- omavalitsus (vald või omavalitsuslik linn) [1] -->
+				<city>Tallinn</city>
+				<!-- streetAddressLine kasutatakse mitte-struktureeritud aadressi korral [0..1]-->
+				<!-- <streetAddressLine>Toompuiestee 30-25, 10149</streetAddressLine> -->
+				<!--asula (küla, alevik, alev, vallasisene linn) ja linnaosa [0..1]-->
+				<precinct>Kesklinna linnaosa</precinct>
+				<!--väikekoha nimi [0..1]
+								<censusTract></censusTract>-->
+				<!-- liikluspind [0..1] -->
+				<streetName>Toompuiestee</streetName>
+				<!-- aadressi number [0..1]-->
+				<houseNumber>30</houseNumber>
+				<!-- korteri number  [0..1]-->
+				<additionalLocator>5</additionalLocator>
+				<!--maaüksuse nimi (võib olla kohanimi) [0..1]
+				<streetNameBase></streetNameBase>-->
+				<!-- postiindeks  [0..1] -->
+				<postalCode>10149</postalCode>
+				<!--EHAK [0..1]-->
+				<unitID>0784</unitID>
+				<unitType>EHAK</unitType>
+				<!--ADS aadressi identifikaator (ADR-ID) [0..1]-->
+				<unitID>2216727</unitID>
+				<unitType>ADR-ID</unitType>
+			</addr>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- ees- ja perekonnanimi [0..1] -->
+				<!-- Kui isik on tuvastatud ja isikut tõendav dokument olemas, siis nimi kohustuslik. Pole kohustuslik vastsündinute puhul, kellel pole veel registreeritud nime. -->
+				<name>
+					<given>Victor</given>
+					<family>Vicatimees</family>
+				</name>
+				<!-- sugu [0..1] -->
+				<administrativeGenderCode code="M" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.2" codeSystemName="Sugu" displayName="mees"/>
+				<!-- sünniaeg [0..1] -->
+				<!-- Eesti isikukoodi mitteomavate surnute korral, kes tuvastatakse mingi isikut tõendava dokumendi alusel, kohustuslik. Eesti isikukoodiga surnute puhul ei täideta. -->
+				<birthTime value="19290505"/>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- MALL: Tervishoiutöötaja_autor [1] -->
+	<author typeCode="AUT">
+		<!-- seotud objekti loomise kuupäev ja kellaaeg (dokumendi koostamise aeg) [1] -->
+		<time value="20160423142733"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!--tervishoiutöötaja kood [1] -->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+			<!--MALL: Eriala [1]-->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!--eriala kood ja nimetus [1]-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E300" assigningAuthorityName="peremeditsiin"/>
+			</ext:asLicencedEntity>
+			<!-- tervishoiutöötaja tüüp (tehniline kood) [1]-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!-- kontaktandmed [1] -->
+			<!-- kontakttelefon - vajalik, et Surma põhjuste register saaks vajadusel tervishoiutöötajaga ühendust võtta ja vajadusel andmeid täpsustada -->
+			<telecom value="tel:+3725000007"/>
+			<!-- ees- ja perekonnanimi [1] -->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Laine</given>
+					<family>Mere</family>
+				</name>
+			</assignedPerson>
+			<!-- MALL: Tervishoiuasutus_autor [1] -->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!-- asutuse kood  [1] -->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- asutuse nimi ehk dokumendi koostaja TTO juriidilise isiku nimetus [1] -->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<!-- asutuse aadress või konkreetse korpuse (praksise) tegevuskoha aadress [1] -->
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harju maakond</county>
+					<city>Tallinn</city>
+					<streetName>J. Sütiste tee</streetName>
+					<houseNumber>19</houseNumber>
+					<postalCode>13419</postalCode>
+					<unitID>0784</unitID>
+					<unitType>EHAK</unitType>
+					<unitID>2123615</unitID>
+					<unitType>ADR-ID</unitType>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!--MALL: Vastutaja [1]-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse (TTO) registrikood  [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- vastutaja asutuse nimetus  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- SISUOSA ALGUS -->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!-- MALL: Identifitseerimise sektsioon [0..1] -->
+			<!--Eesti isikukoodiga surnute puhul ei täideta-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] -->
+					<code code="ID" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.10" codeSystemName="Sektsiooni kodeering" displayName="Identifitseerimine"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Identifitseerimine</title>
+					<!-- sektsiooni tekstiline kirjeldus-->
+					<text>
+						<paragraph>
+							<content>
+						Dokument: Eesti kodaniku pass nr AA012876 
+						</content>
+						</paragraph>
+					</text>
+					<!-- MALL: Identifitseerimine [1] -->
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- patsiendi identifitseerimise mõiste (tehniline) [1] : 396278008 Identification number-->
+							<code code="396278008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Identifitseerimise number"/>
+							<!-- Dokumendi viide -->
+							<reference typeCode="REFR">
+								<externalDocument classCode="DOC" moodCode="EVN">
+									<!-- dokumendi identidikaator [1]-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.64" extension="AA012876"/>
+									<!--dokumendi liik [1] -->
+									<code code="EPASS" codeSystem="1.3.6.1.4.1.28284.6.2.3.26.1" codeSystemName="Isikut tõendav dokument" displayName="Eesti kodaniku pass"/>
+								</externalDocument>
+							</reference>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL: Surma sektsioon [1] -->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!--sektsiooni kood (tehniline) "DEATH" [1]-->
+					<code code="DEATH" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.10" codeSystemName="Sektsiooni kood" displayName="Surm"/>
+					<!-- sektsiooni pealkiri [1] -->
+					<title>Surm</title>
+					<!-- sektsiooni tekstiline kirjeldus [1]-->
+					<text>
+						<paragraph>
+							<content>
+							Surmaaeg: 23.04.2016 12:27 (Surnu leidmise aeg: ....)
+							Surmakoht: J.Sütiste tee 19, Tallinn, Harju maakond, 13419, Eesti
+							Suremispaik: raviasutus
+							Asutuse: SA Põhja-Eesti Regionaalhaigla (90006399), I järelravi osakond
+							Suremispaiga täpsustus: vabatekstiline kirjeldus juhul, kui suremispaigaks on valitud väärtus "muu".
+						</content>
+						</paragraph>
+					</text>
+					<!--MALL: Surmaaeg [1]-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--surma kuupäeva või surnult leidmise mõiste (tehniline) [1]-->
+							<!--SNOMED kasutamisel surma kuupäeva märkimiseks: 399753006 - "Surma kuupäev" 
+								SNOMED kasutamisel surnult leidmise märkimiseks: 15355001 - "Leitud surnuna"-->
+							<code code="399753006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Surma kuupäev">
+								<!--surma kellaaja mõiste [0..1]. kasutatakse koos mõistega 399753006 "Surma kuupäev", kui on teada ka kellaaeg-->
+								<qualifier>
+									<value code="398299004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Surma kellaaeg"/>
+								</qualifier>
+							</code>
+							<!-- kellaaja täpsusega on kohustuslik perinataalsurmade (0-6 elupäeva) korral, teistel juhtudel märgitakse kellaaja täpsusega vaid juhtudel, kui kellaaeg on täpselt teada. -->
+							<!-- surmaaeg(AAAAKKPPHHMM) või (AAAAKKPP) [1] -->
+							<effectiveTime value="201604231227"/>
+						</observation>
+					</entry>
+					<!-- MALL: Surmakoht [1] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!--surmakoht - mõiste (tehniline) : "313384009 - Place of death" [1]-->
+							<code code="313384009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Surmakoht"/>
+							<!--suremispaiga täpsustus [0..1], täidetakse ja on kohustuslik juhul, kui loendist "Suremispaik" valitakse "muu"-->
+							<text>täpsustus</text>
+							<!--surmakoha aadress [1]-->
+							<!--Minimaalselt KOV täpsusega, võimalusel detailsemalt-->
+							<value xsi:type="AD">
+								<!-- riigi kood [1] : 3-kohaline riigi tähtkood Riikide klassifikaatorist, alati "EST" surmakoha aadressil-->
+								<country>EST</country>
+								<!-- maakonna EHAK kood [1] -->
+								<county>0037</county>
+								<!-- omavalitsuse (valla või omavalitsusliku linna) EHAK kood [1] -->
+								<city>0784</city>
+								<!-- surmakoha aadress KOV tasemel - nimetus vastavalt EHAK koodidele [1]-->
+								<streetAddressLine>Tallinn, Harju maakond</streetAddressLine>
+								<!-- järgnevalt surmakoha aadress täpsemalt [0..1], kui on täpsemalt teada-->
+								<!--asula (küla, alevik, alev, vallasisene linn) ja linnaosa [0..1]-->
+								<precinct>Mustamäe linnaosa</precinct>
+								<!--väikekoha nimi [0..1]
+								<censusTract></censusTract>-->
+								<!-- liikluspind [0..1] -->
+								<streetName>J.Sütiste tee</streetName>
+								<!-- aadressi number [0..1]-->
+								<houseNumber>19</houseNumber>
+								<!-- korteri, kabineti number  [0..1]
+								<additionalLocator></additionalLocator>-->
+								<!--maaüksuse nimi (võib olla kohanimi) [0..1]
+								<streetNameBase></streetNameBase>-->
+								<!-- postiindeks  [0..1] -->
+								<postalCode>13419</postalCode>
+							</value>
+							<!--suremispaik [1]-->
+							<value code="01" codeSystem="1.3.6.1.4.1.28284.6.2.1.306.1" codeSystemName="Suremispaik" displayName="raviasutus" xsi:type="CD"/>
+							<!--Täidetakse ja on kohustuslik juhul, kui loendist "Suremispaik" valitakse "raviasutus" või "hoolekandeasutus" või "töökoht"-->
+							<!--asutus, kus isik suri [0..1]-->
+							<participant typeCode="LOC">
+								<participantRole>
+									<!--asutuse registrikood [0..1]-->
+									<!--Täidetakse ja on kohustuslik juhul, kui loendist "Suremispaik" valitakse "raviasutus" või "hoolekandeasutus". "Töökoha" korral ei täideta.-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="90006399"/>
+									<!--asutuse allüksuse nimi [0..1]-->
+									<!--Täidetakse juhul, kui loendist "Suremispaik" valitakse "raviasutus" või "hoolekandeasutus" (ei ole kohustuslik täita). "Töökoha" korral ei täideta.-->
+									<addr>
+										<additionalLocator>I järelravi osakond</additionalLocator>
+									</addr>
+									<playingEntity>
+										<!--asutuse nimi [1]-->
+										<!--Täidetakse ja on kohustuslik juhul, kui loendist "Suremispaik" valitakse "raviasutus" või "hoolekandeasutus" või "töökoht"-->
+										<name>Sihtasutus Põhja-Eesti Regionaalhaigla</name>
+									</playingEntity>
+								</participantRole>
+							</participant>
+						</observation>
+					</entry>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>

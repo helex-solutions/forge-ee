@@ -1,0 +1,722 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "cause-of-death-notice",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/notice/cause-of-death-notice",
+  "version": "0.1.0",
+  "name": "CauseOfDeathNotice",
+  "title": "Cause of death notice (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A cause of death notice (Surma põhjuse teatis, SPT 1, national document type 90) or perinatal cause of death notice (Perinataalsurma põhjuse teatis, PSPT 1, type 91) to the national health information system, as the cdr death case hands it to the ledger. One entry of the request message of the event cause-of-death-notice (IXE.28.1 § Ledger contracts, IXE.17 § The message). The operation, subject and idempotency key travel in the message header, not here.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/notice/cause-of-death-notice",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "cause-of-death-notice",
+        "path": "cause-of-death-notice",
+        "short": "Cause of death notice (message model)",
+        "definition": "A cause of death notice (Surma põhjuse teatis, SPT 1, national document type 90) or perinatal cause of death notice (Perinataalsurma põhjuse teatis, PSPT 1, type 91) to the national health information system, as the cdr death case hands it to the ledger. One entry of the request message of the event cause-of-death-notice (IXE.28.1 § Ledger contracts, IXE.17 § The message). The operation, subject and idempotency key travel in the message header, not here."
+      },
+      {
+        "id": "cause-of-death-notice.caseId",
+        "path": "cause-of-death-notice.caseId",
+        "short": "Death case",
+        "definition": "The id of the cdr death case.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.recordId",
+        "path": "cause-of-death-notice.recordId",
+        "short": "Record",
+        "definition": "The id of the cdr cause of death notice record; the subject is CauseOfDeathNotice/{recordId}.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.documentId",
+        "path": "cause-of-death-notice.documentId",
+        "short": "Document",
+        "definition": "The local id of the doc envelope that holds the signed body.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.patient",
+        "path": "cause-of-death-notice.patient",
+        "short": "Patient",
+        "definition": "Who died.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.identifier",
+        "path": "cause-of-death-notice.identifier",
+        "short": "Identifier",
+        "definition": "The person code the document is sent under; equals the death notice's when the case has one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.identifier.kind",
+        "path": "cause-of-death-notice.identifier.kind",
+        "short": "Kind",
+        "definition": "estonian | foreign | stillborn | unknown.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.identifier.root",
+        "path": "cause-of-death-notice.identifier.root",
+        "short": "Root",
+        "definition": "The OID of the code, by kind: …6.2.2.1, …6.2.2.16.<country>, …6.2.2.75 or …6.2.4.7.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.identifier.value",
+        "path": "cause-of-death-notice.identifier.value",
+        "short": "Value",
+        "definition": "The code itself: the HL7 V3 id extension of recordTarget/patientRole/id.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatal",
+        "path": "cause-of-death-notice.perinatal",
+        "short": "Perinatal",
+        "definition": "True builds PSPT 1, false SPT 1; decided by cdr from the age at death and stillbirth.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.deathTime",
+        "path": "cause-of-death-notice.deathTime",
+        "short": "Time of death",
+        "definition": "When the person died.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.foundTime",
+        "path": "cause-of-death-notice.foundTime",
+        "short": "Time found",
+        "definition": "When the body was found.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.manner",
+        "path": "cause-of-death-notice.manner",
+        "short": "Manner",
+        "definition": "The circumstance that led to the death (list …6.2.1.307).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.determinationMethod",
+        "path": "cause-of-death-notice.determinationMethod",
+        "short": "Determination method",
+        "definition": "The basis the cause of death was determined on (list …6.2.1.308).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.causeAuthor",
+        "path": "cause-of-death-notice.causeAuthor",
+        "short": "Cause author",
+        "definition": "Who determined the cause of death (list …6.2.1.309).",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.causes",
+        "path": "cause-of-death-notice.causes",
+        "short": "Causes",
+        "definition": "The lines of the cause of death: a…d and II (other significant conditions), or a…e on a perinatal notice.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.causes.line",
+        "path": "cause-of-death-notice.causes.line",
+        "short": "Line",
+        "definition": "The line of the notice.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.causes.code",
+        "path": "cause-of-death-notice.causes.code",
+        "short": "Code",
+        "definition": "The cause, in RHK-10.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.causes.text",
+        "path": "cause-of-death-notice.causes.text",
+        "short": "Text",
+        "definition": "The cause as free text; the verbal diagnosis.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.causes.interval",
+        "path": "cause-of-death-notice.causes.interval",
+        "short": "Interval",
+        "definition": "The interval from onset to death.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.causes.interval.start",
+        "path": "cause-of-death-notice.causes.interval.start",
+        "short": "Start",
+        "definition": "When the cause began.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.causes.interval.end",
+        "path": "cause-of-death-notice.causes.interval.end",
+        "short": "End",
+        "definition": "When the cause ended.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.autopsy",
+        "path": "cause-of-death-notice.autopsy",
+        "short": "Autopsy",
+        "definition": "not-performed | planned | performed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData",
+        "path": "cause-of-death-notice.perinatalData",
+        "short": "Perinatal data",
+        "definition": "The perinatal part of the notice.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.mother",
+        "path": "cause-of-death-notice.perinatalData.mother",
+        "short": "Mother",
+        "definition": "The mother of the child.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.mother.reference",
+        "path": "cause-of-death-notice.perinatalData.mother.reference",
+        "short": "Patient",
+        "definition": "The mother's Patient.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.mother.identifier",
+        "path": "cause-of-death-notice.perinatalData.mother.identifier",
+        "short": "Identifier",
+        "definition": "The mother's national identifier.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.mother.identifierRoot",
+        "path": "cause-of-death-notice.perinatalData.mother.identifierRoot",
+        "short": "Identifier root",
+        "definition": "The root of the mother's identifier.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.mother.given",
+        "path": "cause-of-death-notice.perinatalData.mother.given",
+        "short": "Given name",
+        "definition": "The mother's given name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.mother.family",
+        "path": "cause-of-death-notice.perinatalData.mother.family",
+        "short": "Family name",
+        "definition": "The mother's family name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.deathTiming",
+        "path": "cause-of-death-notice.perinatalData.deathTiming",
+        "short": "Death timing",
+        "definition": "When the child died relative to birth.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.macerated",
+        "path": "cause-of-death-notice.perinatalData.macerated",
+        "short": "Macerated",
+        "definition": "Whether the stillborn child was macerated.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.newbornTiming",
+        "path": "cause-of-death-notice.perinatalData.newbornTiming",
+        "short": "Newborn timing",
+        "definition": "The term of the birth.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.gestationWeeks",
+        "path": "cause-of-death-notice.perinatalData.gestationWeeks",
+        "short": "Gestation",
+        "definition": "Completed weeks of gestation.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.childrenBorn",
+        "path": "cause-of-death-notice.perinatalData.childrenBorn",
+        "short": "Children born",
+        "definition": "How many children were born in the delivery.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.perinatalData.weightGrams",
+        "path": "cause-of-death-notice.perinatalData.weightGrams",
+        "short": "Weight",
+        "definition": "Birth weight in grams.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.certifier",
+        "path": "cause-of-death-notice.certifier",
+        "short": "Certifier",
+        "definition": "The practitioner who established the cause of death: the caller.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.deathEstablishedElsewhere",
+        "path": "cause-of-death-notice.deathEstablishedElsewhere",
+        "short": "Death established elsewhere",
+        "definition": "Why the death notice precondition held when another provider, a portal or an ambulance card established the death. Recorded, not sent.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.deathEstablishedElsewhere.document",
+        "path": "cause-of-death-notice.deathEstablishedElsewhere.document",
+        "short": "Document",
+        "definition": "The document that established the death.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.deathEstablishedElsewhere.document.kind",
+        "path": "cause-of-death-notice.deathEstablishedElsewhere.document.kind",
+        "short": "Kind",
+        "definition": "The kind of that document.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.deathEstablishedElsewhere.document.nationalDocumentId",
+        "path": "cause-of-death-notice.deathEstablishedElsewhere.document.nationalDocumentId",
+        "short": "National document",
+        "definition": "Its national document id, when known.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.deathEstablishedElsewhere.document.institution",
+        "path": "cause-of-death-notice.deathEstablishedElsewhere.document.institution",
+        "short": "Institution",
+        "definition": "The institution that established the death, when known.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.deathEstablishedElsewhere.personCode",
+        "path": "cause-of-death-notice.deathEstablishedElsewhere.personCode",
+        "short": "Person code",
+        "definition": "The person code that document names.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.signingMethod",
+        "path": "cause-of-death-notice.signingMethod",
+        "short": "Signing method",
+        "definition": "How the notice was signed; absent on a cancel.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.signedContainer",
+        "path": "cause-of-death-notice.signedContainer",
+        "short": "Signed container",
+        "definition": "The signed container, as IxeSigning/{id}, for a personal signing method.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.nationalDocumentId",
+        "path": "cause-of-death-notice.nationalDocumentId",
+        "short": "National document",
+        "definition": "The national document id; empty on the first submit.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.version",
+        "path": "cause-of-death-notice.version",
+        "short": "Version",
+        "definition": "The national version of the document: 1 on submit, raised by one on correct.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.cancel",
+        "path": "cause-of-death-notice.cancel",
+        "short": "Cancel",
+        "definition": "Why the notice is cancelled; on a cancel only.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.cancel.ground",
+        "path": "cause-of-death-notice.cancel.ground",
+        "short": "Ground",
+        "definition": "person-alive | unknown-person-reissue.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.cancel.reason",
+        "path": "cause-of-death-notice.cancel.reason",
+        "short": "Reason",
+        "definition": "The free-text reason the national health IT centre requires on every cancel.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.cancel.removesDeathFact",
+        "path": "cause-of-death-notice.cancel.removesDeathFact",
+        "short": "Removes death fact",
+        "definition": "Whether the message carries DEATH_NULLIFIED_REASON.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.cancel.application",
+        "path": "cause-of-death-notice.cancel.application",
+        "short": "Application",
+        "definition": "The person's application to cancel; for person-alive only.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.cancel.application.receivedAt",
+        "path": "cause-of-death-notice.cancel.application.receivedAt",
+        "short": "Received",
+        "definition": "When the application was received.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "cause-of-death-notice.cancel.application.identityDocumentChecked",
+        "path": "cause-of-death-notice.cancel.application.identityDocumentChecked",
+        "short": "Identity checked",
+        "definition": "Whether the applicant's identity document was checked.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ravi-maksumus-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "ravi_maksumus"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ravi-maksumus-request",
+  "version": "0.1.0",
+  "name": "RaviMaksumusRequest",
+  "title": "RaviMaksumusRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Query one person's treatment-cost history (invoices, services, DRG and sums) for an invoice-start period. The remaining filters are optional.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/ravi-maksumus-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ravi-maksumus-request",
+        "path": "ravi-maksumus-request",
+        "short": "RaviMaksumusRequest (X-Road wire message)",
+        "definition": "Query one person's treatment-cost history (invoices, services, DRG and sums) for an invoice-start period. The remaining filters are optional."
+      },
+      {
+        "id": "ravi-maksumus-request.request",
+        "path": "ravi-maksumus-request.request",
+        "short": "The cost-history query filters",
+        "definition": "The cost-history query filters.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-request.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          }
+        ],
+        "path": "ravi-maksumus-request.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (string) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-request.request.arveAlustamineAlates",
+        "path": "ravi-maksumus-request.request.arveAlustamineAlates",
+        "short": "arveAlustamineAlates",
+        "definition": "Wire element arveAlustamineAlates (date) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-request.request.arveAlustamineKuni",
+        "path": "ravi-maksumus-request.request.arveAlustamineKuni",
+        "short": "arveAlustamineKuni",
+        "definition": "Wire element arveAlustamineKuni (date) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-request.request.arveHkId",
+        "path": "ravi-maksumus-request.request.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-request.request.ttoRegKood",
+        "path": "ravi-maksumus-request.request.ttoRegKood",
+        "short": "ttoRegKood",
+        "definition": "Wire element ttoRegKood (string) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-request.request.arstiKood",
+        "path": "ravi-maksumus-request.request.arstiKood",
+        "short": "arstiKood",
+        "definition": "Wire element arstiKood (string) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "ravi-maksumus-request.request.erialaKood",
+        "path": "ravi-maksumus-request.request.erialaKood",
+        "short": "erialaKood",
+        "definition": "Wire element erialaKood (string) of ravi_maksumusRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

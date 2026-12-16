@@ -1,0 +1,136 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-muutmine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tvl_muutmineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-muutmine-response",
+  "version": "0.1.0",
+  "name": "TvlMuutmineResponse",
+  "title": "TvlMuutmineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the tvl_muutmineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-muutmine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-muutmine-response",
+        "path": "tvl-muutmine-response",
+        "short": "TvlMuutmineResponse (X-Road wire message)",
+        "definition": "Wire shape of the tvl_muutmineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-muutmine-response.request",
+        "path": "tvl-muutmine-response.request",
+        "short": "request",
+        "definition": "Wire element request (tvl_muutmineRequestType) of tvl_muutmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-muutmine-response.request.testimine",
+        "path": "tvl-muutmine-response.request.testimine",
+        "short": "testimine",
+        "definition": "Wire element testimine (boolean) of tvl_muutmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "tvl-muutmine-response.request.tvl",
+        "path": "tvl-muutmine-response.request.tvl",
+        "short": "tvl",
+        "definition": "Wire element tvl (tvlArstiltMuutmineType) of tvl_muutmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arstilt-muutmine"
+          }
+        ]
+      },
+      {
+        "id": "tvl-muutmine-response.response",
+        "path": "tvl-muutmine-response.response",
+        "short": "response",
+        "definition": "Wire element response (tvl_muutmineResponseType) of tvl_muutmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-muutmine-response.response.tvl",
+        "path": "tvl-muutmine-response.response.tvl",
+        "short": "tvl",
+        "definition": "Wire element tvl (untyped) of tvl_muutmineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-muutmine-response.response.tvl.tvlId",
+        "path": "tvl-muutmine-response.response.tvl.tvlId",
+        "short": "tvlId",
+        "definition": "Wire element tvlId (string) of tvl_muutmineResponseType.tvl. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-muutmine-response.response.vead",
+        "path": "tvl-muutmine-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of tvl_muutmineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

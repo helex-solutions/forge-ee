@@ -1,0 +1,167 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-koond-arve-info-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "rta_koond_arve_info"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-koond-arve-info-request",
+  "version": "0.1.0",
+  "name": "RtaKoondArveInfoRequest",
+  "title": "RtaKoondArveInfoRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "List the payer's consolidated invoices (koondarve) and their settlement documents for a period. Every request field is optional; the payer filters on whichever are supplied.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-koond-arve-info-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-koond-arve-info-request",
+        "path": "rta-koond-arve-info-request",
+        "short": "RtaKoondArveInfoRequest (X-Road wire message)",
+        "definition": "List the payer's consolidated invoices (koondarve) and their settlement documents for a period. Every request field is optional; the payer filters on whichever are supplied."
+      },
+      {
+        "id": "rta-koond-arve-info-request.request",
+        "path": "rta-koond-arve-info-request.request",
+        "short": "The query filters",
+        "definition": "The (all-optional) query filters.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-koond-arve-info-request.request.kaTyyp",
+        "path": "rta-koond-arve-info-request.request.kaTyyp",
+        "short": "kaTyyp",
+        "definition": "Wire element kaTyyp (kaTyypType) of rta_koondArveInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/ka-tyyp"
+        }
+      },
+      {
+        "id": "rta-koond-arve-info-request.request.kaAlates",
+        "path": "rta-koond-arve-info-request.request.kaAlates",
+        "short": "kaAlates",
+        "definition": "Wire element kaAlates (date) of rta_koondArveInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-koond-arve-info-request.request.kaKuni",
+        "path": "rta-koond-arve-info-request.request.kaKuni",
+        "short": "kaKuni",
+        "definition": "Wire element kaKuni (date) of rta_koondArveInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-koond-arve-info-request.request.arveAlates",
+        "path": "rta-koond-arve-info-request.request.arveAlates",
+        "short": "arveAlates",
+        "definition": "Wire element arveAlates (date) of rta_koondArveInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-koond-arve-info-request.request.arveKuni",
+        "path": "rta-koond-arve-info-request.request.arveKuni",
+        "short": "arveKuni",
+        "definition": "Wire element arveKuni (date) of rta_koondArveInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-koond-arve-info-request.request.arveNumber",
+        "path": "rta-koond-arve-info-request.request.arveNumber",
+        "short": "arveNumber",
+        "definition": "Wire element arveNumber (rtaRaviarveNumberType) of rta_koondArveInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rta-koond-arve-info-request.request.arveHkId",
+        "path": "rta-koond-arve-info-request.request.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of rta_koondArveInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-koond-arve-info-request.request.kaNumber",
+        "path": "rta-koond-arve-info-request.request.kaNumber",
+        "short": "kaNumber",
+        "definition": "Wire element kaNumber (string) of rta_koondArveInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

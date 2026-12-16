@@ -1,0 +1,131 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-atc-info-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "atc_infoResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info-response",
+  "version": "0.1.0",
+  "name": "RetsAtcInfoResponse",
+  "title": "Toimeainete otsimine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Toimeainete otsimine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `atc_infoResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-atc-info-response",
+        "path": "rets-atc-info-response",
+        "short": "Toimeainete otsimine",
+        "definition": "Toimeainete otsimine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `atc_infoResponse`."
+      },
+      {
+        "id": "rets-atc-info-response.paring",
+        "path": "rets-atc-info-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (ATCInfoRequestType) of atc_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-atc-info-response.paring.ATCKood",
+        "path": "rets-atc-info-response.paring.ATCKood",
+        "short": "ATCKood",
+        "definition": "Wire element ATCKood (ATCKoodType) of ATCInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-atc-info-response.paring.ATCNimetusEst",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ATCNimetus_est"
+          }
+        ],
+        "path": "rets-atc-info-response.paring.ATCNimetusEst",
+        "short": "ATCNimetus_est",
+        "definition": "Wire element ATCNimetus_est (ATCNimetusType) of ATCInfoRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 500
+      },
+      {
+        "id": "rets-atc-info-response.keha",
+        "path": "rets-atc-info-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (ATCInfoResponseType) of atc_infoResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-atc-info-response.keha.atc",
+        "path": "rets-atc-info-response.keha.atc",
+        "short": "atc",
+        "definition": "Wire element atc (ATCInfoArrayType) of ATCInfoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-atc-info-array"
+          }
+        ]
+      },
+      {
+        "id": "rets-atc-info-response.keha.vead",
+        "path": "rets-atc-info-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of ATCInfoResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

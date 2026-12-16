@@ -1,0 +1,78 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-koostoime-retsept",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostoime-retsept",
+  "version": "0.1.0",
+  "name": "RetsKoostoimeRetsept",
+  "title": "RetsKoostoimeRetsept (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type koostoimeRetseptType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostoime-retsept",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-koostoime-retsept",
+        "path": "rets-koostoime-retsept",
+        "short": "RetsKoostoimeRetsept (X-Road wire type)",
+        "definition": "Wire shape of the schema type koostoimeRetseptType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-koostoime-retsept.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-koostoime-retsept.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of koostoimeRetseptType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-koostoime-retsept.staatusKood",
+        "path": "rets-koostoime-retsept.staatusKood",
+        "short": "staatusKood",
+        "definition": "Wire element staatusKood (staatusType) of koostoimeRetseptType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-staatus"
+        }
+      }
+    ]
+  }
+}

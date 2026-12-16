@@ -1,0 +1,137 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "isiku-andmed-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "isiku_andmedResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reference-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isiku-andmed-response",
+  "version": "0.1.0",
+  "name": "IsikuAndmedResponse",
+  "title": "IsikuAndmedResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the isiku_andmedResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isiku-andmed-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "isiku-andmed-response",
+        "path": "isiku-andmed-response",
+        "short": "IsikuAndmedResponse (X-Road wire message)",
+        "definition": "Wire shape of the isiku_andmedResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "isiku-andmed-response.request",
+        "path": "isiku-andmed-response.request",
+        "short": "request",
+        "definition": "Wire element request (isiku_andmedRequestType) of isiku_andmedResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "isiku-andmed-response.request.kontaktandmed",
+        "path": "isiku-andmed-response.request.kontaktandmed",
+        "short": "kontaktandmed",
+        "definition": "Wire element kontaktandmed (sideVahendidType) of isiku_andmedRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/side-vahendid"
+          }
+        ]
+      },
+      {
+        "id": "isiku-andmed-response.request.muuda",
+        "path": "isiku-andmed-response.request.muuda",
+        "short": "muuda",
+        "definition": "The service schema describes this element as: \"Kas ka andmete muutmine (1) või ainult info päring (0)\".",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "meaningWhenMissing": "Absent means 0 (the schema default)."
+      },
+      {
+        "id": "isiku-andmed-response.response",
+        "path": "isiku-andmed-response.response",
+        "short": "response",
+        "definition": "Wire element response (isiku_andmedResponseType) of isiku_andmedResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "isiku-andmed-response.response.isik",
+        "path": "isiku-andmed-response.response.isik",
+        "short": "isik",
+        "definition": "Wire element isik (isikLihtType) of isiku_andmedResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "isiku-andmed-response.response.kontaktandmed",
+        "path": "isiku-andmed-response.response.kontaktandmed",
+        "short": "kontaktandmed",
+        "definition": "Wire element kontaktandmed (kontaktandmedType) of isiku_andmedResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kontaktandmed"
+          }
+        ]
+      },
+      {
+        "id": "isiku-andmed-response.response.arveldusarve",
+        "path": "isiku-andmed-response.response.arveldusarve",
+        "short": "arveldusarve",
+        "definition": "Wire element arveldusarve (arveldusarveType) of isiku_andmedResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/arveldusarve"
+          }
+        ]
+      }
+    ]
+  }
+}

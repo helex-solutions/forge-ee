@@ -1,0 +1,291 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retseptide-vaatamine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retseptideVaatamineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-vaatamine-response",
+  "version": "0.1.0",
+  "name": "RetsRetseptideVaatamineResponse",
+  "title": "Retseptide vaatamine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retseptide vaatamine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptideVaatamineResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retseptide-vaatamine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retseptide-vaatamine-response",
+        "path": "rets-retseptide-vaatamine-response",
+        "short": "Retseptide vaatamine",
+        "definition": "Retseptide vaatamine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `retseptideVaatamineResponse`."
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring",
+        "path": "rets-retseptide-vaatamine-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (retseptideVaatamineRequestType) of retseptideVaatamineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.retseptideNumbrid",
+        "path": "rets-retseptide-vaatamine-response.paring.retseptideNumbrid",
+        "short": "retseptideNumbrid",
+        "definition": "Wire element retseptideNumbrid (untyped) of retseptideVaatamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.retseptideNumbrid.dokumendiNumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retseptide-vaatamine-response.paring.retseptideNumbrid.dokumendiNumber",
+        "short": "dokumendiNumber",
+        "definition": "Wire element dokumendiNumber (retseptinumberType) of retseptideVaatamineRequestType.retseptideNumbrid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retseptide-vaatamine-response.paring.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (isikukoodType) of retseptideVaatamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.valjakirjutamiseAeg",
+        "path": "rets-retseptide-vaatamine-response.paring.valjakirjutamiseAeg",
+        "short": "valjakirjutamiseAeg",
+        "definition": "Wire element valjakirjutamiseAeg (ajavahemikType) of retseptideVaatamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.staatused",
+        "path": "rets-retseptide-vaatamine-response.paring.staatused",
+        "short": "staatused",
+        "definition": "Wire element staatused (untyped) of retseptideVaatamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.staatused.staatus",
+        "path": "rets-retseptide-vaatamine-response.paring.staatused.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (staatusType) of retseptideVaatamineRequestType.staatused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-staatus"
+        }
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.diagnoosid",
+        "path": "rets-retseptide-vaatamine-response.paring.diagnoosid",
+        "short": "diagnoosid",
+        "definition": "Wire element diagnoosid (untyped) of retseptideVaatamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.diagnoosid.diagnoos",
+        "path": "rets-retseptide-vaatamine-response.paring.diagnoosid.diagnoos",
+        "short": "diagnoos",
+        "definition": "Wire element diagnoos (untyped) of retseptideVaatamineRequestType.diagnoosid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.diagnoosid.diagnoos.diagnoosAlates",
+        "path": "rets-retseptide-vaatamine-response.paring.diagnoosid.diagnoos.diagnoosAlates",
+        "short": "diagnoosAlates",
+        "definition": "Wire element diagnoosAlates (diagnoosiKoodType) of retseptideVaatamineRequestType.diagnoosid.diagnoos. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.diagnoosid.diagnoos.diagnoosKuni",
+        "path": "rets-retseptide-vaatamine-response.paring.diagnoosid.diagnoos.diagnoosKuni",
+        "short": "diagnoosKuni",
+        "definition": "Wire element diagnoosKuni (diagnoosiKoodType) of retseptideVaatamineRequestType.diagnoosid.diagnoos. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.atcKoodid",
+        "path": "rets-retseptide-vaatamine-response.paring.atcKoodid",
+        "short": "atcKoodid",
+        "definition": "Wire element atcKoodid (untyped) of retseptideVaatamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.paring.atcKoodid.atcKood",
+        "path": "rets-retseptide-vaatamine-response.paring.atcKoodid.atcKood",
+        "short": "atcKood",
+        "definition": "Wire element atcKood (ATCKoodType) of retseptideVaatamineRequestType.atcKoodid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.keha",
+        "path": "rets-retseptide-vaatamine-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptideVaatamineResponseType) of retseptideVaatamineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.keha.teated",
+        "path": "rets-retseptide-vaatamine-response.keha.teated",
+        "short": "teated",
+        "definition": "Wire element teated (teatedType) of retseptideVaatamineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-teated"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.keha.retseptid",
+        "path": "rets-retseptide-vaatamine-response.keha.retseptid",
+        "short": "retseptid",
+        "definition": "Wire element retseptid (untyped) of retseptideVaatamineResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retseptide-vaatamine-response.keha.retseptid.retsept",
+        "path": "rets-retseptide-vaatamine-response.keha.retseptid.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (retseptType) of retseptideVaatamineResponseType.retseptid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsept"
+          }
+        ]
+      }
+    ]
+  }
+}

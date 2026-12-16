@@ -1,0 +1,110 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "muuda-kontot-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "muuda_kontotResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "reference-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/muuda-kontot-response",
+  "version": "0.1.0",
+  "name": "MuudaKontotResponse",
+  "title": "MuudaKontotResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the muuda_kontotResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/muuda-kontot-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "muuda-kontot-response",
+        "path": "muuda-kontot-response",
+        "short": "MuudaKontotResponse (X-Road wire message)",
+        "definition": "Wire shape of the muuda_kontotResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "muuda-kontot-response.request",
+        "path": "muuda-kontot-response.request",
+        "short": "request",
+        "definition": "Wire element request (muuda_kontotRequestType) of muuda_kontotResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "muuda-kontot-response.request.arveldusarve",
+        "path": "muuda-kontot-response.request.arveldusarve",
+        "short": "arveldusarve",
+        "definition": "Wire element arveldusarve (arveldusarveType) of muuda_kontotRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/arveldusarve"
+          }
+        ]
+      },
+      {
+        "id": "muuda-kontot-response.response",
+        "path": "muuda-kontot-response.response",
+        "short": "response",
+        "definition": "Wire element response (muuda_kontotResponseType) of muuda_kontotResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "muuda-kontot-response.response.kood",
+        "path": "muuda-kontot-response.response.kood",
+        "short": "kood",
+        "definition": "Wire element kood (string) of muuda_kontotResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "muuda-kontot-response.response.teade",
+        "path": "muuda-kontot-response.response.teade",
+        "short": "teade",
+        "definition": "Wire element teade (string) of muuda_kontotResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

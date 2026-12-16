@@ -1,0 +1,266 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "mp-khj-loetelu-item",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "chronic-care"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-khj-loetelu-item",
+  "version": "0.1.0",
+  "name": "MpKhjLoeteluItem",
+  "title": "MpKhjLoeteluItem (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type mp_khj_loetelu_itemType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-khj-loetelu-item",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "mp-khj-loetelu-item",
+        "path": "mp-khj-loetelu-item",
+        "short": "MpKhjLoeteluItem (X-Road wire type)",
+        "definition": "Wire shape of the schema type mp_khj_loetelu_itemType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "mp-khj-loetelu-item.patsient",
+        "path": "mp-khj-loetelu-item.patsient",
+        "short": "patsient",
+        "definition": "Wire element patsient (mp_patsientInfoType) of mp_khj_loetelu_itemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-patsient-info"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi",
+        "path": "mp-khj-loetelu-item.ravi",
+        "short": "ravi",
+        "definition": "Wire element ravi (untyped) of mp_khj_loetelu_itemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.haigused",
+        "path": "mp-khj-loetelu-item.ravi.haigused",
+        "short": "haigused",
+        "definition": "Wire element haigused (untyped) of mp_khj_loetelu_itemType.ravi. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.haigused.item",
+        "path": "mp-khj-loetelu-item.ravi.haigused.item",
+        "short": "item",
+        "definition": "Wire element item (mp_haigusType) of mp_khj_loetelu_itemType.ravi.haigused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-haigus"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.arhetyybid",
+        "path": "mp-khj-loetelu-item.ravi.arhetyybid",
+        "short": "arhetyybid",
+        "definition": "Wire element arhetyybid (untyped) of mp_khj_loetelu_itemType.ravi. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.arhetyybid.item",
+        "path": "mp-khj-loetelu-item.ravi.arhetyybid.item",
+        "short": "item",
+        "definition": "Wire element item (string) of mp_khj_loetelu_itemType.ravi.arhetyybid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.kaasuvadHaigused",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kaasuvad_haigused"
+          }
+        ],
+        "path": "mp-khj-loetelu-item.ravi.kaasuvadHaigused",
+        "short": "kaasuvad_haigused",
+        "definition": "Wire element kaasuvad_haigused (untyped) of mp_khj_loetelu_itemType.ravi. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.kaasuvadHaigused.item",
+        "path": "mp-khj-loetelu-item.ravi.kaasuvadHaigused.item",
+        "short": "item",
+        "definition": "Wire element item (string) of mp_khj_loetelu_itemType.ravi.kaasuvad_haigused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.raviperiood",
+        "path": "mp-khj-loetelu-item.ravi.raviperiood",
+        "short": "raviperiood",
+        "definition": "Wire element raviperiood (untyped) of mp_khj_loetelu_itemType.ravi. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.raviperiood.viimaneHaiglaraviKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "viimane_haiglaravi_kp"
+          }
+        ],
+        "path": "mp-khj-loetelu-item.ravi.raviperiood.viimaneHaiglaraviKp",
+        "short": "viimane_haiglaravi_kp",
+        "definition": "Wire element viimane_haiglaravi_kp (date) of mp_khj_loetelu_itemType.ravi.raviperiood. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.raviperiood.viimanePaVisiitKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "viimane_pa_visiit_kp"
+          }
+        ],
+        "path": "mp-khj-loetelu-item.ravi.raviperiood.viimanePaVisiitKp",
+        "short": "viimane_pa_visiit_kp",
+        "definition": "Wire element viimane_pa_visiit_kp (date) of mp_khj_loetelu_itemType.ravi.raviperiood. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.ravimid",
+        "path": "mp-khj-loetelu-item.ravi.ravimid",
+        "short": "ravimid",
+        "definition": "Wire element ravimid (untyped) of mp_khj_loetelu_itemType.ravi. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.ravimid.item",
+        "path": "mp-khj-loetelu-item.ravi.ravimid.item",
+        "short": "item",
+        "definition": "Wire element item (mp_ravimType) of mp_khj_loetelu_itemType.ravi.ravimid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-ravim"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.ravi.viimaneEmoVisiitKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "viimane_emo_visiit_kp"
+          }
+        ],
+        "path": "mp-khj-loetelu-item.ravi.viimaneEmoVisiitKp",
+        "short": "viimane_emo_visiit_kp",
+        "definition": "Wire element viimane_emo_visiit_kp (date) of mp_khj_loetelu_itemType.ravi. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "mp-khj-loetelu-item.paAndmed",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "pa_andmed"
+          }
+        ],
+        "path": "mp-khj-loetelu-item.paAndmed",
+        "short": "pa_andmed",
+        "definition": "Wire element pa_andmed (mp_patsientPAInfoLoeteluType) of mp_khj_loetelu_itemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/mp-patsient-pa-info-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

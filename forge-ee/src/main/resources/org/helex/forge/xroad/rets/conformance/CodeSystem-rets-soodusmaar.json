@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsSoodusmaarCs",
+  "id": "rets-soodusmaar",
+  "title": "Soodusmäära protsent",
+  "description": "Codes soodusmaarType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-soodusmaar",
+  "concept": [
+    {
+      "code": "000",
+      "display": "0%"
+    },
+    {
+      "code": "050",
+      "display": "50%"
+    },
+    {
+      "code": "075",
+      "display": "75%"
+    },
+    {
+      "code": "090",
+      "display": "90%"
+    },
+    {
+      "code": "100",
+      "display": "100%"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

@@ -1,0 +1,33 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsRetseptiLiikCs",
+  "id": "rets-retsepti-liik",
+  "title": "Retsepti liik",
+  "description": "Codes retseptiLiikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-retsepti-liik",
+  "concept": [
+    {
+      "code": "1",
+      "display": "Tavaline"
+    },
+    {
+      "code": "2",
+      "display": "Narkootilise ravimi retsept"
+    },
+    {
+      "code": "3",
+      "display": "Meditsiiniseadme retsept"
+    },
+    {
+      "code": "4",
+      "display": "Riigihankeravimi retsept"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

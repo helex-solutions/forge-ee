@@ -1,0 +1,468 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-arvutatud-suurused-2",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arvutatud-suurused-2",
+  "version": "0.1.0",
+  "name": "TvlArvutatudSuurused2",
+  "title": "TvlArvutatudSuurused2 (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlArvutatudSuurused2Type, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-arvutatud-suurused-2",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-arvutatud-suurused-2",
+        "path": "tvl-arvutatud-suurused-2",
+        "short": "TvlArvutatudSuurused2 (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlArvutatudSuurused2Type, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.idPaevaTulu",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "id_paevaTulu"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.idPaevaTulu",
+        "short": "id_paevaTulu",
+        "definition": "The service schema describes this element as: \"Päevane hüvitise suurus\".",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.idPaevaTuluValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "id_paevaTuluValuuta"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.idPaevaTuluValuuta",
+        "short": "id_paevaTuluValuuta",
+        "definition": "Wire element id_paevaTuluValuuta (valuutaType) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.idPaevaYlempiir",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "id_paevaYlempiir"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.idPaevaYlempiir",
+        "short": "id_paevaYlempiir",
+        "definition": "Wire element id_paevaYlempiir (boolean) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.ieHyvitatudSumma",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ie_hyvitatudSumma"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.ieHyvitatudSumma",
+        "short": "ie_hyvitatudSumma",
+        "definition": "Wire element ie_hyvitatudSumma (decimal) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.ieHyvitatudSummaValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ie_hyvitatudSummaValuuta"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.ieHyvitatudSummaValuuta",
+        "short": "ie_hyvitatudSummaValuuta",
+        "definition": "Wire element ie_hyvitatudSummaValuuta (valuutaType) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.itHyvitPaevadeArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "it_hyvitPaevadeArv"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.itHyvitPaevadeArv",
+        "short": "it_hyvitPaevadeArv",
+        "definition": "Wire element it_hyvitPaevadeArv (integer) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.ihTvPaevadeArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ih_tvPaevadeArv"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.ihTvPaevadeArv",
+        "short": "ih_tvPaevadeArv",
+        "definition": "Wire element ih_tvPaevadeArv (integer) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.ijPvPaevaTulu",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ij_pvPaevaTulu"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.ijPvPaevaTulu",
+        "short": "ij_pvPaevaTulu",
+        "definition": "The service schema describes this element as: \"Päevase hüvitise suurus palgavahe maksmise perioodil\".",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.ijPvPaevaTuluValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ij_pvPaevaTuluValuuta"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.ijPvPaevaTuluValuuta",
+        "short": "ij_pvPaevaTuluValuuta",
+        "definition": "Wire element ij_pvPaevaTuluValuuta (valuutaType) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.ikPvPaevadeArv",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ik_pvPaevadeArv"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.ikPvPaevadeArv",
+        "short": "ik_pvPaevadeArv",
+        "definition": "The service schema describes this element as: \"Palgavahe maksmise päevade arv\".",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.ioHyvitiseKoguSumma",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "io_hyvitiseKoguSumma"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.ioHyvitiseKoguSumma",
+        "short": "io_hyvitiseKoguSumma",
+        "definition": "Wire element io_hyvitiseKoguSumma (decimal) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.ioHyvitiseKoguSummaValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "io_hyvitiseKoguSummaValuuta"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.ioHyvitiseKoguSummaValuuta",
+        "short": "io_hyvitiseKoguSummaValuuta",
+        "definition": "Wire element io_hyvitiseKoguSummaValuuta (valuutaType) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.ipHyvitiseTulumaks",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ip_hyvitiseTulumaks"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.ipHyvitiseTulumaks",
+        "short": "ip_hyvitiseTulumaks",
+        "definition": "Wire element ip_hyvitiseTulumaks (decimal) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.ipHyvitiseTulumaksValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ip_hyvitiseTulumaksValuuta"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.ipHyvitiseTulumaksValuuta",
+        "short": "ip_hyvitiseTulumaksValuuta",
+        "definition": "Wire element ip_hyvitiseTulumaksValuuta (valuutaType) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.iqKinniPeetudHyvitis",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "iq_kinniPeetudHyvitis"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.iqKinniPeetudHyvitis",
+        "short": "iq_kinniPeetudHyvitis",
+        "definition": "Wire element iq_kinniPeetudHyvitis (decimal) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.iqKinniPeetudHyvitisValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "iq_kinniPeetudHyvitisValuuta"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.iqKinniPeetudHyvitisValuuta",
+        "short": "iq_kinniPeetudHyvitisValuuta",
+        "definition": "Wire element iq_kinniPeetudHyvitisValuuta (valuutaType) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.irKinniPeetudElatis",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ir_kinniPeetudElatis"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.irKinniPeetudElatis",
+        "short": "ir_kinniPeetudElatis",
+        "definition": "Wire element ir_kinniPeetudElatis (decimal) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.irKinniPeetudElatiseTulumaks",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ir_kinniPeetudElatiseTulumaks"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.irKinniPeetudElatiseTulumaks",
+        "short": "ir_kinniPeetudElatiseTulumaks",
+        "definition": "Wire element ir_kinniPeetudElatiseTulumaks (decimal) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.irKinniPeetudElatiseTulumaksValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ir_kinniPeetudElatiseTulumaksValuuta"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.irKinniPeetudElatiseTulumaksValuuta",
+        "short": "ir_kinniPeetudElatiseTulumaksValuuta",
+        "definition": "Wire element ir_kinniPeetudElatiseTulumaksValuuta (valuutaType) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.isTvHyvitiseMaar",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "is_tvHyvitiseMaar"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.isTvHyvitiseMaar",
+        "short": "is_tvHyvitiseMaar",
+        "definition": "Wire element is_tvHyvitiseMaar (decimal) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "tvl-arvutatud-suurused-2.iuKinniPeetudParandus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "iu_kinniPeetudParandus"
+          }
+        ],
+        "path": "tvl-arvutatud-suurused-2.iuKinniPeetudParandus",
+        "short": "iu_kinniPeetudParandus",
+        "definition": "Wire element iu_kinniPeetudParandus (decimal) of tvlArvutatudSuurused2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      }
+    ]
+  }
+}

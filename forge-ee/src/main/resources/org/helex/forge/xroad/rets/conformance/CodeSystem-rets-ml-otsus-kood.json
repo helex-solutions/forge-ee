@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsMlOtsusKoodCs",
+  "id": "rets-ml-otsus-kood",
+  "title": "Retsepti müügiloa otsus",
+  "description": "Codes mlOtsusKoodType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-ml-otsus-kood",
+  "concept": [
+    {
+      "code": "P",
+      "display": "Müügiloa otsus positiivne"
+    },
+    {
+      "code": "N",
+      "display": "Müügiloa otsus negatiivne"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

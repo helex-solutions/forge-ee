@@ -1,0 +1,166 @@
+Forge EE (the Estonian layer of Forge)
+Copyright 2025-2026 Helex Solutions
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+It includes, or is generated from, third-party material listed below. That
+material keeps its own terms; nothing here relicenses it.
+
+-------------------------------------------------------------------------------
+HL7 FHIR(R) specification and HL7 Terminology (THO)
+-------------------------------------------------------------------------------
+
+The models and extensions in forge-ee are generated from, or written to,
+FHIR conformance resources and HL7 packages, under these terms. The
+country-neutral Forge modules they build on (helex-solutions/forge) carry
+their own NOTICE.
+
+  HL7(R) FHIR(R) specification, (c) HL7 International, made available under
+  Creative Commons "No Rights Reserved" (CC0 1.0).
+  https://hl7.org/fhir/R5/license.html
+
+  HL7 Terminology (THO), (c) 1989+ HL7 International, made available under
+  CC0 1.0. https://terminology.hl7.org/license.html
+
+Forge EE is a derivative work. It is not the HL7 FHIR specification, it does not
+redefine FHIR conformance, and it is not endorsed by HL7 International. Each
+redistributed resource keeps its own `copyright` element.
+
+-------------------------------------------------------------------------------
+HL7 Version 3 / CDA(R) Release 2 XML schemas
+-------------------------------------------------------------------------------
+
+forge-ee (formerly forge-cda) ships HL7 V3 schemas (the CDA R2 POCD_MT000040
+schema, the core datatype and vocabulary schemas, and the V3 message and query
+schemas of the 2005, 2006 NORMATIVE and 2007-09 editions). Each file keeps its original
+header, which reads in part:
+
+  Copyright (c) 2001-2007 Health Level Seven. All rights reserved.
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+  1. Redistributions of source code must retain the above copyright notice,
+     this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright notice,
+     this list of conditions and the following disclaimer in the documentation
+     and/or other materials provided with the distribution.
+  3. All advertising materials mentioning features or use of this software
+     must display the following acknowledgement:
+       This product includes software developed by Health Level Seven.
+  THIS SOFTWARE IS PROVIDED BY HEALTH LEVEL SEVEN, INC. AND CONTRIBUTORS "AS
+  IS" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.
+
+This product includes software developed by Health Level Seven.
+
+-------------------------------------------------------------------------------
+Estonian national e-health schemas and samples
+-------------------------------------------------------------------------------
+
+forge-ee also ships the Estonian national CDA extension schemas
+(urn:hl7-EE-DL-Ext:v1, the *_EE01 schemas) and the decision-support request
+schema they include (EBMeDS/ebmeds.xsd), and uses the published sample
+documents, messages and Schematron rules as test fixtures. They are copied
+verbatim from the national health IT centre's public repositories:
+
+  https://koodivaramu.eesti.ee/tehik/teabekeskus/kogumikud
+  https://koodivaramu.eesti.ee/tehik/teabekeskus/meditsiinidokumentide-kontrollid
+
+The national health IT centre keeps and publishes the classifications,
+specifications, lists and standards of the national health information system
+as a duty under its statute (Tervise infosüsteemi põhimäärus, § 4(4) point 9
+in the wording in force since 1 April 2026; point 8 before then). It confirmed
+in writing on 16 December 2026 that these data exchange formats, lists and
+their documentation are free for everyone to use without a licence. They are
+redistributed on that basis, for interoperability with the national services.
+They are not covered by the Apache License, and Forge EE claims no rights in
+them.
+
+The decision-support request schema (EBMeDS/ebmeds.xsd) is part of the same
+published collections, but it describes a third-party decision-support
+service and names no author or licence; all rights in it remain with its
+owner.
+
+Exact sources and commits are listed in forge-ee/README.md. In the
+sample documents used as test fixtures (in forge-ee, and the copy of the
+discharge summary sample in forge-ee-xsl), e-mail addresses, telephone
+numbers and practitioner register codes are replaced by fictional values;
+nothing else in them is changed.
+
+The test fixtures in forge-ee/src/test/resources/fixtures/ee-mpi are copied
+from the published examples of the Estonian national Master Patient Index
+FHIR implementation guide (package ee.fhir.mpi, canonical
+https://fhir.ee/mpi), published by the national health IT centre.
+The package manifest states the MIT licence; all rights remain with its
+owner. The personal identification codes in them are the guide's own
+example values.
+
+forge-ee-xsl (formerly forge-cda-xsl) ships the national CDA display
+stylesheets (versions 2.0-9.0), copied unchanged from the national health IT
+centre's publication at
+
+  https://pub.e-tervis.ee/standards2/Standards/{version}/XSL/
+
+According to the centre, its catalogue at https://akk.tehik.ee now holds
+these collections exactly as they were published there; later copies are
+taken from the catalogue. They fall under the centre's statement of 16 December 2026 above: free
+for everyone to use without a licence, and not covered by the Apache License.
+Sources are listed in
+forge-ee-xsl/src/main/resources/org/helex/forge/cda/xsl/README.md.
+The stylesheets embed third-party JavaScript, each under its own licence:
+
+  jQuery 1.5.2, 1.8.0, 3.2.1, 3.3.1, 3.4.1, (c) OpenJS Foundation and other
+  contributors, MIT licence. https://jquery.org/license
+  Sizzle (inside jQuery), (c) OpenJS Foundation, MIT licence.
+  he 1.2.0, (c) Mathias Bynens, MIT licence. https://mths.be/he
+  jQuery Floating Scrollbar 0.4, (c) "Cowboy" Ben Alman (embedded by the
+  publisher without its licence header; published by its author under the
+  MIT and GPL licences).
+
+forge-ig/wire/rets/rets.wsdl is the prescription centre's X-Road service
+description, copied byte for byte from the public X-Road catalogue
+
+  https://x-tee.ee/catalogue/EE/GOV/74000091/rets
+
+(provenance and checksum in forge-ig/wire/rets/provenance.txt). The service
+belongs to the health insurance fund, so the national health IT centre's
+statement above does not extend to it. It states no licence; all rights
+remain with its owner.
+
+The X-Road wire records, logical models and conformance resources in
+forge-ig and forge-ee (formerly forge-xroad-* and forge-exchange) are modelled
+on the public service descriptions (WSDL/XSD) of the Estonian registries they
+address. They are unofficial models, not artefacts of those registries, even
+where their canonical URLs sit under a registry's own domain.
+
+-------------------------------------------------------------------------------
+Third-party terminologies
+-------------------------------------------------------------------------------
+
+FHIR and CDA content refers to code systems owned by third parties. Neither
+this project nor HL7 grants any rights to them.
+
+  SNOMED CT(R), (c) SNOMED International. Use of SNOMED CT needs a licence
+  from SNOMED International or a national release centre.
+  LOINC(R), (c) Regenstrief Institute, Inc. and the LOINC Committee, available
+  at no cost under https://loinc.org/license. LOINC is a registered United
+  States trademark of Regenstrief Institute, Inc.
+  UCUM, (c) Regenstrief Institute, Inc. and the UCUM Organization.
+  https://ucum.org/trac/wiki/TermsOfUse
+  DICOM(R), (c) NEMA. ICD, (c) World Health Organization.
+
+-------------------------------------------------------------------------------
+Personal identification codes in test sources
+-------------------------------------------------------------------------------
+
+Estonian personal identification codes (isikukood) appear only in the test
+sources of forge-ee, forge-ee-xsl and forge-xroad (src/test/**). Every one of
+them is either taken from the examples the national health IT centre publishes
+(the sample CDA documents, HL7 V3 messages and queries, and the ee.fhir.mpi
+implementation guide), or generated for the test with a valid checksum. None
+identifies a real person.
+
+-------------------------------------------------------------------------------
+Trademarks
+-------------------------------------------------------------------------------
+
+HL7, FHIR, CDA and the FHIR [FLAME DESIGN] are the registered trademarks of
+Health Level Seven International and their use does not constitute endorsement
+by HL7.

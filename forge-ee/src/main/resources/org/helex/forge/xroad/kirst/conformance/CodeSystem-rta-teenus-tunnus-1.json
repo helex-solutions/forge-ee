@@ -1,0 +1,45 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaTeenusTunnus1Cs",
+  "id": "rta-teenus-tunnus-1",
+  "title": "Teenuse lisatunnus 1",
+  "description": "Codes rtaTeenusTunnus1Type restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-teenus-tunnus-1",
+  "concept": [
+    {
+      "code": "H",
+      "display": "Hambaarstile lubatud"
+    },
+    {
+      "code": "P",
+      "display": "Perearstile lubatud"
+    },
+    {
+      "code": "PH",
+      "display": "Pere- ja hambaarstile lubatud"
+    },
+    {
+      "code": "SF",
+      "display": "Teraapiafond"
+    },
+    {
+      "code": "TP",
+      "display": "Perearsti tegevusfond"
+    },
+    {
+      "code": "DRG",
+      "display": "DRG koodi DRG erand"
+    },
+    {
+      "code": "TTL",
+      "display": "TTL koodi DRG erand"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 7
+}

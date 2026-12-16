@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "ArstNimistuSeosCs",
+  "id": "arst-nimistu-seos",
+  "title": "arstNimistuSeosType (3 codes)",
+  "description": "Codes arstNimistuSeosType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/arst-nimistu-seos",
+  "concept": [
+    {
+      "code": "P",
+      "display": "perearst"
+    },
+    {
+      "code": "S",
+      "display": "asendusarst"
+    },
+    {
+      "code": "B",
+      "display": "abiarst"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

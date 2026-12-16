@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.0/XSL/immuniseerimiseTeatis.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Standard: Immuniseerimise teatis -->
+	<!-- MALL: Tehniline dokumendi tüüp (konstant) [1] -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- MALL: Standardi versiooni number. Immuniseerimise teatis, versioon nr 1 [1] -->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.283.1"/>
+	<!-- MALL: Dokumendi number [1] -->
+	<id root="DokumendiNumberOID" extension="022"/>
+	<!-- MALL: Dokumendi tüüp [1] -->
+	<code code="84" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.6" codeSystemName="Dokumendi tüüp" displayName="Immuniseerimise teatis"/>
+	<!-- MALL: Pealkiri [1] -->
+	<title>Immuniseerimise teatis</title>
+	<!-- MALL: Koostamise aeg formaadis AAAAKKPPTTMMSS [1] -->
+	<effectiveTime value="20151126130520"/>
+	<!-- MALL: Konfidentsiaalsus [1] -->
+	<!-- konfidentsiaalsuse tunnus patsiendile -->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<!-- konfidentsiaalsuse tunnus arstile -->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule-->
+		<translation code="R" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="piiratud" />
+	</confidentialityCode>
+	<!-- MALL: Keel [1] -->
+	<languageCode code="EST"/>
+	<!-- MALL: Versiooni number [1] -->
+	<versionNumber value="1"/>
+	<!-- MALL: Patsient_epikriis [1] -->
+	<recordTarget typeCode="RCT">
+		<!-- Patsient_epikriis.isiku roll dokumendis (tehniline) [1] -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- Patsient_epikriis.patsiendi kood ja OID [1] -->
+			<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga. Näites on kasutatud Eesti isikukoodi OID-i -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!-- Patsient_epikriis.tegelik elukoht [0..1] -->
+			<addr use="PHYS">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<!-- maakond -->
+				<county>Harju maakond</county>
+				<!-- vald/linn -->
+				<city>Tallinn</city>
+				<!-- streetAddressLine kasutatakse mitte-struktureeritud aadressi korral -->
+				<!-- <streetAddressLine>Eesti, Harju maakond, Tallinn, Lossi plats 1a, 15165</streetAddressLine> -->
+				<!-- tänav -->
+				<streetName>Lossi plats</streetName>
+				<!-- maja nr -->
+				<houseNumber>1a</houseNumber>
+				<!-- korter -->
+				<additionalLocator>1</additionalLocator>
+				<!-- EHAK klassifikaatori kood (näites Kesklinna linnaos) -->
+				<unitID>0298</unitID>
+				<!-- postiindeks -->
+				<postalCode>15165</postalCode>
+			</addr>
+			<!-- Patsient_epikriis.kontaktid [0..M] -->
+			<telecom value="tel:+3725000006"/>
+			<telecom value="mailto:mailto:patsient.test@example.org"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- Patsient_epikriis.ees- ja perekonnanimi [1] -->
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+				</name>
+				<!-- Patsient_epikriis.sugu [1] -->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- Patsient_epikriis.sünniaeg [0..1] -->
+				<birthTime value="20040521"/>
+				<!-- MALL: Muud osalised [0..M] -->
+				<guardian classCode="GUARD">
+					<!-- muu osaleja kood ja OID [1] -->
+					<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga. Näites on kasutatud Eesti isikukoodi OID-i -->
+					<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="37105210216"/>
+					<!-- osaluse tüüp [1] -->
+					<code code="FATHER" codeSystem="1.3.6.1.4.1.28284.6.2.2.7.1" codeSystemName="Osaluse tüüp" displayName="Isa"/>
+					<!-- muu osaleja ees- ja perekonnanimi [1] -->
+					<guardianPerson>
+						<name>
+							<given>Ando</given>
+							<family>Taam</family>
+						</name>
+					</guardianPerson>
+				</guardian>
+				<!-- Patsient_epikriis.sünnikoht [0..1] -->
+				<birthplace classCode="BIRTHPL">
+					<place>
+						<addr use="PHYS">
+							<!-- riigi kood -->
+							<country>EST</country>
+							<!-- maakond -->
+							<county>Valga maakond</county>
+							<!-- vald/linn -->
+							<city>Valga</city>
+							<!-- EHAK kood -->
+							<unitID>0854</unitID>
+						</addr>
+					</place>
+				</birthplace>
+				<!-- MALL: Patsiendi töökoht [0..1] -->
+				<ext:patientPerson ext:HL7-ClassName="PSN" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:asEmployment>
+						<!-- MALL: Patsiendi amet [0..1] -->
+						<!-- ameti kood ja nimetus -->
+						<ext:jobCode code="9612" codeSystem="1.3.6.1.4.1.28284.6.2.3.1.2" codeSystemName="Amet" displayName="Prügisorteerijad"/>
+						<ext:employerOrganization classCode="ORG" determinerCode="INSTANCE">
+							<!-- "Patsiendi töökoht".töökoha registrikood [1] (kui ei ole teada, edastatakse tühi element) -->
+							<ext:id nullFlavor="NI"/>
+							<!-- "Patsiendi töökoht".töökoha nimetus [0..1] -->
+							<ext:name>OÜ Prügisortija</ext:name>
+						</ext:employerOrganization>
+					</ext:asEmployment>
+					<!-- MALL: Patsiendi õppeasutus [0..1] -->
+<!-- Õppeasutus on toodud kommentaaride märkide vahel. -->					
+<!--					<ext:asStudent classCode="STD"> -->
+<!--						<ext:schoolOrganization classCode="ORG" determinerCode="INSTANCE"> -->
+    							<!-- õppeasutuse registrikood [1] --> 
+<!--							<ext:id root="1.3.6.1.4.1.28284.6.2.4.1" extension="75018897"/> -->
+    							<!-- õppeasutuse nimetus [1] --> 
+<!--							<ext:name>Tallinna Saksa Gümnaasium</ext:name> -->
+    							<!-- õppeasutuse aadress [0..1] --> 
+<!--							<ext:addr> --> 
+<!--							<ext:country>EST</ext:country> -->
+<!--								<ext:county>Harju</ext:county> -->
+<!--								<ext:city>Tallinn</ext:city> -->
+<!--								<ext:streetName>Sütiste tee</ext:streetName> -->
+<!--								<ext:houseNumber>20</ext:houseNumber> -->
+<!--								<ext:unitID>0482</ext:unitID> -->
+<!--								<ext:postalCode>13411</ext:postalCode> -->
+<!--							</ext:addr> -->
+<!--						</ext:schoolOrganization> -->
+<!--					</ext:asStudent> --> 
+				</ext:patientPerson>
+				<!-- Mall: Patsiendi perearst [0..1] -->
+				<ext:asPatientOfOtherProvider ext:HL7-ClassName="PAT" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:providerOrganization>
+						<!-- praksise registrikood [1]. Kui ei ole teada, siis edastatakse tühi element sisuga nullFlavor="NI" -->
+						<ext:id root="1.3.6.1.4.1.28284.4" extension="11387746"/>
+						<!-- praksise nimi [1] -->
+						<ext:name>Perearst Ülle Jõema OÜ</ext:name>
+						<ext:contactParty classCode="CON">
+							<!-- perearsti tervishoiutöötaja kood [1]-->
+							<ext:id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90007"/>
+							<!-- praksise tegevuskoha aadress [1..M] -->
+							<!-- Ravi tn 18, Tallinn, 10138, Harju maakond, Eesti -->
+							<ext:addr use="PHYS">
+								<!-- riigi kood -->
+								<ext:country>EST</ext:country>
+								<!-- maakond -->
+								<ext:county>Harju maakond</ext:county>
+								<!-- omavalitsus (vald või omavalitsuslik linn) -->
+								<ext:city>Tallinn</ext:city>
+								<!-- tänav -->
+								<ext:streetName>Ravi tn</ext:streetName>
+								<!-- maja nr -->
+								<ext:houseNumber>18</ext:houseNumber>
+								<!-- ADR-ID -->
+								<ext:unitID>2267822</ext:unitID>
+								<!-- "EHAK" või "ADR-ID" -->
+								<ext:unitType>ADR-ID</ext:unitType>
+								<!-- Postiindeks -->
+								<ext:postalCode>10138</ext:postalCode>
+							</ext:addr>
+							<!-- praksise kontaktandmed [0..M] -->
+							<ext:telecom value="tel:+3725000007"/>
+							<ext:telecom value="mailto:vaktsineerija.test@example.com"/>
+							<!-- perearsti ees-ja perekonnanimi [1] -->
+							<ext:contactPerson>
+								<ext:name>
+									<ext:given>Ülle</ext:given>
+									<ext:family>Jõema</ext:family>
+								</ext:name>
+							</ext:contactPerson>
+						</ext:contactParty>
+					</ext:providerOrganization>
+				</ext:asPatientOfOtherProvider>
+				<!-- Patsiendi perearst lõpp -->
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- PATSIENDI ANDMED LÕPP -->
+	<!-- MALL: Tervishoiutöötaja_autor [1] -->
+	<author typeCode="AUT">
+		<!-- Tervishoiutöötaja_autor."seotud objekti loomise kuupäev ja kellaaeg" formaadis AAAAKKPPTTMMSS [1] -->
+		<time value="20151126130520"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- Tervishoiutöötaja_autor."tervishoiutöötaja kood" [1] -->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90007"/>
+			<!-- MALL: Eriala [1] -->
+			<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!-- Eriala."eriala kood ja nimetus" -->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.3" extension="E300" assigningAuthorityName="peremeditsiin"/>
+			</ext:asLicencedEntity>
+			<!-- Tervishoiutöötaja_autor.tervishoiutöötaja tüüp (tehniline kood) [1] -->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!-- Tervishoiutöötaja_autor.kontaktandmed [0..M] -->
+			<telecom value="tel:+3725000007"/>
+			<!-- Tervishoiutöötaja_autor."ees- ja perekonnanimi" [1] -->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Ülle</given>
+					<family>Jõema</family>
+				</name>
+			</assignedPerson>
+			<!-- MALL: Tervishoiuasutus_autor [1] -->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!-- asutuse kood  [1] (näites on asutuse kood) -->
+				<!-- litsentsi kood [0..1] "id root="1.3.6.1.4.1.28284.1" extension="L-3024" (litsentsi kood tuleb eraldi reale) -->
+				<id root="1.3.6.1.4.1.28284.4" extension="11387746"/>
+				<!-- asutuse nimi [1] -->
+				<name>Perearst Ülle Jõema OÜ</name>
+				<!-- kontaktandmed [0..M] -->
+				<telecom value="tel:+3725000007"/>
+				<telecom value="mailto:vaktsineerija.test@example.com"/>
+				<!-- asutuse aadress või konkreetse korpuse (praksise) tegevuskoha aadress [1] -->
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harju maakond</county>
+					<city>Tallinn</city>
+					<streetName>Ravi tn</streetName>
+					<houseNumber>18</houseNumber>
+					<postalCode>10138</postalCode>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- DOKUMENDI KOOSTAJA ANDMED LÕPP-->
+	<!-- MALL: Vastutaja [1] -->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse registrikood (FIE isikukood) või isiku kood [1] -->
+				<id root="1.3.6.1.4.1.28284.4" extension="11387746"/>
+				<!-- vastutaja asutuse nimetus [1] -->
+				<name>Perearst Ülle Jõema OÜ</name>
+				<!-- kontaktandmed [1..M] -->
+				<telecom value="tel:+3725000007"/>
+				<!-- vastutaja aadress [0..1] -->
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harju maakond</county>
+					<city>Tallinn</city>
+					<streetName>Ravi tn</streetName>
+					<houseNumber>18</houseNumber>
+					<postalCode>10138</postalCode>
+				</addr>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- VASTUTAJA ANDMED LÕPP-->
+	<!-- MALL: Kontaktisik [0...*] -->
+	<participant typeCode="NOT">
+		<associatedEntity classCode="PRS">
+			<!-- kontaktisiku isikukood [0..1] -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="39107077773"/>
+			<!-- kontaktisiku liik [1] -->
+			<code code="11" codeSystem="1.3.6.1.4.1.28284.6.2.3.5.2" codeSystemName="Patsiendi kontaktisikud" displayName="muu sugulane"/>
+			<!-- kontakt [1..M] -->
+			<telecom value="tel:+37250000004"/>
+			<!-- kontaktisiku ees- ja perekonnanimi [1] -->
+			<associatedPerson>
+				<name>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+					<!-- eesnimi -->
+					<given>Janec</given>
+				</name>
+			</associatedPerson>
+		</associatedEntity>
+	</participant>
+	<!-- KONTAKTISIKU LÕPP-->
+	<!-- SISUOSA ALGUS -->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!-- MALL: Anamnees [0..1] -->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] (konstant) -->
+					<code code="ANAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Anamnees"/>
+					<!-- sektsiooni pealkiri [1] (konstant) -->
+					<title>
+						Anamnees
+					</title>
+					<!-- anamnees [1] - tekstiline kirjeldus algus -->
+					<text>
+						<!-- struktureerimata kirjeldus: anamnees ja kaebused
+						<paragraph ID="ANAMSUM">
+							<content> anamneesi kirjeldus </content>
+						</paragraph> -->
+						<!-- struktureeritud -->
+						<list ID="ANMALIST">
+							<!--anamnees-->
+							<item ID="ANA">
+								<caption>Anamnees</caption>
+								<content>Anamneesi tekst</content>
+							</item>
+							<!-- kaebused -->
+							<item ID="PROB">
+								<caption>Kaebused</caption>
+								<content>Kabuste kirjeldus</content>
+							</item>
+							<!-- sotsiaalsed olud -->
+							<item ID="SOC">
+								<caption>Sotsiaalsed olud</caption>
+								<content>Sotsiaalsete olude kirjeldus</content>
+							</item>
+							<!-- terviseriskid -->
+							<item ID="RISK">
+								<caption>Terviseriskid</caption>
+								<content>Terviseriskide kirjeldus</content>
+							</item>
+						</list>
+					</text>
+					<!-- tekstiline kirjeldus lõpp-->
+				</section>
+			</component>
+			<!-- MALL: Tuberkuliin/Mantoux testi sektsioon [0..1] -->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] (konstant) -->
+					<code code="MANTOUX" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Tuberkuliin/Mantoux test"/>
+					<!-- sektsiooni pealkiri [1] (konstant) -->
+					<title>Tuberkuliin/Mantoux test</title>
+					<!-- sektsiooni sisu inimloetavalt [1] -->
+					<text>
+						<paragraph>
+							<content>
+	Testi sisu inimloetavalt. Kirja tuleb panna testi nimi, aeg, tulemus.
+							</content>
+						</paragraph>
+					</text>
+					<!-- MALL: Tuberkuliin/Mantoux test [1..*] -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- testi kood [1] -->
+							<code code="268376005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Mantoux: positiivne"/>							
+							<!-- <code code="268375009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Mantoux: negatiivne"/> -->
+							<!-- staatus [1] -->
+							<statusCode code="completed"/>
+							<!-- testi kuupäev formaadis AAAAKKPPTTMMSS [1] -->
+							<effectiveTime value="20151126121135"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!-- MALL: Märkused [0..1] -->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood [1] (konstant) -->
+					<code code="REM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Märkused"/>
+					<!-- sektsiooni pealkiri [1] (konstant) -->
+					<title>Märkused</title>
+					<!-- märkused (vabatekstiväli) [0..1] -->
+					<text>
+						<paragraph ID="REM">
+							<content>Märkused vabas vormis.</content>
+						</paragraph>
+					</text>
+				</section>
+			</component>
+			<!-- MALL: Immuniseerimise sektsioon [1] -->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) "IMM" (konstant) -->
+					<code code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.6" codeSystemName="Sektsiooni kodeering" displayName="Immuniseerimine"/>
+					<!-- sektsiooni pealkiri (konstantn) -->
+					<title>Immuniseerimine</title>
+					<!-- sektsiooni sisu inimloetaval kujul -->
+					<text>
+						<paragraph>
+							<content>
+Immuniseerimine  26.11.2015
+Immuunpreparaadi nimetus: BCG VACCINE SSI
+Mille vastu: Tuberkuloos 
+ATC kood ja nimetus: J07AN01 - tuberkuloosi tekitaja, elus, nõrgestatud 
+Partii: ABS32413 
+Manustatud annus: 0.75 ml
+Annuse kordsus: 1 
+Immuniseerija: Laine Mere (D90007) 
+Eriala: E300 - peremeditsiin  
+Järgmine immuniseerimine: 20.05.2025
+
+Kõrvalnähud  26.11.2015
+M17.1 - Muud esmased gonartroosid
+Diagnoosija: Tatjana Katjuk (D90004)
+Eriala: E160 - infektsioonhaigused 
+							</content>
+						</paragraph>
+					</text>
+					<!-- Mall: Immuniseerimine [1..*] -->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- protseduuri tüüp (tehniline) [1] -->
+							<code code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.10.1" codeSystemName="Protseduuri tüüp" displayName="Immuniseerimine"/>
+							<!-- staatus = "completed" [1] -->
+							<statusCode code="completed"/>
+							<!-- immuniseerimise kuupäev formaadis AAAAKKPP  [1] -->
+							<effectiveTime value="20151126"/>
+							<!-- mille vastu immuniseeriti [1..M] (mitmevalentse vaktsiini korral on kohustuslik märkida kõikide haiguste ja haigustekitajate nimetused, mille vastu immuniseeriti) -->
+							<methodCode code="110" codeSystem="1.3.6.1.4.1.28284.6.2.1.278.1" codeSystemName="Vaktsiinvälditavad haigused ja haigustekitajad" displayName="Tuberkuloos"/>
+							<!--===== immuniseerimise andmete loogilise järjekorra katkestus XSD atribuutide järjekorrast tuleneval põhjusel =======-->
+							<!-- Mall: Immuniseerija [1] (isiku ja asutuse andmed, kes immuniseerimise vahetult teostas) -->
+							<performer typeCode="PRF">
+								<!-- tervishoiutöötaja roll (tehniline) [1] -->
+								<modeCode code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="immuniseerija"/>
+								<assignedEntity>
+									<!-- tervishoiutöötaja kood [1] -->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+									<!-- tervishoiutöötaja tüüp (tehniline) [1] -->
+									<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+									<!--  NB! CDA skeemi laiendus!!! -->
+								    <!--  diagnoosija eriala kood ja nimetus -->
+								    <ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.3" extension="E300" assigningAuthorityName="peremeditsiin"/>
+									</ext:asLicencedEntity>
+									<!-- tervishoiutöötaja ees- ja perekonnanimi [1] -->
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<!-- eesnimi-->
+											<given>Laine</given>
+											<!-- perekonnanimi-->
+											<family>Mere</family>
+										</name>
+									</assignedPerson>
+									<!-- tervishoiuasutuse andmed [1] -->
+									<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+										<!-- tervishoiuasutuse registrikood [1] -->
+										<id root="1.3.6.1.4.1.28284.4" extension="90005937"/>
+										<!-- tervishoiuasutuse nimi [1] -->
+										<name>Pelgulinna Sünnitusmaja</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!-- Immuniseerimise sisuandmed jätkuvad -->
+							<!-- vaktsiin ja annus algus -->
+							<entryRelationship typeCode="REFR">
+								<!-- manustatud annuse kordsus  [1] (näitab mitmes immuniseerimine antud immuniseerimise sarjas. Võimalik vaid täisarvulised väärtused) -->
+								<sequenceNumber value="1"/>
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- manustatud annus (unit="ml" on konstantne, st. alati on ühik "ml") [1] -->
+									<doseQuantity value="0.75" unit="ml"/>
+									<!-- vaktsiini iseloomustavad andmed  [1] -->
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<!-- ATC kood ja nimetus [1] (code lahtrisse läheb ATC kood ja displayName lahtrisse läheb toimeaine või toimeained) -->
+												<code code="J07AN01" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC kood" displayName="tuberkuloosi tekitaja, elus, nõrgestatud"/>
+												<!-- immuunpreparaadi nimetus [1] (immuniseerimiseks kasutatud immuunpreparaadi Ravimiameti Koodikeskuse nimetus) -->
+												<name>BCG VACCINE SSI</name>
+												<!-- partii number [1] -->
+												<lotNumberText>ABS32413</lotNumberText>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+								</substanceAdministration>
+							</entryRelationship>
+							<!-- järgmise immuniseerimise korra andmed [1] -->
+							<entryRelationship typeCode="REFR">
+								<procedure classCode="PROC" moodCode="INT">
+								    <!-- protseduuri tüüp (tehniline) [1] (konstantsed väärtused järgmise immuniseerimise aja ütlemiseks) -->
+								    <code code="171279008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Järgmise immuniseerimise kuupäev"/> 
+									<!-- järgmise immuniseerimise kuupäev formaadis AAAAKKPP, täitmine kohustuslik, kui pole märgitud immuniseerimine lõpetatuks. -->
+									<effectiveTime value="20250520"/>
+								</procedure>
+							</entryRelationship>
+							<!-- MALL: Kõrvalnähud [0..*] -->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- observation liik (tehniline) [1] (konstant) -->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus (tehniline) [1] -->
+									<statusCode code="completed"/>
+									<!-- kõrvalnähtude ilmnemise kuupäev formaadis AAAAKKPP [1] -->
+									<effectiveTime value="20151126"/>
+									<!-- diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1..*] -->
+									<value code="M17.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Muud esmased gonartroosid" xsi:type="CD"/>
+									<!-- diagnoosi liik (kõrvalnähud) -->
+									<interpretationCode code="IMMEFF" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Immuniseerimise kõrvalnäht"/>
+									<!-- MALL: Diagnoosija (kõrvalnähtude diagnoosija) [1] -->
+									<performer typeCode="PRF">
+										<!-- tervishoiutöötaja roll (tehniline) [1] -->
+										<modeCode code="EFF" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="kõrvalnähtude diagnoosija"/>
+										<assignedEntity>
+											<!-- tervishoiutöötaja kood [1] (diagnoosija registreerimiskood) -->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+											<!-- tervishoiutöötaja tüüp (tehniline) [1] -->
+											<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+											<!--  NB! CDA skeemi laiendus!!! -->
+											<!--  MALL: Eriala [1] -->
+											<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+												<!-- eriala kood ja nimetus [1] -->
+												<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.3" extension="E300" assigningAuthorityName="peremeditsiin"/>
+											</ext:asLicencedEntity>
+											<!-- isiku ees-ja perekonnanimi [1] -->
+											<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+												<name>
+													<given>Tatjana</given>
+													<family>Katjuk</family>
+												</name>
+											</assignedPerson>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>

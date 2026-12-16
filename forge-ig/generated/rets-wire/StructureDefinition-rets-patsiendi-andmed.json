@@ -1,0 +1,187 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-patsiendi-andmed",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-andmed",
+  "version": "0.1.0",
+  "name": "RetsPatsiendiAndmed",
+  "title": "RetsPatsiendiAndmed (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type patsiendiAndmedType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-patsiendi-andmed",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-patsiendi-andmed",
+        "path": "rets-patsiendi-andmed",
+        "short": "RetsPatsiendiAndmed (X-Road wire type)",
+        "definition": "Wire shape of the schema type patsiendiAndmedType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-patsiendi-andmed.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "rets-patsiendi-andmed.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (eesnimiType) of patsiendiAndmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 40
+      },
+      {
+        "id": "rets-patsiendi-andmed.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "rets-patsiendi-andmed.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (perenimiType) of patsiendiAndmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 40
+      },
+      {
+        "id": "rets-patsiendi-andmed.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-patsiendi-andmed.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (isikukoodType) of patsiendiAndmedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-patsiendi-andmed.riik",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 3
+          }
+        ],
+        "path": "rets-patsiendi-andmed.riik",
+        "short": "riik",
+        "definition": "Wire element riik (riikType) of patsiendiAndmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "meaningWhenMissing": "Absent means EST (the schema default).",
+        "maxLength": 3
+      },
+      {
+        "id": "rets-patsiendi-andmed.sugu",
+        "path": "rets-patsiendi-andmed.sugu",
+        "short": "sugu",
+        "definition": "Wire element sugu (suguType) of patsiendiAndmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-sugu"
+        }
+      },
+      {
+        "id": "rets-patsiendi-andmed.synniaeg",
+        "path": "rets-patsiendi-andmed.synniaeg",
+        "short": "synniaeg",
+        "definition": "Wire element synniaeg (date) of patsiendiAndmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-patsiendi-andmed.esitatudELDokument",
+        "path": "rets-patsiendi-andmed.esitatudELDokument",
+        "short": "esitatudELDokument",
+        "definition": "Wire element esitatudELDokument (esitatudELDokumentType) of patsiendiAndmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-esitatud-el-dokument"
+          }
+        ]
+      },
+      {
+        "id": "rets-patsiendi-andmed.volitus",
+        "path": "rets-patsiendi-andmed.volitus",
+        "short": "volitus",
+        "definition": "Wire element volitus (volitusLiikType) of patsiendiAndmedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "meaningWhenMissing": "Absent means public (the schema default).",
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-volitus-liik"
+        }
+      }
+    ]
+  }
+}

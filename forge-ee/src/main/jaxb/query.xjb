@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  xjc bindings for the HL7 V3 2007-09 document QUERY messages of the national health information system
+  (digilugu/hl7): RCMR_IN000029UV01 (document list query), RCMR_IN000030UV01 (its answer), RCMR_IN000031UV01
+  (one document / the immunisation passport) and RCMR_IN000032UV01 (its answer), each with the national
+  extension (HL7-ORG-V3-2007-09-EE-DL-Ext-V1). The same two namespaces as the document and the 2006 messages,
+  but another release of the datatypes, so a run, packages and a JAXB context (CdaQueries) of their own:
+    urn:hl7-org:v3        -> org.helex.forge.cda.query
+    urn:hl7-EE-DL-Ext:v1  -> org.helex.forge.cda.query.ext
+  Applied to the staged copy in build/xjc/input.
+-->
+<jaxb:bindings version="3.0"
+               xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb"
+               xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <!-- As for the document: without it the text of ED / ST is bound to nothing (see cda.xjb). -->
+  <jaxb:globalBindings generateMixedExtensions="true"/>
+  <jaxb:bindings schemaLocation="schema/HL7-ORG-V3-2007-09/processable/multicacheschemas/RCMR_IN000031UV01.xsd" node="/xs:schema">
+    <jaxb:schemaBindings>
+      <jaxb:package name="org.helex.forge.cda.query"/>
+    </jaxb:schemaBindings>
+  </jaxb:bindings>
+  <!-- Each extension type carries a fixed realmCode="EE" ATTRIBUTE next to the realmCode ELEMENT it inherits from
+       the infrastructure root; the two cannot share a Java property name (as in cda.xjb). -->
+  <jaxb:bindings schemaLocation="schema/HL7-ORG-V3-2007-09-EE-DL-Ext-V1/processable/multicacheschemas/RCMR_IN000029UV01_Extension.xsd" node="/xs:schema">
+    <jaxb:bindings node="//xs:attribute[@name='realmCode']" multiple="true">
+      <jaxb:property name="realmCodeAttribute"/>
+    </jaxb:bindings>
+  </jaxb:bindings>
+  <jaxb:bindings schemaLocation="schema/HL7-ORG-V3-2007-09-EE-DL-Ext-V1/processable/multicacheschemas/RCMR_IN000030UV01_Extension.xsd" node="/xs:schema">
+    <jaxb:bindings node="//xs:attribute[@name='realmCode']" multiple="true">
+      <jaxb:property name="realmCodeAttribute"/>
+    </jaxb:bindings>
+  </jaxb:bindings>
+  <jaxb:bindings schemaLocation="schema/HL7-ORG-V3-2007-09-EE-DL-Ext-V1/processable/multicacheschemas/RCMR_IN000031UV01_Extension.xsd" node="/xs:schema">
+    <jaxb:schemaBindings>
+      <jaxb:package name="org.helex.forge.cda.query.ext"/>
+    </jaxb:schemaBindings>
+    <jaxb:bindings node="//xs:attribute[@name='realmCode']" multiple="true">
+      <jaxb:property name="realmCodeAttribute"/>
+    </jaxb:bindings>
+  </jaxb:bindings>
+  <jaxb:bindings schemaLocation="schema/HL7-ORG-V3-2007-09-EE-DL-Ext-V1/processable/multicacheschemas/RCMR_IN000032UV01_Extension.xsd" node="/xs:schema">
+    <jaxb:bindings node="//xs:attribute[@name='realmCode']" multiple="true">
+      <jaxb:property name="realmCodeAttribute"/>
+    </jaxb:bindings>
+  </jaxb:bindings>
+  <jaxb:bindings schemaLocation="schema/HL7-ORG-V3-2007-09-EE-DL-Ext-V1/processable/multicacheschemas/RCMR_MT000001UV_Extension.xsd" node="/xs:schema">
+    <jaxb:bindings node="//xs:attribute[@name='realmCode']" multiple="true">
+      <jaxb:property name="realmCodeAttribute"/>
+    </jaxb:bindings>
+  </jaxb:bindings>
+  <jaxb:bindings schemaLocation="schema/HL7-ORG-V3-2007-09-EE-DL-Ext-V1/processable/multicacheschemas/RCMR_MT000003UV_Extension.xsd" node="/xs:schema">
+    <jaxb:bindings node="//xs:attribute[@name='realmCode']" multiple="true">
+      <jaxb:property name="realmCodeAttribute"/>
+    </jaxb:bindings>
+  </jaxb:bindings>
+</jaxb:bindings>

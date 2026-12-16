@@ -1,0 +1,140 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsepti-soodustused",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-soodustused",
+  "version": "0.1.0",
+  "name": "RetsRetseptiSoodustused",
+  "title": "RetsRetseptiSoodustused (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type retseptiSoodustusedType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-soodustused",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsepti-soodustused",
+        "path": "rets-retsepti-soodustused",
+        "short": "RetsRetseptiSoodustused (X-Road wire type)",
+        "definition": "Wire shape of the schema type retseptiSoodustusedType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-retsepti-soodustused.soodPohi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "sood_pohi"
+          }
+        ],
+        "path": "rets-retsepti-soodustused.soodPohi",
+        "short": "sood_pohi",
+        "definition": "Wire element sood_pohi (decimal) of retseptiSoodustusedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-soodustused.soodTrh",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "sood_trh"
+          }
+        ],
+        "path": "rets-retsepti-soodustused.soodTrh",
+        "short": "sood_trh",
+        "definition": "Wire element sood_trh (decimal) of retseptiSoodustusedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-soodustused.soodTrhJaak",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "sood_trh_jaak"
+          }
+        ],
+        "path": "rets-retsepti-soodustused.soodTrhJaak",
+        "short": "sood_trh_jaak",
+        "definition": "Wire element sood_trh_jaak (decimal) of retseptiSoodustusedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-soodustused.soodKokku",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "sood_kokku"
+          }
+        ],
+        "path": "rets-retsepti-soodustused.soodKokku",
+        "short": "sood_kokku",
+        "definition": "Wire element sood_kokku (decimal) of retseptiSoodustusedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-soodustused.soodValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "sood_valuuta"
+          }
+        ],
+        "path": "rets-retsepti-soodustused.soodValuuta",
+        "short": "sood_valuuta",
+        "definition": "Wire element sood_valuuta (valuutaType) of retseptiSoodustusedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-valuuta"
+        }
+      }
+    ]
+  }
+}

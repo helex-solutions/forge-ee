@@ -1,0 +1,71 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-tyhistus-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "rta_tyhistus"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus-request",
+  "version": "0.1.0",
+  "name": "RtaTyhistusRequest",
+  "title": "RtaTyhistusRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Cancel one or more submitted treatment invoices.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-tyhistus-request",
+        "path": "rta-tyhistus-request",
+        "short": "RtaTyhistusRequest (X-Road wire message)",
+        "definition": "Cancel one or more submitted treatment invoices."
+      },
+      {
+        "id": "rta-tyhistus-request.request",
+        "path": "rta-tyhistus-request.request",
+        "short": "The invoices to cancel",
+        "definition": "The invoices to cancel.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-tyhistus-request.request.raviarveTyhistused",
+        "path": "rta-tyhistus-request.request.raviarveTyhistused",
+        "short": "The list of cancellations",
+        "definition": "The list of cancellations.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistused"
+          }
+        ]
+      }
+    ]
+  }
+}

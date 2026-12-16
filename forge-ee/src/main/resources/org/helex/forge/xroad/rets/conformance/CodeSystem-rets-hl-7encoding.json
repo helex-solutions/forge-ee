@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsHl7EncodingCs",
+  "id": "rets-hl-7encoding",
+  "title": "hl7encodingType (2 codes)",
+  "description": "Codes hl7encodingType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-hl-7encoding",
+  "concept": [
+    {
+      "code": "CDATA",
+      "display": "CDATA koderimine"
+    },
+    {
+      "code": "XML",
+      "display": "XML kodeerimine"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

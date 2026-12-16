@@ -1,0 +1,83 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-tavaretsept-andmed",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tavaretsept-andmed",
+  "version": "0.1.0",
+  "name": "RetsTavaretseptAndmed",
+  "title": "RetsTavaretseptAndmed (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tavaretseptAndmedType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tavaretsept-andmed",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-tavaretsept-andmed",
+        "path": "rets-tavaretsept-andmed",
+        "short": "RetsTavaretseptAndmed (X-Road wire type)",
+        "definition": "Wire shape of the schema type tavaretseptAndmedType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-tavaretsept-andmed.kehtivuseAeg",
+        "path": "rets-tavaretsept-andmed.kehtivuseAeg",
+        "short": "kehtivuseAeg",
+        "definition": "Wire element kehtivuseAeg (retseptiKehtivusType) of tavaretseptAndmedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-tavaretsept-andmed.kordsus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+            "valueCanonical": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-retsepti-kordsus"
+          }
+        ],
+        "path": "rets-tavaretsept-andmed.kordsus",
+        "short": "kordsus",
+        "definition": "Wire element kordsus (retseptiKordsusType) of tavaretseptAndmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "meaningWhenMissing": "Absent means 1 (the schema default).",
+        "constraint": [
+          {
+            "key": "rets-retsepti-kordsus-codes",
+            "severity": "error",
+            "human": "Must be one of the schema's codes: 1, 2, 3, 6",
+            "expression": "$this in (1 | 2 | 3 | 6)",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tavaretsept-andmed"
+          }
+        ]
+      }
+    ]
+  }
+}

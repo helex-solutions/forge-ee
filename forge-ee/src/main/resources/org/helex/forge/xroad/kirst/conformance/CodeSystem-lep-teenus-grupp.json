@@ -1,0 +1,57 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "LepTeenusGruppCs",
+  "id": "lep-teenus-grupp",
+  "title": "Lepingu rahalise lisa teenuste grupp",
+  "description": "Codes lepTeenusGruppType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/lep-teenus-grupp",
+  "concept": [
+    {
+      "code": "Z",
+      "display": "Haiguste ennetamine (va koolitervishoid)"
+    },
+    {
+      "code": "L",
+      "display": "Hooldus"
+    },
+    {
+      "code": "A",
+      "display": "Ambulatoorne"
+    },
+    {
+      "code": "S",
+      "display": "Statsionaarne"
+    },
+    {
+      "code": "E",
+      "display": "Päevaravi"
+    },
+    {
+      "code": "H",
+      "display": "Hambaravi"
+    },
+    {
+      "code": "O",
+      "display": "Operatsioonid"
+    },
+    {
+      "code": "P",
+      "display": "Perearstid"
+    },
+    {
+      "code": "R",
+      "display": "Erijuhud"
+    },
+    {
+      "code": "G",
+      "display": "Koolitervishoid"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 10
+}

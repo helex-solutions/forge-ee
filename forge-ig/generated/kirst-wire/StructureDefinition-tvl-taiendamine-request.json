@@ -1,0 +1,175 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-taiendamine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tvl_taiendamine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-taiendamine-request",
+  "version": "0.1.0",
+  "name": "TvlTaiendamineRequest",
+  "title": "TvlTaiendamineRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the tvl_taiendamine message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-taiendamine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-taiendamine-request",
+        "path": "tvl-taiendamine-request",
+        "short": "TvlTaiendamineRequest (X-Road wire message)",
+        "definition": "Wire shape of the tvl_taiendamine message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-taiendamine-request.request",
+        "path": "tvl-taiendamine-request.request",
+        "short": "request",
+        "definition": "Wire element request (tvl_taiendamineRequestType) of tvl_taiendamine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-request.request.wireId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "id"
+          }
+        ],
+        "path": "tvl-taiendamine-request.request.wireId",
+        "short": "id",
+        "definition": "Wire element id (string) of tvl_taiendamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-request.request.tvlNumber",
+        "path": "tvl-taiendamine-request.request.tvlNumber",
+        "short": "tvlNumber",
+        "definition": "Wire element tvlNumber (string) of tvl_taiendamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-request.request.tvlTAndjalt",
+        "path": "tvl-taiendamine-request.request.tvlTAndjalt",
+        "short": "tvlTAndjalt",
+        "definition": "Wire element tvlTAndjalt (tvlTooandjaltType) of tvl_taiendamineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-tooandjalt"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-request.request.tooandjaKontaktid",
+        "path": "tvl-taiendamine-request.request.tooandjaKontaktid",
+        "short": "tooandjaKontaktid",
+        "definition": "Wire element tooandjaKontaktid (untyped) of tvl_taiendamineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-request.request.tooandjaKontaktid.nimi",
+        "path": "tvl-taiendamine-request.request.tooandjaKontaktid.nimi",
+        "short": "nimi",
+        "definition": "Wire element nimi (string) of tvl_taiendamineRequestType.tooandjaKontaktid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-request.request.tooandjaKontaktid.telefon",
+        "path": "tvl-taiendamine-request.request.tooandjaKontaktid.telefon",
+        "short": "telefon",
+        "definition": "Wire element telefon (telefonType) of tvl_taiendamineRequestType.tooandjaKontaktid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-taiendamine-request"
+          }
+        ]
+      },
+      {
+        "id": "tvl-taiendamine-request.request.tooandjaKontaktid.email",
+        "path": "tvl-taiendamine-request.request.tooandjaKontaktid.email",
+        "short": "email",
+        "definition": "Wire element email (emailType) of tvl_taiendamineRequestType.tooandjaKontaktid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 64,
+        "constraint": [
+          {
+            "key": "email-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [\\w\\d\\-_\\.]+@[\\w\\d\\-_\\.]{2,}\\.\\w{2,4}",
+            "expression": "$this.matches('^[\\\\w\\\\d\\\\-_\\\\.]+@[\\\\w\\\\d\\\\-_\\\\.]{2,}\\\\.\\\\w{2,4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-taiendamine-request"
+          }
+        ]
+      }
+    ]
+  }
+}

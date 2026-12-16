@@ -1,0 +1,150 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "leping-ettepanek-otsus-rida",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-otsus-rida",
+  "version": "0.1.0",
+  "name": "LepingEttepanekOtsusRida",
+  "title": "LepingEttepanekOtsusRida (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type lepingEttepanekOtsusRidaType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-ettepanek-otsus-rida",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "leping-ettepanek-otsus-rida",
+        "path": "leping-ettepanek-otsus-rida",
+        "short": "LepingEttepanekOtsusRida (X-Road wire type)",
+        "definition": "Wire shape of the schema type lepingEttepanekOtsusRidaType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "leping-ettepanek-otsus-rida.otsus",
+        "path": "leping-ettepanek-otsus-rida.otsus",
+        "short": "otsus",
+        "definition": "Wire element otsus (lepingEttepanekOtsusType) of lepingEttepanekOtsusRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-ettepanek-otsus"
+        }
+      },
+      {
+        "id": "leping-ettepanek-otsus-rida.kommentaar",
+        "path": "leping-ettepanek-otsus-rida.kommentaar",
+        "short": "kommentaar",
+        "definition": "Wire element kommentaar (untyped) of lepingEttepanekOtsusRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 1000
+      },
+      {
+        "id": "leping-ettepanek-otsus-rida.rjArv",
+        "path": "leping-ettepanek-otsus-rida.rjArv",
+        "short": "rjArv",
+        "definition": "Wire element rjArv (integer) of lepingEttepanekOtsusRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-otsus-rida.summa",
+        "path": "leping-ettepanek-otsus-rida.summa",
+        "short": "summa",
+        "definition": "Wire element summa (decimal) of lepingEttepanekOtsusRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-otsus-rida.rjkm",
+        "path": "leping-ettepanek-otsus-rida.rjkm",
+        "short": "rjkm",
+        "definition": "Wire element rjkm (decimal) of lepingEttepanekOtsusRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-otsus-rida.rjProtsent1Pa",
+        "path": "leping-ettepanek-otsus-rida.rjProtsent1Pa",
+        "short": "rjProtsent1Pa",
+        "definition": "Wire element rjProtsent1Pa (decimal) of lepingEttepanekOtsusRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-otsus-rida.sisestaja",
+        "path": "leping-ettepanek-otsus-rida.sisestaja",
+        "short": "sisestaja",
+        "definition": "Wire element sisestaja (string) of lepingEttepanekOtsusRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "leping-ettepanek-otsus-rida.aeg",
+        "path": "leping-ettepanek-otsus-rida.aeg",
+        "short": "aeg",
+        "definition": "Wire element aeg (dateTime) of lepingEttepanekOtsusRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      }
+    ]
+  }
+}

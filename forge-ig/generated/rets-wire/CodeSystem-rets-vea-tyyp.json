@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsVeaTyypCs",
+  "id": "rets-vea-tyyp",
+  "title": "Teate tüüp",
+  "description": "Codes veaTyypType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-vea-tyyp",
+  "concept": [
+    {
+      "code": "I",
+      "display": "Info"
+    },
+    {
+      "code": "W",
+      "display": "Hoiatus"
+    },
+    {
+      "code": "E",
+      "display": "Viga"
+    },
+    {
+      "code": "A",
+      "display": "Katkestus"
+    },
+    {
+      "code": "S",
+      "display": "Edukas"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

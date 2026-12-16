@@ -1,0 +1,143 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "hrh-teenus-2",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/hrh-teenus-2",
+  "version": "0.1.0",
+  "name": "HrhTeenus2",
+  "title": "HrhTeenus2 (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type hrh_teenus2Type, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/hrh-teenus-2",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "hrh-teenus-2",
+        "path": "hrh-teenus-2",
+        "short": "HrhTeenus2 (X-Road wire type)",
+        "definition": "Wire shape of the schema type hrh_teenus2Type, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "hrh-teenus-2.teenuseKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "teenuse_kood"
+          }
+        ],
+        "path": "hrh-teenus-2.teenuseKood",
+        "short": "teenuse_kood",
+        "definition": "Wire element teenuse_kood (untyped) of hrh_teenus2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 5
+      },
+      {
+        "id": "hrh-teenus-2.teenuseNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "teenuse_nimi"
+          }
+        ],
+        "path": "hrh-teenus-2.teenuseNimi",
+        "short": "teenuse_nimi",
+        "definition": "Wire element teenuse_nimi (string) of hrh_teenus2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "hrh-teenus-2.teenuseHind",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "teenuse_hind"
+          }
+        ],
+        "path": "hrh-teenus-2.teenuseHind",
+        "short": "teenuse_hind",
+        "definition": "Wire element teenuse_hind (decimal) of hrh_teenus2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "hrh-teenus-2.teenuseKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "teenuse_kogus"
+          }
+        ],
+        "path": "hrh-teenus-2.teenuseKogus",
+        "short": "teenuse_kogus",
+        "definition": "Wire element teenuse_kogus (untyped) of hrh_teenus2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "minValueInteger": 1,
+        "maxValueInteger": 99
+      },
+      {
+        "id": "hrh-teenus-2.teenuseHindValuuta",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "teenuse_hind_valuuta"
+          }
+        ],
+        "path": "hrh-teenus-2.teenuseHindValuuta",
+        "short": "teenuse_hind_valuuta",
+        "definition": "Wire element teenuse_hind_valuuta (valuutaType) of hrh_teenus2Type. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      }
+    ]
+  }
+}

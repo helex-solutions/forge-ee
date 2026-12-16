@@ -1,0 +1,146 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-koostoime-list-apteek-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "koostoime_list_apteek"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostoime-list-apteek-request",
+  "version": "0.1.0",
+  "name": "RetsKoostoimeListApteekRequest",
+  "title": "Toimeainete koostoime info apteegile",
+  "status": "draft",
+  "experimental": false,
+  "description": "Toimeainete koostoime info apteegile. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `koostoime_list_apteek`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-koostoime-list-apteek-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-koostoime-list-apteek-request",
+        "path": "rets-koostoime-list-apteek-request",
+        "short": "Toimeainete koostoime info apteegile",
+        "definition": "Toimeainete koostoime info apteegile. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `koostoime_list_apteek`."
+      },
+      {
+        "id": "rets-koostoime-list-apteek-request.keha",
+        "path": "rets-koostoime-list-apteek-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (koostoimeListApteekRequestType) of koostoime_list_apteek. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-apteek-request.keha.patsiendiIsikukood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsiendi_isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-koostoime-list-apteek-request.keha.patsiendiIsikukood",
+        "short": "patsiendi_isikukood",
+        "definition": "Wire element patsiendi_isikukood (isikukoodType) of koostoimeListApteekRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-koostoime-list-apteek-request.keha.preparaadid",
+        "path": "rets-koostoime-list-apteek-request.keha.preparaadid",
+        "short": "preparaadid",
+        "definition": "Wire element preparaadid (untyped) of koostoimeListApteekRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-apteek-request.keha.preparaadid.item",
+        "path": "rets-koostoime-list-apteek-request.keha.preparaadid.item",
+        "short": "item",
+        "definition": "Wire element item (untyped) of koostoimeListApteekRequestType.preparaadid. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-apteek-request.keha.preparaadid.item.preparaadiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_kood"
+          }
+        ],
+        "path": "rets-koostoime-list-apteek-request.keha.preparaadid.item.preparaadiKood",
+        "short": "preparaadi_kood",
+        "definition": "Wire element preparaadi_kood (string) of koostoimeListApteekRequestType.preparaadid.item. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-koostoime-list-apteek-request.keha.lisaTaiendavadKoostoimed",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lisa_taiendavad_koostoimed"
+          }
+        ],
+        "path": "rets-koostoime-list-apteek-request.keha.lisaTaiendavadKoostoimed",
+        "short": "lisa_taiendavad_koostoimed",
+        "definition": "Wire element lisa_taiendavad_koostoimed (boolean) of koostoimeListApteekRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-tegevuskoht-list-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "tegevuskohad_listResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tegevuskoht-list-response",
+  "version": "0.1.0",
+  "name": "RetsTegevuskohtListResponse",
+  "title": "Apteegi tegevuskohad",
+  "status": "draft",
+  "experimental": false,
+  "description": "Apteegi tegevuskohad. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `tegevuskohad_listResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tegevuskoht-list-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-tegevuskoht-list-response",
+        "path": "rets-tegevuskoht-list-response",
+        "short": "Apteegi tegevuskohad",
+        "definition": "Apteegi tegevuskohad. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `tegevuskohad_listResponse`."
+      },
+      {
+        "id": "rets-tegevuskoht-list-response.paring",
+        "path": "rets-tegevuskoht-list-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (tegevuskohtListRequestType) of tegevuskohad_listResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-tegevuskoht-list-response.keha",
+        "path": "rets-tegevuskoht-list-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (tegevuskohtListResponseType) of tegevuskohad_listResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-tegevuskoht-list-response.keha.proviisorKood",
+        "path": "rets-tegevuskoht-list-response.keha.proviisorKood",
+        "short": "proviisorKood",
+        "definition": "Wire element proviisorKood (proviisorKoodType) of tegevuskohtListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-tegevuskoht-list-response.keha.apteekKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "apteek_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-tegevuskoht-list-response.keha.apteekKood",
+        "short": "apteek_kood",
+        "definition": "Wire element apteek_kood (jurIsikuKoodType) of tegevuskohtListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-tegevuskoht-list-response.keha.tegevuskoht",
+        "path": "rets-tegevuskoht-list-response.keha.tegevuskoht",
+        "short": "tegevuskoht",
+        "definition": "Wire element tegevuskoht (tegevuskohadArrayType) of tegevuskohtListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-tegevuskohad-array"
+          }
+        ]
+      }
+    ]
+  }
+}

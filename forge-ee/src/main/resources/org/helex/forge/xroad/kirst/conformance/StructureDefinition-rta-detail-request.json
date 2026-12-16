@@ -1,0 +1,85 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-detail-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "rta_detail"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-detail-request",
+  "version": "0.1.0",
+  "name": "RtaDetailRequest",
+  "title": "RtaDetailRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Read one treatment invoice in its priced form (including settlement docs) by the payer id (arveHkId) or the provider number (arveNumber).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-detail-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-detail-request",
+        "path": "rta-detail-request",
+        "short": "RtaDetailRequest (X-Road wire message)",
+        "definition": "Read one treatment invoice in its priced form (including settlement docs) by the payer id (arveHkId) or the provider number (arveNumber)."
+      },
+      {
+        "id": "rta-detail-request.request",
+        "path": "rta-detail-request.request",
+        "short": "The invoice to read",
+        "definition": "The invoice to read (by payer id or provider number).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail-request.request.arveHkId",
+        "path": "rta-detail-request.request.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of rta_detailRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-detail-request.request.arveNumber",
+        "path": "rta-detail-request.request.arveNumber",
+        "short": "arveNumber",
+        "definition": "Wire element arveNumber (rtaRaviarveNumberType) of rta_detailRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      }
+    ]
+  }
+}

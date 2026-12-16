@@ -1,0 +1,21 @@
+name: Forge build setup
+description: >-
+  Set up the JDK + Gradle toolchain shared by the CI and Publish workflows.
+  Centralising the action versions here means a future bump (e.g. the Node 20
+  → 24 runtime migration that retired gradle/actions@v4) is a one-line change
+  in a single file instead of a hunt across every workflow job.
+
+# Consumers must run actions/checkout BEFORE referencing this local composite
+# action — `uses: ./.github/actions/forge-build-setup` resolves from the
+# checked-out workspace.
+runs:
+  using: composite
+  steps:
+    - name: Set up JDK 25
+      uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+      with:
+        distribution: temurin
+        java-version: '25'
+
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1

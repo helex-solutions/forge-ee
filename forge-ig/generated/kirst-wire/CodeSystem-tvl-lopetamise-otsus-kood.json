@@ -1,0 +1,47 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TvlLopetamiseOtsusKoodCs",
+  "id": "tvl-lopetamise-otsus-kood",
+  "title": "tvlLopetamiseOtsusKoodType (6 codes)",
+  "description": "Codes tvlLopetamiseOtsusKoodType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tvl-lopetamise-otsus-kood",
+  "concept": [
+    {
+      "code": "1",
+      "display": "Asuda tööle",
+      "definition": "1 - Asuda tööle"
+    },
+    {
+      "code": "2",
+      "display": "Suunatud",
+      "definition": "2 - Suunatud"
+    },
+    {
+      "code": "3",
+      "display": "Järgleht",
+      "definition": "3 - Järgleht"
+    },
+    {
+      "code": "4",
+      "display": "Surnud",
+      "definition": "4 - Surnud"
+    },
+    {
+      "code": "5",
+      "display": "Määratud püsiv töövõimetus",
+      "definition": "5 - Määratud püsiv töövõimetus"
+    },
+    {
+      "code": "6",
+      "display": "Leht lõpetatud",
+      "definition": "6 - Leht lõpetatud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 6
+}

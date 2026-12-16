@@ -1,0 +1,18 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "RetsStaatusVs",
+  "id": "rets-staatus",
+  "title": "Retsepti staatus",
+  "description": "Every code of staatusType.",
+  "url": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-staatus",
+  "version": "0.1.0",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-staatus"
+      }
+    ]
+  }
+}

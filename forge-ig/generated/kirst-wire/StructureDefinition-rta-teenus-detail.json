@@ -1,0 +1,342 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-teenus-detail",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-detail",
+  "version": "0.1.0",
+  "name": "RtaTeenusDetail",
+  "title": "RtaTeenusDetail (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One priced service line on a detail invoice: the coded service plus its name, quantity, coefficients, cost, performing doctor, DRG weight (osakaal) and dental detail. The xsd:all content model is order-insensitive.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-detail",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-teenus-detail",
+        "path": "rta-teenus-detail",
+        "short": "RtaTeenusDetail (X-Road wire type)",
+        "definition": "One priced service line on a detail invoice: the coded service plus its name, quantity, coefficients, cost, performing doctor, DRG weight (osakaal) and dental detail. The xsd:all content model is order-insensitive."
+      },
+      {
+        "id": "rta-teenus-detail.teenusJrk",
+        "path": "rta-teenus-detail.teenusJrk",
+        "short": "teenusJrk",
+        "definition": "Wire element teenusJrk (integer) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusTunnus",
+        "path": "rta-teenus-detail.teenusTunnus",
+        "short": "teenusTunnus",
+        "definition": "Wire element teenusTunnus (teenusTunnusType) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/teenus-tunnus"
+        }
+      },
+      {
+        "id": "rta-teenus-detail.teenusGrupp",
+        "path": "rta-teenus-detail.teenusGrupp",
+        "short": "teenusGrupp",
+        "definition": "Wire element teenusGrupp (teenusGruppType) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/teenus-grupp"
+        }
+      },
+      {
+        "id": "rta-teenus-detail.teenusKp",
+        "path": "rta-teenus-detail.teenusKp",
+        "short": "teenusKp",
+        "definition": "Wire element teenusKp (date) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusKellaaeg",
+        "path": "rta-teenus-detail.teenusKellaaeg",
+        "short": "teenusKellaaeg",
+        "definition": "Wire element teenusKellaaeg (time) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "time"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusKood",
+        "path": "rta-teenus-detail.teenusKood",
+        "short": "teenusKood",
+        "definition": "Wire element teenusKood (string) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusKoodNimi",
+        "path": "rta-teenus-detail.teenusKoodNimi",
+        "short": "teenusKoodNimi",
+        "definition": "Wire element teenusKoodNimi (string) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusKogus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 3
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-total-digits",
+            "valueInteger": 8
+          }
+        ],
+        "path": "rta-teenus-detail.teenusKogus",
+        "short": "teenusKogus",
+        "definition": "Wire element teenusKogus (untyped) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusPiirhind",
+        "path": "rta-teenus-detail.teenusPiirhind",
+        "short": "teenusPiirhind",
+        "definition": "Wire element teenusPiirhind (decimal) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusKoefVaartus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 3
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-total-digits",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rta-teenus-detail.teenusKoefVaartus",
+        "short": "teenusKoefVaartus",
+        "definition": "Wire element teenusKoefVaartus (rtaKoefitsiendiVaartusType) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusKoef2Vaartus",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+            "valueInteger": 3
+          },
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-total-digits",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rta-teenus-detail.teenusKoef2Vaartus",
+        "short": "teenusKoef2Vaartus",
+        "definition": "Wire element teenusKoef2Vaartus (rtaKoefitsiendiVaartusType) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusMaksumus",
+        "path": "rta-teenus-detail.teenusMaksumus",
+        "short": "teenusMaksumus",
+        "definition": "Wire element teenusMaksumus (decimal) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusOsutaja",
+        "path": "rta-teenus-detail.teenusOsutaja",
+        "short": "The medical professional who performed the service",
+        "definition": "The medical professional who performed the service — code plus name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusOsutaja.arstiKood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 5
+          }
+        ],
+        "path": "rta-teenus-detail.teenusOsutaja.arstiKood",
+        "short": "arstiKood",
+        "definition": "Wire element arstiKood (arstiKoodType) of rtaTeenusDetailType.teenusOsutaja. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "arsti-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([DdNnMmTtGgHh]\\d{5})",
+            "expression": "$this.matches('^([DdNnMmTtGgHh]\\\\d{5})$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-teenus-detail"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.teenusOsutaja.arstiNimi",
+        "path": "rta-teenus-detail.teenusOsutaja.arstiNimi",
+        "short": "arstiNimi",
+        "definition": "Wire element arstiNimi (string) of rtaTeenusDetailType.teenusOsutaja. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.osakaal",
+        "path": "rta-teenus-detail.osakaal",
+        "short": "osakaal",
+        "definition": "Wire element osakaal (decimal) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.emo",
+        "path": "rta-teenus-detail.emo",
+        "short": "emo",
+        "definition": "Wire element emo (boolean) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.nullRida",
+        "path": "rta-teenus-detail.nullRida",
+        "short": "nullRida",
+        "definition": "Wire element nullRida (boolean) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rta-teenus-detail.hambaravi",
+        "path": "rta-teenus-detail.hambaravi",
+        "short": "hambaravi",
+        "definition": "Wire element hambaravi (rtaHambaraviType) of rtaTeenusDetailType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-hambaravi"
+          }
+        ]
+      }
+    ]
+  }
+}

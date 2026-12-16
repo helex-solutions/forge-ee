@@ -1,0 +1,212 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kp-saatmine-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "kp_saatmineResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prevention"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kp-saatmine-response",
+  "version": "0.1.0",
+  "name": "KpSaatmineResponse",
+  "title": "KpSaatmineResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the kp_saatmineResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kp-saatmine-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kp-saatmine-response",
+        "path": "kp-saatmine-response",
+        "short": "KpSaatmineResponse (X-Road wire message)",
+        "definition": "Wire shape of the kp_saatmineResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kp-saatmine-response.request",
+        "path": "kp-saatmine-response.request",
+        "short": "request",
+        "definition": "Wire element request (kp_saatmineRequestType) of kp_saatmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kp-saatmine-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "kp-saatmine-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (eeIsikukoodType) of kp_saatmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 13,
+        "constraint": [
+          {
+            "key": "ee-isikukood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([eE]{2})?\\d{11}",
+            "expression": "$this.matches('^([eE]{2})?\\\\d{11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kp-saatmine-response"
+          }
+        ]
+      },
+      {
+        "id": "kp-saatmine-response.request.kpId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kp_id"
+          }
+        ],
+        "path": "kp-saatmine-response.request.kpId",
+        "short": "kp_id",
+        "definition": "Wire element kp_id (string) of kp_saatmineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kp-saatmine-response.request.kpAlgus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kp_algus"
+          }
+        ],
+        "path": "kp-saatmine-response.request.kpAlgus",
+        "short": "kp_algus",
+        "definition": "Wire element kp_algus (date) of kp_saatmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kp-saatmine-response.request.kpLopp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kp_lopp"
+          }
+        ],
+        "path": "kp-saatmine-response.request.kpLopp",
+        "short": "kp_lopp",
+        "definition": "Wire element kp_lopp (date) of kp_saatmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "kp-saatmine-response.request.kpAsutusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kp_asutus_kood"
+          }
+        ],
+        "path": "kp-saatmine-response.request.kpAsutusKood",
+        "short": "kp_asutus_kood",
+        "definition": "Wire element kp_asutus_kood (string) of kp_saatmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "kp-saatmine-response.request.kpRent",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kp_rent"
+          }
+        ],
+        "path": "kp-saatmine-response.request.kpRent",
+        "short": "kp_rent",
+        "definition": "Wire element kp_rent (boolean) of kp_saatmineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "kp-saatmine-response.response",
+        "path": "kp-saatmine-response.response",
+        "short": "response",
+        "definition": "Wire element response (kp_saatmineResponseType) of kp_saatmineResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kp-saatmine-response.response.teated",
+        "path": "kp-saatmine-response.response.teated",
+        "short": "teated",
+        "definition": "Wire element teated (veadLoeteluType) of kp_saatmineResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

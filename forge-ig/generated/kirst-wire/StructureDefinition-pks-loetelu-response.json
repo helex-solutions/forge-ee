@@ -1,0 +1,671 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "pks-loetelu-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "pks_loeteluResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "gp-quality-system"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/pks-loetelu-response",
+  "version": "0.1.0",
+  "name": "PksLoeteluResponse",
+  "title": "PksLoeteluResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the pks_loeteluResponse message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/pks-loetelu-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "pks-loetelu-response",
+        "path": "pks-loetelu-response",
+        "short": "PksLoeteluResponse (X-Road wire message)",
+        "definition": "Wire shape of the pks_loeteluResponse message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "pks-loetelu-response.request",
+        "path": "pks-loetelu-response.request",
+        "short": "request",
+        "definition": "Wire element request (pks_loeteluRequestType) of pks_loeteluResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.request.nimistuKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistu_kood"
+          }
+        ],
+        "path": "pks-loetelu-response.request.nimistuKood",
+        "short": "nimistu_kood",
+        "definition": "Wire element nimistu_kood (nimistuKoodType) of pks_loeteluRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "nimistu-kood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [Nn]\\d{4}",
+            "expression": "$this.matches('^[Nn]\\\\d{4}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/pks-loetelu-response"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.request.aasta",
+        "path": "pks-loetelu-response.request.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (integer) of pks_loeteluRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "pks-loetelu-response.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (igaIsikukoodType) of pks_loeteluRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "pks-loetelu-response.request.ryhmaKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ryhma_kood"
+          }
+        ],
+        "path": "pks-loetelu-response.request.ryhmaKood",
+        "short": "ryhma_kood",
+        "definition": "Wire element ryhma_kood (string) of pks_loeteluRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response",
+        "path": "pks-loetelu-response.response",
+        "short": "response",
+        "definition": "Wire element response (pks_loeteluResponseType) of pks_loeteluResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud",
+        "path": "pks-loetelu-response.response.isikud",
+        "short": "isikud",
+        "definition": "Wire element isikud (untyped) of pks_loeteluResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik",
+        "path": "pks-loetelu-response.response.isikud.isik",
+        "short": "isik",
+        "definition": "Wire element isik (untyped) of pks_loeteluResponseType.isikud. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (igaIsikukoodType) of pks_loeteluResponseType.isikud.isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (string) of pks_loeteluResponseType.isikud.isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of pks_loeteluResponseType.isikud.isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.kindlustatud",
+        "path": "pks-loetelu-response.response.isikud.isik.kindlustatud",
+        "short": "kindlustatud",
+        "definition": "Wire element kindlustatud (boolean) of pks_loeteluResponseType.isikud.isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.nimistusAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistus_alates"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.nimistusAlates",
+        "short": "nimistus_alates",
+        "definition": "Wire element nimistus_alates (date) of pks_loeteluResponseType.isikud.isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.nimistusKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "nimistus_kuni"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.nimistusKuni",
+        "short": "nimistus_kuni",
+        "definition": "Wire element nimistus_kuni (date) of pks_loeteluResponseType.isikud.isik. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad",
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad",
+        "short": "sihtryhmad",
+        "definition": "Wire element sihtryhmad (untyped) of pks_loeteluResponseType.isikud.isik. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm",
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm",
+        "short": "sihtryhm",
+        "definition": "Wire element sihtryhm (untyped) of pks_loeteluResponseType.isikud.isik.sihtryhmad. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.ryhmaKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ryhma_kood"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.ryhmaKood",
+        "short": "ryhma_kood",
+        "definition": "Wire element ryhma_kood (string) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.ryhmasAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ryhmas_alates"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.ryhmasAlates",
+        "short": "ryhmas_alates",
+        "definition": "Wire element ryhmas_alates (date) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.ryhmasKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ryhmas_kuni"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.ryhmasKuni",
+        "short": "ryhmas_kuni",
+        "definition": "Wire element ryhmas_kuni (date) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused",
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused",
+        "short": "tegevused",
+        "definition": "Wire element tegevused (untyped) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus",
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus",
+        "short": "tegevus",
+        "definition": "Wire element tegevus (untyped) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseLiik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tegevuse_liik"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseLiik",
+        "short": "tegevuse_liik",
+        "definition": "Wire element tegevuse_liik (string) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.teenusteGrupp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "teenuste_grupp"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.teenusteGrupp",
+        "short": "teenuste_grupp",
+        "definition": "Wire element teenuste_grupp (string) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.seotudTeenused",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "seotud_teenused"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.seotudTeenused",
+        "short": "seotud_teenused",
+        "definition": "Wire element seotud_teenused (string) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tehtud",
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tehtud",
+        "short": "tehtud",
+        "definition": "Wire element tehtud (boolean) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tegevuse_ylevaade"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade",
+        "short": "tegevuse_ylevaade",
+        "definition": "Wire element tegevuse_ylevaade (untyped) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.raviarve",
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.raviarve",
+        "short": "raviarve",
+        "definition": "Wire element raviarve (untyped) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuse_ylevaade. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.raviarve.teenuseKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "teenuse_kood"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.raviarve.teenuseKood",
+        "short": "teenuse_kood",
+        "definition": "Wire element teenuse_kood (string) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuse_ylevaade.raviarve. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.raviarve.teenuseKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "teenuse_kp"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.raviarve.teenuseKp",
+        "short": "teenuse_kp",
+        "definition": "Wire element teenuse_kp (date) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuse_ylevaade.raviarve. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.raviarve.tto",
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.raviarve.tto",
+        "short": "tto",
+        "definition": "Wire element tto (jurIsikLihtType) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuse_ylevaade.raviarve. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/jur-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.raviarve.arveNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "arve_number"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.raviarve.arveNumber",
+        "short": "arve_number",
+        "definition": "Wire element arve_number (string) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuse_ylevaade.raviarve. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.retsept",
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.retsept",
+        "short": "retsept",
+        "definition": "Wire element retsept (untyped) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuse_ylevaade. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.retsept.ATCKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ATC_kood"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.retsept.ATCKood",
+        "short": "ATC_kood",
+        "definition": "Wire element ATC_kood (string) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuse_ylevaade.retsept. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.retsept.koostamiseKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "koostamise_kp"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.retsept.koostamiseKp",
+        "short": "koostamise_kp",
+        "definition": "Wire element koostamise_kp (date) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuse_ylevaade.retsept. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.retsept.tto",
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.retsept.tto",
+        "short": "tto",
+        "definition": "Wire element tto (jurIsikLihtType) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuse_ylevaade.retsept. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/jur-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.retsept.retseptiNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "retsepti_number"
+          }
+        ],
+        "path": "pks-loetelu-response.response.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuseYlevaade.retsept.retseptiNumber",
+        "short": "retsepti_number",
+        "definition": "Wire element retsepti_number (string) of pks_loeteluResponseType.isikud.isik.sihtryhmad.sihtryhm.tegevused.tegevus.tegevuse_ylevaade.retsept. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "pks-loetelu-response.response.vead",
+        "path": "pks-loetelu-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of pks_loeteluResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

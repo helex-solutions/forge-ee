@@ -1,0 +1,110 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-vead",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead",
+  "version": "0.1.0",
+  "name": "RetsVead",
+  "title": "RetsVead (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type veadType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-vead",
+        "path": "rets-vead",
+        "short": "RetsVead (X-Road wire type)",
+        "definition": "Wire shape of the schema type veadType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-vead.rida",
+        "path": "rets-vead.rida",
+        "short": "rida",
+        "definition": "Wire element rida (integer) of veadType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-vead.klass",
+        "path": "rets-vead.klass",
+        "short": "klass",
+        "definition": "Wire element klass (string) of veadType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-vead.kood",
+        "path": "rets-vead.kood",
+        "short": "kood",
+        "definition": "Wire element kood (nonNegativeInteger) of veadType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-vead.tyyp",
+        "path": "rets-vead.tyyp",
+        "short": "tyyp",
+        "definition": "Wire element tyyp (veaTyypType) of veadType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-vea-tyyp"
+        }
+      },
+      {
+        "id": "rets-vead.selgitus",
+        "path": "rets-vead.selgitus",
+        "short": "selgitus",
+        "definition": "Wire element selgitus (selgitusType) of veadType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

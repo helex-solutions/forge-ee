@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsRetseptiKordsusCs",
+  "id": "rets-retsepti-kordsus",
+  "title": "Retsepti kordsus",
+  "description": "Codes retseptiKordsusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-retsepti-kordsus",
+  "concept": [
+    {
+      "code": "1",
+      "display": "kordne",
+      "definition": "1 - kordne"
+    },
+    {
+      "code": "2",
+      "display": "kordne",
+      "definition": "2 - kordne"
+    },
+    {
+      "code": "3",
+      "display": "kordne",
+      "definition": "3 - kordne"
+    },
+    {
+      "code": "6",
+      "display": "kordne",
+      "definition": "6 - kordne"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 4
+}

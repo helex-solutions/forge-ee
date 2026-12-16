@@ -1,0 +1,100 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "taotlus-loetelu-item",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "application-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/taotlus-loetelu-item",
+  "version": "0.1.0",
+  "name": "TaotlusLoeteluItem",
+  "title": "TaotlusLoeteluItem (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type taotlusLoeteluItemType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/taotlus-loetelu-item",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "taotlus-loetelu-item",
+        "path": "taotlus-loetelu-item",
+        "short": "TaotlusLoeteluItem (X-Road wire type)",
+        "definition": "Wire shape of the schema type taotlusLoeteluItemType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "taotlus-loetelu-item.taotluseLiik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "taotluse_liik"
+          }
+        ],
+        "path": "taotlus-loetelu-item.taotluseLiik",
+        "short": "taotluse_liik",
+        "definition": "Wire element taotluse_liik (taotlusLiikType) of taotlusLoeteluItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/taotlus-liik"
+        }
+      },
+      {
+        "id": "taotlus-loetelu-item.esitamiseKp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "esitamise_kp"
+          }
+        ],
+        "path": "taotlus-loetelu-item.esitamiseKp",
+        "short": "esitamise_kp",
+        "definition": "Wire element esitamise_kp (date) of taotlusLoeteluItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "taotlus-loetelu-item.staatus",
+        "path": "taotlus-loetelu-item.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (taotlusStaatusType) of taotlusLoeteluItemType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/taotlus-staatus"
+        }
+      }
+    ]
+  }
+}

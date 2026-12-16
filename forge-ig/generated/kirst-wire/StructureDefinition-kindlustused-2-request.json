@@ -1,0 +1,99 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "kindlustused-2-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "kindlustused2"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "insurance-cover"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustused-2-request",
+  "version": "0.1.0",
+  "name": "Kindlustused2Request",
+  "title": "Kindlustused2Request (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the kindlustused2 message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/kindlustused-2-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "kindlustused-2-request",
+        "path": "kindlustused-2-request",
+        "short": "Kindlustused2Request (X-Road wire message)",
+        "definition": "Wire shape of the kindlustused2 message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "kindlustused-2-request.request",
+        "path": "kindlustused-2-request.request",
+        "short": "request",
+        "definition": "Wire element request (kindlustused2RequestType) of kindlustused2. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "kindlustused-2-request.request.tyyp",
+        "path": "kindlustused-2-request.request.tyyp",
+        "short": "tyyp",
+        "definition": "Wire element tyyp (kindlustusParingType) of kindlustused2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/kindlustus-paring"
+        }
+      },
+      {
+        "id": "kindlustused-2-request.request.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "kindlustused-2-request.request.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (untyped) of kindlustused2RequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      }
+    ]
+  }
+}

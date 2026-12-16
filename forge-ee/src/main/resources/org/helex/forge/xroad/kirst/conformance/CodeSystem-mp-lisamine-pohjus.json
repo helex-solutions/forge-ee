@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "MpLisaminePohjusCs",
+  "id": "mp-lisamine-pohjus",
+  "title": "Isiku nimekirja lisamise põhjus",
+  "description": "Codes mp_lisaminePohjusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/mp-lisamine-pohjus",
+  "concept": [
+    {
+      "code": "P0001",
+      "display": "Vajab erilähenemist"
+    },
+    {
+      "code": "P0002",
+      "display": "Halb ravisoostumus"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

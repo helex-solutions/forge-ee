@@ -1,0 +1,116 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-xa-som-valjaost-ravimid-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "xa_som_valjaost_ravimid"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "statistics"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-som-valjaost-ravimid-request",
+  "version": "0.1.0",
+  "name": "RetsXaSomValjaostRavimidRequest",
+  "title": "Sotsiaalministeeriumi ravimiosakonna päring",
+  "status": "draft",
+  "experimental": false,
+  "description": "Sotsiaalministeeriumi ravimiosakonna päring. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_som_valjaost_ravimid`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-xa-som-valjaost-ravimid-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-xa-som-valjaost-ravimid-request",
+        "path": "rets-xa-som-valjaost-ravimid-request",
+        "short": "Sotsiaalministeeriumi ravimiosakonna päring",
+        "definition": "Sotsiaalministeeriumi ravimiosakonna päring. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `xa_som_valjaost_ravimid`."
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-request.keha",
+        "path": "rets-xa-som-valjaost-ravimid-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (xaSOMValjaostRavimidRequestType) of xa_som_valjaost_ravimid. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-request.keha.aasta",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-xa-som-valjaost-ravimid-request.keha.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (xaAastaType) of xaSOMValjaostRavimidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-request.keha.kuuAlates",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kuu_alates"
+          }
+        ],
+        "path": "rets-xa-som-valjaost-ravimid-request.keha.kuuAlates",
+        "short": "kuu_alates",
+        "definition": "Wire element kuu_alates (xaKuuType) of xaSOMValjaostRavimidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-xa-som-valjaost-ravimid-request.keha.kuuKuni",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "kuu_kuni"
+          }
+        ],
+        "path": "rets-xa-som-valjaost-ravimid-request.keha.kuuKuni",
+        "short": "kuu_kuni",
+        "definition": "Wire element kuu_kuni (xaKuuType) of xaSOMValjaostRavimidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RCMR_IN000029UV01 xmlns="urn:hl7-org:v3" xmlns:sch="http://www.ascc.net/xml/schematron" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2007-09/processable/multicacheschemas/RCMR_IN000029UV01.xsd
+    					urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2007-09-EE-DL-Ext-V1/processable/multicacheschemas/RCMR_IN000029UV01_Extension.xsd" ITSVersion="XML_1.0">
+	<!-- Standard: ST_Dokumentide päring, versioon 4-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.42.4"/>
+	<!--Sõnumi unikaalne identifikaator -->
+	<id root="SonumOID" extension="SonumID"/>
+	<!-- Sõnumi loomise aeg -->
+	<creationTime value="20020211"/>
+	<!-- Kasutatav HL7 versioon -->
+	<versionCode code="V3-2007-09"/>
+	<!-- Sündmuse identifikaator -->
+	<interactionId root="2.16.840.1.113883" extension="RCMR_IN000029UV01"/>
+	<!-- Saatmise režiim: P (production), T (training), D (debugging)  -->
+	<processingCode code="T"/>
+	<!-- Saatmise viis: A (Archive), I (Initial load), R (Restore from Archive), T (Current processing) -->
+	<processingModeCode code="T"/>
+	<!-- Vastusesõnumi saatmine: AL (Always), NE (Never), ER (Error, reject only) -->
+	<acceptAckCode code="AL"/>
+	<!-- Sõnumi järjekorranumber. eHL hetkel ei toeta. -->
+	<sequenceNumber value="123"/>
+	<!-- Sõnumi saaja : Digilugu, teenus TL või AT (aegkriitiliste metaandmete pärimiseks) või KT (tervisekontrolli kaardi pärimise teenus) -->
+	<receiver typeCode="RCV">
+		<device classCode="DEV" determinerCode="INSTANCE">
+			<id root="1.3.6.1.4.1.28284.6.2.2.18.2" extension="TL"/>
+		</device>
+	</receiver>
+	<!-- Sõnumi saatja: TTO infosüsteem või Patsiendiportaal -->
+	<sender typeCode="SND">
+		<device classCode="DEV" determinerCode="INSTANCE">
+			<id root="2.16.840.1.113883.2.4.99.2" extension="kliinikum.ee"/>
+			<id root="service" extension="HAIGLA1"/>
+			<softwareName>Keskregister</softwareName>
+		</device>
+	</sender>
+	<!-- Act moodCode: INT intent, PRP proposal, RMD recommendation, APT appointment, ARQ appointment request, PRMS promise, RQO request, EVN event (occurrence) -->
+	<controlActProcess moodCode="RQO" xsi:type="ext:RCMR_IN000029UV01_Extension.ControlActProcess" ext:HL7-Domain="QUQI_DM000000UV" ext:realmCode="EE">
+		<!--MALL: Volitatud töötaja volitus [0..1]-->
+		<!--Volituse number TEHIKu dokumendihalduse süsteeemis. OID registreeritakse TEHIKus vastavalt kasutatavale dokumendihalguse süsteemile -->
+		<reasonCode code="120001" codeSystem="1.3.6.1.4.1.28284.8.9.2.1" codeSystemName="Patsiendi taotlus puude või püsiva töövõimetuse määramiseks">
+			<translation>
+				<qualifier>
+				<!-- Volitatud töötaja volituse liik 1- lihtkirjalik avaldus 2 - notariaalselt kinnitatud usaldusisiku volitus -->
+					<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.3.21.3" codeSystemName="Volitatud töötaja volituse liik" displayName="lihtkirjalik avaldus"/>
+				</qualifier>
+			</translation>
+		</reasonCode>
+		<!--MALL : Päringu autor_isik või Päringu autor_arst või Päringu autor_abiarst (kasutatakse ühte malli ja üks neist on kohustuslik) -->
+		<authorOrPerformer typeCode="PRF">
+			<assignedPerson>
+				<!-- isiku isikukood koos OID-ga 1.3.6.1.4.1.28284.6.2.2.1 või tervishoiutöötaja kood koos OID-ga 1.3.6.1.4.1.28284.6.2.4.9 või abiarsti Eesti isikukood koos OID-ga 1.3.6.1.4.1.28284.6.2.4.103 [1]-->
+				<!--näites on toodud tervishoiutöötaja kood koos OID-ga-->
+				<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+				<!--päringu tegija ees-ja perekonnanimi-->
+				<assignedPerson>
+					<name>
+						<given>Mari</given>
+						<family>Kuusk</family>
+					</name>
+					<!--tervishoiutöötaja eriala kood -->
+					<asLicensedEntity classCode="LIC">
+						<id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E260" assigningAuthorityName="ortopeedia"/>
+					</asLicensedEntity>
+				</assignedPerson>
+				<representedOrganization>
+					<!--asutuse registrikood [1] : TTO Äriregistri kood OID-ga 1.3.6.1.4.1.28284.4 või asutuse (näiteks Tervise ja Heaolu Infosüsteemide Keskus) Äriregistri kood OID-ga 1.3.6.1.4.1.28284.6.2.4.1-->
+					<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+					<!--asutuse nimetus -->
+					<name>Põhja-Eesti Regionaalhaigla SA</name>
+				</representedOrganization>
+			</assignedPerson>
+		</authorOrPerformer>
+		<!--MALL: Sisestaja [0..1] (sama, mis päringu autor või volitatud töötaja)-->
+		<dataEnterer>
+			<!-- tegevuse toimumise kuupäev- ja kellaaeg -->
+			<time value="200705051755"/>
+			<assignedPerson>
+				<!-- isiku isikukood koos OID-ga 1.3.6.1.4.1.28284.6.2.2.1 või tervishoiutöötaja kood koos OID-ga 1.3.6.1.4.1.28284.6.2.4.9 või abiarsti Eesti isikukood koos OID-ga 1.3.6.1.4.1.28284.6.2.4.103 [1]-->
+				<!--näites on toodud tervishoiutöötaja kood koos OID-ga-->
+				<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+				<!--isiku ees-ja perekonnanimi -->
+				<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+					<name>
+						<given>Mari</given>
+						<family>Kuusk</family>
+					</name>
+				</assignedPerson>
+				<representedOrganization>
+					<!--asutuse registrikood : TTO Äriregistri kood OID-ga 1.3.6.1.4.1.28284.4 või asutuse (näiteks Tervise ja Heaolu Infosüsteemide Keskus) Äriregistri kood OID-ga 1.3.6.1.4.1.28284.6.2.4.1-->
+					<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+					<!--asutuse nimetus -->
+					<name>Põhja-Eesti Regionaalhaigla SA</name>
+				</representedOrganization>
+			</assignedPerson>
+		</dataEnterer>
+		<!-- Sõnumi sisu - päringu piirangud -->
+		<queryByParameter xsi:type="ext:RCMR_MT000003UV_Extension.QueryByParameter" ext:HL7-Domain="RCMR_RM000000" ext:realmCode="EE">
+			<!--MALL: Päringu identifikaator [1]: päringu ID ja OID-->
+			<queryId root="ParinguOID" extension="ParinguID"/>
+			<!-- MALL: Tervishoiutöötaja kood (päring)  [0..1] -->
+			<assignedAuthor.id>
+				<value root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90009"/>
+			</assignedAuthor.id>
+			<!-- MALL: Dokumendi tüüp (päring) [0..1]-->
+			<!-- MT188: Kui dokumendi tüübi piirang puudub, siis retsepte vastuses ei ole  -->
+			<clinicalDocument.code>
+				<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.8"/>
+			</clinicalDocument.code>
+			<!--MALL: Dokumendi aeg (päring) [0..1]-->
+			<!-- dokumendi koostamise kuupäevade vahemik-->
+			<clinicalDocument.effectiveTime>
+				<value>
+					<low value="20070214"/>
+					<high value="20070216"/>
+				</value>
+			</clinicalDocument.effectiveTime>
+			<!--MALL: Dokumendi number (päring) [0..1]-->
+			<clinicalDocument.id>
+				<value root="DokumendiOID" extension="DokumendiNumber"/>
+			</clinicalDocument.id>
+			<!-- MALL: Patsiendi identifikaator (päring) [1]-->
+			<patient.id>
+				<value root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			</patient.id>
+			<!--MALL: Tervishoiuasutuse registrikood (päring) [0..1]-->
+			<representedOrganization.id>
+				<value root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+			</representedOrganization.id>
+			<!-- MALL: Viidaregistri kande tüüp [1] (clinical_document)-->
+			<serviceEvent.code>
+				<value code="clinical_document" codeSystem="1.3.6.1.4.1.28284.6.2.2.32.10"/>
+			</serviceEvent.code>
+			<!--MALL: Eriala (päring) [0..1]-->
+			<!-- dokumendi koostaja eriala piirang-->
+			<ext:licencedEntity.id>
+				<ext:value root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E260"/>
+			</ext:licencedEntity.id>
+			<ext:observation.effectiveTime>
+				<ext:value>
+					<ext:low value="20070214"/>
+					<ext:high value="20070216"/>
+				</ext:value>
+			</ext:observation.effectiveTime>
+		</queryByParameter>
+		<!--MALL: Päring kirjete kaupa [0..1] -->
+		<ext:queryContinuation >
+			<!--mitmendast kirjest alates-->
+			<ext:startResultNumber value="1"/>
+			<!--kirjete arv kokku päringu vastuses. Päringu vastuses väljastatakse kirjed 11-25-->
+			<ext:continuationQuantity value="15"/>
+			<!--staatus-->
+			<ext:statusCode code="new"/>
+		</ext:queryContinuation>
+	</controlActProcess>
+</RCMR_IN000029UV01>

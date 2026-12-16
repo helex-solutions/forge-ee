@@ -1,0 +1,61 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaPohjendusCs",
+  "id": "rta-pohjendus",
+  "title": "Tühistamise põhjendus",
+  "description": "Codes rtaPohjendusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-pohjendus",
+  "concept": [
+    {
+      "code": "TP001",
+      "display": "Vale teenus"
+    },
+    {
+      "code": "TP002",
+      "display": "Vale NCSP"
+    },
+    {
+      "code": "TP003",
+      "display": "Vale koefitsient"
+    },
+    {
+      "code": "TP004",
+      "display": "Vale teenuse hulk"
+    },
+    {
+      "code": "TP005",
+      "display": "Vale raviteenuse tüüp"
+    },
+    {
+      "code": "TP006",
+      "display": "Vale isik"
+    },
+    {
+      "code": "TP007",
+      "display": "Vale diagnoos"
+    },
+    {
+      "code": "TP008",
+      "display": "Vale teenuse osutamise kuupäev"
+    },
+    {
+      "code": "TP009",
+      "display": "Vale lepingu eriala"
+    },
+    {
+      "code": "TP010",
+      "display": "Vale rahastamise allikas"
+    },
+    {
+      "code": "TP011",
+      "display": "Raviarve topelt esitatud"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 11
+}

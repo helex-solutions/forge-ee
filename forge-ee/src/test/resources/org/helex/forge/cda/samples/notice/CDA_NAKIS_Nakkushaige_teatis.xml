@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.0/XSL/main.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!--Mall: tehniline dokumendi tüüp [1]-->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!--Mall: standardi versiooni number: NAKIS Nakkushaige teatis versioon 3 [1]-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.180.3"/>
+	<!--Mall: dokumendi number: teatise (juhtumi) unikaalne tunnus (teatise number ja teatise numbri OID). Näites on toodud Põhja-Eesti Regionaalhaigla dokumendi numbri OID [1]-->
+	<id root="1.3.6.1.4.1.28284.1.3.2.2" extension="125"/>
+	<!--Mall: dokumendi tüüp: 38 - "Nakkushaige teatis" [1] -->
+	<code code="38" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.5" codeSystemName="Dokumendi tüüp" displayName="Nakkushaige teatis"/>
+	<!--Mall: pealkiri [1]-->
+	<title>Nakkushaige teatis</title>
+	<!--Mall: koostamise aeg [1]-->
+	<effectiveTime value="20070722150550"/>
+	<!--Mall: konfidentsiaalsus [1]-->
+	<!--konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<!--konfidentsiaalsuse tunnus patsiendi esindajale-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<!--konfidentsiaalsuse tunnus arstile-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!--konfidentsiaalsus lõpp-->
+	<!--Mall: keel [1]-->
+	<languageCode code="EST"/>
+	<!--Mall: haigusjuhtumi number. Teatisega seotud haigusjuhtumi OID ja identifikaator. OID ja identifikaator moodustavad unikaalse haigusjuhtumi numbri TIS-s [1]-->
+	<setId root="HaigusjuhtumiOID" extension="HaigusjuhtumiID"/>
+	<!--Mall:  versiooni number (dokumendi versiooni number) [1]-->
+	<versionNumber value="1"/>
+	<!--Mallid:  NAKIS_Patsient ja NAKIS_Patsiendi andmed (Nakkushaige teatis) [1]-->
+	<recordTarget typeCode="RCT">
+		<!--dokumendiga seotud patsiendi roll [1] -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi või tundmatu isiku kood -->
+			<!-- OID sõltub, kas tegu on Eesti isikukoodi omava isikuga, tundmatu isikuga või välisriigi isikuga
+Eesti isikukoodi OID: 1.3.6.1.4.1.28284.6.2.2.1
+Välisriigi isikukoodi vanem-OID: 1.3.6.1.4.1.28284.6.2.2.16
+Tundmatu isikukoodi vanem-OID: 1.3.6.1.4.1.28284.6.2.4.7
+-->
+			<!--Näites on toodud Eesti isikukoodi OID [1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!-- patsiendi tegelik elukoht [1]. Nakkushaige teatisel on kohustuslik lisada patsiendi elukoht maja/korteri täpsuses-->
+			<addr use="PHYS">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<!--maakond-->
+				<county>Harju maakond</county>
+				<!--linn/vald/vallasisene linn-->
+				<city>Tallinn</city>
+				<!--väikekoht: küla/alevik/linnaosa-->
+				<censusTract>Mustamäe linnaosa</censusTract>
+				<!--tänav, küla-->
+				<streetName>Tulika</streetName>
+				<!--maja number-->
+				<houseNumber>19</houseNumber>
+				<!--korteri nr-->
+				<additionalLocator>25</additionalLocator>
+				<!-- EHAK klassifikaatori kood või ADR-ID-->
+				<unitID>1720</unitID>
+				<!--EHAK või ADR-ID-->
+				<unitType>EHAK</unitType>
+				<!--postiindeks-->
+				<postalCode>50706</postalCode>
+			</addr>
+			<!-- Lisatud versiooni 3 kuupäeval 23.04.2020 -->
+			<!-- kontaktid [0..*] -->
+			<telecom value="tel:+37250000008"/>
+			<telecom value="mailto:patsient.test@example.org"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!--Patsiendi nimi - kohustuslik välirsiigi isiku korral [0..1]-->
+				<name>
+					<given>Ly</given>
+					<family>Cuusk</family>
+				</name>
+				<!-- sugu - kohustuslik välirsiigi isiku ja tundmatu isiku korral [0..1]-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg  - kohustuslik välirsiigi ja tundmatu isiku korral [0..1]-->
+				<birthTime value="19890505"/>
+				<!-- CDA skeemi laiendus: COCT_MT030200UV04.Person -->
+				<ext:patientPerson ext:HL7-ClassName="PSN" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<!--surmaaeg [0..1]-->
+					<ext:deceasedTime value="20100420"/>
+					<!--Mall: NAKIS_Patsiendi andmed (Nakkushaige teatis)-->
+					<ext:asEmployment>
+                    <!-- amet [0..mitu]. Kohustuslik, kui sotsiaalmajanduslik seisund on 1 - töötav või muul juhul, kui patsiendil on amet.
+                    Kui ametit kodeeritult ei ole võimalik edastada siis lubatud on ka vabatekst <ext:jobCode displayName="õpetaja"/> -->
+						<ext:jobCode code="712" codeSystem="1.3.6.1.4.1.28284.6.2.3.1.1" codeSystemName="Amet" displayName="üldehitustöölised"/>
+						<ext:employerOrganization classCode="ORG" determinerCode="INSTANCE">
+							<ext:id nullFlavor="NI"/>
+							<!--töökoht [0..mitu]. Kohustuslik, kui sotsiaalmajanduslik seisund vastavalt klassifikaatorile on 1 - töötav või muul juhul, kui patsiendil on töökoht-->
+							<ext:name>Töökoha nimi</ext:name>
+						</ext:employerOrganization>
+					</ext:asEmployment>
+					<!-- amet ja töökoht 2
+					<ext:asEmployment>
+						<ext:jobCode code="712" codeSystem="1.3.6.1.4.1.28284.6.2.3.1.1" codeSystemName="Amet" displayName="üldehitustöölised"/>
+						<ext:employerOrganization classCode="ORG" determinerCode="INSTANCE">
+							<ext:id nullFlavor="NI"/>
+							<ext:name>Töökoha nimi 2</ext:name>
+						</ext:employerOrganization>
+					</ext:asEmployment>-->
+					<!--õppeasutus [0..mitu]. Kohustuslik, kui sotsiaalmajanduslik seisund vastavalt klassifikaatorile on 5 - õpilane, üliõpilane-->
+					<ext:asStudent classCode="STD">
+						<ext:schoolOrganization classCode="ORG" determinerCode="INSTANCE">
+							<ext:id nullFlavor="NI"/>
+							<ext:name>Õppeasutuse nimi</ext:name>
+						</ext:schoolOrganization>
+					</ext:asStudent>
+					<!--õppeasutuse nimetus 2
+					<ext:asStudent classCode="STD">
+						<ext:schoolOrganization classCode="ORG" determinerCode="INSTANCE">
+							<ext:id nullFlavor="NI"/>
+							<ext:name>Õppeasutuse nimi 2</ext:name>
+						</ext:schoolOrganization>
+					</ext:asStudent>-->
+					<!--Mall: Sotsiaalmajanduslik seisund [1]-->
+					<ext:asMember classCode="MBR">
+						<ext:groupEntity classCode="ORG" determinerCode="INSTANCE">
+							<ext:id extension="1" root="1.3.6.1.4.1.28284.6.2.3.9.2" assigningAuthorityName="töötav"/>
+						</ext:groupEntity>
+					</ext:asMember>
+				</ext:patientPerson>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- NAKIS_Patsient LÕPP-->
+	<!-- Mall: Tervishoiutöötaja_autor-->
+	<author typeCode="AUT">
+		<!-- dokumendi koostamise aeg (seotud objekti loomise kuupäev ja kellaaeg) [1]-->
+		<time value="20100422150550"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!--tervishoiutöötaja kood (OID: 1.3.6.1.4.1.28284.6.2.4.9) [1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90006"/>
+			<!-- CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+			<!--Mall: Eriala [1]-->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!--eriala kood ja nimetus [1]-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E160" assigningAuthorityName="infektsioonhaigused"/>
+			</ext:asLicencedEntity>
+			<!-- laienduse lõpp-->
+			<!-- tervishoiutöötaja tüüp (tehniline) [1]-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!--kontaktandmed [1..mitu] - NAKIS teatiste puhul on autor arsti telefoninumber kohustuslik-->
+			<telecom value="tel:+3725000001"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- tervishoiutöötaja eesnimi [1]-->
+					<given>Kerstin</given>
+					<!-- tervishoiutöötaja perekonnanimi [1]-->
+					<family>Kase</family>
+				</name>
+			</assignedPerson>
+			<!-- MALL: Tervishoiuasutus_autor [1]-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!-- THO (THA-s registreeritud asutuse) registrikood [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- TTO nimi [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<!-- kontaktandmed [0..mitu]-->
+				<telecom value="tel:+3725000001"/>
+				<telecom value="mailto:info.haigla@example.org"/>
+				<telecom value="fax:+3725000001"/>
+				<!-- asutuse aadress [1]-->
+				<addr use="PHYS">
+					<!-- riigi kood -->
+					<country>EST</country>
+					<!-- maakond-->
+					<county>Harju</county>
+					<!-- linn/vald-->
+					<city>Tallinn</city>
+					<!-- tänav/küla-->
+					<streetName>J.Sütiste</streetName>
+					<!--maja nr-->
+					<houseNumber>19</houseNumber>
+					<!--EHAKi kood või ADR-ID-->
+					<unitID>0784</unitID>
+					<!--EHAK või ADR-ID-->
+					<unitType>EHAK</unitType>
+					<!-- postiindeks-->
+					<postalCode>50700</postalCode>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!--Mall: Sisestaja (CDA) [1]-->
+	<dataEnterer>
+		<!--tegevuse toimumise kuupäev- ja kellaaeg [1]-->
+		<time value="20100422150550"/>
+		<assignedEntity>
+			<!-- dokumendi sisestaja tervishoiutöötaja kood või Eesti isikukood [1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="N90001"/>
+			<assignedPerson>
+				<name>
+					<!-- eesnimi [1]-->
+					<given>Rita</given>
+					<!--  perekonnanimi [1]-->
+					<family>Mõttus</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+				<!--Asutuse (TTO) Äriregistri kood [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!--Asutuse (TTO) nimi [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedOrganization>
+		</assignedEntity>
+	</dataEnterer>
+	<!-- Mall: Vastutaja [1]-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse (TTO) registrikood [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- vastutaja asutuse nimetus [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- Vastutaja lõpp-->
+	<!--Mall: NAKIS_Registreerimise koht [1] Nakkushaige teatisel on kohustuslik registreerimise koht lisada linna/valla ehk elemendi <city> täpsuses -->
+	<documentationOf>
+		<serviceEvent>
+			<performer typeCode="PRF">
+				<assignedEntity>
+					<!-- tervishoiutöötaja kood või Eesti isikukood [1]-->
+					<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90006"/>
+					<!--Registreerimise koht [1]-->
+					<addr>
+						<!--Maakond-->
+						<county>Harjumaa</county>
+						<!--EHAK klassifikaatori kood või ADR-ID-->
+						<unitID>37</unitID>
+						<!--EHAK või ADR-ID-->
+						<unitType>EHAK</unitType>
+					</addr>
+				</assignedEntity>
+			</performer>
+		</serviceEvent>
+	</documentationOf>
+	<!--Mall: NAKIS_Haigestumine [1]-->
+	<componentOf>
+		<encompassingEncounter>
+			<!--haigestumise kuupäev [1]-->
+			<effectiveTime>
+				<low value="20070628"/>
+			</effectiveTime>
+		</encompassingEncounter>
+	</componentOf>
+	<!-- Mall: Seotud dokument [0..1]
+		RPLC - asendatakse dokument uue versiooniga
+		<relatedDocument typeCode="RPLC">
+		<parentDocument>
+		seotud dokumendi number [1]
+		<id root="DokumendiNumbriOID" extension="DokumendiNumber"/>
+		seotud dokumendi versioon [0..1]
+		<versionNumber value="1"/>
+		</parentDocument>
+		</relatedDocument>
+		-->
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!--Mall: NAKIS_Nakkushaige teatise diagnooside sektsioon [1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!--sektsiooni kood [1]-->
+					<!--SNOMED: Diagnoos: ConceptId: 64572001 Fully Specified Name: Disease (disorder)  -->
+					<code code="64572001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diagnoos"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Diagnoos</title>
+					<!-- tekstilise kirjelduse algus [1]-->
+					<text>
+						<list>
+							<item>
+								<caption>Diagnoos</caption>
+								<content>
+								Kood1 - Nimetus1
+								Arsti sõnaline diagnoos 1
+								13.07.2007
+								esmashaigestumine
+								Põhidiagnoos
+								Mikrobioloogiline
+								Laboratoorse kinnituse kuupäev: 13.7.2007
+								Laboriteatise ID: OID: LaboriteatiseOID NR: LaboriteatiseID
+							</content>
+							</item>
+							<item>
+								<caption>Hepatiidi levikutee</caption>
+								<content>Sugulisel teel - hetero</content>
+							</item>
+							<item>
+								<caption>Suguhaiguste levikutee</caption>
+								<content>Heteroseksuaalne</content>
+							</item>
+							<item>
+								<caption>Muude haiguste levikutee</caption>
+								<content>Muu levikutee kirjeldus</content>
+							</item>
+							<item>
+								<caption>Haiguse tekitaja alamliik</caption>
+								<content>Salmonelloos</content>
+							</item>
+							<item>
+								<caption>Tekitaja muu alamliik</caption>
+								<content>Muu haigustekitaja</content>
+							</item>
+							<item>
+								<caption>Rasedus</caption>
+								<content>Jah</content>
+							</item>
+							<item>
+								<caption>Raseduse nädal</caption>
+								<content>13</content>
+							</item>
+							<item>
+								<caption>Antiviraalsete ravimite kasutamine viimase 14 päeva jooksul</caption>
+								<content>Jah</content>
+							</item>
+							<item>
+								<caption>Kemoprofülaktika</caption>
+								<content>Jah</content>
+							</item>
+							<item>
+								<caption>Hospitaliseerimise kuupäev</caption>
+								<content>14.7.2007</content>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Diagnoos kuupäevaga [1]-->
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<!--diagnoos (mõiste) [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus: lõplik (completed) [1]-->
+							<statusCode code="completed"/>
+							<!-- diagnoosi määramise kuupäev [1]-->
+							<effectiveTime value="20070713"/>
+							<!-- diagnoosi kood ja väärtus vastavalt klassifikaatorile Nakkushaiguste nimekiri RHK-10 järgi [1]-->
+							<value code="A08.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.117.2" codeSystemName="Nakkushaiguste nimekiri RHK-10 järgi" displayName="Muu viirusenteriit" xsi:type="CD">
+								<!-- sõnaline diagnoos: arsti poolt sisestatud vabatekst -->
+								<originalText>Arsti sõnaline diagnoos 1</originalText>
+								<!-- diagnoosi statistiline liik  -->
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="esmashaigestumine"/>
+								</qualifier>
+							</value>
+							<!-- diagnoosi liik klassifikaatorist [1]-->
+							<interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Põhihaigus"/>
+							<!--Mall: Lõpliku diagnoosi kinnituse meetod [1..mitu]-->
+							<!-- diagnoosi kinnituse meetodid klassifikaatorist (juhul, kui diagnoos ei kinnitatud laboriteatisega (= saatekirja vastus))
+							Võimalikud valikud klassifikaatorist:
+							<methodCode code="CLINIC" codeSystem="1.3.6.1.4.1.28284.6.2.1.124.1" codeSystemName="Diagnoosi kinnituse meetod" displayName="Kliiniline"/>
+							<methodCode code="EPID" codeSystem="1.3.6.1.4.1.28284.6.2.1.124.1" codeSystemName="Diagnoosi kinnituse meetod" displayName="Epidemioloogiline"/>-->
+							<!--Mall: NAKIS_Lõpliku kliinilise diagnoosi laboratoorne kinnitamine [0..mitu]. Kohustuslik juhul, kui diagnoos kinnitatakse saatekirja vastuse alusel-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--SNOMED: Laboratoorne kinnitamine: ConceptId: 165331007 Laboratory procedure performed (situation) [1]-->
+									<code code="165331007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Laboratoorne kinnitamine"/>
+									<!-- laboratoorse kinnituse kuupäev [1]-->
+									<effectiveTime value="20070713"/>
+									<!--Mall: Diagnoosi kinnituse meetod [1] Versioonis 3.1 muudetud loendi muudatuse tõttu kordsust 1..* -> 1 --> 
+									<!-- diagnoosi kinnituse meetodid klassifikaatorist (juhul, kui diagnoos kinnitati laboriteatisega). Klassifikaatorist: LAB -->
+									<methodCode code="LAB" codeSystem="1.3.6.1.4.1.28284.6.2.1.124.2" codeSystemName="Diagnoosi kinnituse meetod" displayName="Laboratoorne"/>
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!--Laboriteatise ehk saatekirja vastuse number [0..1]-->
+											<id root="LaboriteatiseOID" extension="LaboriteatiseID1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entryRelationship>
+							<!--Mall: NAKIS_Lõpliku kliinilise diagnoosi laboratoorne kinnitamine-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--SNOMED: Laboratoorne kinnitamine: ConceptId: 165331007 Laboratory procedure performed (situation) [1]-->
+									<code code="165331007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Laboratoorne kinnitamine"/>
+									<!-- laboratoorse kinnituse kuupäev [1]-->
+									<effectiveTime value="20070714"/>
+									<!--Mall: Diagnoosi kinnituse meetod [1] Versioonis 3.1 muudetud loendi muudatuse tõttu kordsust 1..* -> 1-->
+									<!-- diagnoosi kinnituse meetodid klassifikaatorist (juhul, kui diagnoos kinnitati laboriteatisega). Klassifikaatorist: LAB-->
+									<methodCode code="LAB" codeSystem="1.3.6.1.4.1.28284.6.2.1.124.2" codeSystemName="Diagnoosi kinnituse meetod" displayName="Laboratoorne"/>
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!--Laboriteatise ehk saatekirja vastuse number [1]-->
+											<id root="LaboriteatiseOID" extension="LaboriteatiseID2"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<!--Peab olema kasutatud kas NAKIS_Hepatiidi levikutee, NAKIS_Suguhaiguste levikutee või NAKIS_Muude haiguste levikutee-->
+					<!--Mall: NAKIS_Hepatiidi levikutee [0..1]-->
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<!--hepatiidi levikutee: ConceptId: 161535005 History of - liver disease (situation) [1]-->
+							<code code="161535005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hepatiidi levikutee"/>
+							<!-- hepatiidi levikutee klassifikaator [1]-->
+							<value code="HEP_SPREAD_VEN_HET" codeSystem="1.3.6.1.4.1.28284.6.2.1.125.1" codeSystemName="Hepatiidi levikutee" displayName="Sugulisel teel - hetero" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<!--Mall: NAKIS_Suguhaiguste levikutee [0..1]-->
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<!--suguhaiguste levikutee: ConceptId: 8098009  Sexually transmitted infectious disease (disorder) [1]-->
+							<code code="8098009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Suguhaiguste levikutee"/>
+							<!-- suguhaiguste levikutee klassifikaator [1]-->
+							<value code="VEN_SPREAD_HETER" codeSystem="1.3.6.1.4.1.28284.6.2.1.126.1" codeSystemName="Suguhaiguste levikutee" displayName="Heteroseksuaalne" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<!--Mall: NAKIS_Muude haiguste levikutee [0..1]-->
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<!--muu:  ConceptId: 414018003  Disease transmitted by tick (navigational concept) / ConceptId: 416086007 Food-borne transmission (qualifier value) [1]-->
+							<code code="414018003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Puugi kaudu levikutee"/>
+							<!--muude haiguste levikutee [1]-->
+							<text>Muu levikutee kirjeldus</text>
+						</observation>
+					</entry>
+					<!--Mall: NAKIS_Haigustekitaja [0..1]-->
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- SNOMED: ConceptId: 365690003 Finding of presence of organism (finding) [1]-->
+							<code code="365690003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Haigustekitaja nimetus"/>
+							<!-- muu haigustekitaja [0..1] -->
+							<text>Muu haigustekitaja</text>
+							<!-- haigustekitaja kood ja nimetus haigustekitaja [0..1]-->
+							<value code="Kood" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Salmonelloos" xsi:type="CD">
+								<!-- tõlkekood alamliigi klassifikaatorist [1] -->
+								<translation code="76073000" codeSystem="1.3.6.1.4.1.28284.6.2.1.127.1" codeSystemName="Haigustekitaja" displayName="Salmonella Aba" xsi:type="CD"/>
+							</value>
+						</observation>
+					</entry>
+					<!--Mall: Rasedus_tõeväärtus [1]-->
+					<entry>
+						<!--Jah: negationInd="false" [1]-->
+						<observation classCode="OBS" moodCode="EVN" negationInd="false">
+							<!-- 289908002 Pregnancy [1]-->
+							<code code="289908002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Rasedus"/>
+							<!--Mall: Raseduse kestvus (raseduse korral kohustuslik)-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Raseduse kestvus: 366323009 Finding of length of gestation (finding)  [1]-->
+									<code code="366323009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Raseduse kestvus"/>
+									<!-- nädalate arv [1]-->
+									<value xsi:type="PQ" value="13" unit="wk"/>
+									<!-- päevade arv [0..1], vahemikus 1-6-->
+									<value xsi:type="PQ" value="3" unit="d"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<!-- Mall: NAKIS_Kemoprofülaktika [1]-->
+					<entry typeCode="COMP">
+						<!--Jah: negationInd="false", Ei: negationInd="true" [1]-->
+						<procedure classCode="PROC" moodCode="EVN" negationInd="false">
+							<!-- Kemoprofülaktika : SNOMED: ConceptId: 171074006 Requires protection against malaria (procedure) [1]-->
+							<code code="171074006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kemoprofülaktika"/>
+							<!--Staatus: lõpetatud (completed) või katkestatud (aborted) [1]-->
+							<statusCode code="completed"/>
+						</procedure>
+					</entry>
+					<!--Mall: NAKIS_Haige ravimine haiglas [0..1]-->
+					<entry>
+						<encounter classCode="ENC" moodCode="EVN">
+							<!-- raviasutuses viibimine [1]-->
+							<code code="STAT" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.1" codeSystemName="Raviasutuses viibimine" displayName="käesolev statsionaarne haigusjuht"/>
+							<!--Hospitaliseerimise kuupäev [1]-->
+							<effectiveTime>
+								<low value="20070714"/>
+							</effectiveTime>
+						</encounter>
+					</entry>
+				</section>
+			</component>
+			<!--Mall: NAKIS_Välisriigis viibimise sektsioon [0..1]-->
+				<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood [1] -->
+					<!--Patsiendi asukoht: SNOMED: Finding of physical location of patient (finding) ConceptId: 217315002 -->
+					<code code="217315002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Patsiendi asukoht"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Välisriigis viibimine</title>
+					<!-- tekstilise kirjelduse algus [1]-->
+					<text>
+						<list>
+							<item>
+								<caption>Välisriigis viibimine</caption>
+								<content>1.6.2007 - 10.6.2007 Itaalia</content>
+							</item>
+							<item>
+								<caption>Välisriigis viibimine</caption>
+								<content>10.6.2007 - 15.6.2007 Prantsusmaa</content>
+							</item>
+						</list>
+					</text>
+					<!-- tekstilise kirjelduse lõpp-->
+					<!--Mall: NAKIS_Välisriigis viibimine [1..mitu]-->
+					<entry>
+						<act classCode="INC" moodCode="EVN">
+							<!--Patsiendi asukoht: SNOMED: Finding of physical location of patient (finding) ConceptId: 428735001 [1]-->
+							<code code="428735001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Patsiendi asukoht"/>
+							<!--välisriigis viibimise aeg [1]-->
+							<effectiveTime>
+								<low value="20070601"/>
+								<high value="20070610"/>
+							</effectiveTime>
+							<!--Välisriik [1] 3-täheline (mitte numbriline) kood vastavalt klassifikaatorile Riigi kood-->
+							<subject typeCode="SBJ">
+								<relatedSubject classCode="PAT">
+									<addr use="PHYS">
+										<country>ITA</country>
+									</addr>
+								</relatedSubject>
+							</subject>
+						</act>
+					</entry>
+					<!--Mall: NAKIS_Välisriigis viibimine-->
+					<entry>
+						<act classCode="INC" moodCode="EVN">
+							<!--Patsiendi asukoht: SNOMED: Finding of physical location of patient (finding) ConceptId: 428735001 [1]-->
+							<code code="428735001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Patsiendi asukoht"/>
+							<!--välisriigis viibimise aeg [1]-->
+							<effectiveTime>
+								<low value="20070610"/>
+								<high value="20070615"/>
+							</effectiveTime>
+							<!--Välisriik [1] 3-täheline kood vastavalt klassifikaatorile Riigi kood-->
+							<subject typeCode="SBJ">
+								<relatedSubject classCode="PAT">
+									<addr use="PHYS">
+										<country>FRA</country>
+									</addr>
+								</relatedSubject>
+							</subject>
+						</act>
+					</entry>
+				</section>
+			</component>
+			<!--*******************-->
+			<!--Mall: NAKIS_Loomahammustuse sektsioon [0..1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood [1]-->
+					<!--Loomahammustus: SNOMED: ConceptId: 31986002  Animal bite (morphologic abnormality) 
+						või
+						Puugirünne: SNOMED: ConceptId: 95898004 Tick bite (disorder) [1]-->
+					<code code="95898004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Puugirünne"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Puugirünne</title>
+					<!-- tekstilise kirjelduse algus [1]-->
+					<text>
+						<paragraph>
+							<content>
+								Esmase pöördumise kuupäev: 1.7.2007
+								Puugiründe kuupäev: 1.6.2007
+								Puuk
+								Kihelkonna vald
+								Looma jälgimine: ei
+							</content>
+						</paragraph>
+					</text>
+					<!-- tekstilise kirjelduse lõpp-->
+					<!--Mall: NAKIS_Esmane pöördumine [0..1]. Teatud diagnooside korral on esmase pöördumise kuupäeva määramine kohustuslik. Vt standardist viidet Terviseameti abimaterjalile.-->
+					<entry>
+						<encounter classCode="ENC" moodCode="EVN">
+							<!--Esmane pöördumine: SNOMED: ConceptId: 414260005 First outpatient appointment date (finding) [1] -->
+							<code code="414260005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Esmase pöördumise kuupäev"/>
+							<!--esmane pöördumine [1]-->
+							<effectiveTime value="20070701"/>
+						</encounter>
+					</entry>
+					<!--Mall: NAKIS_Loomahammustus [1]-->
+					<entry>
+						<act classCode="INC" moodCode="EVN">
+							<!--Loomahammustus: SNOMED: ConceptId: 31986002  Animal bite (morphologic abnormality) /  Puugirünne: SNOMED: ConceptId: 95898004 Tick bite (disorder) [1]-->
+							<code code="95898004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Puugirünne"/>
+							<!--Loomahammustuse / puugiründe kuupäev kuupäeva (aaaakkpp) või kuu (aaaakk) täpsuses [0..1]. Teatud diagnooside korral kohustuslik! Vt standardist viidet Terviseameti abimaterjalile-->
+							<effectiveTime value="20070601"/>
+							<!-- loomaliik [0..1], aga nakkushaige teatisel on teatud diagnooside korral looma liigi määramine kohustuslik. Vt standardist viidet Terviseameti abimaterjalile-->
+							<subject typeCode="SBJ">
+								<relatedSubject>
+									<code code="SPECIES_OTHER" codeSystem="1.3.6.1.4.1.28284.6.2.3.23.1" codeSystemName="Loomaliik" displayName="muu loom"/>
+									<!--Puugiründe koht (linn/vald) Eestis [0..1]. Teatud diagnooside korral kohustuslik! Vt standardist viidet Terviseameti abimaterjalile-->
+									<addr>
+										<!--vald/linn-->
+										<city>Kihelkonna vald</city>
+										<!-- rünnaku koha EHAK kood -->
+										<unitID>0301</unitID>
+									</addr>
+								</relatedSubject>
+							</subject>
+							<!--Mall: NAKIS_Looma jälgmine [0..1]. Teatud diagnooside korral kohustuslik! Vt standardist viidet Terviseameti abimaterjalile-->
+							<entryRelationship typeCode="COMP">
+								<!--jah: negationInd='false', ei: negationInd='true', ei ole teada: nullFlavor="NI" [1]-->
+								<observation classCode="OBS" moodCode="EVN" negationInd="true">
+									<!--SNOMED: ConceptId:159828007 Domestic animal attendant (occupation) [1]-->
+									<code code="159828007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Looma jälgmine"/>
+								</observation>
+							</entryRelationship>
+						</act>
+					</entry>
+				</section>
+			</component>
+			<!--*******************-->
+			<!--Mall: NAKIS_Immuniseerimise sektsioon [0..1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood [1]-->
+					<!--Immuniseerimine: SNOMED: ConceptId: 304250009 Immunization status (finding) -->
+					<code code="304250009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Immuniseerimine"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Andmed immuniseerimise kohta</title>
+					<!-- tekstilise kirjelduse algus [1]-->
+					<text>
+						<paragraph>
+							<content>
+								Immuniseeritud diagnoositud haiguse vastu: Jah
+								Dooside arv: 1
+								VIimase immuniseerimise kuupäev: 1.1.2006
+							</content>
+						</paragraph>
+					</text>
+					<!--tekstilise kirjelduse lõpp-->
+					<!--Mall: NAKIS_Immuniseerimine [1]-->
+					<entry>
+						<!-- Immuniseeritud diagnoositud haiguse vastu: Jah: negationInd="false", Ei: negationInd="true", Ei ole teada: nullFlavor="NI" (no information) [1].
+						Teatud diagnooside korral on selle määramine kohustuslik! Vt standardist viidet Terviseameti abimaterjalile-->
+						<procedure classCode="PROC" moodCode="EVN" negationInd="false">
+							<!--Immuniseerimine: SNOMED: ConceptId: 304250009 Immunization status (finding) [1] -->
+							<code code="304250009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Immuniseerimine"/>
+							<!--Viimase immuniseerimise kuupäev. Kui ei ole teada, siis nullFlavor="NI" (no information) [1]-->
+							<effectiveTime value="20060101"/>
+							<entryRelationship typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!--Dooside arv.Kui ei ole teada, siis nullFlavor="NI" (no information) [1]-->
+									<doseQuantity value="1"/>
+									<!--tühi consumable element: NA - not asked [1]-->
+									<consumable nullFlavor="NA">
+										<manufacturedProduct nullFlavor="NA">
+											<manufacturedLabeledDrug nullFlavor="NA"/>
+										</manufacturedProduct>
+									</consumable>
+								</substanceAdministration>
+							</entryRelationship>
+						</procedure>
+					</entry>
+				</section>
+			</component>
+			<!--*******************-->
+			<!--Mall: Märkused [0..1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood= "REM" [1]-->
+					<code code="REM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Märkused"/>
+					<!-- sektsiooni pealkiri []-->
+					<title>Lisainfo</title>
+					<!-- märkused vabatekstiväli [1]-->
+					<text>
+						<paragraph ID="REM">
+							<content>Lisainfo vabas vormis</content>
+						</paragraph>
+					</text>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>

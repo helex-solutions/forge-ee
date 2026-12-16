@@ -1,0 +1,123 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-el-dok-andmed",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-el-dok-andmed",
+  "version": "0.1.0",
+  "name": "RtaElDokAndmed",
+  "title": "RtaElDokAndmed (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The entitlement-document data of a patient insured in another EU member state, carried on a raviarve.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-el-dok-andmed",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-el-dok-andmed",
+        "path": "rta-el-dok-andmed",
+        "short": "RtaElDokAndmed (X-Road wire type)",
+        "definition": "The entitlement-document data of a patient insured in another EU member state, carried on a raviarve."
+      },
+      {
+        "id": "rta-el-dok-andmed.dokumendiLiik",
+        "path": "rta-el-dok-andmed.dokumendiLiik",
+        "short": "dokumendiLiik",
+        "definition": "Wire element dokumendiLiik (ElDokumendiLiikType) of rtaElDokAndmedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/el-dokumendi-liik"
+        }
+      },
+      {
+        "id": "rta-el-dok-andmed.dokumendiNumber",
+        "path": "rta-el-dok-andmed.dokumendiNumber",
+        "short": "dokumendiNumber",
+        "definition": "Wire element dokumendiNumber (string) of rtaElDokAndmedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-el-dok-andmed.valjastatudKp",
+        "path": "rta-el-dok-andmed.valjastatudKp",
+        "short": "valjastatudKp",
+        "definition": "Wire element valjastatudKp (date) of rtaElDokAndmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-el-dok-andmed.kehtibAlatesKp",
+        "path": "rta-el-dok-andmed.kehtibAlatesKp",
+        "short": "kehtibAlatesKp",
+        "definition": "Wire element kehtibAlatesKp (date) of rtaElDokAndmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-el-dok-andmed.kehtibKuniKp",
+        "path": "rta-el-dok-andmed.kehtibKuniKp",
+        "short": "kehtibKuniKp",
+        "definition": "Wire element kehtibKuniKp (date) of rtaElDokAndmedType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-el-dok-andmed.padevaAsutuseKood",
+        "path": "rta-el-dok-andmed.padevaAsutuseKood",
+        "short": "padevaAsutuseKood",
+        "definition": "Wire element padevaAsutuseKood (string) of rtaElDokAndmedType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

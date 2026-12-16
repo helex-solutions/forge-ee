@@ -1,0 +1,215 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "replenishment-order",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/blood/replenishment-order",
+  "version": "0.1.0",
+  "name": "ReplenishmentOrder",
+  "title": "Replenishment order (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "A blood stock replenishment order to the blood centre, as bld hands it to the ledger. One entry of the request message of the event blood-replenishment-order (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/blood/replenishment-order",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "replenishment-order",
+        "path": "replenishment-order",
+        "short": "Replenishment order (message model)",
+        "definition": "A blood stock replenishment order to the blood centre, as bld hands it to the ledger. One entry of the request message of the event blood-replenishment-order (IXE.17 § The message)."
+      },
+      {
+        "id": "replenishment-order.orderId",
+        "path": "replenishment-order.orderId",
+        "short": "Order",
+        "definition": "The local id of the order.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.identifier",
+        "path": "replenishment-order.identifier",
+        "short": "Identifier",
+        "definition": "The order's business identifier.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.hospital",
+        "path": "replenishment-order.hospital",
+        "short": "Hospital",
+        "definition": "The ordering hospital.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.lines",
+        "path": "replenishment-order.lines",
+        "short": "Lines",
+        "definition": "The products ordered.",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.lines.productCode",
+        "path": "replenishment-order.lines.productCode",
+        "short": "Product",
+        "definition": "The blood product code.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.lines.abo",
+        "path": "replenishment-order.lines.abo",
+        "short": "ABO",
+        "definition": "The ABO group.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.lines.rhd",
+        "path": "replenishment-order.lines.rhd",
+        "short": "RhD",
+        "definition": "The RhD type.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.lines.quantity",
+        "path": "replenishment-order.lines.quantity",
+        "short": "Quantity",
+        "definition": "How many units, at least one.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.lines.requirements",
+        "path": "replenishment-order.lines.requirements",
+        "short": "Requirements",
+        "definition": "Special requirements of the units.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.priority",
+        "path": "replenishment-order.priority",
+        "short": "Priority",
+        "definition": "The priority of the order; routine by default.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.neededBy",
+        "path": "replenishment-order.neededBy",
+        "short": "Needed by",
+        "definition": "When the units are needed.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.forPatient",
+        "path": "replenishment-order.forPatient",
+        "short": "For patient",
+        "definition": "The patient the order is for.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.forPatient.pseudonym",
+        "path": "replenishment-order.forPatient.pseudonym",
+        "short": "Pseudonym",
+        "definition": "The patient's pseudonym.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "replenishment-order.forPatient.requirements",
+        "path": "replenishment-order.forPatient.requirements",
+        "short": "Requirements",
+        "definition": "The patient's transfusion requirements.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "incapacity-registry-outcome",
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-registry-outcome",
+  "version": "0.1.0",
+  "name": "IncapacityRegistryOutcome",
+  "title": "Incapacity registry outcome (exchange model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "What the registry made of a write. Three shapes: accepted, rejected, or handed to the transport and still in flight.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/incapacity-registry-outcome",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "incapacity-registry-outcome",
+        "path": "incapacity-registry-outcome",
+        "short": "Incapacity registry outcome (exchange model)",
+        "definition": "What the registry made of a write. Three shapes: accepted, rejected, or handed to the transport and still in flight."
+      },
+      {
+        "id": "incapacity-registry-outcome.success",
+        "path": "incapacity-registry-outcome.success",
+        "short": "Accepted",
+        "definition": "True when the registry accepted the write. False covers both a rejection and a write still in flight, so read it together with pending.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registry-outcome.errorMessage",
+        "path": "incapacity-registry-outcome.errorMessage",
+        "short": "Rejection",
+        "definition": "Why the registry rejected the write, or why it could not be reached. Present only on a rejection.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registry-outcome.registryId",
+        "path": "incapacity-registry-outcome.registryId",
+        "short": "Registry id",
+        "definition": "The identifier the registry assigned, on a registration it accepted.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registry-outcome.registryStatus",
+        "path": "incapacity-registry-outcome.registryStatus",
+        "short": "Registry status",
+        "definition": "The status the certificate now holds in the registry.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registry-outcome.timestamp",
+        "path": "incapacity-registry-outcome.timestamp",
+        "short": "Observed at",
+        "definition": "When this outcome was observed.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "instant"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registry-outcome.pending",
+        "path": "incapacity-registry-outcome.pending",
+        "short": "Still in flight",
+        "definition": "True when the write was handed to the transport asynchronously and the outcome will arrive later as an event. Local state must not advance on a pending outcome.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "incapacity-registry-outcome.submissionRef",
+        "path": "incapacity-registry-outcome.submissionRef",
+        "short": "Submission",
+        "definition": "The transport's request id, when it answered with one. Used to correlate the later outcome event.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      }
+    ]
+  }
+}

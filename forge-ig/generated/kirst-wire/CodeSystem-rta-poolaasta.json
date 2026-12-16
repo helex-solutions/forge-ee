@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaPoolaastaCs",
+  "id": "rta-poolaasta",
+  "title": "Poolaasta",
+  "description": "Codes rtaPoolaastaType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-poolaasta",
+  "concept": [
+    {
+      "code": "1",
+      "display": "I poolaasta"
+    },
+    {
+      "code": "2",
+      "display": "II poolaasta"
+    },
+    {
+      "code": "Y",
+      "display": "Aasta"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

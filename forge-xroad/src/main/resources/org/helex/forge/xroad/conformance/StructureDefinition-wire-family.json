@@ -1,0 +1,57 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "wire-family",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-bind"
+    }
+  ],
+  "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+  "name": "WireFamily",
+  "title": "Wire family",
+  "status": "draft",
+  "description": "The service family this model belongs to: the group of operations a registry's own documentation treats as one subject, and the data types those operations reach. A message carries its operation's family; a data type carries the family that reaches it, or the registry's shared code when operations of more than one family reach it. The codes are a registry's own partition, declared alongside its operation list and not derived from the schema, because which operations form a family is a statement about the service and not something the WSDL records. Absence means the family is not declared for that model, which is a gap to fill rather than a model that belongs nowhere -- so a consumer should treat it as unclassified and must not infer a family from the model's name.",
+  "fhirVersion": "5.0.0",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "expression": "StructureDefinition",
+      "type": "element"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Wire family",
+        "definition": "The service family this model belongs to: the group of operations a registry's own documentation treats as one subject, and the data types those operations reach. A message carries its operation's family; a data type carries the family that reaches it, or the registry's shared code when operations of more than one family reach it. The codes are a registry's own partition, declared alongside its operation list and not derived from the schema, because which operations form a family is a statement about the service and not something the WSDL records. Absence means the family is not declared for that model, which is a gap to fill rather than a model that belongs nowhere -- so a consumer should treat it as unclassified and must not infer a family from the model's name."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://helex.org/fhir/StructureDefinition/wire-family"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      }
+    ]
+  }
+}

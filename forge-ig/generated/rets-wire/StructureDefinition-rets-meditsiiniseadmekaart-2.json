@@ -1,0 +1,193 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-meditsiiniseadmekaart-2",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-meditsiiniseadmekaart-2",
+  "version": "0.1.0",
+  "name": "RetsMeditsiiniseadmekaart2",
+  "title": "RetsMeditsiiniseadmekaart2 (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type meditsiiniseadmekaart2Type, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-meditsiiniseadmekaart-2",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-meditsiiniseadmekaart-2",
+        "path": "rets-meditsiiniseadmekaart-2",
+        "short": "RetsMeditsiiniseadmekaart2 (X-Road wire type)",
+        "definition": "Wire shape of the schema type meditsiiniseadmekaart2Type, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-meditsiiniseadmekaart-2.msNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ms_number"
+          }
+        ],
+        "path": "rets-meditsiiniseadmekaart-2.msNumber",
+        "short": "ms_number",
+        "definition": "Wire element ms_number (string) of meditsiiniseadmekaart2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-meditsiiniseadmekaart-2.limKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lim_kogus"
+          }
+        ],
+        "path": "rets-meditsiiniseadmekaart-2.limKogus",
+        "short": "lim_kogus",
+        "definition": "Wire element lim_kogus (nonNegativeInteger) of meditsiiniseadmekaart2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-meditsiiniseadmekaart-2.limKoguseTyyp",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lim_koguse_tyyp"
+          }
+        ],
+        "path": "rets-meditsiiniseadmekaart-2.limKoguseTyyp",
+        "short": "lim_koguse_tyyp",
+        "definition": "Wire element lim_koguse_tyyp (string) of meditsiiniseadmekaart2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-meditsiiniseadmekaart-2.limKoguseJaak",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lim_koguse_jaak"
+          }
+        ],
+        "path": "rets-meditsiiniseadmekaart-2.limKoguseJaak",
+        "short": "lim_koguse_jaak",
+        "definition": "Wire element lim_koguse_jaak (decimal) of meditsiiniseadmekaart2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-meditsiiniseadmekaart-2.limKehtivus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "lim_kehtivus"
+          }
+        ],
+        "path": "rets-meditsiiniseadmekaart-2.limKehtivus",
+        "short": "lim_kehtivus",
+        "definition": "Wire element lim_kehtivus (ajavahemikType) of meditsiiniseadmekaart2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      },
+      {
+        "id": "rets-meditsiiniseadmekaart-2.msKehtivus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ms_kehtivus"
+          }
+        ],
+        "path": "rets-meditsiiniseadmekaart-2.msKehtivus",
+        "short": "ms_kehtivus",
+        "definition": "Wire element ms_kehtivus (ajavahemikType) of meditsiiniseadmekaart2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik"
+          }
+        ]
+      },
+      {
+        "id": "rets-meditsiiniseadmekaart-2.hyvitamistingimuseKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "hyvitamistingimuse_kood"
+          }
+        ],
+        "path": "rets-meditsiiniseadmekaart-2.hyvitamistingimuseKood",
+        "short": "hyvitamistingimuse_kood",
+        "definition": "Wire element hyvitamistingimuse_kood (string) of meditsiiniseadmekaart2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-meditsiiniseadmekaart-2.hyvitamistingimuseNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "hyvitamistingimuse_nimi"
+          }
+        ],
+        "path": "rets-meditsiiniseadmekaart-2.hyvitamistingimuseNimi",
+        "short": "hyvitamistingimuse_nimi",
+        "definition": "Wire element hyvitamistingimuse_nimi (string) of meditsiiniseadmekaart2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

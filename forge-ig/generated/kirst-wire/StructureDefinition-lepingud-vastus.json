@@ -1,0 +1,54 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "lepingud-vastus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/lepingud-vastus",
+  "version": "0.1.0",
+  "name": "LepingudVastus",
+  "title": "LepingudVastus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type lepingudVastusType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/lepingud-vastus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "lepingud-vastus",
+        "path": "lepingud-vastus",
+        "short": "LepingudVastus (X-Road wire type)",
+        "definition": "Wire shape of the schema type lepingudVastusType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "lepingud-vastus.item",
+        "path": "lepingud-vastus.item",
+        "short": "item",
+        "definition": "Wire element item (lepingVastusType) of lepingudVastusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/leping-vastus"
+          }
+        ]
+      }
+    ]
+  }
+}

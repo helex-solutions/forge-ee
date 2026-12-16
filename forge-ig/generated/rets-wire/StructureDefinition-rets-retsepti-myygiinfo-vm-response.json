@@ -1,0 +1,509 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsepti-myygiinfo-vm-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "myygiinfo_maaramine_vmResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "dispensing"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-myygiinfo-vm-response",
+  "version": "0.1.0",
+  "name": "RetsRetseptiMyygiinfoVmResponse",
+  "title": "Välismaal müüdud retseptile müügiinfo määramine",
+  "status": "draft",
+  "experimental": false,
+  "description": "Välismaal müüdud retseptile müügiinfo määramine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `myygiinfo_maaramine_vmResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-myygiinfo-vm-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response",
+        "path": "rets-retsepti-myygiinfo-vm-response",
+        "short": "Välismaal müüdud retseptile müügiinfo määramine",
+        "definition": "Välismaal müüdud retseptile müügiinfo määramine. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `myygiinfo_maaramine_vmResponse`."
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring",
+        "path": "rets-retsepti-myygiinfo-vm-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (retseptiMyygiinfoVMRequestType) of myygiinfo_maaramine_vmResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.apteek",
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.apteek",
+        "short": "apteek",
+        "definition": "Wire element apteek (untyped) of retseptiMyygiinfoVMRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.apteek.riik",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 3
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.apteek.riik",
+        "short": "riik",
+        "definition": "Wire element riik (riikType) of retseptiMyygiinfoVMRequestType.apteek. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 3
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.apteek.apteegiNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "apteegi_nimi"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.apteek.apteegiNimi",
+        "short": "apteegi_nimi",
+        "definition": "Wire element apteegi_nimi (string) of retseptiMyygiinfoVMRequestType.apteek. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.apteek.apteekriNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "apteekri_nimi"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.apteek.apteekriNimi",
+        "short": "apteekri_nimi",
+        "definition": "Wire element apteekri_nimi (string) of retseptiMyygiinfoVMRequestType.apteek. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.apteek.apteegiTelefon",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "apteegi_telefon"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.apteek.apteegiTelefon",
+        "short": "apteegi_telefon",
+        "definition": "Wire element apteegi_telefon (string) of retseptiMyygiinfoVMRequestType.apteek. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.apteek.apteegiEmail",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "apteegi_email"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.apteek.apteegiEmail",
+        "short": "apteegi_email",
+        "definition": "Wire element apteegi_email (string) of retseptiMyygiinfoVMRequestType.apteek. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of retseptiMyygiinfoVMRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.patsiendiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsiendi_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.patsiendiKood",
+        "short": "patsiendi_kood",
+        "definition": "Wire element patsiendi_kood (isikukoodType) of retseptiMyygiinfoVMRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.patsiendiRiik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "patsiendi_riik"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 3
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.patsiendiRiik",
+        "short": "patsiendi_riik",
+        "definition": "Wire element patsiendi_riik (riikType) of retseptiMyygiinfoVMRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "meaningWhenMissing": "Absent means EST (the schema default).",
+        "maxLength": 3
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.ostjaKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ostja_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 7
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.ostjaKood",
+        "short": "ostja_kood",
+        "definition": "Wire element ostja_kood (isikukoodType) of retseptiMyygiinfoVMRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 32
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.ostjaRiik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ostja_riik"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 3
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.ostjaRiik",
+        "short": "ostja_riik",
+        "definition": "Wire element ostja_riik (riikType) of retseptiMyygiinfoVMRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "meaningWhenMissing": "Absent means EST (the schema default).",
+        "maxLength": 3
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.myygiKuupaev",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "myygi_kuupaev"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.myygiKuupaev",
+        "short": "myygi_kuupaev",
+        "definition": "Wire element myygi_kuupaev (date) of retseptiMyygiinfoVMRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.preparaat",
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.preparaat",
+        "short": "preparaat",
+        "definition": "Wire element preparaat (untyped) of retseptiMyygiinfoVMRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.preparaadiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_kood"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.preparaadiKood",
+        "short": "preparaadi_kood",
+        "definition": "Wire element preparaadi_kood (string) of retseptiMyygiinfoVMRequestType.preparaat. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.preparaadiNimetus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "preparaadi_nimetus"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.preparaadiNimetus",
+        "short": "preparaadi_nimetus",
+        "definition": "Wire element preparaadi_nimetus (preparaatNimetusType) of retseptiMyygiinfoVMRequestType.preparaat. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 200
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.atcKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "atc_kood"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.atcKood",
+        "short": "atc_kood",
+        "definition": "Wire element atc_kood (ATCKoodType) of retseptiMyygiinfoVMRequestType.preparaat. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.ravimvorm",
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.ravimvorm",
+        "short": "ravimvorm",
+        "definition": "Wire element ravimvorm (untyped) of retseptiMyygiinfoVMRequestType.preparaat. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.ravimvorm.ravimvormiKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "ravimvormi_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.ravimvorm.ravimvormiKood",
+        "short": "ravimvormi_kood",
+        "definition": "Wire element ravimvormi_kood (ravimvormKoodType) of retseptiMyygiinfoVMRequestType.preparaat.ravimvorm. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.ravimvorm.edqmKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "edqm_kood"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.ravimvorm.edqmKood",
+        "short": "edqm_kood",
+        "definition": "Wire element edqm_kood (string) of retseptiMyygiinfoVMRequestType.preparaat.ravimvorm. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.ravimvorm.edqmNimetus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "edqm_nimetus"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.ravimvorm.edqmNimetus",
+        "short": "edqm_nimetus",
+        "definition": "Wire element edqm_nimetus (string) of retseptiMyygiinfoVMRequestType.preparaat.ravimvorm. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.kogus",
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.kogus",
+        "short": "kogus",
+        "definition": "Wire element kogus (decimal) of retseptiMyygiinfoVMRequestType.preparaat. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.yhikuteKogus",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "yhikute_kogus"
+          }
+        ],
+        "path": "rets-retsepti-myygiinfo-vm-response.paring.preparaat.yhikuteKogus",
+        "short": "yhikute_kogus",
+        "definition": "Wire element yhikute_kogus (ravimikogusType) of retseptiMyygiinfoVMRequestType.preparaat. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimikogus"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.keha",
+        "path": "rets-retsepti-myygiinfo-vm-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptiMyygiinfoVMResponseType) of myygiinfo_maaramine_vmResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-myygiinfo-vm-response.keha.vead",
+        "path": "rets-retsepti-myygiinfo-vm-response.keha.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadArrayType) of retseptiMyygiinfoVMResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-vead-array"
+          }
+        ]
+      }
+    ]
+  }
+}

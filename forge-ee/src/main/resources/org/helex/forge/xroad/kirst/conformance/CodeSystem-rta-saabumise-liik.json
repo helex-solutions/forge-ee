@@ -1,0 +1,37 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RtaSaabumiseLiikCs",
+  "id": "rta-saabumise-liik",
+  "title": "Saabumise liik",
+  "description": "Codes rtaSaabumiseLiikType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/rta-saabumise-liik",
+  "concept": [
+    {
+      "code": "1",
+      "display": "Kiirabiga"
+    },
+    {
+      "code": "2",
+      "display": "Tuli ise"
+    },
+    {
+      "code": "3",
+      "display": "Saatekirjaga"
+    },
+    {
+      "code": "4",
+      "display": "Politseiga ja võrdsustatud asutuse poolt"
+    },
+    {
+      "code": "9",
+      "display": "Muul viisil"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 5
+}

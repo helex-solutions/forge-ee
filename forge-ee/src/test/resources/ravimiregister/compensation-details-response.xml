@@ -1,0 +1,28 @@
+<soodustusedByIDArrayResponse xmlns="http://ravimiregister.x-road.eu">
+    <paring>
+        <Item>5001</Item>
+    </paring>
+    <keha>
+        <Item>
+            <id>5001</id>
+            <pakendiKood>1234567</pakendiKood>
+            <protsent>75</protsent>
+            <kehtibAlates>2026-01-01T00:00:00</kehtibAlates>
+            <kehtibKuni>0000-00-00</kehtibKuni>
+            <haigus>4210</haigus>
+            <vanusAlates>18</vanusAlates>
+            <arstierialad>
+                <Item>
+                    <kood>E300</kood>
+                    <nimi>Kardioloogia</nimi>
+                </Item>
+            </arstierialad>
+            <esmane>true</esmane>
+            <markused>Ravikindlustuse soodustus</markused>
+            <markusekood>12</markusekood>
+            <tingitudToovoimetusest>false</tingitudToovoimetusest>
+            <tingitudVanaduspensionist>false</tingitudVanaduspensionist>
+            <soodusaluseKood>75</soodusaluseKood>
+        </Item>
+    </keha>
+</soodustusedByIDArrayResponse>

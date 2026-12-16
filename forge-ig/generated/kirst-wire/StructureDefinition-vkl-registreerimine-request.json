@@ -1,0 +1,88 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "vkl-registreerimine-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "vkl_registreerimine"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "waiting-list"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-registreerimine-request",
+  "version": "0.1.0",
+  "name": "VklRegistreerimineRequest",
+  "title": "VklRegistreerimineRequest (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the vkl_registreerimine message, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vkl-registreerimine-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "vkl-registreerimine-request",
+        "path": "vkl-registreerimine-request",
+        "short": "VklRegistreerimineRequest (X-Road wire message)",
+        "definition": "Wire shape of the vkl_registreerimine message, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "vkl-registreerimine-request.request",
+        "path": "vkl-registreerimine-request.request",
+        "short": "request",
+        "definition": "Wire element request (vkl_registreerimineRequestType) of vkl_registreerimine. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "vkl-registreerimine-request.request.omanik",
+        "path": "vkl-registreerimine-request.request.omanik",
+        "short": "omanik",
+        "definition": "Wire element omanik (isikLihtType) of vkl_registreerimineRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "vkl-registreerimine-request.request.makseperiood",
+        "path": "vkl-registreerimine-request.request.makseperiood",
+        "short": "makseperiood",
+        "definition": "Wire element makseperiood (vklMakseperioodType) of vkl_registreerimineRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/vkl-makseperiood"
+        }
+      }
+    ]
+  }
+}

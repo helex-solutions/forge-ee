@@ -1,0 +1,188 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rahaline-lisa-rida",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-rida",
+  "version": "0.1.0",
+  "name": "RahalineLisaRida",
+  "title": "RahalineLisaRida (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One row of a financial annex: a planned volume/amount for a specialty (eriala) at a place of service (teenusKoht), plus the realised figures (tegelik, and the year-to-date tegelikAasta). Rows form a tree via reaId / ylemineId (parent row id).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-rida",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rahaline-lisa-rida",
+        "path": "rahaline-lisa-rida",
+        "short": "RahalineLisaRida (X-Road wire type)",
+        "definition": "One row of a financial annex: a planned volume/amount for a specialty (eriala) at a place of service (teenusKoht), plus the realised figures (tegelik, and the year-to-date tegelikAasta). Rows form a tree via reaId / ylemineId (parent row id)."
+      },
+      {
+        "id": "rahaline-lisa-rida.reaId",
+        "path": "rahaline-lisa-rida.reaId",
+        "short": "Row identifier",
+        "definition": "Row identifier.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-rida.ylemineId",
+        "path": "rahaline-lisa-rida.ylemineId",
+        "short": "Parent-row identifier",
+        "definition": "Parent-row identifier (tree grouping).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-rida.eriala",
+        "path": "rahaline-lisa-rida.eriala",
+        "short": "Specialty",
+        "definition": "Specialty.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-eriala"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-rida.teenusKoht",
+        "path": "rahaline-lisa-rida.teenusKoht",
+        "short": "Place of service",
+        "definition": "Place of service.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-asukoht"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-rida.rjArv",
+        "path": "rahaline-lisa-rida.rjArv",
+        "short": "Planned number of treatment cases",
+        "definition": "Planned number of treatment cases.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-rida.summa",
+        "path": "rahaline-lisa-rida.summa",
+        "short": "Planned row amount",
+        "definition": "Planned row amount.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-rida.rjkm",
+        "path": "rahaline-lisa-rida.rjkm",
+        "short": "Planned average cost per case",
+        "definition": "Planned average cost per case.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-rida.rjProtsent1Pa",
+        "path": "rahaline-lisa-rida.rjProtsent1Pa",
+        "short": "Share of cases in the first half-year",
+        "definition": "Share (%) of cases in the first half-year.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-rida.tegelik",
+        "path": "rahaline-lisa-rida.tegelik",
+        "short": "Realised figures",
+        "definition": "Realised figures.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-tegelik"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-rida.tegelikAasta",
+        "path": "rahaline-lisa-rida.tegelikAasta",
+        "short": "Realised figures for the full year",
+        "definition": "Realised figures for the full year.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rahaline-lisa-tegelik"
+          }
+        ]
+      },
+      {
+        "id": "rahaline-lisa-rida.valuuta",
+        "path": "rahaline-lisa-rida.valuuta",
+        "short": "Row amount currency",
+        "definition": "Row amount currency (valuutaType: EUR / EEK).",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/valuuta"
+        }
+      }
+    ]
+  }
+}

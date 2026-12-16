@@ -1,0 +1,200 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-annustamine-rida",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-annustamine-rida",
+  "version": "0.1.0",
+  "name": "RetsAnnustamineRida",
+  "title": "RetsAnnustamineRida (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type annustamineRidaType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-annustamine-rida",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-annustamine-rida",
+        "path": "rets-annustamine-rida",
+        "short": "RetsAnnustamineRida (X-Road wire type)",
+        "definition": "Wire shape of the schema type annustamineRidaType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-annustamine-rida.jrkNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "jrk_number"
+          }
+        ],
+        "path": "rets-annustamine-rida.jrkNumber",
+        "short": "jrk_number",
+        "definition": "Wire element jrk_number (nonNegativeInteger) of annustamineRidaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "rets-annustamine-rida.tykke",
+        "path": "rets-annustamine-rida.tykke",
+        "short": "tykke",
+        "definition": "Wire element tykke (yhikute_kogusType) of annustamineRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "rets-annustamine-rida.tykkeYhik",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tykke_yhik"
+          }
+        ],
+        "path": "rets-annustamine-rida.tykkeYhik",
+        "short": "tykke_yhik",
+        "definition": "Wire element tykke_yhik (yhikAnnusType) of annustamineRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-yhik-annus"
+        }
+      },
+      {
+        "id": "rets-annustamine-rida.kordi",
+        "path": "rets-annustamine-rida.kordi",
+        "short": "kordi",
+        "definition": "Wire element kordi (pikkusType) of annustamineRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "rets-pikkus-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\d{0,3}",
+            "expression": "$this.toString().matches('^\\\\d{0,3}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-annustamine-rida"
+          }
+        ]
+      },
+      {
+        "id": "rets-annustamine-rida.ajayhik",
+        "path": "rets-annustamine-rida.ajayhik",
+        "short": "ajayhik",
+        "definition": "Wire element ajayhik (ajayhikAnnusType) of annustamineRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-ajayhik-annus"
+        }
+      },
+      {
+        "id": "rets-annustamine-rida.hommik",
+        "path": "rets-annustamine-rida.hommik",
+        "short": "hommik",
+        "definition": "Wire element hommik (boolean) of annustamineRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rets-annustamine-rida.louna",
+        "path": "rets-annustamine-rida.louna",
+        "short": "louna",
+        "definition": "Wire element louna (boolean) of annustamineRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rets-annustamine-rida.ohtu",
+        "path": "rets-annustamine-rida.ohtu",
+        "short": "ohtu",
+        "definition": "Wire element ohtu (boolean) of annustamineRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rets-annustamine-rida.oo",
+        "path": "rets-annustamine-rida.oo",
+        "short": "oo",
+        "definition": "Wire element oo (boolean) of annustamineRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "rets-annustamine-rida.periood",
+        "path": "rets-annustamine-rida.periood",
+        "short": "periood",
+        "definition": "Wire element periood (integer) of annustamineRidaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      }
+    ]
+  }
+}

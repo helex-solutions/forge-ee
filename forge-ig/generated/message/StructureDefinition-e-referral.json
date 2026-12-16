@@ -1,0 +1,397 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "e-referral",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-be-target"
+    }
+  ],
+  "url": "https://helex.org/fhir/ixe/StructureDefinition/message/referral/e-referral",
+  "version": "0.1.0",
+  "name": "EReferral",
+  "title": "E-referral (message model)",
+  "status": "draft",
+  "experimental": false,
+  "description": "An e-referral or e-consultation request to the national health information system, as flow hands it to the ledger. One entry of the request message of the event e-referral (IXE.17 § The message).",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://helex.org/fhir/ixe/StructureDefinition/message/referral/e-referral",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "e-referral",
+        "path": "e-referral",
+        "short": "E-referral (message model)",
+        "definition": "An e-referral or e-consultation request to the national health information system, as flow hands it to the ledger. One entry of the request message of the event e-referral (IXE.17 § The message)."
+      },
+      {
+        "id": "e-referral.exchangeId",
+        "path": "e-referral.exchangeId",
+        "short": "Exchange",
+        "definition": "The local id of the national referral exchange.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.serviceRequestId",
+        "path": "e-referral.serviceRequestId",
+        "short": "Service request",
+        "definition": "The local id of the ServiceRequest.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer64"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.patient",
+        "path": "e-referral.patient",
+        "short": "Patient",
+        "definition": "Who is referred.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.encounter",
+        "path": "e-referral.encounter",
+        "short": "Encounter",
+        "definition": "The encounter the referral was written in.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.kind",
+        "path": "e-referral.kind",
+        "short": "Kind",
+        "definition": "Whether it is an e-referral or an e-consultation.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.serviceRequestUrl",
+        "path": "e-referral.serviceRequestUrl",
+        "short": "Service request URL",
+        "definition": "Where the ServiceRequest is read, as /fhir/ServiceRequest/{id}.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.supportingInfo",
+        "path": "e-referral.supportingInfo",
+        "short": "Supporting information",
+        "definition": "What the referral carries with it.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nationalReferralNumber",
+        "path": "e-referral.nationalReferralNumber",
+        "short": "National referral number",
+        "definition": "The national number of the referral, once there is one.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.reason",
+        "path": "e-referral.reason",
+        "short": "Reason",
+        "definition": "Why the operation was requested.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.anamnesis",
+        "path": "e-referral.anamnesis",
+        "short": "Anamnesis",
+        "definition": "The anamnesis of the referral; submit only.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing",
+        "path": "e-referral.nursing",
+        "short": "Nursing",
+        "definition": "The nursing block of a nursing care referral; submit only.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.assessedOn",
+        "path": "e-referral.nursing.assessedOn",
+        "short": "Assessed on",
+        "definition": "When the patient was assessed.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.activities",
+        "path": "e-referral.nursing.activities",
+        "short": "Activities",
+        "definition": "The nursing activities the patient needs.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.activities.code",
+        "path": "e-referral.nursing.activities.code",
+        "short": "Code",
+        "definition": "The activity code.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.activities.display",
+        "path": "e-referral.nursing.activities.display",
+        "short": "Display",
+        "definition": "The activity display.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.activities.note",
+        "path": "e-referral.nursing.activities.note",
+        "short": "Note",
+        "definition": "A note on the activity.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.activities.every",
+        "path": "e-referral.nursing.activities.every",
+        "short": "Frequency",
+        "definition": "How often the activity is done.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.activities.every.value",
+        "path": "e-referral.nursing.activities.every.value",
+        "short": "Value",
+        "definition": "The number of units between activities.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.activities.every.unit",
+        "path": "e-referral.nursing.activities.every.unit",
+        "short": "Unit",
+        "definition": "The unit of the frequency.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.mrsa",
+        "path": "e-referral.nursing.mrsa",
+        "short": "MRSA",
+        "definition": "MRSA carriage: yes, no or unknown.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.esbl",
+        "path": "e-referral.nursing.esbl",
+        "short": "ESBL",
+        "definition": "ESBL carriage: yes, no or unknown.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.oralProblems",
+        "path": "e-referral.nursing.oralProblems",
+        "short": "Oral problems",
+        "definition": "Whether the patient has oral problems.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.oralProblemsNote",
+        "path": "e-referral.nursing.oralProblemsNote",
+        "short": "Oral problems note",
+        "definition": "A note on the oral problems.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.tobacco",
+        "path": "e-referral.nursing.tobacco",
+        "short": "Tobacco",
+        "definition": "The patient's tobacco use.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.auditScore",
+        "path": "e-referral.nursing.auditScore",
+        "short": "AUDIT score",
+        "definition": "The patient's AUDIT score.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.nursing.substanceUse",
+        "path": "e-referral.nursing.substanceUse",
+        "short": "Substance use",
+        "definition": "Whether the patient uses other substances.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.signingMethod",
+        "path": "e-referral.signingMethod",
+        "short": "Signing method",
+        "definition": "How the referral was signed; submit only.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "e-referral.signedContainer",
+        "path": "e-referral.signedContainer",
+        "short": "Signed container",
+        "definition": "The signed container, as IxeSigning/{id}.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

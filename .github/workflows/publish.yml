@@ -1,0 +1,340 @@
+name: Publish
+
+# --------------------------------------------------------------------------
+# Publishing strategy
+#
+# Automatic (push to main): on every push to main, a `check-version` job
+# reads the version from gradle.properties and compares it to the latest
+# version already published to GitHub Packages. If the source version is
+# strictly greater (by semver rules, with `-SNAPSHOT` treated as a
+# pre-release tag), the test + publish jobs run. Otherwise everything is
+# skipped — so routine code pushes that don't bump the version are a no-op.
+#
+# Manual (workflow_dispatch): always runs the test gate and publishes with
+# the version supplied via the form. Useful for re-publishing a SNAPSHOT, or
+# for publishing without editing gradle.properties. It runs from main only:
+# a dispatch on any other ref fails in check-version before anything is built.
+# --------------------------------------------------------------------------
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gradle.properties'
+      - 'build.gradle.kts'
+      - 'forge-*/**'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (overrides gradle.properties)'
+        required: false
+        default: ''
+      priority:
+        description: 'Critical build: jump the self-hosted queue via a reserved priority runner and preempt lower-priority runs'
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # ------------------------------------------------------------------------
+  # Step 0: decide whether to publish at all.
+  #
+  #   - workflow_dispatch → always publish, using the user-supplied version
+  #     (or the gradle.properties version if the input is blank).
+  #   - push to main      → publish only if gradle.properties version is
+  #                          strictly greater than the latest version on
+  #                          GitHub Packages for org.helex.forge:forge-ee.
+  #
+  # Outputs:
+  #   should_publish   'yes' / 'no'
+  #   version          the version string to stamp onto the published jars
+  # ------------------------------------------------------------------------
+  check-version:
+    name: Check version vs GitHub Packages
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || (inputs.priority && fromJSON('["self-hosted", "Linux", "priority"]') || fromJSON('["self-hosted", "Linux"]')) }}
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      should_publish: ${{ steps.decide.outputs.should_publish }}
+      version: ${{ steps.decide.outputs.version }}
+    steps:
+      # Anyone with write access can dispatch a workflow on any branch; a release is built from main.
+      - name: Refuse a manual publish from a ref other than main
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          echo "::error::Manual publish runs from refs/heads/main only, not ${REF}. Merge first, then dispatch on main."
+          exit 1
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read current version from gradle.properties
+        id: current
+        run: |
+          VERSION=$(grep -E '^version=' gradle.properties | head -n1 | cut -d'=' -f2 | tr -d '[:space:]')
+          if [ -z "$VERSION" ]; then
+            echo "::error::No 'version=' line found in gradle.properties"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Current source version: $VERSION"
+
+      - name: Fetch latest published version from GitHub Packages
+        id: published
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="https://maven.pkg.github.com/helex-solutions/forge/org/helex/forge/forge-ee/maven-metadata.xml"
+          HTTP_CODE=$(curl -sS -o /tmp/meta.xml -w "%{http_code}" \
+                          -u "${GITHUB_ACTOR}:${GITHUB_TOKEN}" \
+                          "$URL")
+          case "$HTTP_CODE" in
+            200)
+              LATEST=$(python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          try:
+              tree = ET.parse("/tmp/meta.xml")
+              root = tree.getroot()
+              latest = (root.findtext(".//versioning/latest")
+                        or root.findtext(".//versioning/release")
+                        or "0.0.0")
+              # If only <versions><version>…</version></versions> is present,
+              # pick the highest one.
+              versions = [v.text for v in root.findall(".//versioning/versions/version") if v.text]
+              if versions:
+                  def key(v):
+                      if "-" in v:
+                          base, suffix = v.split("-", 1)
+                          return (tuple(int(x) for x in base.split(".")), 0, suffix)
+                      return (tuple(int(x) for x in v.split(".")), 1, "")
+                  latest = max(versions, key=key)
+              print(latest)
+          except Exception as e:
+              print("0.0.0")
+          PY
+          )
+              ;;
+            404)
+              echo "No metadata yet (first publish) — treating previous as 0.0.0"
+              LATEST="0.0.0"
+              ;;
+            *)
+              echo "::error::Unexpected HTTP $HTTP_CODE from GitHub Packages"
+              cat /tmp/meta.xml || true
+              exit 1
+              ;;
+          esac
+          echo "version=$LATEST" >> "$GITHUB_OUTPUT"
+          echo "Latest published version: $LATEST"
+
+      - name: Decide whether to publish
+        id: decide
+        env:
+          CURRENT: ${{ steps.current.outputs.version }}
+          PUBLISHED: ${{ steps.published.outputs.version }}
+          DISPATCH_VERSION: ${{ github.event.inputs.version }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # Every version below ends up inside a script and on a Gradle command line:
+          # accept nothing but a plain semver (with an optional pre-release tag).
+          SEMVER='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
+          for v in "$CURRENT" "$PUBLISHED" ${DISPATCH_VERSION:+"$DISPATCH_VERSION"}; do
+            if ! [[ "$v" =~ $SEMVER ]]; then
+              echo "::error::Not a semantic version: '$v'"
+              exit 1
+            fi
+          done
+
+          # Manual dispatch always publishes. The version comes from the form
+          # input, or falls back to gradle.properties if the form was blank.
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ -n "$DISPATCH_VERSION" ]; then
+              TARGET="$DISPATCH_VERSION"
+            else
+              TARGET="$CURRENT"
+            fi
+            echo "should_publish=yes" >> "$GITHUB_OUTPUT"
+            echo "version=$TARGET" >> "$GITHUB_OUTPUT"
+            echo "Manual dispatch — will publish version $TARGET"
+            exit 0
+          fi
+
+          # Push trigger: publish if $CURRENT > $PUBLISHED by semver, OR if
+          # $CURRENT is a SNAPSHOT (re-publishable by Maven convention — every
+          # push to main on a -SNAPSHOT version replaces the artifact).
+          # Without the SNAPSHOT branch, GitHub Packages would freeze the
+          # snapshot at whichever build first published it, and downstream
+          # consumers would resolve stale class shapes.
+          DECISION=$(python3 - "$CURRENT" "$PUBLISHED" <<'PY'
+          import sys
+          def key(v):
+              if "-" in v:
+                  base, suffix = v.split("-", 1)
+                  return (tuple(int(x) for x in base.split(".")), 0, suffix)
+              return (tuple(int(x) for x in v.split(".")), 1, "")
+
+          current, published = sys.argv[1], sys.argv[2]
+          if current.endswith("-SNAPSHOT"):
+              print("yes")
+          else:
+              print("yes" if key(current) > key(published) else "no")
+          PY
+          )
+          echo "should_publish=$DECISION" >> "$GITHUB_OUTPUT"
+          echo "version=$CURRENT" >> "$GITHUB_OUTPUT"
+          if [ "$DECISION" = "yes" ]; then
+            if [[ "$CURRENT" == *-SNAPSHOT ]]; then
+              echo "Version $CURRENT is a SNAPSHOT → republishing (was $PUBLISHED)"
+            else
+              echo "Version $CURRENT > $PUBLISHED → will publish"
+            fi
+          else
+            echo "Version $CURRENT <= $PUBLISHED → nothing to do"
+          fi
+
+  # ------------------------------------------------------------------------
+  # Step 1: tests MUST pass before publishing.
+  # ------------------------------------------------------------------------
+  test:
+    name: Tests (gate before publish)
+    needs: check-version
+    if: needs.check-version.outputs.should_publish == 'yes'
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || (inputs.priority && fromJSON('["self-hosted", "Linux", "priority"]') || fromJSON('["self-hosted", "Linux"]')) }}
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK + Gradle
+        uses: ./.github/actions/forge-build-setup
+
+      - name: Spotless check
+        run: ./gradlew spotlessCheck --no-daemon --warning-mode=none
+
+      - name: Run tests
+        run: ./gradlew test --no-daemon --warning-mode=none
+        env:
+          # The country-neutral Forge modules come from GitHub Packages (build.gradle.kts).
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Reads org.helex.forge:* (published from helex-solutions/forge): read:packages only.
+          ORG_REPO_TOKEN: ${{ secrets.PR_PACKAGES_TOKEN }}
+
+      - name: Upload test reports
+        if: failure()
+        # Diagnostics for an already-failing job: an artifact storage-quota blip
+        # must not mask the real test failure behind an upload error, and least
+        # of all on the publish path.
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publish-test-reports
+          path: '**/build/reports/tests/'
+          retention-days: 7
+
+  # ------------------------------------------------------------------------
+  # Step 2: publish every publishable Forge module to GitHub Packages.
+  #
+  # We invoke the root `publish` aggregate task rather than naming modules
+  # explicitly: every subproject with its own build.gradle.kts has the
+  # `maven-publish` plugin applied (see the root build.gradle.kts), so the
+  # root task fans out to all of them. A hardcoded module list silently
+  # drops new modules — that is exactly how forge-xroad / forge-xroad-tam
+  # shipped to consumers' version catalogs but never reached the registry.
+  # ------------------------------------------------------------------------
+  publish:
+    name: Publish to GitHub Packages
+    needs: [check-version, test]
+    if: needs.check-version.outputs.should_publish == 'yes'
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || (inputs.priority && fromJSON('["self-hosted", "Linux", "priority"]') || fromJSON('["self-hosted", "Linux"]')) }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK + Gradle
+        uses: ./.github/actions/forge-build-setup
+
+      - name: Publish all Forge modules
+        env:
+          VERSION: ${{ needs.check-version.outputs.version }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Reads org.helex.forge:* (published from helex-solutions/forge): read:packages only.
+          ORG_REPO_TOKEN: ${{ secrets.PR_PACKAGES_TOKEN }}
+        run: |
+          ./gradlew \
+            -Pversion="$VERSION" \
+            publish \
+            --no-daemon --warning-mode=none
+
+  # ------------------------------------------------------------------------
+  # Step 3: shout if anything above broke.
+  #
+  # Publishing failing silently is the failure mode that let forge-xroad /
+  # forge-xroad-tam ship to consumers' catalogs without ever reaching the
+  # registry — the publish gate had been red for weeks (a stale auth
+  # token) and nobody noticed until a downstream build broke. This job opens
+  # a tracking issue so the next silent failure is a signal, not a surprise.
+  #
+  # `if: failure()` runs only when an upstream job actually failed — a routine
+  # push that resolves to should_publish=no skips test/publish (not a failure)
+  # and never reaches here. One open issue at a time, to avoid run-by-run spam.
+  # ------------------------------------------------------------------------
+  notify-failure:
+    name: Open tracking issue on failure
+    needs: [check-version, test, publish]
+    if: failure()
+    runs-on: ${{ !github.event.repository.private && 'ubuntu-latest' || (inputs.priority && fromJSON('["self-hosted", "Linux", "priority"]') || fromJSON('["self-hosted", "Linux"]')) }}
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Open or reuse a failure issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          MARKER="Forge publish workflow failed"
+          existing=$(gh issue list --state open --search "in:title \"$MARKER\"" \
+                       --json number --jq 'length')
+          if [ "${existing:-0}" -gt 0 ]; then
+            echo "An open '$MARKER' issue already exists — not filing a duplicate."
+            exit 0
+          fi
+          gh issue create \
+            --title "$MARKER (run $RUN_ID)" \
+            --body "$(printf '%s\n' \
+              "The Publish workflow failed on \`main\`. Forge artifacts may not have reached GitHub Packages." \
+              "" \
+              "**Run:** $RUN_URL" \
+              "" \
+              "Usual suspects:" \
+              "- A new subproject not wired into \`settings.gradle.kts\` (the root \`publish\` task only sees included projects)." \
+              "- A failing test in the pre-publish gate." \
+              "" \
+              "Close this issue once a publish run is green again.")"

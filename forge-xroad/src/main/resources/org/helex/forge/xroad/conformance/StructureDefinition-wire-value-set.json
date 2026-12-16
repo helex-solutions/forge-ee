@@ -1,0 +1,57 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "wire-value-set",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+      "valueCode": "can-bind"
+    }
+  ],
+  "url": "https://helex.org/fhir/StructureDefinition/wire-value-set",
+  "name": "WireValueSet",
+  "title": "Wire value set",
+  "status": "draft",
+  "description": "The value set holding the schema's xsd:enumeration for an element whose type FHIR does not allow a binding on (an integer code list, for example). The type is kept as the schema states it, so the element cannot carry ElementDefinition.binding; this names the list instead, and an invariant on the element enforces it.",
+  "fhirVersion": "5.0.0",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "expression": "ElementDefinition",
+      "type": "element"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Wire value set",
+        "definition": "The value set holding the schema's xsd:enumeration for an element whose type FHIR does not allow a binding on (an integer code list, for example). The type is kept as the schema states it, so the element cannot carry ElementDefinition.binding; this names the list instead, and an invariant on the element enforces it."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://helex.org/fhir/StructureDefinition/wire-value-set"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "canonical"
+          }
+        ]
+      }
+    ]
+  }
+}

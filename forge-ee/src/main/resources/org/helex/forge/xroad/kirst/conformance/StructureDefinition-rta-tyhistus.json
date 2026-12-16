@@ -1,0 +1,71 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-tyhistus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus",
+  "version": "0.1.0",
+  "name": "RtaTyhistus",
+  "title": "RtaTyhistus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One invoice to cancel at the payer: the payer-assigned id (arveHkId) and the reason code (tyhistatudPohjus = rtaPohjendusType TP001–TP011). A cancelled invoice stays at the payer with arveStaatus=99.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-tyhistus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-tyhistus",
+        "path": "rta-tyhistus",
+        "short": "RtaTyhistus (X-Road wire type)",
+        "definition": "One invoice to cancel at the payer: the payer-assigned id (arveHkId) and the reason code (tyhistatudPohjus = rtaPohjendusType TP001–TP011). A cancelled invoice stays at the payer with arveStaatus=99."
+      },
+      {
+        "id": "rta-tyhistus.arveHkId",
+        "path": "rta-tyhistus.arveHkId",
+        "short": "arveHkId",
+        "definition": "Wire element arveHkId (string) of rtaTyhistusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-tyhistus.tyhistatudPohjus",
+        "path": "rta-tyhistus.tyhistatudPohjus",
+        "short": "tyhistatudPohjus",
+        "definition": "Wire element tyhistatudPohjus (rtaPohjendusType) of rtaTyhistusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/rta-pohjendus"
+        }
+      }
+    ]
+  }
+}

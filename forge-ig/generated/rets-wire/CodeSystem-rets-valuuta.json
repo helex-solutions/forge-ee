@@ -1,0 +1,21 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "RetsValuutaCs",
+  "id": "rets-valuuta",
+  "title": "Valuuta",
+  "description": "Codes valuutaType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/rets/CodeSystem/rets-valuuta",
+  "concept": [
+    {
+      "code": "EUR",
+      "display": "EUR"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 1
+}

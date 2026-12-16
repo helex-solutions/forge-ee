@@ -1,0 +1,184 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-arsti-eriala-list-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "arsti_erialad_listResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-arsti-eriala-list-response",
+  "version": "0.1.0",
+  "name": "RetsArstiErialaListResponse",
+  "title": "Arsti erialad",
+  "status": "draft",
+  "experimental": false,
+  "description": "Arsti erialad. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `arsti_erialad_listResponse`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-arsti-eriala-list-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-arsti-eriala-list-response",
+        "path": "rets-arsti-eriala-list-response",
+        "short": "Arsti erialad",
+        "definition": "Arsti erialad. Response body of Retseptikeskus. Carried as the <keha> of the rets operation element `arsti_erialad_listResponse`."
+      },
+      {
+        "id": "rets-arsti-eriala-list-response.paring",
+        "path": "rets-arsti-eriala-list-response.paring",
+        "short": "paring",
+        "definition": "Wire element paring (arstiErialaListRequestType) of arsti_erialad_listResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-arsti-eriala-list-response.keha",
+        "path": "rets-arsti-eriala-list-response.keha",
+        "short": "keha",
+        "definition": "Wire element keha (arstiErialaListResponseType) of arsti_erialad_listResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-arsti-eriala-list-response.keha.drKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_kood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 6
+          }
+        ],
+        "path": "rets-arsti-eriala-list-response.keha.drKood",
+        "short": "dr_kood",
+        "definition": "Wire element dr_kood (arstiRegNumType) of arstiErialaListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 6,
+        "constraint": [
+          {
+            "key": "rets-arsti-reg-num-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern [dD]\\d{5}",
+            "expression": "$this.matches('^[dD]\\\\d{5}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-arsti-eriala-list-response"
+          }
+        ]
+      },
+      {
+        "id": "rets-arsti-eriala-list-response.keha.drNimi",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_nimi"
+          }
+        ],
+        "path": "rets-arsti-eriala-list-response.keha.drNimi",
+        "short": "dr_nimi",
+        "definition": "Wire element dr_nimi (string) of arstiErialaListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-arsti-eriala-list-response.keha.ttoKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "tto_kood"
+          }
+        ],
+        "path": "rets-arsti-eriala-list-response.keha.ttoKood",
+        "short": "tto_kood",
+        "definition": "Wire element tto_kood (ttoKoodType) of arstiErialaListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-arsti-eriala-list-response.keha.drTelefon",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "dr_telefon"
+          }
+        ],
+        "path": "rets-arsti-eriala-list-response.keha.drTelefon",
+        "short": "dr_telefon",
+        "definition": "Wire element dr_telefon (telefonType) of arstiErialaListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 12,
+        "constraint": [
+          {
+            "key": "rets-telefon-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern \\+?\\d{5,11}",
+            "expression": "$this.matches('^\\\\+?\\\\d{5,11}$')",
+            "source": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-arsti-eriala-list-response"
+          }
+        ]
+      },
+      {
+        "id": "rets-arsti-eriala-list-response.keha.eriala",
+        "path": "rets-arsti-eriala-list-response.keha.eriala",
+        "short": "eriala",
+        "definition": "Wire element eriala (erialadArrayType) of arstiErialaListResponseType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-erialad-array"
+          }
+        ]
+      }
+    ]
+  }
+}

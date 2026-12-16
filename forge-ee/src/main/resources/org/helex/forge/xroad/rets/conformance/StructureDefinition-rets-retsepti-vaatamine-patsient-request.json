@@ -1,0 +1,92 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-retsepti-vaatamine-patsient-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "retsepti_vaatamine_patsient"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-vaatamine-patsient-request",
+  "version": "0.1.0",
+  "name": "RetsRetseptiVaataminePatsientRequest",
+  "title": "Retsept",
+  "status": "draft",
+  "experimental": false,
+  "description": "Retsept. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `retsepti_vaatamine_patsient`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-retsepti-vaatamine-patsient-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-retsepti-vaatamine-patsient-request",
+        "path": "rets-retsepti-vaatamine-patsient-request",
+        "short": "Retsept",
+        "definition": "Retsept. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `retsepti_vaatamine_patsient`."
+      },
+      {
+        "id": "rets-retsepti-vaatamine-patsient-request.keha",
+        "path": "rets-retsepti-vaatamine-patsient-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (retseptiVaataminePatsientRequestType) of retsepti_vaatamine_patsient. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-retsepti-vaatamine-patsient-request.keha.retseptinumber",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 10
+          }
+        ],
+        "path": "rets-retsepti-vaatamine-patsient-request.keha.retseptinumber",
+        "short": "retseptinumber",
+        "definition": "Wire element retseptinumber (retseptinumberType) of retseptiVaataminePatsientRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      },
+      {
+        "id": "rets-retsepti-vaatamine-patsient-request.keha.preparaatKood",
+        "path": "rets-retsepti-vaatamine-patsient-request.keha.preparaatKood",
+        "short": "preparaatKood",
+        "definition": "Wire element preparaatKood (preparaatKoodType) of retseptiVaataminePatsientRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "vea-element",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vea-element",
+  "version": "0.1.0",
+  "name": "VeaElement",
+  "title": "VeaElement (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One KIRST processing message.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vea-element",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "vea-element",
+        "path": "vea-element",
+        "short": "VeaElement (X-Road wire type)",
+        "definition": "One KIRST processing message."
+      },
+      {
+        "id": "vea-element.tyyp",
+        "path": "vea-element.tyyp",
+        "short": "Message kind",
+        "definition": "Message kind — E viga / W hoiatus / I info.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/vea-element-tyyp"
+        }
+      },
+      {
+        "id": "vea-element.kood",
+        "path": "vea-element.kood",
+        "short": "Message code",
+        "definition": "Message code.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "vea-element.element",
+        "path": "vea-element.element",
+        "short": "The offending element name",
+        "definition": "The offending element name.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "vea-element.teade",
+        "path": "vea-element.teade",
+        "short": "Human-readable message",
+        "definition": "Human-readable message.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

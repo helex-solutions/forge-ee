@@ -1,0 +1,53 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "MpValjaarvPohjusCs",
+  "id": "mp-valjaarv-pohjus",
+  "title": "Jälgimisprogrammist lahkumise põhjus",
+  "description": "Codes mp_valjaarvPohjusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/mp-valjaarv-pohjus",
+  "concept": [
+    {
+      "code": "JVP01",
+      "display": "Ettearvamatu"
+    },
+    {
+      "code": "JVP02",
+      "display": "Muud tõsised haigused"
+    },
+    {
+      "code": "JVP03",
+      "display": "Keeldub osalemast"
+    },
+    {
+      "code": "JVP04",
+      "display": "Saab ise hakkama"
+    },
+    {
+      "code": "JVP05",
+      "display": "On ravil"
+    },
+    {
+      "code": "JVP06",
+      "display": "Kodeerimise viga"
+    },
+    {
+      "code": "JVP07",
+      "display": "Liiga komplitseeritud"
+    },
+    {
+      "code": "JVP91",
+      "display": "Uus nimistu"
+    },
+    {
+      "code": "JVP99",
+      "display": "Surm"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 9
+}

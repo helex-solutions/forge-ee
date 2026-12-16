@@ -1,0 +1,29 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "TvlRaviEiraminePohjusCs",
+  "id": "tvl-ravi-eiramine-pohjus",
+  "title": "tvlRaviEiraminePohjusType (3 codes)",
+  "description": "Codes tvlRaviEiraminePohjusType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/tvl-ravi-eiramine-pohjus",
+  "concept": [
+    {
+      "code": "J",
+      "display": "Joove"
+    },
+    {
+      "code": "M",
+      "display": "Ravisoovituste mittearvestamine sh lehest loobumine"
+    },
+    {
+      "code": "V",
+      "display": "Vastuvõtule mitteilmumine sh lehest loobumine"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 3
+}

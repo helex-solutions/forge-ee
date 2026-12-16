@@ -1,0 +1,140 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "lepingud-response",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "lepingResponse"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "contract"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/lepingud-response",
+  "version": "0.1.0",
+  "name": "LepingudResponse",
+  "title": "LepingudResponse (X-Road wire message)",
+  "status": "draft",
+  "experimental": false,
+  "description": "The contract query result.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/lepingud-response",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "lepingud-response",
+        "path": "lepingud-response",
+        "short": "LepingudResponse (X-Road wire message)",
+        "definition": "The contract query result."
+      },
+      {
+        "id": "lepingud-response.request",
+        "path": "lepingud-response.request",
+        "short": "request",
+        "definition": "Wire element request (lepingudRequestType) of lepingResponse. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "lepingud-response.request.aasta",
+        "path": "lepingud-response.request.aasta",
+        "short": "aasta",
+        "definition": "Wire element aasta (integer) of lepingudRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "lepingud-response.request.lepinguNr",
+        "path": "lepingud-response.request.lepinguNr",
+        "short": "lepinguNr",
+        "definition": "Wire element lepinguNr (string) of lepingudRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "lepingud-response.request.versioon",
+        "path": "lepingud-response.request.versioon",
+        "short": "versioon",
+        "definition": "Wire element versioon (lepingVersioonType) of lepingudRequestType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/leping-versioon"
+        }
+      },
+      {
+        "id": "lepingud-response.response",
+        "path": "lepingud-response.response",
+        "short": "The returned contracts plus the processing messages",
+        "definition": "The returned contracts plus the processing messages.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "lepingud-response.response.lepingud",
+        "path": "lepingud-response.response.lepingud",
+        "short": "The contract list wrapper",
+        "definition": "The contract list wrapper.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/lepingud-vastus"
+          }
+        ]
+      },
+      {
+        "id": "lepingud-response.response.vead",
+        "path": "lepingud-response.response.vead",
+        "short": "vead",
+        "definition": "Wire element vead (veadLoeteluType) of lepingudResponseType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/vead-loetelu"
+          }
+        ]
+      }
+    ]
+  }
+}

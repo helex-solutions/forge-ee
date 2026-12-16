@@ -1,0 +1,25 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "ValuutaCs",
+  "id": "valuuta",
+  "title": "valuutaType (2 codes)",
+  "description": "Codes valuutaType restricts an element to.",
+  "url": "https://tervisekassa.ee/fhir/kirst/CodeSystem/valuuta",
+  "concept": [
+    {
+      "code": "EEK",
+      "display": "EEK"
+    },
+    {
+      "code": "EUR",
+      "display": "EUR"
+    }
+  ],
+  "version": "0.1.0",
+  "experimental": false,
+  "caseSensitive": true,
+  "language": "et",
+  "count": 2
+}

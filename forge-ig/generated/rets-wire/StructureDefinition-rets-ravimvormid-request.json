@@ -1,0 +1,91 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-ravimvormid-request",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+      "valueString": "ravimvormid"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "catalogue"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimvormid-request",
+  "version": "0.1.0",
+  "name": "RetsRavimvormidRequest",
+  "title": "Ravimvormid",
+  "status": "draft",
+  "experimental": false,
+  "description": "Ravimvormid. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `ravimvormid`.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ravimvormid-request",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-ravimvormid-request",
+        "path": "rets-ravimvormid-request",
+        "short": "Ravimvormid",
+        "definition": "Ravimvormid. Request body of Retseptikeskus. Carried as the <keha> of the rets operation element `ravimvormid`."
+      },
+      {
+        "id": "rets-ravimvormid-request.keha",
+        "path": "rets-ravimvormid-request.keha",
+        "short": "keha",
+        "definition": "Wire element keha (ravimvormidRequestType) of ravimvormid. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "rets-ravimvormid-request.keha.ravimvormiKood",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 4
+          }
+        ],
+        "path": "rets-ravimvormid-request.keha.ravimvormiKood",
+        "short": "ravimvormiKood",
+        "definition": "Wire element ravimvormiKood (ravimvormKoodType) of ravimvormidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 4
+      },
+      {
+        "id": "rets-ravimvormid-request.keha.ravimvormiNimetus",
+        "path": "rets-ravimvormid-request.keha.ravimvormiNimetus",
+        "short": "ravimvormiNimetus",
+        "definition": "Wire element ravimvormiNimetus (ravimvormNimetusType) of ravimvormidRequestType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

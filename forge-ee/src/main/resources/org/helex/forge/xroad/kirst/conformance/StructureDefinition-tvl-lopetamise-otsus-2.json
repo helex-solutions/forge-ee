@@ -1,0 +1,59 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-lopetamise-otsus-2",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-lopetamise-otsus-2",
+  "version": "0.1.0",
+  "name": "TvlLopetamiseOtsus2",
+  "title": "TvlLopetamiseOtsus2 (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlLopetamiseOtsus2Type, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-lopetamise-otsus-2",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-lopetamise-otsus-2",
+        "path": "tvl-lopetamise-otsus-2",
+        "short": "TvlLopetamiseOtsus2 (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlLopetamiseOtsus2Type, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-lopetamise-otsus-2.otsusKood",
+        "path": "tvl-lopetamise-otsus-2.otsusKood",
+        "short": "otsusKood",
+        "definition": "Wire element otsusKood (tvlLopetamiseOtsusKoodType) of tvlLopetamiseOtsus2Type. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "maxLength": 1,
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-lopetamise-otsus-kood"
+        }
+      }
+    ]
+  }
+}

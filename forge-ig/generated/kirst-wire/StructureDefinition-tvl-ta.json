@@ -1,0 +1,310 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "tvl-ta",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-ta",
+  "version": "0.1.0",
+  "name": "TvlTa",
+  "title": "TvlTa (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type tvlTaType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-ta",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "tvl-ta",
+        "path": "tvl-ta",
+        "short": "TvlTa (X-Road wire type)",
+        "definition": "Wire shape of the schema type tvlTaType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "tvl-ta.wireId",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "id"
+          }
+        ],
+        "path": "tvl-ta.wireId",
+        "short": "id",
+        "definition": "Wire element id (string) of tvlTaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.isik",
+        "path": "tvl-ta.isik",
+        "short": "isik",
+        "definition": "Wire element isik (isikLihtType) of tvlTaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.isikKonto",
+        "path": "tvl-ta.isikKonto",
+        "short": "isikKonto",
+        "definition": "Wire element isikKonto (boolean) of tvlTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.tto",
+        "path": "tvl-ta.tto",
+        "short": "tto",
+        "definition": "Wire element tto (jurIsikLihtType) of tvlTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/jur-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.tvlNumber",
+        "path": "tvl-ta.tvlNumber",
+        "short": "tvlNumber",
+        "definition": "Wire element tvlNumber (string) of tvlTaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.esmaseTvlAlgus",
+        "path": "tvl-ta.esmaseTvlAlgus",
+        "short": "esmaseTvlAlgus",
+        "definition": "Wire element esmaseTvlAlgus (date) of tvlTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.tvlLiik",
+        "path": "tvl-ta.tvlLiik",
+        "short": "tvlLiik",
+        "definition": "Wire element tvlLiik (tvlLiikType) of tvlTaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-liik"
+        }
+      },
+      {
+        "id": "tvl-ta.esmaneVoiJarg",
+        "path": "tvl-ta.esmaneVoiJarg",
+        "short": "esmaneVoiJarg",
+        "definition": "Wire element esmaneVoiJarg (esmaneVoiJargType) of tvlTaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/esmane-voi-jarg"
+        }
+      },
+      {
+        "id": "tvl-ta.tvPohjus",
+        "path": "tvl-ta.tvPohjus",
+        "short": "tvPohjus",
+        "definition": "Wire element tvPohjus (tvPohjusType) of tvlTaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tv-pohjus"
+        }
+      },
+      {
+        "id": "tvl-ta.tvPerioodAlgus",
+        "path": "tvl-ta.tvPerioodAlgus",
+        "short": "tvPerioodAlgus",
+        "definition": "Wire element tvPerioodAlgus (date) of tvlTaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.tvPerioodLopp",
+        "path": "tvl-ta.tvPerioodLopp",
+        "short": "tvPerioodLopp",
+        "definition": "Wire element tvPerioodLopp (date) of tvlTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.registreerimiseAeg",
+        "path": "tvl-ta.registreerimiseAeg",
+        "short": "registreerimiseAeg",
+        "definition": "Wire element registreerimiseAeg (date) of tvlTaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.sulgemiseAeg",
+        "path": "tvl-ta.sulgemiseAeg",
+        "short": "sulgemiseAeg",
+        "definition": "Wire element sulgemiseAeg (date) of tvlTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.raviEiramine",
+        "path": "tvl-ta.raviEiramine",
+        "short": "raviEiramine",
+        "definition": "Wire element raviEiramine (tvlRaviEiramine2Type) of tvlTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-ravi-eiramine-2"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.kergemToo",
+        "path": "tvl-ta.kergemToo",
+        "short": "kergemToo",
+        "definition": "Wire element kergemToo (tvlKergemTooArstType) of tvlTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-kergem-too-arst"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.leheLopetamiseOtsus",
+        "path": "tvl-ta.leheLopetamiseOtsus",
+        "short": "leheLopetamiseOtsus",
+        "definition": "Wire element leheLopetamiseOtsus (tvlLopetamiseOtsus2Type) of tvlTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-lopetamise-otsus-2"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.taAndmeteEsitamiseAeg",
+        "path": "tvl-ta.taAndmeteEsitamiseAeg",
+        "short": "taAndmeteEsitamiseAeg",
+        "definition": "Wire element taAndmeteEsitamiseAeg (date) of tvlTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.tooandjalt",
+        "path": "tvl-ta.tooandjalt",
+        "short": "tooandjalt",
+        "definition": "Wire element tooandjalt (tvlTooandjaltLoeteluType) of tvlTaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/tvl-tooandjalt-loetelu"
+          }
+        ]
+      },
+      {
+        "id": "tvl-ta.staatus",
+        "path": "tvl-ta.staatus",
+        "short": "staatus",
+        "definition": "Wire element staatus (tvlStaatusTaType) of tvlTaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/tvl-staatus-ta"
+        }
+      }
+    ]
+  }
+}

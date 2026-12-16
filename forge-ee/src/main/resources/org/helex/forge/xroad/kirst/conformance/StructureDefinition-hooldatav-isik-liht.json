@@ -1,0 +1,125 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "hooldatav-isik-liht",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "incapacity-certificate"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/hooldatav-isik-liht",
+  "version": "0.1.0",
+  "name": "HooldatavIsikLiht",
+  "title": "HooldatavIsikLiht (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type hooldatavIsikLihtType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/hooldatav-isik-liht",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "hooldatav-isik-liht",
+        "path": "hooldatav-isik-liht",
+        "short": "HooldatavIsikLiht (X-Road wire type)",
+        "definition": "Wire shape of the schema type hooldatavIsikLihtType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "hooldatav-isik-liht.idCode",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "isikukood"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/minLength",
+            "valueInteger": 11
+          }
+        ],
+        "path": "hooldatav-isik-liht.idCode",
+        "short": "isikukood",
+        "definition": "Wire element isikukood (eeIsikukoodType) of hooldatavIsikLihtType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "maxLength": 13,
+        "constraint": [
+          {
+            "key": "ee-isikukood-pattern",
+            "severity": "error",
+            "human": "Must match the schema pattern ([eE]{2})?\\d{11}",
+            "expression": "$this.matches('^([eE]{2})?\\\\d{11}$')",
+            "source": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/hooldatav-isik-liht"
+          }
+        ]
+      },
+      {
+        "id": "hooldatav-isik-liht.lastName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "perenimi"
+          }
+        ],
+        "path": "hooldatav-isik-liht.lastName",
+        "short": "perenimi",
+        "definition": "Wire element perenimi (string) of hooldatavIsikLihtType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "hooldatav-isik-liht.firstName",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "eesnimi"
+          }
+        ],
+        "path": "hooldatav-isik-liht.firstName",
+        "short": "eesnimi",
+        "definition": "Wire element eesnimi (string) of hooldatavIsikLihtType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "hooldatav-isik-liht.synnikuupaev",
+        "path": "hooldatav-isik-liht.synnikuupaev",
+        "short": "synnikuupaev",
+        "definition": "Wire element synnikuupaev (date) of hooldatavIsikLihtType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

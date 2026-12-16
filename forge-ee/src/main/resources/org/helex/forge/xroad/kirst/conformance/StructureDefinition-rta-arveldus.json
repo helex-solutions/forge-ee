@@ -1,0 +1,110 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rta-arveldus",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://kirst.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "treatment-invoice"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-arveldus",
+  "version": "0.1.0",
+  "name": "RtaArveldus",
+  "title": "RtaArveldus (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "One settlement document in the koondarve (consolidated-invoice) layer. kaTyyp is the document type (RE arve / RK kreedit / NA nõue / NX / PA perioodiarve / PX); kaKuluperiood is its cost period.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/kirst/StructureDefinition/rta-arveldus",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rta-arveldus",
+        "path": "rta-arveldus",
+        "short": "RtaArveldus (X-Road wire type)",
+        "definition": "One settlement document in the koondarve (consolidated-invoice) layer. kaTyyp is the document type (RE arve / RK kreedit / NA nõue / NX / PA perioodiarve / PX); kaKuluperiood is its cost period."
+      },
+      {
+        "id": "rta-arveldus.kaTyyp",
+        "path": "rta-arveldus.kaTyyp",
+        "short": "kaTyyp",
+        "definition": "Wire element kaTyyp (kaTyypType) of rtaArveldusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/kirst/ValueSet/ka-tyyp"
+        }
+      },
+      {
+        "id": "rta-arveldus.kaNumber",
+        "path": "rta-arveldus.kaNumber",
+        "short": "kaNumber",
+        "definition": "Wire element kaNumber (string) of rtaArveldusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-arveldus.kaKp",
+        "path": "rta-arveldus.kaKp",
+        "short": "kaKp",
+        "definition": "Wire element kaKp (date) of rtaArveldusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rta-arveldus.kaKuluperiood",
+        "path": "rta-arveldus.kaKuluperiood",
+        "short": "kaKuluperiood",
+        "definition": "Wire element kaKuluperiood (string) of rtaArveldusType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rta-arveldus.kaSelgitus",
+        "path": "rta-arveldus.kaSelgitus",
+        "short": "kaSelgitus",
+        "definition": "Wire element kaSelgitus (string) of rtaArveldusType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

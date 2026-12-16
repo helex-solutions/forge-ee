@@ -1,0 +1,67 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-ajavahemik",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "request"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "shared"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik",
+  "version": "0.1.0",
+  "name": "RetsAjavahemik",
+  "title": "RetsAjavahemik (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type ajavahemikType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-ajavahemik",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-ajavahemik",
+        "path": "rets-ajavahemik",
+        "short": "RetsAjavahemik (X-Road wire type)",
+        "definition": "Wire shape of the schema type ajavahemikType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-ajavahemik.alates",
+        "path": "rets-ajavahemik.alates",
+        "short": "alates",
+        "definition": "Wire element alates (date) of ajavahemikType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "rets-ajavahemik.kuni",
+        "path": "rets-ajavahemik.kuni",
+        "short": "kuni",
+        "definition": "Wire element kuni (date) of ajavahemikType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rets-myygiluba",
+  "extension": [
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-direction",
+      "valueCode": "response"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-namespace",
+      "valueUri": "http://rets.x-road.eu"
+    },
+    {
+      "url": "https://helex.org/fhir/StructureDefinition/wire-family",
+      "valueCode": "prescription-read"
+    }
+  ],
+  "url": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-myygiluba",
+  "version": "0.1.0",
+  "name": "RetsMyygiluba",
+  "title": "RetsMyygiluba (X-Road wire type)",
+  "status": "draft",
+  "experimental": false,
+  "description": "Wire shape of the schema type myygilubaType, generated from the service schema. Element order is the schema's and is load-bearing.",
+  "fhirVersion": "5.0.0",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://tervisekassa.ee/fhir/rets/StructureDefinition/rets-myygiluba",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "rets-myygiluba",
+        "path": "rets-myygiluba",
+        "short": "RetsMyygiluba (X-Road wire type)",
+        "definition": "Wire shape of the schema type myygilubaType, generated from the service schema. Element order is the schema's and is load-bearing."
+      },
+      {
+        "id": "rets-myygiluba.taotlusePohjusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "taotluse_pohjus_kood"
+          }
+        ],
+        "path": "rets-myygiluba.taotlusePohjusKood",
+        "short": "taotluse_pohjus_kood",
+        "definition": "Wire element taotluse_pohjus_kood (mlTaotlusePohjusKoodType) of myygilubaType. The service schema carries no description for it.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-ml-taotluse-pohjus-kood"
+        }
+      },
+      {
+        "id": "rets-myygiluba.otsusePohjusKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "otsuse_pohjus_kood"
+          }
+        ],
+        "path": "rets-myygiluba.otsusePohjusKood",
+        "short": "otsuse_pohjus_kood",
+        "definition": "Wire element otsuse_pohjus_kood (mlOtsusePohjusKoodType) of myygilubaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-ml-otsuse-pohjus-kood"
+        }
+      },
+      {
+        "id": "rets-myygiluba.otsuseKood",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "otsuse_kood"
+          }
+        ],
+        "path": "rets-myygiluba.otsuseKood",
+        "short": "otsuse_kood",
+        "definition": "Wire element otsuse_kood (mlOtsusKoodType) of myygilubaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://tervisekassa.ee/fhir/rets/ValueSet/rets-ml-otsus-kood"
+        }
+      },
+      {
+        "id": "rets-myygiluba.otsuseNumber",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "otsuse_number"
+          }
+        ],
+        "path": "rets-myygiluba.otsuseNumber",
+        "short": "otsuse_number",
+        "definition": "Wire element otsuse_number (string) of myygilubaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "rets-myygiluba.otsuseKuupaev",
+        "extension": [
+          {
+            "url": "https://helex.org/fhir/StructureDefinition/wire-name",
+            "valueString": "otsuse_kuupaev"
+          }
+        ],
+        "path": "rets-myygiluba.otsuseKuupaev",
+        "short": "otsuse_kuupaev",
+        "definition": "Wire element otsuse_kuupaev (date) of myygilubaType. The service schema carries no description for it.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      }
+    ]
+  }
+}
