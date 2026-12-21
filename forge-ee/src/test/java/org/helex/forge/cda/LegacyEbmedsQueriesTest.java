@@ -187,12 +187,14 @@ class LegacyEbmedsQueriesTest {
     }
 
     @Test
-    void realResolverRejectsEscapesAndAllowsPinnedRelativeDependency() {
+    void realResolverRejectsEscapesAndAllowsPinnedRelativeDependency() throws Exception {
         var resolver = LegacyEbmedsQueries.schemaResolver();
         String base =
                 "https://legacy.invalid/HL7-ORG-V3-2007-09-EE-DL-Ext-V1/processable/multicacheschemas/RCMR_MT000003UV_Extension.xsd";
         var input = resolver.resolveResource(null, null, null, "../../../EBMeDS/ebmeds.xsd", base);
-        assertThat(input.getByteStream()).isNotNull();
+        try (var stream = input.getByteStream()) {
+            assertThat(stream).isNotNull();
+        }
         for (String id : new String[] {
             "https://example.com/evil.xsd", "file:///etc/passwd", "../../../../etc/passwd", "missing.xsd"
         }) {
@@ -206,7 +208,9 @@ class LegacyEbmedsQueriesTest {
         String xml = new String(current("RCMR_IN000029UV01_list.xml"), StandardCharsets.UTF_8);
         var file = Files.createTempFile("ebmeds-entity", ".dtd");
         try {
-            Files.writeString(file, "<!ENTITY x 'private-sentinel'>");
+            // Not well-formed, so a parser that opened the file would complain about its content instead of the
+            // DOCTYPE.
+            Files.writeString(file, "<!BROKEN private-sentinel");
             for (String declaration : new String[] {
                 "<!DOCTYPE RCMR_IN000029UV01 [<!ENTITY x 'test'>]>",
                 "<!DOCTYPE RCMR_IN000029UV01 SYSTEM '" + file.toUri() + "'>"
@@ -216,10 +220,41 @@ class LegacyEbmedsQueriesTest {
                         java.util.regex.Matcher.quoteReplacement(declaration + "<RCMR_IN000029UV01"));
                 assertThat(altered).contains(declaration);
                 assertThatThrownBy(() -> LegacyEbmedsQueries.read(altered.getBytes(StandardCharsets.UTF_8)))
-                        .isInstanceOf(CdaXmlException.class);
+                        .isInstanceOf(CdaXmlException.class)
+                        .hasMessageContaining("disallow-doctype-decl");
             }
         } finally {
             Files.deleteIfExists(file);
+        }
+    }
+
+    @Test
+    void unavailableSchemasAreReportedAsSuchOnEveryCall() throws Exception {
+        byte[] valid = current("RCMR_IN000029UV01_list.xml");
+        var classes =
+                LegacyEbmedsQueries.class.getProtectionDomain().getCodeSource().getLocation();
+        // A second copy of the reader, in a class loader that does not find the pinned schemas.
+        try (var loader =
+                new java.net.URLClassLoader(new java.net.URL[] {classes}, ClassLoader.getPlatformClassLoader()) {
+                    @Override
+                    public java.net.URL findResource(String name) {
+                        return name.contains("legacy-ebmeds-schema/") ? null : super.findResource(name);
+                    }
+                }) {
+            var read = loader.loadClass(LegacyEbmedsQueries.class.getName()).getMethod("read", byte[].class);
+            // A message that fails before the schemas are needed still reports its own error.
+            assertThatThrownBy(() -> read.invoke(null, (Object) "<broken".getBytes(StandardCharsets.UTF_8)))
+                    .cause()
+                    .hasMessageStartingWith("cannot read legacy EBMeDS query: ");
+            // The JVM reports the first failure and the later ones as different errors.
+            for (Class<?> error : new Class<?>[] {ExceptionInInitializerError.class, NoClassDefFoundError.class}) {
+                assertThatThrownBy(() -> read.invoke(null, (Object) valid))
+                        .cause()
+                        .hasMessage("cannot load the legacy EBMeDS schemas")
+                        .satisfies(ex -> assertThat(ex.getClass().getName()).isEqualTo(CdaXmlException.class.getName()))
+                        .cause()
+                        .isInstanceOf(error);
+            }
         }
     }
 

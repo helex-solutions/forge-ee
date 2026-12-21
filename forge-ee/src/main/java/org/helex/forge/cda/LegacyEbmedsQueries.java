@@ -80,7 +80,10 @@ public final class LegacyEbmedsQueries {
             validator.setResourceResolver(Holder.RESOLVER);
             validator.validate(new SAXSource(reader(), new InputSource(new ByteArrayInputStream(copy))));
             return new Message(copy, handler.root);
-        } catch (Exception | ExceptionInInitializerError | NoClassDefFoundError ex) {
+        } catch (ExceptionInInitializerError | NoClassDefFoundError ex) {
+            // Holder failed to load, on this call or an earlier one: the installation is at fault, not the message.
+            throw new CdaXmlException("cannot load the legacy EBMeDS schemas", ex);
+        } catch (Exception ex) {
             throw new CdaXmlException("cannot read legacy EBMeDS query: " + ex.getMessage(), ex);
         }
     }
