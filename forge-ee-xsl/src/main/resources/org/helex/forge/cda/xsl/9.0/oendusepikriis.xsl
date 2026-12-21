@@ -2139,7 +2139,7 @@
 									<xsl:sort select="../../urn:effectiveTime/@value"/>
 									<td>
 										<xsl:for-each select="urn:entryRelationship/urn:observation[urn:code/@code='267038008']">
-								Esineb turseid: : <xsl:call-template name="negationIndMap"/>
+								Esineb turseid: <xsl:call-template name="negationIndMap"/>
 											<xsl:if test="urn:targetSiteCode/urn:originalText">
 												<br/>
 									Asukoha kirjeldus: <xsl:value-of select="urn:targetSiteCode/urn:originalText"/>

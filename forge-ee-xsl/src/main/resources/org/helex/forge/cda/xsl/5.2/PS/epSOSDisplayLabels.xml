@@ -1,0 +1,264 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<epSOSDisplayLabelsInformation>
+<epSOSDisplayLabelsEntry code='1'>
+<displayName lang='et'>Toimeaine</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='2'>
+<displayName lang='et'>Aktiivne probleem</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='3'>
+<displayName lang='et'>Aadress</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='4'>
+<displayName lang='et'>Soovitus väljastajale</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='5'>
+<displayName lang='et'>Toimeaine</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='6'>
+<displayName lang='et'>Kell</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='7'>
+<displayName lang='et'>Autor</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='8'>
+<displayName lang='et'>Autor seade</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='9'>
+<displayName lang='et'>Firma nimi</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='10'>
+<displayName lang='et'>Kliinilised nähud</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='11'>
+<displayName lang='et'>Closed/Inactive Problem</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='12'>
+<displayName lang='et'>Kontaktinfo</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='13'>
+<displayName lang='et'>Country</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='14'>
+<displayName lang='et'>Country A Medicinal Product Code</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='15'>
+<displayName lang='et'>Kuupäev</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='16'>
+<displayName lang='et'>Haldur</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='17'>
+<displayName lang='et'>Kuupäev</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='99'>
+<displayName lang='et'>Füüsilised leiud</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='18'>
+<displayName lang='et'>Date To</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='19'>
+<displayName lang='et'>Sünnikuupäev</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='20'>
+<displayName lang='et'>Date of Prescription</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='21'>
+<displayName lang='et'>Seade/protees</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='22'>
+<displayName lang='et'>Dispense</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='23'>
+<displayName lang='et'>Dispensed Package Size</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='24'>
+<displayName lang='et'>Dispensed Product</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='25'>
+<displayName lang='et'>Ravimvorm11</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='26'>
+<displayName lang='et'>Kuni</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='27'>
+<displayName lang='et'>Iga</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='28'>
+<displayName lang='et'>Facility ID</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='29'>
+<displayName lang='et'>Facility Name</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='30'>
+<displayName lang='et'>Perekonnanimi</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='31'>
+<displayName lang='et'>for</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='32'>
+<displayName lang='et'>Manustamise sagedus</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='33'>
+<displayName lang='et'>Sugu</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='34'>
+<displayName lang='et'>Eesnimi</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='35'>
+<displayName lang='et'>Eestkostja</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='36'>
+<displayName lang='et'>Proteesimise kuup.</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='37'>
+<displayName lang='et'>Instructions to patient</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='38'>
+<displayName lang='et'>Is substitution of brand name allowed?</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='39'>
+<displayName lang='et'>Uuendamise aeg</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='40'>
+<displayName lang='et'>Legal Authenticator</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='41'>
+<displayName lang='et'>National Insurance Number</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='42'>
+<displayName lang='et'>No</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='43'>
+<displayName lang='et'>Number of packages</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='44'>
+<displayName lang='et'>Observation Type</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='45'>
+<displayName lang='et'>Määratud</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='46'>
+<displayName lang='et'>Organisation Identifier</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='47'>
+<displayName lang='et'>Organisation Name</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='48'>
+<displayName lang='et'>Other Active Ingredients</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='49'>
+<displayName lang='et'>Teised kontaktid</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='50'>
+<displayName lang='et'>Package Size</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='51'>
+<displayName lang='et'>Patsient</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='52'>
+<displayName lang='et'>Patsiendi ID</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='53'>
+<displayName lang='et'>per unit</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='54'>
+<displayName lang='et'>Eelistatud HCP/Legal organization kontakteerumiseks</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='55'>
+<displayName lang='et'>Eesliide</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='56'>
+<displayName lang='et'>Prescriber</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='57'>
+<displayName lang='et'>Prescriber details</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='58'>
+<displayName lang='et'>Prescription ID</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='59'>
+<displayName lang='et'>Prescription Item Details</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='60'>
+<displayName lang='et'>Prescription Item ID</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='61'>
+<displayName lang='et'>Prescription Items List</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='62'>
+<displayName lang='et'>Protseduur</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='63'>
+<displayName lang='et'>Protseduuri kuup.</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='64'>
+<displayName lang='et'>Profession</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='65'>
+<displayName lang='et'>Allergiline reaktsioon</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='66'>
+<displayName lang='et'>Regional/National Health ID</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='67'>
+<displayName lang='et'>Manustamisviis</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='68'>
+<displayName lang='et'>Vaata täpsustusi</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='69'>
+<displayName lang='et'>Specialty</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='70'>
+<displayName lang='et'>Tugevus</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='71'>
+<displayName lang='et'>Substitute</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='72'>
+<displayName lang='et'>The Active Problem section is missing !</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='73'>
+<displayName lang='et'>The Allergies, adverse reactions, alerts section is missing !</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='74'>
+<displayName lang='et'>The Medical Devices and implants section is missing !</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='75'>
+<displayName lang='et'>The Medication Summary section is missing !</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='76'>
+<displayName lang='et'>The History of Procedures section is missing !</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='77'>
+<displayName lang='et'>ühik(ut)</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='78'>
+<displayName lang='et'>Manustamisühik</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='79'>
+<displayName lang='et'>Vaccination</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='80'>
+<displayName lang='et'>Vaccination Date</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='81'>
+<displayName lang='et'>Yes</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='82'>
+<displayName lang='et'>I have identified the patient-data subject</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='83'>
+<displayName lang='et'>I confirm that the patient –data subject has consented to the following statement: ‘I agree that my ePrescription may be transferred to a registered Health Professional in [COUNTRY B] for the purposes of providing me with medical care and/or medication’</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='84'>
+<displayName lang='et'>Observation Value</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='85'>
+<displayName lang='et'>Date From</displayName>
+</epSOSDisplayLabelsEntry>
+<epSOSDisplayLabelsEntry code='107'>
+<displayName lang='et'>I confirm that the patient –data subject has consented to the following statement: ‘I agree that my Patient Summary may be transferred to a registered Health Professional in [COUNTRY B] for the purposes of providing me with medical care and/or medication’</displayName>
+</epSOSDisplayLabelsEntry>
+</epSOSDisplayLabelsInformation>

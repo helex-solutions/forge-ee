@@ -9,7 +9,7 @@ and consumed from GitHub Packages at this build's own version.
 |---|---|
 | `org.helex.forge:forge-xroad` | X-Road transport, no FHIR and no framework: the SOAP `XRoadClient` (JDK `HttpClient`) and the REST `XRoadRestClient` (Apache HttpClient 5). Both report every exchange to a `MessageLogSink`. |
 | `org.helex.forge:forge-ee` | Everything Estonian, as one jar on `forge-core` and `forge-xroad`: the Estonian base and MPI IG extensions (`org.helex.forge.ee.extension`), registered by `EeBootstrap` through `ForgeCoreBootstrap.init()`; the national CDA (`org.helex.forge.cda`); the TIS exchange models (`org.helex.forge.exchange`); the registry X-Road wire records (`org.helex.forge.xroad.kirst`, `.rets`, `.tam`, `.rr`, `.ravimiregister`). See [forge-ee/README.md](forge-ee/README.md). |
-| `org.helex.forge:forge-ee-xsl` | The national CDA display stylesheets and `CdaStylesheets` (`org.helex.forge.cda.xsl`). Optional, on top of `forge-ee`. |
+| `org.helex.forge:forge-ee-xsl` | The national CDA display stylesheets and `CdaStylesheets` (`org.helex.forge.cda.xsl`). `CdaStylesheets.renderStrict` returns script-free HTML for the discharge summaries and referrals its catalogue covers, and refuses anything else (`forge-ee-xsl/strict-policy`). Optional, on top of `forge-ee`. |
 | `org.helex.forge:forge-ig-gen` | Maintainer-only generator for the logical models in [`forge-ig/`](forge-ig/): writes the committed wire records and exchange models into `forge-ee`. |
 
 Coordinates and Java packages are the ones these modules had in `helex-solutions/forge` up to 1.1.2.

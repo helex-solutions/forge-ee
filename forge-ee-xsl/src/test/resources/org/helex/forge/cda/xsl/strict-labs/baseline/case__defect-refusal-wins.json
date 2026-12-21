@@ -1,0 +1,79 @@
+{
+ "chrome": "Google Chrome 159.0.8154.60",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "NaN.NaN.NaN",
+      "raw": "NaN.NaN.NaN"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "date only",
+        "raw": "date only"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1",
+          "raw": "1"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "NaN.NaN.NaN NaN:NaN",
+        "raw": "NaN.NaN.NaN NaN:NaN"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "Hemoglobiin",
+        "raw": "Hemoglobiin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "125",
+          "raw": "125"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "g/L",
+        "raw": "g/L"
+       },
+       "reference": {
+        "text": "130 - 180 mehed",
+        "raw": "130 - 180\nmehed"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

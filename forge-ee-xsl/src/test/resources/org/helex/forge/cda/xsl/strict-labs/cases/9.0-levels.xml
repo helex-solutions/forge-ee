@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/9.0/XSL/saatekiri.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1"   xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- dokumendi tüüp -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Saatekirja tüüp (täpsustusega), kinnine nimekiri:
+			Saatekiri haiglaravile, OID: 1.3.6.1.4.1.28284.6.1.1.63.1.2
+			Saatekiri päeva/kirurgia ravile,  OID: 1.3.6.1.4.1.28284.6.1.1.63.2.2
+			Saatekiri koduõendusele, OID: 1.3.6.1.4.1.28284.6.1.1.63.4.2
+			Saatekiri uuringule,  OID: 1.3.6.1.4.1.28284.6.1.1.63.5.2
+			Saatekiri analüüsile, OID: 1.3.6.1.4.1.28284.6.1.1.63.6.2
+			Saatekiri protseduurile/teenusele, OID: 1.3.6.1.4.1.28284.6.1.1.63.7.2
+	-->
+	<!-- Standardi versiooni number: Saatekiri uuringule, versioon nr 3-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.63.5.3"/>
+	<!-- dokumendi identifikaator. Näites on toodud JPK saatekirja ID-->
+	<id root="1.3.6.1.4.1.28284.1.26.2.2.6" extension="12345"/>
+	<!-- Saatekirja kood. dokumendi kood (63 koodi alamkoodid) dokumendi tüüpide loendi järgi: Saatekiri...:-->
+	<code code="63.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.12" codeSystemName="Dokumendi tüüp" displayName="Saatekiri analüüsile"/>
+	<!-- dokumendi nimetus -->
+	<title>Saatekiri analüüsile</title>
+	<!-- Versioon 3: Dokumendi kinnitamise aeg (Mall: Koostamise aeg) [1] : sekundi täpsuses; eelmises versioonis oli ekslikult CDA dokumendi koostamise aeg ja kehtivus -->
+	<effectiveTime value="20060613104545"/>
+	<!-- konfidentsiaalsuse tunnus -->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud"/>
+	<!--dokumendi keel-->
+	<languageCode code="EST"/>
+	<!-- -dokumendi versiooni number -->
+	<versionNumber value="1"/>
+	<!-- PATSIENDI ANDMED ALGUS-->
+	<recordTarget typeCode="RCT">
+		<!-- dokumendiga seotud patsiendi roll -->
+		<!-- <realmCode code="PAT" codeSystem="2.16.840.1.113883.5.110" codeSystemName="RoleClass"/> -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi identifikaatorid-->
+			<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+			<!-- Eesti isikukood -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="47302200234"/>
+			<!-- Välismaalase isikukood 
+			<id extension="INSERT_ISIK_ID_HERE" root="1.3.6.1.4.1.28284.6.2.2.16.1"/> -->
+			<!-- patsiendi tegelik elukoht algus-->
+			<addr use="PHYS">
+				<country>EST</country>
+				<county>Tartumaa</county>
+				<city>Tartu</city>
+				<!--<streetAddressLine>Kaunase pst 1</streetAddressLine>-->
+				<streetName>Kaunase pst</streetName>
+				<houseNumber>1</houseNumber>
+				<additionalLocator>11</additionalLocator>
+				<!--EHAKi kood-->
+				<unitID>78795</unitID>
+				<postalCode>50706</postalCode>
+			</addr>
+			<!-- patsiendi tegelik elukoht lõpp-->
+			<!-- patsiendi kontaktandmed: telefon-->
+			<telecom use="MC" value="tel:+372 50 000 004"/>
+			<!-- patsiendi kontaktandmed: epost-->
+			<telecom use="PUB" value="eposti.aadress@example.org"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- patsiendi nimi algus -->
+				<name>
+					<!-- eesnimi -->
+					<given>Mari-Liis</given>
+					<!-- perenimi -->
+					<family>Männik</family>
+				</name>
+				<!-- patsiendi nimi lõpp-->
+				<!-- sugu-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg-->
+				<birthTime value="19730220"/>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- PATSIENDI ANDMED LÕPP-->
+	<!-- DOKUMENDI KOOSTAJA ANDMED ALGUS-->
+	<author typeCode="AUT">
+		<time value="20060613104545"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- dokumendi koostaja identifikaator-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90003"/>
+			<!-- tervishoiutöötaja tüüp (tehniline kood)-->			
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Heldur</given>
+					<family>Loogus</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--asutuse identifikaatorid -->
+				<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+				<!-- asutuse nimetus-->
+				<name>OÜ Järveotsa Perearstikeskus</name>
+				<!-- asutuse kontaktandmed algus -->
+				<telecom value="tel:+372 5 000 013"/>
+				<telecom value="fax:+372 5 000 014"/>
+				<telecom value="mailto:info.tohter@example.org"/>
+				<!-- asutuse kontaktandmed lõpp -->
+				<!-- asutuse aadress algus -->
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harjumaa</county>
+					<city>Tallinn</city>
+					<!--struktureerimata aadress
+					<streetAddressLine>Ehitajate tee 137</streetAddressLine>-->
+					<streetName>Ehitajate tee</streetName>
+					<houseNumber>137</houseNumber>
+					<additionalLocator>Kabinet 302</additionalLocator>
+					<!--EHAKi kood-->
+					<unitID>37784</unitID>
+					<postalCode>13517</postalCode>
+				</addr>
+				<!-- asutuse aadress lõpp-->
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- DOKUMENDI KOOSTAJA ANDMED LÕPP-->
+	<!-- vastutaja algus-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- registrikood-->
+				<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+				<!-- vastutaja asutuse nimetus -->
+				<name>OÜ Järveotsa Perearstikeskus</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- vastutaja lõpp-->
+	<!--Saatekirja kehtivus: Lisatud versioon 3-->
+	<documentationOf typeCode="DOC">
+		<serviceEvent classCode="DOCCLIN" moodCode="EVN">
+			<!-- Dokumendi number [1], sama mis /ClinicalDocument/id -->
+			<id root="DokumendiNumbriOID" extension="DokumendiNumber"/>
+			<!-- Dokumendi liik [1], sama mis /ClinicalDocument/code -->
+			<code code="63.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.12" codeSystemName="Dokumendi tüüp" displayName="Saatekiri analüüsile"/>
+			<!-- kehtivuse ajavahemik [1] -->
+			<effectiveTime xsi:type="IVL_TS">
+				<!-- Kehtivuse algusaeg. Kui dokument hakkab kehtima koostamise hetkest, siis sama mis /ClinicalDocument/effectiveTime/@value -->
+				<low value="20160401"/>
+				<!-- Kehtivuse lõpuaeg -->
+				<high value="20160407"/>
+			</effectiveTime>
+		</serviceEvent>
+	</documentationOf>
+	<!-- kehtivuse lõpp-->
+	<!-- SISUOSA ALGUS -->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+<!-- 9.0 referral: levels -->
+<component><section classCode="DOCSECT" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.4" displayName="Laboratoorsed uuringud"/><title>Laboratoorsed uuringud</title><text>synthetic</text>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X751" codeSystem="2.16.840.1.113883.6.1" displayName="panel"/><statusCode code="completed"/><effectiveTime value="201405161030"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201405160900"/></ext:process></ext:productOf></ext:specimen><entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><code code="P11208" codeSystem="2.16.840.1.113883.6.1" displayName="param 1"/><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="2" unit="mmol/L"/></observation></entryRelationship><referenceRange typeCode="REFV"><observationRange><value xsi:type="IVL_PQ" unit="mmol/L"><low value="1"/><high value="5"/></value></observationRange></referenceRange></observation></entryRelationship><entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><code code="P33746" codeSystem="2.16.840.1.113883.6.1" displayName="param 2"/><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="4" unit="mmol/L"/></observation></entryRelationship><referenceRange typeCode="REFV"><observationRange><value xsi:type="IVL_PQ" unit="mmol/L"><low value="1"/><high value="5"/></value></observationRange></referenceRange></observation></entryRelationship><entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><code code="P62564" codeSystem="2.16.840.1.113883.6.1" displayName="param 3"/><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="6" unit="mmol/L"/></observation></entryRelationship><referenceRange typeCode="REFV"><observationRange><value xsi:type="IVL_PQ" unit="mmol/L"><low value="1"/><high value="5"/></value></observationRange></referenceRange></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X69067" codeSystem="2.16.840.1.113883.6.1" displayName="culture"/><statusCode code="completed"/><effectiveTime value="201405161030"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201405160900"/></ext:process></ext:productOf></ext:specimen><entryRelationship typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="C1" codeSystem="2.16.840.1.113883.6.1" displayName="Mikroobide samastamine"/><statusCode code="completed"/><effectiveTime value="201405171200"/><value xsi:type="CD" code="E1" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.1" displayName="Escherichia coli"/><entryRelationship typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="AB1" codeSystem="2.16.840.1.113883.6.1" displayName="Ampitsilliin"/><statusCode code="completed"/><effectiveTime value="201405171300"/><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><text>märkus 3</text><value xsi:type="CD" code="R" displayName="resistentne"/><interpretationCode><originalText>tõlgendus 3</originalText></interpretationCode></observation></entryRelationship><referenceRange><observationRange><value xsi:type="CD" code="S"/></observationRange></referenceRange></procedure></entryRelationship><entryRelationship typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="AB2" codeSystem="2.16.840.1.113883.6.1" displayName="Gentamütsiin"/><text>level 3 note</text><statusCode code="completed"/><effectiveTime value="201405171300"/><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="2" unit="mg/L"/></observation></entryRelationship></procedure></entryRelationship><entryRelationship typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="AB3" codeSystem="2.16.840.1.113883.6.1" displayName="Tsiprofloksatsiin"/><statusCode code="nullified"/><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="1" unit="mg/L"/></observation></entryRelationship></procedure></entryRelationship></procedure></entryRelationship><entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><code code="IGNORED" displayName="observation next to a procedure"/><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="9" unit="mmol/L"/></observation></entryRelationship></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X86380" codeSystem="2.16.840.1.113883.6.1" displayName="level-2 own value"/><statusCode code="completed"/><effectiveTime value="201405161030"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201405160900"/></ext:process></ext:productOf></ext:specimen><entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><code code="P34280" codeSystem="2.16.840.1.113883.6.1" displayName="bold by translation"/><text>level 2 note</text><value xsi:type="CD" code="Q" displayName="kvalitatiivne"><translation code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.9"/></value></observation></entryRelationship></procedure></entry>
+</section></component>
+</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP -->
+</ClinicalDocument>

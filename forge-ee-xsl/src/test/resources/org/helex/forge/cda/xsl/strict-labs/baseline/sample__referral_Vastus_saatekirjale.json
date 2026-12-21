@@ -1,0 +1,230 @@
+{
+ "chrome": "Google Chrome 159.0.8154.60",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": null,
+     "rows": [
+      {
+       "level": 1,
+       "unknown": "<tr class=\"analyse-header\">\n                                 <td class=\"analyse-name\">Analüüs</td>\n                                 <td class=\"analyse-result-1\">Tulemus</td>\n                                 <td class=\"analyse-unit\">Ühik</td>\n                                 <td class=\"analyse-reference\">Ref.väärtus</td>\n                              </tr>"
+      }
+     ]
+    },
+    {
+     "date": null,
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "Hemogramm",
+        "raw": "Hemogramm"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Analüüsi märkus: Märkus analüüsi kohta",
+        "raw": "Analüüsi märkus: Märkus analüüsi kohta"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "",
+        "raw": ""
+       },
+       "results": [],
+       "unit": {
+        "text": "10*9/L",
+        "raw": "10*9/L"
+       },
+       "reference": {
+        "text": "4.0 - 10.0",
+        "raw": "4.0 - 10.0\n"
+       },
+       "time": null
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse märkus: Analüüsi tulemuse märkus",
+        "raw": "Tulemuse märkus: Analüüsi tulemuse märkus"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "",
+        "raw": ""
+       },
+       "results": [],
+       "unit": {
+        "text": "10*12/L",
+        "raw": "10*12/L"
+       },
+       "reference": {
+        "text": "4.5 - 6.0",
+        "raw": "4.5 - 6.0\n"
+       },
+       "time": null
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "",
+        "raw": ""
+       },
+       "results": [],
+       "unit": {
+        "text": "g/L",
+        "raw": "g/L"
+       },
+       "reference": {
+        "text": "130 - 180",
+        "raw": "130 - 180\n"
+       },
+       "time": null
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse tõlgendus: Aneemia",
+        "raw": "Tulemuse tõlgendus: Aneemia"
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse märkus: Analüüsi tulemuse märkus",
+        "raw": "Tulemuse märkus: Analüüsi tulemuse märkus"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "",
+        "raw": ""
+       },
+       "results": [],
+       "unit": {
+        "text": "L/L",
+        "raw": "L/L"
+       },
+       "reference": {
+        "text": "0.40 - 0.52 referentsväärtuse tõlgendus",
+        "raw": "0.40 - 0.52\nreferentsväärtuse tõlgendus"
+       },
+       "time": null
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse tõlgendus: Aneemia",
+        "raw": "Tulemuse tõlgendus: Aneemia"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "",
+        "raw": ""
+       },
+       "results": [],
+       "unit": {
+        "text": "fL",
+        "raw": "fL"
+       },
+       "reference": {
+        "text": "80.0 - 98.0 referentsväärtuse tõlgendus",
+        "raw": "80.0 - 98.0\nreferentsväärtuse tõlgendus"
+       },
+       "time": null
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse tõlgendus: Aneemia",
+        "raw": "Tulemuse tõlgendus: Aneemia"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "",
+        "raw": ""
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "",
+        "raw": ""
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "",
+        "raw": ""
+       },
+       "results": [],
+       "unit": {
+        "text": "10*9/L",
+        "raw": "10*9/L"
+       },
+       "reference": {
+        "text": "150 - 400 referentsväärtuse tõlgendus",
+        "raw": "150 - 400\nreferentsväärtuse tõlgendus"
+       },
+       "time": null
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse tõlgendus: Aneemia",
+        "raw": "Tulemuse tõlgendus: Aneemia"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "",
+        "raw": ""
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": null
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

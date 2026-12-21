@@ -2139,7 +2139,7 @@
 									<xsl:sort select="../../urn:effectiveTime/@value"/>
 									<td>
 										<xsl:for-each select="urn:entryRelationship/urn:observation[urn:code/@code='267038008']">
-								Esineb turseid: : <xsl:call-template name="negationIndMap"/>
+								Esineb turseid: <xsl:call-template name="negationIndMap"/>
 											<xsl:if test="urn:targetSiteCode/urn:originalText">
 												<br/>
 									Asukoha kirjeldus: <xsl:value-of select="urn:targetSiteCode/urn:originalText"/>
@@ -2933,7 +2933,7 @@
 					</table>
 					<br/>
 				</xsl:if>
-				<xsl:if test="$lamatis">
+				<xsl:if test="$lamatisetekkerisk">
 					<h3 class="sub-header">Lamatis</h3>
 					<table class="white-table no-bottom-margin">
 						<tr>
@@ -2964,6 +2964,7 @@
 						</tr>
 					</table>
 					<br/>
+					<xsl:if test="$lamatis">
 					<table class="white-table no-bottom-margin">
 						<tr>
 							<th>Lamatis teenusele saabumisel</th>
@@ -3046,6 +3047,7 @@
 							</tr>
 						</xsl:for-each>
 					</table>
+					</xsl:if>
 					<br/>
 				</xsl:if>
 				<xsl:for-each select="//urn:entry/urn:observation[urn:code/@code='386053000']/urn:entryRelationship/urn:observation[urn:code/@code='422000003']/urn:text">

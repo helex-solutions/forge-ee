@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+"""Builds the pinned strict-rendering catalogue from the reviewed per-entry classification sources.
+
+    scripts/cda/build-strict-catalogue.py          # write the catalogue
+    scripts/cda/build-strict-catalogue.py --check  # fail when the committed catalogue is stale or a source is wrong
+
+Sources: forge-ee-xsl/strict-policy/catalogue/*.tsv, one per entry. Tab-separated, '#' comments:
+
+    entry    ENTRY  STATUS  NOTE
+    hide     class|id  TOKEN        a class or id the entry's screen CSS hides
+    preline  class  TOKEN           a class the entry's screen CSS gives white-space: pre-line
+    flag     class  TOKEN           a class by which alone the page marks an abnormal finding; shown as ' (!)'
+    module   PATH  NOTE             a forge-owned stylesheet under strict/ compiled over the entry: the renderer
+                                    imports the entry and includes the module, so the module's templates win
+    site     FILE  LINE  TAG  ACTION  REASON
+
+A site names the stylesheet element of that local name that starts on that line of that file. The builder resolves
+it to the namespace-aware element path the renderer instruments, so a reviewer reads a line number and the renderer
+pins a path. Every element of the entry's compile-time closure that can hide or carry non-text content (a control,
+an image, a script or style, a hidden class or id, an inline hiding style or popover, a dynamic element, a dynamic
+class/style/id/dir attribute, or a style/dir/hidden/popover an attribute value template builds) must be classified or
+lie inside a DROP or UNSUPPORTED site; a missing, duplicate, ambiguous or nested classification fails the build. So
+does a literal style that HTML policy rule 8's allowlist refuses, outside a DROP or UNSUPPORTED site. Resource digests
+come from the candidate dependency closure and are re-checked against the vendored bytes. A module is pinned by the
+digest of its own bytes and checked like the closure: whatever it can emit must be classified too.
+
+The catalogue also lists, per entry, the ids its page acts on ('select ENTRY id TOKEN') and the literal starts of
+ids a template or script builds ('select ENTRY id-prefix TOKEN'): every #id its CSS selects, every #id or
+getElementById its scripts name, and every id its own markup writes. A document carrying one fails the render.
+"""
+import hashlib
+import json
+import posixpath
+import re
+import sys
+import xml.parsers.expat
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+XSL_ROOT = REPO / 'forge-ee-xsl/src/main/resources/org/helex/forge/cda/xsl'
+SOURCES = REPO / 'forge-ee-xsl/strict-policy/catalogue'
+CLOSURE = REPO / 'forge-ee-xsl/strict-policy/dependency-closure.json'
+OUTPUT = XSL_ROOT / 'strict/catalogue.tsv'
+XSL = 'http://www.w3.org/1999/XSL/Transform'
+ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED'}
+CONTAINERS = {'DROP', 'UNSUPPORTED'}
+# The reconstructor's element sets (StrictHtmlReconstructor.java, HTML-POLICY.md rule 1), which StrictRuleSyncTest
+# holds equal to these: every element the renderer rejects or drops when unmarked needs a classification here first.
+UNSAFE = {'input', 'select', 'textarea', 'button', 'img', 'image', 'portal', 'details', 'dialog', 'video', 'audio',
+          'canvas', 'map', 'area', 'picture', 'source', 'track', 'plaintext', 'xmp', 'listing', 'option', 'optgroup',
+          'datalist', 'meter', 'progress', 'output', 'marquee', 'slot'}
+CONTAINER_TAGS = {'script', 'style', 'template', 'noscript', 'iframe', 'frameset', 'object', 'applet', 'svg', 'math',
+                  'title', 'noembed', 'noframes'}
+VOID_DROPPED = {'meta', 'link', 'base', 'param', 'embed', 'frame'}
+# Reviewed here as well, though the reconstructor unwraps them: a form or a label can carry a control's answer.
+REVIEWED_TOO = {'form', 'label'}
+RISKY = UNSAFE | CONTAINER_TAGS | VOID_DROPPED | REVIEWED_TOO
+# The rest of rule 1: elements kept, rebuilt as a div, or unwrapped. Any other element the stylesheet writes fails the
+# render (a browser may draw it without its content), so the builder refuses it; the shell is the stylesheet's own.
+ALLOWED = {'p', 'div', 'span', 'br', 'hr', 'b', 'strong', 'i', 'em', 'u', 's', 'sub', 'sup', 'small', 'h1', 'h2',
+           'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'dl', 'dt', 'dd', 'table', 'caption', 'thead', 'tbody',
+           'tfoot', 'tr', 'th', 'td', 'pre', 'code', 'blockquote', 'bdo', 'bdi', 'q', 'ruby', 'rt', 'rp'}
+BLOCKS = {'address', 'article', 'aside', 'center', 'dir', 'fieldset', 'figcaption', 'figure', 'footer', 'form',
+          'header', 'hgroup', 'legend', 'main', 'menu', 'nav', 'search', 'section', 'summary'}
+UNWRAPPED = {'a', 'abbr', 'acronym', 'cite', 'dfn', 'kbd', 'samp', 'var', 'tt', 'big', 'mark', 'time', 'data',
+             'ins', 'del', 'strike', 'font', 'label', 'nobr', 'wbr', 'rb', 'rtc', 'col', 'colgroup', 'text',
+             'content', 'paragraph', 'list', 'item', 'footnote', 'footnoteref', 'linkhtml', 'rendermultimedia'}
+KNOWN = ALLOWED | BLOCKS | UNWRAPPED | RISKY | {'html', 'head', 'body'}
+# The reconstructor's inline-style rule (HTML-POLICY.md rule 8): the style without white space or control characters
+# (Java's [\s\p{Cc}]), case folded, hides with one of these declarations, or holds a CSS escape or comment, which this
+# reading cannot follow and so counts as hiding.
+STYLE_SPACE = re.compile('[ \t\n\x0b\f\r\x00-\x1f\x7f-\x9f]')
+HIDING_STYLES = ('display:none', 'visibility:hidden', 'visibility:collapse', 'content-visibility:hidden')
+UNREADABLE_STYLES = ('\\', '/*')
+DYNAMIC_ATTRIBUTES = {'style', 'class', 'hidden', 'popover', 'dir', 'id', 'type', 'checked', 'src'}
+# Attributes whose value, built by an attribute value template, can carry document text into what the reader sees.
+# A template-built class or id is not flagged: the pilots build them from counters (read 2026-12-16), and ids are
+# bounded by their literal prefix in the select lines.
+TEMPLATE_ATTRIBUTES = ('style', 'dir', 'hidden', 'popover')
+# The reconstructor's inline-style allowlist (HTML-POLICY.md rule 8, StrictHtmlReconstructor.NEUTRAL_STYLES): a
+# declaration that changes nothing a reader reads. Every other declaration fails the render, except display:block,
+# which is carried. A literal style the strict page can reach must pass it, or the entry fails every such render.
+NEUTRAL_STYLES = {'text-align:left', 'word-wrap:break-word', 'border:0px', 'line-height:1.6', 'padding:8px',
+                  'min-width:220px', 'max-width:300px'}
+CARRIED_STYLES = {'display:block'}
+STYLE_FORBIDDEN = ('{', '}', '(', ')', '[', ']', '"', "'", '\\', '!', '@', '<', '/*')
+HTML_SPACE = ' \t\n\f\r'
+IDENT = r'-?[_a-zA-Z][\w-]*'
+# HTML and CSS fold ASCII letters only; str.lower() would also turn U+212A KELVIN SIGN into 'k' (as Java's does), so
+# 'display:bloc\u212a' would read as display:block, which a browser ignores. StrictHtmlReconstructor.asciiLower.
+ASCII_LOWER = str.maketrans('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')
+
+
+def ascii_lower(value):
+    return value.translate(ASCII_LOWER)
+
+
+def style_passes(value):
+    """Whether the reconstructor's allowlist accepts an inline style (StrictHtmlReconstructor.blockStyle)."""
+    lowered = ascii_lower(value)
+    if any(c in lowered for c in STYLE_FORBIDDEN):
+        return False
+    for piece in lowered.split(';'):
+        piece = piece.strip(HTML_SPACE)
+        if ':' not in piece:
+            continue
+        name, val = piece.split(':', 1)
+        declaration = name.strip(HTML_SPACE) + ':' + val.strip(HTML_SPACE)
+        if declaration not in NEUTRAL_STYLES | CARRIED_STYLES:
+            return False
+    return True
+
+
+def selected_ids(files):
+    """Ids the entry's page acts on: selected by its CSS or named by its scripts, or written by its own markup
+    (exact), and the literal start of an id a template or script builds (prefix). A document id among them fails the
+    render, since the page's CSS or script would act on the document's element."""
+    exact, prefixes = set(), set()
+    for f in files:
+        text = (XSL_ROOT / f).read_text(encoding='utf-8')
+        css = text if '/css/' in f else ''.join(re.findall(r'<style[^>]*>(.*?)</style>', text, re.S))
+        css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+        css = re.sub(r'\{[^{}]*\}', ' ', css)
+        exact |= set(re.findall('#(' + IDENT + ')', css))
+        # A script resource, and any script a stylesheet writes inline.
+        script = text if '/js/' in f else ''.join(re.findall(r'<script[^>]*>(.*?)</script>', text, re.S))
+        if script:
+            for quoted in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'', script):
+                s = quoted[0] or quoted[1]
+                for m in re.finditer('#(' + IDENT + ')', s):
+                    token = m.group(1)
+                    (prefixes if s.endswith(token) and token[-1] in '-_' else exact).add(token)
+            exact |= set(re.findall(r'getElementById\(\s*["\'](' + IDENT + ')', script))
+        if f.endswith('.xsl'):
+            for e in walk(parse(text.encode('utf-8'))):
+                value = None if e.is_xsl else e.attrs.get('id')
+                if value is None:
+                    continue
+                if '{' in value:
+                    if value.split('{', 1)[0]:
+                        prefixes.add(value.split('{', 1)[0])
+                    else:
+                        raise ValueError(f'{f}:{e.line}: an id built wholly by a template cannot be bounded')
+                else:
+                    exact.add(value)
+    return exact, prefixes
+
+
+class Element:
+    def __init__(self, clark, attrs, line, parent):
+        self.clark, self.attrs, self.line, self.parent = clark, attrs, line, parent
+        self.children = []
+        self.path = None
+
+    @property
+    def local(self):
+        return self.clark.rsplit('}', 1)[-1]
+
+    @property
+    def is_xsl(self):
+        return self.clark.startswith('{' + XSL + '}')
+
+
+def parse(data):
+    """Elements with Clark names, attributes, start lines and the renderer's path: /Clark[n] per same-name sibling."""
+    parser = xml.parsers.expat.ParserCreate(namespace_separator='}')
+    root = []
+    stack = []
+
+    def start(name, attrs):
+        clark = '{' + name if '}' in name else name
+        parent = stack[-1] if stack else None
+        element = Element(clark, attrs, parser.CurrentLineNumber, parent)
+        if parent is None:
+            element.path = '/' + clark + '[1]'
+            root.append(element)
+        else:
+            n = sum(1 for c in parent.children if c.clark == clark) + 1
+            element.path = parent.path + '/' + clark + '[' + str(n) + ']'
+            parent.children.append(element)
+        stack.append(element)
+
+    parser.StartElementHandler = start
+    parser.EndElementHandler = lambda name: stack.pop()
+    parser.Parse(data, True)
+    return root[0]
+
+
+def walk(element):
+    yield element
+    for child in element.children:
+        yield from walk(child)
+
+
+def in_head(element):
+    """Inside a literal head element: a title there is the page title, which the reconstructor keeps as text."""
+    parent = element.parent
+    while parent is not None:
+        if not parent.is_xsl and ascii_lower(parent.local) == 'head':
+            return True
+        parent = parent.parent
+    return False
+
+
+def must_record(element, hidden_classes, hidden_ids):
+    """Why an element of the stylesheet needs a classification, or None."""
+    if element.is_xsl:
+        if element.local == 'element':
+            return 'dynamic element'
+        if element.local == 'attribute' and ascii_lower(element.attrs.get('name', '')) in DYNAMIC_ATTRIBUTES:
+            return 'dynamic ' + ascii_lower(element.attrs['name']) + ' attribute'
+        return None
+    reasons = []
+    tag = ascii_lower(element.local)
+    if tag in RISKY and not (tag == 'title' and in_head(element)):
+        reasons.append('tag')
+    elif tag not in KNOWN and '}' not in element.clark:
+        # Only a literal in no namespace is written to the page; the lab module's own data elements (fl:row) are
+        # read inside the transform, and one that reached the page would fail the render.
+        reasons.append('unlisted tag')
+    classes = set(element.attrs.get('class', '').split())
+    if classes & hidden_classes:
+        reasons.append('hidden class')
+    if element.attrs.get('id') in hidden_ids:
+        reasons.append('hidden id')
+    style = ascii_lower(STYLE_SPACE.sub('', element.attrs.get('style', '')))
+    if any(s in style for s in HIDING_STYLES + UNREADABLE_STYLES):
+        reasons.append('hidden style')
+    if 'hidden' in element.attrs or 'popover' in element.attrs:
+        reasons.append('hidden attribute')
+    for name in TEMPLATE_ATTRIBUTES:
+        if '{' in element.attrs.get(name, '').replace('{{', ''):
+            reasons.append('template-built ' + name)
+    return ', '.join(reasons) or None
+
+
+def load_source(path, errors):
+    entry = None
+    hides, prelines, flags, modules, sites = [], [], [], [], []
+    for number, line in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
+        if not line or line.startswith('#'):
+            continue
+        f = line.split('\t')
+        where = f'{path.name}:{number}'
+        if f[0] == 'entry' and len(f) == 4 and entry is None:
+            entry = (f[1], f[2], f[3])
+        elif f[0] == 'hide' and len(f) == 3 and f[1] in ('class', 'id'):
+            hides.append((f[1], f[2]))
+        elif f[0] == 'preline' and len(f) == 3 and f[1] == 'class':
+            prelines.append(f[2])
+        elif f[0] == 'flag' and len(f) == 3 and f[1] == 'class':
+            flags.append(f[2])
+        elif f[0] == 'module' and len(f) == 3 and f[1].startswith('strict/') and f[1].endswith('.xsl') \
+                and '..' not in f[1] and f[2].strip():
+            modules.append(f[1])
+        elif f[0] == 'site' and len(f) == 6 and f[2].isdigit() and f[4] in ACTIONS and f[5].strip():
+            sites.append((f[1], int(f[2]), f[3], f[4], f[5], where))
+        else:
+            errors.append(f'{where}: malformed line')
+    if entry is None:
+        errors.append(f'{path.name}: no entry line')
+    return entry, hides, prelines, flags, modules, sites
+
+
+def record_id(file, path):
+    return 'R' + hashlib.sha256((file + '\0' + path).encode('utf-8')).hexdigest()[:12]
+
+
+def build():
+    errors = []
+    closure = json.loads(CLOSURE.read_text(encoding='utf-8'))['entries']
+    out = ['# Strict-rendering catalogue. Generated by scripts/cda/build-strict-catalogue.py from',
+           '# forge-ee-xsl/strict-policy/catalogue/*.tsv; do not edit. Its SHA-256 is resourceManifestSha256.']
+    records = {}
+    for source in sorted(SOURCES.glob('*.tsv')):
+        entry, hides, prelines, flags, modules, sites = load_source(source, errors)
+        if entry is None:
+            continue
+        name, status, note = entry
+        if name not in closure:
+            errors.append(f'{source.name}: {name} is not a candidate entry')
+            continue
+        spec = closure[name]
+        if spec.get('missing_compile') or spec.get('runtime_expressions'):
+            errors.append(f'{source.name}: {name} has unresolved includes or runtime document() targets')
+            continue
+        out.append('\t'.join(['entry', name, status, note]))
+        trees = {}
+        for file, digest in sorted(spec['compile_files'].items()):
+            data = (XSL_ROOT / file).read_bytes()
+            if hashlib.sha256(data).hexdigest() != digest:
+                errors.append(f'{source.name}: {file} does not match its pinned digest')
+                continue
+            out.append('\t'.join(['resource', name, file, digest]))
+            trees[file] = parse(data)
+        pins = dict(spec['compile_files'])
+        for module in modules:
+            path = XSL_ROOT / module
+            if module in pins or not path.is_file():
+                errors.append(f'{source.name}: module {module} is missing or already in the closure')
+                continue
+            data = path.read_bytes()
+            pins[module] = hashlib.sha256(data).hexdigest()
+            out.append('\t'.join(['resource', name, module, pins[module]]))
+            trees[module] = parse(data)
+            # A module may import another forge module; both are pinned, and only the named one is compiled over the entry.
+            for element in walk(trees[module]):
+                if not (element.is_xsl and element.local in ('import', 'include')):
+                    continue
+                imported = posixpath.normpath(posixpath.join(posixpath.dirname(module), element.attrs['href']))
+                if not imported.startswith('strict/') or imported in pins or not (XSL_ROOT / imported).is_file():
+                    errors.append(f'{source.name}: {module} imports {imported}, which cannot be pinned')
+                    continue
+                data = (XSL_ROOT / imported).read_bytes()
+                pins[imported] = hashlib.sha256(data).hexdigest()
+                out.append('\t'.join(['resource', name, imported, pins[imported]]))
+                trees[imported] = parse(data)
+                if any(e.is_xsl and e.local in ('import', 'include') for e in walk(trees[imported])):
+                    errors.append(f'{source.name}: {imported} imports further; only one level is pinned')
+        hidden_classes = {t for k, t in hides if k == 'class'}
+        hidden_ids = {t for k, t in hides if k == 'id'}
+        for kind, token in hides:
+            out.append('\t'.join(['hide', name, kind, token]))
+        for token in prelines:
+            out.append('\t'.join(['preline', name, 'class', token]))
+        for token in flags:
+            out.append('\t'.join(['flag', name, 'class', token]))
+        for module in modules:
+            if module in pins:
+                out.append('\t'.join(['module', name, module]))
+        classified = {}
+        for file, line, tag, action, reason, where in sites:
+            if file not in trees:
+                errors.append(f'{where}: {file} is not in the closure of {name}')
+                continue
+            matches = [e for e in walk(trees[file]) if e.line == line and e.local == tag]
+            if len(matches) != 1:
+                errors.append(f'{where}: {len(matches)} <{tag}> elements start on {file}:{line}')
+                continue
+            element = matches[0]
+            if element.is_xsl and element.local != 'element':
+                errors.append(f'{where}: an xsl:{element.local} cannot be marked; classify its element')
+                continue
+            if element in classified:
+                errors.append(f'{where}: {file}:{line} is classified twice')
+                continue
+            classified[element] = (file, tag, action, reason)
+        for element, (file, tag, action, reason) in classified.items():
+            ancestor = element.parent
+            while ancestor is not None:
+                if ancestor in classified and classified[ancestor][2] in CONTAINERS:
+                    errors.append(f'{file}:{element.line} lies inside the {classified[ancestor][2]} site at line '
+                                  f'{ancestor.line}')
+                    break
+                ancestor = ancestor.parent
+        for file, tree in trees.items():
+            for element in walk(tree):
+                why = must_record(element, hidden_classes, hidden_ids)
+                if why is None or element in classified:
+                    continue
+                if element.is_xsl and element.local == 'attribute':
+                    owner = element.parent
+                    while owner is not None and owner.is_xsl and owner.local != 'element':
+                        owner = owner.parent
+                    if owner is not None and owner in classified:
+                        continue
+                inside = element.parent
+                while inside is not None and not (inside in classified and classified[inside][2] in CONTAINERS):
+                    inside = inside.parent
+                if inside is None:
+                    errors.append(f'{name}: {file}:{element.line} <{element.local}> is unclassified ({why})')
+        for file, tree in trees.items():
+            for element in walk(tree):
+                style = None if element.is_xsl else element.attrs.get('style')
+                if style is None or '{' in style or style_passes(style):
+                    continue
+                if element in classified and classified[element][2] in ('DROP', 'UNSUPPORTED', 'CONTROL', 'IMAGE'):
+                    continue
+                inside = element.parent
+                while inside is not None and not (inside in classified and classified[inside][2] in CONTAINERS):
+                    inside = inside.parent
+                if inside is None:
+                    errors.append(f'{name}: {file}:{element.line} <{element.local}> has a style the strict page '
+                                  f'refuses ({style!r})')
+        try:
+            exact, prefixes = selected_ids(list(pins))
+        except ValueError as ex:
+            errors.append(f'{source.name}: {ex}')
+            exact, prefixes = set(), set()
+        for token in sorted(exact):
+            if re.fullmatch(r'[A-Za-z0-9_\[\]-]+', token):
+                out.append('\t'.join(['select', name, 'id', token]))
+            else:
+                errors.append(f'{source.name}: selected id {token!r} is not a plain token')
+        for token in sorted(prefixes):
+            if re.fullmatch('[A-Za-z0-9_-]+', token):
+                out.append('\t'.join(['select', name, 'id-prefix', token]))
+            else:
+                errors.append(f'{source.name}: selected id prefix {token!r} is not a plain token')
+        for element, (file, tag, action, reason) in sorted(classified.items(), key=lambda kv: (kv[1][0], kv[0].line)):
+            rid = record_id(file, element.path)
+            previous = records.get(rid)
+            row = ['record', rid, file, pins[file], element.path, tag, action, reason]
+            if previous is not None:
+                if previous != row:
+                    errors.append(f'{file}:{element.line} is classified differently by two entries')
+                continue
+            records[rid] = row
+    for row in records.values():
+        out.append('\t'.join(row))
+    return '\n'.join(out) + '\n', errors
+
+
+def main():
+    text, errors = build()
+    for error in errors:
+        print(error, file=sys.stderr)
+    if errors:
+        sys.exit(1)
+    if '--check' in sys.argv[1:]:
+        if not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8') != text:
+            print(f'{OUTPUT.relative_to(REPO)} is stale; run {Path(__file__).relative_to(REPO)}', file=sys.stderr)
+            sys.exit(1)
+        return
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(text, encoding='utf-8')
+    print(f'wrote {OUTPUT.relative_to(REPO)}: {len(text.splitlines())} lines')
+
+
+if __name__ == '__main__':
+    main()

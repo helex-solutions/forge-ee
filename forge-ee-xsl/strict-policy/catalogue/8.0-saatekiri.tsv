@@ -1,0 +1,156 @@
+# 8.0/saatekiri.xsl strict classification, carried over from 9.0/saatekiri.xsl: every site stands on the same line of text, between the
+# same neighbouring lines. Proposed 2026-12-20 for the owner's approval with the pull request that adds it.
+entry	8.0/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	class	openable
+hide	class	show-cell-only-in-print
+hide	id	print-select
+hide	id	print-version-part
+hide	id	analysis_table_print
+preline	class	text-content
+preline	class	description-text
+flag	class	red-left-border
+module	strict/labs-8.0.xsl	forge-owned lab view for the 8.0 lab script and template: labs.xsl with the remark rows of the 8.0 template
+site	8.0/saatekiri.xsl	52	meta	DROP	page metadata
+site	8.0/saatekiri.xsl	53	meta	DROP	page metadata
+site	8.0/saatekiri.xsl	54	style	DROP	page stylesheet
+site	8.0/saatekiri.xsl	59	style	DROP	page stylesheet
+site	8.0/saatekiri.xsl	64	script	DROP	page script
+site	8.0/saatekiri.xsl	165	div	DROP	side bar: section navigation menu and print menu
+site	8.0/saatekiri.xsl	287	div	DROP	print options panel: print checkboxes and print button
+site	8.0/saatekiri.xsl	420	div	KEEP	document identifiers the screen view shows only in print
+site	8.0/saatekiri.xsl	429	div	DROP	partial-print header; repeats the identifiers of print-version-all
+site	8.0/saatekiri.xsl	534	a	DROP	show-all toggle link; the content it reveals is kept
+site	8.0/saatekiri.xsl	683	li	KEEP	list item styled by the document's styleCode; its style must pass the allowlist
+site	8.0/saatekiri.xsl	1081	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	1203	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	1322	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	1441	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	1682	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	2260	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	2342	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	2520	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	2693	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	2737	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	2886	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	2889	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	3167	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	4103	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	4223	a	DROP	toggle link text for content that is kept
+site	8.0/saatekiri.xsl	1004	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	1157	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	1158	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	1165	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	1279	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	1280	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	1287	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	1398	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	1399	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	1406	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	1517	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	1518	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	1525	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	1728	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2254	th	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2273	span	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2281	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2300	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2301	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2306	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2374	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2375	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2380	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2647	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2648	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2674	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2706	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2707	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2716	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2748	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2749	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2765	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2766	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2785	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2800	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2872	th	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2937	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2939	span	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	2981	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2982	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2985	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2986	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	2991	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3061	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3156	span	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3159	th	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3198	span	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3209	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3216	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3225	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3263	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	3264	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	3275	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3285	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3308	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3339	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3491	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3503	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3513	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3526	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3613	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3625	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3635	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3648	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3684	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3727	td	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	3849	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	4179	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	4180	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	4187	div	KEEP	content the screen view shows only in print or on click
+site	8.0/saatekiri.xsl	4273	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	4274	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/saatekiri.xsl	4279	div	KEEP	content the screen view shows only in print or on click
+site	8.0/common/templates/analysis-template.xsl	17	div	DROP	raw source copy inside a comment for the lab-results script; never displayed
+site	8.0/common/templates/analysis-template.xsl	33	div	UNSUPPORTED	lab table the published page fills with its script; strict/labs.xsl overrides this template, so the site is reached only without that module
+site	8.0/common/templates/analysis-template.xsl	175	div	UNSUPPORTED	older lab table: column visibility depends on nth-child screen rules and a script toggle; not classified
+site	8.0/common/templates/analysis-template.xsl	234	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	235	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	246	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	247	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	255	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	256	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	288	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	289	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	89	a	DROP	toggle link text for content that is kept
+site	8.0/common/templates/obj_leid-template.xsl	124	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	146	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	168	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	190	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	212	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	234	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	324	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	347	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	702	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	720	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	721	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	743	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	774	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	775	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	798	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	832	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	833	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	869	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	898	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	899	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	921	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	939	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	940	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	962	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	980	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	981	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	1003	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	1021	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	1022	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box

@@ -23,6 +23,7 @@ jaxb = "4.0.9"
 jakarta-xml-bind = "4.0.4"
 # forge-ee CDA tests only: XSLT 3 engine + ISO Schematron compiler for the national rule sets.
 saxon = "13.1"
+jsoup = "1.24.1"
 schxslt2 = "1.11.2"
 
 [libraries]
@@ -39,6 +40,7 @@ jakarta-xml-bind-api = { module = "jakarta.xml.bind:jakarta.xml.bind-api", versi
 jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime", version.ref = "jaxb" }
 jaxb-xjc = { module = "org.glassfish.jaxb:jaxb-xjc", version.ref = "jaxb" }
 saxon-he = { module = "net.sf.saxon:Saxon-HE", version.ref = "saxon" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 schxslt2 = { module = "name.dmaus.schxslt:schxslt2", version.ref = "schxslt2" }
 
 # Jakarta validation

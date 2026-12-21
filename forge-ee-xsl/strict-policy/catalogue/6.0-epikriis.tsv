@@ -1,0 +1,114 @@
+# 6.0/epikriis.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
+# lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
+entry	6.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
+hide	id	print-select
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	id	print-version-part
+hide	class	openable
+hide	class	show-cell-only-in-print
+preline	class	text-content
+site	6.0/epikriis.xsl	21	meta	DROP	page metadata
+site	6.0/epikriis.xsl	22	meta	DROP	page metadata
+site	6.0/epikriis.xsl	23	script	DROP	page script; strict output runs no script
+site	6.0/epikriis.xsl	322	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	6.0/epikriis.xsl	1018	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	6.0/epikriis.xsl	1225	div	DROP	side bar: section navigation menu and print menu
+site	6.0/epikriis.xsl	1325	div	DROP	print options panel: print checkboxes and print button
+site	6.0/epikriis.xsl	1418	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	1424	div	DROP	header of a partial print; repeats the identifiers of the full header
+site	6.0/epikriis.xsl	1452	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	1468	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	1507	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	1522	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	1555	p	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	1560	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	1596	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	1638	p	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2025	p	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2029	p	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2223	th	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2227	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	2248	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2262	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2263	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2268	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2333	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	2365	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2366	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2371	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2550	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	2678	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2679	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2705	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2723	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	2736	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2737	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2747	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2768	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	2779	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2780	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2796	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2797	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	2816	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2831	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2902	th	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2916	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	2919	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	2967	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	2969	span	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3011	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	3012	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	3015	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	3016	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	3021	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3091	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3185	span	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3188	th	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3196	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	3224	span	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3235	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3242	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3283	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	3284	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	3296	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3306	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3330	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3359	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3429	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	3486	input	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3487	label	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3498	input	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3499	label	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3507	input	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3508	label	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3540	input	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3541	label	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3585	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	3597	input	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3598	label	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3606	input	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3607	label	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3613	input	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3614	label	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3639	input	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3640	label	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3685	input	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3686	label	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/epikriis.xsl	3926	tr	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4025	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	4074	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	4075	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	6.0/epikriis.xsl	4080	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4294	h2	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4295	p	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4304	div	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4393	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4405	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4415	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4428	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4563	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4606	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	4711	div	KEEP	content the screen view shows only in print or on click
