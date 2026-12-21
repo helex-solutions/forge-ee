@@ -1,0 +1,3431 @@
+{
+ "chrome": "Google Chrome 159.0.8154.60",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g87",
+        "raw": "g87"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "87",
+          "raw": "87"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g83",
+        "raw": "g83"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "83",
+          "raw": "83"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g79",
+        "raw": "g79"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "79",
+          "raw": "79"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g75",
+        "raw": "g75"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "75",
+          "raw": "75"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g71",
+        "raw": "g71"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "71",
+          "raw": "71"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g67",
+        "raw": "g67"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "67",
+          "raw": "67"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g63",
+        "raw": "g63"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "63",
+          "raw": "63"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g59",
+        "raw": "g59"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "59",
+          "raw": "59"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g55",
+        "raw": "g55"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "55",
+          "raw": "55"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g51",
+        "raw": "g51"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "51",
+          "raw": "51"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g47",
+        "raw": "g47"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "47",
+          "raw": "47"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g43",
+        "raw": "g43"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "43",
+          "raw": "43"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g39",
+        "raw": "g39"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "39",
+          "raw": "39"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g35",
+        "raw": "g35"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "35",
+          "raw": "35"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g31",
+        "raw": "g31"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "31",
+          "raw": "31"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g27",
+        "raw": "g27"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "27",
+          "raw": "27"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g23",
+        "raw": "g23"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "23",
+          "raw": "23"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g19",
+        "raw": "g19"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "19",
+          "raw": "19"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g15",
+        "raw": "g15"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "15",
+          "raw": "15"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g11",
+        "raw": "g11"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "11",
+          "raw": "11"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g07",
+        "raw": "g07"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "7",
+          "raw": "7"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "23.05.2014",
+      "raw": "23.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g03",
+        "raw": "g03"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3",
+          "raw": "3"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "23.05.2014 10:00",
+        "raw": "23.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g86",
+        "raw": "g86"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "86",
+          "raw": "86"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g82",
+        "raw": "g82"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "82",
+          "raw": "82"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g78",
+        "raw": "g78"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "78",
+          "raw": "78"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g74",
+        "raw": "g74"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "74",
+          "raw": "74"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g70",
+        "raw": "g70"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "70",
+          "raw": "70"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g66",
+        "raw": "g66"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "66",
+          "raw": "66"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g62",
+        "raw": "g62"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "62",
+          "raw": "62"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g58",
+        "raw": "g58"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "58",
+          "raw": "58"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g54",
+        "raw": "g54"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "54",
+          "raw": "54"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g50",
+        "raw": "g50"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "50",
+          "raw": "50"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g46",
+        "raw": "g46"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "46",
+          "raw": "46"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g42",
+        "raw": "g42"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "42",
+          "raw": "42"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g38",
+        "raw": "g38"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "38",
+          "raw": "38"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g34",
+        "raw": "g34"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "34",
+          "raw": "34"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g30",
+        "raw": "g30"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "30",
+          "raw": "30"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g26",
+        "raw": "g26"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "26",
+          "raw": "26"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g22",
+        "raw": "g22"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "22",
+          "raw": "22"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g18",
+        "raw": "g18"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "18",
+          "raw": "18"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g14",
+        "raw": "g14"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "14",
+          "raw": "14"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g10",
+        "raw": "g10"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "10",
+          "raw": "10"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g06",
+        "raw": "g06"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "22.05.2014",
+      "raw": "22.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g02",
+        "raw": "g02"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "22.05.2014 10:00",
+        "raw": "22.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g89",
+        "raw": "g89"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "89",
+          "raw": "89"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g85",
+        "raw": "g85"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "85",
+          "raw": "85"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g81",
+        "raw": "g81"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "81",
+          "raw": "81"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g77",
+        "raw": "g77"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "77",
+          "raw": "77"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g73",
+        "raw": "g73"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "73",
+          "raw": "73"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g69",
+        "raw": "g69"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "69",
+          "raw": "69"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g65",
+        "raw": "g65"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "65",
+          "raw": "65"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g61",
+        "raw": "g61"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "61",
+          "raw": "61"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g57",
+        "raw": "g57"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "57",
+          "raw": "57"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g53",
+        "raw": "g53"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "53",
+          "raw": "53"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g49",
+        "raw": "g49"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "49",
+          "raw": "49"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g45",
+        "raw": "g45"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "45",
+          "raw": "45"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g41",
+        "raw": "g41"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "41",
+          "raw": "41"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g37",
+        "raw": "g37"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "37",
+          "raw": "37"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g33",
+        "raw": "g33"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "33",
+          "raw": "33"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g29",
+        "raw": "g29"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "29",
+          "raw": "29"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g25",
+        "raw": "g25"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "25",
+          "raw": "25"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g21",
+        "raw": "g21"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "21",
+          "raw": "21"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g17",
+        "raw": "g17"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "17",
+          "raw": "17"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g13",
+        "raw": "g13"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "13",
+          "raw": "13"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g09",
+        "raw": "g09"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g05",
+        "raw": "g05"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "21.05.2014",
+      "raw": "21.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g01",
+        "raw": "g01"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1",
+          "raw": "1"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "21.05.2014 10:00",
+        "raw": "21.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g88",
+        "raw": "g88"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "88",
+          "raw": "88"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g84",
+        "raw": "g84"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "84",
+          "raw": "84"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g80",
+        "raw": "g80"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "80",
+          "raw": "80"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g76",
+        "raw": "g76"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "76",
+          "raw": "76"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g72",
+        "raw": "g72"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "72",
+          "raw": "72"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g68",
+        "raw": "g68"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "68",
+          "raw": "68"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g64",
+        "raw": "g64"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "64",
+          "raw": "64"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g60",
+        "raw": "g60"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "60",
+          "raw": "60"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g56",
+        "raw": "g56"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "56",
+          "raw": "56"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g52",
+        "raw": "g52"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "52",
+          "raw": "52"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g48",
+        "raw": "g48"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "48",
+          "raw": "48"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g44",
+        "raw": "g44"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "44",
+          "raw": "44"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g40",
+        "raw": "g40"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "40",
+          "raw": "40"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g36",
+        "raw": "g36"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "36",
+          "raw": "36"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g32",
+        "raw": "g32"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "32",
+          "raw": "32"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g28",
+        "raw": "g28"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "28",
+          "raw": "28"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g24",
+        "raw": "g24"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "24",
+          "raw": "24"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g20",
+        "raw": "g20"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "20",
+          "raw": "20"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g16",
+        "raw": "g16"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "16",
+          "raw": "16"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g12",
+        "raw": "g12"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "12",
+          "raw": "12"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g08",
+        "raw": "g08"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "8",
+          "raw": "8"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g04",
+        "raw": "g04"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014",
+      "raw": "20.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "g00",
+        "raw": "g00"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "0",
+          "raw": "0"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "20.05.2014 10:00",
+        "raw": "20.05.2014 10:00"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

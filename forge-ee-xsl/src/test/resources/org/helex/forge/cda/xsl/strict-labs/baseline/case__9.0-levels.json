@@ -1,0 +1,314 @@
+{
+ "chrome": "Google Chrome 159.0.8154.60",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014",
+      "raw": "16.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "panel",
+        "raw": "panel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "param 1",
+        "raw": "param 1"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "param 2",
+        "raw": "param 2"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "param 3",
+        "raw": "param 3"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "Mikroobide samastamine",
+        "raw": "Mikroobide samastamine"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "Escherichia coli",
+          "raw": "Escherichia coli"
+         },
+         "abnormal": false,
+         "bold": true
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "17.05.2014 12:00",
+        "raw": "17.05.2014 12:00"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "Ampitsilliin",
+        "raw": "Ampitsilliin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "resistentne",
+          "raw": "resistentne"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "17.05.2014 13:00",
+        "raw": "17.05.2014 13:00"
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse tõlgendus: tõlgendus 3",
+        "raw": "Tulemuse tõlgendus: tõlgendus 3"
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse märkus: märkus 3",
+        "raw": "Tulemuse märkus: märkus 3"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "Gentamütsiin",
+        "raw": "Gentamütsiin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/L",
+        "raw": "mg/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "17.05.2014 13:00",
+        "raw": "17.05.2014 13:00"
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Analüüsi märkus: level 3 note",
+        "raw": "Analüüsi märkus: level 3 note"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "Tsiprofloksatsiin",
+        "raw": "Tsiprofloksatsiin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "tühistatud",
+          "raw": "tühistatud"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/L",
+        "raw": "mg/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "level-2 own value",
+        "raw": "level-2 own value"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "bold by translation",
+        "raw": "bold by translation"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "kvalitatiivne",
+          "raw": "kvalitatiivne"
+         },
+         "abnormal": false,
+         "bold": true
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Analüüsi märkus: level 2 note",
+        "raw": "Analüüsi märkus: level 2 note"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

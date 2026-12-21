@@ -1,0 +1,331 @@
+package org.helex.forge.cda.xsl;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+/**
+ * The pinned strict-rendering catalogue: which entries the strict path renders, the exact bytes of every resource
+ * each entry may read, and the reviewed structural records that classify trusted stylesheet output. Its SHA-256 is
+ * the {@code resourceManifestSha256} of every strict result, so any change to an entry, digest or record changes the
+ * identity a caller records.
+ *
+ * <p>Tab-separated lines, {@code #} comments:
+ *
+ * <pre>
+ * entry     ENTRY  STATUS  NOTE
+ * resource  ENTRY  PATH  SHA256
+ * hide      ENTRY  class|id  TOKEN
+ * preline   ENTRY  class  TOKEN
+ * flag      ENTRY  class  TOKEN
+ * select    ENTRY  id|id-prefix  TOKEN
+ * module    ENTRY  PATH
+ * record    ID  FILE  FILE_SHA256  ELEMENT_PATH  TAG  ACTION  REASON
+ * </pre>
+ *
+ * A record applies to every entry whose resources include its file with the same digest. Only {@code pilot}
+ * entries render; any other status is unsupported. A module is a forge-owned stylesheet under {@code strict/}, pinned
+ * as one of the entry's resources, that the renderer compiles over the entry: the entry is imported and the modules
+ * included, so a module's templates take precedence over the vendored ones. A {@code select} line names an id the
+ * entry's page acts on (its CSS selects it, its scripts name it, or its own markup writes it), or the literal start of
+ * one a template or script builds; a document that carries such an id fails the render (HTML policy rule 8). A
+ * {@code flag} line names a class by which alone the page marks an abnormal finding (HTML policy rule 12).
+ */
+final class StrictCatalogue {
+    static final String RESOURCE = CdaStylesheets.XSL_ROOT + "strict/catalogue.tsv";
+
+    /** What reconstruction does with an element a record marks as trusted stylesheet output. */
+    enum Action {
+        /** UI-only chrome, controls or a raw source copy: dropped with its content. */
+        DROP,
+        /** Content the published screen view hides until a click or print: shown. */
+        KEEP,
+        /** A clinical checkbox or radio: replaced by the text {@code [x]} or {@code [ ]}. */
+        CONTROL,
+        /** A stylesheet image: kept only as a validated PNG/JPEG data URI. */
+        IMAGE,
+        /** A section the published view fills with JavaScript: the whole document is unsupported. */
+        UNSUPPORTED
+    }
+
+    record Record(String id, String file, String fileSha256, String path, String tag, Action action, String reason) {}
+
+    record Entry(
+            String name,
+            String status,
+            Map<String, String> resources,
+            Set<String> hiddenClasses,
+            Set<String> hiddenIds,
+            Set<String> prelineClasses,
+            Set<String> flagClasses,
+            List<String> modules,
+            Map<String, Record> records,
+            Set<String> selectedIds,
+            Set<String> selectedIdPrefixes) {
+        boolean renders() {
+            return "pilot".equals(status);
+        }
+
+        /**
+         * Whether the entry's page acts on an element with this id: a hidden or selected id, or one with a selected
+         * prefix. Compared case-insensitively, wider than a standards-mode page matches, so a quirks-mode reading is
+         * covered too.
+         */
+        boolean selectsId(String id) {
+            String lower = StrictHtmlReconstructor.asciiLower(id);
+            for (String s : hiddenIds) if (StrictHtmlReconstructor.asciiLower(s).equals(lower)) return true;
+            for (String s : selectedIds)
+                if (StrictHtmlReconstructor.asciiLower(s).equals(lower)) return true;
+            for (String prefix : selectedIdPrefixes) {
+                if (lower.startsWith(StrictHtmlReconstructor.asciiLower(prefix))) return true;
+            }
+            return false;
+        }
+
+        /** The records instrumenting one resource of this entry. */
+        List<Record> recordsFor(String file) {
+            List<Record> result = new ArrayList<>();
+            for (Record r : records.values()) if (r.file().equals(file)) result.add(r);
+            return result;
+        }
+    }
+
+    private static final Pattern SHA = Pattern.compile("[0-9a-f]{64}");
+    private static final Pattern ID = Pattern.compile("R[0-9a-f]{12}");
+    private static final Pattern TOKEN = Pattern.compile("[A-Za-z0-9_-]+");
+    /** An id as the published markup writes it: 4.0 numbers its blocks {@code div[1]}. */
+    private static final Pattern SELECTED = Pattern.compile("[A-Za-z0-9_\\[\\]-]+");
+
+    private final String sha256;
+    private final Map<String, Entry> entries;
+
+    private StrictCatalogue(String sha256, Map<String, Entry> entries) {
+        this.sha256 = sha256;
+        this.entries = entries;
+    }
+
+    String sha256() {
+        return sha256;
+    }
+
+    Entry entry(String name) {
+        return entries.get(name);
+    }
+
+    Map<String, Entry> entries() {
+        return entries;
+    }
+
+    private static final class Holder {
+        static final StrictCatalogue INSTANCE = loadPinned();
+    }
+
+    /** The catalogue shipped in this jar; a malformed catalogue makes every strict render fail. */
+    static StrictCatalogue pinned() {
+        return Holder.INSTANCE;
+    }
+
+    private static StrictCatalogue loadPinned() {
+        try (InputStream in = CdaStylesheets.class.getResourceAsStream(RESOURCE)) {
+            if (in == null) throw new IllegalStateException("strict catalogue missing");
+            return parse(in.readAllBytes());
+        } catch (IOException ex) {
+            throw new IllegalStateException("strict catalogue unreadable", ex);
+        }
+    }
+
+    static StrictCatalogue parse(byte[] bytes) {
+        String text;
+        try {
+            text = java.nio.charset.StandardCharsets.UTF_8
+                    .newDecoder()
+                    .decode(java.nio.ByteBuffer.wrap(bytes))
+                    .toString();
+        } catch (java.nio.charset.CharacterCodingException ex) {
+            throw new IllegalStateException("strict catalogue is not UTF-8");
+        }
+        Map<String, String> status = new LinkedHashMap<>();
+        Map<String, Map<String, String>> resources = new LinkedHashMap<>();
+        Map<String, Set<String>> classes = new LinkedHashMap<>();
+        Map<String, Set<String>> ids = new LinkedHashMap<>();
+        Map<String, Set<String>> prelines = new LinkedHashMap<>();
+        Map<String, Set<String>> flags = new LinkedHashMap<>();
+        Map<String, Set<String>> selected = new LinkedHashMap<>();
+        Map<String, Set<String>> selectedPrefixes = new LinkedHashMap<>();
+        Map<String, List<String>> modules = new LinkedHashMap<>();
+        Map<String, Record> records = new LinkedHashMap<>();
+        Set<String> sites = new LinkedHashSet<>();
+        int lineNo = 0;
+        for (String line : text.split("\n", -1)) {
+            lineNo++;
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            String[] f = line.split("\t", -1);
+            switch (f[0]) {
+                case "entry" -> {
+                    require(
+                            f.length == 4
+                                    && validPath(f[1])
+                                    && TOKEN.matcher(f[2]).matches(),
+                            lineNo);
+                    require(status.putIfAbsent(f[1], f[2]) == null, lineNo);
+                }
+                case "resource" -> {
+                    require(
+                            f.length == 4
+                                    && status.containsKey(f[1])
+                                    && validPath(f[2])
+                                    && SHA.matcher(f[3]).matches(),
+                            lineNo);
+                    require(
+                            resources
+                                            .computeIfAbsent(f[1], k -> new LinkedHashMap<>())
+                                            .putIfAbsent(f[2], f[3])
+                                    == null,
+                            lineNo);
+                }
+                case "hide" -> {
+                    require(
+                            f.length == 4
+                                    && status.containsKey(f[1])
+                                    && TOKEN.matcher(f[3]).matches(),
+                            lineNo);
+                    switch (f[2]) {
+                        case "class" ->
+                            classes.computeIfAbsent(f[1], k -> new LinkedHashSet<>())
+                                    .add(f[3]);
+                        case "id" ->
+                            ids.computeIfAbsent(f[1], k -> new LinkedHashSet<>())
+                                    .add(f[3]);
+                        default -> require(false, lineNo);
+                    }
+                }
+                case "preline", "flag" -> {
+                    require(
+                            f.length == 4
+                                    && status.containsKey(f[1])
+                                    && "class".equals(f[2])
+                                    && TOKEN.matcher(f[3]).matches(),
+                            lineNo);
+                    ("flag".equals(f[0]) ? flags : prelines)
+                            .computeIfAbsent(f[1], k -> new LinkedHashSet<>())
+                            .add(f[3]);
+                }
+                case "select" -> {
+                    require(
+                            f.length == 4
+                                    && status.containsKey(f[1])
+                                    && SELECTED.matcher(f[3]).matches(),
+                            lineNo);
+                    switch (f[2]) {
+                        case "id" ->
+                            selected.computeIfAbsent(f[1], k -> new LinkedHashSet<>())
+                                    .add(f[3]);
+                        case "id-prefix" ->
+                            selectedPrefixes
+                                    .computeIfAbsent(f[1], k -> new LinkedHashSet<>())
+                                    .add(f[3]);
+                        default -> require(false, lineNo);
+                    }
+                }
+                case "module" -> {
+                    require(
+                            f.length == 3
+                                    && status.containsKey(f[1])
+                                    && validPath(f[2])
+                                    && f[2].startsWith("strict/")
+                                    && f[2].endsWith(".xsl"),
+                            lineNo);
+                    List<String> list = modules.computeIfAbsent(f[1], k -> new ArrayList<>());
+                    require(!list.contains(f[2]), lineNo);
+                    list.add(f[2]);
+                }
+                case "record" -> {
+                    require(
+                            f.length == 8
+                                    && ID.matcher(f[1]).matches()
+                                    && validPath(f[2])
+                                    && SHA.matcher(f[3]).matches()
+                                    && f[4].startsWith("/")
+                                    && TOKEN.matcher(f[5]).matches()
+                                    && !f[7].isBlank(),
+                            lineNo);
+                    Action action;
+                    try {
+                        action = Action.valueOf(f[6]);
+                    } catch (IllegalArgumentException ex) {
+                        throw new IllegalStateException("strict catalogue line " + lineNo + " is malformed");
+                    }
+                    require(
+                            records.putIfAbsent(f[1], new Record(f[1], f[2], f[3], f[4], f[5], action, f[7])) == null,
+                            lineNo);
+                    require(sites.add(f[2] + "\t" + f[3] + "\t" + f[4]), lineNo);
+                }
+                default -> require(false, lineNo);
+            }
+        }
+        Map<String, Entry> entries = new LinkedHashMap<>();
+        status.forEach((name, state) -> {
+            Map<String, String> res = resources.getOrDefault(name, Map.of());
+            if (!res.containsKey(name)) {
+                throw new IllegalStateException("strict catalogue entry " + name + " does not pin itself");
+            }
+            List<String> own = modules.getOrDefault(name, List.of());
+            for (String module : own) {
+                if (!res.containsKey(module)) {
+                    throw new IllegalStateException("strict catalogue module " + module + " is not pinned for " + name);
+                }
+            }
+            Map<String, Record> applicable = new LinkedHashMap<>();
+            for (Record r : records.values()) {
+                if (r.fileSha256().equals(res.get(r.file()))) applicable.put(r.id(), r);
+            }
+            entries.put(
+                    name,
+                    new Entry(
+                            name,
+                            state,
+                            Collections.unmodifiableMap(res),
+                            Collections.unmodifiableSet(classes.getOrDefault(name, Set.of())),
+                            Collections.unmodifiableSet(ids.getOrDefault(name, Set.of())),
+                            Collections.unmodifiableSet(prelines.getOrDefault(name, Set.of())),
+                            Collections.unmodifiableSet(flags.getOrDefault(name, Set.of())),
+                            List.copyOf(own),
+                            Collections.unmodifiableMap(applicable),
+                            Collections.unmodifiableSet(selected.getOrDefault(name, Set.of())),
+                            Collections.unmodifiableSet(selectedPrefixes.getOrDefault(name, Set.of()))));
+        });
+        return new StrictCatalogue(sha256(bytes), Collections.unmodifiableMap(entries));
+    }
+
+    static String sha256(byte[] bytes) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+        } catch (NoSuchAlgorithmException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    private static boolean validPath(String path) {
+        if (path.isEmpty()
+                || !path.matches("[A-Za-z0-9._/-]+")
+                || path.startsWith("/")
+                || path.endsWith("/")
+                || path.contains("//")) return false;
+        for (String part : path.split("/")) if (part.equals(".") || part.equals("..")) return false;
+        return true;
+    }
+
+    private static void require(boolean condition, int lineNo) {
+        if (!condition) throw new IllegalStateException("strict catalogue line " + lineNo + " is malformed");
+    }
+}

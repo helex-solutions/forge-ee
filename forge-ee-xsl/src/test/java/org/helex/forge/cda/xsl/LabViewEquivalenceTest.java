@@ -1,0 +1,431 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.StringReader;
+import java.io.StringWriter;
+import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+import javax.xml.transform.ErrorListener;
+import javax.xml.transform.Templates;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.stream.StreamResult;
+import javax.xml.transform.stream.StreamSource;
+import net.sf.saxon.TransformerFactoryImpl;
+import net.sf.saxon.trans.XPathException;
+import org.jsoup.Jsoup;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+
+/**
+ * The strict lab module ({@code strict/labs.xsl}) against what the published lab script draws.
+ *
+ * <p>Every forge-ee sample and synthetic case whose published page draws the script lab table has a baseline in
+ * {@code strict-labs/baseline}: the logical table headless Chrome drew from the published page
+ * ({@code scripts/cda/lab-view-baseline.py}). A test-only driver runs the module's {@code Analüüsid} template alone over
+ * the same document, so documents of entries the strict renderer does not support yet are checked too. Each document
+ * must read the same, be refused for the reason {@code strict-labs/expected.tsv} names, or read the same apart from
+ * the correction it declares. A refused or corrected case has a twin that differs only in its trigger and must read
+ * the same.
+ */
+class LabViewEquivalenceTest {
+    private static final String ROOT = "/org/helex/forge/cda/xsl/strict-labs/";
+    private static final Pattern STYLESHEET = Pattern.compile("<\\?xml-stylesheet[^>]*href=\"([^\"]*)\"");
+
+    private static Path samples;
+    private static Path cases;
+    private static Path baseline;
+    private static Templates driver;
+    /** The module of the 8.0 entries, whose lab script and template are older. */
+    private static Templates driver80;
+
+    private static Map<String, String[]> expected;
+
+    @BeforeAll
+    static void load() throws Exception {
+        samples = Path.of(System.getProperty("forge.cda.samples"));
+        cases = resource("cases");
+        baseline = resource("baseline");
+        expected = new TreeMap<>();
+        for (String line : Files.readAllLines(resource("expected.tsv"))) {
+            if (line.isBlank() || line.startsWith("#")) continue;
+            String[] parts = line.split("\t");
+            expected.put(parts[0], parts);
+        }
+        driver = driver("strict/labs.xsl");
+        driver80 = driver("strict/labs-8.0.xsl");
+    }
+
+    private static Templates driver(String module) throws Exception {
+        String labs = LabViewEquivalenceTest.class
+                .getResource(CdaStylesheets.XSL_ROOT + module)
+                .toString();
+        String source = """
+                <xsl:stylesheet version="3.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+                  <xsl:include href="%s"/>
+                  <!-- As in the entries: analysis-template.xsl strips white space from the whole source. -->
+                  <xsl:strip-space elements="*"/>
+                  <!-- Not indented, as the strict pipeline serializes: Saxon's indenter wraps long text at a space,
+                       which a 9.0 pre-line cell would show as a line break. -->
+                  <xsl:output method="html" version="5.0" encoding="UTF-8" indent="no"/>
+                  <xsl:template match="/">
+                    <html><body><xsl:for-each select="*"><xsl:call-template name="Analüüsid"/></xsl:for-each></body></html>
+                  </xsl:template>
+                </xsl:stylesheet>
+                """.formatted(labs);
+        TransformerFactoryImpl factory = new TransformerFactoryImpl();
+        factory.setErrorListener(SILENT);
+        factory.getConfiguration().setErrorReporterFactory(config -> error -> {});
+        return factory.newTemplates(new StreamSource(new StringReader(source), "forge-labs-test:/driver.xsl"));
+    }
+
+    private static Path resource(String name) throws URISyntaxException {
+        return Path.of(LabViewEquivalenceTest.class.getResource(ROOT + name).toURI());
+    }
+
+    /** What the driver made of one document: its HTML, or the module's refusal. */
+    record Outcome(String html, String refusal) {}
+
+    static Outcome run(byte[] cda) throws TransformerException {
+        var transformer = (names(cda, "/8.0/") ? driver80 : driver).newTransformer();
+        transformer.setErrorListener(SILENT);
+        StringWriter out = new StringWriter();
+        try {
+            transformer.transform(new StreamSource(new java.io.ByteArrayInputStream(cda)), new StreamResult(out));
+        } catch (TransformerException ex) {
+            for (Throwable t = ex; t != null; t = t.getCause()) {
+                if (t instanceof XPathException xe
+                        && xe.getErrorCodeQName() != null
+                        && "urn:forge-strict".equals(xe.getErrorCodeQName().getURI())) {
+                    return new Outcome(null, xe.getMessage());
+                }
+            }
+            throw ex;
+        }
+        return new Outcome(out.toString(), null);
+    }
+
+    /** Whether the document names a stylesheet of this version ({@code /8.0/}). */
+    private static boolean names(byte[] cda, String version) {
+        Matcher m = STYLESHEET.matcher(new String(cda, 0, Math.min(cda.length, 4096), StandardCharsets.UTF_8));
+        return m.find() && m.group(1).contains(version);
+    }
+
+    static List<String> prelineClasses(byte[] cda) {
+        return names(cda, "/9.0/") ? List.of("analyse-result-3", "analyse-remark") : List.of();
+    }
+
+    /** Every baseline's document, by baseline name. */
+    static Map<String, Path> documents() throws Exception {
+        Map<String, Path> out = new LinkedHashMap<>();
+        for (Path root : List.of(samples, cases)) {
+            try (Stream<Path> files = Files.walk(root)) {
+                files.filter(p -> p.toString().endsWith(".xml"))
+                        .forEach(p -> out.put(LabView.caseName(samples, cases, p), p));
+            }
+        }
+        return out;
+    }
+
+    @Test
+    void theModuleDrawsWhatThePublishedScriptDrawsOrRefusesForItsReason() throws Exception {
+        ObjectMapper json = new ObjectMapper();
+        Map<String, Path> documents = documents();
+        List<String> failures = new ArrayList<>();
+        int matched = 0, refused = 0, skipped = 0, corrected = 0;
+        List<Path> baselines;
+        try (Stream<Path> files = Files.list(baseline)) {
+            baselines =
+                    files.filter(p -> p.toString().endsWith(".json")).sorted().toList();
+        }
+        for (Path file : baselines) {
+            String name = file.getFileName().toString().replaceFirst("\\.json$", "");
+            Path document = documents.get(name);
+            if (document == null) {
+                failures.add(name + ": no document");
+                continue;
+            }
+            String[] expectation = expected.getOrDefault(name, new String[] {name, "match"});
+            if (expectation[1].equals("skip")) {
+                skipped++;
+                continue;
+            }
+            byte[] cda = Files.readAllBytes(document);
+            Outcome outcome = run(cda);
+            JsonNode page = json.readTree(file.toFile());
+            if (expectation[1].equals("refuse")) {
+                if (outcome.refusal() == null || !outcome.refusal().contains(expectation[2])) {
+                    failures.add(name + ": expected the refusal '" + expectation[2] + "', got "
+                            + (outcome.refusal() != null ? "'" + outcome.refusal() + "'" : "a table"));
+                } else {
+                    refused++;
+                }
+                continue;
+            }
+            if (outcome.refusal() != null) {
+                failures.add(name + ": refused: " + outcome.refusal());
+                continue;
+            }
+            var actual = LabTable.fromStrict(Jsoup.parse(outcome.html()).body(), prelineClasses(cda));
+            if (expectation[1].equals("correct")) corrected++;
+            String difference = difference(name, page, expectation, actual);
+            if (difference != null) failures.add(name + ": " + difference);
+            else matched++;
+        }
+        System.out.printf(
+                "lab view: %d matched (%d of them with a declared correction), %d refused as expected, %d skipped%n",
+                matched, corrected, refused, skipped);
+        assertTrue(failures.isEmpty(), failures.size() + " document(s) differ:\n" + String.join("\n\n", failures));
+        assertTrue(matched > 0 && refused > 0 && corrected > 0, "the comparison examined nothing");
+    }
+
+    /**
+     * How the module's table differs from the published one, with the correction a {@code correct} line declares and,
+     * where the line declares {@code wrapped}, the serializer's line breaks taken as spaces; null when it does not.
+     */
+    private static String difference(String name, JsonNode page, String[] expectation, List<LabTable.Block> actual)
+            throws Exception {
+        var wanted = LabTable.fromBaseline(page);
+        if (expectation[1].equals("correct")) {
+            var correction = LabTable.correction(expectation[2]);
+            if (correction.base() != null) {
+                wanted = LabTable.fromBaseline(new ObjectMapper()
+                        .readTree(baseline.resolve(correction.base() + ".json").toFile()));
+            }
+            if (!correction.undefined().isEmpty()) wanted = LabTable.corrected(wanted, correction.undefined());
+            wanted = LabTable.edited(wanted, correction.edits());
+        }
+        if (expectation.length > 3) {
+            var unwrapped = LabTable.unwrapped(wanted, actual);
+            int declared = Integer.parseInt(expectation[3].substring("wrapped ".length()));
+            if (unwrapped.breaks() != declared) {
+                return "wrapped " + declared + " is declared, but the page breaks " + unwrapped.breaks()
+                        + " line(s) the module joins";
+            }
+            System.out.printf(
+                    "%s: %d line break(s) of the page's wrapped copy taken as spaces%n", name, unwrapped.breaks());
+            wanted = unwrapped.blocks();
+        }
+        return LabTable.difference(wanted, actual);
+    }
+
+    /**
+     * The same documents through the whole strict pipeline, wherever their entry renders: the catalogue's module
+     * wiring, the refusal's mapping to {@code UNSAFE_FIDELITY}, and reconstruction (which drops the module's classes
+     * and turns kept line breaks into {@code br}) leave the table a reader sees unchanged.
+     */
+    @Test
+    void theStrictRendererDrawsTheSameTableForEveryPilotDocument() throws Exception {
+        ObjectMapper json = new ObjectMapper();
+        Map<String, Path> documents = documents();
+        var options = new CdaStylesheets.StrictOptions(10_485_760, 25_165_824, 25_165_824);
+        List<String> failures = new ArrayList<>();
+        Map<String, Integer> outcomes = new TreeMap<>();
+        List<Path> baselines;
+        try (Stream<Path> files = Files.list(baseline)) {
+            baselines =
+                    files.filter(p -> p.toString().endsWith(".json")).sorted().toList();
+        }
+        for (Path file : baselines) {
+            String name = file.getFileName().toString().replaceFirst("\\.json$", "");
+            byte[] cda = Files.readAllBytes(documents.get(name));
+            String[] expectation = expected.getOrDefault(name, new String[] {name, "match"});
+            String outcome;
+            try {
+                var result = CdaStylesheets.renderStrict(cda, options);
+                var actual = LabTable.fromStrict(Jsoup.parse(result.html()).body(), List.of());
+                String difference = difference(name, json.readTree(file.toFile()), expectation, actual);
+                if (difference != null) failures.add(name + ": " + difference);
+                outcome = "rendered";
+            } catch (org.helex.forge.cda.CdaXmlException ex) {
+                outcome = ex.getMessage();
+            }
+            outcomes.merge(outcome, 1, Integer::sum);
+            boolean refused = expectation[1].equals("refuse");
+            if (outcome.equals("UNSUPPORTED_STYLESHEET")) {
+                if (name.startsWith("case__")) failures.add(name + ": every case is in a pilot frame");
+            } else if (refused != outcome.equals("UNSAFE_FIDELITY") || (!refused && !outcome.equals("rendered"))) {
+                failures.add(name + ": " + outcome + " where the lab module " + (refused ? "refuses" : "draws"));
+            }
+        }
+        System.out.println("strict lab view: " + outcomes);
+        assertTrue(failures.isEmpty(), failures.size() + " document(s) differ:\n" + String.join("\n\n", failures));
+        assertTrue(
+                outcomes.getOrDefault("rendered", 0) > 20 && outcomes.getOrDefault("UNSAFE_FIDELITY", 0) >= 5,
+                "the pipeline comparison examined too little: " + outcomes);
+    }
+
+    @Test
+    void everyDocumentWhosePageDrawsTheLabTableHasABaselineAndNoOtherDoes() throws Exception {
+        // AC9 covers each real sample and case whose published page draws the script lab table: a new one without a
+        // Chrome baseline would otherwise be skipped silently. A baseline with no such document is stale.
+        java.util.SortedSet<String> drawn = new java.util.TreeSet<>();
+        java.util.List<String> unrendered = new java.util.ArrayList<>();
+        for (Map.Entry<String, Path> document : documents().entrySet()) {
+            try {
+                if (LabViewPages.labPage(Files.readAllBytes(document.getValue())) != null) drawn.add(document.getKey());
+            } catch (RuntimeException ex) {
+                // A document the legacy renderer cannot render is not one without a lab table.
+                unrendered.add(document.getKey() + ": " + ex.getMessage());
+            }
+        }
+        assertEquals(java.util.List.of(), unrendered, "documents the legacy renderer cannot render");
+        java.util.SortedSet<String> recorded = new java.util.TreeSet<>();
+        try (Stream<Path> files = Files.list(baseline)) {
+            files.map(p -> p.getFileName().toString())
+                    .filter(n -> n.endsWith(".json"))
+                    .forEach(n -> recorded.add(n.substring(0, n.length() - ".json".length())));
+        }
+        assertEquals(drawn, recorded);
+    }
+
+    @Test
+    void everyRefusalHasATwinThatReadsTheSameAndEveryLineNamesABaseline() throws Exception {
+        for (var entry : expected.entrySet()) {
+            assertTrue(Files.exists(baseline.resolve(entry.getKey() + ".json")), entry.getKey() + " has no baseline");
+            String[] line = entry.getValue();
+            assertTrue(
+                    List.of("refuse", "correct", "skip").contains(line[1]),
+                    entry.getKey() + ": unknown outcome " + line[1]);
+            assertTrue(
+                    line.length == 3
+                            || (line.length == 4 && line[3].matches("wrapped [1-9][0-9]*") && !line[1].equals("skip")),
+                    entry.getKey() + ": a reason is required, and the only option is wrapped N");
+            if (line[1].equals("correct")) {
+                var correction = LabTable.correction(line[2]);
+                assertTrue(
+                        !correction.undefined().isEmpty() || !correction.edits().isEmpty() || correction.base() != null,
+                        entry.getKey() + ": a correction declares something");
+                if (correction.base() != null) {
+                    assertTrue(
+                            Files.exists(baseline.resolve(correction.base() + ".json")),
+                            entry.getKey() + ": no baseline " + correction.base());
+                    assertTrue(
+                            !expected.containsKey(correction.base()),
+                            correction.base() + " must read the same as the page");
+                }
+            }
+            if (entry.getKey().startsWith("case__defect-")) {
+                assertTrue(!line[1].equals("skip"), entry.getKey() + ": a defect case is refused or corrected");
+                String twin = entry.getKey().replace("case__defect-", "case__twin-");
+                assertTrue(Files.exists(baseline.resolve(twin + ".json")), entry.getKey() + " has no twin");
+                assertTrue(!expected.containsKey(twin), twin + " must read the same, not be refused or skipped");
+            }
+        }
+    }
+
+    /**
+     * T5: the refusals the module can raise, the cases that refuse for each, and the canonical refusal table of
+     * PROVENANCE-AND-FIDELITY.md name exactly the same reasons, so the table neither lists a reason the module cannot
+     * raise nor leaves one out, and every reason has a case that the comparison above checks.
+     */
+    @Test
+    void everyModuleReasonHasACaseAndIsInTheTable() throws Exception {
+        String labs = Files.readString(Path.of(LabViewEquivalenceTest.class
+                .getResource(CdaStylesheets.XSL_ROOT + "strict/labs.xsl")
+                .toURI()));
+        java.util.Set<String> module = new java.util.TreeSet<>();
+        Matcher literal = Pattern.compile("fl:refuse\\('([^']*)'\\)").matcher(labs);
+        while (literal.find()) module.add(literal.group(1));
+        // fl:single names what there are several of; its one refusal builds the reason around that name.
+        assertTrue(
+                labs.contains("fl:refuse('several ' || $what || ' where the script reads one')"),
+                "fl:single's reason changed");
+        for (int at = labs.indexOf("fl:single("); at >= 0; at = labs.indexOf("fl:single(", at + 1)) {
+            List<String> arguments = arguments(labs, at + "fl:single(".length());
+            String what = arguments.get(arguments.size() - 1).strip();
+            assertTrue(what.matches("'[^']+'"), "fl:single's second argument is a literal: " + what);
+            module.add("several " + what.substring(1, what.length() - 1) + " where the script reads one");
+        }
+        assertEquals(15, module.size(), "the module's reasons: " + module);
+
+        java.util.Set<String> cased = new java.util.TreeSet<>();
+        for (String[] line : expected.values()) if (line[1].equals("refuse")) cased.add(line[2]);
+        assertEquals(module, cased, "every reason has a refuse line naming it whole, and no line names another");
+
+        Path spec = Path.of(System.getProperty("forge.cda.reference")).getParent();
+        List<String> lines = Files.readAllLines(spec.resolve("PROVENANCE-AND-FIDELITY.md"));
+        int start = lines.indexOf(lines.stream()
+                .filter(l -> l.startsWith("**Canonical table: refusals.**"))
+                .findFirst()
+                .orElseThrow());
+        java.util.Set<String> table = new java.util.TreeSet<>();
+        int rows = 0;
+        for (String row : lines.subList(start + 1, lines.size())) {
+            if (rows > 0 && !row.startsWith("|")) break;
+            if (!row.startsWith("| ") || row.startsWith("| Shape") || row.startsWith("|---")) continue;
+            rows++;
+            String[] cells = row.split("\\|", -1);
+            assertEquals(6, cells.length, "a refusal row has four cells: " + row);
+            List<String> reasons = spans(cells[3]);
+            List<String> named = spans(cells[4]);
+            assertEquals(1, reasons.size(), "one reason per row: " + row);
+            assertTrue(!named.isEmpty(), "a refusal row names its case: " + row);
+            table.add(reasons.get(0));
+            for (String name : named) {
+                String[] line = expected.get("case__" + name);
+                assertTrue(
+                        line != null && line[1].equals("refuse") && line[2].equals(reasons.get(0)),
+                        name + " is refused for " + reasons.get(0) + " in expected.tsv");
+            }
+        }
+        assertEquals(module, table, "the canonical refusal table lists exactly the module's reasons");
+    }
+
+    /** The top-level arguments of a call whose argument list starts at {@code from}: commas outside parentheses and quotes. */
+    private static List<String> arguments(String source, int from) {
+        List<String> out = new ArrayList<>();
+        int depth = 0, start = from;
+        char quote = 0;
+        for (int i = from; i < source.length(); i++) {
+            char c = source.charAt(i);
+            if (quote != 0) {
+                if (c == quote) quote = 0;
+            } else if (c == '\'' || c == '"') {
+                quote = c;
+            } else if (c == '(') {
+                depth++;
+            } else if (c == ')' && depth-- == 0) {
+                out.add(source.substring(start, i));
+                return out;
+            } else if (c == ',' && depth == 0) {
+                out.add(source.substring(start, i));
+                start = i + 1;
+            }
+        }
+        throw new AssertionError("unbalanced call at " + from);
+    }
+
+    private static List<String> spans(String cell) {
+        List<String> out = new ArrayList<>();
+        Matcher m = Pattern.compile("`([^`]+)`").matcher(cell);
+        while (m.find()) out.add(m.group(1));
+        return out;
+    }
+
+    private static final ErrorListener SILENT = new ErrorListener() {
+        @Override
+        public void warning(TransformerException exception) {}
+
+        @Override
+        public void error(TransformerException exception) {}
+
+        @Override
+        public void fatalError(TransformerException exception) throws TransformerException {
+            throw exception;
+        }
+    };
+}

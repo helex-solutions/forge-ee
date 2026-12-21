@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.1/XSL/epikriis.xsl"?>
+<!--  Epikriisi vana stiilileht. Kasutamiseks sisse kommenteerida vana stiilileht "main.xsl" ja välja kommenteerida uus stiilileht "epikriis.xsl"-->
+<!--Märksõna muudatuste otsinguks = Versioon 7-->
+<!--Märksõna muudatuste otsinguks = Versioon 8-->
+<!--Märksõna muudatuste otsinguks = Versioon 9-->
+<!--Märksõna muudatuste otsinguks = Versioon 10-->
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Mall: Tehniline dokumendi tüüp  [1] -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Mall: Standardi versiooni number: Epikriis, versioon nr 10-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.1.10"/>
+	<!-- Mall: Dokumendi number [1]-->
+	<!-- Dokumendi numbri OID ja dokumendi number peavad moodustama unikaalse kombinatsiooni üle kõikide DL dokumentide-->
+	<id root="DokumendiNumbriOID" extension="111"/>
+	<!-- Mall: Dokumendi tüüp: statsionaarne epikriis  -->
+	<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+	<!-- Mall: Pealkiri [1]-->
+	<title>Statsionaarne epikriis</title>
+	<!-- Mall: Koostamise aeg [1]-->
+	<effectiveTime value="20141116114723"/>
+	<!--Mall: Konfidentsiaalsus [1]-->
+	<!-- konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="V" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="suletud">
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule-->
+		<translation code="R" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="piiratud"/>
+		<!--konfidentsiaalsuse tunnus arstile-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!-- Mall: Keel  [1]-->
+	<languageCode code="EST"/>
+	<!--Mall: Haigusjuhtumi number [1]-->
+	<!-- Haigusjuhtumi OID ja number peavad moodustama unikaalse kombinatsiooni üle kõikide DL haigusjuhtude-->
+	<setId root="HaigusjuhtumiOID" extension="31 100"/>
+	<!--Mall: Versiooni number [1]-->
+	<versionNumber value="1"/>
+	<!--Mall: Patsient_epikriis [1]-->
+	<recordTarget typeCode="RCT">
+		<!-- isiku roll dokumendis (tehniline).  "PAT" - patsient -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi kood ja OID  [1]-->
+			<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!--tegelik elukoht  [0..1]-->
+			<addr use="PHYS">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<!--maakond-->
+				<county>Harju maakond</county>
+				<!--vald/linn-->
+				<city>Tallinn</city>
+				<!-- streetAddressLine kasutatakse mitte-struktureeritud aadressi korral-->
+				<!--<streetAddressLine>Eesti, Harju maakond, Tallinn, Toompuiestee 30-25, 50706</streetAddressLine>-->
+				<!--Tänav-->
+				<streetName>Toompuiestee</streetName>
+				<!--maja nr-->
+				<houseNumber>30</houseNumber>
+				<!--korter-->
+				<additionalLocator>25</additionalLocator>
+				<!-- EHAK klassifikaatori kood-->
+				<unitID>0614</unitID>
+				<!--postiindeks-->
+				<postalCode>10149</postalCode>
+			</addr>
+			<telecom value="tel:+37250000005"/>
+			<telecom value="mailto:patsient.test@example.org"/>
+			<!-- patsiendi tegelik elukoht lõpp-->
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- ees- ja perekonnanimi  [0..1]-->
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+				</name>
+				<!-- sugu  [1]-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg  [0..1]-->
+				<birthTime value="19890505"/>
+				<!--Mall: Muud osalejad [0..*]-->
+				<!--Muu osaleja haigusjuhtumis 1 (eestkostja / lapsevanem) -->
+				<guardian classCode="GUARD">
+					<!-- muu osaleja kood ja OID [1]-->
+					<!-- OID sõltub, kas tegu on Eesti isikukoodi omava isiku või välisriigi isikuga. Näites on kasutatud Eesti isikukoodi OIDi-->
+					<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+					<!-- osaluse tüüp [1]-->
+					<code code="PARENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.7.1" codeSystemName="Osaluse tüüp" displayName="Lapsevanem"/>
+					<!-- muu osaleja ees-ja parekonnanimi [1]-->
+					<guardianPerson>
+						<name>
+							<!--eesnimi-->
+							<given>Kati</given>
+							<!--perekonnanimi-->
+							<family>Cuusk</family>
+						</name>
+					</guardianPerson>
+					<!-- kontaktisiku nimi lõpp-->
+				</guardian>
+				<!-- sünnikoht [0..1]-->
+				<birthplace classCode="BIRTHPL">
+					<place>
+						<addr use="PHYS">
+							<!-- riigi kood -->
+							<country>EST</country>
+							<!--maakond-->
+							<county>Tartumaa</county>
+							<!--vald/linn-->
+							<city>Tartu</city>
+							<!-- EHAK kood-->
+							<unitID>0795</unitID>
+						</addr>
+					</place>
+				</birthplace>
+				<!-- NB! CDA skeemi laiendus!!!  COCT_MT030200UV04.Person -->
+				<!-- Mall: Patsiendi töökoht [0..1]-->
+				<ext:patientPerson ext:HL7-ClassName="PSN" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:asEmployment>
+						<!--Mall: Patsiendi amet [0..1]-->
+						<!-- ameti kood ja nimetus-->
+						<ext:jobCode code="712" codeSystem="1.3.6.1.4.1.28284.6.2.3.1.1" codeSystemName="Amet" displayName="üldehitustöölised"/>
+						<ext:employerOrganization classCode="ORG" determinerCode="INSTANCE">
+							<!-- töökoha registrikood [1] (kui ei ole teada, edastatakse tühi element-->
+							<ext:id nullFlavor="NI"/>
+							<!-- töökoha nimetus [1]-->
+							<ext:name>OÜ Minu tööandja</ext:name>
+						</ext:employerOrganization>
+					</ext:asEmployment>
+				</ext:patientPerson>
+				<!-- NB! CDA skeemi laiendus!!! PRPA_MT201102UV01.PatientOfOtherProvider-->
+				<!-- Mall: Patsiendi perearst [0..1]-->
+				<ext:asPatientOfOtherProvider ext:HL7-ClassName="PAT" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:providerOrganization>
+						<!-- praksise registrikood [1]. Kui ei ole teada, siis edastatakse tühi element-->
+						<ext:id nullFlavor="NI"/>
+						<!-- praksise nimi [1]-->
+						<ext:name>OÜ Järveotsa Perearstikeskus</ext:name>
+						<ext:contactParty classCode="CON">
+							<!-- perearsti tervishoiutöötaja kood [1]-->
+							<ext:id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D22222"/>
+							<!-- praksise tegevuskoha aadress [1..*] -->
+							<!-- praksise tegevuskoha aadress 1 -->
+							<!-- Jõhvika, Haiba küla, Kernu vald, 93437, Harju maakond, Eesti -->
+							<ext:addr use="PHYS">
+								<!-- riigi kood -->
+								<ext:country>EST</ext:country>
+								<!--maakond-->
+								<ext:county>Harju maakond</ext:county>
+								<!--omavalitsus (vald või omavalitsuslik linn)-->
+								<ext:city>Kernu vald</ext:city>
+								<!--asula (küla, alevik, alev, vallasisene linn) ja linnaosa-->
+								<ext:precinct>Haiba küla</ext:precinct>
+								<!--maaüksuse nimi (võib olla kohanimi)-->
+								<ext:censusTract>Jõhvika</ext:censusTract>
+								<!--ADR-ID-->
+								<ext:unitID>535003</ext:unitID>
+								<!--"EHAK" või "ADR-ID"-->
+								<ext:unitType>ADR-ID</ext:unitType>
+								<!--Postiindeks-->
+								<ext:postalCode>93437</ext:postalCode>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 1 lõpp-->
+							<!-- praksise tegevuskoha aadress 2 -->
+							<!-- Teopuiestee 77-88, Põhja-Tallinna linnaosa, Tallinna linn, Harju maakond, 10149, Eesti -->
+							<ext:addr use="PHYS">
+								<!-- riigi kood -->
+								<ext:country>EST</ext:country>
+								<!--maakond-->
+								<ext:county>Harju maakond</ext:county>
+								<!--omavalitsus (vald või omavalitsuslik linn)-->
+								<ext:city>Tallinn</ext:city>
+								<!--asula (küla, alevik, alev, vallasisene linn) ja linnaosa-->
+								<ext:precinct>Põhja-Tallinna linnaosa</ext:precinct>
+								<!--liikluspind-->
+								<ext:streetName>Teopuiestee</ext:streetName>
+								<!--aadressi number-->
+								<ext:houseNumber>77</ext:houseNumber>-->
+                <!--Korteri nr-->
+								<ext:additionalLocator>88</ext:additionalLocator>-->
+                <!-- EHAK klassifikaatori kood või ADR-ID-->
+								<ext:unitID>1306555</ext:unitID>
+								<!--EHAK või ADR-ID-->
+								<ext:unitType>ADR-ID</ext:unitType>
+								<!--Postiindeks-->
+								<ext:postalCode>10149</ext:postalCode>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 2 lõpp-->
+							<!-- praksise tegevuskoha aadress 3 -->
+							<!-- Mõtuse 99, Tallinna linn, Harju maakond, 10619, Eesti -->
+							<ext:addr use="PHYS">
+								<!-- riigi kood -->
+								<ext:country>EST</ext:country>
+								<!--maakond-->
+								<ext:county>Harju maakond</ext:county>
+								<!--omavalitsus (vald või omavalitsuslik linn)-->
+								<ext:city>Tallinn</ext:city>
+								<!--liikluspind-->
+								<ext:streetName>Mõtuse</ext:streetName>
+								<!--aadressi number-->
+								<ext:houseNumber>99</ext:houseNumber>-->
+                <!-- EHAK klassifikaatori kood või ADR-ID-->
+								<ext:unitID>1306555</ext:unitID>
+								<!--EHAK või ADR-ID-->
+								<ext:unitType>ADR-ID</ext:unitType>
+								<!--Postiindeks-->
+								<ext:postalCode>10619</ext:postalCode>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 3 lõpp-->
+							<!-- praksise tegevuskoha aadress 4 -->
+							<!-- Välisriigi aadress -->
+							<ext:addr use="PHYS">
+								<ext:country>FIN</ext:country>
+								<ext:city>Helsinki</ext:city>
+								<ext:streetName>Unionikatu</ext:streetName>
+								<ext:houseNumber>100</ext:houseNumber>
+								<ext:additionalLocator>32</ext:additionalLocator>
+								<ext:postalCode>12345</ext:postalCode>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 4 lõpp-->
+							<!-- praksise tegevuskoha aadress 5 -->
+							<!-- Välisriigi aadress (näidatakse välja riigi koodi) -->
+							<ext:addr use="PHYS">
+								<ext:streetAddressLine>Jaani talu, Haiba küla, Kernu vald, Harju maakond 50706, Eesti</ext:streetAddressLine>-->
+              </ext:addr>
+							<!-- praksise tegevuskoha aadress 5 lõpp-->
+							<!-- praksise kontaktandmed [0..*]-->
+							<ext:telecom value="tel:+3725000002"/>
+							<ext:telecom value="fax:+3725000003"/>
+							<ext:telecom value="mailto:asutus@example.org"/>
+							<!-- perearsti ees-ja perekonnanimi [1]-->
+							<ext:contactPerson>
+								<ext:name>
+									<!-- eesnimi-->
+									<ext:given>Pille</ext:given>
+									<!-- perenimi-->
+									<ext:family>Pipar</ext:family>
+								</ext:name>
+							</ext:contactPerson>
+						</ext:contactParty>
+					</ext:providerOrganization>
+				</ext:asPatientOfOtherProvider>
+				<!-- Patsiendi perearst lõpp -->
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- MALL: Tervishoiutöötaja_autor [1]-->
+	<author typeCode="AUT">
+		<!-- seotud objekti loomise kuupäev ja kellaaeg (dokumendi koostamise aeg) [1]-->
+		<time value="20140516114723"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- tervishoiutöötaja (arsti) kood  [1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+			<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+			<!--Mall: Eriala [0..1]-->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!-- eriala kood ja nimetus-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.2" extension="E260" assigningAuthorityName="ortopeedia"/>
+			</ext:asLicencedEntity>
+			<!-- laienduse lõpp-->
+			<!-- tervishoiutöötaja tüüp (tehniline)  [1]-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!-- ees-ja perekonnanimi  [1]-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Mari</given>
+					<!-- perekonnanimi-->
+					<family>Mänd</family>
+				</name>
+			</assignedPerson>
+			<!-- MALL: Tervishoiuasutus_autor [1]-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--asutuse kood. OID näitab, et asutus on THA-s registreeritud  [1] -->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- asutuse nimi  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<!-- asutuse kontaktandmed algus  [1..*] -->
+				<telecom value="tel:+3725000001"/>
+				<telecom value="mailto:info.haigla@example.org"/>
+				<telecom value="fax:+3725000001"/>
+				<!-- asutuse kontaktandmed lõpp -->
+				<!-- asutuse aadress või konkreetse korpuse (praksise) tegevuskoha aadress  [1]-->
+				<addr use="PHYS">
+					<!-- riigi kood -->
+					<country>EST</country>
+					<!-- maakond-->
+					<county>Harju</county>
+					<!-- linn/vald-->
+					<city>Tallinn</city>
+					<!-- kasutatakse struktureerimata aadressi korral-->
+					<!--<streetAddressLine>Eesti, Harju maakond, J.Sütiste 19, 50700</streetAddressLine>-->
+					<!-- tänav/küla-->
+					<streetName>J.Sütiste</streetName>
+					<!--maja nr-->
+					<houseNumber>19</houseNumber>
+					<!--EHAKi kood-->
+					<unitID>0784</unitID>
+					<!-- postiindeks-->
+					<postalCode>50700</postalCode>
+				</addr>
+				<!-- asutuse aadress lõpp-->
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!--Mall: Vastutaja [1]-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse (TTO) registrikood  [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- vastutaja asutuse nimetus  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!--Mall: Kontaktisik [0..*]-->
+	<participant typeCode="NOT">
+		<associatedEntity classCode="PRS">
+			<!-- kontaktisiku isikukood ja OID  [0..1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="39107077773"/>
+			<!-- kontaktisiku liik (seos patsiendiga)  [1]-->
+			<code code="11" codeSystem="1.3.6.1.4.1.28284.6.2.3.5.2" codeSystemName="Patsiendi kontaktisikud" displayName="muu sugulane"/>
+			<!-- kontaktid  [1..*]-->
+			<telecom value="tel:+37250000004"/>
+			<!-- kontaktisiku ees-ja perekonnanimi [1]-->
+			<associatedPerson>
+				<name>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+					<!-- eesnimi -->
+					<given>Janec</given>
+				</name>
+			</associatedPerson>
+		</associatedEntity>
+	</participant>
+	<!-- Mall: Seotud dokument [0..1]
+		  RPLC - asendatakse dokument uue versiooniga
+		  <relatedDocument typeCode="RPLC">
+			  <parentDocument>
+				  dokumendi number ja OID [1]
+				  <id root="DokumendiNumbriOID" extension="113"/>
+				  versiooni number [1]
+				  <versionNumber value="1"/>
+			  </parentDocument>
+		  </relatedDocument>
+ -->
+	<!--Mall: Saatekirja number [0..1]-->
+	<inFulfillmentOf typeCode="FLFS">
+		<order classCode="ACT" moodCode="RQO">
+			<!-- saatekirja number [1]-->
+			<id root="SaatekirjaNumbriOID" extension="SaatekirjaNumber"/>
+			<!-- dokumendi tüüp [1]-->
+			<code code="63" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendindi tüüp" displayName="Saatekirja tüübi nimi"/>
+		</order>
+	</inFulfillmentOf>
+	<!--Mall: Koondhaigusjuht [1]-->
+	<componentOf>
+		<encompassingEncounter>
+			<!-- haigusjuhtumi number ja OID [1] -->
+			<!-- Haigusjuhtumi OID ja haigusjuhtumi number peavad moodustama unikaalse kombinatsiooni üle kõikide DL haigusjuhtude-->
+			<id root="HaigusjuhtumiOID" extension="31 100"/>
+			<!-- haigusjuhtumi liik [1] -->
+			<code code="STAT" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Statsionaarne haigusjuht"/>
+			<!-- haigusjuhtumi algus- ja lõppaeg [1] -->
+			<effectiveTime>
+				<!-- alguse kuupäev-->
+				<low value="20140510101500"/>
+				<!-- lõppkuupäev-->
+				<high value="20140516232200"/>
+			</effectiveTime>
+			<!-- NB! CDA skeemi laiendus! COCT_MT010000UV01 -->
+			<!--Mall: Koondhaigusjuht_STAT_DAY [1]  ja Mall: Haigusjuhtumi laiendus [1] -->
+			<ext:encounter ext:HL7-ClassName="ENC" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+				<!-- haigusjuhtumi number ja OID [1] -->
+				<ext:id root="HaigusjuhtumiOID" extension="31 100"/>
+				<!--haigusjuhtumi liik [1] -->
+				<ext:code code="STAT" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Statsionaarne haigusjuht"/>
+				<!-- haigusjuhtumi staatus [1] -->
+				<ext:statusCode code="completed"/>
+				<!-- pöördumise erakorralisus [1]-->
+				<ext:priorityCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.65.1" codeSystemName="Pöördumise erakorralsisus" displayName="plaaniline"/>
+				<!-- saabumise viis [1] -->
+				<ext:admissionReferralSourceCode code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.10.2" codeSystemName="Patsiendi pöördumise viis" displayName="tuli ise"/>
+				<!-- voodipäevade arv kokku [1]-->
+				<ext:lengthOfStayQuantity value="7"/>
+				<!--patsient algus (sama, mis <recordTarget><patientRole> -->
+				<ext:subject>
+					<ext:patient>
+						<!--patsiendi isikukood või tundmatu isiku kood [1] -->
+						<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+						<ext:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+						<!-- patsiendi staatus, alati "active" [1] -->
+						<ext:statusCode code="active"/>
+						<ext:patientPerson>
+							<!-- patsiendi nimi [1] . Kui ei ole teada, siis edastatakse tühi element sõnumis-->
+							<ext:name>
+								<!-- eesnimi-->
+								<ext:given>Ly</ext:given>
+								<!-- perenimi-->
+								<ext:family>Cuusk</ext:family>
+							</ext:name>
+						</ext:patientPerson>
+					</ext:patient>
+				</ext:subject>
+				<!--patsient lõpp-->
+			</ext:encounter>
+			<!-- laienduse lõpp-->
+			<!-- haiglast lahkumise viis [1]-->
+			<dischargeDispositionCode code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.33.1" codeSystemName="Haiglast lahkumine" displayName="suunatud teise haiglasse"/>
+			<!--Mall: Suunaja [0..1] -->
+			<encounterParticipant typeCode="REF">
+				<assignedEntity>
+					<!--tervishoiutöötaja kood [1]-->
+					<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D11111"/>
+					<!-- tervishoiutöötaja tüüp (tehniline) [1] -->
+					<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+					<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+					<!-- suunaja eriala kood ja nimetus-->
+					<!--Mall: Eriala [1] -->
+					<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+						<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.2" extension="E260" assigningAuthorityName="ortopeedia"/>
+					</ext:asLicencedEntity>
+					<!-- laienduse lõpp-->
+					<!-- suunaja ees-ja perekonnanimi [1] -->
+					<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+						<name>
+							<!--suunaja eesnimi-->
+							<given>Mart</given>
+							<!-- suunaja perekonnanimi-->
+							<family>Tamm</family>
+						</name>
+					</assignedPerson>
+					<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+						<!--atervishoiuasutuse (TTO) registrikood [1] -->
+						<id root="1.3.6.1.4.1.28284.4" extension="12345678"/>
+						<!--tervishoiuasutuse nimetus [1] -->
+						<name>AS Tamme Erakliinik</name>
+						<!--tervishoiuasutuse kontaktid [0..*]-->
+						<telecom value="tel:+3725000002"/>
+						<telecom value="mailto:mari.maasikas@example.org"/>
+						<!-- organisatsiooni liik  (tehniline) [1] -->
+						<standardIndustryClassCode code="HEA" codeSystem="1.3.6.1.4.1.28284.6.2.2.6.1" codeSystemName="Organisatsiooni tüüp" displayName="Tervishoiuasutus"/>
+					</representedOrganization>
+				</assignedEntity>
+			</encounterParticipant>
+		</encompassingEncounter>
+	</componentOf>
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+<!-- a hundred and ten groups, ties scattered -->
+<component><section classCode="DOCSECT" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.4" displayName="Laboratoorsed uuringud"/><title>Laboratoorsed uuringud</title><text>synthetic</text>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X84033" codeSystem="2.16.840.1.113883.6.1" displayName="s000"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1000"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="0" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X84791" codeSystem="2.16.840.1.113883.6.1" displayName="s001"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1001"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="1" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X91117" codeSystem="2.16.840.1.113883.6.1" displayName="s002"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1002"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="2" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X29499" codeSystem="2.16.840.1.113883.6.1" displayName="s003"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1003"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="3" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X3128" codeSystem="2.16.840.1.113883.6.1" displayName="s004"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1004"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="4" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X11790" codeSystem="2.16.840.1.113883.6.1" displayName="s005"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1005"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="5" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X10580" codeSystem="2.16.840.1.113883.6.1" displayName="s006"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1006"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="6" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X87714" codeSystem="2.16.840.1.113883.6.1" displayName="s007"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1007"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="7" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X26643" codeSystem="2.16.840.1.113883.6.1" displayName="s008"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1008"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="8" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X67301" codeSystem="2.16.840.1.113883.6.1" displayName="s009"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1009"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="9" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X9120" codeSystem="2.16.840.1.113883.6.1" displayName="s010"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1010"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="10" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X49046" codeSystem="2.16.840.1.113883.6.1" displayName="s011"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1011"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="11" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X8364" codeSystem="2.16.840.1.113883.6.1" displayName="s012"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1012"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="12" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X28858" codeSystem="2.16.840.1.113883.6.1" displayName="s013"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1013"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="13" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X153" codeSystem="2.16.840.1.113883.6.1" displayName="s014"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1014"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="14" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X1263" codeSystem="2.16.840.1.113883.6.1" displayName="s015"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1015"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="15" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X2613" codeSystem="2.16.840.1.113883.6.1" displayName="s016"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1016"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="16" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X15139" codeSystem="2.16.840.1.113883.6.1" displayName="s017"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1017"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="17" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X93074" codeSystem="2.16.840.1.113883.6.1" displayName="s018"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1018"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="18" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X10756" codeSystem="2.16.840.1.113883.6.1" displayName="s019"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1019"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="19" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X37731" codeSystem="2.16.840.1.113883.6.1" displayName="s020"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1020"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="20" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X71381" codeSystem="2.16.840.1.113883.6.1" displayName="s021"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1021"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="21" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X15599" codeSystem="2.16.840.1.113883.6.1" displayName="s022"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1022"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="22" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X79769" codeSystem="2.16.840.1.113883.6.1" displayName="s023"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1023"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="23" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X85210" codeSystem="2.16.840.1.113883.6.1" displayName="s024"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1024"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="24" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X93068" codeSystem="2.16.840.1.113883.6.1" displayName="s025"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1025"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="25" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X95286" codeSystem="2.16.840.1.113883.6.1" displayName="s026"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1026"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="26" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X31904" codeSystem="2.16.840.1.113883.6.1" displayName="s027"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1027"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="27" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X30769" codeSystem="2.16.840.1.113883.6.1" displayName="s028"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1028"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="28" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X97767" codeSystem="2.16.840.1.113883.6.1" displayName="s029"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1029"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="29" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X67586" codeSystem="2.16.840.1.113883.6.1" displayName="s030"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1030"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="30" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X25172" codeSystem="2.16.840.1.113883.6.1" displayName="s031"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1031"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="31" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X80558" codeSystem="2.16.840.1.113883.6.1" displayName="s032"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1032"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="32" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X25720" codeSystem="2.16.840.1.113883.6.1" displayName="s033"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1033"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="33" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X87003" codeSystem="2.16.840.1.113883.6.1" displayName="s034"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1034"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="34" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X72077" codeSystem="2.16.840.1.113883.6.1" displayName="s035"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1035"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="35" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X35031" codeSystem="2.16.840.1.113883.6.1" displayName="s036"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1036"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="36" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X5921" codeSystem="2.16.840.1.113883.6.1" displayName="s037"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1037"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="37" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X83376" codeSystem="2.16.840.1.113883.6.1" displayName="s038"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1038"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="38" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X60742" codeSystem="2.16.840.1.113883.6.1" displayName="s039"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1039"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="39" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X72837" codeSystem="2.16.840.1.113883.6.1" displayName="s040"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1040"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="40" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X41555" codeSystem="2.16.840.1.113883.6.1" displayName="s041"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1041"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="41" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X64201" codeSystem="2.16.840.1.113883.6.1" displayName="s042"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1042"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="42" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X34623" codeSystem="2.16.840.1.113883.6.1" displayName="s043"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1043"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="43" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X39292" codeSystem="2.16.840.1.113883.6.1" displayName="s044"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1044"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="44" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X29034" codeSystem="2.16.840.1.113883.6.1" displayName="s045"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1045"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="45" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X12528" codeSystem="2.16.840.1.113883.6.1" displayName="s046"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1046"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="46" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X8582" codeSystem="2.16.840.1.113883.6.1" displayName="s047"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1047"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="47" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X27607" codeSystem="2.16.840.1.113883.6.1" displayName="s048"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1048"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="48" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X769" codeSystem="2.16.840.1.113883.6.1" displayName="s049"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1049"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="49" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X47012" codeSystem="2.16.840.1.113883.6.1" displayName="s050"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1050"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="50" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X54898" codeSystem="2.16.840.1.113883.6.1" displayName="s051"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1051"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="51" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X32360" codeSystem="2.16.840.1.113883.6.1" displayName="s052"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1052"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="52" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X84894" codeSystem="2.16.840.1.113883.6.1" displayName="s053"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1053"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="53" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X88253" codeSystem="2.16.840.1.113883.6.1" displayName="s054"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1054"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="54" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X70443" codeSystem="2.16.840.1.113883.6.1" displayName="s055"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1055"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="55" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X52625" codeSystem="2.16.840.1.113883.6.1" displayName="s056"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1056"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="56" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X84071" codeSystem="2.16.840.1.113883.6.1" displayName="s057"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1057"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="57" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X45974" codeSystem="2.16.840.1.113883.6.1" displayName="s058"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1058"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="58" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X96160" codeSystem="2.16.840.1.113883.6.1" displayName="s059"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1059"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="59" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X21959" codeSystem="2.16.840.1.113883.6.1" displayName="s060"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1060"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="60" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X55793" codeSystem="2.16.840.1.113883.6.1" displayName="s061"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1061"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="61" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X81867" codeSystem="2.16.840.1.113883.6.1" displayName="s062"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1062"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="62" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X45853" codeSystem="2.16.840.1.113883.6.1" displayName="s063"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1063"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="63" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X42302" codeSystem="2.16.840.1.113883.6.1" displayName="s064"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1064"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="64" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X66312" codeSystem="2.16.840.1.113883.6.1" displayName="s065"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1065"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="65" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X87698" codeSystem="2.16.840.1.113883.6.1" displayName="s066"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1066"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="66" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X8164" codeSystem="2.16.840.1.113883.6.1" displayName="s067"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1067"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="67" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X27157" codeSystem="2.16.840.1.113883.6.1" displayName="s068"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1068"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="68" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X58883" codeSystem="2.16.840.1.113883.6.1" displayName="s069"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1069"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="69" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X902" codeSystem="2.16.840.1.113883.6.1" displayName="s070"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1070"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="70" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X58672" codeSystem="2.16.840.1.113883.6.1" displayName="s071"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1071"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="71" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X97738" codeSystem="2.16.840.1.113883.6.1" displayName="s072"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1072"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="72" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X42716" codeSystem="2.16.840.1.113883.6.1" displayName="s073"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1073"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="73" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X96031" codeSystem="2.16.840.1.113883.6.1" displayName="s074"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1074"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="74" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X97257" codeSystem="2.16.840.1.113883.6.1" displayName="s075"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1075"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="75" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X75507" codeSystem="2.16.840.1.113883.6.1" displayName="s076"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1076"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="76" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X30245" codeSystem="2.16.840.1.113883.6.1" displayName="s077"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1077"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="77" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X31700" codeSystem="2.16.840.1.113883.6.1" displayName="s078"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1078"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="78" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X73794" codeSystem="2.16.840.1.113883.6.1" displayName="s079"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1079"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="79" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X69833" codeSystem="2.16.840.1.113883.6.1" displayName="s080"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1080"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="80" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X55871" codeSystem="2.16.840.1.113883.6.1" displayName="s081"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1081"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="81" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X73669" codeSystem="2.16.840.1.113883.6.1" displayName="s082"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1082"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="82" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X64627" codeSystem="2.16.840.1.113883.6.1" displayName="s083"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1083"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="83" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X52272" codeSystem="2.16.840.1.113883.6.1" displayName="s084"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1084"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="84" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X8358" codeSystem="2.16.840.1.113883.6.1" displayName="s085"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1085"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="85" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X59356" codeSystem="2.16.840.1.113883.6.1" displayName="s086"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1086"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="86" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X51210" codeSystem="2.16.840.1.113883.6.1" displayName="s087"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1087"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="87" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X56187" codeSystem="2.16.840.1.113883.6.1" displayName="s088"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1088"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="88" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X44269" codeSystem="2.16.840.1.113883.6.1" displayName="s089"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1089"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="89" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X74120" codeSystem="2.16.840.1.113883.6.1" displayName="s090"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1090"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="90" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X61470" codeSystem="2.16.840.1.113883.6.1" displayName="s091"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1091"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="91" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X43876" codeSystem="2.16.840.1.113883.6.1" displayName="s092"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1092"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="92" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X79090" codeSystem="2.16.840.1.113883.6.1" displayName="s093"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1093"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="93" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X93489" codeSystem="2.16.840.1.113883.6.1" displayName="s094"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1094"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="94" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X79879" codeSystem="2.16.840.1.113883.6.1" displayName="s095"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1095"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="95" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X63645" codeSystem="2.16.840.1.113883.6.1" displayName="s096"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1096"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="96" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X28747" codeSystem="2.16.840.1.113883.6.1" displayName="s097"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1097"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="97" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X43418" codeSystem="2.16.840.1.113883.6.1" displayName="s098"/><statusCode code="completed"/><effectiveTime value="201406031000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406031000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1098"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="98" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X46380" codeSystem="2.16.840.1.113883.6.1" displayName="s099"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1099"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="99" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X68374" codeSystem="2.16.840.1.113883.6.1" displayName="s100"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1100"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="100" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X2048" codeSystem="2.16.840.1.113883.6.1" displayName="s101"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1101"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="101" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X21274" codeSystem="2.16.840.1.113883.6.1" displayName="s102"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1102"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="102" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X35532" codeSystem="2.16.840.1.113883.6.1" displayName="s103"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1103"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="103" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X20495" codeSystem="2.16.840.1.113883.6.1" displayName="s104"/><statusCode code="completed"/><effectiveTime value="201406041000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406041000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1104"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="104" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X53273" codeSystem="2.16.840.1.113883.6.1" displayName="s105"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1105"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="105" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X39299" codeSystem="2.16.840.1.113883.6.1" displayName="s106"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1106"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="106" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X83509" codeSystem="2.16.840.1.113883.6.1" displayName="s107"/><statusCode code="completed"/><effectiveTime value="201406021000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406021000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1107"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="107" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X3236" codeSystem="2.16.840.1.113883.6.1" displayName="s108"/><statusCode code="completed"/><effectiveTime value="201406051000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406051000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1108"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="108" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X52594" codeSystem="2.16.840.1.113883.6.1" displayName="s109"/><statusCode code="completed"/><effectiveTime value="201406011000"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201406011000"/></ext:process></ext:productOf></ext:specimen><reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-1109"/></externalDocument></reference><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="109" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+</section></component>
+</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>

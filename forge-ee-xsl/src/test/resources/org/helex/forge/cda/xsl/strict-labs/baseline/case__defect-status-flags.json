@@ -1,0 +1,205 @@
+{
+ "chrome": "Google Chrome 159.0.8154.60",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014",
+      "raw": "16.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ordered, value out of range",
+        "raw": "ordered, value out of range"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "undefined",
+          "raw": "undefined"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "aborted, value in range",
+        "raw": "aborted, value in range"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "undefined",
+          "raw": "undefined"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "ordered, no value",
+        "raw": "ordered, no value"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "undefined",
+          "raw": "undefined"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "panel",
+        "raw": "panel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "nullified, value in range",
+        "raw": "nullified, value in range"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "undefined",
+          "raw": "undefined"
+         },
+         "abnormal": true,
+         "bold": true
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "aborted, value in range",
+        "raw": "aborted, value in range"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "undefined",
+          "raw": "undefined"
+         },
+         "abnormal": true,
+         "bold": true
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "aborted, bold coded value",
+        "raw": "aborted, bold coded value"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "undefined",
+          "raw": "undefined"
+         },
+         "abnormal": true,
+         "bold": true
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

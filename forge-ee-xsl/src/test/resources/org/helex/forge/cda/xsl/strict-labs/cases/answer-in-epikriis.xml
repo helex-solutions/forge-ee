@@ -1,0 +1,2435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.1/XSL/epikriis.xsl"?>
+<!--  Epikriisi vana stiilileht. Kasutamiseks sisse kommenteerida vana stiilileht "main.xsl" ja välja kommenteerida uus stiilileht "epikriis.xsl"-->
+<!--Märksõna muudatuste otsinguks = Versioon 7-->
+<!--Märksõna muudatuste otsinguks = Versioon 8-->
+<!--Märksõna muudatuste otsinguks = Versioon 9-->
+<!--Märksõna muudatuste otsinguks = Versioon 10-->
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Mall: Tehniline dokumendi tüüp  [1] -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Mall: Standardi versiooni number: Epikriis, versioon nr 10-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.1.10"/>
+	<!-- Mall: Dokumendi number [1]-->
+	<!-- Dokumendi numbri OID ja dokumendi number peavad moodustama unikaalse kombinatsiooni üle kõikide DL dokumentide-->
+	<id root="DokumendiNumbriOID" extension="111"/>
+	<!-- Mall: Dokumendi tüüp: statsionaarne epikriis  -->
+	<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+	<!-- Mall: Pealkiri [1]-->
+	<title>Statsionaarne epikriis</title>
+	<!-- Mall: Koostamise aeg [1]-->
+	<effectiveTime value="20141116114723"/>
+	<!--Mall: Konfidentsiaalsus [1]-->
+	<!-- konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="V" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="suletud">
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule-->
+		<translation code="R" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="piiratud"/>
+		<!--konfidentsiaalsuse tunnus arstile-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!-- Mall: Keel  [1]-->
+	<languageCode code="EST"/>
+	<!--Mall: Haigusjuhtumi number [1]-->
+	<!-- Haigusjuhtumi OID ja number peavad moodustama unikaalse kombinatsiooni üle kõikide DL haigusjuhtude-->
+	<setId root="HaigusjuhtumiOID" extension="31 100"/>
+	<!--Mall: Versiooni number [1]-->
+	<versionNumber value="1"/>
+	<!--Mall: Patsient_epikriis [1]-->
+	<recordTarget typeCode="RCT">
+		<!-- isiku roll dokumendis (tehniline).  "PAT" - patsient -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi kood ja OID  [1]-->
+			<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!--tegelik elukoht  [0..1]-->
+			<addr use="PHYS">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<!--maakond-->
+				<county>Harju maakond</county>
+				<!--vald/linn-->
+				<city>Tallinn</city>
+				<!-- streetAddressLine kasutatakse mitte-struktureeritud aadressi korral-->
+				<!--<streetAddressLine>Eesti, Harju maakond, Tallinn, Toompuiestee 30-25, 50706</streetAddressLine>-->
+				<!--Tänav-->
+				<streetName>Toompuiestee</streetName>
+				<!--maja nr-->
+				<houseNumber>30</houseNumber>
+				<!--korter-->
+				<additionalLocator>25</additionalLocator>
+				<!-- EHAK klassifikaatori kood-->
+				<unitID>0614</unitID>
+				<!--postiindeks-->
+				<postalCode>10149</postalCode>
+			</addr>
+			<telecom value="tel:+37250000005"/>
+			<telecom value="mailto:patsient.test@example.org"/>
+			<!-- patsiendi tegelik elukoht lõpp-->
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- ees- ja perekonnanimi  [0..1]-->
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+				</name>
+				<!-- sugu  [1]-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg  [0..1]-->
+				<birthTime value="19890505"/>
+				<!--Mall: Muud osalejad [0..*]-->
+				<!--Muu osaleja haigusjuhtumis 1 (eestkostja / lapsevanem) -->
+				<guardian classCode="GUARD">
+					<!-- muu osaleja kood ja OID [1]-->
+					<!-- OID sõltub, kas tegu on Eesti isikukoodi omava isiku või välisriigi isikuga. Näites on kasutatud Eesti isikukoodi OIDi-->
+					<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+					<!-- osaluse tüüp [1]-->
+					<code code="PARENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.7.1" codeSystemName="Osaluse tüüp" displayName="Lapsevanem"/>
+					<!-- muu osaleja ees-ja parekonnanimi [1]-->
+					<guardianPerson>
+						<name>
+							<!--eesnimi-->
+							<given>Kati</given>
+							<!--perekonnanimi-->
+							<family>Cuusk</family>
+						</name>
+					</guardianPerson>
+					<!-- kontaktisiku nimi lõpp-->
+				</guardian>
+				<!-- sünnikoht [0..1]-->
+				<birthplace classCode="BIRTHPL">
+					<place>
+						<addr use="PHYS">
+							<!-- riigi kood -->
+							<country>EST</country>
+							<!--maakond-->
+							<county>Tartumaa</county>
+							<!--vald/linn-->
+							<city>Tartu</city>
+							<!-- EHAK kood-->
+							<unitID>0795</unitID>
+						</addr>
+					</place>
+				</birthplace>
+				<!-- NB! CDA skeemi laiendus!!!  COCT_MT030200UV04.Person -->
+				<!-- Mall: Patsiendi töökoht [0..1]-->
+				<ext:patientPerson ext:HL7-ClassName="PSN" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:asEmployment>
+						<!--Mall: Patsiendi amet [0..1]-->
+						<!-- ameti kood ja nimetus-->
+						<ext:jobCode code="712" codeSystem="1.3.6.1.4.1.28284.6.2.3.1.1" codeSystemName="Amet" displayName="üldehitustöölised"/>
+						<ext:employerOrganization classCode="ORG" determinerCode="INSTANCE">
+							<!-- töökoha registrikood [1] (kui ei ole teada, edastatakse tühi element-->
+							<ext:id nullFlavor="NI"/>
+							<!-- töökoha nimetus [1]-->
+							<ext:name>OÜ Minu tööandja</ext:name>
+						</ext:employerOrganization>
+					</ext:asEmployment>
+				</ext:patientPerson>
+				<!-- NB! CDA skeemi laiendus!!! PRPA_MT201102UV01.PatientOfOtherProvider-->
+				<!-- Mall: Patsiendi perearst [0..1]-->
+				<ext:asPatientOfOtherProvider ext:HL7-ClassName="PAT" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:providerOrganization>
+						<!-- praksise registrikood [1]. Kui ei ole teada, siis edastatakse tühi element-->
+						<ext:id nullFlavor="NI"/>
+						<!-- praksise nimi [1]-->
+						<ext:name>OÜ Järveotsa Perearstikeskus</ext:name>
+						<ext:contactParty classCode="CON">
+							<!-- perearsti tervishoiutöötaja kood [1]-->
+							<ext:id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D22222"/>
+							<!-- praksise tegevuskoha aadress [1..*] -->
+							<!-- praksise tegevuskoha aadress 1 -->
+							<!-- Jõhvika, Haiba küla, Kernu vald, 93437, Harju maakond, Eesti -->
+							<ext:addr use="PHYS">
+								<!-- riigi kood -->
+								<ext:country>EST</ext:country>
+								<!--maakond-->
+								<ext:county>Harju maakond</ext:county>
+								<!--omavalitsus (vald või omavalitsuslik linn)-->
+								<ext:city>Kernu vald</ext:city>
+								<!--asula (küla, alevik, alev, vallasisene linn) ja linnaosa-->
+								<ext:precinct>Haiba küla</ext:precinct>
+								<!--maaüksuse nimi (võib olla kohanimi)-->
+								<ext:censusTract>Jõhvika</ext:censusTract>
+								<!--ADR-ID-->
+								<ext:unitID>535003</ext:unitID>
+								<!--"EHAK" või "ADR-ID"-->
+								<ext:unitType>ADR-ID</ext:unitType>
+								<!--Postiindeks-->
+								<ext:postalCode>93437</ext:postalCode>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 1 lõpp-->
+							<!-- praksise tegevuskoha aadress 2 -->
+							<!-- Teopuiestee 77-88, Põhja-Tallinna linnaosa, Tallinna linn, Harju maakond, 10149, Eesti -->
+							<ext:addr use="PHYS">
+								<!-- riigi kood -->
+								<ext:country>EST</ext:country>
+								<!--maakond-->
+								<ext:county>Harju maakond</ext:county>
+								<!--omavalitsus (vald või omavalitsuslik linn)-->
+								<ext:city>Tallinn</ext:city>
+								<!--asula (küla, alevik, alev, vallasisene linn) ja linnaosa-->
+								<ext:precinct>Põhja-Tallinna linnaosa</ext:precinct>
+								<!--liikluspind-->
+								<ext:streetName>Teopuiestee</ext:streetName>
+								<!--aadressi number-->
+								<ext:houseNumber>77</ext:houseNumber>-->
+                <!--Korteri nr-->
+								<ext:additionalLocator>88</ext:additionalLocator>-->
+                <!-- EHAK klassifikaatori kood või ADR-ID-->
+								<ext:unitID>1306555</ext:unitID>
+								<!--EHAK või ADR-ID-->
+								<ext:unitType>ADR-ID</ext:unitType>
+								<!--Postiindeks-->
+								<ext:postalCode>10149</ext:postalCode>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 2 lõpp-->
+							<!-- praksise tegevuskoha aadress 3 -->
+							<!-- Mõtuse 99, Tallinna linn, Harju maakond, 10619, Eesti -->
+							<ext:addr use="PHYS">
+								<!-- riigi kood -->
+								<ext:country>EST</ext:country>
+								<!--maakond-->
+								<ext:county>Harju maakond</ext:county>
+								<!--omavalitsus (vald või omavalitsuslik linn)-->
+								<ext:city>Tallinn</ext:city>
+								<!--liikluspind-->
+								<ext:streetName>Mõtuse</ext:streetName>
+								<!--aadressi number-->
+								<ext:houseNumber>99</ext:houseNumber>-->
+                <!-- EHAK klassifikaatori kood või ADR-ID-->
+								<ext:unitID>1306555</ext:unitID>
+								<!--EHAK või ADR-ID-->
+								<ext:unitType>ADR-ID</ext:unitType>
+								<!--Postiindeks-->
+								<ext:postalCode>10619</ext:postalCode>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 3 lõpp-->
+							<!-- praksise tegevuskoha aadress 4 -->
+							<!-- Välisriigi aadress -->
+							<ext:addr use="PHYS">
+								<ext:country>FIN</ext:country>
+								<ext:city>Helsinki</ext:city>
+								<ext:streetName>Unionikatu</ext:streetName>
+								<ext:houseNumber>100</ext:houseNumber>
+								<ext:additionalLocator>32</ext:additionalLocator>
+								<ext:postalCode>12345</ext:postalCode>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 4 lõpp-->
+							<!-- praksise tegevuskoha aadress 5 -->
+							<!-- Välisriigi aadress (näidatakse välja riigi koodi) -->
+							<ext:addr use="PHYS">
+								<ext:streetAddressLine>Jaani talu, Haiba küla, Kernu vald, Harju maakond 50706, Eesti</ext:streetAddressLine>-->
+              </ext:addr>
+							<!-- praksise tegevuskoha aadress 5 lõpp-->
+							<!-- praksise kontaktandmed [0..*]-->
+							<ext:telecom value="tel:+3725000002"/>
+							<ext:telecom value="fax:+3725000003"/>
+							<ext:telecom value="mailto:asutus@example.org"/>
+							<!-- perearsti ees-ja perekonnanimi [1]-->
+							<ext:contactPerson>
+								<ext:name>
+									<!-- eesnimi-->
+									<ext:given>Pille</ext:given>
+									<!-- perenimi-->
+									<ext:family>Pipar</ext:family>
+								</ext:name>
+							</ext:contactPerson>
+						</ext:contactParty>
+					</ext:providerOrganization>
+				</ext:asPatientOfOtherProvider>
+				<!-- Patsiendi perearst lõpp -->
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- MALL: Tervishoiutöötaja_autor [1]-->
+	<author typeCode="AUT">
+		<!-- seotud objekti loomise kuupäev ja kellaaeg (dokumendi koostamise aeg) [1]-->
+		<time value="20140516114723"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- tervishoiutöötaja (arsti) kood  [1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+			<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+			<!--Mall: Eriala [0..1]-->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!-- eriala kood ja nimetus-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.2" extension="E260" assigningAuthorityName="ortopeedia"/>
+			</ext:asLicencedEntity>
+			<!-- laienduse lõpp-->
+			<!-- tervishoiutöötaja tüüp (tehniline)  [1]-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!-- ees-ja perekonnanimi  [1]-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Mari</given>
+					<!-- perekonnanimi-->
+					<family>Mänd</family>
+				</name>
+			</assignedPerson>
+			<!-- MALL: Tervishoiuasutus_autor [1]-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--asutuse kood. OID näitab, et asutus on THA-s registreeritud  [1] -->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- asutuse nimi  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<!-- asutuse kontaktandmed algus  [1..*] -->
+				<telecom value="tel:+3725000001"/>
+				<telecom value="mailto:info.haigla@example.org"/>
+				<telecom value="fax:+3725000001"/>
+				<!-- asutuse kontaktandmed lõpp -->
+				<!-- asutuse aadress või konkreetse korpuse (praksise) tegevuskoha aadress  [1]-->
+				<addr use="PHYS">
+					<!-- riigi kood -->
+					<country>EST</country>
+					<!-- maakond-->
+					<county>Harju</county>
+					<!-- linn/vald-->
+					<city>Tallinn</city>
+					<!-- kasutatakse struktureerimata aadressi korral-->
+					<!--<streetAddressLine>Eesti, Harju maakond, J.Sütiste 19, 50700</streetAddressLine>-->
+					<!-- tänav/küla-->
+					<streetName>J.Sütiste</streetName>
+					<!--maja nr-->
+					<houseNumber>19</houseNumber>
+					<!--EHAKi kood-->
+					<unitID>0784</unitID>
+					<!-- postiindeks-->
+					<postalCode>50700</postalCode>
+				</addr>
+				<!-- asutuse aadress lõpp-->
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!--Mall: Vastutaja [1]-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse (TTO) registrikood  [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- vastutaja asutuse nimetus  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!--Mall: Kontaktisik [0..*]-->
+	<participant typeCode="NOT">
+		<associatedEntity classCode="PRS">
+			<!-- kontaktisiku isikukood ja OID  [0..1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="39107077773"/>
+			<!-- kontaktisiku liik (seos patsiendiga)  [1]-->
+			<code code="11" codeSystem="1.3.6.1.4.1.28284.6.2.3.5.2" codeSystemName="Patsiendi kontaktisikud" displayName="muu sugulane"/>
+			<!-- kontaktid  [1..*]-->
+			<telecom value="tel:+37250000004"/>
+			<!-- kontaktisiku ees-ja perekonnanimi [1]-->
+			<associatedPerson>
+				<name>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+					<!-- eesnimi -->
+					<given>Janec</given>
+				</name>
+			</associatedPerson>
+		</associatedEntity>
+	</participant>
+	<!-- Mall: Seotud dokument [0..1]
+		  RPLC - asendatakse dokument uue versiooniga
+		  <relatedDocument typeCode="RPLC">
+			  <parentDocument>
+				  dokumendi number ja OID [1]
+				  <id root="DokumendiNumbriOID" extension="113"/>
+				  versiooni number [1]
+				  <versionNumber value="1"/>
+			  </parentDocument>
+		  </relatedDocument>
+ -->
+	<!--Mall: Saatekirja number [0..1]-->
+	<inFulfillmentOf typeCode="FLFS">
+		<order classCode="ACT" moodCode="RQO">
+			<!-- saatekirja number [1]-->
+			<id root="SaatekirjaNumbriOID" extension="SaatekirjaNumber"/>
+			<!-- dokumendi tüüp [1]-->
+			<code code="63" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendindi tüüp" displayName="Saatekirja tüübi nimi"/>
+		</order>
+	</inFulfillmentOf>
+	<!--Mall: Koondhaigusjuht [1]-->
+	<componentOf>
+		<encompassingEncounter>
+			<!-- haigusjuhtumi number ja OID [1] -->
+			<!-- Haigusjuhtumi OID ja haigusjuhtumi number peavad moodustama unikaalse kombinatsiooni üle kõikide DL haigusjuhtude-->
+			<id root="HaigusjuhtumiOID" extension="31 100"/>
+			<!-- haigusjuhtumi liik [1] -->
+			<code code="STAT" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Statsionaarne haigusjuht"/>
+			<!-- haigusjuhtumi algus- ja lõppaeg [1] -->
+			<effectiveTime>
+				<!-- alguse kuupäev-->
+				<low value="20140510101500"/>
+				<!-- lõppkuupäev-->
+				<high value="20140516232200"/>
+			</effectiveTime>
+			<!-- NB! CDA skeemi laiendus! COCT_MT010000UV01 -->
+			<!--Mall: Koondhaigusjuht_STAT_DAY [1]  ja Mall: Haigusjuhtumi laiendus [1] -->
+			<ext:encounter ext:HL7-ClassName="ENC" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+				<!-- haigusjuhtumi number ja OID [1] -->
+				<ext:id root="HaigusjuhtumiOID" extension="31 100"/>
+				<!--haigusjuhtumi liik [1] -->
+				<ext:code code="STAT" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Statsionaarne haigusjuht"/>
+				<!-- haigusjuhtumi staatus [1] -->
+				<ext:statusCode code="completed"/>
+				<!-- pöördumise erakorralisus [1]-->
+				<ext:priorityCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.65.1" codeSystemName="Pöördumise erakorralsisus" displayName="plaaniline"/>
+				<!-- saabumise viis [1] -->
+				<ext:admissionReferralSourceCode code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.10.2" codeSystemName="Patsiendi pöördumise viis" displayName="tuli ise"/>
+				<!-- voodipäevade arv kokku [1]-->
+				<ext:lengthOfStayQuantity value="7"/>
+				<!--patsient algus (sama, mis <recordTarget><patientRole> -->
+				<ext:subject>
+					<ext:patient>
+						<!--patsiendi isikukood või tundmatu isiku kood [1] -->
+						<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+						<ext:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+						<!-- patsiendi staatus, alati "active" [1] -->
+						<ext:statusCode code="active"/>
+						<ext:patientPerson>
+							<!-- patsiendi nimi [1] . Kui ei ole teada, siis edastatakse tühi element sõnumis-->
+							<ext:name>
+								<!-- eesnimi-->
+								<ext:given>Ly</ext:given>
+								<!-- perenimi-->
+								<ext:family>Cuusk</ext:family>
+							</ext:name>
+						</ext:patientPerson>
+					</ext:patient>
+				</ext:subject>
+				<!--patsient lõpp-->
+			</ext:encounter>
+			<!-- laienduse lõpp-->
+			<!-- haiglast lahkumise viis [1]-->
+			<dischargeDispositionCode code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.33.1" codeSystemName="Haiglast lahkumine" displayName="suunatud teise haiglasse"/>
+			<!--Mall: Suunaja [0..1] -->
+			<encounterParticipant typeCode="REF">
+				<assignedEntity>
+					<!--tervishoiutöötaja kood [1]-->
+					<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D11111"/>
+					<!-- tervishoiutöötaja tüüp (tehniline) [1] -->
+					<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+					<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+					<!-- suunaja eriala kood ja nimetus-->
+					<!--Mall: Eriala [1] -->
+					<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+						<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.2" extension="E260" assigningAuthorityName="ortopeedia"/>
+					</ext:asLicencedEntity>
+					<!-- laienduse lõpp-->
+					<!-- suunaja ees-ja perekonnanimi [1] -->
+					<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+						<name>
+							<!--suunaja eesnimi-->
+							<given>Mart</given>
+							<!-- suunaja perekonnanimi-->
+							<family>Tamm</family>
+						</name>
+					</assignedPerson>
+					<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+						<!--atervishoiuasutuse (TTO) registrikood [1] -->
+						<id root="1.3.6.1.4.1.28284.4" extension="12345678"/>
+						<!--tervishoiuasutuse nimetus [1] -->
+						<name>AS Tamme Erakliinik</name>
+						<!--tervishoiuasutuse kontaktid [0..*]-->
+						<telecom value="tel:+3725000002"/>
+						<telecom value="mailto:mari.maasikas@example.org"/>
+						<!-- organisatsiooni liik  (tehniline) [1] -->
+						<standardIndustryClassCode code="HEA" codeSystem="1.3.6.1.4.1.28284.6.2.2.6.1" codeSystemName="Organisatsiooni tüüp" displayName="Tervishoiuasutus"/>
+					</representedOrganization>
+				</assignedEntity>
+			</encounterParticipant>
+		</encompassingEncounter>
+	</componentOf>
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+<!-- the lab section of referral/Vastus_saatekirjale.xml -->
+<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood  (tehniline) [1] "ANA" - "Laboratoorsed uuringud"-->
+					<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.4" codeSystemName="Sektsiooni kodeering" displayName="Laboratoorsed uuringud"/>
+					<!-- sektsiooni pealkiri [1] -->
+					<title>"Laboratoorsed uuringud</title>
+					<!-- sektsiooni sisu inimloetaval kujul [1]-->
+					<text>
+						<table>
+							<thead>
+								<tr>
+									<th>Analüüs</th>
+									<th>Proovi võtmise aeg</th>
+									<th>Analüüsi 2. tase</th>
+									<th>Analüüsi 3. tase</th>
+									<th>Staatus, staatuse märkus</th>
+									<th>Referentsväärtus, otsustuspiir ja ühik</th>
+									<th>Tulemus</th>
+									<th>Tulemuse tõlgendus</th>
+									<th>Märkus</th>
+									<th>Kirjeldus</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td rowspan="9">Hemogramm</td>
+									<td rowspan="9">02.04.2018 10:35</td>
+									<td>WBC</td>
+									<td/>
+									<td>Kinnitatud</td>
+									<td>4.0 - 10.0 10*9/L</td>
+									<td>5</td>
+									<td/>
+									<td>Analüüsi tulemuse märkus</td>
+									<td rowspan="9">
+									Proovinõu ID ja materjal: 130315000001-2 Venoosne veri 
+									Hindaja: Kalle Bioanalüütik(D12345)
+									Eriala: laborimeditsiin – kliiniline mikrobioloogia (E620)
+									TTO: SA Põhja-Eesti Regionaalhaigla (90006399)
+									Hindamise aeg: 02.04.2018 14:02
+									</td>
+								</tr>
+								<tr>
+									<td>RBC</td>
+									<td/>
+									<td>Kinnitatud</td>
+									<td>4.5 - 6.0 10*12/L</td>
+									<td>4.4</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Hb</td>
+									<td/>
+									<td>Kinnitatud</td>
+									<td>130 - 180 g/L</td>
+									<td>142</td>
+									<td>Aneemia</td>
+									<td>Analüüsi tulemuse märkus</td>
+								</tr>
+								<tr>
+									<td>Hct</td>
+									<td/>
+									<td>Kinnitatud</td>
+									<td>0.40 - 0.52 L/L</td>
+									<td>0.43</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>MCV</td>
+									<td/>
+									<td>Kinnitatud</td>
+									<td>80.0 - 98.0 fL</td>
+									<td>102.5</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>MCH</td>
+									<td/>
+									<td>Tühistatud</td>
+									<td/>
+									<td/>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>MCHC</td>
+									<td/>
+									<td>Tühistatud</td>
+									<td/>
+									<td/>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Plt</td>
+									<td/>
+									<td>Kinnitatud</td>
+									<td>150-400 10*9/L</td>
+									<td>289</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Pct</td>
+									<td/>
+									<td>Tühistatud</td>
+									<td/>
+									<td/>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Kaalium</td>
+									<td>02.04.2018 12:00</td>
+									<td/>
+									<td/>
+									<td>Katkestatud, põhjus, miks analüüs katkestati</td>
+									<td/>
+									<td/>
+									<td/>
+									<td/>
+									<td>
+									Proovinõu ID ja materjal: 130315000001-5 Seerum 
+									proovimaterjal hemolüütiline
+									Hindaja: Mari Bioanalüütik(D12345)
+									Eriala: laborimeditsiin – kliiniline mikrobioloogia (E620)
+									TTO: SA Põhja-Eesti Regionaalhaigla (90006399)
+									</td>
+								</tr>
+								<tr>
+									<td>Glükoos paastuseerumis/-plasmas</td>
+									<td>02.04.2018 12:00</td>
+									<td/>
+									<td/>
+									<td>Kinnitatud</td>
+									<td>3.3 - 5.5 mmol/L, &gt;=7 diabeedile diagnostiline</td>
+									<td>7.68</td>
+									<td/>
+									<td>Analüüsi tulemuse märkus</td>
+									<td>
+									Proovinõu ID ja materjal: 130315000001-6 Seerum 
+									Hindaja: Mari Bioanalüütik(D12345)
+									Eriala: laborimeditsiin – kliiniline mikrobioloogia (E620)
+									TTO: SA Põhja-Eesti Regionaalhaigla (90006399)
+									Hindamise aeg: 03.04.2018 08:35
+									</td>
+								</tr>
+								<tr>
+									<td>Naatrium</td>
+									<td>02.04.2018 10:35</td>
+									<td/>
+									<td/>
+									<td>Kinnitatud</td>
+									<td>136-145 mmol/L</td>
+									<td>147</td>
+									<td/>
+									<td/>
+									<td>
+									Proovinõu ID ja materjal: 130315000001-3 Venoosne veri 
+									Hindaja: Mari Bioanalüütik(D12345)
+									Eriala: laborimeditsiin – kliiniline mikrobioloogia (E620)
+									TTO: SA Põhja-Eesti Regionaalhaigla (90006399)
+									Hindamise aeg: 02.04.2018 15:30
+									</td>
+								</tr>
+								<tr>
+									<td rowspan="15">Aeroobne külv</td>
+									<td>02.04.2018 09:00</td>
+									<td/>
+									<td/>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>Positiivne</td>
+									<td/>
+									<td/>
+									<td rowspan="15">
+									Proovinõu ID ja materjal: 130315000001-1 Röga
+									Proovimaterjal oli hägune
+									Hindaja: Kalle Bioanalüütik(D12345)
+									Eriala: laborimeditsiin – kliiniline mikrobioloogia (E620)
+									TTO: SA Põhja-Eesti Regionaalhaigla (90006399)
+									Hindamise aeg: 03.04.2018 10:30
+									</td>
+								</tr>
+								<tr>
+									<td rowspan="7">Mikroobide samastamine</td>
+									<td/>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>Escherichia coli</td>
+									<td/>
+									<td>Analüüsi tulemuse märkus</td>
+								</tr>
+								<tr>
+									<td>Mikroobide hulk külvis</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>3+</td>
+									<td/>
+									<td>Analüüsi tulemuse märkus</td>
+								</tr>
+								<tr>
+									<td>Amoksitsilliin+klavulaanhape</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>R</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Ampitsilliin</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>R</td>
+									<td>Tulemuse tõlgendus</td>
+									<td>Ampicilliin R tüvi on ka piperatsilliin-tasobaktaami ja karba peneemide suhtes resistentne</td>
+								</tr>
+								<tr>
+									<td>Ertapeneem</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>T</td>
+									<td/>
+									<td/>
+								</tr>
+                                <tr>
+									<td>Ertapeneem Grad</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>0Fosfomütsiin Grad</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Tsefotaksiim</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>T</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td rowspan="7">Mikroobide samastamine</td>
+									<td/>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>Staphylococcaus aureus</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Mikroobide hulk külvis</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>3+</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Erütromütsiin</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>R</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Fosfomütsiin</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>T</td>
+									<td/>
+									<td/>
+								</tr>
+                                <tr>
+									<td>Fosfomütsiin Grad</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>2 mg/L</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Klaritromütsiin</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>T</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>Oksatsilliin</td>
+									<td>Kinnitatud</td>
+									<td/>
+									<td/>
+									<td>T</td>
+									<td/>
+									<td/>
+								</tr>
+								<tr>
+									<td>SARS koroonaviirus 2 Ag (ribaanalüüs)</td>
+									<td>01.08.2021 12:15</td>
+									<td/>
+									<td/>
+									<td>Kinnitatud</td>
+									<td>Negatiivne</td>
+									<td>Positiivne</td>
+									<td/>
+									<td>Analüüsi tulemuse märkus</td>
+									<td>
+									Proovinõu ID ja materjal: Ninaneelukaabe 
+									Hindaja: Mari Bioanalüütik(D12345)
+									Eriala: laborimeditsiin – kliiniline mikrobioloogia (E620)
+									TTO: SA Põhja-Eesti Regionaalhaigla (90006399)
+									Hindamise aeg: 01.08.2021 12:35
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</text>
+					<!-- Mall: Analüüs [1..mitu] "Hemogramm"-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood ja nimetus [1] - LOINC-->
+							<code code="58410-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Hemogramm">
+								<!--analüüsi alternatiivkood ja nimetus [0..*] - Haigekassa hinnakirjakood. Versioon 6: muudetud kordsus-->
+								<translation code="66201" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Hemogramm (vere automaatuuring leukogrammita või kolmeosalise  leukogrammiga)"/>
+							</code>
+							<!-- analüüsi märkus [0..1] Versioon 9-->
+							<text>Märkus analüüsi kohta</text>
+							<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+							<statusCode code="completed"/>
+							<!--vastuse aeg [0..1], Versioon 8: muudetud kordsus. Vastuse aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+							<effectiveTime value="201804021405"/>
+							<!--proovinõu info [1] Mall: Proovinõu. Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<!--proovinõu identifikaator [1]-->
+								<ext:id extension="130315000001-2" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<!--proovimaterjali tüüp [1]-->
+									<ext:code code="vB" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.5" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Venoosne veri"/>
+									<!--proovimaterjali märkus [0..1] : proovinõuga seotud lisainfo:nt proovinõus on dreenivedelik, opi käigus enne või pärast haava puhastamist võetud proov (või mitmes proov)
+									<ext:desc>märkused</ext:desc>-->
+								</ext:specimenNatural>
+								<!--proovimaterjali adekvaatsus [0..1]: Mall: Proovimaterjali adekvaatsus [0..1]-->
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="201804021035"/>
+										<!--uuringu paige [0..1]
+										<ext:targetSiteCode code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.3" codeSystemName="Proovimaterjali uuringu paige" displayName="uuringu paikme nimetus"/>-->
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--hindaja [0..1]: Mall: Toimingu teostaja. Versioon 6: muudetud mitte-kohustuslikuks-->
+							<performer>
+								<!--toimingu aeg [0..1] - hindamise aeg = vastuse aeg. Versioon 8 muudatus: hindamise aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+								<time value="201804021405"/>
+								<!--toimingu teostaja roll [1]-->
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<!--toimingu teostaja kood [1]-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<!--eriala [0..1]: Mall: Eriala -->
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E620" assigningAuthorityName="laborimeditsiin – kliiniline mikrobioloogia"/>
+									</ext:asLicencedEntity>
+									<!--toimingu teostaja nimi [1]-->
+									<assignedPerson>
+										<name>
+											<given>Kalle</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<!--toimingu teostaja asutuse kood [1]. OID "1.3.6.1.4.1.28284.4 - asutus on registreeritud Terviseametis. OID-ga "1.3.6.1.4.1.28284.6.2.4.1" - asutus, mis ei ole Terviseametis registreeritud -->
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<!--toimingu teostaja asutuse nimetus [1]-->
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!--analüüsi vastus [0..1]-->
+							<!--analüüsi 2 tase [0..mitu] : Mall: Analüüsi 1+ tase/Analüüsi parameeter  "WBC" Versioon 8: lisatud-->
+							<!--Hemogrammi näites on kasutatud malli "Analüüsi 1+ tase"-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- analüüsi kood ja nimetus [1] - LOINC-->
+									<code code="6690-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="WBC"/>
+									<!--analüüsi alternatiivkood [0..mitu]-->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<statusCode code="completed"/>
+									<!--vastuse aeg [0..1]-->
+									<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+									<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik, "completed" staatusega kohustuslik-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+											<id root="TulemuseIdOid" extension="TulemuseId"/>
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--tulemuse märkus [0..1]: Versioon 8 lisatud-->
+											<text>Analüüsi tulemuse märkus</text>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="PQ" value="5" unit="10*9/L"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+											<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus/Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+											<referenceRange typeCode="REFV">
+												<observationRange>
+													<!--referentsväärtuse tõlgendus [0..1] : Versioon 8 lisatud
+													<text>referentsväärtuse tõlgendus</text>-->
+													<!--referentsväärtus [1]-->
+													<value xsi:type="IVL_PQ" unit="10*9/L">
+														<low value="4.0" inclusive="true"/>
+														<high value="10.0" inclusive="false"/>
+													</value>
+													<!--N - Normal-->
+													<interpretationCode code="N"/>
+												</observationRange>
+											</referenceRange>
+										</observation>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu] : Mall: Analüüsi 1+ tase-->
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+								</procedure>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu] : Mall: Analüüsi 1+ tase/Analüüsi parameeter  "RBC" Versioon 8: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- analüüsi kood ja nimetus [1] - LOINC-->
+									<code code="789-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="RBC"/>
+									<!--analüüsi alternatiivkood [0..mitu]-->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<statusCode code="completed"/>
+									<!--vastuse aeg [0..1]-->
+									<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+									<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+											<id root="TulemuseIdOid" extension="TulemuseId"/>
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+											<text>Analüüsi tulemuse märkus</text>-->								
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="PQ" value="4.4" unit="10*12/L"/>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+											<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus/Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+											<referenceRange typeCode="REFV">
+												<observationRange>
+													<!--referentsväärtuse tõlgendus [0..1] : Versioon 8 lisatud
+													<text>referentsväärtuse tõlgendus</text>-->
+													<!--referentsväärtus [1]-->
+													<value xsi:type="IVL_PQ" unit="10*12/L">
+														<low value="4.5" inclusive="true"/>
+														<high value="6.0" inclusive="true"/>
+													</value>
+													<!--N - Normal-->
+													<interpretationCode code="N"/>
+												</observationRange>
+											</referenceRange>
+										</observation>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu] : Mall: Analüüsi 1+ tase-->
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+								</procedure>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu] : Mall: Analüüsi 1+ tase/Analüüsi parameeter  "Hb" Versioon 8: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- analüüsi kood ja nimetus [1] - LOINC-->
+									<code code="718-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Hb"/>
+									<!--analüüsi alternatiivkood [0..mitu]-->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<statusCode code="completed"/>
+									<!--vastuse aeg [0..1]-->
+									<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+									<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+											<id root="TulemuseIdOid" extension="TulemuseId"/>
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--tulemuse märkus [0..1]: Versioon 8 lisatud-->
+											<text>Analüüsi tulemuse märkus</text>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="PQ" value="142" unit="g/L"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>Aneemia</originalText>
+											</interpretationCode>
+											<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus/Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+											<referenceRange typeCode="REFV">
+												<observationRange>
+													<!--referentsväärtuse tõlgendus [0..1] : Versioon 8 lisatud
+													<text>referentsväärtuse tõlgendus</text>-->
+													<!--referentsväärtus [1]-->
+													<value xsi:type="IVL_PQ" unit="g/L">
+														<low value="130" inclusive="true"/>
+														<high value="180" inclusive="true"/>
+													</value>
+													<!--N - Normal-->
+													<interpretationCode code="N"/>
+												</observationRange>
+											</referenceRange>
+										</observation>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu] : Mall: Analüüsi 1+ tase-->
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+								</procedure>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu] : Mall: Analüüsi 1+ tase/Analüüsi parameeter  "Hct" Versioon 8: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- analüüsi kood ja nimetus [1] - LOINC-->
+									<code code="4544-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Hct"/>
+									<!--analüüsi alternatiivkood [0..mitu]-->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<statusCode code="completed"/>
+									<!--vastuse aeg [0..1]-->
+									<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+									<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+											<id root="TulemuseIdOid" extension="TulemuseId"/>
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+											<text>Analüüsi tulemuse märkus</text>-->
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="PQ" value="0.43" unit="L/L"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>Aneemia</originalText>
+											</interpretationCode>
+											<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus/Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+											<referenceRange typeCode="REFV">
+												<observationRange>
+													<!--referentsväärtuse tõlgendus [0..1] : Versioon 8 lisatud-->
+													<text>referentsväärtuse tõlgendus</text>
+													<!--referentsväärtus [1]-->
+													<value xsi:type="IVL_PQ" unit="L/L">
+														<low value="0.40" inclusive="true"/>
+														<high value="0.52" inclusive="true"/>
+													</value>
+													<!--N - Normal-->
+													<interpretationCode code="N"/>
+												</observationRange>
+											</referenceRange>
+										</observation>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu] : Mall: Analüüsi 1+ tase-->
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+								</procedure>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu] : Mall: Analüüsi 1+ tase/Analüüsi parameeter  "MCV" Versioon 8: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- analüüsi kood ja nimetus [1] - LOINC-->
+									<code code="787-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="MCV"/>
+									<!--analüüsi alternatiivkood [0..mitu]-->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<!--vastuse aeg [0..1]-->
+									<statusCode code="completed"/>
+									<!--Mall: Toimingu teostaja [0..1] - hindaja-->
+									<!--Mall: analüüsi vastus [0..1]-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+											<id root="TulemuseIdOid" extension="TulemuseId"/>
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+											<text>Analüüsi tulemuse märkus</text>-->
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="PQ" value="102.5" unit="fL"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>Aneemia</originalText>
+											</interpretationCode>
+											<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus/Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+											<referenceRange typeCode="REFV">
+												<observationRange>
+													<!--referentsväärtuse tõlgendus [0..1] : Versioon 8 lisatud-->
+													<text>referentsväärtuse tõlgendus</text>
+													<!--referentsväärtus [1]-->
+													<value xsi:type="IVL_PQ" unit="fL">
+														<low value="80.0" inclusive="true"/>
+														<high value="98.0" inclusive="true"/>
+													</value>
+													<!--N - Normal-->
+													<interpretationCode code="N"/>
+												</observationRange>
+											</referenceRange>
+										</observation>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu] : Mall: Analüüsi 1+ tase-->
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+								</procedure>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu] : Mall: Analüüsi 1+ tase/Analüüsi parameeter  "MCH", TÜHISTATUD Versioon 8: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- analüüsi kood ja nimetus [1] - LOINC-->
+									<code code="785-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="MCH"/>
+									<!--analüüsi alternatiivkood [0..mitu]-->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<statusCode code="nullified"/>
+									<!--vastuse aeg [0..1]-->
+									<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+									<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+									<!--analüüsi 2+ tase [0..mitu] : Mall: Analüüsi 1+ tase-->
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+									<entryRelationship typeCode="RSON">
+										<act classCode="ACT" moodCode="EVN">
+											<!--staatuse muutmise mõiste (tehniline) [1]: SNOMED CT: 15220000 Laboratory test (procedure), täpsustus 263703002 Changed status (qualifier value) -->
+											<code code="15220000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Laboratoorne uuring">
+												<qualifier>
+													<value code="263703002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Muudetud staatus"/>
+												</qualifier>
+											</code>
+											<!--staatuse muutmise märkus [1]-->
+											<text>Põhjus, miks MCH tulemus tühistati</text>
+										</act>
+									</entryRelationship>
+								</procedure>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu] : Mall: Analüüsi 1+ tase/Analüüsi parameeter  "MCHC", TÜHISTATUD Versioon 8: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- analüüsi kood ja nimetus [1] - LOINC-->
+									<code code="786-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="MCHC"/>
+									<!--analüüsi alternatiivkood [0..mitu]-->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<statusCode code="nullified"/>
+									<!--vastuse aeg [0..1]-->
+									<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+									<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+									<!--analüüsi 2+ tase [0..mitu] : Mall: Analüüsi 1+ tase-->
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+									<entryRelationship typeCode="RSON">
+										<act classCode="ACT" moodCode="EVN">
+											<!--staatuse muutmise mõiste (tehniline) [1]: SNOMED CT: 15220000 Laboratory test (procedure), täpsustus 263703002 Changed status (qualifier value) -->
+											<code code="15220000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Laboratoorne uuring">
+												<qualifier>
+													<value code="263703002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Muudetud staatus"/>
+												</qualifier>
+											</code>
+											<!--staatuse muutmise märkus [1]-->
+											<text>Põhjus, miks MCHC tulemus tühistati</text>
+										</act>
+									</entryRelationship>
+								</procedure>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu] : Mall: Analüüsi 1+ tase/Analüüsi parameeter  "Plt" Versioon 8: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- analüüsi kood ja nimetus [1] - LOINC-->
+									<code code="777-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Plt"/>
+									<!--analüüsi alternatiivkood [0..mitu]-->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<statusCode code="completed"/>
+									<!--vastuse aeg [0..1]-->
+									<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+									<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+											<id root="TulemuseIdOid" extension="TulemuseId"/>
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+											<text>Analüüsi tulemuse märkus</text>-->
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="PQ" value="289" unit="10*9/L"/>
+											<!--tulemuse tõlgendus [0..1]-->
+											<interpretationCode>
+												<originalText>Aneemia</originalText>
+											</interpretationCode>
+											<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus/Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+											<referenceRange typeCode="REFV">
+												<observationRange>
+													<!--referentsväärtuse tõlgendus [0..1] : Versioon 8 lisatud-->
+													<text>referentsväärtuse tõlgendus</text>
+													<!--referentsväärtus [1]-->
+													<value xsi:type="IVL_PQ" unit="10*9/L">
+														<low value="150" inclusive="true"/>
+														<high value="400" inclusive="true"/>
+													</value>
+													<!--N - Normal-->
+													<interpretationCode code="N"/>
+												</observationRange>
+											</referenceRange>
+										</observation>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu] : Mall: Analüüsi 1+ tase-->
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+								</procedure>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu] : Mall: Analüüsi 1+ tase/Analüüsi parameeter  "Pct", TÜHISTATUD Versioon 8: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- analüüsi kood ja nimetus [1] - LOINC-->
+									<code code="51637-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Pct"/>
+									<!--analüüsi alternatiivkood [0..mitu]-->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<statusCode code="nullified"/>
+									<!--vastuse aeg [0..1]-->
+									<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+									<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+									<!--analüüsi 2+ tase [0..mitu] : Mall: Analüüsi 1+ tase-->
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+									<entryRelationship typeCode="RSON">
+										<act classCode="ACT" moodCode="EVN">
+											<!--staatuse muutmise mõiste (tehniline) [1]: SNOMED CT: 15220000 Laboratory test (procedure), täpsustus 263703002 Changed status (qualifier value) -->
+											<code code="15220000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Laboratoorne uuring">
+												<qualifier>
+													<value code="263703002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Muudetud staatus"/>
+												</qualifier>
+											</code>
+											<!--staatuse muutmise märkus [1]-->
+											<text>Põhjus, miks Pct tulemus tühistati</text>
+										</act>
+									</entryRelationship>
+								</procedure>
+							</entryRelationship>
+							<!--staatuse märkus [0.1]: Mall: Staatuse märkus.Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified". Versioon 8 lisatud-->
+						</procedure>
+					</entry>
+					<!-- Mall: Analüüs [1..mitu] "Kaalium", katkestatud-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood ja nimetus [1] - LOINC-->
+							<code code="2823-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Kaalium">
+								<!--analüüsi alternatiivkood ja nimetus [0..*] - Haigekassa hinnakirjakood. Versioon 6:  muudetud kordsus-->
+								<translation code="66107" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Naatrium, kaalium, kaltsium"/>
+							</code>
+							<!-- analüüsi märkus [0..1] Versioon 9 -->
+							<text>Märkus analüüsi kohta</text>
+							<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+							<statusCode code="aborted"/>
+							<!--vastuse aeg [0..1] Versioon 8: muudetud kordsus. Vastuse aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+							<!--proovinõu [1]: Mall: Proovinõu. Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<!--proovinõu identifikaator [1]-->
+								<ext:id extension="130315000001-5" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<!--proovimaterjali tüüp [1]-->
+									<ext:code code="S" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Seerum"/>
+									<!--proovimaterjali märkus [0..1] : proovinõuga seotud lisainfo:nt proovinõus on dreenivedelik, opi käigus  enne või pärast haava puhastamist võetud proov ( või mitmes proov)-->
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<!--proovimaterjali adekvaatsus [0..1]: Mall: Proovimaterjali adekvaatsus-->
+								<ext:subjectOf1>
+									<ext:specimenObservationEvent>
+										<!--sündmuse liik (tehniline) [1] - SPECVALUE - Proovimaterjali nõuetele vastavuse hindamine-->
+										<ext:code code="SPECVALUE" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.4" codeSystemName="Sündmuse liik" displayName="Proovimaterjali nõuetele vastavuse hindamine"/>
+										<!--proovimaterjali adekvaatsus [1]-->
+										<ext:value xsi:type="ext:CD" code="B2.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.271.3" codeSystemName="Proovimaterjali adekvaatsus" displayName="proovimaterjal hemolüütiline"/>
+									</ext:specimenObservationEvent>
+								</ext:subjectOf1>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="201804021200"/>
+										<!--uuringu paige [0..1]
+										<ext:targetSiteCode code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.3" codeSystemName="Proovimaterjali uuringu paige" displayName="uuringu paikme nimetus"/>-->
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--hindaja: Mall: Toimingu teostaja [0..1]. Versioon 6: muudetud mitte-kohustuslikuks-->
+							<performer>
+								<!--toimingu aeg [0..1] - hindamise aeg = vastuse aeg. Versioon 8 muudatus: hindamise aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+								<!--toimingu teostaja roll [1]-->
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<!--toimingu teostaja kood [1]-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<!--Mall: Eriala [0..1]-->
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E620" assigningAuthorityName="laborimeditsiin – kliiniline mikrobioloogia"/>
+									</ext:asLicencedEntity>
+									<!--toimingu teostaja nimi [1]-->
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<!--toimingu teostaja asutuse kood [1]. OID "1.3.6.1.4.1.28284.4 - asutus on registreeritud Terviseametis. OID-ga "1.3.6.1.4.1.28284.6.2.4.1" - asutus, mis ei ole Terviseametis registreeritud -->
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<!--toimingu teostaja asutuse nimetus [1]-->
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!--analüüsi vastus [0..1]-->
+							<!--analüüsi 2 tase [0..mitu]: Mall: Analüüsi 1+ tase/Analüüsi parameeter  -->
+							<!--staatuse märkus [0..1] Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified". Versioon 8 lisatud-->
+							<entryRelationship typeCode="RSON">
+								<act classCode="ACT" moodCode="EVN">
+									<!--staatuse muutmise mõiste (tehniline) [1]: SNOMED CT: 15220000 Laboratory test (procedure), täpsustus 263703002 Changed status (qualifier value) -->
+									<code code="15220000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Laboratoorne uuring">
+										<qualifier>
+											<value code="263703002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Muudetud staatus"/>
+										</qualifier>
+									</code>
+									<!--staatuse muutmise märkus [1]-->
+									<text>Põhjus, miks analüüs katkestati</text>
+								</act>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<!-- Mall: Analüüs [1..mitu] "Glükoos paastuseerumis/-plasmas"-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood LOINC [1]-->
+							<code code="14771-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Glükoos paastuseerumis/-plasmas">
+								<!--analüüsi alternatiivkood ja nimetus [0..*] - Haigekassa hinnakirjakood. Versioon 6 : muudetud kordsus-->
+								<translation code="66101" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Glükoos"/>
+							</code>
+							<!-- analüüsi märkus [0..1] Versioon 9 -->
+							<text>Märkus analüüsi kohta</text>
+							<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+							<statusCode code="completed"/>
+							<!--vastuse aeg [0..1] Versioon 8: muudetud kordsus. Vastuse aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+							<effectiveTime value="201804030835"/>
+							<!--proovinõu [1]: Mall: Proovinõu. Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<!--proovinõu identifikaator [1]-->
+								<ext:id extension="130315000001-6" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<!--proovimaterjali tüüp [1]-->
+									<ext:code code="S" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Seerum"/>
+									<!--proovimaterjali märkus [0..1] :  proovinõuga seotud lisainfo:nt proovinõus on dreenivedelik, opi käigus  enne või pärast haava puhastamist võetud proov ( või mitmes proov)-->
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<!--proovimaterjali adekvaatsus [0..1]: Mall: Proovimaterjali adekvaatsus-->
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="201804021200"/>
+										<!--uuringu paige [0..1]
+										<ext:targetSiteCode code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.1" codeSystemName="Proovimaterjali uuringu paige" displayName="uuringu paikme nimetus"/>-->
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--hindaja [0..1]: Mall: Toimingu teostaja. Versioon 6: muudetud mitte-kohustuslikuks-->
+							<performer>
+								<!--toimingu aeg [0..1] - hindamise aeg = vastuse aeg. Versioon 8 muudatus: hindamise aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+								<time value="201804030835"/>
+								<!--toimingu teostaja roll [1]-->
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<!--toimingu teostaja kood [1]-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<!--eriala [0..1]: Mall: Eriala-->
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E620" assigningAuthorityName="laborimeditsiin – kliiniline mikrobioloogia"/>
+									</ext:asLicencedEntity>
+									<!--toimingu teostaja nimi [1]-->
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<!--toimingu teostaja asutuse kood [1]. OID "1.3.6.1.4.1.28284.4 - asutus on registreeritud Terviseametis. OID-ga "1.3.6.1.4.1.28284.6.2.4.1" - asutus, mis ei ole Terviseametis registreeritud -->
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<!--toimingu teostaja asutuse nimetus [1]-->
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik. Versioon 8: lisatud analüüsile seos analüüsi vastusega-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+									<id root="TulemuseIdOid" extension="TulemuseId"/>
+									<!--observation liik (tehniline) [1]-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<!--tulemuse märkus [0..1]: Versioon 8 lisatud-->
+									<text>Analüüsi tulemuse märkus</text>
+									<!--tulemus [1]-->
+									<value xsi:type="PQ" value="7.68" unit="mmol/L"/>
+									<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+									<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<!--otsustuspiiri kirjeldus [1]-->
+											<text>diabeedile diagnostiline</text>
+											<!--otsustuspiir [1]-->
+											<value xsi:type="IVL_PQ" unit="mmol/L">
+												<low value="7.0" inclusive="true"/>
+											</value>
+											<!--otsustuspiiri interp. kood [1], alati code="A" - Abnormal [1]-->
+											<interpretationCode code="A"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu]: Mall: Analüüsi 1+ tase/Analüüsi parameeter-->
+							<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified". Versioon 8 lisatud-->
+						</procedure>
+					</entry>
+					<!-- Mall: Analüüs [1..mitu] "Naatrium"-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood LOINC [1]-->
+							<code code="2951-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Naatrium">
+								<!--analüüsi alternatiivkood ja nimetus [0..*] - Haigekassa hinnakirjakood. Versioon 6 : muudetud kordsus-->
+								<translation code="66107" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Naatrium, kaalium, kaltsium"/>
+							</code>
+							<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+							<statusCode code="completed"/>
+							<!--vastuse aeg [0..1] Versioon 8: muudetud kordsus. Vastuse aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+							<effectiveTime value="201804021530"/>
+							<!--proovinõu [1]: Mall: Proovinõu. Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<!--proovinõu identifikaator [1]-->
+								<ext:id extension="130315000001-3" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<!--proovimaterjali tüüp [1]-->
+									<ext:code code="vB" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.5" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Venoosne veri"/>
+									<!--proovimaterjali märkus [0..1] : proovinõuga seotud lisainfo:nt proovinõus on dreenivedelik, opi käigus enne või pärast haava puhastamist võetud proov (või mitmes proov)
+									<ext:desc>märkused</ext:desc>-->
+								</ext:specimenNatural>
+								<!--proovimaterjali adekvaatsus [0..1]: Mall: Proovimaterjali adekvaatsus-->
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="201804021035"/>
+										<!--uuringu paige [0..1]
+										<ext:targetSiteCode code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.1" codeSystemName="Proovimaterjali uuringu paige" displayName="uuringu paikme nimetus"/>-->
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--hindaja [0..1]: Mall: Toimingu teostaja. Versioon 6: muudetud mitte-kohustuslikuks-->
+							<performer>
+								<!--toimingu aeg [0..1] - hindamise aeg = vastuse aeg. Versioon 8 muudatus: hindamise aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+								<time value="201804021530"/>
+								<!--toimingu teostaja roll [1]-->
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<!--toimingu teostaja kood [1]-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<!--eriala [0..1]: Mall: Eriala-->
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E620" assigningAuthorityName="laborimeditsiin – kliiniline mikrobioloogia"/>
+									</ext:asLicencedEntity>
+									<!--toimingu teostaja nimi [1]-->
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<!--toimingu teostaja asutuse kood [1]. OID "1.3.6.1.4.1.28284.4 - asutus on registreeritud Terviseametis. OID-ga "1.3.6.1.4.1.28284.6.2.4.1" - asutus, mis ei ole Terviseametis registreeritud -->
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<!--toimingu teostaja asutuse nimetus [1]-->
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik. Versioon 8: lisatud analüüsile seos analüüsi vastusega-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+									<id root="TulemuseIdOid" extension="TulemuseId"/>
+									<!--observation liik (tehniline) [1]-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+									<text>Analüüsi tulemuse märkus</text>-->
+									<!--tulemus [1]-->
+									<value xsi:type="PQ" value="147" unit="mmol/L"/>
+									<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+									<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<!--referentsväärtuse tõlgendus [0..1] : Versioon 8 lisatud
+											<text>referentsväärtuse tõlgendus</text>-->
+											<!--referentsväärtus [1]-->
+											<value xsi:type="IVL_PQ" unit="mmol/L">
+												<low value="136" inclusive="true"/>
+												<high value="145" inclusive="true"/>
+											</value>
+											<!--N - Normal-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu]: Mall: Analüüsi 1+ tase/Analüüsi parameeter-->
+							<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified". Versioon 8 lisatud-->
+						</procedure>
+					</entry>
+					<!-- Mall: Analüüs [1..mitu] "Aeroobne külv"-->
+										<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood ja nimetus [1] - LOINC-->
+							<code code="634-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Aeroobne külv">
+								<!--analüüsi alternatiivkood ja nimetus [0..*] - Haigekassa hinnakirjakood. Versioon 6: muudetud kordsus-->
+								<translation code="66510" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Bioloogilise materjali aeroobne külv põhisöötme(te)le"/>
+							</code>
+							<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+							<statusCode code="completed"/>
+							<!--vastuse aeg [0..1] Versioon 8: muudetud kordsus. Vastuse aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+							<effectiveTime value="201804031030"/>
+							<!--proovinõu [1]: Mall: Proovinõu. Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<!--proovinõu identifikaator [1]-->
+								<ext:id extension="130315000001-1" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<!--proovimaterjali tüüp [1]-->
+									<ext:code code="Sp" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Röga"/>
+									<!--proovimaterjali märkus [0..1] : proovinõuga seotud lisainfo:nt proovinõus on dreenivedelik, opi käigus  enne või pärast haava puhastamist võetud proov ( või mitmes proov)-->
+									<ext:desc>Proovimaterjal oli hägune</ext:desc>
+								</ext:specimenNatural>
+								<!--proovimaterjali adekvaatsus [0..1]: Mall: Proovimaterjali adekvaatsus-->
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg [1]-->
+										<ext:effectiveTime value="201804020900"/>
+										<!--uuringu paige [0..1]
+										<ext:targetSiteCode code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.1" codeSystemName="Proovimaterjali uuringu paige" displayName="uuringu paikme nimetus"/>-->
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--hindaja [0..1]: Mall: Toimingu teostaja. Versioon 6: muudetud mitte-kohustuslikuks-->
+							<performer>
+								<!--toimingu aeg [0..1] - hindamise aeg = vastuse aeg. Versioon 8 muudatus: hindamise aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+								<time value="201804031030"/>
+								<!--toimingu teostaja roll [1]-->
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<!--toimingu teostaja kood [1]-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<!--Mall: Eriala [0..1]-->
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E620" assigningAuthorityName="laborimeditsiin – kliiniline mikrobioloogia"/>
+									</ext:asLicencedEntity>
+									<!--toimingu teostaja nimi [1]-->
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<!--toimingu teostaja asutuse kood [1]. OID "1.3.6.1.4.1.28284.4 - asutus on registreeritud Terviseametis. OID-ga "1.3.6.1.4.1.28284.6.2.4.1" - asutus, mis ei ole Terviseametis registreeritud -->
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<!--toimingu teostaja asutuse nimetus [1]-->
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik. Versioon 8: lisatud analüüsile seos analüüsi vastusega-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+									<id root="TulemuseIdOid" extension="TulemuseId"/>
+									<!--observation liik (tehniline) [1]-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+									<text>Analüüsi tulemuse märkus</text>-->
+									<!--analüüsi tulemus [1]-->
+									<value xsi:type="CD" code="P" codeSystem="1.3.6.1.4.1.28284.6.2.1.266.3" codeSystemName="Kvalitatiivse uuringu vastus" displayName="positiivne"/>
+									<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+									<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<!--referentsväärtuse tõlgendus [0..1]. Versioon 8 lisatud
+											<text>diabeedile diagnostiline</text>-->
+											<!--referentsväärtus [1]. Versioon 8 muudatus: lubatud on ka kodeeritud referentsväärtus-->
+											<value xsi:type="CD" code="N" codeSystem="1.3.6.1.4.1.28284.6.2.1.266.3" codeSystemName="Kvalitatiivse uuringu vastus" displayName="negatiivne"/>
+											<!--referentsväärtuse interp. kood [1], alati code="N" - Normal [1]-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu]: Mall: Analüüsi 1+ tase  "Mikroobide samastamine", Versioon 8: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!--analüüsi kood ja nimetus [1]-->
+									<code code="45335-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Mikroobide samastamine"/>
+									<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<statusCode code="completed"/>
+									<!--vastuse aeg [0..1]-->
+									<!--proovinõu [0..1]: Mall: Proovinõu-->
+									<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+									<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+											<id root="TulemuseIdOid" extension="TulemuseId"/>
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--tulemuse märkus [0..1]: Versioon 8 lisatud-->
+											<text>Analüüsi tulemuse märkus</text>
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="CD" code="112283007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Escherichia coli">
+												<translation xsi:type="CD" code="112283007" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.4" codeSystemName="Mikrobioloogilise uuringu vastus" displayName="Escherichia coli"/>
+											</value>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+											<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+										</observation>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Mikroobide hulk külvis"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="565-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Mikroobide hulk külvis"/>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud-->
+													<text>Analüüsi tulemuse märkus</text>
+													<!--analüüsi tulemus [1]-->
+                                                    <value xsi:type="CD" code="003" codeSystem="1.3.6.1.4.1.28284.6.2.1.355.1" codeSystemName="Mikroobi kogus" displayName="3+"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+															<originalText>tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Amoksitsilliin+klavulaanhape"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="18862-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Amoksitsilliin+klavulaanhape"/>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+													<text>Analüüsi tulemuse märkus</text>-->
+													<!--analüüsi tulemus [1]-->
+                                                    <value xsi:type="CD" code="R" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.2" codeSystemName="Antibiootikumtundlikkuse uuringu vastus" displayName="R"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+														<originalText>tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Ampitsilliin"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="18864-9" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Ampitsilliin"/>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!--vastuse staatus [1]:
+													"completed" - kinnitatud/valideeritud analüüs
+													Versioon 8: lisatud :
+													"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+													"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+													Versioon 8 muudetud:
+													 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+													-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud-->
+													<text>Ampcilliin R tüvi on ka piperatsilliin-tasobaktaami ja karbapeneemide suhtes resistentne</text>
+													<!--analüüsi tulemus [1]-->
+													<value xsi:type="CD" code="R" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.2" codeSystemName="Antibiootikumtundlikkuse uuringu vastus" displayName="R"/>
+													<!--tulemuse tõlgendus [0..1]-->
+													<interpretationCode>
+														<originalText>Analüüsi tulemuse tõlgendus</originalText>
+													</interpretationCode>
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Ertapeneem"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="35802-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Ertapeneem"/>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!--vastuse staatus [1]:
+													"completed" - kinnitatud/valideeritud analüüs
+													Versioon 8: lisatud :
+													"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+													"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+													Versioon 8 muudetud:
+													 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+													-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+													<text>Analüüsi tulemuse märkus</text>-->
+													<!--analüüsi tulemus [1]-->
+													<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.2" codeSystemName="Antibiootikumtundlikkuse uuringu vastus" displayName="T"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+														<originalText>tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+                                    <!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Ertapeneem Grad"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="35800-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Ertapeneem Grad"/>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!--vastuse staatus [1]:
+													"completed" - kinnitatud/valideeritud analüüs
+													Versioon 8: lisatud :
+													"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+													"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+													Versioon 8 muudetud:
+													 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+													-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+													<text>Analüüsi tulemuse märkus</text>-->
+													<!--analüüsi tulemus [1]-->
+													<value xsi:type="PQ" value="0.016" unit="mg/L"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+														<originalText>tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Tsefotaksiim"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="18886-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Tsefotaksiim"/>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!--vastuse staatus [1]:
+													"completed" - kinnitatud/valideeritud analüüs
+													Versioon 8: lisatud :
+													"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+													"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+													Versioon 8 muudetud:
+													 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+													-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+													<text>Analüüsi tulemuse märkus</text>-->
+													<!--analüüsi tulemus [1]-->
+													<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.2" codeSystemName="Antibiootikumtundlikkuse uuringu vastus" displayName="T"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+														<originalText>tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+								</procedure>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu]: Mall: Analüüsi 1+ tase "Mikroobide samastamine", Versioon 8: lisatud-->
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!--analüüsi kood ja nimetus [1]-->
+									<code code="45335-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Mikroobide samastamine"/>
+									<!-- analüüsi märkus [0..1] Versioon 9-->
+									<text>Märkus analüüsi kohta</text>
+									<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+									<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+									<statusCode code="completed"/>
+									<!--vastuse aeg [0..1]-->
+									<!--proovinõu [0..1]: Mall: Proovinõu-->
+									<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+									<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+											<id root="TulemuseIdOid" extension="TulemuseId"/>
+											<!--observation liik (tehniline) [1]-->
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+											<text>Analüüsi tulemuse märkus</text>-->
+											<!--analüüsi tulemus [1]-->
+											<value xsi:type="CD" code="3092008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Staphylococcus aureus">
+												<translation xsi:type="CD" code="3092008" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.4" codeSystemName="Mikrobioloogilise uuringu vastus" displayName="Staphylococcus aureus"/>
+											</value>
+											<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+											<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+										</observation>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Mikroobide hulk külvis"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="565-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Mikroobide hulk külvis"/>
+											<!-- analüüsi märkus [0..1] Versioon 9-->
+											<text>Märkus analüüsi kohta</text>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+													<text>Analüüsi tulemuse märkus</text>-->
+													<!--analüüsi tulemus [1]-->
+													<value xsi:type="CD" code="003" codeSystem="1.3.6.1.4.1.28284.6.2.1.355.1" codeSystemName="Mikroobi kogus" displayName="3+"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+															<originalText>tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Erütromütsiin"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="18919-1" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Erütromütsiin"/>
+											<!-- analüüsi märkus [0..1] Versioon 9-->
+											<text>Märkus analüüsi kohta</text>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+													<text>Analüüsi tulemuse märkus</text>-->
+													<!--analüüsi tulemus [1]-->
+													<value xsi:type="CD" code="R" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.2" codeSystemName="Antibiootikumtundlikkuse uuringu vastus" displayName="R"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+														<originalText>tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Fosfomütsiin"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="25596-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Fosfomütsiin"/>
+											<!-- analüüsi märkus [0..1] Versioon 9-->
+											<text>Märkus analüüsi kohta</text>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!--vastuse staatus [1]:
+													"completed" - kinnitatud/valideeritud analüüs
+													Versioon 8: lisatud :
+													"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+													"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+													Versioon 8 muudetud:
+													 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+													-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+													<text>Analüüsi tulemuse märkus</text>-->
+													<!--analüüsi tulemus [1]-->
+													<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.2" codeSystemName="Antibiootikumtundlikkuse uuringu vastus" displayName="T"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+														<originalText>Tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+                                    <!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Fosfomütsiin Grad"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="35809-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Fosfomütsiin Grad"/>
+											<!-- analüüsi märkus [0..1] Versioon 9-->
+											<text>Märkus analüüsi kohta</text>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!--vastuse staatus [1]:
+													"completed" - kinnitatud/valideeritud analüüs
+													Versioon 8: lisatud :
+													"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+													"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+													Versioon 8 muudetud:
+													 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+													-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+													<text>Analüüsi tulemuse märkus</text>-->
+													<!--analüüsi tulemus [1]-->
+													<value xsi:type="PQ" value="2" unit="mg/L"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+														<originalText>Tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+									<!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Klaritromütsiin"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="18886-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Klaritromütsiin"/>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!-- analüüsi märkus [0..1] -->
+											<text>Märkus analüüsi kohta</text>
+											<!--vastuse staatus [1]:
+													"completed" - kinnitatud/valideeritud analüüs
+													Versioon 8: lisatud :
+													"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+													"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+													Versioon 8 muudetud:
+													 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+													-->
+											
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+													<text>Analüüsi tulemuse märkus</text>-->
+													<!--analüüsi tulemus [1]-->
+													<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.2" codeSystemName="Antibiootikumtundlikkuse uuringu vastus" displayName="T"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+														<originalText>tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+                                    <!--analüüsi 2+ tase [0..mitu]: Rekursiivne mall (sügavus 1) : Analüüsi 1+ tase "Oksatsilliin"-->
+									<entryRelationship typeCode="COMP">
+										<procedure classCode="PROC" moodCode="EVN">
+											<!--analüüsi kood ja nimetus [1]-->
+											<code code="18961-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Oksatsilliin"/>
+											<!--analüüsi alternatiivkood ja nimetus [0..*] -->
+											<!-- analüüsi märkus [0..1] -->
+											<text>Märkus analüüsi kohta</text>
+											<!--vastuse staatus [1]:
+													"completed" - kinnitatud/valideeritud analüüs
+													Versioon 8: lisatud :
+													"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+													"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+													Versioon 8 muudetud:
+													 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+													-->
+											<statusCode code="completed"/>
+											<!--vastuse aeg [0..1]-->
+											<!--proovinõu [0..1]: Mall: Proovinõu-->
+											<!--hindaja [0..1]: Mall: Toimingu teostaja-->
+											<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik-->
+											<entryRelationship typeCode="REFR">
+												<observation classCode="OBS" moodCode="EVN">
+													<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+													<id root="TulemuseIdOid" extension="TulemuseId"/>
+													<!--observation liik (tehniline) [1]-->
+													<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+													<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+													<text>Analüüsi tulemuse märkus</text>-->
+													<!--analüüsi tulemus [1]-->
+													<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.2" codeSystemName="Antibiootikumtundlikkuse uuringu vastus" displayName="T"/>
+													<!--tulemuse tõlgendus [0..1]
+													<interpretationCode>
+														<originalText>tulemuse tõlgendus</originalText>
+													</interpretationCode>-->
+													<!--referentsväärtus või otsustuspiir [0..1]: Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir-->
+												</observation>
+											</entryRelationship>
+											<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+										</procedure>
+									</entryRelationship>
+									<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified"-->
+								</procedure>
+							</entryRelationship>
+							<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified". Versioon 8 lisatud-->
+						</procedure>
+					</entry>
+					<!-- Mall: Analüüs [1..mitu] "Luuüdi aspiraadi tsütoloogiline uuring"-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood LOINC [1]-->
+							<code code="57764-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Luuüdi aspiraadi tsütoloogiline uuring"/>
+							<!-- analüüsi märkus [0..1] -->
+							<text>Märkus analüüsi kohta</text>
+							<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+							<statusCode code="completed"/>
+							<!--vastuse aeg [0..1], Versioon 8: muudetud kordsus. Vastuse aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+							<effectiveTime value="201804021530"/>
+							<!--proovinõu [1]: Mall: Proovinõu. Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<!--proovinõu identifikaator [1]-->
+								<ext:id extension="130315000001-9" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<!--proovimaterjali tüüp [1]-->
+									<ext:code code="Bm" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.5" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Luuüdi"/>
+									<!--proovimaterjali märkus [0..1] : proovinõuga seotud lisainfo:nt proovinõus on dreenivedelik, opi käigus enne või pärast haava puhastamist võetud proov (või mitmes proov)
+									<ext:desc>märkused</ext:desc>-->
+								</ext:specimenNatural>
+								<!--proovimaterjali adekvaatsus [0..1]: Mall: Proovimaterjali adekvaatsus-->
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="201804021035"/>
+										<!--uuringu paige [0..1]
+										<ext:targetSiteCode code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.1" codeSystemName="Proovimaterjali uuringu paige" displayName="uuringu paikme nimetus"/>-->
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--hindaja [0..1]: Mall: Toimingu teostaja. Versioon 6: muudetud mitte-kohustuslikuks-->
+							<performer>
+								<!--toimingu aeg [0..1] - hindamise aeg = vastuse aeg. Versioon 8 muudatus: hindamise aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+								<time value="201804021530"/>
+								<!--toimingu teostaja roll [1]-->
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<!--toimingu teostaja kood [1]-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<!--eriala [0..1]: Mall: Eriala-->
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E620" assigningAuthorityName="laborimeditsiin – kliiniline mikrobioloogia"/>
+									</ext:asLicencedEntity>
+									<!--toimingu teostaja nimi [1]-->
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<!--toimingu teostaja asutuse kood [1]. OID "1.3.6.1.4.1.28284.4 - asutus on registreeritud Terviseametis. OID-ga "1.3.6.1.4.1.28284.6.2.4.1" - asutus, mis ei ole Terviseametis registreeritud -->
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<!--toimingu teostaja asutuse nimetus [1]-->
+										<name>Ida-Tallinna Keskhaigla kesklabor</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik. Versioon 8: lisatud analüüsile seos analüüsi vastusega-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+									<id root="TulemuseIdOid" extension="TulemuseId"/>
+									<!--observation liik (tehniline) [1]-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+									<text>Analüüsi tulemuse märkus</text>-->
+									<!--tulemus [1]-->
+									<value xsi:type="ED">MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid luuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane. Müelomatoosne prevaskulaarne ja interstitsiaalne infiltratsioon
+									ca 40-50% ulatuses, morfol. monomortne, väikeserakuline. Granulopoeesi koosseis ja küpsemin normis, morfol. normilähedane, kerge eosinofiilide leid; perif. veres WBC 6,1 x 109/L, leukogramm patoloogiata. Erütropoeesi koosseis paiguti noorenenud, mofol. normilähedane
+									perif. veres RBC, Hb ja Hct referentsväärtuste piires, erütrotsüütide tugev aglomergatsioon. Rauavärvingul depoorauda piisavalt, raua väärkasutuse tunnused puuduvad. Megakarüotsüütide hulk ja mofrol. normilähedane; perif. veres Plt hulk normis. Lümfotsüütide hulk
+									ca 5%; perif. veres lümfotsüütide hulk 2,0x109/L - 33%. LÕPPOTSUS: Müeloom, maliigsusaste madal, väikerakuline subtüüp, infiltratsioon mõõdukas.</value>
+									<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+								</observation>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu]: Mall: Analüüsi 1+ tase/Analüüsi parameeter-->
+							<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified". Versioon 8 lisatud-->
+						</procedure>
+					</entry>
+					<!-- Mall: Analüüs [1..mitu] "Antigeeni kiirtest" Versioon 9.1 lisatud-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- analüüsi kood LOINC [1]-->
+							<code code="94558-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="SARS koroonaviirus 2 Ag (ribaanalüüs)">
+								<!--analüüsi alternatiivkood ja nimetus [0..*] - Analüüsiseadme identifikaator JRC järgi. Versioon 9.1 : lisatud, kasutatakse vaid antigeeni kiirtesti korral, displayName ei ole kohustuslik -->
+								<translation code="345" codeSystem="1.3.6.1.4.1.28284.6.2.1.365.1" codeSystemName="Analüüsiseadme identifikaator JRC järgi" displayName="SD BIOSENSOR Inc, STANDARD Q COVID-19 Ag Test"/>
+							</code>
+							<!-- analüüsi märkus [0..1] Versioon 9 -->
+							<text>Märkus analüüsi kohta</text>
+							<!--vastuse staatus [1]:
+							"completed" - kinnitatud/valideeritud analüüs
+							Versioon 8: lisatud :
+							"active" - tellitud analüüs, mille tulemus ei ole veel selgunud
+							"aborted" - tellitud analüüsi katkestamine enne selle kinnitamist/ valideerimist. tuleb kasutada ka mitte-adekvaatse proovimaterjali korral.
+							Versioon 8 muudetud:
+							 "nullified" - muutub staatuse eesmärk - tähistab kinnitatud/valideeritud analüüsi tühistamist (Varasemates versioonides tähistas tagasi lükatud analüüsi)
+-->
+							<statusCode code="completed"/>
+							<!--vastuse aeg [0..1] Versioon 8: muudetud kordsus. Vastuse aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+							<effectiveTime value="202108011235"/>
+							<!--proovinõu [1]: Mall: Proovinõu. Ei ole kohustuslik, kui tegu on formaalarvutusliku uuringuga-->
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<!--proovinõu identifikaator [1]. Versioon 9.1 ei ole kohustuslik kui on tegemist kiirtestiga (ribaanalüüs)-->
+								<!--<ext:id extension="130315000001-3" root="ProovinouIdOID"/>-->
+								<ext:specimenNatural>
+									<!--proovimaterjali tüüp [1]-->
+									<ext:code code="258500001" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.10" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Ninaneelukaabe"/>
+									<!--proovimaterjali märkus [0..1] : proovinõuga seotud lisainfo:nt proovinõus on dreenivedelik, opi käigus enne või pärast haava puhastamist võetud proov (või mitmes proov)
+									<ext:desc>märkused</ext:desc>-->
+								</ext:specimenNatural>
+								<!--proovimaterjali adekvaatsus [0..1]: Mall: Proovimaterjali adekvaatsus-->
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<!--proovi võtmise aeg  [1]-->
+										<ext:effectiveTime value="202108011215"/>
+										<!--uuringu paige [0..1]
+										<ext:targetSiteCode code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.1" codeSystemName="Proovimaterjali uuringu paige" displayName="uuringu paikme nimetus"/>-->
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<!--hindaja [0..1]: Mall: Toimingu teostaja. Versioon 6: muudetud mitte-kohustuslikuks-->
+							<performer>
+								<!--toimingu aeg [0..1] - hindamise aeg = vastuse aeg. Versioon 8 muudatus: hindamise aeg on kohustuslik kinnitatud ehk "completed" staatuses analüüsil-->
+								<time value="201804021530"/>
+								<!--toimingu teostaja roll [1]-->
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<!--toimingu teostaja kood [1]-->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<!--eriala [0..1]: Mall: Eriala-->
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E620" assigningAuthorityName="laborimeditsiin – kliiniline mikrobioloogia"/>
+									</ext:asLicencedEntity>
+									<!--toimingu teostaja nimi [1]-->
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<!--toimingu teostaja asutuse kood [1]. OID "1.3.6.1.4.1.28284.4 - asutus on registreeritud Terviseametis. OID-ga "1.3.6.1.4.1.28284.6.2.4.1" - asutus, mis ei ole Terviseametis registreeritud -->
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<!--toimingu teostaja asutuse nimetus [1]-->
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<!--analüüsi vastus [0..1]: Mall: Analüüsi vastus, "completed" staatusega kohustuslik. Versioon 8: lisatud analüüsile seos analüüsi vastusega-->
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--tulemuse identifikaator [0..1]: Versioon 8 lisatud-->
+									<id root="TulemuseIdOid" extension="TulemuseId"/>
+									<!--observation liik (tehniline) [1]-->
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<!--tulemuse märkus [0..1]: Versioon 8 lisatud
+									<text>Analüüsi tulemuse märkus</text>-->
+									<!--analüüsi tulemus [1]-->
+									<!--<value xsi:type="CD" code="P" codeSystem="1.3.6.1.4.1.28284.6.2.1.266.4" codeSystemName="Kvalitatiivse uuringu vastus" displayName="Positiivne"/> Enne versioon 5. kasutusel olnud klassifikaatori kodeering-->
+									<value xsi:type="CD" code="10828004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Positiivne">
+										<translation xsi:type="CD" code="10828004" codeSystem="1.3.6.1.4.1.28284.6.2.1.266.5" codeSystemName="Kvalitatiivse uuringu vastus" displayName="Positiivne"/>
+									</value>
+									<!--tulemuse tõlgendus [0..1]
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>-->
+									<!--referentsväärtus või otsustuspiir [0..1] Mall: Analüüsi referentsväärtus / Analüüsi otsustuspiir. Versioon 8 lisatud analüüsi vastuse alla-->
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<!--referentsväärtuse tõlgendus [0..1] : Versioon 8 lisatud
+											<text>referentsväärtuse tõlgendus</text>-->
+											<!--referentsväärtus [1]. Versioon 8 muudatus: lubatud on ka kodeeritud referentsväärtus-->
+											<value xsi:type="CD" code="260385009" codeSystem="1.3.6.1.4.1.28284.6.2.1.266.6" codeSystemName="Kvalitatiivse uuringu vastus" displayName="Negatiivne"/>
+											<!--referentsväärtuse interp. kood [1], alati code="N" - Normal [1]-->
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<!--analüüsi 2 tase [0..mitu]: Mall: Analüüsi 1+ tase/Analüüsi parameeter-->
+							<!--staatuse märkus [0..1]: Mall: Staatuse märkus. Kasutatakse ainult analüüsi staatustega "active", "aborted", "nullified". Versioon 8 lisatud-->
+						</procedure>
+					</entry>
+				</section>
+			</component>
+</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>
