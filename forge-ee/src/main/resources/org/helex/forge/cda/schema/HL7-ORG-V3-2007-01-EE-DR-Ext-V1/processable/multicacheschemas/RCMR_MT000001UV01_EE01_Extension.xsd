@@ -1,0 +1,900 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns="urn:hl7-EE-DL-Ext:v1" xmlns:hl7="urn:hl7-org:v3" targetNamespace="urn:hl7-EE-DL-Ext:v1" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<!-- kasutatakse standardseid HL7 andmetüüpe ja kodeerimissüsteeme -->
+	<xs:import namespace="urn:hl7-org:v3" schemaLocation="RCMR_MT000001UV01_EE01.xsd"/>
+	<xs:import schemaLocation="../../../HL7-ORG-V3-2007-01/processable/coreschemas/datatypes.xsd"/>
+	<xs:include schemaLocation="../../../HL7-ORG-V3-2007-01/processable/coreschemas/voc.xsd"/>
+	<!--<xs:include schemaLocation="../../../HL7-ORG-V3-2007-01/processable/coreschemas/NarrativeBlock.xsd"/>-->
+	<!--xs:import namespace="urn:hl7-org:v3" schemaLocation="../../../HL7-ORG-V3-2005-NORMATIVE/infrastructure/cda/POCD_MT000040.xsd"/-->
+	<!-- HL7 LAIENDAMISE VAHEKLASSI PÄIS ALGUS-->
+	<xs:element name="HL7ExtensionWrapper">
+		<xs:annotation>
+			<xs:documentation>
+HL7extensionWrapper HL7 skeemade laiendamiseks.
+
+HL7 standardist otsitakse välja parajasti vajalik XML element. Lisatava elemendi kirjeldus lisatakse käesolevasse faili.
+Viide uuele elemendile lisatakse xs:element välja xs:sequence sektsioonis. 
+
+Otsest HL7 skeema importi (include/import lausega) takistavad käesoleva laienduse ja HL7 skeemade erinevad nimerumid.
+
+HL7extensionWrapper  omab täiendavaid atribuute:
+HL7-Domain - HL7 domeen, kust sõnum pärineb, millega standardit laiendatakse
+HL7-ClassName - põhiobjekti classCode, mida kasutatakse
+realmCode="EE" - kasutusvaldkonna määrang, Eesti sisene kasutamine
+			</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="Extension.HL7extensionWrapper"/>
+				<!-- HL7 laiendamise vaheklass-->
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- HL7 LAIENDAMISE VAHEKLASSI PÄIS LÕPP-->
+	<!-- HL7 LAIENDAMISE VAHEKLASS ALGUS-->
+	<xs:complexType name="Extension.HL7extensionWrapper">
+		<xs:sequence>
+			<!-- element, millega skeemat laiendatakse-->
+			<xs:element name="performer" type="POCD_MT000040.Performer2" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="priorityCode" type="CE" nillable="true" minOccurs="0"/>
+			<xs:element name="procedure" type="POCD_MT000040.Procedure" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="encounter" type="POCD_MT000040.Encounter" minOccurs="0" maxOccurs="unbounded"/>
+			<!-- Gerli Kriiska 16.05.2016 lisatud "act" ja "text"-->
+			<xs:element name="act" type="POCD_MT000040.Act" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="text" type="StrucDoc.Text" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="isUsed" type="BL" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="HL7-Domain" fixed="POCD"/>
+		<xs:attribute name="realmCode" fixed="EE"/>
+		<!-- HL7 domeen, millest laiendus on pärit-->
+		<!-- põhiklassi kood-->
+		<!-- valdkonna täpsustus-->
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.InfrastructureRoot.typeId">
+		<xs:complexContent>
+			<xs:restriction base="II"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Performer2">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="time" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="modeCode" type="CE" minOccurs="0"/>
+			<xs:element name="assignedEntity" type="POCD_MT000040.AssignedEntity"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ParticipationPhysicalPerformer" use="optional" fixed="PRF"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.AssignedEntity">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" maxOccurs="unbounded"/>
+			<xs:element name="asLicencedEntity" type="COCT_MT090000UV01.LicensedEntity" minOccurs="0"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="assignedPerson" type="POCD_MT000040.Person" minOccurs="0"/>
+			<xs:element name="representedOrganization" type="POCD_MT000040.Organization" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="RoleClassAssignedEntity" use="optional" fixed="ASSIGNED"/>
+	</xs:complexType>
+	<xs:complexType name="COCT_MT090000UV01.LicensedEntity">
+		<xs:sequence>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="classCode" type="LicensedEntityRole" use="optional" default="LIC"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Person">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="name" type="PN" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClass" use="optional" fixed="PSN"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminer" use="optional" fixed="INSTANCE"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Organization">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="name" type="ON" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="standardIndustryClassCode" type="CE" minOccurs="0"/>
+			<xs:element name="asOrganizationPartOf" type="POCD_MT000040.OrganizationPartOf" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClassOrganization" use="optional" fixed="ORG"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminer" use="optional" fixed="INSTANCE"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.OrganizationPartOf">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="statusCode" type="CS" minOccurs="0"/>
+			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="wholeOrganization" type="POCD_MT000040.Organization" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="RoleClass" use="optional" fixed="PART"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Procedure">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+			<xs:element name="statusCode" type="CS" minOccurs="0"/>
+			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="priorityCode" type="CE" minOccurs="0"/>
+			<xs:element name="languageCode" type="CS" minOccurs="0"/>
+			<xs:element name="methodCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="approachSiteCode" type="CD" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="targetSiteCode" type="CD" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
+			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="participant" type="POCD_MT000040.Participant2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="entryRelationship" type="POCD_MT000040.EntryRelationship" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="reference" type="POCD_MT000040.Reference" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="precondition" type="POCD_MT000040.Precondition" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClass" use="required"/>
+		<xs:attribute name="moodCode" type="x_DocumentProcedureMood" use="required"/>
+		<xs:attribute name="negationInd" type="bl" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Subject">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="awarenessCode" type="CE" minOccurs="0"/>
+			<xs:element name="relatedSubject" type="POCD_MT000040.RelatedSubject"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ParticipationTargetSubject" use="optional" fixed="SBJ"/>
+		<xs:attribute name="contextControlCode" type="ContextControl" use="optional" fixed="OP"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.RelatedSubject">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="subject" type="POCD_MT000040.SubjectPerson" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="x_DocumentSubject" use="optional" default="PRS"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.SubjectPerson">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="name" type="PN" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="administrativeGenderCode" type="CE" minOccurs="0"/>
+			<xs:element name="birthTime" type="TS" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClass" use="optional" fixed="PSN"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminer" use="optional" fixed="INSTANCE"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Specimen">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="specimenRole" type="POCD_MT000040.SpecimenRole"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ParticipationType" use="optional" fixed="SPC"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.SpecimenRole">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="specimenPlayingEntity" type="POCD_MT000040.PlayingEntity" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="RoleClassSpecimen" use="optional" fixed="SPEC"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.PlayingEntity">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="quantity" type="PQ" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="name" type="PN" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="desc" type="ED" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClassRoot" use="optional" default="ENT"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminer" use="optional" fixed="INSTANCE"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Author">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="functionCode" type="CE" minOccurs="0"/>
+			<xs:element name="time" type="TS"/>
+			<xs:element name="assignedAuthor" type="POCD_MT000040.AssignedAuthor"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ParticipationType" use="optional" fixed="AUT"/>
+		<xs:attribute name="contextControlCode" type="ContextControl" use="optional" fixed="OP"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.AssignedAuthor">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:choice>
+				<xs:element name="assignedPerson" type="POCD_MT000040.Person" minOccurs="0"/>
+				<xs:element name="assignedAuthoringDevice" type="POCD_MT000040.AuthoringDevice" minOccurs="0"/>
+			</xs:choice>
+			<xs:element name="representedOrganization" type="POCD_MT000040.Organization" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="RoleClassAssignedEntity" use="optional" fixed="ASSIGNED"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.AuthoringDevice">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="manufacturerModelName" type="SC" minOccurs="0"/>
+			<xs:element name="softwareName" type="SC" minOccurs="0"/>
+			<xs:element name="asMaintainedEntity" type="POCD_MT000040.MaintainedEntity" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClassDevice" use="optional" fixed="DEV"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminer" use="optional" fixed="INSTANCE"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.MaintainedEntity">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="maintainingPerson" type="POCD_MT000040.Person"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="RoleClass" use="optional" fixed="MNT"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Informant12">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:choice>
+				<xs:element name="assignedEntity" type="POCD_MT000040.AssignedEntity"/>
+				<xs:element name="relatedEntity" type="POCD_MT000040.RelatedEntity"/>
+			</xs:choice>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ParticipationType" use="optional" fixed="INF"/>
+		<xs:attribute name="contextControlCode" type="ContextControl" use="optional" fixed="OP"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.RelatedEntity">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="relatedPerson" type="POCD_MT000040.Person" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="RoleClassMutualRelationship" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Participant2">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="time" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="awarenessCode" type="CE" minOccurs="0"/>
+			<xs:element name="participantRole" type="POCD_MT000040.ParticipantRole"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ParticipationType" use="required"/>
+		<xs:attribute name="contextControlCode" type="ContextControl" use="optional" fixed="OP"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.ParticipantRole">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:choice>
+				<xs:element name="playingDevice" type="POCD_MT000040.Device" minOccurs="0"/>
+				<xs:element name="playingEntity" type="POCD_MT000040.PlayingEntity" minOccurs="0"/>
+			</xs:choice>
+			<xs:element name="scopingEntity" type="POCD_MT000040.Entity" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="RoleClassRoot" use="optional" default="ROL"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Device">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="manufacturerModelName" type="SC" minOccurs="0"/>
+			<xs:element name="softwareName" type="SC" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClassDevice" use="optional" default="DEV"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminer" use="optional" fixed="INSTANCE"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Entity">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="desc" type="ED" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClassRoot" use="optional" default="ENT"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminer" use="optional" fixed="INSTANCE"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.EntryRelationship">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="sequenceNumber" type="INT" minOccurs="0"/>
+			<xs:element name="seperatableInd" type="BL" minOccurs="0"/>
+			<xs:choice>
+				<xs:element name="act" type="POCD_MT000040.Act"/>
+				<xs:element name="encounter" type="POCD_MT000040.Encounter"/>
+				<xs:element name="observation" type="POCD_MT000040.Observation"/>
+				<xs:element name="observationMedia" type="POCD_MT000040.ObservationMedia"/>
+				<xs:element name="organizer" type="POCD_MT000040.Organizer"/>
+				<xs:element name="procedure" type="POCD_MT000040.Procedure"/>
+				<xs:element name="regionOfInterest" type="POCD_MT000040.RegionOfInterest"/>
+				<xs:element name="substanceAdministration" type="POCD_MT000040.SubstanceAdministration"/>
+				<xs:element name="supply" type="POCD_MT000040.Supply"/>
+			</xs:choice>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="x_ActRelationshipEntryRelationship" use="required"/>
+		<xs:attribute name="inversionInd" type="bl" use="optional"/>
+		<xs:attribute name="contextConductionInd" type="bl" use="optional" default="true"/>
+		<xs:attribute name="negationInd" type="bl" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Act">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+			<xs:element name="statusCode" type="CS" minOccurs="0"/>
+			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="priorityCode" type="CE" minOccurs="0"/>
+			<xs:element name="languageCode" type="CS" minOccurs="0"/>
+			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
+			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="participant" type="POCD_MT000040.Participant2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="entryRelationship" type="POCD_MT000040.EntryRelationship" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="reference" type="POCD_MT000040.Reference" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="precondition" type="POCD_MT000040.Precondition" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="x_ActClassDocumentEntryAct" use="required"/>
+		<xs:attribute name="moodCode" type="x_DocumentActMood" use="required"/>
+		<xs:attribute name="negationInd" type="bl" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Reference">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="seperatableInd" type="BL" minOccurs="0"/>
+			<xs:choice>
+				<xs:element name="externalAct" type="POCD_MT000040.ExternalAct"/>
+				<xs:element name="externalObservation" type="POCD_MT000040.ExternalObservation"/>
+				<xs:element name="externalProcedure" type="POCD_MT000040.ExternalProcedure"/>
+				<xs:element name="externalDocument" type="POCD_MT000040.ExternalDocument"/>
+			</xs:choice>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="x_ActRelationshipExternalReference" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.ExternalAct">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClassRoot" use="optional" default="ACT"/>
+		<xs:attribute name="moodCode" type="ActMood" use="optional" fixed="EVN"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.ExternalObservation">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClassObservation" use="optional" default="OBS"/>
+		<xs:attribute name="moodCode" type="ActMood" use="optional" fixed="EVN"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.ExternalProcedure">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClass" use="optional" fixed="PROC"/>
+		<xs:attribute name="moodCode" type="ActMood" use="optional" fixed="EVN"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.ExternalDocument">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+			<xs:element name="setId" type="II" minOccurs="0"/>
+			<xs:element name="versionNumber" type="INT" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClassDocument" use="optional" default="DOC"/>
+		<xs:attribute name="moodCode" type="ActMood" use="optional" fixed="EVN"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Precondition">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="criterion" type="POCD_MT000040.Criterion"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ActRelationshipType" use="optional" fixed="PRCN"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Criterion">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+			<xs:element name="value" type="ANY" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClassObservation" use="optional" default="OBS"/>
+		<xs:attribute name="moodCode" type="ActMood" use="optional" fixed="EVN.CRT"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Encounter">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+			<xs:element name="statusCode" type="CS" minOccurs="0"/>
+			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="priorityCode" type="CE" minOccurs="0"/>
+			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
+			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="participant" type="POCD_MT000040.Participant2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="entryRelationship" type="POCD_MT000040.EntryRelationship" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="reference" type="POCD_MT000040.Reference" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="precondition" type="POCD_MT000040.Precondition" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClass" use="required"/>
+		<xs:attribute name="moodCode" type="x_DocumentEncounterMood" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Observation">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD"/>
+			<xs:element name="derivationExpr" type="ST" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+			<xs:element name="statusCode" type="CS" minOccurs="0"/>
+			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="priorityCode" type="CE" minOccurs="0"/>
+			<xs:element name="repeatNumber" type="IVL_INT" minOccurs="0"/>
+			<xs:element name="languageCode" type="CS" minOccurs="0"/>
+			<xs:element name="value" type="ANY" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="interpretationCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="methodCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="targetSiteCode" type="CD" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
+			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="participant" type="POCD_MT000040.Participant2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="entryRelationship" type="POCD_MT000040.EntryRelationship" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="reference" type="POCD_MT000040.Reference" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="precondition" type="POCD_MT000040.Precondition" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="referenceRange" type="POCD_MT000040.ReferenceRange" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClassObservation" use="required"/>
+		<xs:attribute name="moodCode" type="x_ActMoodDocumentObservation" use="required"/>
+		<xs:attribute name="negationInd" type="bl" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.ObservationMedia">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="languageCode" type="CS" minOccurs="0"/>
+			<xs:element name="value" type="ED"/>
+			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
+			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="participant" type="POCD_MT000040.Participant2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="entryRelationship" type="POCD_MT000040.EntryRelationship" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="reference" type="POCD_MT000040.Reference" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="precondition" type="POCD_MT000040.Precondition" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="ID" type="xs:ID"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClassObservation" use="required"/>
+		<xs:attribute name="moodCode" type="ActMood" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.ObservationRange">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+			<xs:element name="value" type="ANY" minOccurs="0"/>
+			<xs:element name="interpretationCode" type="CE" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClassObservation" use="optional" default="OBS"/>
+		<xs:attribute name="moodCode" type="ActMood" use="optional" fixed="EVN.CRT"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.ReferenceRange">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="observationRange" type="POCD_MT000040.ObservationRange"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ActRelationshipType" use="optional" fixed="REFV"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Organizer">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="statusCode" type="CS"/>
+			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
+			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="participant" type="POCD_MT000040.Participant2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="reference" type="POCD_MT000040.Reference" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="precondition" type="POCD_MT000040.Precondition" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="component" type="POCD_MT000040.Component4" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="x_ActClassDocumentEntryOrganizer" use="required"/>
+		<xs:attribute name="moodCode" type="ActMood" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Component4">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="sequenceNumber" type="INT" minOccurs="0"/>
+			<xs:element name="seperatableInd" type="BL" minOccurs="0"/>
+			<xs:choice>
+				<xs:element name="act" type="POCD_MT000040.Act"/>
+				<xs:element name="encounter" type="POCD_MT000040.Encounter"/>
+				<xs:element name="observation" type="POCD_MT000040.Observation"/>
+				<xs:element name="observationMedia" type="POCD_MT000040.ObservationMedia"/>
+				<xs:element name="organizer" type="POCD_MT000040.Organizer"/>
+				<xs:element name="procedure" type="POCD_MT000040.Procedure"/>
+				<xs:element name="regionOfInterest" type="POCD_MT000040.RegionOfInterest"/>
+				<xs:element name="substanceAdministration" type="POCD_MT000040.SubstanceAdministration"/>
+				<xs:element name="supply" type="POCD_MT000040.Supply"/>
+			</xs:choice>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ActRelationshipHasComponent" use="optional" fixed="COMP"/>
+		<xs:attribute name="contextConductionInd" type="bl" use="optional" fixed="true"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.RegionOfInterest.value">
+		<xs:complexContent>
+			<xs:extension base="INT">
+				<xs:attribute name="unsorted" type="xs:boolean" default="false"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.RegionOfInterest">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CS"/>
+			<xs:element name="value" type="POCD_MT000040.RegionOfInterest.value" maxOccurs="unbounded"/>
+			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
+			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="participant" type="POCD_MT000040.Participant2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="entryRelationship" type="POCD_MT000040.EntryRelationship" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="reference" type="POCD_MT000040.Reference" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="precondition" type="POCD_MT000040.Precondition" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="ID" type="xs:ID"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClass" use="required" fixed="ROIOVL"/>
+		<xs:attribute name="moodCode" type="ActMood" use="required" fixed="EVN"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.SubstanceAdministration">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+			<xs:element name="statusCode" type="CS" minOccurs="0"/>
+			<xs:element name="effectiveTime" type="SXCM_TS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="priorityCode" type="CE" minOccurs="0"/>
+			<xs:element name="repeatNumber" type="IVL_INT" minOccurs="0"/>
+			<xs:element name="routeCode" type="CE" minOccurs="0"/>
+			<xs:element name="approachSiteCode" type="CD" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="doseQuantity" type="IVL_PQ" minOccurs="0"/>
+			<xs:element name="rateQuantity" type="IVL_PQ" minOccurs="0"/>
+			<xs:element name="maxDoseQuantity" type="RTO_PQ_PQ" minOccurs="0"/>
+			<xs:element name="administrationUnitCode" type="CE" minOccurs="0"/>
+			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
+			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="consumable" type="POCD_MT000040.Consumable"/>
+			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="participant" type="POCD_MT000040.Participant2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="entryRelationship" type="POCD_MT000040.EntryRelationship" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="reference" type="POCD_MT000040.Reference" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="precondition" type="POCD_MT000040.Precondition" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClass" use="required" fixed="SBADM"/>
+		<xs:attribute name="moodCode" type="x_DocumentSubstanceMood" use="required"/>
+		<xs:attribute name="negationInd" type="bl" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Consumable">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="manufacturedProduct" type="POCD_MT000040.ManufacturedProduct"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ParticipationType" use="optional" fixed="CSM"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.ManufacturedProduct">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:choice>
+				<xs:element name="manufacturedLabeledDrug" type="POCD_MT000040.LabeledDrug"/>
+				<xs:element name="manufacturedMaterial" type="POCD_MT000040.Material"/>
+			</xs:choice>
+			<xs:element name="manufacturerOrganization" type="POCD_MT000040.Organization" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="RoleClassManufacturedProduct" use="optional" fixed="MANU"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.LabeledDrug">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="name" type="EN" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClassManufacturedMaterial" use="optional" fixed="MMAT"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminerDetermined" use="optional" fixed="KIND"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Material">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CE" minOccurs="0"/>
+			<xs:element name="name" type="EN" minOccurs="0"/>
+			<xs:element name="lotNumberText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClassManufacturedMaterial" use="optional" fixed="MMAT"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminerDetermined" use="optional" fixed="KIND"/>
+	</xs:complexType>
+	<xs:complexType name="StrucDoc.Text" mixed="true">
+		<xs:choice minOccurs="0" maxOccurs="unbounded">
+			<xs:element name="paragraph" type="StrucDoc.Paragraph"/>
+		</xs:choice>
+		<xs:attribute name="ID" type="xs:ID"/>
+		<xs:attribute name="language" type="xs:NMTOKEN"/>
+		<xs:attribute name="styleCode" type="xs:NMTOKENS"/>
+		<xs:attribute name="mediaType" type="xs:string" fixed="text/x-hl7-text+xml"/>
+	</xs:complexType>
+	<xs:complexType name="StrucDoc.Paragraph" mixed="true">
+		<xs:sequence>
+			<xs:element name="content" type="StrucDoc.Content"/>
+		</xs:sequence>
+		<xs:attribute name="ID" type="xs:ID"/>
+		<xs:attribute name="language" type="xs:NMTOKEN"/>
+		<xs:attribute name="styleCode" type="xs:NMTOKENS"/>
+	</xs:complexType>
+	<xs:complexType name="StrucDoc.Content" mixed="true">
+		<xs:sequence>
+			<xs:element name="content" type="StrucDoc.Content" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="ID"/>
+		<xs:attribute name="language" type="xs:NMTOKEN"/>
+		<xs:attribute name="styleCode" type="xs:NMTOKENS"/>
+		<xs:attribute name="revised">
+			<xs:simpleType>
+				<xs:restriction base="xs:NMTOKEN">
+					<xs:enumeration value="insert"/>
+					<xs:enumeration value="delete"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Supply">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="code" type="CD" minOccurs="0"/>
+			<xs:element name="text" type="ED" minOccurs="0"/>
+			<xs:element name="statusCode" type="CS" minOccurs="0"/>
+			<xs:element name="effectiveTime" type="SXCM_TS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="priorityCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="repeatNumber" type="IVL_INT" minOccurs="0"/>
+			<xs:element name="independentInd" type="BL" minOccurs="0"/>
+			<xs:element name="quantity" type="PQ" minOccurs="0"/>
+			<xs:element name="expectedUseTime" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
+			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="product" type="POCD_MT000040.Product" minOccurs="0"/>
+			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="participant" type="POCD_MT000040.Participant2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="entryRelationship" type="POCD_MT000040.EntryRelationship" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="reference" type="POCD_MT000040.Reference" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="precondition" type="POCD_MT000040.Precondition" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="ActClassSupply" use="required" fixed="SPLY"/>
+		<xs:attribute name="moodCode" type="x_DocumentSubstanceMood" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="POCD_MT000040.Product">
+		<xs:sequence>
+			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="manufacturedProduct" type="POCD_MT000040.ManufacturedProduct"/>
+		</xs:sequence>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ParticipationType" use="optional" fixed="PRD"/>
+	</xs:complexType>
+	<!--Gerli Kriiska 13.05.2016 LICENCED-ENTITY laiendus-->
+	<!-- HL7 LICENCED-ENTITY LAIENDAMISE ELEMENDI ALGUS-->
+	<xs:element name="asLicencedEntity">
+		<xs:annotation>
+			<xs:documentation>
+				asLicencedEntity HL7 skeemade laiendamiseks.
+
+				asLicencedEntity omab täiendavaid atribuute:
+				HL7-Domain - HL7 domeen, kust sõnum pärineb, millega
+				standardit laiendatakse HL7-ClassName - põhiobjekti
+				classCode, mida kasutatakse realmCode="EE" -
+				kasutusvaldkonna määrang, Eesti sisene kasutamine
+			</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="POCD_MT00040_EE01_Extension.COCT_MT090000UV01.LicensedEntity"/>
+				<!-- HL7 laiendamise vaheklass-->
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- HL7 LICENCED-ENTITY  LAIENDAMISE ELEMENDI LÕPP-->
+	<!-- HL7 LICENCED-ENTITY  LAIENDAMISE TÜÜBI ALGUS-->
+	<xs:complexType name="POCD_MT00040_EE01_Extension.COCT_MT090000UV01.LicensedEntity">
+		<xs:complexContent>
+			<xs:extension base="COCT_MT090000UV01.LicensedEntity">
+				<xs:attribute name="HL7-Domain" fixed="PRPM_RM000000"/>
+				<xs:attribute name="HL7-ClassName" fixed="LIC"/>
+				<xs:attribute name="realmCode" fixed="EE"/>
+			</xs:extension>
+			<!-- HL7 domeen, millest laiendus on pärit-->
+			<!-- põhiklassi kood-->
+			<!-- valdkonna täpsustus-->
+		</xs:complexContent>
+	</xs:complexType>
+	<!-- HL7 LICENCED-ENTITY LAIENDAMISE TÜÜBI LÕPP-->
+	<!-- HL7 LAIENDAMISE VAHEKLASS LÕPP-->
+</xs:schema>

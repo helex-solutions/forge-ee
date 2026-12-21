@@ -6,7 +6,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
-import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 import org.helex.forge.cda.ext.Encounter;
@@ -70,15 +69,9 @@ class SampleRoundTripTest {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("samples")
-    void theOnlyPublishedSchemaViolationIsTheSpecimenExtension(String sample, CdaTemplate template) {
-        // The samples carry ext:specimen inside procedure (lab results, ANA) and observation
-        // (pathology, PAT_PROC), where the published schema has no extension point. The generated
-        // classes take it (build.gradle.kts adds the extension point to the binding schema); the
-        // published schema, which CdaXml.validate uses, does not — and nothing else in the
-        // samples breaks it.
-        List<String> errors = CdaXml.validate(read(sample));
-
-        assertThat(errors).hasSize(13).allSatisfy(e -> assertThat(e).contains("\"urn:hl7-EE-DL-Ext:v1\":specimen"));
+    void validatesAgainstThePublishedSchema(String sample, CdaTemplate template) {
+        // The current AKK schema includes the specimen extension points used by these samples.
+        assertThat(CdaXml.validate(read(sample))).isEmpty();
     }
 
     private static byte[] read(String sample) {

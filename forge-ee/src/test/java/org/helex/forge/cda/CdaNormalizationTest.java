@@ -17,16 +17,16 @@ import org.junit.jupiter.api.Test;
  */
 class CdaNormalizationTest {
 
-    /** The published samples' only schema violation: ext:specimen inside procedure / observation. */
+    /** Example removal rule used to exercise change recording. */
     private static final CdaNormalizer DROP_SPECIMEN = CdaNormalizers.remove(
             "published-schema-specimen",
             "//v3:procedure/ext:specimen | //v3:observation/ext:specimen",
-            "ext:specimen is not allowed here by the published schema");
+            "remove specimen for this example");
 
     @Test
-    void aNormalizerRepairsTheSampleToThePublishedSchemaAndRecordsEveryChange() {
+    void aNormalizerRemovesSpecimensAndRecordsEveryChange() {
         POCDMT000040ClinicalDocument document = CdaXml.read(sample("CDA_Epikriis.xml"));
-        assertThat(CdaXml.validate(CdaXml.toBytes(document))).hasSize(13);
+        assertThat(CdaXml.validate(CdaXml.toBytes(document))).isEmpty();
 
         NormalizedCda normalized = CdaXml.normalize(document, List.of(DROP_SPECIMEN));
 
@@ -34,7 +34,7 @@ class CdaNormalizationTest {
         assertThat(normalized.changes()).hasSize(13).allSatisfy(change -> {
             assertThat(change.normalizer()).isEqualTo("published-schema-specimen");
             assertThat(change.path()).startsWith("/ClinicalDocument/").endsWith("/ext:specimen[1]");
-            assertThat(change.description()).contains("not allowed here");
+            assertThat(change.description()).contains("remove specimen");
         });
         // 12 lab results (ANA) on procedure, 1 pathology result (PAT_PROC) on observation.
         assertThat(normalized.changes())

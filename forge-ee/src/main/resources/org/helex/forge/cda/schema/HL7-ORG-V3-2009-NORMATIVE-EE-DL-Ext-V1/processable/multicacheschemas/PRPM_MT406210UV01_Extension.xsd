@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Kristjan Tamm 27.05.2010 
+parameetrid: Jevgeni Pogorelov -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:hl7="urn:hl7-org:v3"
+		   xmlns="urn:hl7-EE-DL-Ext:v1"
+		   xmlns:ext="urn:hl7-EE-DL-Ext:v1"
+           targetNamespace="urn:hl7-EE-DL-Ext:v1"
+           elementFormDefault="qualified">
+	
+   <xs:include schemaLocation="../coreschemas/infrastructureRoot_EE01.xsd"/>
+   <xs:import schemaLocation="../../../HL7-ORG-V3-2009-NORMATIVE/processable/multicacheschemas/PRPM_MT406210UV01.xsd" namespace="urn:hl7-org:v3"/>	  
+	
+   <xs:complexType name="PRPM_MT406210UV01_Extension.QueryByParameterPayload">
+	   <xs:complexContent>
+		   <xs:extension base="hl7:PRPM_MT406210UV01.QueryByParameterPayload">
+			   <xs:sequence>
+				   <xs:group ref="InfrastructureRootElements"/>
+				   <!-- ajavahemik, dokumendi loomine -->
+				   <xs:element name="effectiveTime" type="PRPM_MT406210UV01_Extension.EffectiveTime" nillable="true" minOccurs="0" maxOccurs="1"/>
+				   <!-- Kiirabibrigaadi tüüp -->
+				   <xs:element name="functionCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+				   <!-- Kiirabikutse prioriteet-->
+				   <xs:element name="priorityCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+				   <!-- Kiirabiasutus ja selle asukoht -->
+				   <xs:element name="representedOrganization" type="PRPM_MT406210UV01_Extension.Organization" minOccurs="0" maxOccurs="unbounded"/>
+				   <!--Asukoht-->
+                   <xs:element name="location" type="PRPM_MT406210UV01_Extension.Location" minOccurs="0" maxOccurs="unbounded"/>
+                   <!--Sündmuskoht, patsiendo asukoht-->
+                   <xs:element name="locationCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+                   <!--Kiirabibrigaad-->
+                   <xs:element name="brigadeInfo" type="PRPM_MT406210UV01_Extension.BrigadeInfo" minOccurs="0" maxOccurs="unbounded"/>
+                   <!-- Kiirabibrigaadi töötaja -->
+				   <xs:element name="employee" type="PRPM_MT406210UV01_Extension.Employee" minOccurs="0" maxOccurs="unbounded"/>
+                   <!-- Kutse tüüpjuhtum ehk Häirekeskuse kutsetöötlusmanuaal-->
+				   <xs:element name="callTypeCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+                   <!--patsiendi vanus-->
+                   <xs:element name="personAge" type="PRPM_MT406210UV01_Extension.PersonAge" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+                   <!--patsiendi sugu-->
+                   <xs:element name="personGenderCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+                   <!--diagnoosid-->
+                   <!--kaasarvatud-->
+                    <xs:element name="subjectOf" type="PRPM_MT406210UV01_Extension.SubjectOf" nillable="true" minOccurs="0" maxOccurs="1"/>
+                   <!--välja arvatud-->
+                   <xs:element name="notSubjectOf" type="PRPM_MT406210UV01_Extension.NotSubjectOf" nillable="true" minOccurs="0" maxOccurs="1"/>
+                   <!--kiirabikaardil esinenud protseduurid-->
+                   <xs:element name="procedureCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+                   <!--manustatud ravimid-->
+                   <xs:element name="substanceAdministration" type="PRPM_MT406210UV01_Extension.SubstanceAdministration" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+                   <!--kiirabibrigaadi väljasõidu lõpptulemus-->
+                   <xs:element name="ambVisitSummary" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+                   <!--hospitaliseerimiskoht-->
+                   <xs:element name="hospitalizationPlace" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			   </xs:sequence>
+			   <xs:attributeGroup ref="InfrastructureRootAttributes"/>
+			   <xs:attribute name="HL7-Domain" fixed="PRPM_DM000000UV"/>
+			   <xs:attribute name="realmCode" fixed="EE" />
+			   <xs:attribute name="nullFlavor" type="NullFlavor" use="optional" xmlns="urn:hl7-org:v3"/>
+		   </xs:extension>
+	   </xs:complexContent>
+   </xs:complexType>
+
+    <xs:complexType name="PRPM_MT406210UV01_Extension.Employee">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="name" type="EN" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPM_MT406210UV01_Extension.SubstanceAdministration">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+            <!-- toimeaine ATC kood ja nimetus-->
+			<xs:element name="code" type="CE" minOccurs="0" maxOccurs="1"/>
+            <!-- Ravimi manustamistee -->
+            <xs:element name="routeCode" type="CE" minOccurs="0" maxOccurs="1"/>
+            <!--Määruses loetletud ravimid (ravimi grupeering)
+            <xs:element name="value" type="CE" minOccurs="0" maxOccurs="unbounded"/>-->
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPM_MT406210UV01_Extension.SubjectOf">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="code" type="CE" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="value" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+	</xs:complexType>
+
+        <xs:complexType name="PRPM_MT406210UV01_Extension.NotSubjectOf">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="code" type="CE" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="value" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPM_MT406210UV01_Extension.PersonAge">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="code" type="CE" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="value1" type="ANY" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="value2" type="ANY" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="interpretationCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+	</xs:complexType>
+
+	<xs:complexType name="PRPM_MT406210UV01_Extension.EffectiveTime">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="IVL_TS" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPM_MT406210UV01_Extension.BrigadeInfo">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="name" type="EN" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+	</xs:complexType>
+
+	<xs:complexType name="PRPM_MT406210UV01_Extension.Organization">
+		<xs:sequence>
+			<!--xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="typeId" type="PRPM_IN406040UV_Extension.InfrastructureRoot.typeId" minOccurs="0"/>
+			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/-->
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="1"/>
+			<!--xs:element name="name" type="ON" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
+			<!xs:element name="standardIndustryClassCode" type="CE" minOccurs="0"/>
+			<xs:element name="asOrganizationPartOf" type="PRPM_IN406040UV_Extension.OrganizationPartOf" minOccurs="0"/-->
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClassOrganization" use="optional" fixed="ORG"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminer" use="optional" fixed="INSTANCE"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPM_MT406210UV01_Extension.Location">
+		<xs:sequence>
+			<xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+	</xs:complexType>
+
+</xs:schema>

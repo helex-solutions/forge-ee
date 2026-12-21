@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<xs:schema targetNamespace="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns="urn:hl7-org:v3" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+<xs:schema xmlns:mif="urn:hl7-org:v3/mif" xmlns="urn:hl7-org:v3" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns:epsos="urn:epsos-org:ep:medication" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:hl7-org:v3" elementFormDefault="qualified">
 	<!--
 *****************************************************************************************************************
 * XML schema for message type POCD_MT000040.
@@ -36,6 +36,7 @@
 RoseTreeToMIFStaticModel.xsl version: 1.1
 StaticMifToXsd.xsl version 2.0</xs:documentation>
 	</xs:annotation>
+	<xs:import namespace="urn:epsos-org:ep:medication" schemaLocation="../../processable/extendedschemas/COCT_MT230100UV_ext.xsd"/>
 	<xs:include schemaLocation="../../processable/coreschemas/datatypes.xsd"/>
 	<xs:include schemaLocation="../../processable/coreschemas/voc.xsd"/>
 	<xs:include schemaLocation="../../processable/coreschemas/NarrativeBlock.xsd"/>
@@ -59,8 +60,15 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
 			<xs:element name="priorityCode" type="CE" minOccurs="0"/>
 			<xs:element name="languageCode" type="CS" minOccurs="0"/>
+			<!-- LISATUD ALGUS-->
+			<!-- Gerli Kriiska 19.10.2009 HL7 skeema  laiendamine-->
+			<xs:element name="reasonCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+			<!--LISATUD LÕPP-->
 			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
 			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<!-- Gerli Kriiska 07.01.2014
+				HL7 skeema  laiendamine. See koht on mõeldud eeskätt specimen elemendile-->
+			<xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
@@ -113,6 +121,11 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
 			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="id" type="II" maxOccurs="unbounded"/>
+			<!-- LISATUD ALGUS-->
+			<!-- Gerli Kriiska 27.06.2016
+				HL7 skeema  laiendamine. See koht on mõeldud eeskätt asLicencedEntity elemendile.-->
+			<xs:element name="asLicencedEntity" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<!-- LISATUD LÕPP-->
 			<xs:element name="code" type="CE" minOccurs="0"/>
 			<!-- LISATUD ALGUS-->
 			<!-- Janek Metsallik 28.08.2007
@@ -209,6 +222,11 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="id" type="II"/>
 			<xs:element name="code" type="CE"/>
 			<xs:element name="title" type="ST" minOccurs="0"/>
+			<!-- LISATUD ALGUS-->
+			<!-- Gerli Kriiska 06.11.2018
+				HL7 skeema  laiendamine. See koht on mõeldud eeskätt statusCode elemendile.-->
+			<xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0"/>
+			<!-- LISATUD LÕPP-->
 			<xs:element name="effectiveTime" type="TS"/>
 			<xs:element name="confidentialityCode" type="CE"/>
 			<xs:element name="languageCode" type="CS" minOccurs="0"/>
@@ -229,6 +247,11 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="relatedDocument" type="POCD_MT000040.RelatedDocument" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="authorization" type="POCD_MT000040.Authorization" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="componentOf" type="POCD_MT000040.Component1" minOccurs="0"/>
+			<!-- LISATUD ALGUS-->
+			<!-- Gerli Kriiska 19.03.2019
+				HL7 skeema  laiendamine. See koht on mõeldud eeskätt completionCode elemendile.-->
+			<xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0" maxOccurs="unbounded"/>
+			<!-- LISATUD LÕPP-->
 			<xs:element name="component" type="POCD_MT000040.Component2"/>
 		</xs:sequence>
 		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -433,7 +456,7 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="effectiveTime" type="IVL_TS" minOccurs="0"/>
 			<!-- LISATUD ALGUS-->
 			<!-- Janek Metsallik 28.08.2007
-				HL7 skeema  laiendamine. See koht on mõeldud eeskätt encounter elemendile.-->
+				HL7 skeema  laiendamine. See koht on mõeldud eeskätt encounter ja specimen elemendile.-->
 			<xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0" maxOccurs="unbounded"/>
 			<!-- LISATUD LÕPP-->
 			<xs:element name="priorityCode" type="CE" minOccurs="0"/>
@@ -722,6 +745,14 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 				<xs:element name="manufacturedMaterial" type="POCD_MT000040.Material"/>
 			</xs:choice>
 			<xs:element name="manufacturerOrganization" type="POCD_MT000040.Organization" minOccurs="0"/>
+			<!--14.11.2012 Gerli Kriiska: Lisatud epsos-st-->
+			<xs:element ref="epsos:subjectOf1" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element ref="epsos:subjectOf2" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element ref="epsos:subjectOf3" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element ref="epsos:subjectOf4" minOccurs="0" maxOccurs="unbounded"/>
+			<!--16.11.2012 Gerli Kriiska: lisatud maxOccurs="unbounded"-->
+			<xs:element ref="epsos:subjectOf5" minOccurs="0" maxOccurs="unbounded"/>
+			<!--laienduse lõpp-->
 		</xs:sequence>
 		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
 		<xs:attribute name="classCode" type="RoleClassManufacturedProduct" use="optional" fixed="MANU"/>
@@ -731,9 +762,27 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="realmCode" type="CS" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
 			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<!--14.11.2012 Gerli Kriiska: Lisatud epsos-st-->
+			<xs:element ref="epsos:id" minOccurs="0"/>
 			<xs:element name="code" type="CE" minOccurs="0"/>
 			<xs:element name="name" type="EN" minOccurs="0"/>
+			<!--14.11.2012 Gerli Kriiska: Lisatud epsos-st-->
+			<xs:element ref="epsos:desc" minOccurs="0"/>
+			<xs:element ref="epsos:riskCode" minOccurs="0"/>
+			<xs:element ref="epsos:handlingCode" minOccurs="0"/>
+			<xs:element ref="epsos:formCode" minOccurs="0"/>
+			<!--laienduse lõpp-->
 			<xs:element name="lotNumberText" type="ST" minOccurs="0"/>
+			<!--14.11.2012 Gerli Kriiska: Lisatud epsos-st-->
+			<xs:element ref="epsos:expirationTime" minOccurs="0"/>
+			<xs:element ref="epsos:stabilityTime" minOccurs="0"/>
+			<xs:element ref="epsos:asDistributedProduct" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element ref="epsos:asMedicineManufacturer" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element ref="epsos:asContent" minOccurs="0"/>
+			<xs:element ref="epsos:asSpecializedKind" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element ref="epsos:part" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element ref="epsos:ingredient" minOccurs="0" maxOccurs="unbounded"/>
+			<!--laienduse lõpp-->
 		</xs:sequence>
 		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
 		<xs:attribute name="classCode" type="EntityClassManufacturedMaterial" use="optional" fixed="MMAT"/>
@@ -766,12 +815,19 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="priorityCode" type="CE" minOccurs="0"/>
 			<xs:element name="repeatNumber" type="IVL_INT" minOccurs="0"/>
 			<xs:element name="languageCode" type="CS" minOccurs="0"/>
+			<!-- LISATUD ALGUS-->
+			<!-- Gerli Kriiska 17.11.2009 HL7 skeema  laiendamine-->
+			<xs:element name="reasonCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+			<!--LISATUD LÕPP-->
 			<xs:element name="value" type="ANY" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="interpretationCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="methodCode" type="CE" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="targetSiteCode" type="CD" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
 			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<!-- Gerli Kriiska 07.01.2014
+				HL7 skeema  laiendamine. See koht on mõeldud eeskätt specimen elemendile-->
+			<xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
@@ -818,6 +874,9 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="text" type="ED" minOccurs="0"/>
 			<xs:element name="value" type="ANY" minOccurs="0"/>
 			<xs:element name="interpretationCode" type="CE" minOccurs="0"/>
+			<!-- Gerli Kriiska 16.01.2014
+				HL7 skeema  laiendamine. See koht on mõeldud eeskätt precondition elemendile-->
+			<xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0" maxOccurs="unbounded"/>
 		</xs:sequence>
 		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
 		<xs:attribute name="classCode" type="ActClassObservation" use="optional" default="OBS"/>
@@ -1018,6 +1077,11 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="typeId" type="POCD_MT000040.InfrastructureRoot.typeId" minOccurs="0"/>
 			<xs:element name="templateId" type="II" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="name" type="PN" minOccurs="0" maxOccurs="unbounded"/>
+			<!-- LISATUD ALGUS-->
+			<!-- Gerli 05.03.2009
+				HL7 skeema  laiendamine. See koht on mõeldud eeskätt asEmployment ja asPatientOfOtherProvide elementidele.-->
+			<xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0" maxOccurs="unbounded"/>
+			<!-- LISATUD LÕPP-->
 		</xs:sequence>
 		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
 		<xs:attribute name="classCode" type="EntityClass" use="optional" fixed="PSN"/>
@@ -1076,6 +1140,9 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="targetSiteCode" type="CD" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
 			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<!-- Gerli Kriiska 07.01.2014
+				HL7 skeema  laiendamine. See koht on mõeldud eeskätt specimen elemendile-->
+			<xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="informant" type="POCD_MT000040.Informant12" minOccurs="0" maxOccurs="unbounded"/>
@@ -1359,6 +1426,9 @@ StaticMifToXsd.xsl version 2.0</xs:documentation>
 			<xs:element name="expectedUseTime" type="IVL_TS" minOccurs="0"/>
 			<xs:element name="subject" type="POCD_MT000040.Subject" minOccurs="0"/>
 			<xs:element name="specimen" type="POCD_MT000040.Specimen" minOccurs="0" maxOccurs="unbounded"/>
+			<!-- Gerli Kriiska 07.01.2014
+				HL7 skeema  laiendamine. See koht on mõeldud eeskätt specimen elemendile-->
+			<xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="product" type="POCD_MT000040.Product" minOccurs="0"/>
 			<xs:element name="performer" type="POCD_MT000040.Performer2" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="author" type="POCD_MT000040.Author" minOccurs="0" maxOccurs="unbounded"/>

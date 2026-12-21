@@ -1,0 +1,376 @@
+<?xml version="1.0"?>
+<!-- HL7 standardi laiendamiseks vajalikud vaheklassid.
+	Janek Metsallik 03.09.2007
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns="urn:hl7-EE-DL-Ext:v1" xmlns:hl7="urn:hl7-org:v3" targetNamespace="urn:hl7-EE-DL-Ext:v1" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<!-- kasutatakse standardseid HL7 andmetüüpe ja kodeerimissüsteeme -->
+	<xs:include schemaLocation="../../../HL7-ORG-V3-2007-09/processable/coreschemas/datatypes.xsd"/>
+	<xs:include schemaLocation="../../../HL7-ORG-V3-2007-09/processable/coreschemas/voc.xsd"/>
+	<xs:include schemaLocation="../coreschemas/infrastructureRoot_EE01.xsd"/>
+	<xs:import namespace="urn:hl7-org:v3" schemaLocation="../../../HL7-ORG-V3-2007-09/processable/multicacheschemas/RCMR_MT000003UV.xsd"/>
+	<!--Lisatud viide ebmeds.xsd. Gerli Kriiska 3.3.2010-->
+	<xs:include schemaLocation="../../../EBMeDS/ebmeds.xsd"/>
+	<!-- HL7 Document Query päringuparameetrite tüübid algus -->
+	<xs:complexType name="RCMR_MT000003UV_Extension.LicencedEntity.id">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="II" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.Observation.effectiveTime">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.Observation.code">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CE" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.Observation.interpretationCode">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CE" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.Observation.code.qualifier">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CE" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.EncompassingEncounter.code">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CE" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.SubstanceAdministration.effectiveTime">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.Procedure.effectiveTime">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.ClinicalDocument.interval">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="low" type="II" minOccurs="0"/>
+			<xs:element name="high" type="II" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.Interval.low">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="II"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.Interval.high">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="II"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.ClinicalDocument.signed">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="bl" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="RCMR_MT000003UV_Extension.BrigadeInfo">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="name" type="EN" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!--Dokumendi staatus (tervisetõendite päringu jaoks). Gerli Kriiska 07.06.2012-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.ClinicalDocument.status">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CS" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!--Retsepti staatus (retseptide päringu jaoks) Taavi Tasuja 09.01.2013-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.ClinicalDocument.serviceEventStatus">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CS" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Ravivorm (retseptide päringu jaoks) Taavi Tasuja 02.01.2013 -->
+	<xs:complexType name="RCMR_MT000003UV_Extension.substanceAdministration.administrationUnitCode">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CE" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Väljastatud ravim (retseptide päringu jaoks) Taavi Tasuja 02.01.2013 -->
+	<xs:complexType name="RCMR_MT000003UV_Extension.PackagedMedicine.Code">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CE" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Retsepti või ravimi päring (retseptide päringu jaoks) Taavi Tasuja 03.01.2013 -->
+	<xs:complexType name="RCMR_MT000003UV_Extension.substanceAdministration.Code">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CE" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Retsepti aegumise kuupäev(retseptide päringu jaoks) Taavi Tasuja 09.01.2013-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.ClinicalDocument.expirationTime">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Ravimi väljastamise kuupäev (retseptide päringu jaoks) Taavi Tasuja 09.01.2013-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.substanceAdministration.distributorTime">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="IVL_TS" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Modaliteet (uuringute päringu jaoks) Gerli Kriiska 14.03.2014-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.Procedure.methodCode">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CE" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- id (ülesvõtte ligipääsu päringu jaoks) Gerli Kriiska 24.03.2014-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.Procedure.id">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="II" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- VSR-il on vaja pärida protseduure : Taavi Tasuja 07.04.2014-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.Procedure.code">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CE" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!--  hospitalisserimiskoha id(kiirabikaartide nimekirja päring) Julia Starovoitova 5.05.2014 -->
+	<xs:complexType name="RCMR_MT000003UV_Extension.HospitalizationOrganization.id">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="II" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- VSR pärib uuringu paiget (MT306) : Taavi Tasuja 16.05.2016-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.targetSiteCode.code">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CD" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Vigaste dokumentide päringusse tingimus vea info tagastamise kohta (MT300) : Gerli Kriiska 03.11.2016-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.acknowledgementDetail">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="BL" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Sektsiooni kood (MT337 täiendused seoses analüüsivastuste pärimisega) : Taavi Tasuja 09.11.2016-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.section.code">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CD" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Proovimaterjali tüüp (MT337 täiendused seoses analüüsivastuste pärimisega) : Taavi Tasuja 09.11.2016-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.specimenNatural.code">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CD" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Sektsiooni kood (MT337 täiendused seoses analüüsivastuste pärimisega) : Taavi Tasuja 09.11.2016-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.specimen.id">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="II" minOccurs="0"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- Vigaste dokumentide TSK-st välja jätmise tunnus (MT299) : Gerli Kriiska 18.11.2016-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.skipUnvalidDocuments">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="BL" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- TSK tervishoiutöötajale : Gerli Kriiska 12.04.2019-->
+	<xs:complexType name="RCMR_MT000003UV_Extension.pushRegistriesUpdate">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="BL" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+	<!-- HL7 Document Query päringuparameetrite tüübid lõpp -->
+	<xs:complexType name="RCMR_MT000003UV_Extension.QueryByParameter">
+		<xs:complexContent>
+			<xs:extension base="hl7:RCMR_MT000003UV.QueryByParameter">
+				<xs:sequence>
+					<xs:element name="licencedEntity.id" type="RCMR_MT000003UV_Extension.LicencedEntity.id" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element name="observation.effectiveTime" type="RCMR_MT000003UV_Extension.Observation.effectiveTime" nillable="true" minOccurs="0"/>
+					<!--vastavalt mallile "Dokumendi väljavõtte päring - diagnoosid" peab olema lubatud päringus mitu diagnoosikoodi. Parandus: Gerli Kriiska 12.08.2008-->
+					<xs:element name="observation.code" type="RCMR_MT000003UV_Extension.Observation.code" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element name="observation.interpretationCode" type="RCMR_MT000003UV_Extension.Observation.interpretationCode" nillable="true" minOccurs="0"/>
+					<xs:element name="observation.code.qualifier" type="RCMR_MT000003UV_Extension.Observation.code.qualifier" nillable="true" minOccurs="0"/>
+					<xs:element name="encompassingEncounter.code" type="RCMR_MT000003UV_Extension.EncompassingEncounter.code" nillable="true" minOccurs="0"/>
+					<xs:element name="substanceAdministration.effectiveTime" type="RCMR_MT000003UV_Extension.SubstanceAdministration.effectiveTime" nillable="true" minOccurs="0"/>
+					<!-- Ravivorm (retseptide päringu jaoks) Taavi Tasuja 02.01.2013 -->
+					<xs:element name="substanceAdministration.administrationUnitCode" type="RCMR_MT000003UV_Extension.substanceAdministration.administrationUnitCode" nillable="true" minOccurs="0"/>
+					<!-- Retsepti või ravimi päring (retseptide päringu jaoks) Taavi Tasuja 03.01.2013 -->
+					<xs:element name="substanceAdministration.Code" type="RCMR_MT000003UV_Extension.substanceAdministration.Code" nillable="true" minOccurs="0"/>
+					<!-- Id (ülesvõtte ligipääsu päringu jaoks) Gerli Kriiska 24.03.2014-->
+					<xs:element name="procedure.id" type="RCMR_MT000003UV_Extension.Procedure.id" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element name="procedure.effectiveTime" type="RCMR_MT000003UV_Extension.Procedure.effectiveTime" nillable="true" minOccurs="0"/>
+					<!-- Modaliteet (uuringute päringu jaoks) Gerli Kriiska 14.03.2014-->
+					<xs:element name="procedure.methodCode" type="RCMR_MT000003UV_Extension.Procedure.methodCode" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<!-- EBMeDS algus. Gerli Kriiska 3.3.2010 -->
+					<xs:element ref="DSSRequest" minOccurs="0"/>
+					<!--kiirabikaartide numbrite vahemik-->
+					<xs:element name="clinicalDocument.interval" type="RCMR_MT000003UV_Extension.ClinicalDocument.interval" nillable="true" minOccurs="0"/>
+					<!--Digitaalselt allkirjastatud-->
+					<xs:element name="clinicalDocument.signed" type="RCMR_MT000003UV_Extension.ClinicalDocument.signed" nillable="true" minOccurs="0"/>
+					<!--Kiiraabibrigaad-->
+					<xs:element name="brigadeInfo" type="RCMR_MT000003UV_Extension.BrigadeInfo" nillable="true" minOccurs="0"/>
+					<!--Dokumendi staatus (tervisetõendite päringu jaoks). Gerli Kriiska 07.06.2012-->
+					<xs:element name="clinicalDocument.status" type="RCMR_MT000003UV_Extension.ClinicalDocument.status" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<!-- Väljastatud ravim (retseptide päringu jaoks) Taavi Tasuja 02.01.2013 -->
+					<xs:element name="PackagedMedicine.Code" type="RCMR_MT000003UV_Extension.PackagedMedicine.Code" nillable="true" minOccurs="0"/>
+					<!--Retsepti staatus (retseptide päringu jaoks) Taavi Tasuja 08.01.2013-->
+					<xs:element name="ClinicalDocument.serviceEventStatus" type="RCMR_MT000003UV_Extension.ClinicalDocument.serviceEventStatus" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<!-- Retsepti aegumise kuupäev(retseptide päringu jaoks) Taavi Tasuja 09.01.2013-->
+					<xs:element name="ClinicalDocument.expirationTime" type="RCMR_MT000003UV_Extension.ClinicalDocument.expirationTime" nillable="true" minOccurs="0"/>
+					<!-- Ravimi väljastamise kuupäev (retseptide päringu jaoks) Taavi Tasuja 09.01.2013-->
+					<xs:element name="substanceAdministration.distributorTime" type="RCMR_MT000003UV_Extension.substanceAdministration.distributorTime" nillable="true" minOccurs="0"/>
+					<!-- VSR-il on vaja pärida protseduure : Taavi Tasuja 07.04.2014-->
+					<xs:element name="procedure.code" type="RCMR_MT000003UV_Extension.Procedure.code" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<!-- hospitalisserimiskoha id(kiirabikaartide nimekirja päring) Julia Starovoitova 5.05.2014-->
+					<xs:element name="hospitalizationOrganization.id" type="RCMR_MT000003UV_Extension.HospitalizationOrganization.id" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<!-- VSR pärib uuringu paiget (MT306) : Taavi Tasuja 16.05.2016-->
+					<xs:element name="targetSiteCode.code" type="RCMR_MT000003UV_Extension.targetSiteCode.code" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<!-- Asünkroonse päringu võti (MT328) : Taavi Tasuja 14.09.2016-->
+					<xs:element name="executingQuery" type="II" minOccurs="0"/>
+					<!-- Vigaste dokumentide päringusse tunnus vea info tagastamise kohta (MT300) : Gerli Kriiska 03.11.2016-->
+					<xs:element name="acknowledgementDetail" type="RCMR_MT000003UV_Extension.acknowledgementDetail" nillable="true" minOccurs="0"/>
+					<!-- Sektsiooni kood (MT337 täiendused seoses analüüsivastuste pärimisega) : Taavi Tasuja 09.11.2016-->
+					<xs:element name="section.code" type="RCMR_MT000003UV_Extension.section.code" nillable="true" minOccurs="0"/>
+					<!-- Proovimaterjali tüüp (MT337 täiendused seoses analüüsivastuste pärimisega) : Taavi Tasuja 09.11.2016-->
+					<xs:element name="specimenNatural.code" type="RCMR_MT000003UV_Extension.specimenNatural.code" nillable="true" minOccurs="0"/>
+					<!-- Proovinõu identifikaator (MT337 täiendused seoses analüüsivastuste pärimisega) : Taavi Tasuja 09.11.2016-->
+					<xs:element name="specimen.id" type="RCMR_MT000003UV_Extension.specimen.id" nillable="true" minOccurs="0"/>
+					<!-- Vigaste dokumentide TSK-st välja jätmise tunnus (MT299) : Gerli Kriiska 18.11.2016-->
+					<xs:element name="skipUnvalidDocuments" type="RCMR_MT000003UV_Extension.skipUnvalidDocuments" nillable="true" minOccurs="0"/>
+					<!-- TSK tervishoiutöötajale : Gerli Kriiska 12.04.2019-->
+					<xs:element name="pushRegistriesUpdate" type="RCMR_MT000003UV_Extension.pushRegistriesUpdate" nillable="true" minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="HL7-Domain" fixed="RCMR_RM000000"/>
+				<xs:attribute name="HL7-ClassName" use="optional"/>
+				<xs:attribute name="realmCode" fixed="EE"/>
+			</xs:extension>
+			<!-- HL7 domeen, millest laiendus on pärit-->
+			<!-- põhiklassi kood-->
+			<!-- valdkonna täpsustus-->
+		</xs:complexContent>
+	</xs:complexType>
+</xs:schema>

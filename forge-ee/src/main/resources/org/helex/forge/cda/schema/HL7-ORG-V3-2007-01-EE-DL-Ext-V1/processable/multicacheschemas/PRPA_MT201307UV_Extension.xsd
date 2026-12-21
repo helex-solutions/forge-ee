@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:hl7="urn:hl7-org:v3"
+           xmlns="urn:hl7-EE-DL-Ext:v1"
+           xmlns:ext="urn:hl7-EE-DL-Ext:v1"
+           targetNamespace="urn:hl7-EE-DL-Ext:v1"
+           elementFormDefault="qualified"
+           attributeFormDefault="qualified">
+    <xs:include schemaLocation="../../../HL7-ORG-V3-2007-01/processable/coreschemas/datatypes.xsd"/>
+    <xs:include schemaLocation="../../../HL7-ORG-V3-2007-01/processable/coreschemas/voc.xsd"/>
+    <xs:include schemaLocation="../coreschemas/infrastructureRoot_EE01.xsd"/>
+    <xs:import schemaLocation="../../../HL7-ORG-V3-2007-01/processable/multicacheschemas/PRPA_MT201307UV.xsd" namespace="urn:hl7-org:v3"/>
+
+    <xs:complexType name="PRPA_MT201307UV_Extension.Entry">
+        <xs:sequence>
+            <xs:element name="code" type="CD"/>
+        </xs:sequence>
+        <xs:attribute name="typeCode" type="x_ActRelationshipEntry" use="optional" default="COMP"/>
+    </xs:complexType>
+
+    <xs:complexType name="PRPA_MT201307UV_Extension.ConsentTypeCode">
+        <xs:sequence>
+            <xs:element name="entry" type="PRPA_MT201307UV_Extension.Entry" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PRPA_MT201307UV_Extension.ParameterList">
+        <xs:complexContent>
+            <xs:extension base="hl7:PRPA_MT201307UV.ParameterList">
+                <xs:sequence>
+                    <xs:group ref="InfrastructureRootElements"/>
+                    <xs:element name="consentTypeCode" type="PRPA_MT201307UV_Extension.ConsentTypeCode" minOccurs="0" maxOccurs="1"/>
+                </xs:sequence>
+                <xs:attributeGroup ref="InfrastructureRootAttributes"/>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+</xs:schema>

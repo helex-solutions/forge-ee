@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Kristjan Tamm 07.05.2010 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:hl7-EE-DL-Ext:v1"
+		   xmlns:ext="urn:hl7-EE-DL-Ext:v1"
+		   xmlns:hl7="urn:hl7-org:v3"
+           targetNamespace="urn:hl7-EE-DL-Ext:v1"
+           elementFormDefault="qualified">
+
+	<xs:include schemaLocation="../coreschemas/infrastructureRoot_EE01.xsd"/>
+	<xs:include schemaLocation="COCT_MT050000UV_EE01.xsd"/>
+	<xs:include schemaLocation="COCT_MT120000UV_EE01.xsd"/>
+
+	<xs:complexType name="COCT_MT050002UV07_Extension.Patient">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<!--  ei kasuta 
+			<xs:element name="id" type="CS" minOccurs="1" maxOccurs="unbounded"/>-->
+			<xs:element name="addr" type="CS" minOccurs="0" maxOccurs="unbounded"/>
+			<!--
+			<xs:choice>
+			-->
+				<xs:element name="patientPerson" type="COCT_MT050002UV07_Extension.Person" nillable="true"
+							minOccurs="1"
+							maxOccurs="1"/>
+			<!-- extension  -->			
+			<xs:element name="subjectOf" type="COCT_MT050002UV07_Extension.Subject4" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+
+
+			<!-- end of extension -->
+				<!--<xs:element name="patientNonPersonLivingSubject"
+							type="COCT_MT050002UV07.NonPersonLivingSubject"
+							nillable="true"
+							minOccurs="1"
+							maxOccurs="1"/>
+			</xs:choice>
+			<xs:element name="providerOrganization" type="COCT_MT150003UV03.Organization"
+						nillable="true"
+						minOccurs="0"
+						maxOccurs="1"/>
+						-->
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<!-- extension  -->
+		<xs:attribute name="HL7-Domain" fixed="COCT"/>
+		<xs:attribute name="realmCode" fixed="EE" />
+		<!-- end of extension -->
+		<xs:attribute name="classCode" type="RoleClassPatient" use="required"/>
+	</xs:complexType>
+
+	<xs:complexType name="COCT_MT050002UV07_Extension.Person">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="name" type="PN" minOccurs="1" maxOccurs="unbounded"/>
+			<xs:element name="administrativeGenderCode" type="CE" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="birthTime" type="TS" minOccurs="0" maxOccurs="1"/>
+			<!--  ei kasuta
+			<xs:element name="birthPlace" type="COCT_MT050002UV07.BirthPlace" nillable="true"
+						minOccurs="0"
+						maxOccurs="1"/>
+						-->
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="classCode" type="EntityClass" use="optional" fixed="PSN"/>
+		<xs:attribute name="determinerCode" type="EntityDeterminer" use="optional" fixed="INSTANCE"/>
+	</xs:complexType>
+
+	<xs:complexType name="COCT_MT050002UV07_Extension.Subject4">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="administrativeObservation"
+						type="COCT_MT120000UV.Observation_EE01"
+						nillable="true"
+						minOccurs="1"
+						maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="ParticipationTargetSubject" use="required"/>
+	</xs:complexType>		
+
+</xs:schema>

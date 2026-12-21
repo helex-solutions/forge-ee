@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Kristjan Tamm 12.05.2010 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:hl7="urn:hl7-org:v3"
+		   xmlns="urn:hl7-EE-DL-Ext:v1"
+		   xmlns:ext="urn:hl7-EE-DL-Ext:v1"
+           targetNamespace="urn:hl7-EE-DL-Ext:v1"
+           elementFormDefault="qualified">
+
+	<xs:include schemaLocation="../coreschemas/infrastructureRoot_EE01.xsd"/>
+	<xs:import schemaLocation="../../../HL7-ORG-V3-2010-05/processable/multicacheschemas/PRPA_MT403002UV02.xsd" namespace="urn:hl7-org:v3"/>
+	<xs:include schemaLocation="COCT_MT050002UV07_Extension.xsd"/>
+	
+	<!-- patsient 0..n, muudetud on ainult subject elemendi kordsust -->
+	<xs:complexType name="PRPA_MT403002UV02_Extension.RescueEncounterEvent">
+		<xs:complexContent>
+			<xs:extension base="hl7:PRPA_MT403002UV02.EmergencyEncounterEvent">
+				<xs:sequence>
+					<xs:group ref="InfrastructureRootElements"/>
+					<xs:element name="subject" type="PRPA_MT403002UV02_Extension.Subject" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+				<xs:attribute name="HL7-Domain" fixed="PRPA"/>
+				<xs:attribute name="realmCode" fixed="EE" />
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+
+	<xs:complexType name="PRPA_MT403002UV02_Extension.Subject">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="patient" type="COCT_MT050002UV07_Extension.Patient" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="typeCode" type="ParticipationTargetSubject" use="required"/>
+		<xs:attribute name="contextControlCode" type="ContextControl" use="optional" default="OP"/>
+		<xs:attribute name="HL7-Domain" fixed="COCT"/>
+		<xs:attribute name="realmCode" fixed="EE" />
+	</xs:complexType>
+
+</xs:schema>

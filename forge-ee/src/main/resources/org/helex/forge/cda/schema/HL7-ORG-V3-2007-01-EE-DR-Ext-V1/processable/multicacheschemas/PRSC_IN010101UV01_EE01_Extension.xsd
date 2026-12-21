@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSpy v2009 sp1 (http://www.altova.com) by Gerli Kriiska (Mebius IT OÜ) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns="urn:hl7-EE-DL-Ext:v1" xmlns:hl7="urn:hl7-org:v3" targetNamespace="urn:hl7-EE-DL-Ext:v1" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<!-- kasutatakse standardseid HL7 andmetüüpe ja kodeerimissüsteeme -->
+	<xs:import schemaLocation="../../../HL7-ORG-V3-2007-01/processable/coreschemas/datatypes.xsd"/>
+	<xs:include schemaLocation="../../../HL7-ORG-V3-2007-01/processable/coreschemas/voc.xsd"/>
+	<!-- Gerli Eltermaa, 05.11.2018, lisatud õige schema viide-->
+	<xs:import namespace="urn:hl7-org:v3" schemaLocation="../../../HL7-ORG-V3-2007-01-EE-DR-Ext-V2/processable/multicacheschemas/COCT_MT190000UV04_EE02.xsd"/>
+	<xs:import namespace="urn:hl7-org:v3" schemaLocation="../../../HL7-ORG-V3-2007-01/processable/multicacheschemas/COCT_MT290002UV.xsd"/>
+	<xs:import namespace="urn:hl7-org:v3" schemaLocation="../../../HL7-ORG-V3-2007-01/processable/multicacheschemas/COCT_MT110102UV04.xsd"/>
+	<!-- HL7 LAIENDAMISE VAHEKLASSI PÄIS ALGUS-->
+	<xs:element name="HL7ExtensionWrapper">
+		<xs:annotation>
+			<xs:documentation>
+HL7extensionWrapper HL7 skeemade laiendamiseks.
+
+HL7 standardist otsitakse välja parajasti vajalik XML element. Lisatava elemendi kirjeldus lisatakse käesolevasse faili.
+Viide uuele elemendile lisatakse xs:element välja xs:sequence sektsioonis. 
+
+Otsest HL7 skeema importi (include/import lausega) takistavad käesoleva laienduse ja HL7 skeemade erinevad nimerumid.
+
+HL7extensionWrapper  omab täiendavaid atribuute:
+HL7-Domain - HL7 domeen, kust sõnum pärineb, millega standardit laiendatakse
+HL7-ClassName - põhiobjekti classCode, mida kasutatakse
+realmCode="EE" - kasutusvaldkonna määrang, Eesti sisene kasutamine
+			</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="Extension.HL7extensionWrapper"/>
+				<!-- HL7 laiendamise vaheklass-->
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- HL7 LAIENDAMISE VAHEKLASSI PÄIS LÕPP-->
+	<!-- HL7 LAIENDAMISE VAHEKLASS ALGUS-->
+	<xs:complexType name="Extension.HL7extensionWrapper">
+		<xs:sequence>
+			<!-- element, millega skeemat laiendatakse-->
+			<xs:element name="financialTransaction" type="hl7:COCT_MT190000UV04.FinancialTransaction" nillable="true" minOccurs="0"/>
+			<!-- Indrek Ulst: Lisatud element payor -->
+			<xs:element name="payorAccount" type="hl7:COCT_MT110102UV04.Account" nillable="true" minOccurs="0"/>
+			<xs:element name="billableClinicalService" type="hl7:COCT_MT290002UV.BillableClinicalService" nillable="true" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="HL7-Domain" fixed="COCT"/>
+		<xs:attribute name="realmCode" fixed="EE"/>
+		<!-- HL7 domeen, millest laiendus on pärit-->
+		<!-- põhiklassi kood-->
+		<!-- valdkonna täpsustus-->
+	</xs:complexType>
+	<!-- HL7 LAIENDAMISE VAHEKLASS LÕPP-->
+</xs:schema>

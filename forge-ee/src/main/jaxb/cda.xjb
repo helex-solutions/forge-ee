@@ -19,6 +19,14 @@
     <jaxb:schemaBindings>
       <jaxb:package name="org.helex.forge.cda.v3"/>
     </jaxb:schemaBindings>
+    <!-- Preserve absent versus xsi:nil for the optional medication content element. -->
+    <jaxb:bindings node="//xs:complexType[@name='POCD_MT000040.Material']/xs:sequence/xs:element[@ref='epsos:asContent']">
+      <jaxb:property generateElementProperty="true"/>
+    </jaxb:bindings>
+    <!-- The current schema has distinct status and completion extension points. -->
+    <jaxb:bindings node="//xs:complexType[@name='POCD_MT000040.ClinicalDocument']/xs:sequence/xs:any[1]">
+      <jaxb:property name="statusExtension"/>
+    </jaxb:bindings>
     <!-- section, observationMedia and regionOfInterest carry both an `id` element (II) and an
          `ID` attribute (the narrative anchor); xjc would name both `id`. -->
     <jaxb:bindings node="//xs:attribute[@name='ID']" multiple="true">

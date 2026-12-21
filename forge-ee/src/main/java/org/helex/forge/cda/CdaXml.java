@@ -73,7 +73,6 @@ public final class CdaXml {
     /** Classpath root of the vendored schema set the classes are generated from. */
     static final String SCHEMA_ROOT = "/org/helex/forge/cda/schema/";
 
-    private static final String CDA_SCHEMA = "HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd";
     private static final String EXT_SCHEMA =
             "HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd";
 
@@ -291,7 +290,7 @@ public final class CdaXml {
                 // consumer packaged that way cannot load the schema set at all (ExceptionInInitializerError).
                 f.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "file,jar,nested");
                 f.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-                return f.newSchema(new StreamSource[] {source(CDA_SCHEMA), source(EXT_SCHEMA)});
+                return f.newSchema(new StreamSource[] {source("cda-schema-wrapper.xsd"), source(EXT_SCHEMA)});
             } catch (SAXException ex) {
                 throw new IllegalStateException("cannot load the vendored CDA schema set", ex);
             }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Include both schema roots in one grammar so medication imports can resolve infrastructure groups. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:hl7-org:v3" elementFormDefault="qualified">
+  <xs:include schemaLocation="HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/processable/coreschemas/infrastructureRoot.xsd"/>
+  <xs:include schemaLocation="HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd"/>
+</xs:schema>
