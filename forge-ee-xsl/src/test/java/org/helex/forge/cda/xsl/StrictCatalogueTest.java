@@ -1,0 +1,130 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import org.junit.jupiter.api.Test;
+
+class StrictCatalogueTest {
+    private static final String A = "a".repeat(64);
+    private static final String B = "b".repeat(64);
+
+    private static StrictCatalogue parse(String... lines) {
+        return StrictCatalogue.parse((String.join("\n", lines) + "\n").getBytes(StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void thePinnedCatalogueLoadsAndItsDigestIsItsBytes() throws Exception {
+        StrictCatalogue pinned = StrictCatalogue.pinned();
+        try (InputStream in = CdaStylesheets.class.getResourceAsStream(StrictCatalogue.RESOURCE)) {
+            assertEquals(StrictCatalogue.sha256(in.readAllBytes()), pinned.sha256());
+        }
+        StrictCatalogue.Entry pilot = pinned.entry("8.1/epikriis.xsl");
+        assertNotNull(pilot);
+        assertTrue(pilot.renders());
+        assertTrue(pilot.records().size() > 50);
+        assertTrue(pilot.hiddenClasses().contains("show-in-print"));
+        // Both pilot entries draw their lab table with the forge module, pinned like any other resource.
+        assertEquals(java.util.List.of("strict/labs.xsl"), pilot.modules());
+        assertTrue(pilot.resources().containsKey("strict/labs.xsl"));
+        assertEquals(
+                java.util.List.of("strict/labs.xsl"),
+                pinned.entry("9.0/saatekiri.xsl").modules());
+        assertTrue(pinned.entry("9.0/saatekiri.xsl").prelineClasses().contains("analyse-remark"));
+        assertFalse(pilot.prelineClasses().contains("analyse-remark"), "8.1 CSS keeps no line breaks in lab cells");
+        // An entry the catalogue does not list is not supported, however it appears in the research inventory.
+        assertEquals(null, pinned.entry("7.0/main.xsl"));
+    }
+
+    @Test
+    void appliesARecordOnlyToEntriesPinningTheSameBytes() {
+        StrictCatalogue catalogue = parse(
+                "entry\tv/one.xsl\tpilot\tn",
+                "resource\tv/one.xsl\tv/one.xsl\t" + A,
+                "resource\tv/one.xsl\tv/common.xsl\t" + A,
+                "entry\tv/two.xsl\tunsupported\tn",
+                "resource\tv/two.xsl\tv/two.xsl\t" + A,
+                "resource\tv/two.xsl\tv/common.xsl\t" + B,
+                "record\tR000000000001\tv/common.xsl\t" + A + "\t/x[1]\tdiv\tDROP\tmenu");
+        assertEquals(1, catalogue.entry("v/one.xsl").recordsFor("v/common.xsl").size());
+        assertTrue(catalogue.entry("v/two.xsl").recordsFor("v/common.xsl").isEmpty());
+        assertFalse(catalogue.entry("v/two.xsl").renders());
+    }
+
+    @Test
+    void rejectsMalformedDuplicateOrIncompleteLines() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String record = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\tdiv\tDROP\tmenu";
+        String[][] bad = {
+            {entry},
+            {entry, self, self},
+            {entry, self, "resource\tv/one.xsl\t../etc/passwd\t" + A},
+            {entry, self, "resource\tv/other.xsl\tv/other.xsl\t" + A},
+            {entry, self, "resource\tv/one.xsl\tv/x.xsl\tnot-a-digest"},
+            {entry, self, record, record},
+            {entry, self, record, record.replace("R000000000001", "R000000000002")},
+            {entry, self, record.replace("DROP", "HIDE")},
+            {entry, self, record.replace("R000000000001", "R1")},
+            {entry, self, record.replace("\tmenu", "\t")},
+            {entry, self, "hide\tv/one.xsl\tstyle\tx"},
+            {entry, self, "preline\tv/one.xsl\tid\tx"},
+            {entry, self, "flag\tv/one.xsl\tid\tx"},
+            {entry, self, "flag\tv/other.xsl\tclass\tx"},
+            // A select line names an id or an id prefix of a known entry, as a plain token.
+            {entry, self, "select\tv/one.xsl\tclass\tx"},
+            {entry, self, "select\tv/other.xsl\tid\tx"},
+            {entry, self, "select\tv/one.xsl\tid\ta b"},
+            {entry, self, "select\tv/one.xsl\tid-prefix\t"},
+            {entry, self, "select\tv/one.xsl\tid"},
+            // A module must be a forge stylesheet under strict/, pinned for its entry, named once.
+            {entry, self, "module\tv/one.xsl\tstrict/labs.xsl"},
+            {entry, self, "resource\tv/one.xsl\tv/mod.xsl\t" + A, "module\tv/one.xsl\tv/mod.xsl"},
+            {entry, self, "resource\tv/one.xsl\tstrict/labs.css\t" + A, "module\tv/one.xsl\tstrict/labs.css"},
+            {
+                entry,
+                self,
+                "resource\tv/one.xsl\tstrict/labs.xsl\t" + A,
+                "module\tv/one.xsl\tstrict/labs.xsl",
+                "module\tv/one.xsl\tstrict/labs.xsl"
+            },
+            {entry, self, "module\tv/other.xsl\tstrict/labs.xsl"},
+            {entry, self, "unknown\tline"}
+        };
+        for (String[] lines : bad) {
+            assertThrows(IllegalStateException.class, () -> parse(lines), String.join(" | ", lines));
+        }
+        assertThrows(IllegalStateException.class, () -> StrictCatalogue.parse(new byte[] {(byte) 0xff, '\n'}));
+    }
+
+    @Test
+    void anEntrySelectsTheIdsItsPageActsOnWhateverTheirCase() {
+        StrictCatalogue.Entry entry = parse(
+                        "entry\tv/one.xsl\tpilot\tn",
+                        "resource\tv/one.xsl\tv/one.xsl\t" + A,
+                        "hide\tv/one.xsl\tid\tprint-select",
+                        "select\tv/one.xsl\tid\tanalysis-table",
+                        "select\tv/one.xsl\tid-prefix\tdiv-uuring-")
+                .entry("v/one.xsl");
+        for (String id : new String[] {
+            "analysis-table",
+            "Analysis-TABLE",
+            "print-select",
+            "PRINT-SELECT",
+            "div-uuring-",
+            "div-uuring-7",
+            "DIV-Uuring-x"
+        }) {
+            assertTrue(entry.selectsId(id), id);
+        }
+        for (String id :
+                new String[] {"REFCAUSE", "analysis-table2", "xanalysis-table", "div-uuring", "div-ravim-1", ""}) {
+            assertFalse(entry.selectsId(id), id);
+        }
+    }
+}

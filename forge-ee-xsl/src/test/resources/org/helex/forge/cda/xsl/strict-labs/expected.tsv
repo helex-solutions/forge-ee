@@ -1,0 +1,82 @@
+# What the strict lab module does with each lab-view document, where it does not simply draw what the published
+# script draws. One line per baseline name:
+#   refuse   a fragment of the module's reason
+#   correct  how the module's table differs from the page's, ;-separated, and nothing else may differ:
+#              TEXT normal|abnormal   the next result the page shows as "undefined" (status corrections)
+#              FIELD: FROM => TO      every date, time, result, flag (by result), remark (TO "-" removes the row)
+#                                     or name equal to FROM; an edit that matches nothing fails
+#              base: NAME             start from the page's drawing of another document (a twin) instead
+#   skip     why the document is not compared
+# A fourth column, wrapped N, takes exactly N line breaks the page draws where the module draws a space as that space.
+# forge-ee renders the page with Saxon-HE, whose indenter wraps a long text line of the page's copy of the document at a
+# space and has no setting to stop it; a 9.0 pre-line cell shows the wrap. The module breaks a line only where the
+# document does. Never the other way round, and any other count fails, so a document break the module joined is not
+# absorbed.
+# Every case__defect-X is refused or corrected and its case__twin-X, absent here, must read the same.
+#
+# A status at level 1 or 2 shows its status text, flagged by the page's own level-3 rule: abnormal if nullified, or
+# if the value the level would show is not normal against its reference values (owner decision 2026-12-16; the
+# page's level-3 rule is captured in case__status-level3-flags).
+case__defect-status-level1	correct	katkestatud normal
+case__defect-status-level2	correct	tühistatud abnormal
+case__defect-status-flags	correct	tellitud abnormal; katkestatud normal; tellitud abnormal; tühistatud abnormal; katkestatud normal; katkestatud normal
+# The official lab answer of referral/Vastus_saatekirjale.xml in the pilot frames: MCH, MCHC, Pct nullified, Kaalium aborted.
+case__answer-in-epikriis	correct	tühistatud abnormal; tühistatud abnormal; tühistatud abnormal; katkestatud normal
+case__answer-in-referral	correct	tühistatud abnormal; tühistatud abnormal; tühistatud abnormal; katkestatud normal	wrapped 9
+#
+# The other portal defects, one by one (owner decisions 2026-12-16).
+case__defect-short-date	correct	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014
+case__defect-month-overflow	correct	time: 16.01.2015 10:30 => 201413161030
+case__defect-dollar	correct	remark: Tulemuse märkus: hind 5{analyse1.remark} ja $ => Tulemuse märkus: hind 5$& ja $$
+case__defect-markup-text	correct	remark: Tulemuse tõlgendus: => -
+case__defect-markup-indented	correct	remark: Tulemuse tõlgendus: => -
+case__defect-lowest-sort	correct	flag: <10 >9 => abnormal
+case__defect-string-equal	correct	flag: 3.50 => normal
+case__defect-interval-in-range	correct	flag: <10 >5 => normal
+case__defect-ratio-bound-result	correct	flag: <=1:40 => normal
+# A ratio result whose denominator equals an inclusive bound's only as a plain decimal (owner decision 2026-12-16, row 13).
+case__defect-ratio-notation	correct	flag: 1:40.0 => normal
+# The same ratio, its denominator equal to the bound only in another number notation (row 13 keeps it refused).
+case__defect-ratio-bound-notation	refuse	a result at an inclusive bound is equal to it only in another number notation
+case__defect-inclusive-result	correct	result: <5 => <=5
+case__defect-attr-amp-brace	correct	base: case__twin-attr-amp-brace; name: amp & {x} => amp &{x}
+case__defect-several-ana	correct	base: case__twin-several-ana
+case__defect-two-values	refuse	several lab results where the script reads one
+case__defect-two-ranges	refuse	several reference ranges where the script reads one
+case__defect-refusal-wins	refuse	several reference ranges where the script reads one
+case__defect-interval-open	refuse	an open interval result against a two-sided range
+case__defect-interval-crossing	refuse	an interval result crosses a bound of a two-sided range
+case__defect-ratio-opposite	refuse	a ratio bound result against a reference that is not a bound the same way
+# The conservative refusals: one case per reason the module raises, each beside a twin both draw alike. Every reason
+# in strict/labs.xsl is named by a refuse line here (LabViewEquivalenceTest.everyModuleReasonHasACaseAndIsInTheTable).
+case__defect-radix	refuse	a number in radix notation
+case__defect-bound-notation	refuse	a result at an inclusive bound is equal to it only in another number notation
+case__defect-bound-not-number	refuse	a bound that is not a plain number
+case__defect-interval-ratio	refuse	an interval ratio result is compared as text
+case__defect-ratio-no-denominator	refuse	a ratio result without a denominator value is compared as NaN
+case__defect-interval-not-number	refuse	an interval with a value that is not a number against a lower bound
+case__defect-time-supplementary	refuse	a time holds a supplementary character
+case__defect-time-nan	refuse	a time the script shows as NaN
+case__defect-value-markup	refuse	a lab text field holds markup
+case__defect-two-reference-values	refuse	several reference values where the script reads one
+case__defect-two-results-level3	refuse	several lab results where the script reads one
+# Namespaces bound to other prefixes (owner decision 2026-12-16, item 15; correction row 12). Under hl7: the page's
+# copy does not parse and it draws no rows; under ns: (which the script removes from element names only) or another
+# xsi prefix it misses an xsi:type of ED, drops the reference and flags the result. The port reads names and the type
+# by namespace and draws what the page draws for the plain twin. case__prefix-ns-text and an extension namespace under
+# another prefix (in case__defect-prefix-ext) the page already reads like the plain document.
+case__defect-prefix-sample	correct	base: case__twin-prefix-sample
+case__defect-prefix-values	correct	base: case__twin-prefix-values
+case__defect-prefix-text	correct	base: case__twin-prefix-text
+case__defect-prefix-ns-values	correct	base: case__twin-prefix-ns-values
+case__defect-prefix-ext	correct	base: case__twin-prefix-ext
+# The 8.0 lab script and template (strict/labs-8.0.xsl). Its page flags a coded result equal to its coded reference,
+# since it compares it with a truth value (proposed correction, 2026-12-20).
+case__defect-8.0-coded	correct	flag: negatiivne => normal
+# It draws no table for a document whose copy it cannot parse; the module reads the document (proposed correction).
+case__defect-8.0-attr-lt	correct	base: case__twin-8.0-attr-lt; name: lt 5 => lt <5
+case__answer-in-8.0	correct	tühistatud abnormal; tühistatud abnormal; tühistatud abnormal; katkestatud normal
+# vastusSaatekirjale.xsl (8.0, 8.1) carries its own inline copy of the lab script with its own template; not ported yet.
+sample__readable_REFERRAL_ANSWER_V9	skip	8.1 vastusSaatekirjale inline lab script
+sample__referral_Vastus_saatekirjale	skip	8.1 vastusSaatekirjale inline lab script
+sample__readable_REFERRAL_ANSWER_V8	skip	8.0 vastusSaatekirjale inline lab script

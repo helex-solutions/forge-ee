@@ -1,0 +1,102 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import org.junit.jupiter.api.Test;
+import org.w3c.dom.Document;
+
+class StrictInstrumenterTest {
+    private static final String X = "{http://www.w3.org/1999/XSL/Transform}";
+    private static final String SHA = "b".repeat(64);
+    private static final byte[] MODULE = ("""
+            <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+              <xsl:import href="other.xsl"/>
+              <xsl:template match="/">
+                <div id="menu"><a href="#x">Menu</a></div>
+                <p class="show-in-print">Print only</p>
+                <xsl:element name="span"><xsl:attribute name="class">x</xsl:attribute>Dynamic</xsl:element>
+                <xsl:value-of select="."/>
+              </xsl:template>
+            </xsl:stylesheet>
+            """).getBytes(StandardCharsets.UTF_8);
+    private static final String TEMPLATE = "/" + X + "stylesheet[1]/" + X + "template[1]";
+
+    private static StrictCatalogue.Record record(String id, String path, String tag, StrictCatalogue.Action action) {
+        return new StrictCatalogue.Record(id, "t/m.xsl", SHA, path, tag, action, "test");
+    }
+
+    private static String text(Document doc) throws Exception {
+        StringWriter out = new StringWriter();
+        TransformerFactory.newDefaultInstance().newTransformer().transform(new DOMSource(doc), new StreamResult(out));
+        return out.toString();
+    }
+
+    @Test
+    void marksLiteralAndDynamicSitesEmptiesDropsAndDeclaresTheNonceAfterImports() throws Exception {
+        String out = text(StrictInstrumenter.instrument(
+                MODULE,
+                List.of(
+                        record("R000000000001", TEMPLATE + "/div[1]", "div", StrictCatalogue.Action.DROP),
+                        record("R000000000002", TEMPLATE + "/p[1]", "p", StrictCatalogue.Action.KEEP),
+                        record(
+                                "R000000000003",
+                                TEMPLATE + "/" + X + "element[1]",
+                                "element",
+                                StrictCatalogue.Action.KEEP)),
+                true,
+                true));
+        assertTrue(out.contains("data-forge-strict=\"{$forge-strict-nonce}:R000000000001\""), out);
+        assertFalse(out.contains("Menu"), "a DROP site loses its content");
+        assertTrue(out.contains("data-forge-strict=\"{$forge-strict-nonce}:R000000000002\""));
+        assertTrue(out.contains("Print only"));
+        assertTrue(out.contains("concat($forge-strict-nonce, ':R000000000003')"));
+        int importAt = out.indexOf("xsl:import");
+        int paramAt = out.indexOf("name=\"forge-strict-nonce\"");
+        assertTrue(importAt >= 0 && paramAt > importAt && paramAt < out.indexOf("xsl:template"), out);
+    }
+
+    @Test
+    void auditModeKeepsDroppedContentAndOnlyTheEntryDeclaresTheNonce() throws Exception {
+        String out = text(StrictInstrumenter.instrument(
+                MODULE,
+                List.of(record("R000000000001", TEMPLATE + "/div[1]", "div", StrictCatalogue.Action.DROP)),
+                false,
+                false));
+        assertTrue(out.contains("Menu"));
+        assertFalse(out.contains("name=\"forge-strict-nonce\""));
+    }
+
+    @Test
+    void rejectsAWrongMissingOrInstructionSite() {
+        for (var bad : List.of(
+                record("R000000000001", TEMPLATE + "/div[2]", "div", StrictCatalogue.Action.DROP),
+                record("R000000000001", TEMPLATE + "/div[1]", "p", StrictCatalogue.Action.DROP),
+                record("R000000000001", TEMPLATE + "/" + X + "value-of[1]", "value-of", StrictCatalogue.Action.KEEP))) {
+            assertThrows(
+                    IllegalStateException.class, () -> StrictInstrumenter.instrument(MODULE, List.of(bad), true, true));
+        }
+    }
+
+    @Test
+    void refusesADoctypeInAModule() {
+        byte[] doctype = ("<!DOCTYPE x [<!ENTITY e SYSTEM 'file:///etc/passwd'>]>"
+                        + "<xsl:stylesheet version='1.0' xmlns:xsl='http://www.w3.org/1999/XSL/Transform'/>")
+                .getBytes(StandardCharsets.UTF_8);
+        assertThrows(Exception.class, () -> StrictInstrumenter.instrument(doctype, List.of(), true, true));
+    }
+
+    @Test
+    void theEntryModuleAlwaysDeclaresTheNonceEvenWithoutRecords() throws Exception {
+        String out = text(StrictInstrumenter.instrument(MODULE, List.of(), true, true));
+        assertEquals(1, out.split("name=\"forge-strict-nonce\"", -1).length - 1);
+    }
+}

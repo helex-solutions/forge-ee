@@ -1,0 +1,139 @@
+# 7.0/saatekiri.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
+# lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
+entry	7.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
+hide	id	print-select
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	id	print-version-part
+hide	class	openable
+hide	class	show-cell-only-in-print
+preline	class	text-content
+preline	class	description-text
+flag	class	red-left-border
+site	7.0/saatekiri.xsl	32	meta	DROP	page metadata
+site	7.0/saatekiri.xsl	33	meta	DROP	page metadata
+site	7.0/saatekiri.xsl	34	script	DROP	page script; strict output runs no script
+site	7.0/saatekiri.xsl	377	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	7.0/saatekiri.xsl	1104	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	7.0/saatekiri.xsl	1307	div	DROP	side bar: section navigation menu and print menu
+site	7.0/saatekiri.xsl	1407	div	DROP	print options panel: print checkboxes and print button
+site	7.0/saatekiri.xsl	1498	div	DROP	header of a partial print; repeats the identifiers of the full header
+site	7.0/saatekiri.xsl	1507	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	1613	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	1920	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	1982	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	2020	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	2021	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	2026	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	2083	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	2121	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	2122	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	2127	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	2184	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	2222	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	2223	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	2228	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	2337	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	2372	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	2394	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	2416	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	2438	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	2460	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	2482	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	2572	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	2595	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	2910	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	2928	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	2929	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	2951	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	2982	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	2983	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3006	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	3040	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3041	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3077	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	3106	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3107	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3129	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	3147	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3148	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3170	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	3188	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3189	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3211	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	7.0/saatekiri.xsl	3229	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3230	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3534	th	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	3540	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	3553	span	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	3561	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	3580	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3581	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3586	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	3622	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	3654	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3655	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3660	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	3800	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	3927	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3928	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3954	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	3973	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	3986	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3987	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	3996	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4017	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	4028	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	4029	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	4045	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	4046	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	4065	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4080	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4152	th	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4166	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	4169	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	4217	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4219	span	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4261	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	4262	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	4265	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	4266	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	4271	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4341	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4436	span	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4439	th	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4447	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	4475	span	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4486	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4493	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4502	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4540	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	4541	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/saatekiri.xsl	4552	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4562	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4585	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4616	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4762	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	4774	input	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/saatekiri.xsl	4775	label	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/saatekiri.xsl	4783	input	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/saatekiri.xsl	4784	label	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/saatekiri.xsl	4790	input	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/saatekiri.xsl	4791	label	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/saatekiri.xsl	4814	input	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/saatekiri.xsl	4815	label	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/saatekiri.xsl	4864	input	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/saatekiri.xsl	4865	label	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/saatekiri.xsl	5128	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	5140	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	5150	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	5163	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	5250	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	5262	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	5272	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	5285	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	5321	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	5364	td	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	5470	div	KEEP	content the screen view shows only in print or on click

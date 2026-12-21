@@ -105,6 +105,13 @@ centre's publication at
 
   https://pub.e-tervis.ee/standards2/Standards/{version}/XSL/
 
+except four files, changed here to correct their display. In
+oendusepikriis.xsl of versions 8.0, 8.1, 8.2 and 9.0, the oedema label
+"Esineb turseid: :" loses its doubled colon. In 8.0/oendusepikriis.xsl, the
+pressure ulcer section ("Lamatis") with its risk scores is shown whenever the
+document carries a risk assessment, and the pressure ulcer table only when it
+carries a pressure ulcer; the published file shows neither without an ulcer.
+
 According to the centre, its catalogue at https://akk.tehik.ee now holds
 these collections exactly as they were published there; later copies are
 taken from the catalogue. They fall under the centre's statement of 16 December 2026 above: free

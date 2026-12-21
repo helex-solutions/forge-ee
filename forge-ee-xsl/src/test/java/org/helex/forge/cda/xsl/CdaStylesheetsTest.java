@@ -33,6 +33,43 @@ class CdaStylesheetsTest {
     }
 
     @Test
+    @DisplayName("a path with a dot segment renders with 7.0: it cannot reach another version's file")
+    void aDotSegmentFallsBackTo70() throws Exception {
+        String seven = CdaStylesheets.render(
+                        withStylesheet(sample(), "http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/main.xsl"))
+                .html();
+        for (String path : java.util.List.of(
+                "8.1/XSL/../1.0/0.9/main.xsl",
+                "8.1/XSL/./main.xsl",
+                "8.1/XSL//main.xsl",
+                "8.1/XSL/..\\1.0\\0.9\\main.xsl")) {
+            CdaStylesheets.Rendered r = CdaStylesheets.render(
+                    withStylesheet(sample(), "http://pub.e-tervis.ee/standards2/Standards/" + path));
+            assertThat(r.version()).as(path).isEqualTo(CdaStylesheets.DEFAULT_VERSION);
+            assertThat(r.html()).as(path).isEqualTo(seven);
+        }
+    }
+
+    @Test
+    @DisplayName("a 1.0 document of any variant renders with 7.0: the vendored 1.0 collection is not selected")
+    void historical10FallsBackTo70() throws Exception {
+        for (String variant : java.util.List.of("0.9", "0.91", "1.0")) {
+            String href = "http://pub.e-tervis.ee/standards2/Standards/1.0/XSL/" + variant + "/main.xsl";
+            assertThat(CdaStylesheets.class.getResource(CdaStylesheets.XSL_ROOT + "1.0/" + variant + "/main.xsl"))
+                    .as("vendored " + variant)
+                    .isNotNull();
+            CdaStylesheets.Rendered r = CdaStylesheets.render(withStylesheet(sample(), href));
+            assertThat(r.declared()).as(variant).isEqualTo(href);
+            assertThat(r.version()).as(variant).isEqualTo(CdaStylesheets.DEFAULT_VERSION);
+            assertThat(r.html())
+                    .as(variant)
+                    .isEqualTo(CdaStylesheets.render(withStylesheet(
+                                    sample(), "http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/main.xsl"))
+                            .html());
+        }
+    }
+
+    @Test
     @DisplayName("every vendored main.xsl compiles and renders the sample")
     void everyMain() throws Exception {
         for (String v : CdaStylesheets.VERSIONS) {

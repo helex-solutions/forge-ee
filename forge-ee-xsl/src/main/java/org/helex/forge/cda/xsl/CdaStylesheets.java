@@ -7,6 +7,7 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.xml.XMLConstants;
@@ -47,12 +48,16 @@ public final class CdaStylesheets {
     static final String XSL_ROOT = "/org/helex/forge/cda/xsl/";
 
     /**
-     * The set a document naming no stylesheet, or one not vendored, renders with: 7.0, the version TIS documents
-     * were seen to name (ee-test, 2026-11-24). Every published version is vendored: {@link #VERSIONS}.
+     * The set a document naming no stylesheet, or one this renderer does not select ({@link #VERSIONS}), renders
+     * with: 7.0, the version TIS documents were seen to name (ee-test, 2026-11-24).
      */
     public static final String DEFAULT_VERSION = "7.0";
 
-    /** The published versions vendored (pub.e-tervis.ee/standards2/Standards/{version}/XSL/, 2026-11-24). */
+    /**
+     * The published versions this renderer selects (pub.e-tervis.ee/standards2/Standards/{version}/XSL/, 2026-11-24).
+     * The 1.0 collection is vendored as well, for the strict renderer's research inventory only. This renderer does not
+     * select it: a 1.0 document renders with {@link #DEFAULT_VERSION}, as before that collection was vendored.
+     */
     public static final java.util.List<String> VERSIONS = java.util.List.of(
             "2.0", "3.0", "4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.1", "8.2", "9.0");
 
@@ -192,6 +197,189 @@ public final class CdaStylesheets {
      */
     public record Rendered(String html, String version, String declared) {}
 
+    /** Limits for the strict rendering path, measured in UTF-8 bytes for both outputs. */
+    public record StrictOptions(int maxInputBytes, int maxIntermediateBytes, int maxHtmlBytes) {
+        public StrictOptions {
+            if (maxInputBytes <= 0 || maxIntermediateBytes <= 0 || maxHtmlBytes <= 0) {
+                throw new IllegalArgumentException("limits must be positive");
+            }
+        }
+    }
+
+    /** Strict output and the identities of the rules and resources used to produce it. */
+    public record StrictRendered(
+            String html,
+            String version,
+            String entry,
+            String declared,
+            String resourceManifestSha256,
+            String rendererVersion) {}
+
+    /**
+     * Renders a national CDA document for reading under the strict policy (forge-ee-xsl/strict-policy): only an
+     * entry the pinned catalogue approves renders, every resource it reads must match its pinned digest, the
+     * stylesheet's output is reparsed as HTML and rebuilt from an allowlist, and anything that cannot be classified
+     * safely fails the whole render. The result is complete HTML or an exception, never part of a page, and it is
+     * still untrusted: show it in a sandboxed frame under a restrictive Content-Security-Policy.
+     *
+     * @throws NullPointerException when {@code cda} or {@code options} is null
+     * @throws CdaXmlException with one of the fixed categories {@code INVALID_XML}, {@code UNSUPPORTED_DOCUMENT},
+     *     {@code UNSUPPORTED_STYLESHEET}, {@code RESOURCE_DENIED}, {@code UNSAFE_FIDELITY}, {@code LIMIT_EXCEEDED} or
+     *     {@code RENDER_FAILED} as its whole message
+     */
+    public static StrictRendered renderStrict(byte[] cda, StrictOptions options) {
+        java.util.Objects.requireNonNull(cda, "cda");
+        java.util.Objects.requireNonNull(options, "options");
+        if (cda.length > options.maxInputBytes()) {
+            throw new CdaXmlException("LIMIT_EXCEEDED");
+        }
+        // One private copy: what is selected is exactly what is transformed, whatever the caller does with its array.
+        cda = cda.clone();
+        StrictInput input = strictSelection(cda);
+        StrictStylesheetSelector.Selection selection = input.selection();
+        StrictCatalogue catalogue;
+        try {
+            catalogue = StrictCatalogue.pinned();
+        } catch (RuntimeException | ExceptionInInitializerError ex) {
+            throw new CdaXmlException("RENDER_FAILED");
+        }
+        StrictCatalogue.Entry entry = catalogue.entry(selection.entry());
+        if (entry == null || !entry.renders()) {
+            throw new CdaXmlException("UNSUPPORTED_STYLESHEET");
+        }
+        // Rule 8: the page's own CSS and scripts act on classes and ids, and a copied narrative element keeps its
+        // attributes, presentational ones included. None of REFUSED_ATTRIBUTES is a CDA attribute, so any is refused;
+        // an ID fails only when the page acts on it.
+        if (input.refusedAttribute()) throw new CdaXmlException("UNSAFE_FIDELITY");
+        // C3 and rule 8: the lab pages copy the document into an HTML comment, and a processing instruction whose data
+        // ends in "--" ends that comment early, so the page's lab script fails and what follows becomes live markup.
+        // Strict replaces that copy, so it would draw what the page does not: any instruction after the root's start
+        // fails.
+        if (input.bodyInstruction()) throw new CdaXmlException("UNSAFE_FIDELITY");
+        for (String id : input.ids()) if (entry.selectsId(id)) throw new CdaXmlException("UNSAFE_FIDELITY");
+        String nonce = StrictRender.nonce();
+        byte[] intermediate = StrictRender.transform(entry, cda, nonce, options.maxIntermediateBytes());
+        String html = StrictHtmlReconstructor.reconstruct(
+                intermediate, options.maxIntermediateBytes(), options.maxHtmlBytes(), nonce, entry);
+        String version = entry.name().substring(0, entry.name().indexOf('/'));
+        return new StrictRendered(
+                html, version, entry.name(), selection.href(), catalogue.sha256(), StrictRender.rendererVersion());
+    }
+
+    /** What the selection parse found: the stylesheet, and the class and id attributes the document carries. */
+    private record StrictInput(
+            StrictStylesheetSelector.Selection selection,
+            boolean refusedAttribute,
+            boolean bodyInstruction,
+            java.util.List<String> ids) {}
+
+    /**
+     * HTML policy rule 8: attributes a copied narrative element would carry into the page, where they hide, move or
+     * restyle text the strict page shows plainly: a class the page's CSS selects, a text or background colour (white
+     * on white), a background image, a font face that draws other glyphs. None is a CDA attribute.
+     */
+    static final Set<String> REFUSED_ATTRIBUTES = Set.of("class", "color", "bgcolor", "background", "face");
+    // Also refused, on one element each (HTML policy rule 8): a form's name becomes a property of the page's document
+    // and replaces what its scripts call (name="createElement" stops every script); align on a table floats it, and on
+    // a caption moves it below the table. CDA has none of them.
+
+    /**
+     * C2/C3: a hardened parse of the document that also finds its single stylesheet instruction, and the attributes
+     * a browser would read as a class, an id or a presentational attribute once copied into the page (no namespace, any case: HTML attribute names
+     * are case-insensitive).
+     */
+    private static StrictInput strictSelection(byte[] cda) {
+        try {
+            var reader = StrictXml.reader(null);
+            var handler = new org.xml.sax.helpers.DefaultHandler() {
+                private org.xml.sax.Locator locator;
+
+                @Override
+                public void setDocumentLocator(org.xml.sax.Locator locator) {
+                    this.locator = locator;
+                }
+
+                @Override
+                public void startElement(String uri, String localName, String qName, org.xml.sax.Attributes attributes)
+                        throws org.xml.sax.SAXException {
+                    if (!rootSeen) {
+                        if (!(locator instanceof org.xml.sax.ext.Locator2 l) || !"1.0".equals(l.getXMLVersion())) {
+                            throw new org.xml.sax.SAXException();
+                        }
+                        String encoding = l.getEncoding();
+                        if (encoding == null
+                                || !(encoding.equalsIgnoreCase("UTF-8")
+                                        || encoding.equalsIgnoreCase("UTF-16")
+                                        || encoding.equalsIgnoreCase("UTF-16LE")
+                                        || encoding.equalsIgnoreCase("UTF-16BE"))) {
+                            throw new org.xml.sax.SAXException();
+                        }
+                        rootSeen = true;
+                        if (!"urn:hl7-org:v3".equals(uri) || !"ClinicalDocument".equals(localName)) {
+                            throw new org.xml.sax.SAXException();
+                        }
+                    } else if ("urn:hl7-org:v3".equals(uri) && "nonXMLBody".equals(localName)) {
+                        nonXmlBody = true;
+                    }
+                    String element = StrictHtmlReconstructor.asciiLower(localName);
+                    for (int i = 0; i < attributes.getLength(); i++) {
+                        if (!attributes.getURI(i).isEmpty()) continue;
+                        String name = StrictHtmlReconstructor.asciiLower(attributes.getQName(i));
+                        if (REFUSED_ATTRIBUTES.contains(name)) refusedAttribute = true;
+                        else if (name.equals("id")) ids.add(attributes.getValue(i));
+                        else if (name.equals("name") && element.equals("form")) refusedAttribute = true;
+                        else if (name.equals("align") && (element.equals("table") || element.equals("caption"))) {
+                            refusedAttribute = true;
+                        }
+                    }
+                }
+
+                private boolean refusedAttribute;
+                private boolean bodyInstruction;
+                private final java.util.List<String> ids = new java.util.ArrayList<>();
+                private boolean rootSeen;
+                private boolean nonXmlBody;
+                private int stylesheetCount;
+                private String stylesheet;
+
+                @Override
+                public void processingInstruction(String target, String data) {
+                    if (rootSeen) bodyInstruction = true;
+                    if (!rootSeen && "xml-stylesheet".equals(target)) {
+                        stylesheetCount++;
+                        if (stylesheetCount == 1) stylesheet = data;
+                    }
+                }
+
+                @Override
+                public void error(org.xml.sax.SAXParseException ex) throws org.xml.sax.SAXException {
+                    throw ex;
+                }
+
+                @Override
+                public void fatalError(org.xml.sax.SAXParseException ex) throws org.xml.sax.SAXException {
+                    throw ex;
+                }
+            };
+            reader.setContentHandler(handler);
+            reader.setErrorHandler(handler);
+            reader.parse(new org.xml.sax.InputSource(new ByteArrayInputStream(cda)));
+            // C7: a Base64 PDF body has no HTML view here; the host may route it to a PDF viewer.
+            if (handler.nonXmlBody) throw new CdaXmlException("UNSUPPORTED_DOCUMENT");
+            StrictStylesheetSelector.Selection selection =
+                    handler.stylesheetCount == 1 ? StrictStylesheetSelector.select(handler.stylesheet) : null;
+            if (selection == null) throw new CdaXmlException("UNSUPPORTED_STYLESHEET");
+            return new StrictInput(selection, handler.refusedAttribute, handler.bodyInstruction, handler.ids);
+        } catch (javax.xml.parsers.ParserConfigurationException
+                | org.xml.sax.SAXNotRecognizedException
+                | org.xml.sax.SAXNotSupportedException
+                | UnsupportedOperationException ex) {
+            throw new CdaXmlException("RENDER_FAILED");
+        } catch (org.xml.sax.SAXException | java.io.IOException ex) {
+            throw new CdaXmlException("INVALID_XML");
+        }
+    }
+
     /**
      * The stylesheet a document names in its {@code xml-stylesheet} instruction, if any. Only a live instruction in
      * the prolog counts: one inside a comment ({@code <!--<?xml-stylesheet href="…5.0…"?>-->}, as documents that
@@ -238,7 +426,10 @@ public final class CdaStylesheets {
         String entry = "main.xsl";
         if (declared != null) {
             Matcher m = PUBLISHED.matcher(declared.trim());
-            if (m.matches() && exists(m.group(1) + "/" + m.group(2))) {
+            if (m.matches()
+                    && VERSIONS.contains(m.group(1))
+                    && plainPath(m.group(2))
+                    && exists(m.group(1) + "/" + m.group(2))) {
                 version = m.group(1);
                 entry = m.group(2);
             }
@@ -322,6 +513,19 @@ public final class CdaStylesheets {
         } catch (IllegalArgumentException ex) {
             // An older or other JAXP implementation without the limit: nothing to lift.
         }
+    }
+
+    /**
+     * Whether a stylesheet path names a file inside its version's folder: no {@code .} or {@code ..} segment, no empty
+     * segment and no backslash. Otherwise {@code 8.1/XSL/../1.0/0.9/main.xsl} would reach another version's file from
+     * a directory classpath, and the render would report 8.1 for it.
+     */
+    private static boolean plainPath(String path) {
+        if (path.indexOf('\\') >= 0) return false;
+        for (String segment : path.split("/", -1)) {
+            if (segment.isEmpty() || segment.equals(".") || segment.equals("..")) return false;
+        }
+        return true;
     }
 
     private static boolean exists(String path) {
