@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Julia Starovoitova 26.08.2010 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:hl7="urn:hl7-org:v3"
+		   xmlns="urn:hl7-EE-DL-Ext:v1"
+		   xmlns:ext="urn:hl7-EE-DL-Ext:v1"
+           targetNamespace="urn:hl7-EE-DL-Ext:v1"
+           elementFormDefault="qualified">
+
+	<xs:include schemaLocation="../coreschemas/infrastructureRoot_EE01.xsd"/>
+    <xs:import schemaLocation="../../../HL7-ORG-V3-2010-05/processable/multicacheschemas/PRPA_MT202306UV02.xsd" namespace="urn:hl7-org:v3"/>
+    <xs:import schemaLocation="../../../HL7-ORG-V3-2010-05/processable/multicacheschemas/PRPA_MT202303UV02.xsd" namespace="urn:hl7-org:v3"/>
+ 
+	<xs:complexType name="PRPA_MT202306UV02_Extension.ParameterList">
+        <xs:complexContent>
+           <xs:extension base="hl7:PRPA_MT202306UV02.ParameterList">
+                <xs:sequence>
+                    <xs:group ref="InfrastructureRootElements"/>
+                    <xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="organizationId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="effectiveTime" type="PRPA_MT202306UV02_Extension.EffectiveTime" minOccurs="0" maxOccurs="1"/>
+                    <xs:element name="brigadeInfo" type="PRPA_MT202306UV02_Extension.BrigadeInfo" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+                </xs:sequence>
+               <xs:attributeGroup ref="InfrastructureRootAttributes"/>
+           </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="PRPA_MT202306UV02_Extension.BrigadeInfo">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="name" type="EN" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPA_MT202306UV02_Extension.EffectiveTime">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="IVL_TS" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPA_MT202306UV02_Extension.ServiceDeliveryLocation">
+        <xs:complexContent>
+           <xs:extension base="hl7:PRPA_MT202303UV02.ServiceDeliveryLocation">
+                <xs:sequence>
+                    <xs:group ref="InfrastructureRootElements"/>
+                    <!--14.04.2015 Julia Starovoitova
+                        informatsioon kiirabibrigaadi kutsungite kohta-->
+                    <xs:element name="callingInfo" type="PRPA_MT202306UV02_Extension.CallingInfo" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+                    <!--14.04.2015 Julia Starovoitova
+                        informatsioon kiirabibrigaadi tasemete kohta-->
+                    <xs:element name="rankInfo" type="PRPA_MT202306UV02_Extension.RankInfo" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+                    <!--14.04.2015 Julia Starovoitova
+                        informatsioon kiirabibrigaadi oleku kohta-->
+                    <xs:element name="statusInfo" type="PRPA_MT202306UV02_Extension.StatusInfo" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+                    <!--informatsioon kiirabibrigaadi liikmete kohta-->
+                    <xs:element name="scheduleInfo" type="PRPA_MT202306UV02_Extension.ScheduleInfo" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+                    <!--informatsioon kiirabibrigaadi liiklusvahendite kohta-->
+                    <xs:element name="vehicleInfo" type="PRPA_MT202306UV02_Extension.VehicleInfo" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+                </xs:sequence>
+               <xs:attributeGroup ref="InfrastructureRootAttributes"/>
+           </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <!-- 14.04.2015 Julia Starovoitova -->
+    <xs:complexType name="PRPA_MT202306UV02_Extension.StatusInfo">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+            <!--identifikaator: kiirabibrigaadi oleku graafiku identifikaator-->
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+            <!--identifikaator: kiirabibrigaadi olek-->
+			<xs:element name="statusCode" type="CS" minOccurs="1" maxOccurs="1"/>
+            <!--oleku kehtivuse aeg-->
+            <xs:element name="effectiveTime" type="PRPA_MT202306UV02_Extension.EffectiveTime" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+
+    <!-- 14.04.2015 Julia Starovoitova -->
+    <xs:complexType name="PRPA_MT202306UV02_Extension.CallingInfo">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+            <!--identifikaatorid: kiirabibrigaadi kutsung, kiirabibrigaadi kutsungi graafiku identifikaator-->
+			<xs:element name="id" type="II" minOccurs="1" maxOccurs="unbounded"/>
+            <!--kutsungi kehtivuse aeg-->
+            <xs:element name="effectiveTime" type="PRPA_MT202306UV02_Extension.EffectiveTime" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+
+    <!-- 14.04.2015 Julia Starovoitova -->
+    <xs:complexType name="PRPA_MT202306UV02_Extension.RankInfo">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+            <!--identifikaator: kiirabibrigaadi oleku graafiku identifikaator-->
+			<xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
+            <!--Klassifikaator: kiirbibrigaadi tase -->
+			<xs:element name="code" type="CD" minOccurs="1" maxOccurs="unbounded"/>
+            <!--kiirabibrigaadi taseme kehtivuse aeg-->
+            <xs:element name="effectiveTime" type="PRPA_MT202306UV02_Extension.EffectiveTime" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPA_MT202306UV02_Extension.ScheduleInfo">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+            <!--identifikaatorid: isikukoodid, arstikoodidjne-->
+			<xs:element name="id" type="II" minOccurs="1" maxOccurs="unbounded"/>
+            <!--kiirabibrigaadi liikme nimi-->
+            <xs:element name="name" type="PRPA_MT202306UV02_Extension.Name" minOccurs="0" maxOccurs="1"/>
+            <!--tööajagraafiku konkreetne aeg-->
+            <xs:element name="effectiveTime" type="PRPA_MT202306UV02_Extension.EffectiveTime" minOccurs="1" maxOccurs="1"/>
+            <!--lisainformatsioon: juhtiv liige, koduvalve jne-->
+			<xs:element name="code" type="CD" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPA_MT202306UV02_Extension.VehicleInfo">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+            <!--identifikaatorid: liiklusvahendi info -->
+			<xs:element name="id" type="II" minOccurs="1" maxOccurs="unbounded"/>
+            <!--kiirabiauto nimi-->
+            <xs:element name="name" type="PRPA_MT202306UV02_Extension.Name" minOccurs="0" maxOccurs="1"/>
+            <!--tööajagraafiku konkreetne aeg-->
+            <xs:element name="effectiveTime" type="PRPA_MT202306UV02_Extension.EffectiveTime" minOccurs="1" maxOccurs="1"/>
+            <!--lisainformatsioon: liiklusvahendi liik-->
+			<xs:element name="code" type="CD" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPA_MT202306UV02_Extension.Name">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+                <xs:choice minOccurs="0" maxOccurs="unbounded">
+                    <xs:element name="delimiter" type="en.delimiter"/>
+                    <xs:element name="family" type="en.family"/>
+                    <xs:element name="given" type="en.given"/>
+                    <xs:element name="prefix" type="en.prefix"/>
+                    <xs:element name="suffix" type="en.suffix"/>
+                    <xs:element name="vehicleName" type="EN"/>
+                </xs:choice>
+          <xs:element name="validTime" minOccurs="0" maxOccurs="1" type="IVL_TS"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+</xs:schema>

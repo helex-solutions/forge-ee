@@ -3,7 +3,7 @@
 	Janek Metsallik 16.12.2007
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-	xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns="urn:hl7-EE-DL-Ext:v1" xmlns:hl7="urn:hl7-org:v3"
+	xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns="urn:hl7-EE-DL-Ext:v1" xmlns:hl7="urn:hl7-org:v3" 
 	targetNamespace="urn:hl7-EE-DL-Ext:v1" elementFormDefault="qualified"
 	attributeFormDefault="qualified">
 	<!-- kasutatakse standardseid HL7 andmetüüpe ja kodeerimissüsteeme -->
@@ -13,18 +13,18 @@
 	<xs:include schemaLocation="RCMR_MT000003UV_Extension.xsd"/>
 	<xs:import schemaLocation="../../../HL7-ORG-V3-2007-09/processable/multicacheschemas/RCMR_IN000029UV01.xsd" namespace="urn:hl7-org:v3"/>
 
-	<xs:complexType name="RCMR_IN000029UV01_Extension.QUQI_MT000001UV01.QueryContinuation">
-		<xs:sequence>
-			<xs:group ref="InfrastructureRootElements"/>
-			<xs:element name="queryId" type="II" minOccurs="0" maxOccurs="1"/>
-			<xs:element name="startResultNumber" type="INT" minOccurs="0" maxOccurs="1"/>
-			<xs:element name="continuationQuantity" type="INT" minOccurs="0" maxOccurs="1"/>
-			<xs:element name="statusCode" type="CS" minOccurs="1" maxOccurs="1"/>
-		</xs:sequence>
-		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
-		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
-	</xs:complexType>
-
+   <xs:complexType name="RCMR_IN000029UV01_Extension.QUQI_MT000001UV01.QueryContinuation">
+      <xs:sequence>
+         <xs:group ref="InfrastructureRootElements"/>
+         <xs:element name="queryId" type="II" minOccurs="0" maxOccurs="1"/>
+         <xs:element name="startResultNumber" type="INT" minOccurs="0" maxOccurs="1"/>
+         <xs:element name="continuationQuantity" type="INT" minOccurs="0" maxOccurs="1"/>
+         <xs:element name="statusCode" type="CS" minOccurs="1" maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="InfrastructureRootAttributes"/>
+      <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+   </xs:complexType>
+	
 	<xs:complexType name="RCMR_IN000029UV01_Extension.ControlActProcess">
 		<xs:complexContent>
 			<xs:extension base="hl7:RCMR_IN000029UV01.QUQI_MT021001UV01.ControlActProcess">

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <xs:schema xmlns="urn:hl7-org:v3" xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  xmlns:ex="urn:hl7-org/v3-example"
-  targetNamespace="urn:hl7-org:v3"
-  elementFormDefault="qualified"><!--
+           xmlns:ex="urn:hl7-org/v3-example"
+           targetNamespace="urn:hl7-org:v3"
+           elementFormDefault="qualified"><!--
 *****************************************************************************************************************
 * XML schema for message type RCMR_MT000001UV.
 * Source information:
@@ -48,18 +48,18 @@
 *
 ********************************************************************************************************************
 	  --><xs:annotation>
-   <xs:documentation>Generated using schema builder version 3.0.2. Stylesheets:
-      HMD was rendered into XML using software provided to HL7 by Beeler Consulting LLC.
-      HMD to MIF Transform: $Id: RoseTreeHmdToMIFStaticModel.xsl,v 1.13 2006/01/24 00:00:00 lmckenzi Exp $
-      Base transform: $Id: ConvertBase.xsl,v 1.3 2006/01/24 00:00:00 lmckenzi Exp $
-      Package Id Conversion: $Id: TransformPackageIds.xsl,v 1.4 2006/01/24 00:00:00 lmckenzi Exp $
-      HTML To MIF markup: $Id: HtmlToMIFMarkup.xsl,v 1.3 2006/01/23 23:50:14 lmckenzi Exp $
-      Flat to Serialization Transform: $Id: MIFStaticModelFlatToSerialization.xsl,v 1.4 2006/01/24 00:00:00 lmckenzi Exp $
-      Fix Names Transform: $Id: FixMifNames.xsl,v 1.7 2006/01/23 23:59:36 lmckenzi Exp $
-      Base transform: $Id: ConvertBase.xsl,v 1.3 2006/01/24 00:00:00 lmckenzi Exp $
-      Package Id Conversion: $Id: TransformPackageIds.xsl,v 1.4 2006/01/24 00:00:00 lmckenzi Exp $
-      StaticMifToXsd.xsl version 2.0</xs:documentation>
-</xs:annotation>
+      <xs:documentation>Generated using schema builder version 3.0.2. Stylesheets:
+HMD was rendered into XML using software provided to HL7 by Beeler Consulting LLC.
+ HMD to MIF Transform: $Id: RoseTreeHmdToMIFStaticModel.xsl,v 1.13 2006/01/24 00:00:00 lmckenzi Exp $
+  Base transform: $Id: ConvertBase.xsl,v 1.3 2006/01/24 00:00:00 lmckenzi Exp $
+  Package Id Conversion: $Id: TransformPackageIds.xsl,v 1.4 2006/01/24 00:00:00 lmckenzi Exp $
+  HTML To MIF markup: $Id: HtmlToMIFMarkup.xsl,v 1.3 2006/01/23 23:50:14 lmckenzi Exp $
+ Flat to Serialization Transform: $Id: MIFStaticModelFlatToSerialization.xsl,v 1.4 2006/01/24 00:00:00 lmckenzi Exp $
+ Fix Names Transform: $Id: FixMifNames.xsl,v 1.7 2006/01/23 23:59:36 lmckenzi Exp $
+  Base transform: $Id: ConvertBase.xsl,v 1.3 2006/01/24 00:00:00 lmckenzi Exp $
+  Package Id Conversion: $Id: TransformPackageIds.xsl,v 1.4 2006/01/24 00:00:00 lmckenzi Exp $
+StaticMifToXsd.xsl version 2.0</xs:documentation>
+   </xs:annotation>
    <xs:include schemaLocation="../coreschemas/infrastructureRoot.xsd"/>
    <xs:include schemaLocation="COCT_MT050000UV01.xsd"/>
    <xs:include schemaLocation="COCT_MT150000UV02.xsd"/>
@@ -73,35 +73,35 @@
          <xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
          <xs:choice>
             <xs:element name="assignedPerson" type="RCMR_MT000001UV.Person" nillable="true"
-              minOccurs="0"
-              maxOccurs="1"/>
+                        minOccurs="0"
+                        maxOccurs="1"/>
             <xs:element name="assignedAuthoringDevice" type="RCMR_MT000001UV.AuthoringDevice"
-              nillable="true"
-              minOccurs="0"
-              maxOccurs="1"/>
+                        nillable="true"
+                        minOccurs="0"
+                        maxOccurs="1"/>
          </xs:choice>
          <xs:element name="representedOrganization" type="COCT_MT150000UV02.Organization"
-           nillable="true"
-           minOccurs="0"
-           maxOccurs="1"/>
+                     nillable="true"
+                     minOccurs="0"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
       <xs:attribute name="classCode" type="RoleClassAssignedEntity" use="optional"
-        default="ASSIGNED"/>
+                    default="ASSIGNED"/>
    </xs:complexType>
    <xs:complexType name="RCMR_MT000001UV.AssignedCustodian">
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="representedOrganization" type="COCT_MT150000UV02.Organization"
-           nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     nillable="true"
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
       <xs:attribute name="classCode" type="RoleClassAssignedEntity" use="optional"
-        default="ASSIGNED"/>
+                    default="ASSIGNED"/>
    </xs:complexType>
    <xs:complexType name="RCMR_MT000001UV.AssociatedEntity">
       <xs:sequence>
@@ -111,12 +111,12 @@
          <xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
          <xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
          <xs:element name="associatedPerson" type="RCMR_MT000001UV.Person" nillable="true"
-           minOccurs="0"
-           maxOccurs="1"/>
+                     minOccurs="0"
+                     maxOccurs="1"/>
          <xs:element name="scopingOrganization" type="COCT_MT150000UV02.Organization"
-           nillable="true"
-           minOccurs="0"
-           maxOccurs="1"/>
+                     nillable="true"
+                     minOccurs="0"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -128,8 +128,8 @@
          <xs:element name="time" type="TS" minOccurs="0" maxOccurs="1"/>
          <xs:element name="signatureCode" type="CS" minOccurs="1" maxOccurs="1"/>
          <xs:element name="assignedPerson" type="COCT_MT090100UV01.AssignedPerson" nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -141,8 +141,8 @@
          <xs:element name="functionCode" type="CE" minOccurs="0" maxOccurs="1"/>
          <xs:element name="time" type="TS" minOccurs="1" maxOccurs="1"/>
          <xs:element name="assignedAuthor" type="RCMR_MT000001UV.AssignedAuthor" nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -164,7 +164,7 @@
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="consent" type="RCMR_MT000001UV.Consent" nillable="true" minOccurs="1"
-           maxOccurs="1"/>
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -189,64 +189,64 @@
          <xs:element name="storageCode" type="CE" minOccurs="0" maxOccurs="1"/>
          <xs:element name="copyTime" type="TS" minOccurs="0" maxOccurs="1"/>
          <xs:element name="subject" type="RCMR_MT000001UV.Subject" nillable="true" minOccurs="0"
-           maxOccurs="unbounded"/>
+                     maxOccurs="unbounded"/>
          <xs:element name="recordTarget" type="RCMR_MT000001UV.RecordTarget" nillable="true"
-           minOccurs="1"
-           maxOccurs="unbounded"/>
+                     minOccurs="1"
+                     maxOccurs="unbounded"/>
          <xs:element name="author" type="RCMR_MT000001UV.Author" nillable="true" minOccurs="1"
-           maxOccurs="unbounded"/>
+                     maxOccurs="unbounded"/>
          <xs:element name="dataEnterer" type="RCMR_MT000001UV.DataEnterer" nillable="true"
-           minOccurs="0"
-           maxOccurs="1"/>
+                     minOccurs="0"
+                     maxOccurs="1"/>
          <xs:element name="custodian" type="RCMR_MT000001UV.Custodian" minOccurs="1" maxOccurs="1"/>
          <xs:element name="informationRecipient" type="RCMR_MT000001UV.InformationRecipient"
-           nillable="true"
-           minOccurs="0"
-           maxOccurs="unbounded"/>
+                     nillable="true"
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
          <xs:element name="legalAuthenticator" type="RCMR_MT000001UV.LegalAuthenticator"
-           nillable="true"
-           minOccurs="0"
-           maxOccurs="1"/>
+                     nillable="true"
+                     minOccurs="0"
+                     maxOccurs="1"/>
          <xs:element name="authenticator" type="RCMR_MT000001UV.Authenticator" nillable="true"
-           minOccurs="0"
-           maxOccurs="unbounded"/>
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
          <xs:element name="participant" type="RCMR_MT000001UV.Participant1" nillable="true"
-           minOccurs="0"
-           maxOccurs="unbounded"/>
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
          <xs:element name="inFulfillmentOf" type="RCMR_MT000001UV.InFulfillmentOf" nillable="true"
-           minOccurs="0"
-           maxOccurs="unbounded"/>
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
          <xs:element name="documentationOf" type="RCMR_MT000001UV.DocumentationOf" nillable="true"
-           minOccurs="0"
-           maxOccurs="unbounded"/>
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
          <xs:element name="relatedDocument" type="RCMR_MT000001UV.RelatedDocument" nillable="true"
-           minOccurs="0"
-           maxOccurs="unbounded"/>
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
          <xs:element name="authorization" type="RCMR_MT000001UV.Authorization" nillable="true"
-           minOccurs="0"
-           maxOccurs="unbounded"/>
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
          <xs:element name="componentOf" type="RCMR_MT000001UV.Component1" nillable="true"
-           minOccurs="0"
-           maxOccurs="1"/>
+                     minOccurs="0"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
       <xs:attribute name="classCode" type="ActClassClinicalDocument" use="optional"
-        default="DOCCLIN"/>
+                    default="DOCCLIN"/>
       <xs:attribute name="moodCode" type="ActMood" use="optional" fixed="EVN"/>
    </xs:complexType>
    <xs:complexType name="RCMR_MT000001UV.Component1">
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="encompassingEncounter" type="RCMR_MT000001UV.EncompassingEncounter"
-           nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     nillable="true"
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
       <xs:attribute name="typeCode" type="ActRelationshipHasComponent" use="optional"
-        default="COMP"/>
+                    default="COMP"/>
    </xs:complexType>
    <xs:complexType name="RCMR_MT000001UV.Consent">
       <xs:sequence>
@@ -264,7 +264,7 @@
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="assignedCustodian" type="RCMR_MT000001UV.AssignedCustodian" minOccurs="1"
-           maxOccurs="1"/>
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -275,8 +275,8 @@
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="time" type="TS" minOccurs="0" maxOccurs="1"/>
          <xs:element name="assignedPerson" type="COCT_MT090100UV01.AssignedPerson" nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -286,8 +286,8 @@
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="serviceEvent" type="RCMR_MT000001UV.ServiceEvent" nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -301,11 +301,11 @@
          <xs:element name="effectiveTime" type="IVL_TS" minOccurs="1" maxOccurs="1"/>
          <xs:element name="dischargeDispositionCode" type="CE" minOccurs="0" maxOccurs="1"/>
          <xs:element name="encounterParticipant" type="RCMR_MT000001UV.EncounterParticipant"
-           nillable="true"
-           minOccurs="0"
-           maxOccurs="unbounded"/>
+                     nillable="true"
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
          <xs:element name="location" type="RCMR_MT000001UV.Location" nillable="true" minOccurs="0"
-           maxOccurs="1"/>
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -317,8 +317,8 @@
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="time" type="IVL_TS" minOccurs="0" maxOccurs="1"/>
          <xs:element name="assignedPerson" type="COCT_MT090100UV01.AssignedPerson" nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -330,22 +330,22 @@
          <xs:element name="id" type="II" minOccurs="0" maxOccurs="unbounded"/>
          <xs:element name="code" type="CE" minOccurs="0" maxOccurs="1"/>
          <xs:element name="location" type="RCMR_MT000001UV.Place" nillable="true" minOccurs="0"
-           maxOccurs="1"/>
+                     maxOccurs="1"/>
          <xs:element name="serviceProviderOrganization" type="COCT_MT150000UV02.Organization"
-           nillable="true"
-           minOccurs="0"
-           maxOccurs="1"/>
+                     nillable="true"
+                     minOccurs="0"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
       <xs:attribute name="classCode" type="RoleClassServiceDeliveryLocation" use="optional"
-        default="SDLOC"/>
+                    default="SDLOC"/>
    </xs:complexType>
    <xs:complexType name="RCMR_MT000001UV.InFulfillmentOf">
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="order" type="RCMR_MT000001UV.Order" nillable="true" minOccurs="1"
-           maxOccurs="1"/>
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -355,9 +355,9 @@
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="intendedRecipient" type="RCMR_MT000001UV.IntendedRecipient"
-           nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     nillable="true"
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -370,12 +370,12 @@
          <xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
          <xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
          <xs:element name="informationRecipient" type="RCMR_MT000001UV.Person" nillable="true"
-           minOccurs="0"
-           maxOccurs="1"/>
+                     minOccurs="0"
+                     maxOccurs="1"/>
          <xs:element name="receivedOrganization" type="COCT_MT150000UV02.Organization"
-           nillable="true"
-           minOccurs="0"
-           maxOccurs="1"/>
+                     nillable="true"
+                     minOccurs="0"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -387,8 +387,8 @@
          <xs:element name="time" type="TS" minOccurs="0" maxOccurs="1"/>
          <xs:element name="signatureCode" type="CS" minOccurs="1" maxOccurs="1"/>
          <xs:element name="assignedPerson" type="COCT_MT090100UV01.AssignedPerson" nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -398,9 +398,9 @@
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="healthCareFacility" type="RCMR_MT000001UV.HealthCareFacility"
-           nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     nillable="true"
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -430,7 +430,7 @@
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
       <xs:attribute name="classCode" type="ActClassClinicalDocument" use="optional"
-        default="DOCCLIN"/>
+                    default="DOCCLIN"/>
       <xs:attribute name="moodCode" type="ActMood" use="optional" fixed="EVN"/>
    </xs:complexType>
    <xs:complexType name="RCMR_MT000001UV.Participant1">
@@ -439,8 +439,8 @@
          <xs:element name="functionCode" type="CE" minOccurs="0" maxOccurs="1"/>
          <xs:element name="time" type="IVL_TS" minOccurs="0" maxOccurs="1"/>
          <xs:element name="associatedEntity" type="RCMR_MT000001UV.AssociatedEntity" nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -452,8 +452,8 @@
          <xs:element name="functionCode" type="CE" minOccurs="0" maxOccurs="1"/>
          <xs:element name="time" type="IVL_TS" minOccurs="0" maxOccurs="1"/>
          <xs:element name="assignedPerson" type="COCT_MT090100UV01.AssignedPerson" nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -484,7 +484,7 @@
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="patient" type="COCT_MT050000UV01.Patient" nillable="true" minOccurs="1"
-           maxOccurs="1"/>
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -494,8 +494,8 @@
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="parentDocument" type="RCMR_MT000001UV.ParentDocument" nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -508,8 +508,8 @@
          <xs:element name="addr" type="AD" minOccurs="0" maxOccurs="unbounded"/>
          <xs:element name="telecom" type="TEL" minOccurs="0" maxOccurs="unbounded"/>
          <xs:element name="subject" type="RCMR_MT000001UV.SubjectPerson" nillable="true"
-           minOccurs="0"
-           maxOccurs="1"/>
+                     minOccurs="0"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -522,8 +522,8 @@
          <xs:element name="code" type="CE" minOccurs="0" maxOccurs="1"/>
          <xs:element name="effectiveTime" type="IVL_TS" minOccurs="0" maxOccurs="1"/>
          <xs:element name="performer" type="RCMR_MT000001UV.Performer1" nillable="true"
-           minOccurs="0"
-           maxOccurs="unbounded"/>
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
@@ -534,8 +534,8 @@
       <xs:sequence>
          <xs:group ref="InfrastructureRootElements"/>
          <xs:element name="relatedSubject" type="RCMR_MT000001UV.RelatedSubject" nillable="true"
-           minOccurs="1"
-           maxOccurs="1"/>
+                     minOccurs="1"
+                     maxOccurs="1"/>
       </xs:sequence>
       <xs:attributeGroup ref="InfrastructureRootAttributes"/>
       <xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>

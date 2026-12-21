@@ -81,20 +81,12 @@ same classes (`-no-header`), and a checked-in copy could only drift from them. T
 - the `ID` attribute of `section` / `observationMedia` / `regionOfInterest` becomes `idAttribute`,
   and the fixed `realmCode` attribute of the extension types `realmCodeAttribute` (each clashes
   with an element of the same name);
-- **two added extension points.** The published samples put the national `ext:specimen` (the
-  specimen of a lab result in ANA, of a pathology result in PAT_PROC) inside `procedure` and
-  `observation`, at the position of the CDA `specimen` element. The published
-  `POCD_MT000040_EE01.xsd` has no extension point there, and no published schema defines
-  `ext:specimen` at all, so the documents the national authority publishes as examples are not
-  valid against the schema it publishes (13 places per sample, nothing else). The staged binding
-  copy gets the authority's own extension point at those two spots —
-  `<xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0" maxOccurs="unbounded"/>`, the form of
-  the five it declares itself — so such a document reads whole: the specimen arrives in
-  `getAny()` as a DOM `Element` (untyped, since nothing defines its type) and is written back
-  unchanged. The vendored files stay verbatim, `CdaXml.schema()` / `validate()` still use them,
-  and the build fails if the anchor moves. Whether the national validator accepts
-  `ext:specimen` is a question for the national authority (it matters to the ANA section, where
-  the template makes the sampling time mandatory);
+- The current AKK CDA schema includes extension points for `ext:specimen` in procedure and
+  observation; the sample epicrises validate against it. Schema staging adds an include of the
+  published infrastructure schema so xjc can resolve groups referenced by the medication extension.
+  Runtime validation uses a wrapper that includes the same infrastructure and CDA schemas; the
+  downloaded schemas remain unchanged. The two clinical document wildcards have distinct binding
+  names, and optional nillable medication content preserves absence separately from `xsi:nil`;
 - **the messages are a second run.** `RCMR_IN000006UV01` / `RCMR_IN000005UV01` / `MCCI_IN000002UV01`
   are in the same `urn:hl7-org:v3` namespace as the document but from another datatype release
   (2006 NORMATIVE vs the 2005-based document schema); one xjc run cannot bind one namespace to two
@@ -114,8 +106,8 @@ reference implementation, and nothing else (no Spring, no HAPI).
 
 ### Vendored sources
 
-Everything is copied verbatim from the national authority's public code repository; nothing is
-fetched at build or test time.
+Everything is copied verbatim from the national authority's public code repository or its catalogue;
+nothing is fetched at build or test time.
 
 One exception, in the test samples (`src/test/resources/.../samples`, `messages`, `queries`): the
 e-mail addresses, telephone and fax numbers and practitioner register codes of the published
@@ -124,10 +116,9 @@ within and across files. The document structure, templates and every other value
 
 | What | Where in this module | From | Version |
 |---|---|---|---|
-| CDA R2 schema with the national extension points (`CDA_EE01.xsd`, `POCD_MT000040_EE01.xsd`, the 2005 core schemas) and the national extension schema (`POCD_MT000040_EE01_Extension.xsd` + the 2006 core and the CMET schemas it includes) — 35 files, the full include closure of the two root documents | `src/main/resources/org/helex/forge/cda/schema/` (ships in the jar) | `https://koodivaramu.eesti.ee/tehik/teabekeskus/kogumikud.git`, `Versioon_1/Schema/1.1/` | commit `603dba446a4e` (2026-09-14); the files last changed in `928c96f48efb` (2023-10-25) |
+| Current HL7 V3 and national extension schemas, all sets of the published collection: the CDA document schema with the national extension points (`CDA_EE01.xsd`, `POCD_MT000040_EE01.xsd`), the national extension schemas, the message, query and CMET schemas of the 2005 to 2010-09 editions, and the epSOS set. The classes are generated from the 2005, 2006 and 2007-09 sets; the others only ship | `src/main/resources/org/helex/forge/cda/schema/` (ships in the jar) | the national health IT centre's catalogue, `https://akk.tehik.ee` | taken in December 2026; the catalogue's file numbers were not recorded. `cda-schema-wrapper.xsd` is written here, not downloaded |
 | Sample epicrises: inpatient template v10 (`CDA_Epikriis.xml`), outpatient v11 (`CDA_Ambulatoorne.xml`), day care v6 (`CDA_Paevaravi.xml`) | `src/test/resources/org/helex/forge/cda/samples/` | same repository, `Versioon_8.1/DL/XML/` | commit `603dba446a4e` |
-| HL7 V3 2006 NORMATIVE message schemas: the 27-file include closure of `RCMR_IN000006UV01.xsd`, `RCMR_IN000005UV01.xsd`, `MCCI_IN000002UV01.xsd` | `src/main/resources/org/helex/forge/cda/schema/HL7-ORG-V3-2006-NORMATIVE/` (ships in the jar) | same repository, `Versioon_1/Schema/1.1/` | commit `603dba446a4e` |
-| HL7 V3 2007-09 query schemas with the national extension: `HL7-ORG-V3-2007-09/` (the base `RCMR_IN000029UV01` … `RCMR_IN000032UV01`, their CMETs and core schemas), `HL7-ORG-V3-2007-09-EE-DL-Ext-V1/` (the `_Extension` interactions, `RCMR_MT000001UV` / `RCMR_MT000003UV` extensions, the `_EE01` CMETs) and `EBMeDS/ebmeds.xsd` (included by two extension schemas) — 57 files. Left out: `COCT_MT530004UV_EE01_vigane_muudatus_2013_dets.xsd`, which the authority's own file name marks as the erroneous December 2013 change; nothing includes it | `src/main/resources/org/helex/forge/cda/schema/` (ships in the jar) | the national authority's X-Road schema compilation of its own services (`common-lib/xroad-schema-compilation/src/main/schemas/xjc/hl7/`, identical in its patient-portal and TJT code bases); newer than the published `digilugu-v3-2007-09` package (15 files differ, among them all four `RCMR_IN0000xx` interactions) | copied 2026-11-21 |
+| Legacy HL7 V3 2007-09 query schemas with the national extension, read only by `LegacyEbmedsQueries`: `HL7-ORG-V3-2007-09/` (the base `RCMR_IN000029UV01` … `RCMR_IN000032UV01`, their CMETs and core schemas), `HL7-ORG-V3-2007-09-EE-DL-Ext-V1/` (the `_Extension` interactions, `RCMR_MT000001UV` / `RCMR_MT000003UV` extensions, the `_EE01` CMETs) and `EBMeDS/ebmeds.xsd` (included by two extension schemas) — 57 files. Left out: `COCT_MT530004UV_EE01_vigane_muudatus_2013_dets.xsd`, which the authority's own file name marks as the erroneous December 2013 change; nothing includes it | `src/main/resources/org/helex/forge/cda/legacy-ebmeds-schema/` (ships in the jar) | the national authority's X-Road schema compilation of its own services (`common-lib/xroad-schema-compilation/src/main/schemas/xjc/hl7/`, identical in its patient-portal and TJT code bases); newer than the published `digilugu-v3-2007-09` package (15 files differ, among them all four `RCMR_IN0000xx` interactions) | copied 2026-11-21 |
 | Sample query messages: `RCMR_IN000029UV01_list.xml` (document list), `RCMR_IN000031UV01_read.xml` (one document), `RCMR_IN000031UV01_immunisation_passport.xml` (passport query), `RCMR_IN000030UV01_list_answer.xml` (a paged list answer); content verbatim, renamed | `src/test/resources/org/helex/forge/cda/queries/` (test only) | the national standard collection's samples (`RCMR_IN000029UV01_dokumendid.xml`, `RCMR_IN000031UV01_dokument.xml`, `RCMR_IN000031UV01_Immuniseerimispassi_paring.xml`) and the paged list answer the national document query adapter tests with | copied 2026-11-21 |
 | Sample messages: status change with content carrying an epicrisis, status change without content, positive and negative acknowledgement | `src/test/resources/org/helex/forge/cda/messages/` | same repository, `Versioon_8.0/DL/XML/` | commit `603dba446a4e` (the files last changed in `a3a103d`, 2024-09-24) |
 | Samples of the previous template versions, one per readable-only constant, named after it (`REFERRAL_ANSWER_V9.xml` …) | `src/test/resources/org/helex/forge/cda/samples/readable/` (test only) | as below, file ids in `CdaTemplate` | downloaded 2026-11-10 |
@@ -275,10 +266,24 @@ Optional<byte[]> cda = CdaQueries.documentOf(answer);   // empty when queryRespo
 - Template constants: `LIST_TEMPLATE` (`…6.1.1.42.4`), `READ_TEMPLATE` (`…6.1.1.46.3`),
   `IMMUNISATION_PASSPORT_TEMPLATE` (`…6.1.1.282.1`), `DECLARATIONS_TEMPLATE` (`…6.1.1.268.1`).
 
+### EBMeDS in document queries
+
+The current AKK query extension schemas removed `DSSRequest` and `DSSResponse`. `CdaQueries.read`
+continues to use the current model and does not fall back to a legacy reader. For archived messages,
+`LegacyEbmedsQueries.read(bytes)` explicitly validates RCMR_IN000029UV01 and RCMR_IN000030UV01
+against the pinned 2007-09 schema set that forge-ee 1.3.0 and older shipped as current, unchanged.
+`LegacyEbmedsQueries.toBytes(message)` returns the original bytes unchanged; this does not establish
+signature validity. Other roots, DTDs, unknown content and invalid schema values are rejected. The
+schema resolver uses only the pinned local resources; instance schema-location hints are ignored.
+This archival reader does not establish that a live service accepts legacy messages. The legacy
+schemas come from the national health IT centre's published collections and are covered by its
+statement on the use of those formats (see `NOTICE`); the rights in the EBMeDS message content stay
+with its owner. Optional local reference tests use `LEGACY_EBMEDS_EXAMPLES` pointing to the `DL/XML`
+directory of the national health IT centre's 8.0 collection.
+
 ### Normalization (outbound and inbound)
 
-The national schemas, the national samples and what the national validator actually accepts do
-not always agree — `ext:specimen` above is one case. A **normalization step** sits between the
+A **normalization step** can sit between the
 model and the wire in both directions:
 
 ```java
@@ -299,7 +304,7 @@ POCDMT000040ClinicalDocument document = CdaXml.read(in.xml());
   one against the one that was received. Log them with the exchange.
 - `CdaNormalizers.remove(name, xpath, reason)` is the ready-made one: removes every node an XPath
   1.0 expression selects (prefixes `v3`, `ext`, `xsi` bound); the expression is checked when the
-  normalizer is made. E.g. dropping the specimen the published schema does not allow:
+  normalizer is made. For example, removing specimens when an integration requires it:
   `CdaNormalizers.remove("published-schema-specimen", "//v3:procedure/ext:specimen | //v3:observation/ext:specimen", "…")`.
 - Which normalizers apply — per direction, template version and rule-set revision — is the
   adapter's configuration; Forge only provides and runs them. With none, the bytes pass through
@@ -313,8 +318,7 @@ POCDMT000040ClinicalDocument document = CdaXml.read(in.xml());
   Comments and processing instructions (the samples' `xml-stylesheet` and explanatory comments)
   are not document data and are not carried; an `xsi:type` naming the type the schema already
   declares (`<translation xsi:type="CD">`) is redundant and not written back. The same test pins
-  the schema finding above: the samples' only violations of the published schema are the 13
-  `ext:specimen` elements.
+  that the samples validate against the current published schema.
 - `CdaMessagesTest` — the four sample messages round-trip modulo whitespace; the epicrisis inside
   the status-change sample is extracted; embed → extract is byte-identical and line-wrapped as the
   samples; a non-base64 text is refused; positive and negative acknowledgements read as outcomes

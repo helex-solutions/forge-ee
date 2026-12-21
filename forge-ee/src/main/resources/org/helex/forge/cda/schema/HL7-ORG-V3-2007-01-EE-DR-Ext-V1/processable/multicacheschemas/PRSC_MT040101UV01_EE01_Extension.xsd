@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:ext="urn:hl7-EE-DL-Ext:v1"
+           xmlns="urn:hl7-EE-DL-Ext:v1"
+           xmlns:hl7="urn:hl7-org:v3"
+           targetNamespace="urn:hl7-EE-DL-Ext:v1"
+           elementFormDefault="qualified"
+           attributeFormDefault="qualified">
+
+    <!--standardid E-Kiirabi jaoks-->
+    <xs:include schemaLocation="../coreschemas/infrastructureRoot_EE01.xsd"/>
+
+    <xs:import schemaLocation="../../../HL7-ORG-V3-2007-01/processable/multicacheschemas/PRSC_MT040101UV01.xsd" namespace="urn:hl7-org:v3"/>
+	<xs:include schemaLocation="PRSC_MT040101UV01_EE01.xsd"/>
+
+	<!--Laiendused E-Kiirabi jaoks, tööaja graafikute loomine ja muutmine-->
+    <xs:complexType name="PRSC_MT040101UV01_EE01_Extension.Place">
+        <xs:complexContent>
+           <xs:extension base="hl7:PRSC_MT040101UV01.Place">
+              <xs:sequence>
+                <xs:element name="addr" type="PRSC_MT040101UV01_EE01_Extension.Aadress" minOccurs="0" maxOccurs="1"/>
+              </xs:sequence>
+           </xs:extension>
+        </xs:complexContent>
+   </xs:complexType>
+
+    <xs:complexType name="PRSC_MT040101UV01_EE01_Extension.Aadress">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			 <xs:choice minOccurs="0" maxOccurs="unbounded">
+                  <xs:element name="delimiter" type="adxp.delimiter"/>
+                  <xs:element name="country" type="adxp.country"/>
+                  <xs:element name="state" type="adxp.state"/>
+                  <xs:element name="county" type="adxp.county"/>
+                  <xs:element name="city" type="adxp.city"/>
+                  <xs:element name="postalCode" type="adxp.postalCode"/>
+                  <xs:element name="streetAddressLine" type="adxp.streetAddressLine"/>
+                  <xs:element name="houseNumber" type="adxp.houseNumber"/>
+                  <xs:element name="houseNumberNumeric" type="adxp.houseNumberNumeric"/>
+                  <xs:element name="direction" type="adxp.direction"/>
+                  <xs:element name="streetName" type="adxp.streetName"/>
+                  <xs:element name="streetNameBase" type="adxp.streetNameBase"/>
+                  <xs:element name="streetNameType" type="adxp.streetNameType"/>
+                  <xs:element name="additionalLocator" type="adxp.additionalLocator"/>
+                  <xs:element name="unitID" type="adxp.unitID"/>
+                  <xs:element name="unitType" type="adxp.unitType"/>
+                  <xs:element name="careOf" type="adxp.careOf"/>
+                  <xs:element name="censusTract" type="adxp.censusTract"/>
+                  <xs:element name="deliveryAddressLine" type="adxp.deliveryAddressLine"/>
+                  <xs:element name="deliveryInstallationType" type="adxp.deliveryInstallationType"/>
+                  <xs:element name="deliveryInstallationArea" type="adxp.deliveryInstallationArea"/>
+                  <xs:element name="deliveryInstallationQualifier" type="adxp.deliveryInstallationQualifier"/>
+                  <xs:element name="deliveryMode" type="adxp.deliveryMode"/>
+                  <xs:element name="deliveryModeIdentifier" type="adxp.deliveryModeIdentifier"/>
+                  <xs:element name="buildingNumberSuffix" type="adxp.buildingNumberSuffix"/>
+                  <xs:element name="postBox" type="adxp.postBox"/>
+                  <xs:element name="precinct" type="adxp.precinct"/>
+               </xs:choice>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+    </xs:complexType>
+
+	<xs:complexType name="PRSC_MT040101UV01_EE01_Extension.ResourceSlot">
+        <xs:complexContent>
+           <xs:extension base="hl7:PRSC_MT040101UV01.ResourceSlot">
+                <xs:sequence>
+                    <xs:element name="vehicleId" type="II" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="slotInfo" type="CD" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="brigadeInfo" type="PRSC_MT040101UV01_EE01_Extension.BrigadeInfo" minOccurs="0" maxOccurs="1" nillable="true"/>
+                </xs:sequence>
+           </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="PRSC_MT040101UV01_EE01_Extension.BrigadeInfo">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:choice>
+				<xs:sequence>
+					<xs:element name="changeStatus" type="CS" minOccurs="1" maxOccurs="1" />
+				</xs:sequence>
+				<xs:sequence>
+					<xs:element name="id" type="II" minOccurs="1" maxOccurs="unbounded"/>
+					<xs:element name="name" type="EN" minOccurs="0" maxOccurs="1"/>
+                    <!-- 14.04.2015 Julia Starovoitova kiirabibrigaadi status ei ole nüüd kohustuslik -->
+					<xs:element name="statusCode" type="CS" minOccurs="0" maxOccurs="1"/>
+                    <!-- 14.04.2015 Julia Starovoitova kiirabibrigaadi tüüp ei ole nüüd kohustuslik -->
+					<xs:element name="code" type="CE" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element name="semanticsText" type="ST" minOccurs="0" maxOccurs="1"/>
+				</xs:sequence>
+			</xs:choice>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+
+</xs:schema>

@@ -117,40 +117,28 @@ val schemaDir = layout.projectDirectory.dir("src/main/resources/org/helex/forge/
 val xjcInput = layout.buildDirectory.dir("xjc/input")
 val xjcOutput = layout.buildDirectory.dir("generated/sources/xjc/java/main")
 
-// The published samples put the national `ext:specimen` (the specimen of a lab or pathology
-// result) inside `procedure` and `observation`, at the position of the CDA `specimen` element —
-// two places where the published POCD_MT000040_EE01.xsd has no extension point, so a document
-// that carries it cannot be read whole. The BINDING copy of that schema gets the national
-// authority's own extension point there, exactly as it declares the other five:
-// <xs:any namespace="urn:hl7-EE-DL-Ext:v1" minOccurs="0" maxOccurs="unbounded"/>.
-// The vendored file itself stays verbatim (it is what ships in the jar and what CdaXml.schema()
-// validates against); the build fails if the anchor is no longer where it was.
-val specimenExtensionPoint =
-    "<xs:any namespace=\"urn:hl7-EE-DL-Ext:v1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t"
-val specimenExtensionTypes = listOf("POCD_MT000040.Observation", "POCD_MT000040.Procedure")
-
+// Keep the published schemas unchanged in the build input and the runtime jar.
 val stageCdaSchemas by tasks.registering(Sync::class) {
-    description = "Stage the schemas and bindings xjc reads, with the specimen extension points added."
+    description = "Stage the published schemas and JAXB bindings."
     from(schemaDir) { into("schema") }
     from("src/main/jaxb")
     into(xjcInput)
-    val types = specimenExtensionTypes
-    val point = specimenExtensionPoint
     doLast {
         val pocd =
             xjcInput
                 .get()
-                .file("schema/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/POCD_MT000040_EE01.xsd")
-                .asFile
-        var xsd = pocd.readText()
-        for (type in types) {
-            val start = xsd.indexOf("<xs:complexType name=\"$type\">")
-            val end = xsd.indexOf("</xs:complexType>", start)
-            val anchor = xsd.indexOf("<xs:element name=\"specimen\"", start)
-            check(start >= 0 && anchor in start..end) { "no specimen element in $type of $pocd" }
-            xsd = xsd.substring(0, anchor) + point + xsd.substring(anchor)
-        }
-        pocd.writeText(xsd)
+                .file(
+                    "schema/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/POCD_MT000040_EE01.xsd",
+                ).asFile
+        val text = pocd.readText()
+        val anchor = "<xs:include schemaLocation=\"../../processable/coreschemas/datatypes.xsd\"/>"
+        check(text.contains(anchor)) { "Missing CDA schema include anchor" }
+        pocd.writeText(
+            text.replace(
+                anchor,
+                "<xs:include schemaLocation=\"../../processable/coreschemas/infrastructureRoot.xsd\"/>\n\t" + anchor,
+            ),
+        )
     }
 }
 
@@ -196,6 +184,10 @@ val generateCdaClasses by tasks.registering(JavaExec::class) {
                 input
                     .file(
                         "schema/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd",
+                    ).asFile.absolutePath,
+                input
+                    .file(
+                        "schema/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/processable/coreschemas/infrastructureRoot.xsd",
                     ).asFile.absolutePath,
                 input
                     .file(

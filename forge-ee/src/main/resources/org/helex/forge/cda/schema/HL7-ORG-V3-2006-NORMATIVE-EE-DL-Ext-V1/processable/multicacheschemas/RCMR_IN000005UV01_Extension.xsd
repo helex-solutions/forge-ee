@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!-- HL7 standardi laiendamine
+	Gerli Kriiska 09.05.2016
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:hl7="urn:hl7-org:v3" xmlns="urn:hl7-EE-DL-Ext:v1" xmlns:ext="urn:hl7-EE-DL-Ext:v1" targetNamespace="urn:hl7-EE-DL-Ext:v1" elementFormDefault="qualified">
+	<xs:import namespace="urn:hl7-org:v3" schemaLocation="../../../HL7-ORG-V3-2006-NORMATIVE/processable/multicacheschemas/RCMR_IN000005UV01.xsd"/>
+	<xs:include schemaLocation="../coreschemas/datatypes.xsd"/>
+	<xs:include schemaLocation="COCT_MT090000UV01_EE01.xsd"/>
+	<!-- kasutatakse standardseid HL7 andmetüüpe-->
+	<xs:include schemaLocation="COCT_MT090000UV01_EE01.xsd"/>
+		<xs:complexType name="RCMR_IN000005UV01_Extension.AssignedAuthor">
+		<xs:complexContent>
+			<xs:extension base="hl7:RCMR_MT000001UV01.AssignedAuthor">
+				<xs:sequence>
+					<xs:element name="asLicencedEntity" type="COCT_MT090000UV01.LicensedEntity" nillable="true" minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="HL7-Domain" fixed="PRPM_RM000000"/>
+				<xs:attribute name="HL7-ClassName" fixed="LIC"/>
+				<xs:attribute name="realmCode" fixed="EE"/>
+			</xs:extension>
+			<!-- HL7 domeen, millest laiendus on pärit-->
+			<!-- põhiklassi kood-->
+			<!-- valdkonna täpsustus-->
+		</xs:complexContent>
+	</xs:complexType>
+</xs:schema>

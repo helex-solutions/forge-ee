@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Kristjan Tamm 07.05.2010 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+		   xmlns:mif2="urn:hl7-org:v3/mif2"
+           xmlns="urn:hl7-EE-DL-Ext:v1"
+		   xmlns:ext="urn:hl7-EE-DL-Ext:v1"
+           xmlns:mif="urn:hl7-org:v3/mif"
+           targetNamespace="urn:hl7-EE-DL-Ext:v1"
+		   xmlns:hl7="urn:hl7-org:v3"
+           elementFormDefault="qualified">
+  
+   <xs:include schemaLocation="../coreschemas/infrastructureRoot_EE01.xsd"/>
+   <xs:import schemaLocation="../../../HL7-ORG-V3-2010-05/processable/multicacheschemas/PRPA_IN403001UV02.xsd" namespace="urn:hl7-org:v3"/>
+   <xs:include schemaLocation="COCT_MT060000UV01_Extension.xsd"/>
+   <xs:include schemaLocation="PRPA_MT403001UV02_Extension.xsd"/>
+	
+	<!-- kiirabibrigaad -->
+	<xs:complexType name="PRPA_IN403001UV02_Extension.COCT_MT010000UV01.TransportedBy">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="transportation" type="COCT_MT060000UV01_EE01.Transportation" nillable="true"
+						minOccurs="0"
+						maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="x_ActRelationshipPatientTransport" use="required"/>
+		<xs:attribute name="HL7-Domain" fixed="COCT"/>
+		<xs:attribute name="realmCode" fixed="EE" />
+	</xs:complexType>
+	
+	<!-- kiirabibrigaadid controlAct.subjecti alla encounteriga samale tasemele -->
+	<xs:complexType name="PRPA_IN403001UV02_Extension.MCAI_MT700201UV01.Subject2">
+		<xs:complexContent>
+			<xs:extension base="hl7:PRPA_IN403001UV02.MCAI_MT700201UV01.Subject2">
+				<xs:sequence>
+					<xs:element name="transportedBy" type="PRPA_IN403001UV02_Extension.COCT_MT010000UV01.TransportedBy" minOccurs="0" maxOccurs="1"/>
+				</xs:sequence>
+				<xs:attribute name="HL7-Domain" fixed="COCT"/>
+				<xs:attribute name="HL7-ClassName" fixed="TRNS"/>
+				<xs:attribute name="realmCode" fixed="EE" />
+				<!-- HL7 domeen, millest laiendus on pärit-->
+				<!-- põhiklassi kood-->
+				<!-- valdkonna täpsustus-->
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	
+</xs:schema>

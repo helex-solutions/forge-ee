@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Kristjan Tamm 10.06.2010 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:hl7="urn:hl7-org:v3"
+		   xmlns="urn:hl7-EE-DL-Ext:v1"
+		   xmlns:ext="urn:hl7-EE-DL-Ext:v1"
+           targetNamespace="urn:hl7-EE-DL-Ext:v1"
+           elementFormDefault="qualified">
+
+	<xs:include schemaLocation="../coreschemas/infrastructureRoot_EE01.xsd"/>
+	<xs:include schemaLocation="PRPA_MT900350UV02_Extension.xsd"/>
+	<xs:include schemaLocation="PRPA_MT900300UV02_Extension.xsd"/>
+	<xs:include schemaLocation="COCT_MT060000UV01_Extension.xsd"/>
+	<xs:import schemaLocation="../../../HL7-ORG-V3-2010-05/processable/multicacheschemas/PRPA_IN900350UV02.xsd" namespace="urn:hl7-org:v3"/>
+
+	<xs:complexType name="PRPA_IN900350UV02_Extension.QUQI_MT120001UV01.ControlActProcess">
+		<xs:complexContent>
+			<xs:extension base="hl7:PRPA_IN900350UV02.QUQI_MT120001UV01.ControlActProcess">
+				<xs:sequence>
+					<xs:group ref="InfrastructureRootElements"/>
+					<xs:element name="subject" type="PRPA_IN900350UV02_Extension.Subject2" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element name="queryByParameterPayload" type="PRPA_MT900300UV02_Extension.QueryByParameterPayload" nillable="true" minOccurs="0" maxOccurs="1"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+				<xs:attribute name="HL7-Domain" fixed="QUQI"/>
+				<xs:attribute name="realmCode" fixed="EE" />
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+
+	<!-- kirjeldan samasuguse tüübi nagu on kasutusel teadete interaktsioonides -->
+	<!-- kiirabibrigaadid controlAct.subjecti alla encounteriga samale tasemele -->
+	<xs:complexType name="PRPA_IN900350UV02_Extension.Subject2">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="emergencyEncounterEvent" type="PRPA_MT900350UV02_Extension.RescueEncounterEvent" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="transportedBy" type="PRPA_IN900350UV02_Extension.COCT_MT010000UV01.TransportedBy" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="HL7-Domain" fixed="PRPA"/>
+		<xs:attribute name="realmCode" fixed="EE" />
+	</xs:complexType>
+
+	<!-- kiirabibrigaad -->
+	<xs:complexType name="PRPA_IN900350UV02_Extension.COCT_MT010000UV01.TransportedBy">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="transportation" type="COCT_MT060000UV01_Extension.Transportation" nillable="true"
+						minOccurs="0"
+						maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+		<xs:attribute name="typeCode" type="x_ActRelationshipPatientTransport" use="required"/>
+		<xs:attribute name="HL7-Domain" fixed="COCT"/>
+		<xs:attribute name="realmCode" fixed="EE" />
+	</xs:complexType>
+
+
+
+</xs:schema>

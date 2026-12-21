@@ -97,6 +97,48 @@ class CdaQueriesTest {
         assertThat(RCMRIN000030UV01.class).isNotNull();
     }
 
+    @ParameterizedTest(name = "{0} rejects removed {1}")
+    @CsvSource({
+        "RCMR_IN000029UV01_list.xml, DSSRequest, </queryByParameter>",
+        "RCMR_IN000030UV01_list_answer.xml, DSSResponse, <ext:queryContinuation>"
+    })
+    void removedEbmedsElementsAreRejected(String file, String element, String anchor) throws Exception {
+        String original = new String(sample(file), StandardCharsets.UTF_8);
+        assertThat(CdaQueries.read(original.getBytes(StandardCharsets.UTF_8))).isNotNull();
+        assertThat(original).contains(anchor);
+        String withEbmeds = original.replace(anchor, "<ext:" + element + "/>" + anchor);
+        assertThatThrownBy(() -> CdaQueries.read(withEbmeds.getBytes(StandardCharsets.UTF_8)))
+                .isInstanceOf(CdaXmlException.class)
+                .hasMessageContaining(element);
+    }
+
+    @ParameterizedTest(name = "{0} schema rejects {1}")
+    @CsvSource({
+        "RCMR_IN000029UV01_list.xml, DSSRequest, </queryByParameter>, RCMR_IN000029UV01",
+        "RCMR_IN000030UV01_list_answer.xml, DSSResponse, <ext:queryContinuation>, RCMR_IN000030UV01"
+    })
+    void currentQuerySchemaRejectsEbmeds(String file, String element, String anchor, String interaction)
+            throws Exception {
+        String root = "/org/helex/forge/cda/schema/";
+        String base = "HL7-ORG-V3-2007-09/processable/multicacheschemas/";
+        String ext = "HL7-ORG-V3-2007-09-EE-DL-Ext-V1/processable/multicacheschemas/";
+        var factory = javax.xml.validation.SchemaFactory.newInstance(javax.xml.XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        var schema = factory.newSchema(new javax.xml.transform.Source[] {
+            new javax.xml.transform.stream.StreamSource(
+                    getClass().getResource(root + base + interaction + ".xsd").toExternalForm()),
+            new javax.xml.transform.stream.StreamSource(getClass()
+                    .getResource(root + ext + interaction + "_Extension.xsd")
+                    .toExternalForm())
+        });
+        String xml = new String(sample(file), StandardCharsets.UTF_8);
+        schema.newValidator().validate(new javax.xml.transform.stream.StreamSource(new java.io.StringReader(xml)));
+        String changed = xml.replace(anchor, "<ext:" + element + "/>" + anchor);
+        assertThatThrownBy(() -> schema.newValidator()
+                        .validate(new javax.xml.transform.stream.StreamSource(new java.io.StringReader(changed))))
+                .isInstanceOf(org.xml.sax.SAXException.class)
+                .hasMessageContaining(element);
+    }
+
     private static byte[] sample(String name) throws Exception {
         try (InputStream in = CdaQueriesTest.class.getResourceAsStream("queries/" + name)) {
             assertThat(in).as(name).isNotNull();

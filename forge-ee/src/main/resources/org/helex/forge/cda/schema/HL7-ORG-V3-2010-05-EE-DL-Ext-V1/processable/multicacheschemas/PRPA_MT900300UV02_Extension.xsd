@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Kristjan Tamm 07.05.2010 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:hl7="urn:hl7-org:v3"
+		   xmlns="urn:hl7-EE-DL-Ext:v1"
+		   xmlns:ext="urn:hl7-EE-DL-Ext:v1"
+           targetNamespace="urn:hl7-EE-DL-Ext:v1"
+           elementFormDefault="qualified">
+
+	<xs:include schemaLocation="../coreschemas/infrastructureRoot_EE01.xsd"/>
+	<xs:import schemaLocation="../../../HL7-ORG-V3-2010-05/processable/multicacheschemas/PRPA_MT900300UV02.xsd" namespace="urn:hl7-org:v3"/>
+
+	<xs:complexType name="PRPA_MT900300UV02_Extension.QueryByParameterPayload">
+		<xs:complexContent>
+			<xs:extension base="hl7:PRPA_MT900300UV02.QueryByParameterPayload">
+				<xs:sequence>
+					<xs:group ref="InfrastructureRootElements"/>
+					<xs:element name="priorityCode" type="PRPA_MT900300UV02_Extension.PriorityCode" minOccurs="0" maxOccurs="1" nillable="true"/>
+					<!--<xs:element name="assignedOrganizationID" type="PRPA_MT900300UV02_Extension.AssignedOrganizationID" minOccurs="1" maxOccurs="1" nillable="true"/>-->
+					<xs:element name="brigadeCallingID" type="PRPA_MT900300UV02_Extension.BrigadeCallingID" minOccurs="0" maxOccurs="1" nillable="true"/>
+					<xs:element name="emergencyCallID" type="PRPA_MT900300UV02_Extension.EmergencyCallID" minOccurs="0" maxOccurs="1" nillable="true"/>
+                    <xs:element name="brigadeOrderTime" type="PRPA_MT900300UV02_Extension.BrigadeOrderTime" minOccurs="0" maxOccurs="1" nillable="true"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+				<xs:attribute name="nullFlavor" type="NullFlavor" use="optional" xmlns="urn:hl7-org:v3"/>
+				<xs:attribute name="HL7-Domain" fixed="PRPA"/>
+				<xs:attribute name="realmCode" fixed="EE" />
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+
+	<xs:complexType name="PRPA_MT900300UV02_Extension.PriorityCode">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="CV" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+<!-- Brigaadi asutuse infot pole juhtumi teates
+	<xs:complexType name="PRPA_MT900300UV02_Extension.AssignedOrganizationID">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="II" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+-->
+	<xs:complexType name="PRPA_MT900300UV02_Extension.BrigadeCallingID">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="II" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+
+	<xs:complexType name="PRPA_MT900300UV02_Extension.EmergencyCallID">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="II" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="semanticsText" type="ST" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+
+    <xs:complexType name="PRPA_MT900300UV02_Extension.BrigadeOrderTime">
+		<xs:sequence>
+			<xs:group ref="InfrastructureRootElements"/>
+			<xs:element name="value" type="IVL_TS" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="semanticsText" type="ST" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="InfrastructureRootAttributes"/>
+		<xs:attribute name="nullFlavor" type="NullFlavor" use="optional"/>
+	</xs:complexType>
+
+</xs:schema>
