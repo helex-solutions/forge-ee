@@ -2,14 +2,21 @@ package org.helex.forge.cda;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
+import java.lang.reflect.InvocationTargetException;
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
+import java.util.Arrays;
 import java.util.HexFormat;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class LegacyEbmedsQueriesTest {
     private static byte[] current(String file) throws Exception {
@@ -154,23 +161,40 @@ class LegacyEbmedsQueriesTest {
 
     @Test
     void instanceHintsAreNeverFetched() throws Exception {
-        try (var server = new java.net.ServerSocket(0, 1, java.net.InetAddress.getLoopbackAddress())) {
-            server.setSoTimeout(300);
+        var connections = new AtomicInteger();
+        try (var server = new java.net.ServerSocket(0, 50, java.net.InetAddress.getLoopbackAddress())) {
+            // Counts a connection before closing it, so a parser that fetches is counted by the time it gives up,
+            // and never waits for an answer.
+            Thread.ofVirtual().start(() -> {
+                while (true) {
+                    try (var connection = server.accept()) {
+                        connections.incrementAndGet();
+                    } catch (java.io.IOException closed) {
+                        if (server.isClosed()) return;
+                    }
+                }
+            });
+            String address = "http://127.0.0.1:" + server.getLocalPort() + "/";
             String xml = new String(current("RCMR_IN000029UV01_list.xml"), StandardCharsets.UTF_8);
-            xml = xml.replace(
-                    "http://pub.e-tervis.ee/standards2/Schema/V3/", "http://127.0.0.1:" + server.getLocalPort() + "/");
+            xml = xml.replace("http://pub.e-tervis.ee/standards2/Schema/V3/", address);
             xml = xml.replace(
                     "<RCMR_IN000029UV01 ",
-                    "<RCMR_IN000029UV01 xsi:noNamespaceSchemaLocation=\"http://127.0.0.1:" + server.getLocalPort()
-                            + "/no.xsd\" ");
+                    "<RCMR_IN000029UV01 xsi:noNamespaceSchemaLocation=\"" + address + "no.xsd\" ");
+            assertThat(xml).contains(address + "no.xsd");
             byte[] bytes = xml.getBytes(StandardCharsets.UTF_8);
             assertThat(LegacyEbmedsQueries.toBytes(LegacyEbmedsQueries.read(bytes)))
                     .isEqualTo(bytes);
-            assertThatThrownBy(server::accept).isInstanceOf(java.net.SocketTimeoutException.class);
-            String entity = "<!DOCTYPE x SYSTEM 'http://127.0.0.1:" + server.getLocalPort() + "/evil'><x/>";
+            assertThat(connections).hasValue(0);
+            String entity = "<!DOCTYPE x SYSTEM '" + address + "evil'><x/>";
             assertThatThrownBy(() -> LegacyEbmedsQueries.read(entity.getBytes(StandardCharsets.UTF_8)))
                     .isInstanceOf(CdaXmlException.class);
-            assertThatThrownBy(server::accept).isInstanceOf(java.net.SocketTimeoutException.class);
+            assertThat(connections).hasValue(0);
+            // The server does count a connection.
+            try (var client = new java.net.Socket(server.getInetAddress(), server.getLocalPort())) {
+                client.setSoTimeout(10_000);
+                assertThat(client.getInputStream().read()).isEqualTo(-1);
+            }
+            assertThat(connections).hasValue(1);
         }
     }
 
@@ -229,32 +253,144 @@ class LegacyEbmedsQueriesTest {
     }
 
     @Test
+    void secondReaderReadsWhenNothingIsBroken() throws Exception {
+        // The control for the tests below: what they break is the only reason their reader fails.
+        byte[] valid = current("RCMR_IN000029UV01_list.xml");
+        try (var loader = secondReader(null)) {
+            assertThat(invoke(loader, valid)).isNull();
+        }
+    }
+
+    @Test
     void unavailableSchemasAreReportedAsSuchOnEveryCall() throws Exception {
         byte[] valid = current("RCMR_IN000029UV01_list.xml");
-        var classes =
-                LegacyEbmedsQueries.class.getProtectionDomain().getCodeSource().getLocation();
-        // A second copy of the reader, in a class loader that does not find the pinned schemas.
-        try (var loader =
-                new java.net.URLClassLoader(new java.net.URL[] {classes}, ClassLoader.getPlatformClassLoader()) {
-                    @Override
-                    public java.net.URL findResource(String name) {
-                        return name.contains("legacy-ebmeds-schema/") ? null : super.findResource(name);
-                    }
-                }) {
-            var read = loader.loadClass(LegacyEbmedsQueries.class.getName()).getMethod("read", byte[].class);
+        try (var loader = secondReader("legacy-ebmeds-schema/")) {
             // A message that fails before the schemas are needed still reports its own error.
-            assertThatThrownBy(() -> read.invoke(null, (Object) "<broken".getBytes(StandardCharsets.UTF_8)))
-                    .cause()
+            assertThat(failure(loader, "<broken".getBytes(StandardCharsets.UTF_8)))
                     .hasMessageStartingWith("cannot read legacy EBMeDS query: ");
             // The JVM reports the first failure and the later ones as different errors.
-            for (Class<?> error : new Class<?>[] {ExceptionInInitializerError.class, NoClassDefFoundError.class}) {
-                assertThatThrownBy(() -> read.invoke(null, (Object) valid))
-                        .cause()
-                        .hasMessage("cannot load the legacy EBMeDS schemas")
-                        .satisfies(ex -> assertThat(ex.getClass().getName()).isEqualTo(CdaXmlException.class.getName()))
-                        .cause()
-                        .isInstanceOf(error);
+            assertThat(failure(loader, valid))
+                    .hasMessage("cannot load the legacy EBMeDS schemas")
+                    .hasCauseInstanceOf(ExceptionInInitializerError.class);
+            assertThat(failure(loader, valid))
+                    .hasMessage("cannot load the legacy EBMeDS schemas")
+                    .hasCauseInstanceOf(NoClassDefFoundError.class);
+        }
+    }
+
+    @Test
+    void brokenSchemaFactoryIsReportedAsSuchOnEveryCall(@TempDir Path services) throws Exception {
+        byte[] valid = current("RCMR_IN000029UV01_list.xml");
+        register(services, "javax.xml.validation.SchemaFactory", "no.Such");
+        try (var loader = secondReader(null, services.toUri().toURL())) {
+            assertThat(failure(loader, valid))
+                    .hasMessage("cannot load the legacy EBMeDS schemas")
+                    .hasStackTraceContaining("SchemaFactoryConfigurationError");
+            assertThat(failure(loader, valid))
+                    .hasMessage("cannot load the legacy EBMeDS schemas")
+                    .hasCauseInstanceOf(NoClassDefFoundError.class)
+                    .hasStackTraceContaining("SchemaFactoryConfigurationError");
+        }
+    }
+
+    @Test
+    void brokenParserSetupIsReportedAsSuchOnEveryCall(@TempDir Path services) throws Exception {
+        byte[] valid = current("RCMR_IN000029UV01_list.xml");
+        var faults = java.util.Map.of(
+                "no.Such",
+                javax.xml.parsers.FactoryConfigurationError.class,
+                NoDoctypeBanFactory.class.getName(),
+                org.xml.sax.SAXNotRecognizedException.class,
+                IncompleteFactory.class.getName(),
+                NoClassDefFoundError.class);
+        for (var fault : faults.entrySet()) {
+            register(services, "javax.xml.parsers.SAXParserFactory", fault.getKey());
+            try (var loader = secondReader(null, services.toUri().toURL(), location(NoDoctypeBanFactory.class))) {
+                for (int call = 0; call < 2; call++)
+                    assertThat(failure(loader, valid))
+                            .hasMessage("cannot set up the XML parser for legacy EBMeDS queries")
+                            .hasCauseInstanceOf(fault.getValue());
             }
+        }
+    }
+
+    /** A parser factory that supports every feature but the DOCTYPE ban. */
+    public static final class NoDoctypeBanFactory extends UnusableFactory {
+        @Override
+        public void setFeature(String name, boolean value) throws org.xml.sax.SAXNotRecognizedException {
+            if (name.endsWith("/disallow-doctype-decl")) throw new org.xml.sax.SAXNotRecognizedException(name);
+        }
+    }
+
+    /** A parser factory that needs a class which is not installed. */
+    public static final class IncompleteFactory extends UnusableFactory {
+        @Override
+        public void setFeature(String name, boolean value) {
+            throw new NoClassDefFoundError("no/Such");
+        }
+    }
+
+    public abstract static class UnusableFactory extends javax.xml.parsers.SAXParserFactory {
+        @Override
+        public javax.xml.parsers.SAXParser newSAXParser() {
+            throw new AssertionError("a parser that could not be set up must not be used");
+        }
+
+        @Override
+        public boolean getFeature(String name) {
+            return false;
+        }
+    }
+
+    private static void register(Path services, String service, String provider) throws Exception {
+        Files.writeString(
+                Files.createDirectories(services.resolve("META-INF/services")).resolve(service), provider);
+    }
+
+    private static URL location(Class<?> type) {
+        return type.getProtectionDomain().getCodeSource().getLocation();
+    }
+
+    /** A class loader with its own copy of the reader, so that its schemas load anew.
+     * It does not find resources whose name contains {@code hidden}.
+     */
+    private static URLClassLoader secondReader(String hidden, URL... more) throws Exception {
+        URL[] urls = Arrays.copyOf(more, more.length + 2);
+        urls[more.length] = location(LegacyEbmedsQueries.class);
+        // The build keeps resources apart from classes.
+        String manifest = "org/helex/forge/cda/legacy-ebmeds-schema/files.txt";
+        String url = LegacyEbmedsQueries.class.getResource("/" + manifest).toString();
+        urls[more.length + 1] = java.net
+                .URI
+                .create(url.substring(0, url.length() - manifest.length()))
+                .toURL();
+        return new URLClassLoader(urls, ClassLoader.getPlatformClassLoader()) {
+            @Override
+            public URL findResource(String name) {
+                return hidden != null && name.contains(hidden) ? null : super.findResource(name);
+            }
+        };
+    }
+
+    /** What the loader's copy of the reader throws for the message. */
+    private static Throwable failure(ClassLoader loader, byte[] xml) throws Exception {
+        Throwable thrown = invoke(loader, xml);
+        assertThat(thrown).isInstanceOf(InvocationTargetException.class);
+        // The copy's exception class is not this test's, so the name is compared.
+        assertThat(thrown.getCause().getClass().getName()).isEqualTo(CdaXmlException.class.getName());
+        return thrown.getCause();
+    }
+
+    /** Read with the loader's copy of the reader and the XML factories that the loader finds. */
+    private static Throwable invoke(ClassLoader loader, byte[] xml) throws Exception {
+        var read = loader.loadClass(LegacyEbmedsQueries.class.getName()).getMethod("read", byte[].class);
+        var thread = Thread.currentThread();
+        var before = thread.getContextClassLoader();
+        thread.setContextClassLoader(loader);
+        try {
+            return catchThrowable(() -> read.invoke(null, (Object) xml));
+        } finally {
+            thread.setContextClassLoader(before);
         }
     }
 

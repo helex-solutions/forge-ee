@@ -9,12 +9,14 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import javax.xml.XMLConstants;
+import javax.xml.parsers.FactoryConfigurationError;
 import javax.xml.parsers.SAXParserFactory;
 import javax.xml.transform.Source;
 import javax.xml.transform.sax.SAXSource;
 import javax.xml.transform.stream.StreamSource;
 import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
+import javax.xml.validation.SchemaFactoryConfigurationError;
 import org.w3c.dom.ls.LSInput;
 import org.w3c.dom.ls.LSResourceResolver;
 import org.xml.sax.Attributes;
@@ -54,6 +56,9 @@ public final class LegacyEbmedsQueries {
     /** Validate and read a legacy 29 or 30 message using only the pinned local schemas. */
     public static Message read(byte[] xml) {
         byte[] copy = Objects.requireNonNull(xml, "xml").clone();
+        // Set up outside the try block below: a failure here is the installation's, not the message's.
+        XMLReader reader = reader();
+        XMLReader validated = reader();
         try {
             var handler = new DefaultHandler() {
                 String root;
@@ -68,7 +73,6 @@ public final class LegacyEbmedsQueries {
                     }
                 }
             };
-            XMLReader reader = reader();
             reader.setContentHandler(handler);
             reader.parse(new InputSource(new ByteArrayInputStream(copy)));
             if (handler.root == null) throw new SAXException("missing root");
@@ -78,7 +82,7 @@ public final class LegacyEbmedsQueries {
             validator.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, "");
             validator.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
             validator.setResourceResolver(Holder.RESOLVER);
-            validator.validate(new SAXSource(reader(), new InputSource(new ByteArrayInputStream(copy))));
+            validator.validate(new SAXSource(validated, new InputSource(new ByteArrayInputStream(copy))));
             return new Message(copy, handler.root);
         } catch (ExceptionInInitializerError | NoClassDefFoundError ex) {
             // Holder failed to load, on this call or an earlier one: the installation is at fault, not the message.
@@ -93,25 +97,29 @@ public final class LegacyEbmedsQueries {
         return Objects.requireNonNull(message, "message").xml.clone();
     }
 
-    private static XMLReader reader() throws Exception {
-        SAXParserFactory f = SAXParserFactory.newInstance();
-        f.setNamespaceAware(true);
-        f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        f.setFeature("http://xml.org/sax/features/external-general-entities", false);
-        f.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-        XMLReader reader = f.newSAXParser().getXMLReader();
-        reader.setErrorHandler(new org.xml.sax.helpers.DefaultHandler() {
-            @Override
-            public void error(org.xml.sax.SAXParseException ex) throws SAXException {
-                throw ex;
-            }
+    private static XMLReader reader() {
+        try {
+            SAXParserFactory f = SAXParserFactory.newInstance();
+            f.setNamespaceAware(true);
+            f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+            f.setFeature("http://xml.org/sax/features/external-general-entities", false);
+            f.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+            XMLReader reader = f.newSAXParser().getXMLReader();
+            reader.setErrorHandler(new org.xml.sax.helpers.DefaultHandler() {
+                @Override
+                public void error(org.xml.sax.SAXParseException ex) throws SAXException {
+                    throw ex;
+                }
 
-            @Override
-            public void fatalError(org.xml.sax.SAXParseException ex) throws SAXException {
-                throw ex;
-            }
-        });
-        return reader;
+                @Override
+                public void fatalError(org.xml.sax.SAXParseException ex) throws SAXException {
+                    throw ex;
+                }
+            });
+            return reader;
+        } catch (Exception | LinkageError | FactoryConfigurationError ex) {
+            throw new CdaXmlException("cannot set up the XML parser for legacy EBMeDS queries", ex);
+        }
     }
 
     static String resolvePath(String base, String systemId, Set<String> allowed) {
@@ -166,8 +174,10 @@ public final class LegacyEbmedsQueries {
                 f.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
                 f.setResourceResolver(RESOLVER);
                 return f.newSchema(new Source[] {source(BASE + name + ".xsd"), source(EXT + name + "_Extension.xsd")});
-            } catch (Exception ex) {
-                throw new IllegalStateException("cannot compile legacy schemas", ex);
+            } catch (Exception | SchemaFactoryConfigurationError ex) {
+                // The JVM wraps an exception of a static initializer, but passes an Error on as it is. Later calls get
+                // only this message, not the cause, so it names the fault.
+                throw new IllegalStateException("cannot compile legacy schemas: " + ex, ex);
             }
         }
 
