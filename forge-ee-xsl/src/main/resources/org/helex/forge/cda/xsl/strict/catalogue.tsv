@@ -1172,7 +1172,7 @@ select	6.1/saatekiri.xsl	id-prefix	div-ravim2-
 select	6.1/saatekiri.xsl	id-prefix	div-ravim3-
 select	6.1/saatekiri.xsl	id-prefix	div-uuring-
 select	6.1/saatekiri.xsl	id-prefix	print-
-entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; an abnormal psychiatric finding, which stops the published page, is drawn with the corrected template of the published 7.0 and compared with the 7.0 page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; an abnormal psychiatric finding, which stops the published page, is drawn with the corrected template of the published 7.0 and compared with the 7.0 page; the word "Diagn" goes from a normal psychiatric finding with it; no published sample whose strict page was shown before the repair changes: samples 1 and 3 were refused, and sample 2 has no such finding; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	6.1/tsk.xsl	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36
 resource	6.1/tsk.xsl	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0
 hide	6.1/tsk.xsl	id	print-select
