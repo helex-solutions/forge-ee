@@ -1,0 +1,139 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014",
+      "raw": "16.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "Naatrium",
+        "raw": "Naatrium"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "147",
+          "raw": "147"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "normal",
+        "raw": "normal"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "140",
+          "raw": "140"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "reference above",
+        "raw": "reference above"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "149",
+          "raw": "149"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "reference below",
+        "raw": "reference below"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "151",
+          "raw": "151"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

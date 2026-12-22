@@ -579,6 +579,170 @@
                           or starts-with((fl:first-attr(fl:kids($v, 'translation'), 'codeSystem'), '')[1], '1.3.6.1.4.1.28284.6.2.1.267.')"/>
   </xsl:function>
 
+  <!-- The observations one level deeper, where the document may keep a result, its reference and its remarks. -->
+  <xsl:function name="fl:inner" as="element()*">
+    <xsl:param name="a" as="element()*"/>
+    <xsl:sequence select="fl:path($a, 'entryRelationship/observation')"/>
+  </xsl:function>
+
+  <xsl:function name="fl:ranges" as="element()*">
+    <xsl:param name="a" as="element()*"/>
+    <xsl:sequence select="fl:path($a, 'referenceRange/observationRange')"/>
+  </xsl:function>
+
+  <!-- The results an observation holds: its values that say something. A null value is none, unless it has a name. -->
+  <xsl:function name="fl:said" as="element()*">
+    <xsl:param name="a" as="element()*"/>
+    <xsl:sequence select="fl:kids($a, 'value')[normalize-space(.) != ''
+        or descendant-or-self::*/(@value, @code, @displayName) ! normalize-space(.) != '']"/>
+  </xsl:function>
+
+  <!-- The unit of a result as the document writes it; none is another unit than any. -->
+  <xsl:function name="fl:unit" as="xs:string">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="(fl:attr($v, 'unit'), '')[1]"/>
+  </xsl:function>
+
+  <!-- Whether a value gives a number: by itself, as a bound or in a ratio. -->
+  <xsl:function name="fl:has-number" as="xs:boolean">
+    <xsl:param name="v" as="element()"/>
+    <xsl:sequence select="some $n in $v/descendant-or-self::*/@value satisfies string(fl:pf($n)) != 'NaN'"/>
+  </xsl:function>
+
+  <!--
+    Whether a reference has something to compare these results with: a value that is neither empty nor null, and for a
+    number one that gives a number. One that has only a text, or nothing, must not stand in the way of the reference of
+    the analysis: an abnormal result would lose its mark or its range, and a normal one would be marked.
+  -->
+  <xsl:function name="fl:compares" as="xs:boolean">
+    <xsl:param name="range" as="element()"/>
+    <xsl:param name="results" as="element()*"/>
+    <xsl:sequence select="some $v in fl:said($range)[not(@nullFlavor)] satisfies
+        (fl:has-number($v) or not(some $result in $results satisfies fl:has-number($result)))"/>
+  </xsl:function>
+
+  <!--
+    Correction row 14: a result is compared with the reference of its own observation, and that reference stands beside
+    it. The published script takes the references of a level by a path of their own. So it leaves an abnormal result
+    one level deeper unmarked beside its reference, or compares a result with the reference of another one.
+
+    The reference a row compares with, and shows: of the first of these sets of observations that has one to compare
+    with, else of the first that has any.
+  -->
+  <xsl:function name="fl:compared" as="element()*">
+    <xsl:param name="first" as="element()*"/>
+    <xsl:param name="second" as="element()*"/>
+    <xsl:param name="third" as="element()*"/>
+    <xsl:param name="results" as="element()*"/>
+    <xsl:variable name="with" select="for $set in 1 to 3 return
+        exists(fl:ranges(if ($set = 1) then $first else if ($set = 2) then $second else $third)[fl:compares(., $results)])"/>
+    <xsl:sequence select="
+        if ($with[1]) then fl:ranges($first[fl:ranges(.)[fl:compares(., $results)]])
+        else if ($with[2]) then fl:ranges($second[fl:ranges(.)[fl:compares(., $results)]])
+        else if ($with[3]) then fl:ranges($third[fl:ranges(.)[fl:compares(., $results)]])
+        else fl:either(fl:ranges($first), fl:either(fl:ranges($second), fl:ranges($third)))"/>
+  </xsl:function>
+
+  <!-- The reference cell: the reference compared with, and any name or text the results' own observations give for theirs. -->
+  <xsl:function name="fl:reference-cell" as="xs:string">
+    <xsl:param name="ranges" as="element()*"/>
+    <xsl:param name="holders" as="element()*"/>
+    <xsl:variable name="shown" select="fl:reference($ranges)"/>
+    <xsl:variable name="texts" select="fl:notes((fl:ranges($holders) except $ranges) ! (fl:kids(., 'value')[1] ! (fl:attr(., 'displayName'), if (normalize-space(.) = '') then () else fl:text(.))[1],
+         fl:first-text(fl:kids(., 'text'))))"/>
+    <xsl:sequence select="$shown || (if ($texts = '' or $shown = '' or ends-with($shown, '&#10;')) then '' else '&#10;') || $texts"/>
+  </xsl:function>
+
+  <!-- What is said of the result of an observation. The text of $a itself stands with the name of its row. -->
+  <xsl:function name="fl:remarks" as="xs:string">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:param name="a" as="element()?"/>
+    <xsl:sequence select="fl:notes((fl:note-text(fl:path($holder, 'interpretationCode/originalText')),
+        if ($holder is $a) then () else fl:first-text(fl:kids($holder, 'text'))))"/>
+  </xsl:function>
+
+  <!--
+    The results that get a row each, or none when one row is enough. $a holds the results or the observations that do;
+    $holders are those with a result to show, in the order of the rows. One cell cannot say which of several units,
+    references or remarks belongs to which result. So several results have a row each when their units differ, when an
+    observation deeper than $a has a reference of its own, or when more than one has a remark. Results of one
+    observation in one unit share a row, and the first of them stands for it.
+  -->
+  <xsl:function name="fl:parts" as="element()*">
+    <xsl:param name="holders" as="element()*"/>
+    <xsl:param name="a" as="element()?"/>
+    <xsl:variable name="with" select="$holders[exists(fl:said(.))]"/>
+    <xsl:variable name="own" select="fl:ranges($with[not(. is $a)])[fl:compares(., ()) or normalize-space((fl:first-text(fl:kids(., 'text')), '')[1]) != '']"/>
+    <xsl:sequence select="
+        if (count(distinct-values(fl:said($with) ! fl:unit(.))) gt 1
+            or count($with) gt 1 and (exists($own) or count($with[fl:remarks(., $a) != '']) gt 1))
+        then fl:rows($with) else ()"/>
+  </xsl:function>
+
+  <xsl:function name="fl:rows" as="element()*">
+    <xsl:param name="holders" as="element()*"/>
+    <xsl:sequence select="for $holder in $holders, $v in fl:said($holder)
+        return $v[. is fl:said($holder)[exists(fl:ranges($holder)) or fl:unit(.) = fl:unit($v)][1]]"/>
+  </xsl:function>
+
+  <!--
+    The results of a row of its own: those of its observation in its unit. One observation with results in several units
+    and a reference is refused: nobody can say which result the reference belongs to.
+  -->
+  <xsl:function name="fl:results" as="element()*">
+    <xsl:param name="part" as="element()"/>
+    <xsl:variable name="said" select="fl:said($part/..)"/>
+    <xsl:sequence select="if (exists(fl:ranges($part/..)) and exists($said[fl:unit(.) != fl:unit($part)]))
+        then fl:refuse('several lab results where the script reads one') else $said[fl:unit(.) = fl:unit($part)]"/>
+  </xsl:function>
+
+  <!-- The observations deeper than $a that one row reads: all; or the one of its own result, with those without one. -->
+  <xsl:function name="fl:deeper" as="element()*">
+    <xsl:param name="a" as="element()*"/>
+    <xsl:param name="part" as="element()?"/>
+    <xsl:variable name="inner" select="fl:inner($a)"/>
+    <xsl:sequence select="if (empty($part)) then $inner else $inner[. is $part/.. or empty(fl:said(.))]"/>
+  </xsl:function>
+
+  <!--
+    The analysis round a result, whose reference holds for a result without one. Not when that analysis has a result of
+    its own in another unit: then the reference belongs to that one.
+  -->
+  <xsl:function name="fl:round" as="element()?">
+    <xsl:param name="a" as="element()?"/>
+    <xsl:param name="part" as="element()?"/>
+    <xsl:sequence select="$a[empty($part) or empty(fl:said(.)) or fl:said(.)/fl:unit(.) = fl:unit($part)]"/>
+  </xsl:function>
+
+  <!-- Every observation below these. -->
+  <xsl:function name="fl:below" as="element()*">
+    <xsl:param name="set" as="element()*"/>
+    <xsl:variable name="inner" select="fl:inner($set)"/>
+    <xsl:sequence select="if (empty($inner)) then () else ($inner, fl:below($inner))"/>
+  </xsl:function>
+
+  <!-- Nothing; or refused, when a result stands below the observations a row reads and would be lost without a sign. -->
+  <xsl:function name="fl:nothing-below" as="item()*">
+    <xsl:param name="read" as="element()*"/>
+    <xsl:sequence select="if (exists(fl:below($read)[fl:said(.)])) then fl:refuse('a result deeper than the script reads') else ()"/>
+  </xsl:function>
+
+  <!-- The name of a row: of its analysis, and of its own part when that has another one than the code of a result. -->
+  <xsl:function name="fl:row-name" as="xs:string">
+    <xsl:param name="a" as="element()"/>
+    <xsl:param name="part" as="element()?"/>
+    <xsl:variable name="name" select="(fl:first-attr(fl:kids($a, 'code'), 'displayName'), '')[1]"/>
+    <xsl:variable name="own" select="if (empty($part) or $part/.. is $a) then ''
+        else (fl:first-attr(fl:kids($part/.., 'code')[not(fl:attr(., 'code') = 'ANA')], 'displayName'), '')[1]"/>
+    <xsl:sequence select="$name || (if (normalize-space($own) = ('', normalize-space($name))) then '' else ': ' || $own)"/>
+  </xsl:function>
+
+  <!-- The texts of a row of its own: every one, since the page draws no such row whose choice could be followed. -->
+  <xsl:function name="fl:notes" as="xs:string">
+    <xsl:param name="notes" as="xs:string*"/>
+    <xsl:sequence select="string-join($notes[normalize-space(.) != ''], '&#10;')"/>
+  </xsl:function>
+
   <!-- The fields every level shares. -->
   <xsl:template name="fl:common">
     <xsl:param name="a" as="element()"/>
@@ -587,8 +751,9 @@
     <xsl:param name="reference" as="xs:string"/>
     <xsl:param name="text" as="xs:string"/>
     <xsl:param name="remark" as="xs:string"/>
+    <xsl:param name="part" as="element()?"/>
     <xsl:attribute name="level" select="$level"/>
-    <xsl:attribute name="name" select="(fl:first-attr(fl:kids($a, 'code'), 'displayName'), '')[1]"/>
+    <xsl:attribute name="name" select="fl:row-name($a, $part)"/>
     <xsl:attribute name="unit" select="$unit"/>
     <xsl:attribute name="reference" select="$reference"/>
     <xsl:attribute name="time" select="fl:date(fl:bmp((fl:first-attr(fl:kids($a, 'effectiveTime'), 'value'), '')[1]), true())"/>
@@ -606,7 +771,7 @@
     <xsl:variable name="analyses" select="fl:ana($p)"/>
     <xsl:choose>
       <xsl:when test="count($analyses) le 1">
-        <xsl:call-template name="fl:level1-row">
+        <xsl:call-template name="fl:level1-rows">
           <xsl:with-param name="p" select="$p"/>
           <xsl:with-param name="ana" select="$analyses"/>
           <xsl:with-param name="children" select="true()"/>
@@ -614,7 +779,7 @@
       </xsl:when>
       <xsl:otherwise>
         <xsl:for-each select="$analyses">
-          <xsl:call-template name="fl:level1-row">
+          <xsl:call-template name="fl:level1-rows">
             <xsl:with-param name="p" select="$p"/>
             <xsl:with-param name="ana" select="."/>
             <xsl:with-param name="children" select="position() = last()"/>
@@ -624,38 +789,72 @@
     </xsl:choose>
   </xsl:template>
 
+  <xsl:template name="fl:level1-rows">
+    <xsl:param name="p" as="element()"/>
+    <xsl:param name="ana" as="element()?"/>
+    <xsl:param name="children" as="xs:boolean"/>
+    <!-- Beside a value of the analysis itself the page leaves the results one level deeper out: a row each. -->
+    <xsl:variable name="all" select="$ana, fl:inner($ana)"/>
+    <xsl:variable name="parts" select="if (exists(fl:kids($ana, 'value')) and exists(fl:said(fl:inner($ana)))) then fl:rows($all)
+        else fl:parts($all, ())"/>
+    <xsl:if test="empty($parts)">
+      <xsl:call-template name="fl:level1-row">
+        <xsl:with-param name="p" select="$p"/>
+        <xsl:with-param name="ana" select="$ana"/>
+        <xsl:with-param name="children" select="$children"/>
+      </xsl:call-template>
+    </xsl:if>
+    <xsl:for-each select="$parts">
+      <xsl:call-template name="fl:level1-row">
+        <xsl:with-param name="p" select="$p"/>
+        <xsl:with-param name="ana" select="$ana"/>
+        <xsl:with-param name="children" select="$children and position() = last()"/>
+        <xsl:with-param name="part" select="."/>
+      </xsl:call-template>
+    </xsl:for-each>
+  </xsl:template>
+
   <xsl:template name="fl:level1-row">
     <xsl:param name="p" as="element()"/>
-    <xsl:param name="ana" as="element()*"/>
+    <xsl:param name="ana" as="element()?"/>
     <xsl:param name="children" as="xs:boolean"/>
+    <xsl:param name="part" as="element()?"/>
     <xsl:variable name="status" select="fl:status($p)"/>
-    <xsl:variable name="refs" select="fl:path($ana, 'referenceRange/observationRange/value')"/>
     <xsl:variable name="values" select="fl:kids($ana, 'value')"/>
+    <xsl:variable name="inner" select="fl:deeper($ana, $part)"/>
+    <xsl:variable name="results" select="if (exists($part)) then fl:results($part) else fl:either($values, fl:kids($inner, 'value'))"/>
+    <xsl:variable name="holders" select="$results/.."/>
+    <!-- Its own reference, else that of the analysis it belongs to, else one that no result has. -->
+    <xsl:variable name="ranges" select="fl:compared($holders, fl:round($ana, $part), $inner, $results)"/>
+    <!-- Whose remarks stand in a row of its own: a remark of an analysis without a result is one on all of them. -->
+    <xsl:variable name="told" select="($ana, $inner)[. is $part/.. or empty(fl:said(.))]"/>
+    <xsl:variable name="refs" select="fl:kids($ranges, 'value')"/>
     <fl:row>
       <xsl:call-template name="fl:common">
         <xsl:with-param name="a" select="$p"/>
         <xsl:with-param name="level" select="1"/>
-        <xsl:with-param name="unit" select="(fl:first-attr(fl:kids($ana, 'value'), 'unit'), fl:first-attr(fl:path($ana, 'entryRelationship/observation/value'), 'unit'), '')[1]"/>
-        <xsl:with-param name="reference" select="fl:reference(fl:either(fl:path($ana, 'referenceRange/observationRange'),
-            fl:path($ana, 'entryRelationship/observation/referenceRange/observationRange')))"/>
-        <xsl:with-param name="text" select="(fl:note-text(fl:path($ana, 'interpretationCode/originalText')),
-            fl:note-text(fl:path($ana, 'entryRelationship/observation/interpretationCode/originalText')), '')[1]"/>
-        <xsl:with-param name="remark" select="(fl:first-text(fl:kids($ana, 'text')), fl:first-text(fl:path($ana, 'entryRelationship/observation/text')), '')[1]"/>
+        <xsl:with-param name="part" select="$part"/>
+        <xsl:with-param name="unit" select="if (exists($part)) then fl:unit($part)
+            else (fl:first-attr($values, 'unit'), fl:first-attr(fl:kids($inner, 'value'), 'unit'), '')[1]"/>
+        <xsl:with-param name="reference" select="fl:reference-cell($ranges, $holders)"/>
+        <xsl:with-param name="text" select="if (exists($part))
+            then fl:notes($told ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
+            else (fl:note-text(fl:path($ana, 'interpretationCode/originalText')), fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1]"/>
+        <xsl:with-param name="remark" select="if (exists($part))
+            then fl:notes($told ! fl:first-text(fl:kids(., 'text')))
+            else (fl:first-text(fl:kids($ana, 'text')), fl:first-text(fl:kids($inner, 'text')), '')[1]"/>
       </xsl:call-template>
+      <xsl:sequence select="fl:nothing-below($inner)"/>
       <xsl:choose>
         <xsl:when test="map:contains($fl:STATUS, $status)">
           <xsl:call-template name="fl:status-result">
             <xsl:with-param name="status" select="$status"/>
             <xsl:with-param name="refs" select="$refs"/>
-            <xsl:with-param name="values" select="fl:either($values, fl:path($ana, 'entryRelationship/observation/value'))"/>
+            <xsl:with-param name="values" select="$results"/>
           </xsl:call-template>
         </xsl:when>
-        <xsl:when test="exists($values)">
-          <xsl:variable name="v" select="fl:single($values, 'lab results')"/>
-          <fl:result value="{fl:result-value($v)}" normal="{$status != 'nullified' and fl:normal($refs, $v)}" bold="false"/>
-        </xsl:when>
         <xsl:otherwise>
-          <xsl:for-each select="fl:path($ana, 'entryRelationship/observation/value')">
+          <xsl:for-each select="if (empty($part) and exists($values)) then fl:single($values, 'lab results') else $results">
             <fl:result value="{fl:result-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="false"/>
           </xsl:for-each>
         </xsl:otherwise>
@@ -670,40 +869,61 @@
 
   <xsl:template name="fl:level2">
     <xsl:param name="a" as="element()"/>
+    <xsl:variable name="parts" select="fl:parts(($a, fl:inner($a)), $a)"/>
+    <xsl:if test="empty($parts)">
+      <xsl:call-template name="fl:level2-row"><xsl:with-param name="a" select="$a"/></xsl:call-template>
+    </xsl:if>
+    <xsl:for-each select="$parts">
+      <xsl:call-template name="fl:level2-row">
+        <xsl:with-param name="a" select="$a"/>
+        <xsl:with-param name="part" select="."/>
+        <xsl:with-param name="children" select="position() = last()"/>
+      </xsl:call-template>
+    </xsl:for-each>
+  </xsl:template>
+
+  <xsl:template name="fl:level2-row">
+    <xsl:param name="a" as="element()"/>
+    <xsl:param name="part" as="element()?"/>
+    <xsl:param name="children" as="xs:boolean" select="true()"/>
     <xsl:variable name="status" select="fl:status($a)"/>
-    <xsl:variable name="refs" select="fl:either(fl:path($a, 'entryRelationship/observation/referenceRange/observationRange/value'),
-        fl:path($a, 'referenceRange/observationRange/value'))"/>
-    <xsl:variable name="ranges" select="fl:either(fl:path($a, 'entryRelationship/observation/referenceRange/observationRange'),
-        fl:path($a, 'referenceRange/observationRange'))"/>
+    <xsl:variable name="own" select="fl:kids($a, 'value')"/>
+    <xsl:variable name="inner" select="fl:deeper($a, $part)"/>
+    <xsl:variable name="results" select="if (exists($part)) then fl:results($part) else (fl:kids($inner, 'value'), fl:single($own, 'lab results'))"/>
+    <!-- The reference of the observations that hold the results, else as the page reads them. -->
+    <xsl:variable name="holders" select="$results/.."/>
+    <xsl:variable name="ranges" select="fl:compared($holders, $inner, fl:round($a, $part), $results)"/>
+    <xsl:variable name="told" select="($a[. is $part/..], $inner)"/>
+    <xsl:variable name="refs" select="fl:kids($ranges, 'value')"/>
     <fl:row>
       <xsl:call-template name="fl:common">
         <xsl:with-param name="a" select="$a"/>
         <xsl:with-param name="level" select="2"/>
-        <xsl:with-param name="unit" select="(fl:first-attr(fl:path($a, 'entryRelationship/observation/value'), 'unit'), fl:first-attr(fl:kids($a, 'value'), 'unit'), '')[1]"/>
-        <xsl:with-param name="reference" select="fl:reference($ranges)"/>
-        <xsl:with-param name="text" select="(fl:note-text(fl:path($a, 'entryRelationship/observation/interpretationCode/originalText')), '')[1]"/>
-        <xsl:with-param name="remark" select="(fl:first-text(fl:path($a, 'entryRelationship/observation/text')), '')[1]"/>
+        <xsl:with-param name="part" select="$part"/>
+        <xsl:with-param name="unit" select="if (exists($part)) then fl:unit($part)
+            else (fl:first-attr(fl:kids($inner, 'value'), 'unit'), fl:first-attr($own, 'unit'), '')[1]"/>
+        <xsl:with-param name="reference" select="fl:reference-cell($ranges, $holders)"/>
+        <xsl:with-param name="text" select="if (exists($part)) then fl:notes($told ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
+            else (fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1]"/>
+        <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
+            else (fl:first-text(fl:kids($inner, 'text')), '')[1]"/>
       </xsl:call-template>
-      <xsl:variable name="own" select="fl:kids($a, 'value')"/>
+      <xsl:sequence select="fl:nothing-below($inner)"/>
       <xsl:choose>
         <xsl:when test="map:contains($fl:STATUS, $status)">
           <xsl:call-template name="fl:status-result">
             <xsl:with-param name="status" select="$status"/>
             <xsl:with-param name="refs" select="$refs"/>
-            <xsl:with-param name="values" select="fl:either(fl:path($a, 'entryRelationship/observation/value'), $own)"/>
+            <xsl:with-param name="values" select="if (exists($part)) then $results else fl:either(fl:kids($inner, 'value'), $own)"/>
           </xsl:call-template>
         </xsl:when>
         <xsl:otherwise>
-          <xsl:for-each select="fl:path($a, 'entryRelationship/observation/value')">
+          <xsl:for-each select="$results">
             <fl:result value="{fl:result-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="{fl:bold(.)}"/>
           </xsl:for-each>
-          <xsl:if test="exists($own)">
-            <xsl:variable name="v" select="fl:single($own, 'lab results')"/>
-            <fl:result value="{fl:result-value($v)}" normal="{$status != 'nullified' and fl:normal($refs, $v)}" bold="{fl:bold($v)}"/>
-          </xsl:if>
         </xsl:otherwise>
       </xsl:choose>
-      <xsl:for-each select="fl:path($a, 'entryRelationship/procedure')">
+      <xsl:for-each select="if ($children) then fl:path($a, 'entryRelationship/procedure') else ()">
         <xsl:call-template name="fl:level3"><xsl:with-param name="a" select="."/></xsl:call-template>
       </xsl:for-each>
     </fl:row>
@@ -725,20 +945,41 @@
 
   <xsl:template name="fl:level3">
     <xsl:param name="a" as="element()"/>
+    <xsl:variable name="parts" select="fl:parts(fl:inner($a), $a)"/>
+    <xsl:if test="empty($parts)">
+      <xsl:call-template name="fl:level3-row"><xsl:with-param name="a" select="$a"/></xsl:call-template>
+    </xsl:if>
+    <xsl:for-each select="$parts">
+      <xsl:call-template name="fl:level3-row">
+        <xsl:with-param name="a" select="$a"/>
+        <xsl:with-param name="part" select="."/>
+      </xsl:call-template>
+    </xsl:for-each>
+  </xsl:template>
+
+  <xsl:template name="fl:level3-row">
+    <xsl:param name="a" as="element()"/>
+    <xsl:param name="part" as="element()?"/>
     <xsl:variable name="status" select="fl:status($a)"/>
-    <xsl:variable name="values" select="fl:path($a, 'entryRelationship/observation/value')"/>
+    <xsl:variable name="inner" select="fl:deeper($a, $part)"/>
+    <xsl:variable name="values" select="if (exists($part)) then fl:results($part) else fl:kids($inner, 'value')"/>
     <xsl:variable name="v" select="fl:single($values, 'lab results')"/>
-    <xsl:variable name="refs" select="fl:either(fl:path($a, 'referenceRange/observationRange/value'),
-        fl:path($a, 'entryRelationship/observation/referenceRange/observationRange/value'))"/>
+    <!-- The page compares with the reference of the procedure itself and does not show it, or shows another one. -->
+    <xsl:variable name="ranges" select="fl:compared($values/.., $a, $inner, $values)"/>
+    <xsl:variable name="refs" select="fl:kids($ranges, 'value')"/>
     <fl:row>
       <xsl:call-template name="fl:common">
         <xsl:with-param name="a" select="$a"/>
         <xsl:with-param name="level" select="3"/>
+        <xsl:with-param name="part" select="$part"/>
         <xsl:with-param name="unit" select="(fl:first-attr($values, 'unit'), '')[1]"/>
-        <xsl:with-param name="reference" select="fl:reference(fl:path($a, 'entryRelationship/observation/referenceRange/observationRange'))"/>
-        <xsl:with-param name="text" select="(fl:note-text(fl:path($a, 'entryRelationship/observation/interpretationCode/originalText')), '')[1]"/>
-        <xsl:with-param name="remark" select="(fl:first-text(fl:path($a, 'entryRelationship/observation/text')), '')[1]"/>
+        <xsl:with-param name="reference" select="fl:reference-cell($ranges, $values/..)"/>
+        <xsl:with-param name="text" select="if (exists($part)) then fl:notes($inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
+            else (fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1]"/>
+        <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
+            else (fl:first-text(fl:kids($inner, 'text')), '')[1]"/>
       </xsl:call-template>
+      <xsl:sequence select="fl:nothing-below($inner)"/>
       <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:result-value($v)}"
           normal="{$status != 'nullified' and fl:normal($refs, $v)}" bold="false"/>
     </fl:row>

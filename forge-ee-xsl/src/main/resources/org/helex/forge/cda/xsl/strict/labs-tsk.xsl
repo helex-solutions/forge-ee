@@ -44,8 +44,9 @@
     <xsl:param name="reference" as="xs:string"/>
     <xsl:param name="text" as="xs:string"/>
     <xsl:param name="remark" as="xs:string"/>
+    <xsl:param name="part" as="element()?"/>
     <xsl:attribute name="level" select="$level"/>
-    <xsl:attribute name="name" select="(fl:first-attr(fl:kids($a, 'code'), 'displayName'), '')[1]"/>
+    <xsl:attribute name="name" select="fl:row-name($a, $part)"/>
     <xsl:attribute name="unit" select="$unit"/>
     <xsl:attribute name="reference" select="$reference"/>
     <xsl:attribute name="procedure-text" select="(fl:first-text(fl:kids($a, 'text')), '')[1]"/>

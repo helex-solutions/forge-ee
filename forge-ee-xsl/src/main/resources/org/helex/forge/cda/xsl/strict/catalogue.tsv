@@ -1789,7 +1789,7 @@ select	7.0/vastusSaatekirjale.xsl	id-prefix	div-patomorfoloogilineDiagnoos-
 select	7.0/vastusSaatekirjale.xsl	id-prefix	div-radioloogiaulesvote-
 select	7.0/vastusSaatekirjale.xsl	id-prefix	div-radioloogiauuring-
 select	7.0/vastusSaatekirjale.xsl	id-prefix	div-uuring-
-entry	8.0/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	8.0/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	8.0/ambulatoorne.xsl	8.0/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54
 resource	8.0/ambulatoorne.xsl	8.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.0/ambulatoorne.xsl	8.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -1806,7 +1806,7 @@ resource	8.0/ambulatoorne.xsl	8.0/common/templates/analysis-template.xsl	ad9b219
 resource	8.0/ambulatoorne.xsl	8.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.0/ambulatoorne.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/ambulatoorne.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/ambulatoorne.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.0/ambulatoorne.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	8.0/ambulatoorne.xsl	class	show-in-print
 hide	8.0/ambulatoorne.xsl	class	show-text-in-print
 hide	8.0/ambulatoorne.xsl	class	show-cell-in-print
@@ -1908,7 +1908,7 @@ select	8.0/ambulatoorne.xsl	id-prefix	div-radioloogiaulesvote-
 select	8.0/ambulatoorne.xsl	id-prefix	div-radioloogiauuring-
 select	8.0/ambulatoorne.xsl	id-prefix	div-uuring-
 select	8.0/ambulatoorne.xsl	id-prefix	print-
-entry	8.0/epikriis.xsl	pilot	classification carried over from 8.1/epikriis.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	8.0/epikriis.xsl	pilot	classification carried over from 8.1/epikriis.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	8.0/epikriis.xsl	8.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.0/epikriis.xsl	8.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
 resource	8.0/epikriis.xsl	8.0/common/css/style.css.xsl	b2d935aa0a843228ebbc1c1b466824be746642b467b194f5525d9330899c8a7d
@@ -1921,7 +1921,7 @@ resource	8.0/epikriis.xsl	8.0/common/templates/analysis-template.xsl	ad9b219e889
 resource	8.0/epikriis.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/epikriis.xsl	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
 resource	8.0/epikriis.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/epikriis.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.0/epikriis.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	8.0/epikriis.xsl	class	show-in-print
 hide	8.0/epikriis.xsl	class	show-text-in-print
 hide	8.0/epikriis.xsl	class	show-cell-in-print
@@ -2187,7 +2187,7 @@ select	8.0/oendusepikriis.xsl	id-prefix	div-ravim5-
 select	8.0/oendusepikriis.xsl	id-prefix	div-vahend-
 select	8.0/oendusepikriis.xsl	id-prefix	div-visiit-
 select	8.0/oendusepikriis.xsl	id-prefix	print-
-entry	8.0/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; for a document whose version ends in 0, 1 or 2 the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	8.0/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; for a document whose version ends in 0, 1 or 2 the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	8.0/saatekiri.xsl	8.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.0/saatekiri.xsl	8.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
 resource	8.0/saatekiri.xsl	8.0/common/css/print_style_obj_leid.css.xsl	b2b937e7f3053d9d02f8ce22814170e43d47e38d46f0d7233cbb13ddf50e50a6
@@ -2204,7 +2204,7 @@ resource	8.0/saatekiri.xsl	8.0/common/templates/obj_leid-template.xsl	ef8bf9653a
 resource	8.0/saatekiri.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/saatekiri.xsl	8.0/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
 resource	8.0/saatekiri.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/saatekiri.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.0/saatekiri.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	8.0/saatekiri.xsl	class	show-in-print
 hide	8.0/saatekiri.xsl	class	show-text-in-print
 hide	8.0/saatekiri.xsl	class	show-cell-in-print
@@ -2355,8 +2355,8 @@ select	8.0/surmateatis.xsl	id	top-small-table
 select	8.0/surmateatis.xsl	id	whole-Page-Wrapper
 entry	8.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/tsk.xsl	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086
-resource	8.0/tsk.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
-resource	8.0/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.0/tsk.xsl	strict/labs-tsk.xsl	9eb5362b156d1f82daf96ecd7500dcc8ece0faaadd94db5379026c320f8f76b5
+resource	8.0/tsk.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 resource	8.0/tsk.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
 hide	8.0/tsk.xsl	id	print-select
 hide	8.0/tsk.xsl	class	show-in-print
@@ -2445,8 +2445,8 @@ select	8.0/tsk.xsl	id-prefix	div-visiidid-
 select	8.0/tsk.xsl	id-prefix	print-
 entry	8.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/tsk_t.xsl	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0
-resource	8.0/tsk_t.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
-resource	8.0/tsk_t.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.0/tsk_t.xsl	strict/labs-tsk.xsl	9eb5362b156d1f82daf96ecd7500dcc8ece0faaadd94db5379026c320f8f76b5
+resource	8.0/tsk_t.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 resource	8.0/tsk_t.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
 resource	8.0/tsk_t.xsl	strict/controls-tsk-t-8.0.xsl	cb5e557e8dffb11cab5d045c6129e4e0c9325b9bd0837d1fd0e948aaf27dad01
 resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	0603ae4c0f016afaf3efbea313e8d5dbe37f0edebebf5075e8a94c7d9a71f348
@@ -2530,7 +2530,7 @@ select	8.0/tsk_t.xsl	id	whole-Page-Wrapper
 select	8.0/tsk_t.xsl	id	xml
 select	8.0/tsk_t.xsl	id-prefix	part-
 select	8.0/tsk_t.xsl	id-prefix	print-
-entry	8.1/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	8.1/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	8.1/ambulatoorne.xsl	8.1/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54
 resource	8.1/ambulatoorne.xsl	8.1/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.1/ambulatoorne.xsl	8.1/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -2546,7 +2546,7 @@ resource	8.1/ambulatoorne.xsl	8.1/common/js/obj_leid.js.xsl	2a25918ddf098cb8cdc7
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
-resource	8.1/ambulatoorne.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.1/ambulatoorne.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	8.1/ambulatoorne.xsl	class	show-in-print
 hide	8.1/ambulatoorne.xsl	class	show-text-in-print
 hide	8.1/ambulatoorne.xsl	class	show-cell-in-print
@@ -2648,7 +2648,7 @@ select	8.1/ambulatoorne.xsl	id-prefix	div-radioloogiaulesvote-
 select	8.1/ambulatoorne.xsl	id-prefix	div-radioloogiauuring-
 select	8.1/ambulatoorne.xsl	id-prefix	div-uuring-
 select	8.1/ambulatoorne.xsl	id-prefix	print-
-entry	8.1/epikriis.xsl	pilot	first pilot entry (owner 2026-12-15); classification approved by the owner 2026-12-16; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	8.1/epikriis.xsl	pilot	first pilot entry (owner 2026-12-15); classification approved by the owner 2026-12-16; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	8.1/epikriis.xsl	8.1/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.1/epikriis.xsl	8.1/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
 resource	8.1/epikriis.xsl	8.1/common/css/style.css.xsl	b2d935aa0a843228ebbc1c1b466824be746642b467b194f5525d9330899c8a7d
@@ -2660,7 +2660,7 @@ resource	8.1/epikriis.xsl	8.1/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f
 resource	8.1/epikriis.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/epikriis.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/epikriis.xsl	8.1/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
-resource	8.1/epikriis.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.1/epikriis.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	8.1/epikriis.xsl	class	show-in-print
 hide	8.1/epikriis.xsl	class	show-text-in-print
 hide	8.1/epikriis.xsl	class	show-cell-in-print
@@ -2853,7 +2853,7 @@ select	8.1/oendusepikriis.xsl	id-prefix	div-ravim5-
 select	8.1/oendusepikriis.xsl	id-prefix	div-vahend-
 select	8.1/oendusepikriis.xsl	id-prefix	div-visiit-
 select	8.1/oendusepikriis.xsl	id-prefix	print-
-entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	8.1/paevaravi.xsl	8.1/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.1/paevaravi.xsl	8.1/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
 resource	8.1/paevaravi.xsl	8.1/common/css/style.css.xsl	b2d935aa0a843228ebbc1c1b466824be746642b467b194f5525d9330899c8a7d
@@ -2865,7 +2865,7 @@ resource	8.1/paevaravi.xsl	8.1/common/js/jquery.ba-floatingscrollbar.min.js.xsl	
 resource	8.1/paevaravi.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/paevaravi.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/paevaravi.xsl	8.1/paevaravi.xsl	6310959b9e2d3be2fe5f121557bc72db6081b38065e187562b3b215eb7810345
-resource	8.1/paevaravi.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.1/paevaravi.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	8.1/paevaravi.xsl	class	show-in-print
 hide	8.1/paevaravi.xsl	class	show-text-in-print
 hide	8.1/paevaravi.xsl	class	show-cell-in-print
@@ -2958,7 +2958,7 @@ select	8.1/paevaravi.xsl	id-prefix	div-radioloogiaulesvote-
 select	8.1/paevaravi.xsl	id-prefix	div-radioloogiauuring-
 select	8.1/paevaravi.xsl	id-prefix	div-uuring-
 select	8.1/paevaravi.xsl	id-prefix	print-
-entry	8.1/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; for a document whose version ends in 0, 1 or 2 the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	8.1/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; for a document whose version ends in 0, 1 or 2 the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	8.1/saatekiri.xsl	8.1/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.1/saatekiri.xsl	8.1/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
 resource	8.1/saatekiri.xsl	8.1/common/css/print_style_obj_leid.css.xsl	b2b937e7f3053d9d02f8ce22814170e43d47e38d46f0d7233cbb13ddf50e50a6
@@ -2974,7 +2974,7 @@ resource	8.1/saatekiri.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da
 resource	8.1/saatekiri.xsl	8.1/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.1/saatekiri.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/saatekiri.xsl	8.1/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
-resource	8.1/saatekiri.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.1/saatekiri.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	8.1/saatekiri.xsl	class	show-in-print
 hide	8.1/saatekiri.xsl	class	show-text-in-print
 hide	8.1/saatekiri.xsl	class	show-cell-in-print
@@ -3099,8 +3099,8 @@ select	8.1/saatekiri.xsl	id-prefix	div-vahend-
 select	8.1/saatekiri.xsl	id-prefix	print-
 entry	8.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.1/tsk.xsl	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
-resource	8.1/tsk.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
-resource	8.1/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.1/tsk.xsl	strict/labs-tsk.xsl	9eb5362b156d1f82daf96ecd7500dcc8ece0faaadd94db5379026c320f8f76b5
+resource	8.1/tsk.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	8.1/tsk.xsl	id	print-select
 hide	8.1/tsk.xsl	class	show-in-print
 hide	8.1/tsk.xsl	class	show-text-in-print
@@ -3190,8 +3190,8 @@ select	8.1/tsk.xsl	id-prefix	div-visiidid-
 select	8.1/tsk.xsl	id-prefix	print-
 entry	8.1/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.1/tsk_t.xsl	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
-resource	8.1/tsk_t.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
-resource	8.1/tsk_t.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.1/tsk_t.xsl	strict/labs-tsk.xsl	9eb5362b156d1f82daf96ecd7500dcc8ece0faaadd94db5379026c320f8f76b5
+resource	8.1/tsk_t.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	0603ae4c0f016afaf3efbea313e8d5dbe37f0edebebf5075e8a94c7d9a71f348
 hide	8.1/tsk_t.xsl	id	print-select
 hide	8.1/tsk_t.xsl	class	show-in-print
@@ -3376,7 +3376,7 @@ select	8.2/oendusepikriis.xsl	id-prefix	div-ravim5-
 select	8.2/oendusepikriis.xsl	id-prefix	div-vahend-
 select	8.2/oendusepikriis.xsl	id-prefix	div-visiit-
 select	8.2/oendusepikriis.xsl	id-prefix	print-
-entry	8.2/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; for a document whose version ends in 0, 1 or 2 the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	8.2/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; for a document whose version ends in 0, 1 or 2 the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	8.2/saatekiri.xsl	8.2/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.2/saatekiri.xsl	8.2/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
 resource	8.2/saatekiri.xsl	8.2/common/css/print_style_obj_leid.css.xsl	b2b937e7f3053d9d02f8ce22814170e43d47e38d46f0d7233cbb13ddf50e50a6
@@ -3392,7 +3392,7 @@ resource	8.2/saatekiri.xsl	8.2/common/templates/analysis-template.xsl	0ec10fd1da
 resource	8.2/saatekiri.xsl	8.2/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.2/saatekiri.xsl	8.2/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.2/saatekiri.xsl	8.2/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
-resource	8.2/saatekiri.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.2/saatekiri.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	8.2/saatekiri.xsl	class	show-in-print
 hide	8.2/saatekiri.xsl	class	show-text-in-print
 hide	8.2/saatekiri.xsl	class	show-cell-in-print
@@ -3517,8 +3517,8 @@ select	8.2/saatekiri.xsl	id-prefix	div-vahend-
 select	8.2/saatekiri.xsl	id-prefix	print-
 entry	8.2/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.2/tsk.xsl	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
-resource	8.2/tsk.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
-resource	8.2/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.2/tsk.xsl	strict/labs-tsk.xsl	9eb5362b156d1f82daf96ecd7500dcc8ece0faaadd94db5379026c320f8f76b5
+resource	8.2/tsk.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	8.2/tsk.xsl	id	print-select
 hide	8.2/tsk.xsl	class	show-in-print
 hide	8.2/tsk.xsl	class	show-text-in-print
@@ -3608,8 +3608,8 @@ select	8.2/tsk.xsl	id-prefix	div-visiidid-
 select	8.2/tsk.xsl	id-prefix	print-
 entry	8.2/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.2/tsk_t.xsl	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
-resource	8.2/tsk_t.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
-resource	8.2/tsk_t.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.2/tsk_t.xsl	strict/labs-tsk.xsl	9eb5362b156d1f82daf96ecd7500dcc8ece0faaadd94db5379026c320f8f76b5
+resource	8.2/tsk_t.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	0603ae4c0f016afaf3efbea313e8d5dbe37f0edebebf5075e8a94c7d9a71f348
 hide	8.2/tsk_t.xsl	id	print-select
 hide	8.2/tsk_t.xsl	class	show-in-print
@@ -3694,7 +3694,7 @@ select	8.2/tsk_t.xsl	id	whole-Page-Wrapper
 select	8.2/tsk_t.xsl	id	xml
 select	8.2/tsk_t.xsl	id-prefix	part-
 select	8.2/tsk_t.xsl	id-prefix	print-
-entry	9.0/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	9.0/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	9.0/ambulatoorne.xsl	9.0/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54
 resource	9.0/ambulatoorne.xsl	9.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	9.0/ambulatoorne.xsl	9.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -3710,7 +3710,7 @@ resource	9.0/ambulatoorne.xsl	9.0/common/js/obj_leid.js.xsl	2a25918ddf098cb8cdc7
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
-resource	9.0/ambulatoorne.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	9.0/ambulatoorne.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	9.0/ambulatoorne.xsl	class	show-in-print
 hide	9.0/ambulatoorne.xsl	class	show-text-in-print
 hide	9.0/ambulatoorne.xsl	class	show-cell-in-print
@@ -3814,7 +3814,7 @@ select	9.0/ambulatoorne.xsl	id-prefix	div-radioloogiaulesvote-
 select	9.0/ambulatoorne.xsl	id-prefix	div-radioloogiauuring-
 select	9.0/ambulatoorne.xsl	id-prefix	div-uuring-
 select	9.0/ambulatoorne.xsl	id-prefix	print-
-entry	9.0/epikriis.xsl	pilot	classification carried over from 8.1/epikriis.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	9.0/epikriis.xsl	pilot	classification carried over from 8.1/epikriis.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	9.0/epikriis.xsl	9.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	9.0/epikriis.xsl	9.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
 resource	9.0/epikriis.xsl	9.0/common/css/style.css.xsl	b2d935aa0a843228ebbc1c1b466824be746642b467b194f5525d9330899c8a7d
@@ -3826,7 +3826,7 @@ resource	9.0/epikriis.xsl	9.0/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f
 resource	9.0/epikriis.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/epikriis.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/epikriis.xsl	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
-resource	9.0/epikriis.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	9.0/epikriis.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	9.0/epikriis.xsl	class	show-in-print
 hide	9.0/epikriis.xsl	class	show-text-in-print
 hide	9.0/epikriis.xsl	class	show-cell-in-print
@@ -4094,7 +4094,7 @@ select	9.0/oendusepikriis.xsl	id-prefix	div-ravim5-
 select	9.0/oendusepikriis.xsl	id-prefix	div-vahend-
 select	9.0/oendusepikriis.xsl	id-prefix	div-visiit-
 select	9.0/oendusepikriis.xsl	id-prefix	print-
-entry	9.0/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	9.0/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	9.0/paevaravi.xsl	9.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	9.0/paevaravi.xsl	9.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
 resource	9.0/paevaravi.xsl	9.0/common/css/style.css.xsl	b2d935aa0a843228ebbc1c1b466824be746642b467b194f5525d9330899c8a7d
@@ -4106,7 +4106,7 @@ resource	9.0/paevaravi.xsl	9.0/common/js/jquery.ba-floatingscrollbar.min.js.xsl	
 resource	9.0/paevaravi.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/paevaravi.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/paevaravi.xsl	9.0/paevaravi.xsl	fef29ced0e96ec53f6681f6c1f153d490cea640fb2acd7bda0cccfbe1736fe4a
-resource	9.0/paevaravi.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	9.0/paevaravi.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	9.0/paevaravi.xsl	class	show-in-print
 hide	9.0/paevaravi.xsl	class	show-text-in-print
 hide	9.0/paevaravi.xsl	class	show-cell-in-print
@@ -4201,7 +4201,7 @@ select	9.0/paevaravi.xsl	id-prefix	div-radioloogiaulesvote-
 select	9.0/paevaravi.xsl	id-prefix	div-radioloogiauuring-
 select	9.0/paevaravi.xsl	id-prefix	div-uuring-
 select	9.0/paevaravi.xsl	id-prefix	print-
-entry	9.0/saatekiri.xsl	pilot	second pilot entry: real referral samples without lab sections; classification approved by the owner 2026-12-16; since then, for the owner's approval: for a referral to an analysis, an examination or a procedure the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	9.0/saatekiri.xsl	pilot	second pilot entry: real referral samples without lab sections; classification approved by the owner 2026-12-16; since then, for the owner's approval: for a referral to an analysis, an examination or a procedure the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's; several results of one analysis have a row each when their units, references or remarks differ, and also beside a result of the analysis itself, where the page leaves the others out, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
 resource	9.0/saatekiri.xsl	9.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	9.0/saatekiri.xsl	9.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
 resource	9.0/saatekiri.xsl	9.0/common/css/print_style_obj_leid.css.xsl	b2b937e7f3053d9d02f8ce22814170e43d47e38d46f0d7233cbb13ddf50e50a6
@@ -4217,7 +4217,7 @@ resource	9.0/saatekiri.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da
 resource	9.0/saatekiri.xsl	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	9.0/saatekiri.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/saatekiri.xsl	9.0/saatekiri.xsl	56bdc9e792b088141a166d2a710a48cfca74780772e8fcba9129b81d0a89d1eb
-resource	9.0/saatekiri.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	9.0/saatekiri.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	9.0/saatekiri.xsl	class	show-in-print
 hide	9.0/saatekiri.xsl	class	show-text-in-print
 hide	9.0/saatekiri.xsl	class	show-cell-in-print
@@ -4370,8 +4370,8 @@ select	9.0/surmateatis.xsl	id	top-small-table
 select	9.0/surmateatis.xsl	id	whole-Page-Wrapper
 entry	9.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/tsk.xsl	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
-resource	9.0/tsk.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
-resource	9.0/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	9.0/tsk.xsl	strict/labs-tsk.xsl	9eb5362b156d1f82daf96ecd7500dcc8ece0faaadd94db5379026c320f8f76b5
+resource	9.0/tsk.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 hide	9.0/tsk.xsl	id	print-select
 hide	9.0/tsk.xsl	class	show-in-print
 hide	9.0/tsk.xsl	class	show-text-in-print
@@ -4461,8 +4461,8 @@ select	9.0/tsk.xsl	id-prefix	div-visiidid-
 select	9.0/tsk.xsl	id-prefix	print-
 entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/tsk_t.xsl	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
-resource	9.0/tsk_t.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
-resource	9.0/tsk_t.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	9.0/tsk_t.xsl	strict/labs-tsk.xsl	9eb5362b156d1f82daf96ecd7500dcc8ece0faaadd94db5379026c320f8f76b5
+resource	9.0/tsk_t.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	0603ae4c0f016afaf3efbea313e8d5dbe37f0edebebf5075e8a94c7d9a71f348
 hide	9.0/tsk_t.xsl	id	print-select
 hide	9.0/tsk_t.xsl	class	show-in-print
