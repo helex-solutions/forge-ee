@@ -134,3 +134,32 @@ unreached	9.0/paevaravi.xsl	Rc609123d1f84	print-only cell or row: codes, transla
 unreached	9.0/paevaravi.xsl	Rc9c91f4d9dd4	print-only cell or row: codes, translations or details not shown on screen
 unreached	6.0/ambulatoorne.xsl	R7e78a8122543	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 unreached	7.0/ambulatoorne.xsl	R8fabe46b250c	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+unreached	6.0/epikriis.xsl	R1dcc5b91cb6f	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+unreached	7.0/epikriis.xsl	R05f9f7162c19	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+unreached	6.0/ambulatoorne.xsl	R695c78dc7b4f	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+unreached	7.0/ambulatoorne.xsl	R5113538ddc0a	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+unreached	5.1/ambulatoorne.xsl	R732a029cd8b0	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	5.1/ambulatoorne.xsl	Rfc253b0373b3	a result of the lab table; the note before the table is about it
+unreached	5.2/ambulatoorne.xsl	R08cf41536f08	a result of the lab table; the note before the table is about it
+unreached	5.2/ambulatoorne.xsl	Rc7f0758ca8f1	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	6.0/ambulatoorne.xsl	R64b899f704d2	a result of the lab table; the note before the table is about it
+unreached	7.0/ambulatoorne.xsl	R61c9b18fb39a	a result of the lab table; the note before the table is about it
+unreached	8.0/ambulatoorne.xsl	R4a8e46f5594e	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.1/ambulatoorne.xsl	Rba3104e337f7	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	9.0/ambulatoorne.xsl	R51efe82f1be9	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.1/paevaravi.xsl	Rba3104e337f7	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	9.0/paevaravi.xsl	R51efe82f1be9	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.0/ambulatoorne.xsl	R6cb96e512e7d	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.1/ambulatoorne.xsl	R6a30ab4a689e	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	9.0/ambulatoorne.xsl	Rc982a978db25	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.1/paevaravi.xsl	Rf2914f5190b1	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	9.0/paevaravi.xsl	Rf7475e3a9b50	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+# Synthetic: a day care document of version 3, whose lab results the page draws by its older template.
+page	8.1/paevaravi.xsl	cases/synthetic/daycare_old.xml
+page	9.0/paevaravi.xsl	cases/synthetic/daycare_old.xml
+missing	8.1/paevaravi.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+unreached	8.1/ambulatoorne.xsl	R707c16e20914	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	8.1/ambulatoorne.xsl	R873c33cc7a52	a result of the lab table; the note before the table is about it
+unreached	9.0/ambulatoorne.xsl	Ra891a024240a	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	9.0/ambulatoorne.xsl	Re3e3a15e0de5	a result of the lab table; the note before the table is about it
