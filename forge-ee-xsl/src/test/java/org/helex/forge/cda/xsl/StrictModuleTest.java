@@ -63,6 +63,21 @@ class StrictModuleTest {
         assertTrue(seen >= 2, "the lab modules at least");
     }
 
+    /** A name above is not enough: the module must be described, with its decision, where a reviewer looks for it. */
+    @Test
+    void everyModuleExemptedByNameIsDescribed() throws Exception {
+        String described = Files.readString(
+                Path.of(System.getProperty("forge.cda.reference")).resolveSibling("PROVENANCE-AND-FIDELITY.md"));
+        for (var names : List.of(DRAWS, REPAIRS))
+            for (String name : names)
+                assertTrue(
+                        Pattern.compile("(?m)^ +- `strict/" + Pattern.quote(name)
+                                        + "` \\(decided \\d{4}-\\d\\d-\\d\\d\\)")
+                                .matcher(described)
+                                .find(),
+                        name);
+    }
+
     @Test
     void aModuleThatRefusesAndHandsOverOnlyChecks() throws Exception {
         assertEquals(List.of(), problems(check(OPEN + IF + IF + CLOSE)));
