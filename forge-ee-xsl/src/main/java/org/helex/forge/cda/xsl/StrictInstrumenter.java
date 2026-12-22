@@ -59,6 +59,10 @@ final class StrictInstrumenter {
     private static final java.util.regex.Pattern HTML_DOCTYPE =
             java.util.regex.Pattern.compile("[ \t\r\n]*<!DOCTYPE html>[ \t\r\n]*");
 
+    /** The instructions whose content is a value or a text, not a part of the page: a doctype there is left as it is. */
+    private static final java.util.Set<String> VALUES = java.util.Set.of(
+            "variable", "param", "with-param", "attribute", "comment", "message", "processing-instruction");
+
     private static final String PATHOLOGY = "PatoloogiaUuringud";
     private static final java.util.Set<String> CHOOSES =
             java.util.Set.of("if", "choose", "when", "otherwise", "for-each");
@@ -144,6 +148,7 @@ final class StrictInstrumenter {
         for (Node n = parent.getFirstChild(), next; n != null; n = next) {
             next = n.getNextSibling();
             if (!(n instanceof Element e)) continue;
+            if (XSL.equals(e.getNamespaceURI()) && VALUES.contains(e.getLocalName())) continue;
             if (!XSL.equals(e.getNamespaceURI())
                     || !"text".equals(e.getLocalName())
                     || !"yes".equals(e.getAttribute("disable-output-escaping"))

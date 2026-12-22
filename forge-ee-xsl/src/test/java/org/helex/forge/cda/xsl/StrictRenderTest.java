@@ -141,6 +141,13 @@ class StrictRenderTest {
             "<doctype/><doctype-at-end/>",
             "<other-doctype/>",
             "<more-than-doctype/>",
+            "<lower-case-doctype/>",
+            "<spaced-doctype/>",
+            "<two-doctypes/>",
+            // Any other raw output, also after a doctype that is accepted.
+            "<doctype/><raw/>",
+            "<doctype/><raw-before-root/>",
+            "<raw-before-root/>",
             // The same text, but the document's own: written before the root and without escaping.
             "<own-doctype>&lt;!DOCTYPE html&gt;</own-doctype>",
             "<doctype/><own-doctype>&lt;!DOCTYPE html&gt;</own-doctype>"

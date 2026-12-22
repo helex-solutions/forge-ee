@@ -19,6 +19,18 @@
 		<xsl:if test="//urn:more-than-doctype">
 			<xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;&lt;b&gt;raw&lt;/b&gt;</xsl:text>
 		</xsl:if>
+		<xsl:if test="//urn:lower-case-doctype">
+			<xsl:text disable-output-escaping="yes">&lt;!doctype html&gt;</xsl:text>
+		</xsl:if>
+		<xsl:if test="//urn:spaced-doctype">
+			<xsl:text disable-output-escaping="yes">&lt;!DOCTYPE  html&gt;</xsl:text>
+		</xsl:if>
+		<xsl:if test="//urn:two-doctypes">
+			<xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;&lt;!DOCTYPE html&gt;</xsl:text>
+		</xsl:if>
+		<xsl:if test="//urn:raw-before-root">
+			<xsl:text disable-output-escaping="yes">&lt;b&gt;raw&lt;/b&gt;</xsl:text>
+		</xsl:if>
 		<html>
 			<head>
 				<title>Fixture</title>
