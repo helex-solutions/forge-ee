@@ -142,8 +142,12 @@ class StrictResuscitationTest {
             if (cells.size() > 1 && !strict.contains(cells)) lost.add(cells);
         }
         // The sample's 200215235959 is no time: the page prints 23.15.2002 59:59, strict [ei saa töödelda].
-        assertEquals(2, lost.size(), lost.toString());
-        for (List<String> cells : lost) assertTrue(cells.toString().contains("59:59"), cells.toString());
+        // It gives blood in vomit the code of blood in stool: the page has both answers in one row, strict in two.
+        assertEquals(3, lost.size(), lost.toString());
+        for (List<String> cells : lost)
+            assertTrue(
+                    cells.toString().contains("59:59") || cells.equals(List.of("Veriroe", "Jah;Jah")),
+                    cells.toString());
     }
 
     /** Every name, text and number of the body, each made a word of its own, is somewhere on the page. */
@@ -296,6 +300,82 @@ class StrictResuscitationTest {
         assertTrue(parts[0].contains("Defibrilleerimine (Kordade arv: 3)"));
         assertTrue(parts[1].contains("Energia: 150 J Kordade arv: 2"), parts[1]);
         assertTrue(parts[1].contains("Energia: 100 J Kordade arv: 1"), parts[1]);
+    }
+
+    /** The items of the list, each without those below it. */
+    private static List<String> items(Document page) {
+        return page.select("li").stream()
+                .map(item -> {
+                    Element alone = item.clone();
+                    alone.select("ul").remove();
+                    return alone.text();
+                })
+                .toList();
+    }
+
+    /** The document with another value of the first observation that has this name. */
+    private static String answered(String cda, String name, String value) {
+        int at = -1;
+        int start;
+        do {
+            at = cda.indexOf("displayName=\"" + name + "\"", at + 1);
+            assertTrue(at > 0, "the sample does not ask " + name);
+            start = cda.lastIndexOf("<observation", at);
+        } while (start < cda.lastIndexOf("</observation>", at) || start < cda.lastIndexOf("<section", at));
+        Matcher match =
+                Pattern.compile("(?s)<value\\b[^>]*?(?:/>|(?<!/)>.*?</value>)").matcher(cda);
+        assertTrue(match.find(start), name);
+        assertTrue(match.start() < cda.indexOf("</observation>", start), name + " has no value");
+        return cda.substring(0, match.start()) + value + cda.substring(match.end());
+    }
+
+    /** The name of a question alone would read as a yes. */
+    @ParameterizedTest
+    @ValueSource(
+            strings = {"<value xsi:type=\"BL\" nullFlavor=\"UNK\"/>", "<value xsi:type=\"CD\" nullFlavor=\"UNK\"/>", ""
+            })
+    void aQuestionWithoutAnAnswerSaysSo(String value) throws Exception {
+        // Without any value a question is a heading when something stands below it, as the duration of a loss of
+        // consciousness.
+        for (String name : value.isEmpty()
+                ? List.of("Rasedus", "Põhihaigus")
+                : List.of("Teadvusekaotus", "Allergia", "Rasedus", "Põhihaigus")) {
+            String cda = answered(sample(), name, value);
+            var said = items(draw(cda)).stream()
+                    .filter(item -> item.startsWith(name))
+                    .toList();
+            assertTrue(said.stream().anyMatch(item -> item.contains(NONE)), name + ": " + said);
+            assertFalse(said.contains(name), name + ": " + said);
+        }
+        // What the page says itself is not in the list as well.
+        String cda = replaced(
+                sample(),
+                nerves(sample()),
+                nerves(sample())
+                        .replaceFirst(
+                                "<value xsi:type=\"CD\"[^>]*displayName=\"desorienteeritud\"[^>]*/>",
+                                "<value xsi:type=\"CD\" nullFlavor=\"UNK\"/>"));
+        Document page = draw(cda);
+        assertEquals(List.of(NONE), filled(row(page, "Neuroloogiline leid", "Teadvus")));
+        assertFalse(
+                items(page).stream().anyMatch(item -> item.startsWith("Teadvus:")),
+                items(page).toString());
+    }
+
+    /** The document gives both the code of the first. */
+    @ParameterizedTest
+    @CsvSource({"true,true", "true,false", "false,true"})
+    void bloodInVomitIsNotBloodInStool(String stool, String vomit) throws Exception {
+        String type = "<value xsi:type=\"BL\" value=\"";
+        String cda = answered(answered(sample(), "Veriroe", type + stool + "\"/>"), "Veriokse", type + vomit + "\"/>");
+        Document page = draw(cda);
+        assertEquals(List.of(stool.equals("true") ? "Jah" : "Ei"), filled(row(page, "Kõhu", "Veriroe")));
+        assertEquals(List.of(vomit.equals("true") ? "Jah" : "Ei"), filled(row(page, "Kõhu", "Veriokse")));
+        page = draw(replaced(cda, "displayName=\"Veriokse\"", "displayName=\"Veri mujal\""));
+        assertEquals(List.of(stool.equals("true") ? "Jah" : "Ei"), filled(row(page, "Kõhu", "Veriroe")));
+        assertTrue(
+                items(page).contains("Veri mujal: " + (vomit.equals("true") ? "Jah" : "Ei")),
+                items(page).toString());
     }
 
     /** The number of people in need is an attribute of the code that names it. */

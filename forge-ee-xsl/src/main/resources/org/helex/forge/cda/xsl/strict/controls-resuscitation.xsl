@@ -5,10 +5,12 @@
   The published templates draw the page, from a copy of the document. Product owner, 2026-12-22:
   - Every measurement of the objective state has a column of its own, in the order of time; one without a time stands after
     them. The page shows the earliest and the latest.
+  - Blood in vomit stands in its own row, also under the code of blood in stool, which the published document gives it.
   - Paralysis stands under the limb that the document names, and the witness of the cardiac arrest in its place. The page looks
     for other codes than the documents have, and then shows a heading with nothing after it.
   - A handover to another crew or person has its own date, or [ei ole märgitud]. The page shows the first date of the document.
-  - What the page leaves out stands after it, under the headings of the document.
+  - What the page leaves out stands after it, under the headings of the document. A question without an answer has [ei ole
+    märgitud] beside its name, which alone would read as a yes.
   - A name that the page sets apart from its value by colour alone is bold, with a space after it.
   - A procedure that failed or was broken off says so beside its name.
   - What the document denies (negationInd) or has cancelled is not on the page, which would show it as a fact; after the page
@@ -172,6 +174,14 @@
   <xsl:template match="ns:observation[ns:interpretationCode/@code = '13.1.9'][ns:value/@code = 'A']/ns:interpretationCode/@code" mode="fr:page">
     <xsl:variable name="all" select="ancestor::ns:entry[1]//ns:observation[ns:interpretationCode/@code = '13.1.9'][not(ancestor-or-self::*[fr:denied(.)])]"/>
     <xsl:attribute name="code" select="if (count($all) = 4 and count(distinct-values($all/ns:targetSiteCode[1]/fr:limb(.))) = 4 or $all/ns:value[not(@code = 'A')]) then '13.1.9' else 'other'"/>
+  </xsl:template>
+
+  <!--
+    Blood in stool is 13.6.4 and blood in vomit 13.6.7, and the page has a row for each. The published document gives 13.6.4 to
+    both, so the name decides. Under another name a finding has no row and stands after the page.
+  -->
+  <xsl:template match="ns:observation/ns:interpretationCode[@code = ('13.6.4', '13.6.7')][fr:plain(@displayName) != '']/@code" mode="fr:page">
+    <xsl:attribute name="code" select="(map{'veriroe': '13.6.4', 'veriokse': '13.6.7'}(fr:plain(../@displayName)), 'other')[1]"/>
   </xsl:template>
 
   <!-- The witness of the arrest. The value B keeps the procedures in their usual place on the page. -->
@@ -575,7 +585,7 @@
           <xsl:if test="normalize-space($e/@value)"><xsl:sequence select="map{'text': string($e/@value), 'keys': $id || 'v'}"/></xsl:if>
         </xsl:when>
         <xsl:when test="$name = 'value' or $e/@value or $e/(ns:low, ns:high, ns:numerator)/@value">
-          <xsl:if test="not(fr:value($e) = ('', $fr:NONE))"><xsl:sequence select="map{'text': fr:value($e), 'keys': $id || 'v'}"/></xsl:if>
+          <xsl:if test="fr:value($e) != ''"><xsl:sequence select="map{'text': fr:value($e), 'keys': $id || 'v'}"/></xsl:if>
         </xsl:when>
         <xsl:when test="$name = map:keys($fr:labels) and normalize-space($e/@code)">
           <xsl:sequence select="map{'text': string($e/@code), 'keys': ()}"/>
@@ -665,7 +675,10 @@
           <li><xsl:if test="self::ns:observation and ns:value and normalize-space($name)"><b><xsl:value-of select="$name"/></b>: </xsl:if><xsl:value-of select="$fr:UNREADABLE"/></li>
         </xsl:when>
         <xsl:otherwise>
-          <xsl:variable name="facts" select="fr:facts(.)"/>
+          <xsl:variable name="said-facts" select="fr:facts(.)"/>
+          <!-- A question without an answer, whose name alone would read as a yes. -->
+          <xsl:variable name="facts" select="$said-facts, map{'text': $fr:NONE, 'keys': ()}[$s/self::ns:observation[not(ns:value)][not(.//*[fr:is-statement(.)])]]
+              [every $fact in $said-facts satisfies $fact?label = 'Aeg']"/>
           <xsl:variable name="lost" select="$facts[empty(?keys) or (some $key in ?keys satisfies not($shown($key)))]
               [not(fr:site-is-a-row($s) and ?label = 'Koht' and exists($s/ns:value) and $shown($s/ns:value[1]/@fr-id || 'v'))]
               [not((fr:written($s, $shown) or fr:no-paralysis($s)) and (?label = 'Koht' or ?keys = $s/ns:value/(@fr-id || 'v', @fr-id || 'n')))]"/>
