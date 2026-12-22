@@ -1,0 +1,39 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "markup",
+        "raw": "markup"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "510",
+          "raw": "510"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "time": null
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

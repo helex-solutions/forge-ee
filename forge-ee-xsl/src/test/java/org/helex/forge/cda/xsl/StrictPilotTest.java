@@ -300,6 +300,10 @@ class StrictPilotTest {
         }
     }
 
+    private static final String TSK_80 = "fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086";
+    /** 8.1, 8.2 and 9.0 are one file. */
+    private static final String TSK_81 = "e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f";
+
     private static final java.util.List<LabPin> LAB_PINS = java.util.List.of(
             new LabPin(
                     "strict/labs.xsl",
@@ -312,7 +316,11 @@ class StrictPilotTest {
                     "common/js/analysis.js.xsl",
                     "5fb618dec35ed4728ca387193046830e8482ed90449e282ab8a3e84cf9b81dfd",
                     "common/templates/analysis-template.xsl",
-                    "ad9b219e8892d41d1631ab2a39e8e52f675559cfee05c557f3c9f9a7d3d4da53"));
+                    "ad9b219e8892d41d1631ab2a39e8e52f675559cfee05c557f3c9f9a7d3d4da53"),
+            // tsk.xsl holds its lab script and its lab template itself.
+            new LabPin("strict/labs-tsk.xsl", "tsk.xsl", TSK_80, "tsk.xsl", TSK_80),
+            new LabPin("strict/labs-tsk-8.0.xsl", "tsk.xsl", TSK_80, "tsk.xsl", TSK_80),
+            new LabPin("strict/labs-tsk.xsl", "tsk.xsl", TSK_81, "tsk.xsl", TSK_81));
 
     /** A lab module stands for one lab script and template: an entry that uses it must pin exactly those bytes. */
     @Test

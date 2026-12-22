@@ -111,16 +111,40 @@ class StrictCertificatesTest {
 
     /**
      * The published sample of each version; that of 6.1 without the abnormal mark of its two psychiatric findings, on
-     * which its published page stops. {@link #marked61} has them.
+     * which its published page stops. {@link #marked61} has them. 8.1 and 9.0 have no sample and take that of 8.2.
      */
     private static byte[] tsk(String version) throws Exception {
+        if (version.compareTo("8") > 0) {
+            String folder = version.equals("8.0") ? version : "8.2";
+            return StrictEvidence.naming(pageCase(folder + "/CDA_TSK_KM_1"), version + "/tsk.xsl");
+        }
         return StrictEvidence.read("certificate/CDA_TSK_KM_1-" + version + ".xml");
     }
 
-    private static byte[] marked61(String sample) throws Exception {
-        try (var in = StrictCertificatesTest.class.getResourceAsStream("strict-pages/cases/6.1/" + sample + ".xml")) {
+    private static byte[] pageCase(String name) throws Exception {
+        try (var in = StrictCertificatesTest.class.getResourceAsStream("strict-pages/cases/" + name + ".xml")) {
             return in.readAllBytes();
         }
+    }
+
+    private static byte[] marked61(String sample) throws Exception {
+        return pageCase("6.1/" + sample);
+    }
+
+    /**
+     * From 8.0 on a script draws the laboratory table, so the page without its script has none to compare. {@link
+     * LabTskViewTest} compares the table and its place; here the document has no laboratory section.
+     */
+    private static byte[] tskWithoutLabs(String version) throws Exception {
+        byte[] cda = tsk(version);
+        if (version.compareTo("8") < 0) return cda;
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        int code = xml.indexOf("code=\"ANA\" codeSystem=\"1.3.6.1.4.1.28284.6.2.2.11.");
+        int start = xml.lastIndexOf("<ns:component ", code);
+        String end = "</ns:component>";
+        assertTrue(start > 0 && code > start, "a laboratory section");
+        return (xml.substring(0, start) + xml.substring(xml.indexOf(end, code) + end.length()))
+                .getBytes(StandardCharsets.UTF_8);
     }
 
     /** The repaired template of 6.1 leaves out the word that the published one writes before a psychiatric finding. */
@@ -202,9 +226,9 @@ class StrictCertificatesTest {
      * lines together and draws 10 to the ninth as 109. In strict such a text gives way; unprefixed marks are shown.
      */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void aFreeTextWithAPrefixedMarkGivesWay(String version) throws Exception {
-        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        String sample = new String(tskWithoutLabs(version), StandardCharsets.UTF_8);
         String content = "<ns:content>Anamneesi tekst</ns:content>";
         assertTrue(sample.contains(content));
         for (String mark : List.of("esimene<%sbr/>teine", "10<%ssup>9</%ssup>")) {
@@ -229,9 +253,9 @@ class StrictCertificatesTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void theStateOfHealthShowsWhatItsPublishedPageShows(String version) throws Exception {
-        byte[] cda = tsk(version);
+        byte[] cda = tskWithoutLabs(version);
         String name = version + "/tsk.xsl";
         compareTsk(version, cda);
         // The page read here is the published one, without the cell that the repair of 6.1 draws.
@@ -570,10 +594,12 @@ class StrictCertificatesTest {
 
     /** Each source document of an analysis or a colonoscopy has a line of its own, with its own number. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void severalSourceDocumentsHaveALineEach(String version) throws Exception {
+        // From 8.0 on a lab module draws the analyses.
+        var names = version.compareTo("8") < 0 ? List.of("keskmine", "skoopia2") : List.of("skoopia2");
         String cda = new String(units(version), StandardCharsets.UTF_8);
-        for (String name : List.of("keskmine", "skoopia2")) {
+        for (String name : names) {
             int at = cda.indexOf("extension=\"" + name + "-allikas\"");
             int start = cda.lastIndexOf("<reference", at);
             int end = cda.indexOf("</reference>", at) + "</reference>".length();
@@ -583,7 +609,7 @@ class StrictCertificatesTest {
             cda = cda.substring(0, end) + other + cda.substring(end);
         }
         Document doc = strict(cda.getBytes(StandardCharsets.UTF_8));
-        for (String name : List.of("keskmine", "skoopia2")) {
+        for (String name : names) {
             var cell = doc.selectFirst("td:contains(nr " + name + "-allikas)");
             assertEquals("Ambulatoorne epikriis nr " + name + "-allikas Statsionaarne epikriis nr teine", cell.text());
             assertEquals(1, cell.select("br").size(), name);
@@ -673,7 +699,7 @@ class StrictCertificatesTest {
 
     /** The page writes a pulse of 65 with the unit 1/min as 651/min, on the published sample itself. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void aSpaceStandsBetweenAPulseOrBloodPressureAndItsUnit(String version) throws Exception {
         String page = Jsoup.parse(StrictPages.published(tsk(version))).text();
         String text = strict(tsk(version)).text();
@@ -687,7 +713,7 @@ class StrictCertificatesTest {
 
     /** The repair is the published template of each version but for the two spaces. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void theRepairOfThePulseChangesNothingElse(String version) throws Exception {
         String space = "<xsl:text> </xsl:text>";
         String repaired = template("strict/repair-tsk-pulse.xsl");
@@ -707,14 +733,14 @@ class StrictCertificatesTest {
 
     /** Of several numbers in one finding the page writes the first, beside the first unit it finds. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void anObjectiveFindingWithSeveralNumbersIsRefused(String version) throws Exception {
         String body = "<section><code code=\"OBJFIND\"/><entry><observation classCode=\"OBS\" moodCode=\"EVN\">"
                 + "<code code=\"%s\"/><effectiveTime value=\"20160601\"/>%s</observation></entry></section>";
         String cda = new String(units(version), StandardCharsets.UTF_8);
         String unitless = value("80", "");
         String index =
-                "<value xsi:type=\"RTO\"><numerator value=\"80\" unit=\"kg\"/><denominator value=\"3\"/></value>";
+                "<value xsi:type=\"RTO\"><numerator value=\"80\" unit=\"kg\"/><denominator value=\"3\" unit=\"m2\"/></value>";
         for (String code : List.of("363809009", "50373000", "276361009", "420236003", "60621009", "364075005")) {
             for (String values : List.of(
                     unitless + value("176", "cm"),
@@ -760,7 +786,7 @@ class StrictCertificatesTest {
 
     /** Every kind of value at every measurement of the page: a number is drawn, anything else refuses the document. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void aMeasurementThatIsNoNumberIsRefused(String version) throws Exception {
         String sample = new String(tsk(version), StandardCharsets.UTF_8);
         String type = "<ns:value xsi:type=\"";
@@ -820,12 +846,20 @@ class StrictCertificatesTest {
                 ratio.formatted("<ns:numerator unit=\"kg\"/><ns:denominator value=\"2\" unit=\"m2\"/>"),
                 ratio.formatted(mass + "<ns:denominator value=\"0\" unit=\"m2\"/>"),
                 ratio.formatted(mass + "<ns:denominator value=\"2,28\" unit=\"m2\"/>"),
-                ratio.formatted(mass + "<ns:denominator value=\"22801\" unit=\"cm2\"/>")))
+                ratio.formatted(mass + "<ns:denominator value=\"22801\" unit=\"cm2\"/>"),
+                ratio.formatted(mass + "<ns:denominator value=\"22801\"/>"),
+                ratio.formatted(mass + "<ns:denominator value=\"2.25\"/>"),
+                // The height itself: the page writes 30.00 kg/m2 where 20.00 is right.
+                ratio.formatted(mass + "<ns:denominator value=\"1.5\" unit=\"m\"/>")))
             assertRefused(measured(sample, index, value), index + " " + value);
-        String drawn = strict(
-                        measured(sample, index, ratio.formatted(mass + "<ns:denominator value=\"2.25\" unit=\"m2\"/>")))
-                .text();
-        assertTrue(drawn.contains("20.00"), version);
+        for (String unit : List.of("m2", " m2 ", "m^2", "m\u00b2")) {
+            String drawn = strict(measured(
+                            sample,
+                            index,
+                            ratio.formatted(mass + "<ns:denominator value=\"2.25\" unit=\"" + unit + "\"/>")))
+                    .text();
+            assertTrue(drawn.contains("20.00"), version + unit);
+        }
     }
 
     /** The sample with another value of the first measurement of the code. */
@@ -843,7 +877,7 @@ class StrictCertificatesTest {
 
     /** Each finding of a colonoscopy has a row, beside its own site and detail; the page writes the names as one word. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void eachFindingOfAColonoscopyHasARow(String version) throws Exception {
         byte[] cda = units(version);
         String heading = "h2:containsOwn(Koloskoopia uuringud) + table";
@@ -1309,7 +1343,8 @@ class StrictCertificatesTest {
         }
         cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_1.html"), marked61("CDA_TSK_KM_1"));
         cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_3.html"), marked61("CDA_TSK_KM_3"));
-        cases.put(root.resolve("7.0-tsk/CDA_TSK_KM_1.html"), tsk("7.0"));
+        for (String version : List.of("7.0", "8.0", "8.1", "8.2", "9.0"))
+            cases.put(root.resolve(version + "-tsk/CDA_TSK_KM_1.html"), tsk(version));
         for (String version : List.of("7.0", "8.0", "9.0")) {
             for (String sample : DEATH_NOTICES) {
                 cases.put(root.resolve(version + "-surmateatis/" + sample + ".html"), deathNotice(version, sample));

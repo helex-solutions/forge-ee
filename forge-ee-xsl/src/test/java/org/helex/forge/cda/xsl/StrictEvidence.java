@@ -70,6 +70,9 @@ final class StrictEvidence {
     /** Writes a table that is the published one unless a unit or a second result differs, so it is read as the page. */
     private static final String UNITS = "strict/controls-tsk-units.xsl";
 
+    /** Likewise, unless a colonoscopy has several findings. */
+    private static final String COLONOSCOPY = "strict/controls-tsk-colonoscopy.xsl";
+
     /** The published blood pressure and pulse but for a space before the unit, which strict adds to the page. */
     private static final String PULSE = "strict/repair-tsk-pulse.xsl";
 
@@ -96,12 +99,15 @@ final class StrictEvidence {
         var factory = StrictSaxonFactory.create(resolver);
         String file = name.substring(name.lastIndexOf('/') + 1);
         Templates templates = factory.newTemplates(
-                entry.modules().contains(UNITS)
+                entry.modules().contains(PULSE)
                         ? new StreamSource(
                                 new java.io.StringReader("<xsl:stylesheet version=\"3.0\""
                                         + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
                                         + file
-                                        + "\"/><xsl:include href=\"../" + UNITS + "\"/>"
+                                        + "\"/><xsl:include href=\"../" + COLONOSCOPY + "\"/>"
+                                        + (entry.modules().contains(UNITS)
+                                                ? "<xsl:include href=\"../" + UNITS + "\"/>"
+                                                : "")
                                         + (always ? "<xsl:include href=\"../" + PULSE + "\"/>" : "")
                                         + "</xsl:stylesheet>"),
                                 "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
@@ -379,15 +385,21 @@ final class StrictEvidence {
     private static void removeLabTables(Document strict) {
         for (var table : strict.select("table")) {
             var head = table.selectFirst("> thead > tr");
-            if (head != null && head.children().eachText().equals(LabTable.HEADER))
-                table.parent().parent().remove();
+            if (head == null) continue;
+            var headings = head.children().eachText();
+            if (headings.equals(LabTable.HEADER)) table.parent().parent().remove();
+            else if (headings.equals(LabTskTable.HEADER)) table.parent().remove();
         }
     }
 
     /** The record of the vendored template the lab module overrides: the script-filled lab block. */
     static boolean isLabView(StrictCatalogue.Record record) {
+        String block = "/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]";
         return record.file().endsWith("/common/templates/analysis-template.xsl")
-                && record.path().contains("template[5]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]");
+                        && record.path().contains("template[5]" + block)
+                || record.file().endsWith("/tsk.xsl")
+                        && record.action() == StrictCatalogue.Action.UNSUPPORTED
+                        && record.path().endsWith("template[25]" + block + "/div[1]");
     }
 
     /**
