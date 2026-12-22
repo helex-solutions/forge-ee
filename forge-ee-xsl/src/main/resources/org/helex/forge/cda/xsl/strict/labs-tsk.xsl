@@ -16,9 +16,12 @@
   Where the published page shows something wrong or not all, and this module does not follow it:
   - Sample date (product owner, 2026-12-22). The script looks for the sample date under "specimen", which the document
     calls ext:specimen, and groups by the time of the analysis instead: two samples of different days stand under the
-    date of the first. Here each result stands under the date of its own sample, as in labs.xsl.
+    date of the first. Here each result stands under the date of its own sample. An analysis without one stands under its
+    own time, else under the last time below it. The page groups by the last of these times and heads the group with the
+    first, so a result can stand under the date of another; here one date is both.
   - Notes (product owner, 2026-12-22). The page repeats the note of a main analysis under each analysis below it and
-    leaves their own notes out. Here each note stands once, at its own analysis.
+    leaves their own notes out. Here each note stands at its own analysis alone; one with several results has a row for
+    each, and the note after each.
   - Long texts (product owner, 2026-12-22). The page cuts a result and an interpretation after 250 characters. Here
     they are whole; a run without a break may go on to the next line (wbr), which adds no character.
   - Material. The page names the material of a group's first analysis for all of them, though it groups by the
@@ -85,27 +88,24 @@
     <xsl:variable name="keyed" as="element(fl:p)*">
       <xsl:for-each select="$procedures">
         <xsl:variable name="p" select="."/>
-        <xsl:variable name="sampled" select="fl:path($p, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime')"/>
         <xsl:variable name="material" select="fl:path($p, 'ext:specimen/ext:specimenNatural/ext:code')"/>
-        <xsl:variable name="times" select="if (fl:first-has($sampled, 'value')) then fl:attr-list($sampled, 'value')
-            else (fl:attr-list(fl:kids($p, 'effectiveTime'), 'value'), fl:attr-list(fl:path($p, 'entryRelationship/*/effectiveTime'), 'value'),
-                  fl:attr-list(fl:path($p, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value'))"/>
+        <!-- getTime: the analysis' sample, else its own time, else the last time below it. Its day is the key of the group
+             and the heading, so that no result stands under the date of another. -->
+        <xsl:variable name="time" select="fl:bmp((
+            fl:first-attr(fl:path($p, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime'), 'value'),
+            fl:first-attr(fl:kids($p, 'effectiveTime'), 'value'),
+            fl:attr-list(fl:path($p, 'entryRelationship/*/effectiveTime'), 'value')[last()],
+            fl:attr-list(fl:path($p, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value')[last()])[. != ''][1] || '')"/>
         <fl:p index="{position()}" material="{upper-case((fl:first-attr($material, 'displayName'), '')[1])}"
             code="{(fl:first-attr($material, 'code'), '')[1]}"
-            day="{if (exists($times)) then substring(fl:bmp($times[last()]), 1, 8) else ''}"
+            time="{$time}" day="{substring($time, 1, 8)}"
             report="{(fl:first-attr(fl:path($p, 'reference/externalDocument/id'), 'extension'), '')[1]}"/>
       </xsl:for-each>
     </xsl:variable>
     <xsl:variable name="groups" as="element(fl:group)*">
       <xsl:for-each-group select="$keyed" group-by="@day, @code, @material, @report" composite="yes"
           collation="http://www.w3.org/2005/xpath-functions/collation/codepoint">
-        <xsl:variable name="first" select="$procedures[xs:integer(current-group()[1]/@index)]"/>
-        <!-- getTime: the first analysis' sample, else its own time, else the last time below it. -->
-        <xsl:variable name="time" select="fl:bmp((
-            fl:first-attr(fl:path($first, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime'), 'value'),
-            fl:first-attr(fl:kids($first, 'effectiveTime'), 'value'),
-            fl:attr-list(fl:path($first, 'entryRelationship/*/effectiveTime'), 'value')[last()],
-            fl:attr-list(fl:path($first, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value')[last()])[. != ''][1] || '')"/>
+        <xsl:variable name="time" select="string(current-group()[1]/@time)"/>
         <fl:group time="{$time}" order="{position()}" date="{fl:day($time)}" material="{current-group()[1]/@material}">
           <xsl:for-each select="current-group()">
             <xsl:call-template name="fl:level1"><xsl:with-param name="p" select="$procedures[xs:integer(current()/@index)]"/></xsl:call-template>

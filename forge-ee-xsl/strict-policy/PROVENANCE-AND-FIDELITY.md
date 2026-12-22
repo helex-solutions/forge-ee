@@ -84,6 +84,21 @@ Decision record, items 7–12. In this section, *item N* is an entry of that rec
   - for each row: its level, shape, name, results with their abnormal and bold flags, unit, reference, time and remarks
 
   Pixels, layout and styling are not compared. Equal tables do not prove that either is clinically right (AC3).
+- **The state of health description 8.0 to 9.0** (proposed 2026-12-22). `strict/labs-tsk.xsl` replaces the template `LaboratoorsedUuringud` of `tsk.xsl`; 8.1, 8.2 and 9.0 are one file, and 8.0 also has `strict/labs-tsk-8.0.xsl`. The script stands in the page and is a near copy of the one `strict/labs.xsl` ports, so the module imports that one with its corrections and refusals. `LabTskViewTest` compares it with the page drawn in headless Chrome (`scripts/cda/lab-tsk-baseline.py`). It differs from the page in these places:
+
+  | Difference | Published page | Strict page | Product owner |
+  |---|---|---|---|
+  | Sample date | Looks for it in the wrong namespace and groups by the time of the analysis; samples of two days can stand under the date of the first, and one day's samples in two groups | Each result stands under the date of its own sample; without one, under the time of its analysis, else the last time below it | 2026-12-22 |
+  | Notes of analyses | 8.0 shows none. 8.1 to 9.0 repeat the main analysis' note under each analysis below it and leave out their own notes | Each note at its own analysis, in all four versions | 2026-12-22 |
+  | Long texts | A result or interpretation is cut after 250 characters | Whole; a run of more than 40 characters without white space may break (`wbr`) | 2026-12-22 |
+  | Two material names under one material code | The first name stands for both | Two groups | 2026-12-22 |
+  | 8.0: coded result with a coded reference | Always marked abnormal | Marked when the codes differ, as in 8.1 | 2026-12-22 |
+  | 8.0: `<` in an attribute | No table is drawn | The table is drawn | 2026-12-22 |
+  | Cancelled, ordered or void analysis | "undefined", marked abnormal | Its status; ordered and void keep the mark, cancelled has none | 2026-12-16 |
+  | Several results of one analysis | The first alone | All | 2026-12-16 |
+  | Result equal to a bound but written otherwise (3.50 and 3.5) | Compared as text, marked abnormal | Compared as numbers, not marked | 2026-12-16 |
+
+  Refused, as in `strict/labs.xsl`: a date the page shows as "NaN.NaN.NaN", markup inside a result (the page joins "5" and "10" to 510), and two values that both hold something. Accepted: a text result followed by an empty value with the unit, the form of the published samples; the page and strict read it alike.
 - **Comparison** (`strict-labs/expected.tsv`, `LabViewEquivalenceTest`). Each case reads the same as the page, reads the same apart from the corrections its line declares, or is refused for the reason its line names. A refused or corrected case `defect-X` has a twin `twin-X`, the same document without the trigger, which must read the same as the page. One tolerance applies: a line may declare `wrapped N`, taking exactly N line breaks the page draws, where the module draws a space, as that space. forge-ee renders the published page with Saxon-HE, whose indenter wraps a long text line of the page's copy of the document at a space and has no setting to stop it; a 9.0 pre-line cell shows the wrap. The module breaks a line only where the document does. Any other count fails, so a document break the module joined is never absorbed. Only `answer-in-referral` declares it (`wrapped 9`).
 - **The lab answer.** The official lab answer `referral/Vastus_saatekirjale.xml` has its own page, which runs another script (`skip`). Its lab section, whose analyses carry the statuses that schema version 8 added, is compared in the frames of both pilot entries: `answer-in-epikriis` (8.1) and `answer-in-referral` (9.0), with the status corrections of row S.
 - **Reading.** The module reads the document as the script reads its raw source copy:
