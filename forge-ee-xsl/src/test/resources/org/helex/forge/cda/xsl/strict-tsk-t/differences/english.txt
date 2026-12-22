@@ -1,0 +1,10 @@
+# Our own words are English in a document in English.
+# A value that is no date is marked.
++ Parts of this document could not be processed. They are marked [cannot be processed].
+- Viide: NaN.NaN.NaN / Epikriis
++ Viide: [cannot be processed] / Epikriis
++ Diagnoos: J45 - Astma
++ Viide: 10.01.2024 / Epikriis
++ Arsti nimi ja eriala: Mari Maasikas
++ Diagnoosi liik: [not recorded]
+== lab

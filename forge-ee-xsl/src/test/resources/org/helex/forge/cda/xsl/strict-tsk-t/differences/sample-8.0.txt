@@ -5,6 +5,13 @@
 # The page says that lymphovascular invasion is present under diagnoses that record none.
 # The page writes two aids without a space between them.
 # The laboratory table has the whole of a text the page cuts after 250 characters.
+# The doctor's own words for a diagnosis are shown.
+- Diagnoos: J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused
++ Diagnoos: J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused / Arsti sõnaline diagnoos siin
+- Diagnoos: E10 - Insuliinisõltuv suhkurtõbi
++ Diagnoos: E10 - Insuliinisõltuv suhkurtõbi / Arsti sõnaline diagnoos siin
+- Diagnoos: J26 - Kopsuveresoonte emboolia
++ Diagnoos: J26 - Kopsuveresoonte emboolia / Arsti sõnaline diagnoos siin
 - Uuringu kirjeldus: Diafragmad terava kontuuriga. Lateraalsed siinused vabad. Mediastiinum iseärasusteta. Kopsudes koldeid ega alveolaarset tihenemist ei leia / Kirjeldus 2
 + Uuringu kirjeldus: Diafragmad terava kontuuriga. Lateraalsed siinused vabad. Mediastiinum iseärasusteta. Kopsudes koldeid ega alveolaarset tihenemist ei leia
 + Uuringu tulemus: Tulemuse nimetus

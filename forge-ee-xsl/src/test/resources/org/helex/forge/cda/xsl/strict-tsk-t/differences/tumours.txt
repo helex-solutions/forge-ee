@@ -2,6 +2,9 @@
 # Invasion is said to be present, absent or not recorded as the document has it, and nothing is said where it has nothing.
 # Each TNM value has its own prefix.
 # The text of the section, a diagnosis without a kind or of another kind and the clinical stage are shown.
+# Several main diagnoses all stand in the first line of the epicrisis.
+- Põhidiagnoos: C18 - Vähk A
++ Põhidiagnoos: C18 - Vähk A, C50 - Vähk B, C61 - Vähk C, C73 - Vähk D, C34 - Vähk E
 + ### DGN
 + Diagnoosi vaba tekst.
 - Kasvaja andmed

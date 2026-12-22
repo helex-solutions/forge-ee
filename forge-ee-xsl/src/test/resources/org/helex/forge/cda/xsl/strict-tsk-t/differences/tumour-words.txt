@@ -1,0 +1,51 @@
+# Invasion in words has the words alone; a yes beside a no cannot be read; one without a code is not recorded.
+# A TNM value that is not known has no prefix.
+# The page draws nothing at all for this document.
+- not drawn
++ Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
++ TSK Tervishoiutöötajale nr 20190301114723379
++ # Ly Cuusk
++ ## 48905059995
++ Patsient on osa andmeid tervishoiutöötajale sulgenud!
++ Amet: üldehitustöölised
++ ## Statsionaarsed epikriisid
++ [Aeg | Põhidiagnoos | Arsti nimi ja eriala | Asutus | Viide]
++ Aeg: 10.01.2024 - 15.01.2024
++ Põhidiagnoos: C11 - Vähk 1, C12 - Vähk 2, C13 - Vähk 3, C14 - Vähk 4, C15 - Vähk 5, C16 - Vähk 6
++ Arsti nimi ja eriala: Mari Maasikas
++ Asutus: Haigla
++ Viide: Epikriis
++ ### DGN
++ Põhihaigus
++ [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
++ RHK-10 kood ja nimetus: C11 - Vähk 1
++ RHK-10 kood ja nimetus: C12 - Vähk 2
++ RHK-10 kood ja nimetus: C13 - Vähk 3
++ RHK-10 kood ja nimetus: C14 - Vähk 4
++ RHK-10 kood ja nimetus: C15 - Vähk 5
++ RHK-10 kood ja nimetus: C16 - Vähk 6
++ Kasvaja andmed: C11 - Vähk 1
++ [Pahaloomulise kasvaja levik | Lümfovaskulaarne invasioon]
++ Pahaloomulise kasvaja levik: pT1
++ Lümfovaskulaarne invasioon: ei ole hinnatud
++ Kasvaja andmed: C12 - Vähk 2
++ [Pahaloomulise kasvaja levik | Lümfovaskulaarne invasioon]
++ Pahaloomulise kasvaja levik: pT2
++ Lümfovaskulaarne invasioon: esineb lümfovaskulaarne invasioon, vähene
++ Kasvaja andmed: C13 - Vähk 3
++ [Pahaloomulise kasvaja levik | Lümfovaskulaarne invasioon]
++ Pahaloomulise kasvaja levik: pT3
++ Lümfovaskulaarne invasioon: [ei saa töödelda]
++ Kasvaja andmed: C14 - Vähk 4
++ [Pahaloomulise kasvaja levik | Lümfovaskulaarne invasioon]
++ Pahaloomulise kasvaja levik: pT4
++ Lümfovaskulaarne invasioon: ei esine
++ Kasvaja andmed: C15 - Vähk 5
++ [Pahaloomulise kasvaja levik | [ei ole märgitud]]
++ Pahaloomulise kasvaja levik: pT5
++ [ei ole märgitud]: [ei ole märgitud]
++ Kasvaja andmed: C16 - Vähk 6
++ Pahaloomulise kasvaja levik
++ [ei ole märgitud]
+== lab
+- not drawn

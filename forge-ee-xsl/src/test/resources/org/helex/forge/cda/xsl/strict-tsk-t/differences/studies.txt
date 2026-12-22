@@ -1,5 +1,6 @@
 # Each result stands beside the description it belongs to. A measured result, a site in words and a study
 # without a finding are shown. A line break stays a line break, and a long description is whole.
+# A study that lasted has both its days.
 - Uuringu kirjeldus: kirjeldus 1 / kirjeldus 2
 + Uuringu kirjeldus: kirjeldus 1
 + Uuringu tulemus: tulemus 1
@@ -11,5 +12,5 @@
 + Uuringu kirjeldus: rida 1 / rida 2 109
 - Uuringu kirjeldus: pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk p...
 + Uuringu kirjeldus: pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk pikk lõpp
-+ Kuupäev: 15.01.2024
++ Kuupäev: 15.01.2024 - 16.01.2024
 == lab

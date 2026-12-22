@@ -1,7 +1,9 @@
 # The page says that lymphovascular invasion is present although no diagnosis is recorded.
 # The text, a second general state, a finding in a system the page does not know and further measurements are shown.
 # An abnormal finding inside another is marked.
+# An epicrisis without a main diagnosis says so.
 - Põhidiagnoos: -
++ Põhidiagnoos: [ei ole märgitud]
 - Põhihaigus
 - [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
 - Kasvaja andmed

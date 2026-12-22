@@ -354,6 +354,137 @@ def dates():
     return section('64572001', *found)
 
 
+def found(name, c, *inside, time='20240110', k=('MAIN', 'Põhihaigus'), by=None, original=None, **more):
+    return obs(code('DGN', 'Diagnoos', EE + '2.5.1'), when(time), coded(name, c, original=original),
+               kind(*k), by or author(), *inside, source(), **more)
+
+
+def main_second():
+    """The main diagnosis stands second, there are two, and there is none."""
+    other = diagnosis('Diabeet', 'E10', k=('BY_ILLNESS', 'Kaasuv haigus'))
+    return (epicrisis(section('DGN', other, diagnosis('Vähk', 'C18')))
+            + epicrisis(section('DGN', other, diagnosis('Vähk A', 'C18'), diagnosis('Vähk B', 'C50')))
+            + epicrisis(section('DGN', other), c='AMBS'))
+
+
+def denied():
+    """Each kind of entry that the document denies or has cancelled, beside one that stands."""
+    no, off = {'negationInd': 'true'}, e('statusCode', code='cancelled')
+    dgn = code('DGN', 'Diagnoos', EE + '2.5.1')
+
+    def study(name, *inside, tag='observation', **more):
+        return e(tag, code('7000', name, EE + '1.6'), when('20240110'), *inside, source(), **more)
+
+    def drug(name, *inside, c='1', **more):
+        return e('substanceAdministration', *inside, e('consumable', e('manufacturedProduct', e('manufacturedMaterial', code(
+            'A01', name, '2.16.840.1.113883.6.73')))), author(time='20240110'), rel(obs(dgn, coded('Gripp', 'J10'), **no)),
+            source('Tavaretsept', c, EE + '2.41.1'), **more)
+
+    def shot(disease, **more):
+        return e('procedure', code('IMM', 'Immuniseerimine', EE + '2.5.1'), when('20240110'),
+                 code('A35', disease, EE + '1.13.3', 'methodCode'), given('Vaktsiin ' + disease, 'L1'), **more)
+
+    def booking(name, *inside, **more):
+        return obs(code('AAA', name, EE + '1.293.4'), *inside, when('202403121000'), author(), **more)
+
+    def measured(value, **more):
+        return obs(code('363809009', 'Kehakaal'), when('20240110'), pq(value, 'kg'), **more)
+
+    def said(system, c, name, **more):
+        return rel(obs(code('A', 'Hinnang', EE + '2.5.1'), coded(name, c, EE + system), **more))
+    answer = rel(obs(code('Q', 'Kas suitsetate?', EE + '2.5.1'), e('value', xsi__type='BL', value='true'), **no))
+    sheet = e('act', code('CIW', 'TVL', EE + '2.12.8'), off, author(), rel(e('act', code('CIWPER', 'Periood', EE + '2.12.8'), e(
+        'effectiveTime', when('20240101', 'low'), when('20240110', 'high')))), rel(diagnosis('Gripp', 'J10')))
+    status = obs(code('64049009', 'Staatus'), when('20240110'), rel(obs(code('363789004', 'Üldseisund'), e('text', 'halb'), **no)))
+    return (
+        section('64572001', found('Gripp', 'J10'), found('Gripp', 'J10', **no), found('Astma', 'J45', off))
+        + section('PROC', study('kompuuter', coded('kasvaja', '1'), **no),
+                  study('röntgen', rel(obs(code('PROC', 'Uuring', EE + '2.5.3'), e('text', 'murd'), **no))))
+        + section('SUR', study('lõikus', tag='procedure', **no))
+        + section('DRUG', drug('Paratsetamool', **no), drug('Ibuprofeen', off), drug('Ratastool', off, c='3'))
+        + section('IMM', shot('Leetrid', **no), shot('Teetanus'))
+        + epicrisis(section('DGN', diagnosis('Vähk', 'C18', tnm(stage('T4', 'p')), original='pahaloomuline').replace(
+            '<observation>', '<observation negationInd="true">', 1), diagnosis('Vähk B', 'C50', tnm(stage('T1', 'p')).replace(
+                '<observation>', '<observation negationInd="true">'))),
+                    section('OBJFIND', status, measured('80', **no)))
+        + section('EC', obs(dgn, when('20240110'), coded('Infarkt', 'I21'), said('1.216.1', 'A', 'kõrge', **no),
+                            source('Kiirabikaart', '9'), **no))
+        + section('BKG', booking('silmaarst', off), booking('kirurg'))
+        + section('REF', booking('günekoloog', e('statusCode', code='nullified')))
+        + section('METRICS', measured('80', **no), measured('81'))
+        + section('228272008', obs(code('TD', 'Deklaratsioon', EE + '2.5.1'), when('20240110'), answer))
+        + section('DOC', sheet) + section('PRF', e('encounter', author(phone='tel:+3725000010'), **no)))
+
+
+KNOWN = ('64572001', 'PROC', 'SUR', 'DRUG', 'ANA', 'IMM', 'EC', 'BKG', 'REF', 'METRICS', '228272008', 'DOC', 'PRF')
+
+
+def only_text():
+    """Each known section with a text and no entry."""
+    return ''.join(section(c, title=f'Osa {c}', text=f'<paragraph>Tekst {c}.</paragraph>') for c in (*KNOWN, 'HOSP', 'AMBS'))
+
+
+def other_entries():
+    """Each known section with an entry of a kind the page has no place for, and a section within; then what an entry has more of."""
+    group = e('organizer', code('G', 'Rühm', EE + '2.5.1'))
+    inner = e('component', e('section', code('IN', 'Sees', EE + '2.5.1'), e('text', '<paragraph>Sees olev tekst.</paragraph>')))
+    sections = ''.join(section(c, group, title=f'Osa {c}', raw=inner) for c in KNOWN)
+    epi = epicrisis(section('DGN', diagnosis('Gripp', 'J10'), group, title='Diagnoos'),
+                    section('ANAM', title='Anamnees', text='Kaebused', raw=inner),
+                    section('SUM', group, title='Kokkuvõte'),
+                    section('STATE', obs(code('S', 'Seisund', EE + '2.5.1'), e('text', 'seisund sõnades')), title='Seisund'),
+                    section('OBJFIND', group, title='Leid', raw=inner))
+    risk = section('228272008', obs(code('TD', 'Deklaratsioon', EE + '2.5.1'), when('20240110'), e('text', 'riske ei ole')))
+    drug = medicine('tekstiga', extra=e('text', 'võtta koos toiduga') + e('effectiveTime', e(
+        'period', value='8', unit='h'), xsi__type='PIVL_TS'))
+    return sections + epi + risk + section('DRUG', drug)
+
+
+def repeated():
+    """Two authors, two stays, two values, two times, and codes without a code."""
+    uncoded = e('code', e('originalText', 'oma sõnadega leid'), nullFlavor='OTH')
+    two = author() + author('Jaan', 'Tamm')
+    diagnosed = obs(code('DGN', 'Diagnoos', EE + '2.5.1'), when('20240110'), coded('Gripp', 'J10', original='raske gripp'),
+                    coded('Astma', 'J45'), kind('MAIN', 'Põhihaigus'), two, source())
+    drug = e('substanceAdministration', when('20240301'), when('20240401'), e('consumable', e('manufacturedProduct', e(
+        'manufacturedMaterial', e('code', nullFlavor='OTH'), e('name', 'Nimega ravim')))), author(time='20240110'),
+        author(time='20240111'), rel(course('7', 'd', dose('', rel(e('act', code('1', 'enne sööki')))))),
+        source('Tavaretsept', '1', EE + '2.41.1'))
+    stay = e('encounter', e('effectiveTime', when('20240201', 'low'), when('20240203', 'high')))
+    stays = epicrisis(
+        section('OBJFIND', obs(code('64049009', 'Staatus'), when('20240110'), rel(obs(uncoded, e('text', 'kirjeldus')))),
+                obs(uncoded, when('20240110'), pq('5', 'cm'))), title_section()).replace('</encounter></entry>', '</encounter></entry>' + e('entry', stay), 1)
+    weights = obs(code('363809009', 'Kehakaal'), when('20240110'), pq('80', 'kg'), pq('81', 'kg'))
+    return section('64572001', diagnosed) + section('DRUG', drug) + stays + section('METRICS', weights)
+
+
+def title_section():
+    return section('SUM', title='Kokkuvõte', text='Tekst')
+
+
+def tumour_words():
+    """Invasion in words, two answers that disagree, an answer without a code; a TNM value that is not known."""
+    def of(c, *inside):
+        return diagnosis('Vähk ' + c, 'C1' + c, tnm(stage('T' + c, 'p'), inner=''.join(rel(x) for x in inside)))
+
+    def flag(value):
+        return e('value', xsi__type='BL', value=value)
+    unknown = e('value', e('qualifier', code('c', 'c', EE + '1.295.1', 'value')), xsi__type='CD', nullFlavor='UNK')
+    return epicrisis(section(
+        'DGN', of('1', invasion(None, e('text', 'ei ole hinnatud'))), of('2', invasion('false', e('text', 'vähene'))),
+        of('3', invasion(None, flag('true') + flag('false'))), of('4', invasion(None, flag('false') + flag('0'))),
+        of('5', obs(e('code', nullFlavor='UNK'))), diagnosis('Vähk 6', 'C16', tnm(unknown))))
+
+
+def in_language(name):
+    return lambda head: re.sub(r'(<ns:languageCode code=")[^"]*"', rf'\1{name}"', head)
+
+
+def words():
+    return section('64572001', found('Gripp', 'J10', time='eile'), obs(
+        code('DGN', 'Diagnoos', EE + '2.5.1'), when('20240110'), coded('Astma', 'J45'), author(), source()))
+
+
 def nested():
     return lab.section(labs.nested())
 
@@ -388,6 +519,14 @@ CASES = {
         'NEWS', title='Uus osa', text='<paragraph>Uue osa tekst.</paragraph>') + section('CODED', diagnosis('Gripp', 'J10')), None),
     'less-than-in-attribute': ('A "<" in an attribute', lambda: section('64572001', obs(
         code('DGN', 'Diagnoos', EE + '2.5.1'), when('20240110'), coded('alla &lt;5', 'J10'), kind('MAIN', 'Põhihaigus'))), None),
+    'main-second': ('The main diagnosis after another, two of them, none', main_second, None),
+    'denied': ('Entries that the document denies or has cancelled', denied, None),
+    'only-text': ('Known sections with a text and no entry', only_text, None),
+    'other-entries': ('Known sections with entries of other kinds and sections within', other_entries, None),
+    'repeated': ('Two authors, stays, values and times; codes without a code', repeated, None),
+    'tumour-words': ('Invasion in words, answers that disagree, an unknown TNM value', tumour_words, None),
+    'english': ('Our words in a document in English', words, in_language('ENG')),
+    'russian': ('Our words in a document in Russian', words, in_language('rus')),
     'nested-labs': ('Results one level deeper, each with a reference of its own', nested, None),
 }
 

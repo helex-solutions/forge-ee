@@ -1,6 +1,8 @@
 # The texts, a second state and an unknown section are shown.
 # The page says that lymphovascular invasion is present although no diagnosis is recorded.
+# An epicrisis without a main diagnosis says so.
 - Põhidiagnoos: -
++ Põhidiagnoos: [ei ole märgitud]
 - Põhihaigus
 - [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
 - Kasvaja andmed
