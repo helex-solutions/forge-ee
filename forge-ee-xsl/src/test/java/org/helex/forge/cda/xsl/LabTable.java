@@ -147,6 +147,8 @@ final class LabTable {
         boolean bold = cell.selectFirst("b") != null;
         String value = seen(cell, preline);
         if (abnormal) {
+            // The page shows nothing for a result that is not given, whatever its class.
+            if (value.isBlank()) return new Result(value, abnormal, bold);
             if (!value.endsWith(MARKER.strip())) throw new IllegalStateException("abnormal result without its marker");
             value = normalize(value.substring(0, value.length() - MARKER.strip().length()));
         }

@@ -19,6 +19,8 @@ import org.jsoup.Jsoup;
  *                                    is made to name ENTRY
  * missing   ENTRY  TEXT    REASON    a piece of the page's text the strict page leaves out; one ending in * is every
  *                                    piece that starts so
+ * unreached ENTRY  RECORD  REASON    a KEEP or CONTROL site no document of the entry reaches, by its catalogue id and
+ *                                    reason
  * </pre>
  *
  * Run as a program it writes every published page, scripts kept, for {@code scripts/cda/page-text-baseline.py}.
@@ -35,6 +37,9 @@ public final class StrictPages {
     final List<Page> pages = new ArrayList<>();
     /** Per entry, the text its strict page leaves out, with the reason. */
     final Map<String, Map<String, String>> missing = new LinkedHashMap<>();
+
+    /** Per entry, the {@code RECORD  REASON} of each site its documents do not reach. */
+    final Map<String, java.util.TreeSet<String>> unreached = new java.util.TreeMap<>();
 
     StrictPages(Path samples, Path root) throws Exception {
         List<Path> files;
@@ -57,6 +62,11 @@ public final class StrictPages {
                     if (missing.computeIfAbsent(f[1], k -> new LinkedHashMap<>())
                                     .put(f[2], f[3])
                             != null)
+                        throw new IllegalStateException(file.getFileName() + ":" + number + ": declared twice");
+                } else if (f[0].equals("unreached") && f.length == 4) {
+                    if (!unreached
+                            .computeIfAbsent(f[1], k -> new java.util.TreeSet<>())
+                            .add(f[2] + "\t" + f[3]))
                         throw new IllegalStateException(file.getFileName() + ":" + number + ": declared twice");
                 } else {
                     throw new IllegalStateException(file.getFileName() + ":" + number + ": malformed line");

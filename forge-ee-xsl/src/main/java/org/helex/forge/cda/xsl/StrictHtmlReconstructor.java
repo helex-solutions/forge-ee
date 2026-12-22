@@ -67,7 +67,8 @@ final class StrictHtmlReconstructor {
             "q",
             "ruby",
             "rt",
-            "rp");
+            "rp",
+            "wbr");
     /**
      * Unlisted elements a browser draws as a block, each on its own line (HTML policy rule 1). Unwrapped, their text
      * would join the text beside them ({@code 1} and {@code 0} on two lines reading as {@code 10}), so each is rebuilt as
@@ -237,7 +238,6 @@ final class StrictHtmlReconstructor {
             "font",
             "label",
             "nobr",
-            "wbr",
             "rb",
             "rtc",
             "col",
@@ -462,6 +462,11 @@ final class StrictHtmlReconstructor {
                 // that on the page, are unwrapped, so strict would draw the text smaller than the page, down to 6px.
                 throw new CdaXmlException("UNSAFE_FIDELITY");
             }
+            if (record != null && record.heading() != null) {
+                // Rule 13. A heading would close an open paragraph when a browser parses the output.
+                if (inParagraph(target)) throw new CdaXmlException("UNSAFE_FIDELITY");
+                target.appendElement("h2").text(record.heading());
+            }
             Element next;
             boolean lineAfter = false;
             if (rebuilt && inParagraph(target)) {
@@ -492,8 +497,23 @@ final class StrictHtmlReconstructor {
                 next = target;
             }
             for (Node child : element.childNodes()) copy(child, next, depth + 1, childPreline, inHead);
-            if (flagged) next.appendChild(new TextNode(ABNORMAL_MARKER));
+            // Rule 12: a colour on an element without text shows nothing on the page, so strict says nothing either; a
+            // border shows without text too.
+            if (flagged
+                    && (hasVisibleText(element)
+                            || element.classNames().stream().anyMatch(entry.boxFlagClasses()::contains)))
+                next.appendChild(new TextNode(ABNORMAL_MARKER));
             if (lineAfter) target.appendElement("br");
+        }
+
+        /** Whether the page has a character to colour here: not only white space, no-break spaces or joiners. */
+        private static boolean hasVisibleText(Element element) {
+            return element.wholeText()
+                    .codePoints()
+                    .anyMatch(c -> !Character.isWhitespace(c)
+                            && !Character.isSpaceChar(c)
+                            && !Character.isISOControl(c)
+                            && Character.getType(c) != Character.FORMAT);
         }
 
         /** Inside a bdo of the output, below the paragraph a carried line is drawn in. */

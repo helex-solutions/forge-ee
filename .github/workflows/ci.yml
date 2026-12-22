@@ -42,6 +42,12 @@ jobs:
       - name: Spotless check
         run: ./gradlew spotlessCheck --no-daemon --warning-mode=none
 
+      # No Gradle task runs these: the catalogue is what its sources say, and its builder refuses what it should.
+      - name: Strict-rendering catalogue
+        run: |
+          python3 scripts/cda/build-strict-catalogue.py --check
+          python3 scripts/cda/test_build_strict_catalogue.py
+
       - name: Build + test
         run: ./gradlew build --no-daemon --warning-mode=none
         env:

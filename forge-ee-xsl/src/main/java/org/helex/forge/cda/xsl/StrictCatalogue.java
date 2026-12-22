@@ -27,10 +27,11 @@ import java.util.regex.Pattern;
  * resource  ENTRY  PATH  SHA256
  * hide      ENTRY  class|id  TOKEN
  * preline   ENTRY  class  TOKEN
- * flag      ENTRY  class  TOKEN
+ * flag      ENTRY  class  TOKEN  text|box
  * select    ENTRY  id|id-prefix  TOKEN
  * module    ENTRY  PATH
  * record    ID  FILE  FILE_SHA256  ELEMENT_PATH  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
+ * heading   ID  TEXT
  * </pre>
  *
  * A record applies to every entry whose resources include its file with the same digest. Only {@code pilot}
@@ -41,6 +42,8 @@ import java.util.regex.Pattern;
  * one a template or script builds; a document that carries such an id fails the render (HTML policy rule 8). A
  * {@code flag} line names a class by which alone the page marks an abnormal finding (HTML policy rule 12). A
  * {@code KEEP} record may name the inline style a reviewer accepted at its site ({@link StrictPlaceStyle}).
+ * A {@code heading} line puts a heading the product owner decided before the table a {@code KEEP} record names (HTML
+ * policy rule 13).
  */
 final class StrictCatalogue {
     static final String RESOURCE = CdaStylesheets.XSL_ROOT + "strict/catalogue.tsv";
@@ -59,7 +62,10 @@ final class StrictCatalogue {
         UNSUPPORTED
     }
 
-    /** {@code style} is the inline style accepted at this site, as the stylesheet writes it, or null. */
+    /**
+     * {@code style} is the inline style accepted at this site, as the stylesheet writes it, or null; {@code heading} the
+     * text of the heading put before it, or null.
+     */
     record Record(
             String id,
             String file,
@@ -68,7 +74,8 @@ final class StrictCatalogue {
             String tag,
             Action action,
             String reason,
-            String style) {}
+            String style,
+            String heading) {}
 
     record Entry(
             String name,
@@ -78,6 +85,7 @@ final class StrictCatalogue {
             Set<String> hiddenIds,
             Set<String> prelineClasses,
             Set<String> flagClasses,
+            Set<String> boxFlagClasses,
             List<String> modules,
             Map<String, Record> records,
             Set<String> selectedIds,
@@ -109,6 +117,12 @@ final class StrictCatalogue {
             return result;
         }
     }
+
+    /**
+     * The headings the product owner decided (HTML policy rule 13). A catalogue line with any other text is refused, so
+     * nobody words a clinical page by editing it. The catalogue builder holds the same set.
+     */
+    static final Set<String> HEADINGS = Set.of("Täiendvaade");
 
     private static final Pattern SHA = Pattern.compile("[0-9a-f]{64}");
     private static final Pattern ID = Pattern.compile("R[0-9a-f]{12}");
@@ -173,6 +187,7 @@ final class StrictCatalogue {
         Map<String, Set<String>> ids = new LinkedHashMap<>();
         Map<String, Set<String>> prelines = new LinkedHashMap<>();
         Map<String, Set<String>> flags = new LinkedHashMap<>();
+        Map<String, Set<String>> boxFlags = new LinkedHashMap<>();
         Map<String, Set<String>> selected = new LinkedHashMap<>();
         Map<String, Set<String>> selectedPrefixes = new LinkedHashMap<>();
         Map<String, List<String>> modules = new LinkedHashMap<>();
@@ -225,15 +240,20 @@ final class StrictCatalogue {
                     }
                 }
                 case "preline", "flag" -> {
+                    boolean flag = "flag".equals(f[0]);
                     require(
-                            f.length == 4
+                            f.length == (flag ? 5 : 4)
+                                    && (!flag || "box".equals(f[4]) || "text".equals(f[4]))
                                     && status.containsKey(f[1])
                                     && "class".equals(f[2])
                                     && TOKEN.matcher(f[3]).matches(),
                             lineNo);
-                    ("flag".equals(f[0]) ? flags : prelines)
+                    (flag ? flags : prelines)
                             .computeIfAbsent(f[1], k -> new LinkedHashSet<>())
                             .add(f[3]);
+                    if (flag && "box".equals(f[4]))
+                        boxFlags.computeIfAbsent(f[1], k -> new LinkedHashSet<>())
+                                .add(f[3]);
                 }
                 case "select" -> {
                     require(
@@ -291,10 +311,30 @@ final class StrictCatalogue {
                                             && StrictPlaceStyle.acceptable(style, f.length == 10)),
                             lineNo);
                     require(
-                            records.putIfAbsent(f[1], new Record(f[1], f[2], f[3], f[4], f[5], action, f[7], style))
+                            records.putIfAbsent(
+                                            f[1], new Record(f[1], f[2], f[3], f[4], f[5], action, f[7], style, null))
                                     == null,
                             lineNo);
                     require(sites.add(f[2] + "\t" + f[3] + "\t" + f[4]), lineNo);
+                }
+                case "heading" -> {
+                    require(f.length == 3 && HEADINGS.contains(f[2]), lineNo);
+                    Record r = records.get(f[1]);
+                    require(
+                            r != null && r.action() == Action.KEEP && "table".equals(r.tag()) && r.heading() == null,
+                            lineNo);
+                    records.put(
+                            f[1],
+                            new Record(
+                                    r.id(),
+                                    r.file(),
+                                    r.fileSha256(),
+                                    r.path(),
+                                    r.tag(),
+                                    r.action(),
+                                    r.reason(),
+                                    r.style(),
+                                    f[2]));
                 }
                 default -> require(false, lineNo);
             }
@@ -325,6 +365,7 @@ final class StrictCatalogue {
                             Collections.unmodifiableSet(ids.getOrDefault(name, Set.of())),
                             Collections.unmodifiableSet(prelines.getOrDefault(name, Set.of())),
                             Collections.unmodifiableSet(flags.getOrDefault(name, Set.of())),
+                            Collections.unmodifiableSet(boxFlags.getOrDefault(name, Set.of())),
                             List.copyOf(own),
                             Collections.unmodifiableMap(applicable),
                             Collections.unmodifiableSet(selected.getOrDefault(name, Set.of())),

@@ -50,3 +50,15 @@ missing	8.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the str
 missing	9.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	9.0/immuniseerimispass.xsl	Täiendvaade	link that switches between two tables, both of which the strict page shows
 missing	9.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
+unreached	7.0/surmateatis.xsl	R0a5cbc7e347a	contact of the institution, which the screen view shows only in print
+unreached	7.0/surmateatis.xsl	R1943c0e1ad0a	contact of the institution, which the screen view shows only in print
+unreached	7.0/surmateatis.xsl	R599d9a7ffbf4	contact of the institution, which the screen view shows only in print
+unreached	7.0/surmateatis.xsl	Rf22fcf8eca80	the patient's OID when no Estonian code is known
+unreached	8.0/surmateatis.xsl	R3e6143876bfc	the patient's OID when no Estonian code is known
+unreached	8.0/surmateatis.xsl	R5df8b40d4202	contact of the institution, which the screen view shows only in print
+unreached	8.0/surmateatis.xsl	R7d3683306c1a	contact of the institution, which the screen view shows only in print
+unreached	8.0/surmateatis.xsl	Re1df960081ca	contact of the institution, which the screen view shows only in print
+unreached	9.0/surmateatis.xsl	R2b4decc2df69	contact of the institution, which the screen view shows only in print
+unreached	9.0/surmateatis.xsl	R366ff4796663	the patient's OID when no Estonian code is known
+unreached	9.0/surmateatis.xsl	R3aa1c3118b72	contact of the institution, which the screen view shows only in print
+unreached	9.0/surmateatis.xsl	Ra2ee13c03a94	contact of the institution, which the screen view shows only in print

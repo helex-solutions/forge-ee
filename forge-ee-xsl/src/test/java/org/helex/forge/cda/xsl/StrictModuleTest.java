@@ -14,10 +14,16 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
 /**
- * A forge module that is not a lab module may refuse a document and do nothing else, so the page stays the published
+ * A forge module that is neither a lab module nor decided by name may refuse a document and do nothing else, so the page stays the published
  * one. Its shape is held here, since a comparison of pages would show a change only in the documents it has.
  */
 class StrictModuleTest {
+    /**
+     * Modules beside the lab ones that draw, each by a decision of the product owner (PROVENANCE-AND-FIDELITY.md §
+     * Forge-owned modules). By name, so that another one needs a decision of its own.
+     */
+    private static final java.util.Set<String> DRAWS = java.util.Set.of("controls-declaration.xsl");
+
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
     private static final Pattern REFUSAL =
             Pattern.compile("error\\(QName\\('urn:forge-strict', 'forge:UNSAFE_FIDELITY'\\), '[^']+'\\)");
@@ -43,7 +49,8 @@ class StrictModuleTest {
         try (var files = Files.list(strict)) {
             for (Path file : files.filter(f -> f.toString().endsWith(".xsl")).toList()) {
                 seen++;
-                if (file.getFileName().toString().startsWith("labs")) continue;
+                String name = file.getFileName().toString();
+                if (name.startsWith("labs") || DRAWS.contains(name)) continue;
                 assertEquals(
                         List.of(),
                         problems(Files.readAllBytes(file)),
