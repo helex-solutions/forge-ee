@@ -523,9 +523,13 @@ DEFECTS = {
     'defect-range-and-text': ([proc('Hemoglobiin', ana(pq('125'), rng(ivl('120', '160')) + rng(text='mehed')))],
                               [proc('Hemoglobiin', ana(pq('125'), rng(ivl('120', '160'), 'mehed')))]),
     'defect-reference-markup': ([proc('viide', ana(pq('7'), rng('<value xsi:type="ED">5<br/>10</value>'))),
-                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>')))],
+                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
+                                 culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
+                                         antibiotic('mitu', ana(ref=NA + rng(text='mehed'))))],
                                 [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">5 10</value>'))),
-                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5 10</value>')))]),
+                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5 10</value>'))),
+                                 culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5 10</value>'))),
+                                         antibiotic('mitu', ana(ref=rng(ivl('136', '145'), 'mehed'))))]),
     # The copy is serialized with indentation, which the script reads as text inside markup.
     # The same, in a document indented at its source: the interpretation holds only white space around its markup.
     'defect-markup-indented': ([proc('indented interpretation', ana(pq('7'), interp='\n          <reference value="#x"/>\n        '))],

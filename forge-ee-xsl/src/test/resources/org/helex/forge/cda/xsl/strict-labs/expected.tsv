@@ -103,5 +103,5 @@ case__defect-8.0-nested	correct	flag: 147 => abnormal
 case__defect-group-time	part	a time the script shows as NaN	unshown table
 case__defect-part-among-results	part	a lab text field holds markup	unshown: kaks => result
 case__defect-range-and-text	part	several reference ranges where the script reads one	unshown: Hemoglobiin => result, reference
-case__defect-reference-markup	part	a lab text field holds markup	unshown: viide => result, reference; unshown: tulemuseta => reference
+case__defect-reference-markup	part	a lab text field holds markup	unshown: viide => result, reference; unshown: tulemuseta => reference; unshown: kolmas => reference; unshown: mitu => reference
 case__part-nullified	part	several reference ranges where the script reads one	tühistatud abnormal; unshown: tühine => reference

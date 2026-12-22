@@ -968,8 +968,9 @@
       <xsl:try>
         <xsl:sequence select="fl:nothing-below($inner)"/>
         <xsl:variable name="v" select="fl:single($values, 'lab results')"/>
+        <!-- Without a result there is none to compare. The page flags the empty cell beside a reference; nobody sees it. -->
         <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:result-value($v)}"
-            normal="{$status != 'nullified' and fl:normal($refs, $v)}" bold="false"/>
+            normal="{$status != 'nullified' and (if (empty($v) and not(map:contains($fl:STATUS, $status))) then empty($refs) else fl:normal($refs, $v))}" bold="false"/>
         <xsl:catch errors="forge:UNSAFE_FIDELITY"><fl:result unshown="true"/></xsl:catch>
       </xsl:try>
     </xsl:variable>

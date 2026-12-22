@@ -57,6 +57,90 @@
         "text": "16.05.2014 10:30",
         "raw": "16.05.2014 10:30"
        }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "kolmas",
+        "raw": "kolmas"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "",
+          "raw": ""
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "510",
+        "raw": "510\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "mitu",
+        "raw": "mitu"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "",
+          "raw": ""
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "136 - 145 mehed",
+        "raw": "136 - 145\nmehed"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
       }
      ]
     }
