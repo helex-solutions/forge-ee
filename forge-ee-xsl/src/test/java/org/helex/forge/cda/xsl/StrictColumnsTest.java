@@ -344,6 +344,10 @@ class StrictColumnsTest {
         Path root = Path.of(StrictColumnsTest.class
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());
-        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root).pages;
+        // Before its script runs, tsk_t.xsl holds templates and no value: StrictTskTTest has the drawn page.
+        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root)
+                .pages.stream()
+                        .filter(page -> !page.entry().endsWith("/tsk_t.xsl"))
+                        .toList();
     }
 }

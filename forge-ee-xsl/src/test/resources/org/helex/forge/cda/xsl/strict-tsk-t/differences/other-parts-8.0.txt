@@ -1,0 +1,61 @@
+# What stands below an entry where the page looks for nothing is shown, or marked when it is no observation.
+# An entry of another kind is named beside its mark. The page says that lymphovascular invasion is present under every diagnosis.
++ Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
+- Diagnoosi liik: Põhihaigus
++ Diagnoosi liik: Põhihaigus / lisa diagnoosil: väärtus diagnoosil / sügav diagnoosil: tekst diagnoosil / vahend: [ei saa töödelda]
+- Uuringu kirjeldus: kirjeldus
++ Uuringu kirjeldus: kirjeldus / lisa uuringul: väärtus uuringul / sügav uuringul: tekst uuringul / vahend: [ei saa töödelda]
+- Nimetus: Rühm
++ ### PROC
++ Uuringute tekst.
++ Rühm: [ei saa töödelda]
++ Kirjeldus: lisa operatsioonil: väärtus operatsioonil / sügav operatsioonil: tekst operatsioonil / vahend: [ei saa töödelda] / vahend: [ei saa töödelda]
+- Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Hommikul: jah
++ Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Hommikul: jah, enne kohvi
++ Diagnoosi kood: Muu diagnoos: J00 - Nohu
++ ### DGN
+- [Residuaaltuumor | Lümfovaskulaarne invasioon]
+- Residuaaltuumor: väärtus kasvajal
+- Lümfovaskulaarne invasioon: esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ [muu kasvaja | lisa kasvajal | sügav kasvajal]
++ muu kasvaja: muu väärtus
++ lisa kasvajal: väärtus kasvajal
++ sügav kasvajal: tekst kasvajal
++ ### STATE
++ lisa seisundil: väärtus seisundil
++ sügav seisundil: tekst seisundil
++ vahend: [ei saa töödelda]
++ Objektiivne leid
++ [Kuupäev | Üldseisund | Üldseisundi kirjeldus]
++ Kuupäev: 10.01.2024
++ Üldseisund: Veresoonkond
++ Üldseisundi kirjeldus: korras / vahend: [ei saa töödelda]
++ Antropomeetrilised näitajad
++ [Kuupäev | Antropomeetrilised näitajad | Tulem | Kirjeldus]
++ Kuupäev: 10.01.2024
++ Antropomeetrilised näitajad: Tundmatu staatus
++ Kirjeldus: Süda: südame tekst / Süstoolne: 140 mm[Hg]
++ Funktsioonide hindamine
++ [Kuupäev | Funktsioonide hindamine | Hinnangu kirjeldus | Abivahend(-id)]
++ Kuupäev: 10.01.2024
++ Funktsioonide hindamine: kuulmine
++ Hinnangu kirjeldus: hea / lisa funktsioonil: väärtus funktsioonil / sügav funktsioonil: tekst funktsioonil / vahend: [ei saa töödelda]
++ ## Kiirabikaardid
++ [Kuupäev | Põhidiagnoos | Prioriteet | Visiidi tulemus | Viide]
++ Kuupäev: 10.01.2024
++ Põhidiagnoos: I21 - Infarkt
++ Prioriteet: -
++ Visiidi tulemus: Hinnang: hinnang sõnades / lisa kiirabil: väärtus kiirabil / sügav kiirabil: tekst kiirabil / vahend: [ei saa töödelda]
++ Viide: Kiirabikaart
+- Kehakaal: 80 kg
++ Kehakaal: 80 kg / lisa mõõtmisel: väärtus mõõtmisel / sügav mõõtmisel: tekst mõõtmisel / vahend: [ei saa töödelda]
++ Kuupäev: 10.01.2024
++ Kehakaal: Pulss: 72 /min / lisa pulsil: väärtus pulsil / sügav pulsil: tekst pulsil / vahend: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
+- Põhihaiguse diagnoos: -
++ Põhihaiguse diagnoos: Muu diagnoos: J00 - Nohu
+== lab

@@ -1,0 +1,83 @@
+# What an entry holds and the document denies or has cancelled there has a mark; the page shows it as a fact.
+# A booking or a referral that was broken off (aborted) has a mark; a medicine that was stopped stays.
+# The page says that lymphovascular invasion is present under diagnoses that record none.
++ Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
+- Diagnoos: J45 - Astma
++ Diagnoos: [ei saa töödelda]
++ Kirjeldus: tüsistus: [ei saa töödelda]
+- Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Lõunal: jah Hommikul: jah
++ Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Hommikul: [ei saa töödelda] / Lõunal: jah
+- Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 9 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV
++ Annustamine: [ei saa töödelda]
+- Mille vastu immuniseeriti: Teetanus
+- Immuun-preparaat: Vaktsiin keelatud
++ Mille vastu immuniseeriti: [ei saa töödelda]
++ Immuun-preparaat: [ei saa töödelda]
++ Immuniseerimise kuupäev: 01.01.2020
++ Mille vastu immuniseeriti: Teetanus
++ Immuun-preparaat: Vaktsiin antud
++ Partii number: L2
++ Manustatud annus: 0.5 ml
++ Manustamise kordsus: 1
+- Põhidiagnoos: C18 - Vähk
++ Põhidiagnoos: C18 - Vähk, C50 - Vähk B, C61 - Vähk C
+- Asutus: Haigla, Keelatud haigla, Järgmine haigla
++ Asutus: Haigla, [ei saa töödelda], Järgmine haigla
++ ### DGN
+- Kasvaja andmed
+- [Pahaloomulise kasvaja levik | Residuaaltuumor | Lümfovaskulaarne invasioon]
+- Pahaloomulise kasvaja levik: pT4 pT1
++ Kasvaja andmed: C18 - Vähk
++ Pahaloomulise kasvaja levik
++ [ei saa töödelda]
++ Kasvaja andmed: C50 - Vähk B
++ Pahaloomulise kasvaja levik
++ [ei saa töödelda]
++ Kasvaja andmed: C61 - Vähk C
++ [Pahaloomulise kasvaja levik | Residuaaltuumor]
++ Pahaloomulise kasvaja levik: pT1
+- Lümfovaskulaarne invasioon: esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- halvenenud
+- Aeg: 10.01.2024 - 15.01.2024
+- Põhidiagnoos: -
++ ### STATE
++ [ei saa töödelda]
++ Antropomeetrilised näitajad
++ [Kuupäev | Antropomeetrilised näitajad | Tulem | Kirjeldus]
++ Kuupäev: 10.01.2024
++ Antropomeetrilised näitajad: Kehakaal
++ Tulem: [ei saa töödelda]
++ Funktsioonide hindamine
++ [Kuupäev | Funktsioonide hindamine | Hinnangu kirjeldus | Abivahend(-id)]
++ Kuupäev: 10.01.2024
++ Funktsioonide hindamine: kuulmine
++ Hinnangu kirjeldus: nõrk
++ Abivahend(-id): [ei saa töödelda] / kepp
++ Aeg: [ei saa töödelda]
++ Põhidiagnoos: [ei ole märgitud]
+- Põhihaigus
+- [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Tekst
+- Visiidi tulemus: hospitaliseeriti
++ Visiidi tulemus: hospitaliseeriti / [ei saa töödelda]
+- Teenus: silmaarst
++ Teenus: [ei saa töödelda]
+- Teenus: kirurg
++ Teenus: [ei saa töödelda]
+- Teenus: günekoloog
++ Teenus: [ei saa töödelda]
+- Kehtivuse periood: -
++ Kehtivuse periood: 12.03.2024
+- Kehtivuse periood: -
++ Kehtivuse periood: 12.03.2024
++ Kehakaal: [ei saa töödelda]
+== lab

@@ -1,0 +1,88 @@
+# Each result stands beside the description it belongs to.
+# The site of a finding in words, a completed vaccination, the text of a section, the clinical stage, sex and age, and
+# the ambulance's own words for a diagnosis are shown; the page leaves them out.
+# Each TNM value has its own prefix.
+# The page says that lymphovascular invasion is present under diagnoses that record none.
+# The page writes two aids without a space between them.
+# The laboratory table has the whole of a text the page cuts after 250 characters.
+# The unit of a reference stands beside it where the document writes it otherwise than that of the result.
+# A value that only gives the unit is no second, empty result.
+# The doctor's own words for a diagnosis are shown.
+- Diagnoos: J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused
++ Diagnoos: J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused / Arsti sõnaline diagnoos siin
+- Diagnoos: E10 - Insuliinisõltuv suhkurtõbi
++ Diagnoos: E10 - Insuliinisõltuv suhkurtõbi / Arsti sõnaline diagnoos siin
+- Diagnoos: J26 - Kopsuveresoonte emboolia
++ Diagnoos: J26 - Kopsuveresoonte emboolia / Arsti sõnaline diagnoos siin
+- Uuringu kirjeldus: Diafragmad terava kontuuriga. Lateraalsed siinused vabad. Mediastiinum iseärasusteta. Kopsudes koldeid ega alveolaarset tihenemist ei leia / Kirjeldus 2
++ Uuringu kirjeldus: Diafragmad terava kontuuriga. Lateraalsed siinused vabad. Mediastiinum iseärasusteta. Kopsudes koldeid ega alveolaarset tihenemist ei leia
++ Uuringu tulemus: Tulemuse nimetus
++ Uuringu kirjeldus: Kirjeldus 2
++ Uuringu tulemus: Tulemuse nimetus
+- Uuringu kirjeldus: Uuringu kirjeldus 1 / Uuringu kirjeldus 2
++ Uuringu kirjeldus: Uuringu kirjeldus 1
++ Uuringu tulemus: Täpsustamata
++ Uuringu kirjeldus: Uuringu kirjeldus 2
++ Uuringu tulemus: negatiivne
+- Uuringu kirjeldus: Kirjeldus 1 / Kirjeldus 2
++ Uuringu kirjeldus: Kirjeldus 1
++ Uuringu kirjeldus: Kirjeldus 2
+- Paige: umbsool
++ Paige: umbsool: leiu paikme kirjeldus
+- Paige: alanev käärsool
++ Viide: Statsionaarne epikriis
++ Paige: alanev käärsool: leiu paikme kirjeldus 2
+- Viide: Statsionaarne epikriis
++ Järgmine immuniseerimine alates: Immuniseerimine on lõpetatud.
++ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioonist.
+- Pahaloomulise kasvaja levik: pT4b pN2b pM1b
++ Pahaloomulise kasvaja levik: pT4b / cN2b / pM1b
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioonist.
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- [Paikmed | Kliinilne TNM | Diferentseerumisaste]
++ [Paikmed | Kliinilne TNM | Kliinilne staadium | Diferentseerumisaste]
++ Kliinilne staadium: 0_Tis_N0_M0
++ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioonist.
+- Pahaloomulise kasvaja levik: pT4b pN2b pM1b
++ Pahaloomulise kasvaja levik: pT4b / cN2b / pM1b
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Kuupäev: 04.05.2014
++ Antropomeetrilised näitajad: Sugu
++ Tulem: naine
++ Kuupäev: 04.05.2014
++ Antropomeetrilised näitajad: Vanus
++ Tulem: 25 a
+- Abivahend(-id): A - positiivrõhuaparaat (CPAP) või mitteinvasiivse ventilatsiooni seade: kasutamine/vajadusB - intraoraalne aparaat uneapnoe raviks: kasutamine/vajadus
++ Abivahend(-id): A - positiivrõhuaparaat (CPAP) või mitteinvasiivse ventilatsiooni seade: kasutamine/vajadus / B - intraoraalne aparaat uneapnoe raviks: kasutamine/vajadus
++ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioonist.
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- [Paikmed | Kliinilne TNM | Diferentseerumisaste]
++ [Paikmed | Kliinilne TNM | Kliinilne staadium | Diferentseerumisaste]
++ Kliinilne staadium: 0_Tis_N0_M0
++ Objektiivse leiu kirjeldus
+- Põhidiagnoos: M54.8 - Muu seljavalu e dorsalgia
++ Põhidiagnoos: M54.8 - Muu seljavalu e dorsalgia / Selja valu
+- Põhidiagnoos: A30 - Leepra e pidalitõbi [Hanseni tõbi]
++ Põhidiagnoos: A30 - Leepra e pidalitõbi [Hanseni tõbi] / pidalitõbi
+== lab
+- 2 B-WBC: 7.95, 10^9/L, 4.0 - 10.0
++ 2 B-WBC: 7.95, 10^9/L, 4.0 - 10.0 10*9/L
+- 2 Glükoos: 28; , mmol/L, 0,28-44,4
++ 2 Glükoos: 28, mmol/L, 0,28-44,4
+- 1 Luuüdi aspiraadi tsütoloogiline uuring: MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid luuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane. ...
++ 1 Luuüdi aspiraadi tsütoloogiline uuring: MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid luuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane. Müelomatoosne prevaskulaarne ja interstitsiaalne infiltratsioon ca 40-50% ulatuses, morfol. monomortne, väikeserakuline. Granulopoeesi koosseis ja küpsemin normis, morfol. normilähedane, kerge eosinofiilide leid; perif. veres WBC 6,1 x 109/L, leukogramm patoloogiata. Erütropoeesi koosseis paiguti noorenenud, mofol. normilähedane perif. veres RBC, Hb ja Hct referentsväärtuste piires, erütrotsüütide tugev aglomergatsioon. Rauavärvingul depoorauda piisavalt, raua väärkasutuse tunnused puuduvad. Megakarüotsüütide hulk ja mofrol. normilähedane; perif. veres Plt hulk normis. Lümfotsüütide hulk ca 5%; perif. veres lümfotsüütide hulk 2,0x109/L - 33%. LÕPPOTSUS: Müeloom, maliigsusaste madal, väikerakuline subtüüp, infiltratsioon mõõdukas.

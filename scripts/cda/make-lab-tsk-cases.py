@@ -83,6 +83,39 @@ NOT_GIVEN = '<value xsi:type="PQ" nullFlavor="NI" unit="mmol/L"/>'
 OWN_DAY = proc('own day', below('below', '<effectiveTime value="201404031000"/>' + ana(pq('1'))), time='201404011000', sample=None)
 ON_THE_THIRD = proc('sampled on the third', ana(pq('2')), time='201404051000', sample='201404030800')
 OPEN = rng(ivl('3.5', '7.5', li='false', hi='false'))
+
+
+def nested():
+    """Results one level deeper than their analysis: a row each when units or references differ, when more than one has a
+    remark, or beside a result of the analysis itself; else one row."""
+    def inner(value, low=None, high=None, unit='mmol/L', remark=''):
+        found = '' if value is None else f'<value xsi:type="PQ" value="{value}"' + (f' unit="{unit}"' if unit else '') + '/>'
+        return ('<entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN">'
+                '<code code="R" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Tulemus"/>'
+                + (f'<text>{remark}</text>' if remark else '') + found
+                + (rng(ivl(low, high, li='true', hi='true')) if low else '') + '</observation></entryRelationship>')
+
+    def answers(name, *results):
+        return proc(name, ana(''.join(results)))
+    two = inner('9', '3.5', '7.5') + inner('5', '6', '8')
+    return [
+        proc('panel', '<entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN">'
+             '<code code="X" codeSystem="2.16.840.1.113883.6.1" displayName="sees"/>' + two + inner('2', '1', '3')
+             + '</observation></entryRelationship>'),
+        proc('main', below('sub', two)),
+        proc('main', below('sub', below('subsub', two))),
+        answers('single', inner('9', '3.5', '7.5')),
+        answers('own ranges', two, inner('2', '1', '3')),
+        answers('one range', inner('9', '3.5', '7.5'), inner('9')),
+        answers('two units', inner('9'), inner('9', unit='g/L')),
+        answers('one without unit', inner('9'), inner('8', unit=None)),
+        answers('two remarks', inner('1', remark='esimene'), inner('2', remark='teine')),
+        answers('one remark', inner('1', remark='ainus'), inner('2')),
+        answers('nothing own', inner('1'), inner('2')),
+        answers('own and deeper', pq('4'), inner('9', '3.5', '7.5')),
+        answers('reference deeper', pq('9'), inner(None, '3.5', '7.5'))]
+
+
 cases = {
     # Read as the page.
     'values': lambda v: named(lab.VALUES, 'remarks', 'coded-match'),
@@ -143,10 +176,6 @@ cases = {
     'own-day-first': lambda v: [OWN_DAY, ON_THE_THIRD],
     'own-day-second': lambda v: [ON_THE_THIRD, OWN_DAY],
     'own-days-differ': lambda v: [OWN_DAY, OWN_DAY.replace('own day', 'other day').replace('20140401', '20140402')],
-    'two-specimens': lambda v: [
-        proc('sampled twice', ana(pq('1')), time='201404051000', sample='201404010800',
-             extra=specimen('201404030800', 'B', 'Veri')),
-        ON_THE_THIRD],
     'material-codes': lambda v: [
         proc('first code', ana(pq('1')), material=('X', 'Veri')), proc('second code', ana(pq('2')), material=('Y', 'Veri'))],
     'result-not-given': lambda v: [
@@ -172,13 +201,18 @@ cases = {
     'material-names': lambda v: [
         proc('from blood', ana(pq('1')), material=('X', 'Veri')), proc('from urine', ana(pq('2')), material=('X', 'Uriin'))],
     'number-at-bound': lambda v: [proc('two decimals', ana(pq('3.50'), RANGE))],
+    'nested': lambda v: nested(),
+    'two-values': lambda v: [proc('two values', ana(ED + pq('7', '%')))],
     # The 8.0 script alone.
     'coded-normal': lambda v: [proc('coded', ana(coded('NEG', 'negatiivne'), rng(coded('NEG', 'negatiivne'))))],
     'less-than-in-attribute': lambda v: [proc('coded', ana(coded('L', 'alla &lt;5')))],
+    'unit-first': lambda v: [proc('unit first', ana(UNIT + ED, RANGE))],
     # Refused.
+    'refused-two-specimens': lambda v: [
+        proc('sampled twice', ana(pq('1')), time='201404051000', sample='201404010800',
+             extra=specimen('201404030800', 'B', 'Veri')),
+        ON_THE_THIRD],
     'refused-short-date': lambda v: [proc('month alone', ana(pq('1')), time='201405', sample='201405')],
-    'refused-two-values': lambda v: [proc('two values', ana(ED + pq('7', '%')))],
-    'refused-unit-first': lambda v: [proc('unit first', ana(UNIT + ED, RANGE))],
     'refused-markup-in-result': lambda v: [proc('markup', ana('<value xsi:type="ED">5<br/>10</value>'))],
 }
 

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/9.0/XSL/tsk_t.xsl"?>
+<ns:ClinicalDocument xmlns:sch="http://www.ascc.net/xml/schematron" xmlns:ns="urn:hl7-org:v3" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mif="urn:hl7-org:v3/mif" xmlns="urn:hl7-org:v3" xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<ns:typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<ns:templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.320.3"/>
+	<ns:id root="1.3.6.1.4.1.28284.6.2.4.106" extension="20190301114723379"/>
+	<ns:code code="95" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.9" codeSystemName="Dokumendi tüüp" displayName="TSK Tervishoiutöötajale"/>
+	<ns:title>Terviseseisundi kirjeldus tervishoiutöötajale</ns:title>
+	<ns:effectiveTime value="20190301114723"/>
+	<ns:confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<ns:translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<ns:translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</ns:confidentialityCode>
+	<ns:languageCode code="EST"/>
+	<ns:recordTarget typeCode="RCT">
+		<ns:realmCode code="PAT"/>
+		<ns:patientRole classCode="PAT">
+			<ns:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<ns:patient classCode="PSN" determinerCode="INSTANCE">
+				<ns:name>
+					<ns:given>Ly</ns:given>
+					<ns:family>Cuusk</ns:family>
+				</ns:name>
+				<ext:patientPerson ext:HL7-ClassName="PSN" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:asEmployment>
+						<ext:jobCode code="712" codeSystem="1.3.6.1.4.1.28284.6.2.3.1.1" codeSystemName="Amet" displayName="üldehitustöölised"/>
+					</ext:asEmployment>
+				</ext:patientPerson>
+			</ns:patient>
+		</ns:patientRole>
+	</ns:recordTarget>
+	<ns:author typeCode="AUT">
+		<ns:time value="20190301114723"/>
+		<ns:assignedAuthor classCode="ASSIGNED">
+			<ns:id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			<ns:representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<ns:id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			</ns:representedOrganization>
+		</ns:assignedAuthor>
+	</ns:author>
+	<ns:custodian typeCode="CST">
+		<ns:assignedCustodian>
+			<ns:representedCustodianOrganization>
+				<ns:id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+				<ns:name>DL</ns:name>
+			</ns:representedCustodianOrganization>
+		</ns:assignedCustodian>
+	</ns:custodian>
+	<ext:completionCode ext:code="TTSK-003" ext:codeSystem="1.3.6.1.4.1.28284.6.2.2.19.1">
+		<ext:originalText>Patsient on osa andmeid tervishoiutöötajale sulgenud!</ext:originalText>
+	</ext:completionCode>
+	<ns:component typeCode="COMP">
+		<ns:structuredBody classCode="DOCBODY" moodCode="EVN">
+<!-- Parts of an entry that the document denies or has cancelled -->
+<component><section><code code="64572001" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="64572001"/>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><effectiveTime value="20240110"/><value xsi:type="CD" code="J10" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Gripp"/><interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Põhihaigus"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" displayName="Epikriis"/></externalDocument></reference></observation></entry>
+<entry><observation negationInd="vahel"><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><effectiveTime value="20240110"/><value xsi:type="CD" code="J45" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Astma"/><interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Põhihaigus"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" displayName="Epikriis"/></externalDocument></reference></observation></entry></section></component>
+<component><section><code code="DRUG" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="DRUG"/>
+<entry><substanceAdministration><code code="PRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.1" displayName="Retsept"/><consumable><manufacturedProduct><manufacturedMaterial><code code="A01" codeSystem="2.16.840.1.113883.6.73" displayName="kuuriga"/></manufacturedMaterial></manufacturedProduct></consumable><author><time value="20240110"/><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author>
+<entryRelationship><encounter><code code="F" codeSystem="1.3.6.1.4.1.28284.6.2.1.280.2" displayName="Fikseeritud"/><effectiveTime xsi:type="IVL_TS"><width value="7" unit="d"/></effectiveTime>
+<entryRelationship><substanceAdministration><effectiveTime value="20240110"/><doseQuantity value="1" unit="tbl"/><rateQuantity value="2" unit="PV"/>
+<entryRelationship><act><statusCode code=" cancelled"/><code code="1" codeSystem="2.16.840.1.113883.6.96" displayName="Hommik"><qualifier><value code="73775008" codeSystem="2.16.840.1.113883.6.96" displayName="Hommik"/></qualifier></code></act></entryRelationship>
+<entryRelationship><act><code code="18629005" codeSystem="2.16.840.1.113883.6.96" displayName="Ravimi kasutamine"><qualifier><value code="71997007" codeSystem="2.16.840.1.113883.6.96" displayName="Lõuna"/></qualifier></code></act></entryRelationship></substanceAdministration></entryRelationship></encounter></entryRelationship><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.2.41.1" displayName="Tavaretsept"/></externalDocument></reference></substanceAdministration></entry>
+<entry><substanceAdministration><code code="PRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.1" displayName="Retsept"/><consumable><manufacturedProduct><manufacturedMaterial><code code="A01" codeSystem="2.16.840.1.113883.6.73" displayName="kuur keelatud"/></manufacturedMaterial></manufacturedProduct></consumable><author><time value="20240110"/><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author>
+<entryRelationship><encounter negationInd="true"><code code="F" codeSystem="1.3.6.1.4.1.28284.6.2.1.280.2" displayName="Fikseeritud"/><effectiveTime xsi:type="IVL_TS"><width value="9" unit="d"/></effectiveTime>
+<entryRelationship><substanceAdministration><doseQuantity value="1" unit="tbl"/><rateQuantity value="2" unit="PV"/></substanceAdministration></entryRelationship></encounter></entryRelationship><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.2.41.1" displayName="Tavaretsept"/></externalDocument></reference></substanceAdministration></entry>
+<entry><substanceAdministration><code code="PRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.1" displayName="Retsept"/><consumable><manufacturedProduct><manufacturedMaterial><code code="A01" codeSystem="2.16.840.1.113883.6.73" displayName="lõpetatud ravim"/></manufacturedMaterial></manufacturedProduct></consumable><author><time value="20240110"/><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author><statusCode code="aborted"/><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.2.41.1" displayName="Tavaretsept"/></externalDocument></reference></substanceAdministration></entry></section></component>
+<component><section><code code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="IMM"/>
+<entry><procedure><code code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Immuniseerimine"/><effectiveTime value="20200101"/><methodCode code="A35" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Teetanus"/>
+<entryRelationship><sequenceNumber value="1"/><substanceAdministration negationInd="true"><doseQuantity value="0.5" unit="ml"/><consumable><manufacturedProduct><manufacturedMaterial><name>Vaktsiin keelatud</name><lotNumberText>L1</lotNumberText></manufacturedMaterial></manufacturedProduct></consumable></substanceAdministration></entryRelationship>
+<entryRelationship><sequenceNumber value="1"/><substanceAdministration><doseQuantity value="0.5" unit="ml"/><consumable><manufacturedProduct><manufacturedMaterial><name>Vaktsiin antud</name><lotNumberText>L2</lotNumberText></manufacturedMaterial></manufacturedProduct></consumable></substanceAdministration></entryRelationship></procedure></entry></section></component>
+<component><section><code code="HOSP" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="HOSP"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author>
+<entry><act><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" displayName="Epikriis"/></externalDocument></reference></act></entry>
+<component><section><code code="HOSP" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="HOSP"/>
+<entry><encounter><effectiveTime><low value="20240110"/><high value="20240115"/></effectiveTime>
+<entryRelationship><encounter negationInd="true"><performer><assignedEntity><representedOrganization><name>Keelatud haigla</name></representedOrganization></assignedEntity></performer></encounter></entryRelationship>
+<entryRelationship><encounter><performer><assignedEntity><representedOrganization><name>Järgmine haigla</name></representedOrganization></assignedEntity></performer></encounter></entryRelationship></encounter></entry></section></component>
+<component><section><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="DGN"/>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="C18" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Vähk"/><interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Põhihaigus"/>
+<entryRelationship><observation negationInd="true"><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="T4" codeSystem="1.3.6.1.4.1.28284.6.2.1.294.1" displayName="T4"><qualifier><value code="p" codeSystem="1.3.6.1.4.1.28284.6.2.1.295.1" displayName="p"/></qualifier></value><interpretationCode code="TNM" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Pahaloomulise kasvaja levik"/>
+<entryRelationship><observation><code code="17964000" codeSystem="2.16.840.1.113883.6.96" displayName="residuaaltuumor"/><value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="R1 jääk"/></observation></entryRelationship>
+<entryRelationship><observation negationInd="false"><code code="395553001" codeSystem="2.16.840.1.113883.6.96" displayName="lümfovaskulaarse invasiooni olemasolu"/></observation></entryRelationship></observation></entryRelationship></observation></entry>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="C50" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Vähk B"/><interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Põhihaigus"/>
+<entryRelationship><observation negationInd="true"><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><interpretationCode code="TNM" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Pahaloomulise kasvaja levik"/>
+<entryRelationship><observation><code code="17964000" codeSystem="2.16.840.1.113883.6.96" displayName="residuaaltuumor"/><value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="R1 jääk"/></observation></entryRelationship></observation></entryRelationship></observation></entry>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="C61" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Vähk C"/><interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Põhihaigus"/>
+<entryRelationship><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="T1" codeSystem="1.3.6.1.4.1.28284.6.2.1.294.1" displayName="T1"><qualifier><value code="p" codeSystem="1.3.6.1.4.1.28284.6.2.1.295.1" displayName="p"/></qualifier></value><interpretationCode code="TNM" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Pahaloomulise kasvaja levik"/>
+<entryRelationship><observation><code code="17964000" codeSystem="2.16.840.1.113883.6.96" displayName="residuaaltuumor"/><value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="R1 jääk"/></observation></entryRelationship></observation></entryRelationship></observation></entry></section></component>
+<component><section><code code="STATE" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="STATE"/>
+<entry><observation negationInd="true"><code code="S" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Seisund"/><value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="halvenenud"/></observation></entry></section></component>
+<component><section><code code="OBJFIND" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="OBJFIND"/>
+<entry><observation negationInd="true"><code code="363809009" codeSystem="2.16.840.1.113883.6.96" displayName="Kehakaal"/><effectiveTime value="20240110"/><text>umbes sada</text></observation></entry>
+<entry><observation><code code="364644000" codeSystem="2.16.840.1.113883.6.96" displayName="Funktsioonid"/><effectiveTime value="20240110"/>
+<entryRelationship><observation><code code="1" codeSystem="2.16.840.1.113883.6.96" displayName="kuulmine"/><text>nõrk</text>
+<entryRelationship><supply><statusCode code=" cancelled"/><text>kuuldeaparaat</text></supply></entryRelationship>
+<entryRelationship><supply><text>kepp</text></supply></entryRelationship></observation></entryRelationship></observation></entry></section></component></section></component>
+<component><section><code code="HOSP" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="HOSP"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author>
+<entry><act><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" displayName="Epikriis"/></externalDocument></reference></act></entry>
+<component><section><code code="HOSP" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="HOSP"/>
+<entry><encounter negationInd="true"><effectiveTime><low value="20240110"/><high value="20240115"/></effectiveTime></encounter></entry></section></component>
+<component><section><code code="SUM" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="SUM"/><title>Kokkuvõte</title><text>Tekst</text></section></component></section></component>
+<component><section><code code="EC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="EC"/>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><effectiveTime value="20240110"/><value xsi:type="CD" code="I21" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Infarkt"/>
+<entryRelationship><observation><code code="A" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Hinnang"/><value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.215.1" displayName="hospitaliseeriti"/>
+<entryRelationship><act negationInd="true"><performer><assignedEntity><representedOrganization><name>Loobunud haigla</name></representedOrganization></assignedEntity></performer></act></entryRelationship></observation></entryRelationship><reference><externalDocument><code code="9" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" displayName="Kiirabikaart"/></externalDocument></reference></observation></entry></section></component>
+<component><section><code code="BKG" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="BKG"/>
+<entry><observation><code code="AAA" codeSystem="1.3.6.1.4.1.28284.6.2.1.293.4" displayName="silmaarst"/><statusCode code=" cancelled"/><effectiveTime value="202403121000"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author></observation></entry>
+<entry><observation><code code="AAA" codeSystem="1.3.6.1.4.1.28284.6.2.1.293.4" displayName="kirurg"/><statusCode code="aborted"/><effectiveTime value="202403121000"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author></observation></entry>
+<entry><observation><code code="AAA" codeSystem="1.3.6.1.4.1.28284.6.2.1.293.4" displayName="hambaarst"/><effectiveTime value="202403121000"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author></observation></entry></section></component>
+<component><section><code code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="REF"/>
+<entry><observation><code code="AAA" codeSystem="1.3.6.1.4.1.28284.6.2.1.293.4" displayName="günekoloog"/><statusCode code="aborted"/><effectiveTime value="202403121000"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author></observation></entry>
+<entry><observation><code code="AAA" codeSystem="1.3.6.1.4.1.28284.6.2.1.293.4" displayName="naistearst"/><statusCode code=" completed"/><effectiveTime value="202403121000"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author></observation></entry></section></component>
+<component><section><code code="METRICS" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="METRICS"/>
+<entry><observation negationInd="true"><code code="363809009" codeSystem="2.16.840.1.113883.6.96" displayName="Kehakaal"/><effectiveTime value="20240110"/><text>umbes sada</text></observation></entry>
+<entry><observation><code code="50373000" codeSystem="2.16.840.1.113883.6.96" displayName="Pikkus"/><effectiveTime value="20240110"/><value xsi:type="PQ" value="180" unit="cm"/></observation></entry></section></component>
+<component><section><code code="SUR" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="SUR"/>
+<entry><procedure><code code="7001" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" displayName="lõikus"/><effectiveTime value="20240110"/><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" displayName="Epikriis"/></externalDocument></reference><entryRelationship negationInd="true"><observation><code code="8" codeSystem="2.16.840.1.113883.6.96" displayName="tüsistus"/><value xsi:type="CD" code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="verejooks"/></observation></entryRelationship></procedure></entry></section></component>
+</ns:structuredBody>
+	</ns:component>
+</ns:ClinicalDocument>
