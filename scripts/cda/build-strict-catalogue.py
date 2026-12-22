@@ -14,7 +14,8 @@ Sources: forge-ee-xsl/strict-policy/catalogue/*.tsv, one per entry. Tab-separate
                                     imports the entry and includes the module, so the module's templates win
     site     FILE  LINE  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
     heading  FILE  LINE  TEXT       a heading put before the table a KEEP site keeps
-    note     FILE  LINE  TEXT       a note put before the table a KEEP site keeps, when it has a value
+    note     FILE  LINE  TEXT  [LINE...]  a note put before the table a KEEP site keeps, when one of the td kept at
+                                    these lines (without any, a td of the table) has a value
 
 A site names the stylesheet element of that local name that starts on that line of that file. The builder resolves
 it to the namespace-aware element path the renderer instruments, so a reviewer reads a line number and the renderer
@@ -54,7 +55,9 @@ SOURCES = REPO / 'forge-ee-xsl/strict-policy/catalogue'
 CLOSURE = REPO / 'forge-ee-xsl/strict-policy/dependency-closure.json'
 OUTPUT = XSL_ROOT / 'strict/catalogue.tsv'
 XSL = 'http://www.w3.org/1999/XSL/Transform'
-ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED'}
+ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED', 'ALWAYS', 'NAME', 'ADEQUACY'}
+# Those that mark no element of the page but add to it (StrictCatalogue.Action.addsToThePage).
+ON_A_CONDITION = {'ALWAYS', 'NAME'}
 CONTAINERS = {'DROP', 'UNSUPPORTED'}
 # The reconstructor's element sets (StrictHtmlReconstructor.java, HTML-POLICY.md rule 1), which StrictRuleSyncTest
 # holds equal to these: every element the renderer rejects or drops when unmarked needs a classification here first.
@@ -119,8 +122,8 @@ PLACE_STYLES = {
     'display': r'inline-block|inline-table',
     'float': r'right',
     'font-size': r'[89]px|[1-9][0-9]px',
-    'color': r'(?!transparent|white|#fff)(?:#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]+)',
-    'background-color': r'(?!black|#000)(?:#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]+)',
+    'color': r'red',
+    'background-color': r'#ebf1de|#f3f3f3',
 }
 PLACE_EXPLAINED = {'color', 'background-color', 'height', 'font-size', 'float'}
 PLACE_COMPUTED = {'width', 'min-width', 'max-width'}
@@ -155,8 +158,13 @@ def style_passes(value):
 
 # The headings the product owner decided (HTML-POLICY.md rule 13, StrictCatalogue.HEADINGS).
 HEADINGS = {'Täiendvaade'}
+# The conditions an ALWAYS or NAME site may name (rules 17 and 18, StrictInstrumenter.VERSION).
+REFERRAL_TYPE = "(urn:code/@code ='63.5') or (urn:code/@code ='63.6') or (urn:code/@code ='63.7')"
+VERSION = re.compile(r'number\(\$documentVersion\) < [1-9]|' + re.escape(REFERRAL_TYPE))
+VERSION_EITHER = re.compile(r'number\(\$documentVersion\) (<|>=) [1-9]')
 # The notes the product owner decided (rule 14, StrictCatalogue.NOTES).
-NOTES = {'Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.'}
+NOTES = {'Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.',
+         'Selles dokumendis ei ole normist erinevad tulemused märgistatud.'}
 
 
 def place_style_problem(style, explained):
@@ -340,6 +348,20 @@ def selected_ids(files):
     return exact, prefixes
 
 
+def in_pathology(element):
+    """Whether the element stands in the template that draws the pathology table (StrictInstrumenter.inPathology)."""
+    while element is not None and not (element.is_xsl and element.local == 'template'):
+        element = element.parent
+    return element is not None and element.attrs.get('name') == 'PatoloogiaUuringud'
+
+
+def writes_only_cells(instruction):
+    """Whether all it can write is headings and cells (StrictInstrumenter.writesOnlyCells)."""
+    return not instruction.text.strip() and all(
+        (e.local == 'variable' or e.local in ('if', 'choose', 'when', 'otherwise', 'for-each') and writes_only_cells(e))
+        if e.is_xsl else e.local in ('th', 'td') for e in instruction.children)
+
+
 class Element:
     def __init__(self, clark, attrs, line, parent):
         self.clark, self.attrs, self.line, self.parent = clark, attrs, line, parent
@@ -470,8 +492,9 @@ def load_source(path, errors):
         elif f[0] == 'site' and 6 <= len(f) <= 8 and f[2].isdigit() and f[4] in ACTIONS \
                 and all(value.strip() for value in f[5:]):
             sites.append((f[1], int(f[2]), f[3], f[4], tuple(f[5:]), where))
-        elif f[0] in ('heading', 'note') and len(f) == 4 and f[2].isdigit():
-            headings.append((f[0], f[1], int(f[2]), f[3], where))
+        elif f[0] in ('heading', 'note') and f[2:3] and f[2].isdigit() and (
+                len(f) == 4 or f[0] == 'note' and len(f) > 4 and all(value.isdigit() for value in f[4:])):
+            headings.append((f[0], f[1], int(f[2]), f[3], [int(value) for value in f[4:]], where))
         elif f[0] == 'own-row' and len(f) == 3 and f[2].isdigit():
             own_rows.append((f[1], int(f[2]), where))
         elif f[0] == 'follows' and len(f) >= 4 and all(value.isdigit() for value in f[2:]):
@@ -492,7 +515,7 @@ def build():
     closure = json.loads(CLOSURE.read_text(encoding='utf-8'))['entries']
     out = ['# Strict-rendering catalogue. Generated by scripts/cda/build-strict-catalogue.py from',
            '# forge-ee-xsl/strict-policy/catalogue/*.tsv; do not edit. Its SHA-256 is resourceManifestSha256.']
-    records, followers, one_rows = {}, {}, {}
+    records, followers, one_rows, heads = {}, {}, {}, {}
     for source in sorted(SOURCES.glob('*.tsv')):
         entry, hides_declared, prelines, flags, modules, sites, headings, follows, own_rows = load_source(source, errors)
         if entry is None:
@@ -566,7 +589,20 @@ def build():
                 errors.append(f'{where}: {len(matches)} <{tag}> elements start on {file}:{line}')
                 continue
             element = matches[0]
-            if element.is_xsl and element.local != 'element':
+            if action == 'ADEQUACY' and (element.local not in ('th', 'td') or len(reason) > 1):
+                errors.append(f'{where}: ADEQUACY is for the heading or the cell of a specimen (rule 19)')
+                continue
+            if (action in ON_A_CONDITION) != (element.is_xsl and element.local == 'if') or action in ON_A_CONDITION and (
+                    len(reason) > 1 or not VERSION.fullmatch(element.attrs.get('test', ''))):
+                errors.append(f'{where}: ALWAYS and NAME are for an xsl:if on the version of the document alone (rules 17 and 18)')
+                continue
+            if action in ON_A_CONDITION | {'ADEQUACY'} and not in_pathology(element):
+                errors.append(f'{where}: {action} is for the pathology table alone (rules 17 to 19)')
+                continue
+            if action == 'ALWAYS' and not writes_only_cells(element):
+                errors.append(f'{where}: ALWAYS is for a condition round headings and cells alone (rule 17)')
+                continue
+            if element.is_xsl and element.local not in ('element', 'if'):
                 errors.append(f'{where}: an xsl:{element.local} cannot be marked; classify its element')
                 continue
             if element in classified:
@@ -583,7 +619,7 @@ def build():
                     continue
             classified[element] = (file, tag, action, reason)
         headed = {}
-        for kind, file, line, text, where in headings:
+        for kind, file, line, text, results, where in headings:
             kept = [e for e, (f, tag, action, _) in classified.items()
                     if f == file and e.line == line and tag == 'table' and action == 'KEEP']
             if len(kept) != 1:
@@ -595,7 +631,12 @@ def build():
             elif kept[0] in headed:
                 errors.append(f'{where}: {file}:{line} has a heading or note already')
             else:
-                headed[kept[0]] = (kind, text)
+                cells = [e for number in results for e, (f, tag, action, _) in classified.items()
+                         if f == file and e.line == number and tag == 'td' and action == 'KEEP']
+                if len(cells) != len(results) or len(set(cells)) != len(cells):
+                    errors.append(f'{where}: each result must be one td kept in {file}')
+                    continue
+                headed[kept[0]] = (kind, text, *(record_id(file, e.path) for e in cells))
         for file, line, where in own_rows:
             rows = [e for e, (f, tag, action, _) in classified.items()
                     if f == file and e.line == line and tag == 'tr' and action == 'KEEP']
@@ -612,7 +653,10 @@ def build():
                 errors.append(f'{where}: {file}:{line} and the cells before it must each be one kept td')
                 continue
             cell, *before = [found[0] for found in cells]
+            # A cell written for some versions of the document only is there in all rows of a table or in none.
             row = cell.parent
+            while row.is_xsl and row.local == 'if' and VERSION_EITHER.fullmatch(row.attrs.get('test', '')):
+                row = row.parent
             if row.is_xsl or row.local != 'tr' or cell in before or any(
                     e.line >= line or literal_parent(e) is not row for e in before):
                 errors.append(f'{where}: {file}:{line} must be written in every row, after the others of the same tr')
@@ -682,15 +726,14 @@ def build():
             rid = record_id(file, element.path)
             previous = records.get(rid)
             row = ['record', rid, file, pins[file], element.path, tag, action, *reason]
-            rows = [row] + ([[headed[element][0], rid, headed[element][1]]] if element in headed else [])
+            head = [headed[element][0], rid, *headed[element][1:]] if element in headed else None
             if previous is not None:
-                if previous != rows:
+                if previous != row or heads[rid] != head:
                     errors.append(f'{file}:{element.line} is classified differently by two entries')
                 continue
-            records[rid] = rows
-    for rows in records.values():
-        out.extend('\t'.join(row) for row in rows)
-    out.extend('\t'.join(row) for row in (*followers.values(), *one_rows.values()))
+            records[rid], heads[rid] = row, head
+    out.extend('\t'.join(row) for row in records.values())
+    out.extend('\t'.join(row) for row in (*filter(None, heads.values()), *followers.values(), *one_rows.values()))
     return '\n'.join(out) + '\n', errors
 
 

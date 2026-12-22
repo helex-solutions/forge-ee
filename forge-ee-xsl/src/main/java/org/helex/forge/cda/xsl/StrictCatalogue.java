@@ -32,7 +32,7 @@ import java.util.regex.Pattern;
  * module    ENTRY  PATH
  * record    ID  FILE  FILE_SHA256  ELEMENT_PATH  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
  * heading   ID  TEXT
- * note      ID  TEXT
+ * note      ID  TEXT  [ID...]
  * </pre>
  *
  * A record applies to every entry whose resources include its file with the same digest. Only {@code pilot}
@@ -44,7 +44,8 @@ import java.util.regex.Pattern;
  * {@code flag} line names a class by which alone the page marks an abnormal finding (HTML policy rule 12). A
  * {@code KEEP} record may name the inline style a reviewer accepted at its site ({@link StrictPlaceStyle}).
  * A {@code heading} line puts a heading the product owner decided before the table a {@code KEEP} record names (HTML
- * policy rule 13), a {@code note} line a note (rule 14).
+ * policy rule 13), a {@code note} line a note (rule 14), which stands there when one of
+ * the cells it names, or without any a cell of the table, shows a value.
  */
 final class StrictCatalogue {
     static final String RESOURCE = CdaStylesheets.XSL_ROOT + "strict/catalogue.tsv";
@@ -60,14 +61,34 @@ final class StrictCatalogue {
         /** A stylesheet image: kept only as a validated PNG/JPEG data URI. */
         IMAGE,
         /** A section the published view fills with JavaScript: the whole document is unsupported. */
-        UNSUPPORTED
+        UNSUPPORTED,
+        /**
+         * Not an element of the page but an {@code xsl:if} on the document's version ({@link StrictInstrumenter#VERSION}):
+         * what the stylesheet draws in it for older documents is drawn for every document (HTML policy rule 17).
+         */
+        ALWAYS,
+        /**
+         * Such an {@code xsl:if} too, round the heading or the cell with the name of a pathology examination: where the
+         * stylesheet leaves it out and a result would not say of what, one of ours stands there (rule 18).
+         */
+        NAME,
+        /**
+         * The heading or the cell of a pathology specimen: one with its adequacy stands after it, when a specimen of the
+         * table has it (rule 19).
+         */
+        ADEQUACY;
+
+        /** Whether the record names a place in the stylesheet and marks no element of the page. */
+        boolean addsToThePage() {
+            return this == ALWAYS || this == NAME || this == ADEQUACY;
+        }
     }
 
     /**
      * {@code style} is the inline style accepted at this site, as the stylesheet writes it, or null; {@code before} the
      * decided heading or note put before it, or null; {@code follows} the ids of the cells one of which must stand
      * directly before this one, or empty (HTML policy rule 15); {@code ownRow} that a {@code rowspan} of 0 in this row
-     * is one row (rule 16).
+     * is one row (rule 16); {@code results} the ids of the cells a note is about, or empty (rule 14).
      */
     record Record(
             String id,
@@ -80,8 +101,9 @@ final class StrictCatalogue {
             String style,
             String before,
             Set<String> follows,
-            boolean ownRow) {
-        /** What a table with this text before it needs: a note is about its values, so an empty one gets none. */
+            boolean ownRow,
+            Set<String> results) {
+        /** A note is about the results of its table: without one it is left out ({@code results}, or any cell). */
         boolean isNote() {
             return before != null && NOTES.contains(before);
         }
@@ -135,8 +157,9 @@ final class StrictCatalogue {
     static final Set<String> HEADINGS = Set.of("Täiendvaade");
 
     /** The notes the product owner decided (rule 14), held the same way. */
-    static final Set<String> NOTES =
-            Set.of("Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.");
+    static final Set<String> NOTES = Set.of(
+            "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.",
+            "Selles dokumendis ei ole normist erinevad tulemused märgistatud.");
 
     private static final Pattern SHA = Pattern.compile("[0-9a-f]{64}");
     private static final Pattern ID = Pattern.compile("R[0-9a-f]{12}");
@@ -315,6 +338,8 @@ final class StrictCatalogue {
                     } catch (IllegalArgumentException ex) {
                         throw new IllegalStateException("strict catalogue line " + lineNo + " is malformed");
                     }
+                    require((action == Action.ALWAYS || action == Action.NAME) == "if".equals(f[5]), lineNo);
+                    require(action != Action.ADEQUACY || "th".equals(f[5]) || "td".equals(f[5]), lineNo);
                     String style = f.length > 8 ? f[8] : null;
                     require(
                             style == null
@@ -329,17 +354,25 @@ final class StrictCatalogue {
                                             f[1],
                                             new Record(
                                                     f[1], f[2], f[3], f[4], f[5], action, f[7], style, null, Set.of(),
-                                                    false))
+                                                    false, Set.of()))
                                     == null,
                             lineNo);
                     require(sites.add(f[2] + "\t" + f[3] + "\t" + f[4]), lineNo);
                 }
                 case "heading", "note" -> {
-                    require(f.length == 3 && ("note".equals(f[0]) ? NOTES : HEADINGS).contains(f[2]), lineNo);
+                    boolean note = "note".equals(f[0]);
+                    require((note ? f.length >= 3 : f.length == 3) && (note ? NOTES : HEADINGS).contains(f[2]), lineNo);
+                    Set<String> results = new LinkedHashSet<>(List.of(f).subList(3, f.length));
                     Record r = records.get(f[1]);
                     require(
                             r != null && r.action() == Action.KEEP && "table".equals(r.tag()) && r.before() == null,
                             lineNo);
+                    require(results.size() == f.length - 3, lineNo);
+                    for (String result : results)
+                        require(
+                                isKeptCell(records.get(result))
+                                        && records.get(result).file().equals(r.file()),
+                                lineNo);
                     records.put(
                             f[1],
                             new Record(
@@ -353,7 +386,8 @@ final class StrictCatalogue {
                                     r.style(),
                                     f[2],
                                     r.follows(),
-                                    r.ownRow()));
+                                    r.ownRow(),
+                                    Collections.unmodifiableSet(results)));
                 }
                 case "follows" -> {
                     require(f.length >= 3, lineNo);
@@ -383,7 +417,8 @@ final class StrictCatalogue {
                                     r.style(),
                                     r.before(),
                                     Collections.unmodifiableSet(others),
-                                    r.ownRow()));
+                                    r.ownRow(),
+                                    r.results()));
                 }
                 case "own-row" -> {
                     Record r = f.length == 2 ? records.get(f[1]) : null;
@@ -401,7 +436,8 @@ final class StrictCatalogue {
                                     r.style(),
                                     r.before(),
                                     r.follows(),
-                                    true));
+                                    true,
+                                    r.results()));
                 }
                 default -> require(false, lineNo);
             }
