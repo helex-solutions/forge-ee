@@ -26,7 +26,7 @@ class StrictModuleTest {
             java.util.Set.of("controls-passport-rows.xsl", "controls-tsk-units.xsl");
 
     /** Modules that replace a faulty published template by its corrected later version, listed there too. */
-    private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-pulse.xsl");
+    private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");
 
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
     private static final Pattern REFUSAL =

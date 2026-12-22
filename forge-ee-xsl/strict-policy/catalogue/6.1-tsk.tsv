@@ -3,13 +3,16 @@
 # work on, so it needs no lab module. strict/controls-tsk-units.xsl draws that table with a row and the unit of each result
 # (HTML policy rule 23).
 # Line 3518 writes text into the cell of an abnormal psychiatric finding before the attribute that marks it, an XSLT error
-# that 7.0 repaired. A document with such a finding is refused (RENDER_FAILED), the published 6.1 samples 1 and 3 among
-# them. The comparison with the published page rests on sample 1 with the two abnormal marks of those findings removed.
-# Two more kinds of document are refused. A free text with marks under a prefix ("ns:br", "ns:sup") is copied as it is, and a
+# that the published 7.0 corrects. strict/repair-tsk-6.1.xsl puts the corrected template in its place, by the product owner's
+# decision of 2026-12-22. The published 6.1 page of such a document cannot be drawn, its own samples 1 and 3 among them, so
+# they are compared with the 7.0 page of the same document. Sample 1 without its two abnormal psychiatric marks is compared
+# with the 6.1 page; the word "Diagn " before each psychiatric finding is all that strict leaves out there.
+# Two kinds of document are refused. A free text with marks under a prefix ("ns:br", "ns:sup") is copied as it is, and a
 # browser runs its lines or digits together. A laboratory panel with more than 100 parameters gives its cell a row count
 # strict does not take. One without a parameter, and so without a result, has a row of its own (HTML policy rule 16).
 # The laboratory table marks no abnormal result, as the published page; a note before it says so (HTML policy rule 14).
-entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; compared on the published sample with two abnormal marks removed, a document with an abnormal psychiatric finding is refused; its lab table marks no abnormal result, which a note before the table says; a lab result without a unit has an empty cell, where the page writes the first unit of the analysis into its first row; in an analysis without a date each result has its own, where the page writes the first beside all; several results of one parameter have a row each, where the page joins them into one number, and so have several findings of a colonoscopy; an objective finding with several values, of which the page shows the first number with the first unit, or with a value that is no number is refused, and so is an analysis with dated and undated results; known limits, lost on the published page too and not marked yet, among others: a second ward of a hospital stay with its dates, a second state at discharge, a second result of an examination, a second radiology result, a second diagnosis, the immunisations of a document that names this version, a second specimen of an analysis or in pathology, a second value of the spread of a tumour, a second eye measurement of one kind, the further codes of an operation or an analysis and the further price list codes of a radiology examination, and the pathology diagnosis on a certificate of incapacity for work; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; an abnormal psychiatric finding, which stops the published page, is drawn with the corrected template of the published 7.0 and compared with the 7.0 page; the word "Diagn" goes from a normal psychiatric finding with it; no published sample whose strict page was shown before the repair changes: samples 1 and 3 were refused, and sample 2 has no such finding; its lab table marks no abnormal result, which a note before the table says; a lab result without a unit has an empty cell, where the page writes the first unit of the analysis into its first row; in an analysis without a date each result has its own, where the page writes the first beside all; several results of one parameter have a row each, where the page joins them into one number, and so have several findings of a colonoscopy; an objective finding with several values, of which the page shows the first number with the first unit, or with a value that is no number is refused, and so is an analysis with dated and undated results; known limits, lost on the published page too and not marked yet, among others: a second ward of a hospital stay with its dates, a second state at discharge, a second result of an examination, a second radiology result, a second diagnosis, the immunisations of a document that names this version, a second specimen of an analysis or in pathology, a second value of the spread of a tumour, a second eye measurement of one kind, the further codes of an operation or an analysis and the further price list codes of a radiology examination, and the pathology diagnosis on a certificate of incapacity for work; PROPOSED 2026-12-22 for the clinical owner's approval
+module	strict/repair-tsk-6.1.xsl	forge-owned repair: the template of a psychiatric finding as the published 7.0 corrects it, since that of 6.1 stops on an abnormal one
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -58,7 +61,7 @@ site	6.1/tsk.xsl	3455	label	DROP	opener checkbox or its styled label for an expa
 site	6.1/tsk.xsl	3477	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	6.1/tsk.xsl	3495	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	6.1/tsk.xsl	3496	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
-site	6.1/tsk.xsl	3518	td	KEEP	objective psychiatric finding; the abnormal case stops the stylesheet and is refused
+site	6.1/tsk.xsl	3518	td	UNSUPPORTED	objective psychiatric finding, which strict/repair-tsk-6.1.xsl draws instead; reached only if the module is missing
 site	6.1/tsk.xsl	3535	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	6.1/tsk.xsl	3536	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	6.1/tsk.xsl	3812	div	DROP	side bar: section navigation menu, print menu, print choices and the logo
@@ -66,6 +69,9 @@ site	6.1/tsk.xsl	3901	div	DROP	print options panel: print checkboxes and print b
 site	6.1/tsk.xsl	4021	div	DROP	header of a partial print; repeats the identifiers of the full header
 site	6.1/tsk.xsl	4030	div	KEEP	print header with the document number, which the screen view shows only in print
 site	6.1/tsk.xsl	4069	a	DROP	toggle link text for content that is kept
+site	strict/repair-tsk-6.1.xsl	30	td	KEEP	objective psychiatric finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	strict/repair-tsk-6.1.xsl	47	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	strict/repair-tsk-6.1.xsl	48	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	strict/controls-tsk-units.xsl	137	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	strict/controls-tsk-units.xsl	170	tr	KEEP	the row of an analysis, whose cells the page gives rowspan 0 when it has no result (HTML policy rule 16)
 site	strict/controls-tsk-units.xsl	215	td	KEEP	a result of the lab table; the note before the table is about it

@@ -56,7 +56,7 @@ class StrictColumnsTest {
                             + cda.substring(end))
                     .getBytes(StandardCharsets.UTF_8);
             StrictEvidence.compareColumns(page.entry(), bare);
-            StrictEvidence.compare(page.entry(), bare);
+            StrictEvidence.compare(page.entry(), bare, StrictCertificatesTest.corrections(page.entry()));
             if (StrictPages.published(bare).contains("rowspan=\"0\"")) withZero.add(page.entry());
         }
         // The tsk pages have such a row in their lab table alone, which no document here reaches. If their pathology

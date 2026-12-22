@@ -110,11 +110,35 @@ class StrictCertificatesTest {
     }
 
     /**
-     * The published sample of each version; that of 6.1 without the abnormal mark of its two psychiatric findings, which
-     * its stylesheet cannot draw.
+     * The published sample of each version; that of 6.1 without the abnormal mark of its two psychiatric findings, on
+     * which its published page stops. {@link #marked61} has them.
      */
     private static byte[] tsk(String version) throws Exception {
         return StrictEvidence.read("certificate/CDA_TSK_KM_1-" + version + ".xml");
+    }
+
+    private static byte[] marked61(String sample) throws Exception {
+        try (var in = StrictCertificatesTest.class.getResourceAsStream("strict-pages/cases/6.1/" + sample + ".xml")) {
+            return in.readAllBytes();
+        }
+    }
+
+    /** The repaired template of 6.1 leaves out the word that the published one writes before a psychiatric finding. */
+    private static final Map<StrictCatalogue.Action, StrictEvidence.SiteText> REPAIRED =
+            Map.of(StrictCatalogue.Action.UNSUPPORTED, (site, record) -> {
+                var word = (org.jsoup.nodes.TextNode) site.childNode(0);
+                assertTrue(word.text().strip().startsWith("Diagn "), word.text());
+                word.text(word.text().replaceFirst("Diagn ", ""));
+            });
+
+    /** What strict corrects in the published text of this entry. */
+    static Map<StrictCatalogue.Action, StrictEvidence.SiteText> corrections(String entry) {
+        return entry.equals("6.1/tsk.xsl") ? REPAIRED : Map.of();
+    }
+
+    private static void compareTsk(String version, byte[] cda) throws Exception {
+        String entry = version + "/tsk.xsl";
+        StrictEvidence.compare(entry, cda, corrections(entry));
     }
 
     private static int findings(String cda) {
@@ -123,25 +147,54 @@ class StrictCertificatesTest {
 
     /**
      * 6.1 writes the text "Diagn" into the cell of an abnormal psychiatric finding before the attribute that marks it,
-     * which is an error in XSLT; 7.0 repaired it. The document is refused, as the ordinary renderer refuses it.
+     * which is an error in XSLT, so the published page stops. The product owner decided on 2026-12-22 to draw it with the
+     * template as corrected in the published 7.0. There is no page of 6.1 to compare with, so that of 7.0 stands for it.
      */
-    @Test
-    void anAbnormalPsychiatricFindingIsRefusedIn61() throws Exception {
-        String sample = new String(tsk("6.1"), StandardCharsets.UTF_8);
-        String text = "<ns:text>Psüühilise seisundi kirjeldus</ns:text>";
-        assertTrue(sample.contains(text));
-        // The one mark the sample was relieved of, so that nothing else tells this document from the one shown.
-        byte[] cda = sample.replaceFirst(text, text + "<ns:interpretationCode code=\"FINDING\"/>")
-                .getBytes(StandardCharsets.UTF_8);
+    @ParameterizedTest
+    @ValueSource(strings = {"CDA_TSK_KM_1", "CDA_TSK_KM_3"})
+    void anAbnormalPsychiatricFindingIsDrawnIn61(String sample) throws Exception {
+        byte[] cda = marked61(sample);
         var published =
                 assertThrows(CdaXmlException.class, () -> CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP));
         var reasons = new StringBuilder();
         for (Throwable cause = published; cause != null; cause = cause.getCause())
             reasons.append(cause).append('\n');
         assertTrue(reasons.toString().contains("line 3518 of module tsk.xsl"), reasons.toString());
-        var refusal =
-                assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
-        assertEquals("RENDER_FAILED", refusal.getMessage());
+
+        Document doc = strict(cda);
+        String text = doc.body().text();
+        assertEquals(24, findings(new String(cda, StandardCharsets.UTF_8)), "two of them psychiatric");
+        assertEquals(24, text.split("\\(!\\)", -1).length - 1, "every abnormal finding keeps its mark");
+        byte[] later = StrictEvidence.naming(cda, "7.0/tsk.xsl");
+        StrictEvidence.compare("7.0/tsk.xsl", later);
+        assertEquals(strict(later).body().text(), text);
+
+        // The two marks are all that the document without them lacks.
+        String unmarked = strict(tsk("6.1")).body().text();
+        assertEquals(22, unmarked.split("\\(!\\)", -1).length - 1);
+        if (sample.endsWith("1")) assertEquals(unmarked.replace(" (!)", ""), text.replace(" (!)", ""));
+    }
+
+    /** The repair is the published template of 7.0, which differs from that of 6.1 in one word. */
+    @Test
+    void theRepairIsTheTemplateOf70() throws Exception {
+        String name = "<xsl:template name=\"ObjektiivneLeidPsyh\">";
+        var texts = new ArrayList<String>();
+        for (String file : List.of("strict/repair-tsk-6.1.xsl", "7.0/tsk.xsl", "6.1/tsk.xsl")) {
+            try (var in = CdaStylesheets.class.getResourceAsStream(file)) {
+                String xsl = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                int start = xsl.indexOf(name);
+                texts.add(xsl.substring(start, xsl.indexOf("</xsl:template>", start))
+                        .replaceAll("\\s*\\R\\s*", "\n"));
+                assertEquals(
+                        1,
+                        xsl.split("<xsl:stylesheet[^>]* version=\"1.0\"|<xsl:stylesheet version=\"1.0\"", -1).length
+                                - 1,
+                        file);
+            }
+        }
+        assertEquals(texts.get(1), texts.get(0));
+        assertEquals(texts.get(2).replace("<td>Diagn <xsl:if", "<td><xsl:if"), texts.get(0));
     }
 
     /**
@@ -157,7 +210,7 @@ class StrictCertificatesTest {
         for (String mark : List.of("esimene<%sbr/>teine", "10<%ssup>9</%ssup>")) {
             byte[] plain = sample.replace(content, "<ns:content>" + mark.replace("%s", "") + "</ns:content>")
                     .getBytes(StandardCharsets.UTF_8);
-            StrictEvidence.compare(version + "/tsk.xsl", plain);
+            compareTsk(version, plain);
             byte[] prefixed = sample.replace(content, "<ns:content>" + mark.replace("%s", "ns:") + "</ns:content>")
                     .getBytes(StandardCharsets.UTF_8);
             var page = CdaStylesheets.renderStrict(prefixed, StrictEvidence.OPTIONS);
@@ -180,8 +233,12 @@ class StrictCertificatesTest {
     void theStateOfHealthShowsWhatItsPublishedPageShows(String version) throws Exception {
         byte[] cda = tsk(version);
         String name = version + "/tsk.xsl";
-        StrictEvidence.compare(name, cda);
-        assertEquals(Set.of(), StrictEvidence.unreached(name, List.of(cda)), name);
+        compareTsk(version, cda);
+        // The page read here is the published one, without the cell that the repair of 6.1 draws.
+        assertEquals(
+                version.equals("6.1") ? 1 : 0,
+                StrictEvidence.unreached(name, List.of(cda)).size(),
+                name);
 
         Document doc = strict(cda);
         String text = doc.body().text();
@@ -227,7 +284,7 @@ class StrictCertificatesTest {
         assertTrue(start > 0 && first > start && last > first);
         byte[] cda = (sample.substring(0, first) + sample.substring(last)).getBytes(StandardCharsets.UTF_8);
         assertTrue(StrictPages.published(cda).contains("rowspan=\"0\""));
-        StrictEvidence.compare(version + "/tsk.xsl", cda);
+        compareTsk(version, cda);
         StrictEvidence.compareColumns(version + "/tsk.xsl", cda);
 
         Document doc = strict(cda);
@@ -1250,7 +1307,8 @@ class StrictCertificatesTest {
             cases.put(folder.resolve("CDA_Tervisekontroll_immuniseerimise_teatis.html"), formerNotice(version));
             cases.put(root.resolve(version + "-immuniseerimispass/CDA_Immuniseerimispass.html"), passport(version));
         }
-        cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_1.html"), tsk("6.1"));
+        cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_1.html"), marked61("CDA_TSK_KM_1"));
+        cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_3.html"), marked61("CDA_TSK_KM_3"));
         cases.put(root.resolve("7.0-tsk/CDA_TSK_KM_1.html"), tsk("7.0"));
         for (String version : List.of("7.0", "8.0", "9.0")) {
             for (String sample : DEATH_NOTICES) {
