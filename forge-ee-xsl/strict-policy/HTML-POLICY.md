@@ -4,6 +4,8 @@ Status: review input, not a clinical-fidelity or implementation approval. v2 wri
 
 The specification (its criteria are cited as C1, AC3, OQ1 and so on) and the decision record (cited by item number) are kept outside this repository.
 
+"Fails `UNSAFE_FIDELITY`" and "refused" in the rules below mean the part of the page that has the problem. The unprocessable words stand in its place and the rest of the document is shown; only where no part can be named is there no page. Rule 20 says how much gives way, and lists what still leaves no page.
+
 The source-aware construction and trust mechanism in `PROVENANCE-AND-FIDELITY.md` is normative and takes precedence over any implication that serialized HTML alone supplies provenance or original checkbox state. There, a *catalogued site* is a stylesheet location that the entry's approved catalogue classifies (`DROP`, `KEEP`, `CONTROL`, `IMAGE` or `UNSUPPORTED`) and whose output element carries this render's marker. An *unmarked* element is any other element.
 
 **Implementation status.** Rules 3 and 7 are not implemented, and rule 9 is withdrawn. An entry that needs rule 3 or 7 (a 1.0 entry, a dental entry), or whose stylesheets look up a file the publication lacks, is not catalogued, so selecting it fails `UNSUPPORTED_STYLESHEET`. The product owner approved this as built (decision record, item 13) and withdrew the vocabulary stubs (item 18). Rules 3 and 7 stay normative for when such an entry is catalogued.

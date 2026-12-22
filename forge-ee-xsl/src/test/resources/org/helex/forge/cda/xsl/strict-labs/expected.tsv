@@ -1,6 +1,7 @@
 # What the strict lab module does with each lab-view document, where it does not simply draw what the published
 # script draws. One line per baseline name:
-#   refuse   a fragment of the module's reason
+#   part     a fragment of the module's reason, and in a fourth column, written as for correct, what holds the
+#              unprocessable words: unshown: ROW => result, reference, time (one or more), or unshown table
 #   correct  how the module's table differs from the page's, ;-separated, and nothing else may differ:
 #              TEXT normal|abnormal   the next result the page shows as "undefined" (status corrections)
 #              FIELD: FROM => TO      every date, time, result, flag (by result), remark (TO "-" removes the row)
@@ -12,7 +13,7 @@
 # space and has no setting to stop it; a 9.0 pre-line cell shows the wrap. The module breaks a line only where the
 # document does. Never the other way round, and any other count fails, so a document break the module joined is not
 # absorbed.
-# Every case__defect-X is refused or corrected and its case__twin-X, absent here, must read the same.
+# Every case__defect-X has a part or a correction, and its case__twin-X, absent here, must read the same.
 #
 # A status at level 1 or 2 shows its status text, flagged by the page's own level-3 rule: abnormal if nullified, or
 # if the value the level would show is not normal against its reference values (owner decision 2026-12-16; the
@@ -36,30 +37,30 @@ case__defect-interval-in-range	correct	flag: <10 >5 => normal
 case__defect-ratio-bound-result	correct	flag: <=1:40 => normal
 # A ratio result whose denominator equals an inclusive bound's only as a plain decimal (owner decision 2026-12-16, row 13).
 case__defect-ratio-notation	correct	flag: 1:40.0 => normal
-# The same ratio, its denominator equal to the bound only in another number notation (row 13 keeps it refused).
-case__defect-ratio-bound-notation	refuse	a result at an inclusive bound is equal to it only in another number notation
+# The same ratio, its denominator equal to the bound only in another number notation (row 13 does not correct it).
+case__defect-ratio-bound-notation	part	a result at an inclusive bound is equal to it only in another number notation	unshown: 1:1e2 => result
 case__defect-inclusive-result	correct	result: <5 => <=5
 case__defect-attr-amp-brace	correct	base: case__twin-attr-amp-brace; name: amp & {x} => amp &{x}
 case__defect-several-ana	correct	base: case__twin-several-ana
-case__defect-two-values	refuse	several lab results where the script reads one
-case__defect-two-ranges	refuse	several reference ranges where the script reads one
-case__defect-refusal-wins	refuse	several reference ranges where the script reads one
-case__defect-interval-open	refuse	an open interval result against a two-sided range
-case__defect-interval-crossing	refuse	an interval result crosses a bound of a two-sided range
-case__defect-ratio-opposite	refuse	a ratio bound result against a reference that is not a bound the same way
+case__defect-two-values	part	several lab results where the script reads one	unshown: Hemoglobiin => result
+case__defect-two-ranges	part	several reference values where the script reads one	unshown: Hemoglobiin => result, reference
+case__defect-refusal-wins	part	several reference values where the script reads one	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014; unshown: Hemoglobiin => result, reference
+case__defect-interval-open	part	an open interval result against a two-sided range	unshown: open interval => result
+case__defect-interval-crossing	part	an interval result crosses a bound of a two-sided range	unshown: crossing interval => result
+case__defect-ratio-opposite	part	a ratio bound result against a reference that is not a bound the same way	unshown: >=1:80 => result
 # The conservative refusals: one case per reason the module raises, each beside a twin both draw alike. Every reason
-# in strict/labs.xsl is named by a refuse line here (LabViewEquivalenceTest.everyModuleReasonHasACaseAndIsInTheTable).
-case__defect-radix	refuse	a number in radix notation
-case__defect-bound-notation	refuse	a result at an inclusive bound is equal to it only in another number notation
-case__defect-bound-not-number	refuse	a bound that is not a plain number
-case__defect-interval-ratio	refuse	an interval ratio result is compared as text
-case__defect-ratio-no-denominator	refuse	a ratio result without a denominator value is compared as NaN
-case__defect-interval-not-number	refuse	an interval with a value that is not a number against a lower bound
-case__defect-time-supplementary	refuse	a time holds a supplementary character
-case__defect-time-nan	refuse	a time the script shows as NaN
-case__defect-value-markup	refuse	a lab text field holds markup
-case__defect-two-reference-values	refuse	several reference values where the script reads one
-case__defect-two-results-level3	refuse	several lab results where the script reads one
+# in strict/labs.xsl is named by a part line here (LabViewEquivalenceTest.everyModuleReasonHasACaseAndIsInTheTable).
+case__defect-radix	part	a number in radix notation	unshown: radix result => result
+case__defect-bound-notation	part	a result at an inclusive bound is equal to it only in another number notation	unshown: at the bound in exponent notation => result
+case__defect-bound-not-number	part	a bound that is not a plain number	unshown: interval against an exponent bound => result
+case__defect-interval-ratio	part	an interval ratio result is compared as text	unshown: <1:40-80 => result
+case__defect-ratio-no-denominator	part	a ratio result without a denominator value is compared as NaN	unshown: number against a titre => result
+case__defect-interval-not-number	part	an interval with a value that is not a number against a lower bound	unshown: interval with a dash => result
+case__defect-time-supplementary	part	a time holds a supplementary character	unshown: astral digit in the time => time
+case__defect-time-nan	part	a time the script shows as NaN	unshown: time to the hour => time
+case__defect-value-markup	part	a lab text field holds markup	unshown: result with a break => result
+case__defect-two-reference-values	part	several reference values where the script reads one	unshown: Hemoglobiin => result, reference
+case__defect-two-results-level3	part	several lab results where the script reads one	unshown: antibiootikum => result
 # Namespaces bound to other prefixes (owner decision 2026-12-16, item 15; correction row 12). Under hl7: the page's
 # copy does not parse and it draws no rows; under ns: (which the script removes from element names only) or another
 # xsi prefix it misses an xsi:type of ED, drops the reference and flags the result. The port reads names and the type
@@ -96,5 +97,11 @@ case__defect-nested-whole	correct	base: case__twin-nested-whole
 case__defect-nested-named	correct	base: case__twin-nested-named
 case__defect-nested-once	correct	base: case__twin-nested-once
 case__defect-nested-status	correct	base: case__twin-nested-status; result: 147 => tellitud; result: 140 => tellitud
-case__defect-nested-too-deep	refuse	a result deeper than the script reads
+case__defect-nested-too-deep	part	a result deeper than the script reads	unshown: üks => result; unshown: kaks => result; unshown: kolm => result
 case__defect-8.0-nested	correct	flag: 147 => abnormal
+# What cannot be shown takes no more than its cell; only what forms the groups takes the table.
+case__defect-group-time	part	a time the script shows as NaN	unshown table
+case__defect-part-among-results	part	a lab text field holds markup	unshown: kaks => result
+case__defect-range-and-text	part	several reference ranges where the script reads one	unshown: Hemoglobiin => result, reference
+case__defect-reference-markup	part	a lab text field holds markup	unshown: viide => result, reference; unshown: tulemuseta => reference
+case__part-nullified	part	several reference ranges where the script reads one	tühistatud abnormal; unshown: tühine => reference

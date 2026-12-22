@@ -509,6 +509,23 @@ DEFECTS = {
                              [culture(antibiotic('kaks', ana(pq('1', 'mg/L'), rng(ivl(low='2')))),
                                       antibiotic('kaks', ana(pq('3', 'mg/L'), rng(ivl(low='2')))),
                                       antibiotic('mõlemad', ana(pq('9', 'mg/L'), rng(ivl(high='8')))))]),
+    # What groups the rows cannot be read: no table. The row's own time is another cell, and stays out of it.
+    'defect-group-time': ([proc('üks', ana(pq('1'))), proc('kaks', ana(pq('2')), sample='2014051709')],
+                          [proc('üks', ana(pq('1'))), proc('kaks', ana(pq('2')), sample='201405170900')]),
+    # One of several results of a cell: the whole cell. The abnormal results beside it keep their marks.
+    'defect-part-among-results': (
+        [proc('enne', ana(pq('147'), NA)),
+         proc('kaks', ana(ref=NA, inner=deeper(pq('149')) + deeper('<value xsi:type="ST">5<br/>10</value>'))),
+         proc('pärast', ana(pq('148'), NA))],
+        [proc('enne', ana(pq('147'), NA)), proc('kaks', ana(ref=NA, inner=deeper(pq('149')) + deeper(pq('140')))),
+         proc('pärast', ana(pq('148'), NA))]),
+    # The result can be compared, but which of the two references it was compared with cannot be shown.
+    'defect-range-and-text': ([proc('Hemoglobiin', ana(pq('125'), rng(ivl('120', '160')) + rng(text='mehed')))],
+                              [proc('Hemoglobiin', ana(pq('125'), rng(ivl('120', '160'), 'mehed')))]),
+    'defect-reference-markup': ([proc('viide', ana(pq('7'), rng('<value xsi:type="ED">5<br/>10</value>'))),
+                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>')))],
+                                [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">5 10</value>'))),
+                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5 10</value>')))]),
     # The copy is serialized with indentation, which the script reads as text inside markup.
     # The same, in a document indented at its source: the interpretation holds only white space around its markup.
     'defect-markup-indented': ([proc('indented interpretation', ana(pq('7'), interp='\n          <reference value="#x"/>\n        '))],
@@ -587,6 +604,9 @@ cases['defect-prefix-ext'] = prefixed(cases['values'], ext='ee', xsi='x')
 cases['twin-prefix-ext'] = cases['values']
 # An xsi:type with an empty prefix (":ED") is no type name: the page compares it as written and misses ED, and the port
 # reads it the same way (row 12 reads a prefixed type by namespace, and an empty prefix names none).
+# A cancelled analysis is marked whatever its reference says, so it does not read as normal.
+cases['part-nullified'] = doc([proc('tühine', ana(pq('125'), rng(ivl('120', '160')) + rng(ivl('130', '180'))),
+                                    status='nullified')], 'a cancelled analysis with two references')
 cases['type-empty-prefix'] = doc([proc('empty type prefix', ana('<value xsi:type=":ED">vaata kirjeldust</value>',
                                                                   rng(ivl('1', '2'))))], 'xsi:type=":ED"')
 

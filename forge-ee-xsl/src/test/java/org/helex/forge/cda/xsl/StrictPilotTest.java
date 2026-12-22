@@ -99,16 +99,27 @@ class StrictPilotTest {
         assertFalse(result.html().contains("{analyse"), "no unfilled placeholder");
     }
 
+    /**
+     * A lab result that nobody can compare with its reference: a result without a mark reads as normal, so the words
+     * stand in its cell. The reference stands beside it as published, unless the document gives several.
+     */
     @Test
-    void aRefusedLabDocumentFailsClosed() throws Exception {
-        for (String name : new String[] {"defect-two-ranges", "defect-interval-crossing", "defect-ratio-opposite"}) {
-            assertEquals(
-                    "UNSAFE_FIDELITY",
-                    assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(labCase(name), OPTIONS))
-                            .getMessage(),
-                    name);
+    void aLabResultThatCannotBeComparedGivesWay() throws Exception {
+        String words = StrictParts.Words.EST.part;
+        for (var row : java.util.Map.of(
+                        "defect-two-ranges", "Hemoglobiin " + words + " g/L " + words,
+                        "defect-interval-crossing", "crossing interval " + words + " 1 - 20",
+                        "defect-bound-not-number", "interval against an exponent bound " + words + " 1 - 2e1",
+                        "defect-ratio-opposite", ">=1:80 " + words + " <=1:40")
+                .entrySet()) {
+            var page = CdaStylesheets.renderStrict(labCase(row.getKey()), OPTIONS);
+            var doc = Jsoup.parse(page.html());
+            assertTrue(doc.select("tr").eachText().contains(row.getValue() + " 16.05.2014 10:30"), row.getKey());
+            assertEquals(row.getKey().equals("defect-two-ranges") ? 2 : 1, page.unprocessedParts(), row.getKey());
         }
-        CdaStylesheets.renderStrict(labCase("twin-two-ranges"), OPTIONS);
+        assertEquals(
+                0,
+                CdaStylesheets.renderStrict(labCase("twin-two-ranges"), OPTIONS).unprocessedParts());
     }
 
     /** The official lab answer, its v8 statuses at levels 1 and 2, in both pilot entries: the status text is shown. */
@@ -395,13 +406,15 @@ class StrictPilotTest {
     void reportsNothingOnStandardError() throws Exception {
         // Saxon warns about these stylesheets at run time (ambiguous rules, suspicious paths), naming document
         // locations; the strict path must say nothing anywhere.
-        byte[] failing = labCase("defect-two-ranges");
+        byte[] parts = labCase("defect-two-ranges");
+        byte[] failing = (new String(sample(), StandardCharsets.UTF_8) + "<?x a --?>").getBytes(StandardCharsets.UTF_8);
         byte[] rendering = sample();
         var captured = new ByteArrayOutputStream();
         var original = System.err;
         System.setErr(new java.io.PrintStream(captured, true, java.nio.charset.StandardCharsets.UTF_8));
         try {
             assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(failing, OPTIONS));
+            CdaStylesheets.renderStrict(parts, OPTIONS);
             CdaStylesheets.renderStrict(rendering, OPTIONS);
         } finally {
             System.setErr(original);
@@ -492,6 +505,72 @@ class StrictPilotTest {
                 .body()
                 .text();
         assertTrue(text.contains("MITTE kiireloomuline"), text);
+    }
+
+    /**
+     * HTML policy rule 20, from the document to the page: the words stand in the place of the part, in the language of
+     * the document, with one line at the top. Everything else is, to the byte, the page of the document without the
+     * problem, so every other value keeps its row and its heading.
+     */
+    @Test
+    void onlyThePartWithTheProblemDiffersFromThePageWithoutIt() throws Exception {
+        String table = "<content ID=\"REFCAUSE\"><footnote><table><tbody><tr><td rowspan=\"2\">Aa1</td><td>Aa2</td>"
+                + "<td>Aa3</td></tr><tr><td colspan=\"2\">Aa4</td></tr></tbody></table>"
+                + "<list><item>Aa5</item><item>enne Aa6 pärast</item></list></footnote></content>";
+        String sample = new String(referralReason(table), StandardCharsets.UTF_8);
+        var parts = java.util.Map.of("Aa6", "enne Aa6 pärast");
+        for (var bad : java.util.List.of(
+                java.util.List.<String>of(),
+                java.util.List.of("Aa1"),
+                java.util.List.of("Aa2"),
+                java.util.List.of("Aa4"),
+                java.util.List.of("Aa5"),
+                java.util.List.of("Aa6"),
+                java.util.List.of("Aa3", "Aa5"))) {
+            for (var language : java.util.List.of(
+                    java.util.Map.entry("EST", StrictParts.Words.EST),
+                    java.util.Map.entry("RUS", StrictParts.Words.RUS),
+                    java.util.Map.entry("ENG", StrictParts.Words.ENG),
+                    java.util.Map.entry("FIN", StrictParts.Words.EST),
+                    java.util.Map.entry("", StrictParts.Words.EST))) {
+                var element = java.util.regex.Pattern.compile("<languageCode[^>]*/>");
+                assertTrue(element.matcher(sample).find());
+                String xml = element.matcher(sample)
+                        .replaceFirst(
+                                language.getKey().isEmpty()
+                                        ? ""
+                                        : "<languageCode code=\"" + language.getKey() + "\"/>");
+                var words = language.getValue();
+                String expected = CdaStylesheets.renderStrict(xml.getBytes(StandardCharsets.UTF_8), OPTIONS)
+                        .html();
+                String broken = xml;
+                for (String value : bad) {
+                    String part = parts.getOrDefault(value, value);
+                    assertEquals(2, expected.split(part, -1).length, part + " stands once on the page");
+                    expected = expected.replace(part, words.part);
+                    broken = broken.replace(value, "<content style=\"font-size:0\">MITTE</content> " + value);
+                }
+                var page = CdaStylesheets.renderStrict(broken.getBytes(StandardCharsets.UTF_8), OPTIONS);
+                String where = bad + " " + language.getKey();
+                assertEquals(bad.size(), page.unprocessedParts(), where);
+                String html = page.html();
+                if (!bad.isEmpty()) {
+                    int top = html.indexOf(words.topLine);
+                    assertTrue(top > 0 && html.indexOf(words.topLine, top + 1) < 0, where);
+                    int start = html.lastIndexOf("<p", top);
+                    html = html.substring(0, start) + html.substring(html.indexOf("</p>", top) + 4);
+                }
+                assertEquals(expected, html, where);
+            }
+        }
+    }
+
+    /** A host built against the release before this one compiles and reads the result unchanged. */
+    @Test
+    void theOldConstructorOfTheResultSaysThatNoPartGaveWay() {
+        var constructors = CdaStylesheets.StrictRendered.class.getConstructors();
+        assertEquals(2, constructors.length);
+        assertEquals(0, new CdaStylesheets.StrictRendered("", "", "", "", "", "").unprocessedParts());
     }
 
     @Test
