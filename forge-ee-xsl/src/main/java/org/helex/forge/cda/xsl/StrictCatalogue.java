@@ -30,7 +30,7 @@ import java.util.regex.Pattern;
  * flag      ENTRY  class  TOKEN
  * select    ENTRY  id|id-prefix  TOKEN
  * module    ENTRY  PATH
- * record    ID  FILE  FILE_SHA256  ELEMENT_PATH  TAG  ACTION  REASON
+ * record    ID  FILE  FILE_SHA256  ELEMENT_PATH  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
  * </pre>
  *
  * A record applies to every entry whose resources include its file with the same digest. Only {@code pilot}
@@ -39,7 +39,8 @@ import java.util.regex.Pattern;
  * included, so a module's templates take precedence over the vendored ones. A {@code select} line names an id the
  * entry's page acts on (its CSS selects it, its scripts name it, or its own markup writes it), or the literal start of
  * one a template or script builds; a document that carries such an id fails the render (HTML policy rule 8). A
- * {@code flag} line names a class by which alone the page marks an abnormal finding (HTML policy rule 12).
+ * {@code flag} line names a class by which alone the page marks an abnormal finding (HTML policy rule 12). A
+ * {@code KEEP} record may name the inline style a reviewer accepted at its site ({@link StrictPlaceStyle}).
  */
 final class StrictCatalogue {
     static final String RESOURCE = CdaStylesheets.XSL_ROOT + "strict/catalogue.tsv";
@@ -58,7 +59,16 @@ final class StrictCatalogue {
         UNSUPPORTED
     }
 
-    record Record(String id, String file, String fileSha256, String path, String tag, Action action, String reason) {}
+    /** {@code style} is the inline style accepted at this site, as the stylesheet writes it, or null. */
+    record Record(
+            String id,
+            String file,
+            String fileSha256,
+            String path,
+            String tag,
+            Action action,
+            String reason,
+            String style) {}
 
     record Entry(
             String name,
@@ -256,7 +266,8 @@ final class StrictCatalogue {
                 }
                 case "record" -> {
                     require(
-                            f.length == 8
+                            f.length >= 8
+                                    && f.length <= 10
                                     && ID.matcher(f[1]).matches()
                                     && validPath(f[2])
                                     && SHA.matcher(f[3]).matches()
@@ -270,8 +281,18 @@ final class StrictCatalogue {
                     } catch (IllegalArgumentException ex) {
                         throw new IllegalStateException("strict catalogue line " + lineNo + " is malformed");
                     }
+                    String style = f.length > 8 ? f[8] : null;
                     require(
-                            records.putIfAbsent(f[1], new Record(f[1], f[2], f[3], f[4], f[5], action, f[7])) == null,
+                            style == null
+                                    || (action == Action.KEEP
+                                            && !style.isBlank()
+                                            && !"element".equals(f[5])
+                                            && (f.length == 9 || !f[9].isBlank())
+                                            && StrictPlaceStyle.acceptable(style, f.length == 10)),
+                            lineNo);
+                    require(
+                            records.putIfAbsent(f[1], new Record(f[1], f[2], f[3], f[4], f[5], action, f[7], style))
+                                    == null,
                             lineNo);
                     require(sites.add(f[2] + "\t" + f[3] + "\t" + f[4]), lineNo);
                 }

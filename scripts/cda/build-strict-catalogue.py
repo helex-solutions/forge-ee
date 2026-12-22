@@ -12,7 +12,7 @@ Sources: forge-ee-xsl/strict-policy/catalogue/*.tsv, one per entry. Tab-separate
     flag     class  TOKEN           a class by which alone the page marks an abnormal finding; shown as ' (!)'
     module   PATH  NOTE             a forge-owned stylesheet under strict/ compiled over the entry: the renderer
                                     imports the entry and includes the module, so the module's templates win
-    site     FILE  LINE  TAG  ACTION  REASON
+    site     FILE  LINE  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
 
 A site names the stylesheet element of that local name that starts on that line of that file. The builder resolves
 it to the namespace-aware element path the renderer instruments, so a reviewer reads a line number and the renderer
@@ -20,7 +20,10 @@ pins a path. Every element of the entry's compile-time closure that can hide or 
 an image, a script or style, a hidden class or id, an inline hiding style or popover, a dynamic element, a dynamic
 class/style/id/dir attribute, or a style/dir/hidden/popover an attribute value template builds) must be classified or
 lie inside a DROP or UNSUPPORTED site; a missing, duplicate, ambiguous or nested classification fails the build. So
-does a literal style that HTML policy rule 8's allowlist refuses, outside a DROP or UNSUPPORTED site. Resource digests
+does a literal style that HTML policy rule 8's allowlist refuses, outside a DROP or UNSUPPORTED site, unless its KEEP
+site names that style. STYLE is the site's style attribute exactly as the stylesheet writes it, a computed value as its
+template; one that differs fails the build. It must be a style a reviewer may accept at a place (PLACE_STYLES), and a
+colour, a fixed height, a text size or a float needs an EXPLANATION: why nothing the reader needs is lost. Resource digests
 come from the candidate dependency closure and are re-checked against the vendored bytes. A module is pinned by the
 digest of its own bytes and checked like the closure: whatever it can emit must be classified too.
 
@@ -85,6 +88,35 @@ NEUTRAL_STYLES = {'text-align:left', 'word-wrap:break-word', 'border:0px', 'line
 CARRIED_STYLES = {'display:block'}
 STYLE_FORBIDDEN = ('{', '}', '(', ')', '[', ']', '"', "'", '\\', '!', '@', '<', '/*')
 HTML_SPACE = ' \t\n\f\r'
+# What a reviewer may accept at one place (HTML-POLICY.md rule 8, StrictPlaceStyle.java, which StrictRuleSyncTest holds
+# equal to these): per property the values, matched whole; which of them need an explanation; what a template may compute.
+PLACE_STYLES = {
+    'width': r'[1-9][0-9]{1,3}px|[1-9][0-9]{0,2}(?:\.[0-9]+)?%',
+    'min-width': r'[1-9][0-9]{1,3}px',
+    'max-width': r'[1-9][0-9]{2,3}px',
+    'height': r'[1-9][0-9]{1,3}px(?: ?!important)?',
+    'min-height': r'[1-9][0-9]{1,3}px',
+    'padding': r'0|[0-9]{1,2}px',
+    'padding-top': r'0|[0-9]{1,2}px',
+    'padding-right': r'0|[0-9]{1,2}px',
+    'padding-bottom': r'0|[0-9]{1,2}px',
+    'margin-top': r'0|[0-9]{1,2}px',
+    'margin-left': r'0|[0-9]{1,2}px',
+    'border-top': r'1px solid #000',
+    'border-bottom': r'1px solid #000',
+    'border-left': r'1px solid #000',
+    'vertical-align': r'top|middle',
+    'word-break': r'break-all',
+    'display': r'inline-block|inline-table',
+    'float': r'right',
+    'font-size': r'[89]px|[1-9][0-9]px',
+    'color': r'(?!transparent|white|#fff)(?:#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]+)',
+    'background-color': r'(?!black|#000)(?:#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]+)',
+}
+PLACE_EXPLAINED = {'color', 'background-color', 'height', 'font-size', 'float'}
+PLACE_COMPUTED = {'width', 'min-width', 'max-width'}
+PLACE_EXPRESSION = r'\{[\w\s$*+.()-]+\}'
+PLACE_IGNORED = r"(?:[a-z]+='[0-9]+%')?"
 # A name may use letters outside ASCII, as 'part-Töövõimetuslehed' does; one that starts with such a letter counts too.
 IDENT = r'-?[^\W\d][\w-]*'
 # HTML and CSS fold ASCII letters only; str.lower() would also turn U+212A KELVIN SIGN into 'k' (as Java's does), so
@@ -110,6 +142,29 @@ def style_passes(value):
         if declaration not in NEUTRAL_STYLES | CARRIED_STYLES:
             return False
     return True
+
+
+def place_style_problem(style, explained):
+    """Why a reviewer may not accept this style at a place, or None (StrictPlaceStyle.acceptable)."""
+    for piece in style.split(';'):
+        if '{' in piece and ascii_lower(piece.split(':', 1)[0]).strip(HTML_SPACE) not in PLACE_COMPUTED:
+            return f'{piece.strip()!r} is computed; only a width may be'
+    seen = set()
+    for raw in ascii_lower(re.sub(PLACE_EXPRESSION, '50', style)).split(';'):
+        piece = raw.strip(HTML_SPACE)
+        if ':' not in piece:
+            if not re.fullmatch(PLACE_IGNORED, piece):
+                return f'{piece!r} cannot be read'
+            continue
+        name, value = (part.strip(HTML_SPACE) for part in piece.split(':', 1))
+        if name in PLACE_EXPLAINED and not explained:
+            return f'{name} needs an explanation'
+        seen.add(name)
+        if not re.fullmatch(PLACE_STYLES.get(name, '(?!)'), value) and f'{name}:{value}' not in NEUTRAL_STYLES:
+            return f'{name}:{value} cannot be accepted at a place'
+    if {'color', 'background-color'} <= seen:
+        return 'a text colour together with a background can make the text unreadable'
+    return None
 
 
 def selected_ids(files):
@@ -254,8 +309,9 @@ def load_source(path, errors):
         elif f[0] == 'module' and len(f) == 3 and f[1].startswith('strict/') and f[1].endswith('.xsl') \
                 and '..' not in f[1] and f[2].strip():
             modules.append(f[1])
-        elif f[0] == 'site' and len(f) == 6 and f[2].isdigit() and f[4] in ACTIONS and f[5].strip():
-            sites.append((f[1], int(f[2]), f[3], f[4], f[5], where))
+        elif f[0] == 'site' and 6 <= len(f) <= 8 and f[2].isdigit() and f[4] in ACTIONS \
+                and all(value.strip() for value in f[5:]):
+            sites.append((f[1], int(f[2]), f[3], f[4], tuple(f[5:]), where))
         else:
             errors.append(f'{where}: malformed line')
     if entry is None:
@@ -345,6 +401,15 @@ def build():
             if element in classified:
                 errors.append(f'{where}: {file}:{line} is classified twice')
                 continue
+            if len(reason) > 1:
+                problem = place_style_problem(reason[1], len(reason) == 3)
+                if action != 'KEEP' or element.is_xsl:
+                    problem = 'only a KEEP site of a literal element may name a style'
+                elif element.attrs.get('style') != reason[1]:
+                    problem = f"the stylesheet has {element.attrs.get('style')!r}, the site names {reason[1]!r}"
+                if problem:
+                    errors.append(f'{where}: {file}:{line} <{tag}> style: {problem}')
+                    continue
             classified[element] = (file, tag, action, reason)
         for element, (file, tag, action, reason) in classified.items():
             ancestor = element.parent
@@ -375,7 +440,8 @@ def build():
                 style = None if element.is_xsl else element.attrs.get('style')
                 if style is None or '{' in style or style_passes(style):
                     continue
-                if element in classified and classified[element][2] in ('DROP', 'UNSUPPORTED', 'CONTROL', 'IMAGE'):
+                if element in classified and (len(classified[element][3]) > 1 or classified[element][2]
+                                              in ('DROP', 'UNSUPPORTED', 'CONTROL', 'IMAGE')):
                     continue
                 inside = element.parent
                 while inside is not None and not (inside in classified and classified[inside][2] in CONTAINERS):
@@ -401,7 +467,7 @@ def build():
         for element, (file, tag, action, reason) in sorted(classified.items(), key=lambda kv: (kv[1][0], kv[0].line)):
             rid = record_id(file, element.path)
             previous = records.get(rid)
-            row = ['record', rid, file, pins[file], element.path, tag, action, reason]
+            row = ['record', rid, file, pins[file], element.path, tag, action, *reason]
             if previous is not None:
                 if previous != row:
                     errors.append(f'{file}:{element.line} is classified differently by two entries')

@@ -40,7 +40,7 @@ final class StrictInstrumenter {
      * @param entryModule whether this is the entry stylesheet, which declares the nonce parameter
      * @param emptyDrops whether {@code DROP} sites lose their content (always in production; off only for the audit
      *     comparison against the published render)
-     * @throws IllegalStateException when a record does not name an element of this module exactly
+     * @throws IllegalStateException when a record does not name an element of this module, or its style, exactly
      */
     static Document instrument(
             byte[] module, List<StrictCatalogue.Record> records, boolean entryModule, boolean emptyDrops)
@@ -74,6 +74,9 @@ final class StrictInstrumenter {
             } else {
                 if (site.hasAttributeNS(null, MARKER)) {
                     throw new IllegalStateException("catalogue record " + record.id() + " is already marked");
+                }
+                if (record.style() != null && !record.style().equals(site.getAttribute("style"))) {
+                    throw new IllegalStateException("catalogue record " + record.id() + " names another style");
                 }
                 if (record.action() == StrictCatalogue.Action.DROP && emptyDrops) clear(site);
                 site.setAttributeNS(null, MARKER, value);

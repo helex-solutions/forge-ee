@@ -380,7 +380,7 @@ final class StrictHtmlReconstructor {
     }
 
     /** Trims CSS white space (space, tab, line feed, carriage return, form feed) and nothing else. */
-    private static String cssTrim(String s) {
+    static String cssTrim(String s) {
         return s.replaceAll("^[ \\t\\n\\r\\f]+|[ \\t\\n\\r\\f]+$", "");
     }
 
@@ -445,7 +445,12 @@ final class StrictHtmlReconstructor {
                 throw new CdaXmlException("UNSAFE_FIDELITY");
             }
             boolean childPreline = preline || element.classNames().stream().anyMatch(entry.prelineClasses()::contains);
-            boolean block = blockStyle(element.attr("style"));
+            boolean block = false;
+            if (record != null && record.style() != null) {
+                // Rule 8: the style reviewed at this site and no other; it is left out like every style.
+                if (!StrictPlaceStyle.matches(record.style(), element.attr("style")))
+                    throw new CdaXmlException("UNSAFE_FIDELITY");
+            } else block = blockStyle(element.attr("style"));
             boolean rebuilt = (block && !(BLOCK_ALREADY.contains(tag) || BLOCKS.contains(tag)))
                     || (BLOCKS.contains(tag) && !ALLOWED.contains(tag));
             if (block && ALLOWED.contains(tag) && !INLINE.contains(tag) && !BLOCK_ALREADY.contains(tag)) {
