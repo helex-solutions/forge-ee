@@ -127,3 +127,9 @@ This is deliberately conservative; it may remove presentation or semantics and m
     - Every published `saatekiri.xsl` has the column "Proovimaterjali adekvaatsus" switched off with a comment. The epicrises and the answers have it.
     - When at least one specimen of the table has the value, strict shows the column after "Proovimaterjal", with its `displayName`; a specimen without it has an empty cell. `epikriis.xsl` 9.0 shows only a value of the published code list. Strict shows one of any list, since the column itself is missing when no value counts, and nothing would tell the reader. When none has it, there is no such column.
     - `ADEQUACY` sites in the catalogue name the heading and the cell of the specimen, after which the renderer puts them. The heading is the text of the switched-off one.
+20. **No lab result of the health certificate takes over the unit of another** (decided 2026-12-22).
+    - The lab table of `tsk.xsl` 6.1 and 7.0 writes the first unit it finds anywhere in an analysis into the first row. A first result `5` without a unit, before `72 mmol/L`, reads `5 mmol/L`. A first parameter without a result shows a unit alone. Where one result stands a level deeper than another, both units run together: `mmol/Lg/L`. The rows after the first are right.
+    - The product owner decided that a result without a unit has an empty unit cell. This differs from the published page on purpose. The national health IT centre is to be told.
+    - A result written as text may have its unit in a second value that holds nothing else. That unit belongs to it and is shown.
+    - The page writes several results of one parameter without a space, so `5` and `72` read `572`. Strict refuses such a document with `UNSAFE_FIDELITY`.
+    - `strict/controls-tsk-units.xsl` draws the table. All its other cells are the published ones.

@@ -67,6 +67,9 @@ final class StrictEvidence {
         return (prolog + xml.substring(root)).getBytes(StandardCharsets.UTF_8);
     }
 
+    /** Holds a published table word for word but for its unit cells, so its sites are read as those of the page. */
+    private static final String UNITS = "strict/controls-tsk-units.xsl";
+
     /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
     static Document audit(String name, byte[] cda, String nonce) throws Exception {
         return audit(name, cda, nonce, true);
@@ -88,8 +91,16 @@ final class StrictEvidence {
                 },
                 () -> {});
         var factory = StrictSaxonFactory.create(resolver);
+        String file = name.substring(name.lastIndexOf('/') + 1);
         Templates templates = factory.newTemplates(
-                resolver.resolve(name.substring(name.lastIndexOf('/') + 1), "forge-strict:/" + name));
+                entry.modules().contains(UNITS)
+                        ? new StreamSource(
+                                new java.io.StringReader("<xsl:stylesheet version=\"3.0\""
+                                        + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
+                                        + file
+                                        + "\"/><xsl:include href=\"../" + UNITS + "\"/></xsl:stylesheet>"),
+                                "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
+                        : resolver.resolve(file, "forge-strict:/" + name));
         var transformer = templates.newTransformer();
         transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
         transformer.setOutputProperty(OutputKeys.METHOD, "html");
