@@ -302,6 +302,13 @@ def must_record(element, hidden_classes, hidden_ids):
     return ', '.join(reasons) or None
 
 
+def copies_document_id(attribute):
+    """An xsl:attribute that does nothing but copy the id of the document's element."""
+    return attribute.attrs == {'name': 'id'} and not attribute.text.strip() and [
+        (c.clark, c.attrs, c.text.strip(), c.children) for c in attribute.children] in (
+        [('{' + XSL + '}value-of', {'select': select}, '', [])] for select in ('@id', '@ID'))
+
+
 def load_source(path, errors):
     entry = None
     hides, prelines, flags, modules, sites, headings = [], [], [], [], [], []
@@ -457,6 +464,10 @@ def build():
                     while owner is not None and owner.is_xsl and owner.local != 'element':
                         owner = owner.parent
                     if owner is not None and owner in classified:
+                        continue
+                    # In a template that writes no element of its own there is nothing to classify. The renderer refuses
+                    # a document with an id the page acts on (the select and hide lines), so a copied one does nothing.
+                    if owner is None and copies_document_id(element):
                         continue
                 inside = element.parent
                 while inside is not None and not (inside in classified and classified[inside][2] in CONTAINERS):

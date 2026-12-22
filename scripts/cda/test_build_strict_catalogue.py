@@ -91,6 +91,35 @@ class PlaceStyle(unittest.TestCase):
         self.assertIn('does not write', errors_at(self.DEATH, 962, f'table\tKEEP\tx\t{self.WIDTH}',
                                                   'heading\t8.0/surmateatis.xsl\t962\tTäiendvaade\n')[0][0])
 
+    def test_a_copied_document_id_without_an_element_needs_no_decision(self):
+        entry, file = '8.0/certificatemain.xsl', '8.0/narrativeBlocks.xsl'
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'one.tsv').write_text(f'entry\t{entry}\tpilot\ttest\n', encoding='utf-8')
+            builder.SOURCES = Path(folder)
+            errors = [e for e in builder.build()[1] if f'{file}:' in e]
+        self.assertEqual([], [e for e in errors if f'{file}:185 ' in e])
+        # Those on an element of the stylesheet are still decided there.
+        self.assertTrue(any('dynamic id attribute' in e for e in errors), errors)
+
+    def test_only_a_plain_copy_of_the_document_id_is_let_through(self):
+        def attribute(attrs, content):
+            return builder.parse(f'<xsl:attribute xmlns:xsl="{builder.XSL}" {attrs}>{content}</xsl:attribute>'.encode())
+
+        self.assertTrue(builder.copies_document_id(attribute('name="id"', '<xsl:value-of select="@id"/>')))
+        self.assertTrue(builder.copies_document_id(attribute('name="id"', '<xsl:value-of select="@ID"/>')))
+        for attrs, content in (
+                ('name="class"', '<xsl:value-of select="@id"/>'),
+                ('name="style"', '<xsl:value-of select="@id"/>'),
+                ('name="id" select="@id"', ''),
+                ('name="id"', 'print-select'),
+                ('name="id"', 'print-<xsl:value-of select="@id"/>'),
+                ('name="id"', '<xsl:value-of select="@code"/>'),
+                ('name="id"', '<xsl:value-of select="."/>'),
+                ('name="id"', "<xsl:value-of select=\"concat('print-', @id)\"/>"),
+                ('name="id"', '<xsl:value-of select="@id"/><xsl:value-of select="@id"/>'),
+                ('name="id"', '<xsl:if test="true()"><xsl:value-of select="@id"/></xsl:if>')):
+            self.assertFalse(builder.copies_document_id(attribute(attrs, content)), (attrs, content))
+
 
 if __name__ == '__main__':
     unittest.main()
