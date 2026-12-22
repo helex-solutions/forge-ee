@@ -221,6 +221,15 @@ class StrictVisitsAndAnswersTest {
     private static final String LAB_NOTE =
             "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.";
 
+    /** The note of the health certificate, whose table is the same for every version of the document. */
+    private static final String TSK_LAB_NOTE = "Selles dokumendis ei ole normist erinevad tulemused märgistatud.";
+
+    private static final String LAB_HEADING = "h2:matchesOwn(^(Analüüsid|Laboratoorsed uuringud)$)";
+
+    private static String labNote(String entry) {
+        return entry.endsWith("/tsk.xsl") ? TSK_LAB_NOTE : LAB_NOTE;
+    }
+
     /**
      * Which lab table a page draws depends on the version of the document, and not all of them mark an abnormal result.
      * Every entry with lab results is drawn for every version, each result far above its reference: a table marks them
@@ -231,9 +240,13 @@ class StrictVisitsAndAnswersTest {
         var noted = new java.util.TreeMap<String, java.util.TreeSet<Integer>>();
         var marked = new java.util.TreeMap<String, java.util.TreeSet<Integer>>();
         for (StrictPages.Page page : allPages()) {
-            var document = Jsoup.parse(
-                    new String(page.cda(), StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser());
-            if (!prepareLabResults(document, true)) continue;
+            var document = withoutPrefix(page.cda());
+            if (!prepareLabResults(document, true)) {
+                // A lab table this test cannot fill would pass it without a word.
+                assertEquals(0, strict(page.cda()).select(LAB_HEADING).size(), page.name());
+                continue;
+            }
+            String labNote = labNote(page.entry());
             for (String type : types(page.entry(), document)) {
                 if (!type.isEmpty())
                     document.selectFirst("ClinicalDocument > code").attr("code", type);
@@ -246,7 +259,7 @@ class StrictVisitsAndAnswersTest {
                         var before = table.previousElementSibling();
                         boolean note = before != null
                                 && before.normalName().equals("p")
-                                && before.text().equals(LAB_NOTE);
+                                && before.text().equals(labNote);
                         assertEquals(!note, table.text().contains("(!)"), where);
                         (note ? noted : marked)
                                 .computeIfAbsent(
@@ -255,9 +268,9 @@ class StrictVisitsAndAnswersTest {
                                 .add(version);
                     }
                     assertEquals(
-                            html.select("p:containsOwn(" + LAB_NOTE + ") + table")
+                            html.select("p:containsOwn(" + labNote + ") + table")
                                     .size(),
-                            html.select("p:containsOwn(" + LAB_NOTE + ")").size(),
+                            html.select("p:containsOwn(" + labNote + ")").size(),
                             where);
                 }
             }
@@ -278,9 +291,11 @@ class StrictVisitsAndAnswersTest {
                 6.0/saatekiri [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 6.0/vastusSaatekirjale [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 6.1/saatekiri [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                6.1/tsk [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 7.0/ambulatoorne [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 7.0/epikriis [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 7.0/saatekiri [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                7.0/tsk [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 7.0/vastusSaatekirjale [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 8.0/saatekiri [1, 2, 10]
                 8.1/paevaravi [1, 2, 3, 10]
@@ -303,16 +318,14 @@ class StrictVisitsAndAnswersTest {
         int listed = 0;
         for (StrictPages.Page page : allPages()) {
             if (!page.entry().matches("[4-7].*")) continue;
-            var document = Jsoup.parse(
-                    new String(page.cda(), StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser());
+            var document = withoutPrefix(page.cda());
             if (!prepareLabResults(document, false)) continue;
             for (int version : List.of(1, 2, 9)) {
                 var html = strict(versioned(document, page.entry(), version));
-                String heading = "h2:matchesOwn(^(Analüüsid|Laboratoorsed uuringud)$)";
-                assertEquals(1, html.select(heading).size(), page.name());
-                if (html.select(heading + " ~ * td").stream()
+                assertEquals(1, html.select(LAB_HEADING).size(), page.name());
+                if (html.select(LAB_HEADING + " ~ * td").stream()
                         .anyMatch(cell -> !cell.text().isBlank())) listed++;
-                assertFalse(html.text().contains(LAB_NOTE), page.name() + ", version " + version);
+                assertFalse(html.text().contains(labNote(page.entry())), page.name() + ", version " + version);
             }
         }
         assertTrue(listed > 20, "pages that list analyses: " + listed);
@@ -340,6 +353,18 @@ class StrictVisitsAndAnswersTest {
      * section, all 99999 against a reference of 4 to 6; or takes every result out. Whether the document has such a
      * section.
      */
+    /** The document with the elements of the clinical namespace written without a prefix, as most documents have them. */
+    private static org.jsoup.nodes.Document withoutPrefix(byte[] cda) {
+        String text = new String(cda, StandardCharsets.UTF_8);
+        var root = java.util.regex.Pattern.compile("<([\\w.-]+):ClinicalDocument\\b[^>]*>")
+                .matcher(text);
+        if (root.find()) {
+            assertTrue(root.group().contains(" xmlns=\"urn:hl7-org:v3\""), root.group());
+            text = text.replaceAll("<(/?)" + java.util.regex.Pattern.quote(root.group(1)) + ":", "<$1");
+        }
+        return Jsoup.parse(text, "", org.jsoup.parser.Parser.xmlParser());
+    }
+
     private static boolean prepareLabResults(org.jsoup.nodes.Document document, boolean results) {
         boolean found = false;
         for (var section : document.select("section:has(> code[code=ANA])")) {
