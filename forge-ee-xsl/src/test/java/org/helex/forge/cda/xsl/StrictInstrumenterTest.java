@@ -194,6 +194,62 @@ class StrictInstrumenterTest {
         }
     }
 
+    /** The published stylesheets whose entries write a doctype before the page. */
+    @Test
+    void theDoctypeOfEachPublishedStylesheetIsRecognised() throws Exception {
+        for (String version : List.of("6.1", "7.0", "8.0", "9.0")) {
+            try (var in =
+                    CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + version + "/elustamine.xsl")) {
+                Document doc = StrictInstrumenter.instrument(in.readAllBytes(), List.of(), true, true);
+                String out = text(doc);
+                assertFalse(out.contains("DOCTYPE"), version);
+                assertEquals(1, out.split("name=\"forge-strict-doctype\"", -1).length - 1, version);
+            }
+        }
+    }
+
+    /** What is not exactly the constant that writes a doctype on the page stays as the stylesheet has it (rule 11). */
+    @Test
+    void onlyTheDoctypeOfThePageIsReplaced() throws Exception {
+        String raw = "<xsl:text disable-output-escaping=\"yes\">&lt;!DOCTYPE html&gt;</xsl:text>";
+        assertEquals(1, doctypes(raw, true));
+        assertEquals(1, doctypes("<xsl:if test=\"true()\">" + raw + "</xsl:if>", true));
+        assertEquals(0, doctypes(raw, false), "of an imported stylesheet");
+        for (String other : List.of(
+                raw.replace(" disable-output-escaping=\"yes\"", ""),
+                raw.replace("\"yes\"", "\"no\""),
+                raw.replace("xsl:text", "text"),
+                raw.replace("xsl:text", "xsl:value-of"),
+                raw.replace("DOCTYPE html", "doctype html"),
+                raw.replace("DOCTYPE html", "DOCTYPE  html"),
+                raw.replace("&lt;!DOCTYPE html&gt;", "&lt;!DOCTYPE html&gt;&lt;!DOCTYPE html&gt;"),
+                // Values, which something else may read or write.
+                "<xsl:variable name=\"v\">" + raw + "</xsl:variable>",
+                "<xsl:call-template name=\"t\"><xsl:with-param name=\"p\">" + raw
+                        + "</xsl:with-param></xsl:call-template>",
+                "<xsl:attribute name=\"a\">" + raw + "</xsl:attribute>",
+                "<xsl:comment>" + raw + "</xsl:comment>",
+                "<xsl:message>" + raw + "</xsl:message>",
+                "<xsl:processing-instruction name=\"p\">" + raw + "</xsl:processing-instruction>"))
+            assertEquals(0, doctypes(other, true), other);
+        assertEquals(0, doctypes("<xsl:param name=\"p\">" + raw + "</xsl:param>", true));
+    }
+
+    /** How many doctypes are replaced in a module with this content before the element that a record names. */
+    private static int doctypes(String content, boolean entryModule) throws Exception {
+        String module = "<xsl:stylesheet version=\"1.0\" xmlns:xsl=\"" + StrictInstrumenter.XSL
+                + "\"><xsl:template match=\"/\">" + content + "<div/></xsl:template></xsl:stylesheet>";
+        Document doc = StrictInstrumenter.instrument(
+                module.getBytes(StandardCharsets.UTF_8),
+                List.of(record("R000000000001", TEMPLATE + "/div[1]", "div", StrictCatalogue.Action.KEEP)),
+                entryModule,
+                true);
+        String out = text(doc);
+        int replaced = out.split("name=\"forge-strict-doctype\"", -1).length - 1;
+        assertEquals(replaced == 0, out.contains("&lt;!"), out);
+        return replaced;
+    }
+
     @Test
     void refusesADoctypeInAModule() {
         byte[] doctype = ("<!DOCTYPE x [<!ENTITY e SYSTEM 'file:///etc/passwd'>]>"

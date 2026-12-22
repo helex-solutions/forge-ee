@@ -62,6 +62,7 @@ final class StrictResultTree extends DefaultHandler2 {
     private int depth;
     private long size;
     private boolean raw;
+    private boolean doctype;
     private boolean exceeded;
 
     /**
@@ -131,10 +132,23 @@ final class StrictResultTree extends DefaultHandler2 {
         characters(ch, start, length);
     }
 
-    /** Other instructions are dropped; the reconstruction would drop them anyway. */
+    /**
+     * Other instructions are dropped; the reconstruction would drop them anyway.
+     *
+     * <p>The doctype {@code <!DOCTYPE html>} of the stylesheet itself, which the instrumenter turns into an instruction
+     * with the nonce, is dropped once and before the root element, since the reconstruction writes its own. Anywhere
+     * else it is output written without escaping like any other.
+     */
     @Override
     public void processingInstruction(String target, String data) {
-        if (Result.PI_DISABLE_OUTPUT_ESCAPING.equals(target)) raw = true;
+        if (StrictInstrumenter.DOCTYPE.equals(target) && nonce.equals(data)) {
+            if (doctype || !root.children().isEmpty()) {
+                TextNode text = new TextNode("<!DOCTYPE html>");
+                current.appendChild(text);
+                problem(text);
+            }
+            doctype = true;
+        } else if (Result.PI_DISABLE_OUTPUT_ESCAPING.equals(target)) raw = true;
         else if (Result.PI_ENABLE_OUTPUT_ESCAPING.equals(target)) raw = false;
     }
 

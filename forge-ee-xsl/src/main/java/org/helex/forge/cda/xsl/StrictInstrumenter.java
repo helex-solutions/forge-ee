@@ -33,6 +33,9 @@ import org.xml.sax.SAXException;
 final class StrictInstrumenter {
     static final String MARKER = "data-forge-strict";
     static final String NONCE_PARAM = "forge-strict-nonce";
+    /** The processing instruction that stands for a doctype the stylesheet writes itself; its data is the nonce. */
+    static final String DOCTYPE = "forge-strict-doctype";
+
     static final String XSL = "http://www.w3.org/1999/XSL/Transform";
     static final String REFERRAL_TYPE =
             "(urn:code/@code ='63.5') or (urn:code/@code ='63.6') or (urn:code/@code ='63.7')";
@@ -156,6 +159,13 @@ final class StrictInstrumenter {
     /** The name of a coded value. */
     private static final String NAME = "@displayName";
 
+    private static final java.util.regex.Pattern HTML_DOCTYPE =
+            java.util.regex.Pattern.compile("[ \t\r\n]*<!DOCTYPE html>[ \t\r\n]*");
+
+    /** The instructions whose content is a value or a text, not a part of the page: a doctype there is left as it is. */
+    private static final java.util.Set<String> VALUES = java.util.Set.of(
+            "variable", "param", "with-param", "attribute", "comment", "message", "processing-instruction");
+
     private static final String PATHOLOGY = "PatoloogiaUuringud";
     private static final java.util.Set<String> CHOOSES =
             java.util.Set.of("if", "choose", "when", "otherwise", "for-each");
@@ -238,7 +248,10 @@ final class StrictInstrumenter {
         // Last: the heading it copies has its own markers by now.
         named.forEach((record, site) -> addName(site, record));
         guardPairs(root);
-        if (entryModule) declareNonce(doc, root);
+        if (entryModule) {
+            nameDoctypes(root);
+            declareNonce(doc, root);
+        }
         return doc;
     }
 
@@ -495,6 +508,31 @@ final class StrictInstrumenter {
         refusal.setAttribute("select", "error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), '" + reason + "')");
         check.appendChild(refusal);
         before.getParentNode().insertBefore(check, before);
+    }
+
+    /**
+     * Puts the {@link #DOCTYPE} instruction in place of a constant {@code <!DOCTYPE html>} written without escaping. In
+     * the result tree such a text looks the same whether the stylesheet or the document wrote it; the nonce tells.
+     */
+    private static void nameDoctypes(Element parent) {
+        for (Node n = parent.getFirstChild(), next; n != null; n = next) {
+            next = n.getNextSibling();
+            if (!(n instanceof Element e)) continue;
+            if (XSL.equals(e.getNamespaceURI()) && VALUES.contains(e.getLocalName())) continue;
+            if (!XSL.equals(e.getNamespaceURI())
+                    || !"text".equals(e.getLocalName())
+                    || !"yes".equals(e.getAttribute("disable-output-escaping"))
+                    || !HTML_DOCTYPE.matcher(e.getTextContent()).matches()) {
+                nameDoctypes(e);
+                continue;
+            }
+            Element instruction = e.getOwnerDocument().createElementNS(XSL, "xsl:processing-instruction");
+            instruction.setAttribute("name", DOCTYPE);
+            Element nonce = e.getOwnerDocument().createElementNS(XSL, "xsl:value-of");
+            nonce.setAttribute("select", "$" + NONCE_PARAM);
+            instruction.appendChild(nonce);
+            parent.replaceChild(instruction, e);
+        }
     }
 
     /** Whether the site stands in the template that draws the pathology table. */
