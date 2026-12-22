@@ -20,7 +20,7 @@ The specification (its criteria are cited as C1, AC3, OQ1 and so on) and the dec
      - `CONTROL`: a clinical control (HTML policy rule 6).
      - `IMAGE`: a reviewed image (HTML policy rules 4 and 7).
      - `UNSUPPORTED`: any document reaching it fails `UNSAFE_FIDELITY`.
-   - *Other lines.* `hide` lines list the classes and ids the entry's screen CSS hides. `preline` lines list its `white-space: pre-line` classes (HTML policy rule 10). `flag` lines list the classes by which alone it marks an abnormal finding (rule 12). `module` lines pin forge-owned modules; a module may import one other forge module, which is pinned with it.
+   - *Other lines.* `hide` lines list the classes and ids the entry's screen CSS hides. `preline` lines list its `white-space: pre-line` classes (HTML policy rule 10). `flag` lines list the classes by which alone it marks an abnormal finding (rule 12). `module` lines pin forge-owned modules; a module may import one other forge module, which is pinned with it. `heading` lines put a decided heading before a kept table (rule 13).
    - *Builder rejections.* The builder rejects:
      - an entry with unresolved includes or runtime `document()` targets
      - a site classified twice or ambiguously
@@ -62,9 +62,11 @@ The specification (its criteria are cited as C1, AC3, OQ1 and so on) and the dec
 
 ## Forge-owned modules
 
-A forge-owned module is a stylesheet under `strict/` in `forge-ee-xsl`, written in this repository, of one of two kinds. It is the only stylesheet the strict path may add to a vendored entry.
+A forge-owned module is a stylesheet under `strict/` in `forge-ee-xsl`, written in this repository, of one of three kinds. It is the only stylesheet the strict path may add to a vendored entry.
   - *It draws*: it replaces vendored templates whose published output depends on script. These are the lab modules, `strict/labs*.xsl`.
-  - *It only checks*: it refuses a document the published page would show wrongly or in part, and draws nothing. Each of its templates matches the document or its `ClinicalDocument`, raises the refusal below under its conditions, and otherwise ends in `xsl:apply-imports`, which hands the document to the published template unchanged. It holds nothing else: no text, element, variable, mode, output setting or import. Every module under `strict/` that is not a lab module must be of this kind (`StrictModuleTest`).
+  - *It draws a decided answer*: it replaces vendored templates whose published output leaves a clinical answer blank, where the product owner decided what to show instead. Each such module is listed here by name, with every text of ours it writes:
+    - `strict/controls-declaration.xsl` (decided 2026-12-22), for the health declarations of `certificatemain.xsl`. It replaces the templates that draw a yes/no answer (`radiobutton`, `emptyRadiobutton` and `option` of `healthdeclaration.xsl`), draws their boxes and labels with a space between them, and where the answer is a `nullFlavor` says that it is not recorded. The proposed words are `ei ole märgitud`, and the same in English and Russian where the published labels are in that language; the product owner confirms the words of each language before the module is used. An answer that is neither yes, no, empty nor a `nullFlavor` refuses the document.
+  - *It only checks*: it refuses a document the published page would show wrongly or in part, and draws nothing. Each of its templates matches the document or its `ClinicalDocument`, raises the refusal below under its conditions, and otherwise ends in `xsl:apply-imports`, which hands the document to the published template unchanged. It holds nothing else: no text, element, variable, mode, output setting or import. Every module under `strict/` that is neither a lab module nor listed above must be of this kind (`StrictModuleTest`).
 - A `module` line in the entry's catalogue names it, and the builder pins its SHA-256 as one of the entry's resources. A module outside `strict/`, an unpinned module and a duplicate are rejected.
 - The renderer compiles a wrapper that imports the entry and includes each module, so a module's templates take precedence over the vendored ones. The vendored site a drawing module replaces stays classified, normally `UNSUPPORTED`, and is reached only if the module is missing.
 - The builder runs the same unclassified-output check over a module as over the entry's closure.

@@ -13,6 +13,7 @@ Sources: forge-ee-xsl/strict-policy/catalogue/*.tsv, one per entry. Tab-separate
     module   PATH  NOTE             a forge-owned stylesheet under strict/ compiled over the entry: the renderer
                                     imports the entry and includes the module, so the module's templates win
     site     FILE  LINE  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
+    heading  FILE  LINE  TEXT       a heading put before the table a KEEP site keeps
 
 A site names the stylesheet element of that local name that starts on that line of that file. The builder resolves
 it to the namespace-aware element path the renderer instruments, so a reviewer reads a line number and the renderer
@@ -26,6 +27,8 @@ template; one that differs fails the build. It must be a style a reviewer may ac
 colour, a fixed height, a text size or a float needs an EXPLANATION: why nothing the reader needs is lost. Resource digests
 come from the candidate dependency closure and are re-checked against the vendored bytes. A module is pinned by the
 digest of its own bytes and checked like the closure: whatever it can emit must be classified too.
+
+A heading is one of HEADINGS, which the product owner decided, and must be a text of the same stylesheet.
 
 The catalogue also lists, per entry, the ids its page acts on ('select ENTRY id TOKEN') and the literal starts of
 ids a template or script builds ('select ENTRY id-prefix TOKEN'): every #id its CSS selects, every #id or
@@ -62,11 +65,11 @@ RISKY = UNSAFE | CONTAINER_TAGS | VOID_DROPPED | REVIEWED_TOO
 # render (a browser may draw it without its content), so the builder refuses it; the shell is the stylesheet's own.
 ALLOWED = {'p', 'div', 'span', 'br', 'hr', 'b', 'strong', 'i', 'em', 'u', 's', 'sub', 'sup', 'small', 'h1', 'h2',
            'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'dl', 'dt', 'dd', 'table', 'caption', 'thead', 'tbody',
-           'tfoot', 'tr', 'th', 'td', 'pre', 'code', 'blockquote', 'bdo', 'bdi', 'q', 'ruby', 'rt', 'rp'}
+           'tfoot', 'tr', 'th', 'td', 'pre', 'code', 'blockquote', 'bdo', 'bdi', 'q', 'ruby', 'rt', 'rp', 'wbr'}
 BLOCKS = {'address', 'article', 'aside', 'center', 'dir', 'fieldset', 'figcaption', 'figure', 'footer', 'form',
           'header', 'hgroup', 'legend', 'main', 'menu', 'nav', 'search', 'section', 'summary'}
 UNWRAPPED = {'a', 'abbr', 'acronym', 'cite', 'dfn', 'kbd', 'samp', 'var', 'tt', 'big', 'mark', 'time', 'data',
-             'ins', 'del', 'strike', 'font', 'label', 'nobr', 'wbr', 'rb', 'rtc', 'col', 'colgroup', 'text',
+             'ins', 'del', 'strike', 'font', 'label', 'nobr', 'rb', 'rtc', 'col', 'colgroup', 'text',
              'content', 'paragraph', 'list', 'item', 'footnote', 'footnoteref', 'linkhtml', 'rendermultimedia'}
 KNOWN = ALLOWED | BLOCKS | UNWRAPPED | RISKY | {'html', 'head', 'body'}
 # The reconstructor's inline-style rule (HTML-POLICY.md rule 8): the style without white space or control characters
@@ -144,6 +147,10 @@ def style_passes(value):
     return True
 
 
+# The headings the product owner decided (HTML-POLICY.md rule 13, StrictCatalogue.HEADINGS).
+HEADINGS = {'Täiendvaade'}
+
+
 def place_style_problem(style, explained):
     """Why a reviewer may not accept this style at a place, or None (StrictPlaceStyle.acceptable)."""
     for piece in style.split(';'):
@@ -206,6 +213,7 @@ class Element:
     def __init__(self, clark, attrs, line, parent):
         self.clark, self.attrs, self.line, self.parent = clark, attrs, line, parent
         self.children = []
+        self.text = ''
         self.path = None
 
     @property
@@ -237,6 +245,10 @@ def parse(data):
         stack.append(element)
 
     parser.StartElementHandler = start
+    def characters(data):
+        stack[-1].text += data
+
+    parser.CharacterDataHandler = characters
     parser.EndElementHandler = lambda name: stack.pop()
     parser.Parse(data, True)
     return root[0]
@@ -292,7 +304,7 @@ def must_record(element, hidden_classes, hidden_ids):
 
 def load_source(path, errors):
     entry = None
-    hides, prelines, flags, modules, sites = [], [], [], [], []
+    hides, prelines, flags, modules, sites, headings = [], [], [], [], [], []
     for number, line in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
         if not line or line.startswith('#'):
             continue
@@ -312,11 +324,13 @@ def load_source(path, errors):
         elif f[0] == 'site' and 6 <= len(f) <= 8 and f[2].isdigit() and f[4] in ACTIONS \
                 and all(value.strip() for value in f[5:]):
             sites.append((f[1], int(f[2]), f[3], f[4], tuple(f[5:]), where))
+        elif f[0] == 'heading' and len(f) == 4 and f[2].isdigit():
+            headings.append((f[1], int(f[2]), f[3], where))
         else:
             errors.append(f'{where}: malformed line')
     if entry is None:
         errors.append(f'{path.name}: no entry line')
-    return entry, hides, prelines, flags, modules, sites
+    return entry, hides, prelines, flags, modules, sites, headings
 
 
 def record_id(file, path):
@@ -330,7 +344,7 @@ def build():
            '# forge-ee-xsl/strict-policy/catalogue/*.tsv; do not edit. Its SHA-256 is resourceManifestSha256.']
     records = {}
     for source in sorted(SOURCES.glob('*.tsv')):
-        entry, hides, prelines, flags, modules, sites = load_source(source, errors)
+        entry, hides, prelines, flags, modules, sites, headings = load_source(source, errors)
         if entry is None:
             continue
         name, status, note = entry
@@ -411,6 +425,20 @@ def build():
                     errors.append(f'{where}: {file}:{line} <{tag}> style: {problem}')
                     continue
             classified[element] = (file, tag, action, reason)
+        headed = {}
+        for file, line, text, where in headings:
+            kept = [e for e, (f, tag, action, _) in classified.items()
+                    if f == file and e.line == line and tag == 'table' and action == 'KEEP']
+            if len(kept) != 1:
+                errors.append(f'{where}: no table is kept at {file}:{line}')
+            elif text not in HEADINGS:
+                errors.append(f'{where}: the product owner did not decide the heading {text!r}')
+            elif not any(not e.is_xsl and e.text.strip() == text for e in walk(trees[file])):
+                errors.append(f'{where}: {file} does not write {text!r}')
+            elif kept[0] in headed:
+                errors.append(f'{where}: {file}:{line} has a heading already')
+            else:
+                headed[kept[0]] = text
         for element, (file, tag, action, reason) in classified.items():
             ancestor = element.parent
             while ancestor is not None:
@@ -468,13 +496,14 @@ def build():
             rid = record_id(file, element.path)
             previous = records.get(rid)
             row = ['record', rid, file, pins[file], element.path, tag, action, *reason]
+            rows = [row] + ([['heading', rid, headed[element]]] if element in headed else [])
             if previous is not None:
-                if previous != row:
+                if previous != rows:
                     errors.append(f'{file}:{element.line} is classified differently by two entries')
                 continue
-            records[rid] = row
-    for row in records.values():
-        out.append('\t'.join(row))
+            records[rid] = rows
+    for rows in records.values():
+        out.extend('\t'.join(row) for row in rows)
     return '\n'.join(out) + '\n', errors
 
 

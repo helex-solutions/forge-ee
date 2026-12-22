@@ -15,14 +15,15 @@ builder = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(builder)
 
 
-def errors_at(entry, line, site):
+def errors_at(entry, line, site, more=''):
     """What the builder says about one line of an entry catalogued with this one site."""
     with tempfile.TemporaryDirectory() as folder:
-        text = f'entry\t{entry}\tpilot\ttest\n' + (f'site\t{entry}\t{line}\t{site}\n' if site else '')
+        text = f'entry\t{entry}\tpilot\ttest\n' + (f'site\t{entry}\t{line}\t{site}\n' if site else '') + more
         (Path(folder) / 'one.tsv').write_text(text, encoding='utf-8')
         builder.SOURCES = Path(folder)
         out, errors = builder.build()
-    return [e for e in errors if f'{entry}:{line} ' in e or 'malformed' in e], out
+    # What it says of the record itself, and of the line; the rest of the entry is unclassified here.
+    return [e for e in errors if e.startswith('one.tsv:') or f'{entry}:{line} ' in e], out
 
 
 class PlaceStyle(unittest.TestCase):
@@ -48,7 +49,9 @@ class PlaceStyle(unittest.TestCase):
         self.assertEqual([], errors_at(self.CARD, 3304, site + '\tthe colour of the section, which its heading names')[0])
 
     def test_a_computed_width_is_recorded_as_its_template(self):
-        self.assertEqual([], errors_at(self.DEATH, 961, f'table\tKEEP\tlayout\t{self.WIDTH}')[0])
+        errors, out = errors_at(self.DEATH, 962, f'table\tKEEP\tlayout\t{self.WIDTH}')
+        self.assertEqual([], errors)
+        self.assertIn(f'\tlayout\t{self.WIDTH}\n', out)
 
     def test_a_width_that_is_not_css_is_recorded_as_written(self):
         # A browser ignores it, so leaving it out loses nothing.
@@ -72,6 +75,21 @@ class PlaceStyle(unittest.TestCase):
         for style in ('padding:{$x}px', '{$x}', 'width:{@w}px', "width:{'50'}px", 'width:{{50}}px', 'width:{$x}',
                       'width:0px', 'margin-left:-10px', 'opacity:1', 'position:absolute', 'color:red;background-color:red'):
             self.assertIsNotNone(builder.place_style_problem(style, True), style)
+
+    def test_a_heading_is_a_decided_text_before_a_kept_table(self):
+        passport, site = '8.0/immuniseerimispass.xsl', 'table\tKEEP\tthe second table'
+
+        def heading(text, line=955, site=site):
+            return errors_at(passport, 955, site, f'heading\t{passport}\t{line}\t{text}\n')
+
+        errors, out = heading('Täiendvaade')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nrecord\t(R[0-9a-f]{12})\t[^\n]*\nheading\t\1\tTäiendvaade\n')
+        self.assertIn('did not decide', heading('Põhivaade')[0][0])
+        self.assertIn('no table is kept', heading('Täiendvaade', line=843)[0][0])
+        self.assertIn('no table is kept', heading('Täiendvaade', site='table\tDROP\tx')[0][0])
+        self.assertIn('does not write', errors_at(self.DEATH, 962, f'table\tKEEP\tx\t{self.WIDTH}',
+                                                  'heading\t8.0/surmateatis.xsl\t962\tTäiendvaade\n')[0][0])
 
 
 if __name__ == '__main__':

@@ -67,7 +67,8 @@ final class StrictHtmlReconstructor {
             "q",
             "ruby",
             "rt",
-            "rp");
+            "rp",
+            "wbr");
     /**
      * Unlisted elements a browser draws as a block, each on its own line (HTML policy rule 1). Unwrapped, their text
      * would join the text beside them ({@code 1} and {@code 0} on two lines reading as {@code 10}), so each is rebuilt as
@@ -237,7 +238,6 @@ final class StrictHtmlReconstructor {
             "font",
             "label",
             "nobr",
-            "wbr",
             "rb",
             "rtc",
             "col",
@@ -461,6 +461,11 @@ final class StrictHtmlReconstructor {
                 // Rule 8: small, sub and sup are kept and each shrinks the text again; big and a font size, which undo
                 // that on the page, are unwrapped, so strict would draw the text smaller than the page, down to 6px.
                 throw new CdaXmlException("UNSAFE_FIDELITY");
+            }
+            if (record != null && record.heading() != null) {
+                // Rule 13. A heading would close an open paragraph when a browser parses the output.
+                if (inParagraph(target)) throw new CdaXmlException("UNSAFE_FIDELITY");
+                target.appendElement("h2").text(record.heading());
             }
             Element next;
             boolean lineAfter = false;

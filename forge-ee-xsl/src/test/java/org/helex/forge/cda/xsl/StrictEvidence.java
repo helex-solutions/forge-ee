@@ -135,9 +135,11 @@ final class StrictEvidence {
             SiteText text = siteText.getOrDefault(record.action(), SITE_TEXT.get(record.action()));
             if (text != null) text.apply(marked, record);
             if (entry.flagClasses().stream().anyMatch(marked::hasClass)) {
-                // HTML policy rule 12: the one thing strict adds to the page's text.
+                // HTML policy rule 12.
                 marked.appendText(StrictHtmlReconstructor.ABNORMAL_MARKER);
             }
+            // HTML policy rule 13.
+            if (record.heading() != null) marked.before(new Element("h2").text(record.heading()));
         }
         assertTrue(dropped > 0, name);
         var result = CdaStylesheets.renderStrict(cda, OPTIONS);

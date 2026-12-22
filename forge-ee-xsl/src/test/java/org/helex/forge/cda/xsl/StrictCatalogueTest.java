@@ -132,6 +132,31 @@ class StrictCatalogueTest {
     }
 
     @Test
+    void aHeadingIsADecidedTextBeforeAKeptTable() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String record = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\t";
+        String table = record + "table\tKEEP\tsecond table";
+        String heading = "heading\tR000000000001\tTäiendvaade";
+        var kept = parse(entry, self, table, heading).entry("v/one.xsl").records();
+        assertEquals("Täiendvaade", kept.get("R000000000001").heading());
+        for (String[] bad : new String[][] {
+            {table, "heading\tR000000000001\tPõhivaade"},
+            {table, "heading\tR000000000002\tTäiendvaade"},
+            {table, heading, heading},
+            {heading, table},
+            {record + "table\tDROP\tx", heading},
+            {record + "p\tKEEP\tx", heading},
+            {table, heading + "\tmore"}
+        }) {
+            var lines = new java.util.ArrayList<>(java.util.List.of(entry, self));
+            lines.addAll(java.util.List.of(bad));
+            assertThrows(
+                    IllegalStateException.class, () -> parse(lines.toArray(String[]::new)), String.join(" | ", bad));
+        }
+    }
+
+    @Test
     void anIdMayHoldLettersOutsideAscii() {
         // 8.0 to 9.0 tsk.xsl name a block part-Töövõimetuslehed; a document id equal to it must still be caught.
         StrictCatalogue.Entry entry = parse(
