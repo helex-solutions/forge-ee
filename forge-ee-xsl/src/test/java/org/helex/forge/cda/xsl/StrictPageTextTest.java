@@ -49,6 +49,8 @@ class StrictPageTextTest {
         List<String> failures = new ArrayList<>();
         Map<String, Set<String>> stale = new java.util.TreeMap<>();
         pages.missing.forEach((entry, texts) -> stale.put(entry, new TreeSet<>(texts.keySet())));
+        pages.spaced.forEach((entry, texts) ->
+                stale.computeIfAbsent(entry, k -> new TreeSet<>()).addAll(texts.keySet()));
         for (StrictPages.Page page : pages.pages) {
             JsonNode baseline = json.readTree(
                     root().resolve("baseline/" + page.name() + ".json").toFile());
@@ -62,7 +64,13 @@ class StrictPageTextTest {
             assertEquals(page.entry(), result.entry());
             List<String> pieces = new ArrayList<>();
             for (String part : new String[] {"text", "hidden"})
-                for (JsonNode piece : baseline.get(part)) pieces.add(piece.asString());
+                for (JsonNode piece : baseline.get(part)) {
+                    String text = piece.asString();
+                    String withSpace =
+                            pages.spaced.getOrDefault(page.entry(), Map.of()).get(text);
+                    if (withSpace != null) stale.get(page.entry()).remove(text);
+                    pieces.add(withSpace == null ? text : withSpace);
+                }
             assertTrue(pieces.size() > 20, page.name() + ": the baseline holds a page");
             Map<String, String> declared = pages.missing.getOrDefault(page.entry(), Map.of());
             for (String piece : absent(pieces, Jsoup.parse(result.html()).body().text())) {

@@ -351,3 +351,16 @@ unreached	9.0/saatekiri.xsl	Ra891a024240a	older lab table, for a document whose 
 unreached	9.0/saatekiri.xsl	Re3e3a15e0de5	a result of the lab table; the note before the table is about it
 # Synthetic: no published 9.0 referral has a pathology section.
 page	9.0/saatekiri.xsl	cases/synthetic/referral_pathology.xml
+spaced	8.0/saatekiri.xsl	timolool 5MG + brinsolamiid 10MG 1ML	timolool 5 MG + brinsolamiid 10 MG 1 ML
+spaced	8.0/saatekiri.xsl	naatriumenoksapariin 8000RÜ 0.8ML	naatriumenoksapariin 8000 RÜ 0.8 ML
+spaced	8.0/saatekiri.xsl	amiodaroon 200MG	amiodaroon 200 MG
+spaced	8.0/saatekiri.xsl	14Ch/Fr	14 Ch/Fr
+spaced	8.0/saatekiri.xsl	20G	20 G
+spaced	8.1/saatekiri.xsl	timolool 5MG + brinsolamiid 10MG 1ML	timolool 5 MG + brinsolamiid 10 MG 1 ML
+spaced	8.1/saatekiri.xsl	naatriumenoksapariin 8000RÜ 0.8ML	naatriumenoksapariin 8000 RÜ 0.8 ML
+spaced	8.1/saatekiri.xsl	amiodaroon 200MG	amiodaroon 200 MG
+spaced	8.2/saatekiri.xsl	timolool 5MG + brinsolamiid 10MG 1ML	timolool 5 MG + brinsolamiid 10 MG 1 ML
+spaced	8.2/saatekiri.xsl	naatriumenoksapariin 8000RÜ 0.8ML	naatriumenoksapariin 8000 RÜ 0.8 ML
+spaced	8.2/saatekiri.xsl	amiodaroon 200MG	amiodaroon 200 MG
+spaced	8.2/saatekiri.xsl	14Ch/Fr	14 Ch/Fr
+spaced	8.2/saatekiri.xsl	20G	20 G

@@ -144,3 +144,8 @@ This is deliberately conservative; it may remove presentation or semantics and m
         - neither of two bounds is inclusive and the result is not between them: the page has no case for such a reference and marks nothing. A bound without `inclusive` is not inclusive, as everywhere on these pages.
     - A coded result or another text beside bounds is shown without a mark, as published.
     - The lab tables drawn by script (`strict/labs.xsl`) refuse a result or a bound that the script reads only in part, `3,5` as 3 and `1 000` as 1 (PROVENANCE-AND-FIDELITY.md, refusals).
+25. **A space between a number and its unit** (proposed 2026-12-22 for the product owner's approval).
+    - Some published templates write a unit directly after its number. The pulse of the published sample of `ambulatoorne.xsl` 5.1 and 5.2 is 65 with the unit `1/min`, and its page reads `651/min`. The publisher put a space there from 6.0 on.
+    - A `SPACE` site is the loop, or the `value-of` of the unit, where a stylesheet does so. Strict writes one space before a unit that is not empty. Nothing else changes.
+    - The places: blood pressure and pulse in `ambulatoorne.xsl` 5.1 and 5.2; the strength of a medicine and the size of an invasive device in `oendusepikriis.xsl` 8.0 to 9.0 and `saatekiri.xsl` 8.0 to 9.0, where `5MG 1ML` now reads `5 MG 1 ML`.
+    - The tests give every unit of every document a digit of its own at the front and look for one that stands directly after another digit. The health certificate has the same fault, and its repair comes with its own change.

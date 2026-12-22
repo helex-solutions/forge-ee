@@ -142,7 +142,9 @@ final class StrictInstrumenter {
             if (site == null || !record.tag().equals(site.getLocalName())) {
                 throw new IllegalStateException("catalogue record " + record.id() + " names no such site");
             }
-            if (record.action().addsToThePage() && !inPathology(site))
+            if (record.action().addsToThePage()
+                    && record.action() != StrictCatalogue.Action.SPACE
+                    && !inPathology(site))
                 throw new IllegalStateException("catalogue record " + record.id() + " is not in the pathology table");
             String value = "{$" + NONCE_PARAM + "}:" + record.id();
             if (record.action() == StrictCatalogue.Action.ALWAYS) {
@@ -156,6 +158,8 @@ final class StrictInstrumenter {
                 named.put(record, site);
             } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
                 addAdequacy(site, record);
+            } else if (record.action() == StrictCatalogue.Action.SPACE) {
+                space(site, record);
             } else if (record.action() == StrictCatalogue.Action.COMPARED) {
                 compared(site, record);
             } else if (!record.action().guarded().isEmpty()) {
@@ -218,6 +222,30 @@ final class StrictInstrumenter {
             throw new IllegalStateException(
                     "catalogue record " + record.id() + " names a template that writes nothing");
         refuseWhen(first, test, "values would run together or be mixed");
+    }
+
+    /** A space before each unit in this instruction that directly follows its number (rule 25). */
+    private static void space(Element site, StrictCatalogue.Record record) {
+        var written = new java.util.LinkedHashMap<Element, String>();
+        collectValues(site, written);
+        int spaced = 0;
+        for (var unit : written.entrySet()) {
+            String select = unit.getValue();
+            if (!select.endsWith("/@unit") || !"value-of".equals(unit.getKey().getLocalName())) continue;
+            Element number = before(unit.getKey(), "value-of");
+            if (number == null
+                    || !number.getAttribute("select").trim().equals(select.replaceFirst("/@unit$", "/@value")))
+                continue;
+            Element space = site.getOwnerDocument().createElementNS(XSL, "xsl:text");
+            space.setTextContent(" ");
+            Element there = condition(unit.getKey(), "normalize-space((" + select + ")[1]) != ''");
+            there.appendChild(space);
+            unit.getKey().getParentNode().insertBefore(there, unit.getKey());
+            spaced++;
+        }
+        if (spaced == 0)
+            throw new IllegalStateException(
+                    "catalogue record " + record.id() + " names no unit that directly follows its number");
     }
 
     /**

@@ -1,6 +1,6 @@
 # 9.0/saatekiri.xsl strict classification, approved by the owner 2026-12-16: every DROP removes content the published
 # screen view shows or hides, every KEEP shows content the screen view hides until clicked or printed.
-entry	9.0/saatekiri.xsl	pilot	second pilot entry: real referral samples without lab sections; classification approved by the owner 2026-12-16; since then, for the owner's approval: for a referral to an analysis, an examination or a procedure the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	9.0/saatekiri.xsl	pilot	second pilot entry: real referral samples without lab sections; classification approved by the owner 2026-12-16; since then, for the owner's approval: for a referral to an analysis, an examination or a procedure the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -191,3 +191,9 @@ site	9.0/saatekiri.xsl	4108	for-each	APART	several texts follow each other with 
 site	9.0/saatekiri.xsl	4181	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
 site	9.0/saatekiri.xsl	4203	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
 site	9.0/saatekiri.xsl	4288	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	9.0/saatekiri.xsl	1134	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/saatekiri.xsl	1256	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/saatekiri.xsl	1375	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/saatekiri.xsl	1494	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/saatekiri.xsl	4163	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/saatekiri.xsl	4290	value-of	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)

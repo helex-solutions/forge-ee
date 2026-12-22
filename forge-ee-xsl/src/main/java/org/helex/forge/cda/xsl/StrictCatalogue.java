@@ -50,7 +50,7 @@ import java.util.regex.Pattern;
 final class StrictCatalogue {
     static final String RESOURCE = CdaStylesheets.XSL_ROOT + "strict/catalogue.tsv";
 
-    /** The instructions only a record that only refuses may name; none is an element of HTML the pages write. */
+    /** The instructions only a record that guards or spaces may name; none is an element of HTML the pages write. */
     private static final Set<String> INSTRUCTIONS = Set.of("for-each", "value-of", "variable");
 
     /** What reconstruction does with an element a record marks as trusted stylesheet output. */
@@ -100,22 +100,28 @@ final class StrictCatalogue {
          * The {@code xsl:variable} with the reference that an older lab table compares a result with: refused when the
          * page would leave a result unmarked because it cannot compare the two (rule 24).
          */
-        COMPARED;
+        COMPARED,
+        /**
+         * An {@code xsl:for-each}, or the {@code xsl:value-of} of a unit, where the unit follows its number with nothing
+         * between them: a space stands there, or 65 and 1/min would read 651/min (rule 25).
+         */
+        SPACE;
 
-        /** The instructions a record that only refuses may name; none for any other record. */
+        /** The instructions a record that marks no element may name; none for any other record. */
         Set<String> guarded() {
             return switch (this) {
                 case SINGLE -> Set.of("for-each", "value-of", "param");
                 case APART -> Set.of("for-each");
                 case REFERENCE -> Set.of("variable", "param");
                 case COMPARED -> Set.of("variable");
+                case SPACE -> Set.of("for-each", "value-of");
                 default -> Set.of();
             };
         }
 
         /** Whether the record names a place in the stylesheet and marks no element of the page. */
         boolean addsToThePage() {
-            return this == ALWAYS || this == NAME || this == ADEQUACY;
+            return this == ALWAYS || this == NAME || this == ADEQUACY || this == SPACE;
         }
     }
 

@@ -1,6 +1,6 @@
 # 8.2/saatekiri.xsl strict classification, carried over from 9.0/saatekiri.xsl: every site stands on the same line of text, between the
 # same neighbouring lines. Proposed 2026-12-20 for the owner's approval with the pull request that adds it.
-entry	8.2/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; for a document whose version ends in 0, 1 or 2 the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	8.2/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; for a document whose version ends in 0, 1 or 2 the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -182,3 +182,9 @@ site	8.2/saatekiri.xsl	4063	for-each	APART	several texts follow each other with 
 site	8.2/saatekiri.xsl	4136	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
 site	8.2/saatekiri.xsl	4158	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
 site	8.2/saatekiri.xsl	4243	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	8.2/saatekiri.xsl	1096	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	8.2/saatekiri.xsl	1218	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	8.2/saatekiri.xsl	1337	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	8.2/saatekiri.xsl	1456	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	8.2/saatekiri.xsl	4118	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	8.2/saatekiri.xsl	4245	value-of	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)

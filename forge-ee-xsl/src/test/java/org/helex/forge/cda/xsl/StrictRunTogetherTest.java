@@ -248,8 +248,8 @@ class StrictRunTogetherTest {
     void aNumberNeverGetsTheUnitOfAnother() throws Exception {
         for (String entry : List.of("5.1/ambulatoorne.xsl", "7.0/saatekiri.xsl", "8.2/oendusepikriis.xsl")) {
             String pressure = "section observation > value[unit=mmHg]";
-            String read = entry.startsWith("5.") ? "777mmHg" : "777 mmHg";
-            refused(entry, pressure, read, value -> {
+            String read = "777 mmHg";
+            refused(entry, pressure, entry.startsWith("5.") ? "777mmHg" : read, value -> {
                 twin(value);
                 value.attr("value", "777").removeAttr("unit");
             });
@@ -326,6 +326,93 @@ class StrictRunTogetherTest {
                         entry + " " + version + ": a second " + again + " is left out");
             }
         }
+    }
+
+    /** The unit of the published sample: pulse 65 and 1/min read 651/min on the published page (rule 25). */
+    @Test
+    void aPulseReadsAsItsNumberAndItsUnit() throws Exception {
+        for (String entry : List.of("5.1/ambulatoorne.xsl", "5.2/ambulatoorne.xsl")) {
+            byte[] cda = changed(entry, "section observation > value[unit=1/min]", value -> {});
+            String published = Jsoup.parse(CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP)
+                            .html())
+                    .text();
+            assertTrue(published.contains("löögisagedus: 651/min"), entry);
+            String strict = Jsoup.parse(CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS)
+                            .html())
+                    .text();
+            assertTrue(strict.contains("löögisagedus: 65 1/min"), entry);
+            // Without a unit there is no space to put.
+            shown(entry, "section observation > value[unit=1/min]", "löögisagedus: 65", v -> v.removeAttr("unit"));
+        }
+    }
+
+    /** Every unit of every document begins with digits of its own here: none may stand directly after a digit. */
+    @Test
+    void noUnitThatBeginsWithADigitRunsIntoItsNumber() throws Exception {
+        var found = new java.util.TreeSet<String>();
+        int units = 0;
+        for (var page : pages().pages) {
+            Document doc = Jsoup.parse(new String(page.cda(), StandardCharsets.UTF_8), "", Parser.xmlParser());
+            doc.outputSettings().prettyPrint(false);
+            for (Element e : doc.select("[unit]"))
+                if (!e.attr("unit").equals("1") && !e.attr("unit").isBlank()) {
+                    e.attr("unit", "4321" + e.attr("unit"));
+                    units++;
+                }
+            String text = Jsoup.parse(CdaStylesheets.renderStrict(
+                                    doc.outerHtml().getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS)
+                            .html())
+                    .text();
+            var run = java.util.regex.Pattern.compile(".{0,30}[0-9]4321\\S*").matcher(text);
+            while (run.find()) found.add(page.entry() + ": " + run.group());
+        }
+        assertTrue(units > 1000, "units: " + units);
+        // The health certificate has a repair of its own.
+        found.removeIf(place -> place.matches("[67]\\.[01]/tsk\\.xsl: .*"));
+        assertEquals(java.util.Set.of(), found);
+    }
+
+    /** The same in the stylesheets, where no document reaches the place. */
+    @Test
+    void everyUnitWrittenDirectlyAfterItsNumberHasASpace() throws Exception {
+        String xsl = "http://www.w3.org/1999/XSL/Transform";
+        int spaced = 0;
+        var without = new java.util.TreeSet<String>();
+        for (var entry : StrictCatalogue.pinned().entries().values()) {
+            if (entry.name().endsWith("/tsk.xsl")) continue; // It has a repair of its own.
+            for (String file : entry.resources().keySet()) {
+                if (!file.endsWith(".xsl") || file.startsWith("strict/")) continue;
+                byte[] bytes = CdaStylesheets.class
+                        .getResourceAsStream(CdaStylesheets.XSL_ROOT + file)
+                        .readAllBytes();
+                var values = StrictInstrumenter.instrument(bytes, entry.recordsFor(file), true, false)
+                        .getElementsByTagNameNS(xsl, "value-of");
+                for (int i = 0; i < values.getLength(); i++) {
+                    var unit = (org.w3c.dom.Element) values.item(i);
+                    String select = unit.getAttribute("select").trim();
+                    if (!select.endsWith("/@unit")) continue;
+                    boolean space = false;
+                    var before = unit.getPreviousSibling();
+                    // The checks and the space that strict puts there stand between the two.
+                    while (before != null
+                            && (before.getNodeType() == org.w3c.dom.Node.COMMENT_NODE
+                                    || before instanceof org.w3c.dom.Text text
+                                            && text.getData().isBlank()
+                                    || "if".equals(before.getLocalName()))) {
+                        if (" ".equals(before.getTextContent())
+                                && before.getFirstChild() instanceof org.w3c.dom.Element) space = true;
+                        before = before.getPreviousSibling();
+                    }
+                    if (!(before instanceof org.w3c.dom.Element number)
+                            || !number.getAttribute("select").trim().equals(select.replaceFirst("/@unit$", "/@value")))
+                        continue;
+                    if (space) spaced++;
+                    else without.add(entry.name() + " " + file + " " + select);
+                }
+            }
+        }
+        assertEquals(java.util.Set.of(), without);
+        assertEquals(92, spaced);
     }
 
     private static boolean has(String entry, String selector) throws Exception {
