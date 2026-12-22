@@ -330,6 +330,7 @@ class StrictCertificatesTest {
         for (String sample : DEATH_NOTICES) documents.add(deathNotice(version, sample));
         documents.add(unknownIdentifier(version));
         documents.add(institutionContacts(version));
+        documents.add(placeAndInfant(version));
         for (byte[] cda : documents) {
             StrictEvidence.compare(name, cda);
             Document doc = strict(cda);
@@ -343,6 +344,33 @@ class StrictCertificatesTest {
         for (String contact : List.of("+3725000001", "asutus@example.org", "+3725000002")) {
             assertTrue(contacts.contains(contact), contact);
         }
+
+        String both = strict(placeAndInfant(version)).body().text();
+        int at = -1;
+        for (String part : List.of(
+                "Surmakoht:",
+                "Asutus: Sihtasutus Põhja-Eesti Regionaalhaigla (90006399)",
+                "Allüksus I järelravi osakond",
+                "Suremispaiga täpsustus: täpsustus",
+                "Mass surma põhjuse tuvastamisel",
+                "3450 g jah ajaline 2 39 nädalat")) {
+            int next = both.indexOf(part, at + 1);
+            assertTrue(next > at, part + " after the part before it: " + both);
+            at = next;
+        }
+    }
+
+    /** The perinatal notice with the place of death of the death notice; no published sample has both. */
+    private static byte[] placeAndInfant(String version) throws Exception {
+        String notice = new String(deathNotice(version, "CDA_Surmateatis"), StandardCharsets.UTF_8);
+        int code = notice.indexOf("<code code=\"313384009\"");
+        int start = notice.lastIndexOf("<entry", code);
+        int end = notice.indexOf("</entry>", notice.indexOf("typeCode=\"LOC\"", code)) + "</entry>".length();
+        String place = notice.substring(start, end);
+        assertTrue(code > 0 && place.contains("additionalLocator"), "the place of death");
+        String cda = new String(deathNotice(version, "CDA_Perinataalsurma_pohjuse_teatis"), StandardCharsets.UTF_8);
+        int entry = cda.indexOf("<entry", cda.indexOf("<structuredBody"));
+        return (cda.substring(0, entry) + place + cda.substring(entry)).getBytes(StandardCharsets.UTF_8);
     }
 
     /** The published page sets these values apart by column widths, which strict leaves out: each keeps its own cell. */
