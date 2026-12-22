@@ -360,7 +360,7 @@ class StrictVisitsAndAnswersTest {
     private static boolean hasLabResults(StrictPages.Page page, org.jsoup.nodes.Document document, boolean results)
             throws Exception {
         if (prepareLabResults(document, results)) {
-            // The health certificate joins two results of one parameter, so there the deeper one stands alone.
+            // The health certificate has one date for the results of a parameter, so there the deeper one stands alone.
             if (page.entry().endsWith("/tsk.xsl"))
                 document.select("section:has(> code[code=ANA]) observation:has(observation) > value")
                         .remove();

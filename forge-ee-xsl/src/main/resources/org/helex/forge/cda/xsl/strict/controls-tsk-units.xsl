@@ -1,198 +1,218 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  The laboratory table of the description of the state of health (tsk.xsl) of 6.1 and 7.0, with the unit of each result
-  beside it. The template LaboratoorsedUuringud is that of 7.0/tsk.xsl:2433 to 2594, which 6.1 has too, word for word but
-  for the two cells of the unit, which call LaboriÜhik here.
+  The laboratory table of the description of the state of health (tsk.xsl) of 6.1 and 7.0, with a row for each result.
+  It replaces the template LaboratoorsedUuringud (7.0/tsk.xsl:2433 to 2594, the same in 6.1) and has its headings, columns
+  and cells. The published templates Kuupäev, Referents and LaboriVäärtus still write the dates, references and results.
 
-  The published page writes the first unit it finds anywhere in the analysis into the first row, once among the results
-  one level deeper and once among the others. So a first result 5 without a unit, before 72 mmol/L, reads 5 mmol/L, and
-  5 g/L before a deeper 72 mmol/L reads "mmol/Lg/L". Product owner, 2026-12-22: a result without a unit has an empty cell,
-  and none takes over the unit of another.
+  The published page writes the first unit it finds anywhere in the analysis into its first row, so a first result 5
+  without a unit, before 72 mmol/L, reads 5 mmol/L. It writes several results of one parameter without a space, so 5 and
+  72 read 572. Product owner, 2026-12-22: a result without a unit has an empty cell and none takes over the unit of
+  another; several results of one parameter always have a row each, also when all else is the same.
 
-  Several results of one parameter are written without a space between them: 5 and 72 read 572. Such a document is
-  refused.
+  What cannot be given a right row refuses the document: see the calls of ft:refuse.
 -->
-<xsl:stylesheet version="1.0"
+<xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:urn="urn:hl7-org:v3"
     xmlns:ext="urn:hl7-EE-DL-Ext:v1"
+    xmlns:ft="urn:forge-strict:tsk-units"
     exclude-result-prefixes="#all">
 
-	<xsl:template name="LaboratoorsedUuringud">
-		<xsl:for-each select="urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code = 'ANA']">
-			<div id="LaboratoorsedUuringud-block" class="data-block print-toggle">
-				<a id="part-LaboratoorsedUuringud" class="bookmarklink"/>
-				<hr/>
-				<h2>Laboratoorsed uuringud</h2>
-				<br/>
-				<table class="white-table">
-					<tr>
-						<th>Kuupäev</th>
-						<th colspan="2">Nimetus ja parameeter</th>
-						<th>Referentsväärtus või otsustuspiir</th>
-						<th>Tulemus</th>
-						<th>Ühik</th>
-						<th>Viide (link tervikdokumendile)</th>
-					</tr>
-					<xsl:for-each select="urn:entry/urn:procedure">
-						<tr>
-							<td rowspan="{count(urn:entryRelationship)}">
-								<xsl:choose>
-									<xsl:when test="ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value">
-										<xsl:call-template name="Kuupäev">
-											<xsl:with-param name="kuupäev" select="ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value"/>
-										</xsl:call-template>
-									</xsl:when>
-									<xsl:when test="urn:effectiveTime/@value">
-										<xsl:call-template name="Kuupäev">
-											<xsl:with-param name="kuupäev" select="urn:effectiveTime/@value"/>
-										</xsl:call-template>
-									</xsl:when>
-									<xsl:when test="urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/@value">
-										<xsl:call-template name="Kuupäev">
-											<xsl:with-param name="kuupäev" select="urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/@value"/>
-										</xsl:call-template>
-									</xsl:when>
-									<xsl:when test="urn:entryRelationship/urn:observation/urn:effectiveTime/@value">
-										<xsl:call-template name="Kuupäev">
-											<xsl:with-param name="kuupäev" select="urn:entryRelationship/urn:observation/urn:effectiveTime/@value"/>
-										</xsl:call-template>
-									</xsl:when>
-									<xsl:otherwise>
-										<xsl:text> </xsl:text>
-									</xsl:otherwise>
-								</xsl:choose>
-							</td>
-							<!-- Nimetus -->
-							<td rowspan="{count(urn:entryRelationship)}">
-								<xsl:for-each select="urn:code">
-									<span class="show-text-in-print">
-										<xsl:value-of select="@code"/>
-										- </span>
-									<xsl:value-of select="@displayName"/>
-								</xsl:for-each>
-							</td>
-							<!-- Parameeter -->
-							<td>
-								<xsl:for-each select="urn:entryRelationship[1]/urn:observation/urn:code[not(@code = 'ANA')]">
-									<span class="show-text-in-print">
-										<xsl:value-of select="@code"/>
-										- </span>
-									<xsl:value-of select="@displayName"/>
-								</xsl:for-each>
-							</td>
-							<!-- Referentsväärtus või otsustuspiir -->
-							<td>
-								<xsl:for-each select="urn:entryRelationship[1]/urn:observation/urn:referenceRange/urn:observationRange/urn:text">
-									<xsl:call-template name="Referents">
-										<xsl:with-param name="ref" select="."/>
-									</xsl:call-template>
-								</xsl:for-each>
-								<xsl:for-each select="urn:entryRelationship[1]/urn:observation/urn:referenceRange/urn:observationRange/urn:value">
-									<xsl:call-template name="Referents">
-										<xsl:with-param name="ref" select="."/>
-									</xsl:call-template>
-								</xsl:for-each>
-							</td>
-							<!-- Tulemus -->
-							<td>
-								<xsl:for-each select="urn:entryRelationship[1]/urn:observation/urn:entryRelationship/urn:observation/urn:value">
-									<xsl:call-template name="LaboriVäärtus">
-										<xsl:with-param name="andmed" select="."/>
-										<xsl:with-param name="kuva" select="'true'"/>
-									</xsl:call-template>
-								</xsl:for-each>
-								<xsl:for-each select="urn:entryRelationship[1]/urn:observation/urn:value">
-									<xsl:call-template name="LaboriVäärtus">
-										<xsl:with-param name="andmed" select="."/>
-										<xsl:with-param name="kuva" select="'true'"/>
-									</xsl:call-template>
-								</xsl:for-each>
-							</td>
-							<!-- Ühik -->
-							<td>
-								<xsl:for-each select="urn:entryRelationship[1]/urn:observation">
-									<xsl:call-template name="LaboriÜhik"/>
-								</xsl:for-each>
-							</td>
-							<!-- Viide (link tervikdokumendile) -->
-							<td rowspan="{count(urn:entryRelationship)}">
-								<a>
-									<xsl:value-of select="urn:reference/urn:externalDocument/urn:code/@displayName"/>
-									<xsl:text> nr </xsl:text>
-									<xsl:value-of select="urn:reference/urn:externalDocument/urn:id/@extension"/>
-								</a>
-							</td>
-						</tr>
-						<xsl:for-each select="urn:entryRelationship">
-							<xsl:if test="position() > 1">
-								<tr>
-									<td>
-										<xsl:for-each select="urn:observation/urn:code[not(@code = 'ANA')]">
-											<span class="show-text-in-print">
-												<xsl:value-of select="@code"/> - </span>
-											<xsl:value-of select="@displayName"/>
-										</xsl:for-each>
-									</td>
-									<td>
-										<xsl:for-each select="urn:observation/urn:referenceRange/urn:observationRange/urn:text">
-											<xsl:call-template name="Referents">
-												<xsl:with-param name="ref" select="."/>
-											</xsl:call-template>
-										</xsl:for-each>
-										<xsl:for-each select="urn:observation/urn:referenceRange/urn:observationRange/urn:value">
-											<xsl:call-template name="Referents">
-												<xsl:with-param name="ref" select="."/>
-											</xsl:call-template>
-										</xsl:for-each>
-									</td>
-									<td>
-										<xsl:for-each select="urn:observation/urn:entryRelationship/urn:observation/urn:value">
-											<xsl:call-template name="LaboriVäärtus">
-												<xsl:with-param name="andmed" select="."/>
-												<xsl:with-param name="kuva" select="'true'"/>
-											</xsl:call-template>
-										</xsl:for-each>
-										<xsl:for-each select="urn:observation/urn:value">
-											<xsl:call-template name="LaboriVäärtus">
-												<xsl:with-param name="andmed" select="."/>
-												<xsl:with-param name="kuva" select="'true'"/>
-											</xsl:call-template>
-										</xsl:for-each>
-									</td>
-									<!-- Ühik -->
-									<td>
-										<xsl:for-each select="urn:observation">
-											<xsl:call-template name="LaboriÜhik"/>
-										</xsl:for-each>
-									</td>
-								</tr>
-							</xsl:if>
-						</xsl:for-each>
-					</xsl:for-each>
-				</table>
-			</div>
-		</xsl:for-each>
-	</xsl:template>
+  <xsl:function name="ft:refuse">
+    <xsl:param name="reason" as="xs:string"/>
+    <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), $reason)"/>
+  </xsl:function>
+
+  <!-- Whether a value says something: a number, a name, a code or a text. One that holds a unit alone does not. -->
+  <xsl:function name="ft:says" as="xs:boolean">
+    <xsl:param name="value" as="element()"/>
+    <xsl:sequence select="normalize-space($value) != ''
+        or exists($value/descendant-or-self::*/(@value | @code | @displayName)[normalize-space(.) != ''])"/>
+  </xsl:function>
+
+  <!-- The results of a parameter: its own, then those one level deeper, in the order of the document. -->
+  <xsl:function name="ft:results" as="element()*">
+    <xsl:param name="parameter" as="element()?"/>
+    <xsl:sequence select="$parameter/urn:value[ft:says(.)],
+        $parameter/urn:entryRelationship/urn:observation/urn:value[ft:says(.)]"/>
+  </xsl:function>
 
   <!--
-    The unit of the result of this parameter: its own, or the one these documents give in a second value that holds
-    nothing else, beside a result written as text. A value says something when it has a number, a name, a code or a text.
+    The unit of a result: its own, or that of a value beside it which holds nothing else, as these documents give the
+    unit of a result written as text. Such a unit beside several results belongs to none that can be told.
   -->
-  <xsl:template name="LaboriÜhik">
-    <xsl:variable name="values" select="urn:entryRelationship/urn:observation/urn:value | urn:value"/>
-    <xsl:variable name="results" select="$values[normalize-space(.) != '' or descendant-or-self::*[normalize-space(@value) != '' or normalize-space(@code) != '' or normalize-space(@displayName) != '']]"/>
+  <xsl:function name="ft:unit" as="xs:string">
+    <xsl:param name="result" as="element()"/>
+    <xsl:variable name="apart" select="distinct-values($result/../urn:value[not(ft:says(.))]/@unit[. != ''])"/>
+    <xsl:variable name="own" select="string($result/@unit)"/>
+    <xsl:sequence select="if (empty($apart)) then $own
+        else if (count($result/../urn:value[ft:says(.)]) gt 1 or count($apart) gt 1 or not($own = ('', $apart)))
+          then ft:refuse('a unit that may belong to several results')
+        else string($apart)"/>
+  </xsl:function>
+
+  <xsl:function name="ft:ranges" as="element()*">
+    <xsl:param name="observation" as="element()?"/>
+    <xsl:sequence select="$observation/urn:referenceRange[urn:observationRange/(urn:text | urn:value)[ft:says(.)]]"/>
+  </xsl:function>
+
+  <!-- The references of a result: its own or, where it has none, those of its parameter. -->
+  <xsl:function name="ft:references" as="element()*">
+    <xsl:param name="result" as="element()"/>
+    <xsl:param name="parameter" as="element()"/>
+    <xsl:sequence select="if (exists(ft:ranges($result/..))) then ft:ranges($result/..) else ft:ranges($parameter)"/>
+  </xsl:function>
+
+  <!-- A parameter whose results, references, names or times would be lost, or stand beside the wrong one. -->
+  <xsl:template name="ft:check">
+    <xsl:param name="parameter" as="element()"/>
+    <xsl:variable name="results" select="ft:results($parameter)"/>
+    <xsl:variable name="deeper" select="$parameter/urn:entryRelationship/urn:observation"/>
+    <xsl:variable name="shown" select="$results ! ft:references(., $parameter)"/>
+    <xsl:variable name="names" select="$parameter/urn:code/@code, 'ANA'"/>
     <xsl:choose>
-      <xsl:when test="count($results) &gt; 1">
-        <xsl:value-of select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'several results of one parameter, which the page joins')"/>
+      <xsl:when test="count($parameter/urn:code) gt 1">
+        <xsl:sequence select="ft:refuse('a parameter with several names')"/>
       </xsl:when>
-      <xsl:when test="$results">
-        <xsl:value-of select="($results/@unit | $results/../urn:value[not($results/@unit[. != ''])]/@unit)[. != '']"/>
+      <xsl:when test="$deeper[ft:says(.)]/urn:code/@code[not(. = $names)]">
+        <xsl:sequence select="ft:refuse('a result with a name of its own, which the table has no place for')"/>
       </xsl:when>
-      <xsl:otherwise>
-        <xsl:value-of select="$values/@unit"/>
-      </xsl:otherwise>
+      <xsl:when test="exists($results) and exists((ft:ranges($parameter), $deeper/ft:ranges(.)) except $shown)">
+        <xsl:sequence select="ft:refuse('a reference that no result has')"/>
+      </xsl:when>
+      <xsl:when test="empty($results) and exists($deeper/ft:ranges(.))">
+        <xsl:sequence select="ft:refuse('a reference without a result')"/>
+      </xsl:when>
+      <xsl:when test="exists($results) and exists(($parameter, $deeper)[not(urn:value[ft:says(.)])]/urn:value/@unit[. != ''])">
+        <xsl:sequence select="ft:refuse('a unit apart from its result')"/>
+      </xsl:when>
+      <!-- The date is that of the sample or of the analysis; only without both is it that of a result. -->
+      <xsl:when test="empty($parameter/ancestor::urn:procedure[1]/(ext:specimen/ext:productOf/ext:process/ext:effectiveTime, urn:effectiveTime)/@value)
+          and count(distinct-values($results/../urn:effectiveTime/@value[. != ''])) gt 1">
+        <xsl:sequence select="ft:refuse('results of different times, for which the table has one date')"/>
+      </xsl:when>
     </xsl:choose>
+  </xsl:template>
+
+  <xsl:template name="LaboratoorsedUuringud">
+    <xsl:for-each select="urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code = 'ANA']">
+      <div id="LaboratoorsedUuringud-block" class="data-block print-toggle">
+        <a id="part-LaboratoorsedUuringud" class="bookmarklink"/>
+        <hr/>
+        <h2>Laboratoorsed uuringud</h2>
+        <br/>
+        <table class="white-table">
+          <tr>
+            <th>Kuupäev</th>
+            <th colspan="2">Nimetus ja parameeter</th>
+            <th>Referentsväärtus või otsustuspiir</th>
+            <th>Tulemus</th>
+            <th>Ühik</th>
+            <th>Viide (link tervikdokumendile)</th>
+          </tr>
+          <xsl:for-each select="urn:entry/urn:procedure">
+            <xsl:variable name="analysis" select="."/>
+            <xsl:for-each select="urn:entryRelationship/urn:observation">
+              <xsl:call-template name="ft:check"><xsl:with-param name="parameter" select="."/></xsl:call-template>
+            </xsl:for-each>
+            <!-- What stands in a row: a result, a parameter without one, or an analysis without a parameter. -->
+            <xsl:variable name="rows" select="for $e in urn:entryRelationship
+                return if (exists(ft:results($e/urn:observation))) then ft:results($e/urn:observation) else $e"/>
+            <xsl:if test="exists(.//urn:value[not(ancestor::urn:observationRange)][ft:says(.)] except $rows)">
+              <xsl:sequence select="ft:refuse('a result the table does not reach')"/>
+            </xsl:if>
+            <xsl:for-each select="if (exists($rows)) then $rows else $analysis">
+              <xsl:variable name="result" select="self::urn:value"/>
+              <xsl:variable name="parameter" select="$analysis/urn:entryRelationship[. intersect current()/ancestor-or-self::*]/urn:observation"/>
+              <tr>
+                <xsl:if test="position() = 1">
+                  <td rowspan="{count($rows)}">
+                <xsl:choose>
+                  <xsl:when test="$analysis/ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value">
+                    <xsl:call-template name="Kuupäev">
+                      <xsl:with-param name="kuupäev" select="($analysis/ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value)[1]"/>
+                    </xsl:call-template>
+                  </xsl:when>
+                  <xsl:when test="$analysis/urn:effectiveTime/@value">
+                    <xsl:call-template name="Kuupäev">
+                      <xsl:with-param name="kuupäev" select="($analysis/urn:effectiveTime/@value)[1]"/>
+                    </xsl:call-template>
+                  </xsl:when>
+                  <xsl:when test="$analysis/urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/@value">
+                    <xsl:call-template name="Kuupäev">
+                      <xsl:with-param name="kuupäev" select="($analysis/urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/@value)[1]"/>
+                    </xsl:call-template>
+                  </xsl:when>
+                  <xsl:when test="$analysis/urn:entryRelationship/urn:observation/urn:effectiveTime/@value">
+                    <xsl:call-template name="Kuupäev">
+                      <xsl:with-param name="kuupäev" select="($analysis/urn:entryRelationship/urn:observation/urn:effectiveTime/@value)[1]"/>
+                    </xsl:call-template>
+                  </xsl:when>
+                  <xsl:otherwise>
+                    <xsl:text> </xsl:text>
+                  </xsl:otherwise>
+                </xsl:choose>
+                  </td>
+                  <!-- Nimetus -->
+                  <td rowspan="{count($rows)}">
+                    <xsl:for-each select="$analysis/urn:code">
+                      <span class="show-text-in-print"><xsl:value-of select="@code"/> - </span>
+                      <xsl:value-of select="@displayName"/>
+                    </xsl:for-each>
+                  </td>
+                </xsl:if>
+                <!-- Parameeter -->
+                <td>
+                  <xsl:for-each select="$parameter/urn:code[not(@code = 'ANA')]">
+                    <span class="show-text-in-print"><xsl:value-of select="@code"/> - </span>
+                    <xsl:value-of select="@displayName"/>
+                  </xsl:for-each>
+                </td>
+                <!-- Referentsväärtus või otsustuspiir -->
+                <td>
+                  <xsl:for-each select="if ($result) then ft:references($result, $parameter) else ft:ranges($parameter)">
+                    <xsl:if test="position() gt 1"><br/></xsl:if>
+                    <xsl:for-each select="urn:observationRange/urn:text, urn:observationRange/urn:value">
+                      <xsl:call-template name="Referents">
+                        <xsl:with-param name="ref" select="."/>
+                      </xsl:call-template>
+                    </xsl:for-each>
+                  </xsl:for-each>
+                </td>
+                <!-- Tulemus -->
+                <td>
+                  <xsl:if test="$result">
+                    <xsl:call-template name="LaboriVäärtus">
+                      <xsl:with-param name="andmed" select="$result"/>
+                      <xsl:with-param name="kuva" select="'true'"/>
+                    </xsl:call-template>
+                  </xsl:if>
+                </td>
+                <!-- Ühik -->
+                <td>
+                  <xsl:value-of select="if ($result) then ft:unit($result)
+                      else distinct-values(($parameter/urn:value, $parameter/urn:entryRelationship/urn:observation/urn:value)/@unit[. != ''])" separator=" "/>
+                </td>
+                <!-- Viide (link tervikdokumendile) -->
+                <xsl:if test="position() = 1">
+                  <td rowspan="{count($rows)}">
+                    <xsl:for-each select="if ($analysis/urn:reference) then $analysis/urn:reference else $analysis">
+                      <xsl:if test="position() gt 1"><br/></xsl:if>
+                      <a>
+                        <xsl:value-of select="self::urn:reference/urn:externalDocument/urn:code/@displayName"/>
+                        <xsl:text> nr </xsl:text>
+                        <xsl:value-of select="self::urn:reference/urn:externalDocument/urn:id/@extension"/>
+                      </a>
+                    </xsl:for-each>
+                  </td>
+                </xsl:if>
+              </tr>
+            </xsl:for-each>
+          </xsl:for-each>
+        </table>
+      </div>
+    </xsl:for-each>
   </xsl:template>
 
 </xsl:stylesheet>

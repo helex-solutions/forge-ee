@@ -1,7 +1,7 @@
 # 6.1/tsk.xsl strict classification: read site by site against the page CSS and script. Proposed 2026-12-22 for the owner's approval
 # with the pull request that adds it. The stylesheet writes its laboratory table row by row and its script finds no table to
-# work on, so it needs no lab module. strict/controls-tsk-units.xsl draws that table with the unit of each result beside it
-# (HTML policy rule 20).
+# work on, so it needs no lab module. strict/controls-tsk-units.xsl draws that table with a row and the unit of each result
+# (HTML policy rule 23).
 # Line 3518 writes text into the cell of an abnormal psychiatric finding before the attribute that marks it, an XSLT error
 # that 7.0 repaired. A document with such a finding is refused (RENDER_FAILED), the published 6.1 samples 1 and 3 among
 # them. The comparison with the published page rests on sample 1 with the two abnormal marks of those findings removed.
@@ -9,7 +9,7 @@
 # browser runs its lines or digits together. A laboratory panel with more than 100 parameters gives its cell a row count
 # strict does not take. One without a parameter, and so without a result, has a row of its own (HTML policy rule 16).
 # The laboratory table marks no abnormal result, as the published page; a note before it says so (HTML policy rule 14).
-entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; compared on the published sample with two abnormal marks removed, a document with an abnormal psychiatric finding is refused; its lab table marks no abnormal result, which a note before the table says; a lab result without a unit has an empty cell, where the page writes the first unit of the analysis into its first row; a document with several results for one parameter, which the page joins into one number, is refused; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; compared on the published sample with two abnormal marks removed, a document with an abnormal psychiatric finding is refused; its lab table marks no abnormal result, which a note before the table says; a lab result without a unit has an empty cell, where the page writes the first unit of the analysis into its first row; several results of one parameter have a row each, where the page joins them into one number; PROPOSED 2026-12-22 for the clinical owner's approval
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -20,7 +20,7 @@ hide	class	openable
 hide	class	show-cell-only-in-print
 preline	class	text-content
 flag	class	red-left-border
-module	strict/controls-tsk-units.xsl	forge-owned: the published lab table with the unit of each result beside it; the page writes the first unit of the analysis into its first row
+module	strict/controls-tsk-units.xsl	forge-owned: the published lab table with a row for each result and its own unit; the page joins several results of a parameter and writes the first unit of the analysis into its first row
 site	6.1/tsk.xsl	35	meta	DROP	page metadata
 site	6.1/tsk.xsl	36	meta	DROP	page metadata
 site	6.1/tsk.xsl	37	script	DROP	page script; strict output runs no script
@@ -30,7 +30,7 @@ site	6.1/tsk.xsl	1321	a	DROP	toggle link text for content that is kept
 site	6.1/tsk.xsl	1325	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
 site	6.1/tsk.xsl	1363	a	DROP	toggle link text for content that is kept
 site	6.1/tsk.xsl	1367	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
-site	6.1/tsk.xsl	2435	div	UNSUPPORTED	lab results, whose first row takes the unit of another parameter; strict/controls-tsk-units.xsl draws them instead; reached only if the module is missing
+site	6.1/tsk.xsl	2435	div	UNSUPPORTED	lab results, which the page joins and gives the unit of another; strict/controls-tsk-units.xsl draws them instead; reached only if the module is missing
 site	6.1/tsk.xsl	2663	a	DROP	toggle link text for content that is kept
 site	6.1/tsk.xsl	2696	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	6.1/tsk.xsl	2718	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
@@ -66,12 +66,10 @@ site	6.1/tsk.xsl	3901	div	DROP	print options panel: print checkboxes and print b
 site	6.1/tsk.xsl	4021	div	DROP	header of a partial print; repeats the identifiers of the full header
 site	6.1/tsk.xsl	4030	div	KEEP	print header with the document number, which the screen view shows only in print
 site	6.1/tsk.xsl	4069	a	DROP	toggle link text for content that is kept
-site	strict/controls-tsk-units.xsl	28	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
-site	strict/controls-tsk-units.xsl	38	tr	KEEP	the row of an analysis, whose cells the page gives rowspan 0 when it has no result (HTML policy rule 16)
-site	strict/controls-tsk-units.xsl	98	td	KEEP	a result of the lab table; the note before the table is about it
-site	strict/controls-tsk-units.xsl	149	td	KEEP	a result of the lab table; the note before the table is about it
-site	strict/controls-tsk-units.xsl	69	span	KEEP	laboratory analysis code, which the screen view shows only in print
-site	strict/controls-tsk-units.xsl	78	span	KEEP	laboratory analysis code, which the screen view shows only in print
-site	strict/controls-tsk-units.xsl	132	span	KEEP	laboratory analysis code, which the screen view shows only in print
-note	strict/controls-tsk-units.xsl	28	Selles dokumendis ei ole normist erinevad tulemused märgistatud.	98	149
-own-row	strict/controls-tsk-units.xsl	38
+site	strict/controls-tsk-units.xsl	105	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+site	strict/controls-tsk-units.xsl	128	tr	KEEP	the row of an analysis, whose cells the page gives rowspan 0 when it has no result (HTML policy rule 16)
+site	strict/controls-tsk-units.xsl	184	td	KEEP	a result of the lab table; the note before the table is about it
+site	strict/controls-tsk-units.xsl	160	span	KEEP	laboratory analysis code, which the screen view shows only in print
+site	strict/controls-tsk-units.xsl	168	span	KEEP	laboratory analysis code, which the screen view shows only in print
+note	strict/controls-tsk-units.xsl	105	Selles dokumendis ei ole normist erinevad tulemused märgistatud.	184
+own-row	strict/controls-tsk-units.xsl	128

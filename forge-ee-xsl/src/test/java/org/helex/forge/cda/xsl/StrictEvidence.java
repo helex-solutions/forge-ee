@@ -67,7 +67,7 @@ final class StrictEvidence {
         return (prolog + xml.substring(root)).getBytes(StandardCharsets.UTF_8);
     }
 
-    /** Holds a published table word for word but for its unit cells, so its sites are read as those of the page. */
+    /** Writes a table that is the published one unless a unit or a second result differs, so it is read as the page. */
     private static final String UNITS = "strict/controls-tsk-units.xsl";
 
     /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */

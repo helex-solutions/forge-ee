@@ -1,6 +1,6 @@
 {
  "chrome": "Google Chrome 159.0.8154.113",
- "pageTextSha256": "256c09c8c22cc5f5745eae652f1dd1960b79529e55da321953f277c791dbf876",
+ "pageTextSha256": "962e2c519bda88b999632355aba606cc5c09cd8e136b6306e624a8e6ecdc6e7a",
  "text": [
   "Janec Cuusk",
   "39107077773",
@@ -88,7 +88,19 @@
   "81",
   "Ambulatoorne epikriis nr ilma-allikas",
   "H2",
-  "82"
+  "82",
+  "09.06.2016",
+  "mitu",
+  "J1",
+  "9192",
+  "mmol/L",
+  "Ambulatoorne epikriis nr mitu-allikas",
+  "J2",
+  "9394",
+  "g/L",
+  "J3",
+  "9695",
+  "%"
  ],
  "hidden": [
   "Väljavõte: TSK kaitseväeteenistuskohustuslase või tegevväelase tervisenõuetele vastavuse hindamiseks nr 20160826144655379",
@@ -119,6 +131,10 @@
   "G2 -",
   "ilma -",
   "H1 -",
-  "H2 -"
+  "H2 -",
+  "mitu -",
+  "J1 -",
+  "J2 -",
+  "J3 -"
  ]
 }

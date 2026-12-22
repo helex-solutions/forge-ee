@@ -3,7 +3,7 @@
 
 The published page writes the first unit it finds in an analysis into its first row. The document is the 7.0 sample with
 its laboratory section alone, whose analyses lack the unit of the first, a middle or the last result, or give it in
-another way.
+another way, or have several results of one parameter, which the page writes as one number.
 
     python3 scripts/cda/make-tsk-units-case.py
 """
@@ -57,6 +57,10 @@ ANALYSES = [
                                                    '<value xsi:type="PQ" unit="%"/>')),
              parameter('G2', deeper(value(72, 'mmol/L')))),
     analysis('ilma', 8, parameter('H1', deeper(value(81))), parameter('H2', deeper(value(82)))),
+    # Several results of one parameter, in the first row and in later ones.
+    analysis('mitu', 9, parameter('J1', deeper(value(91)) + deeper(value(92, 'mmol/L'))),
+             parameter('J2', deeper(value(93, 'g/L'), value(94))),
+             parameter('J3', value(95) + deeper(value(96, '%')))),
 ]
 
 
