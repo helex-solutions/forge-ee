@@ -468,6 +468,51 @@ class StrictCertificatesTest {
         }
     }
 
+    /** Of several numbers in one finding the page writes the first, beside the first unit it finds. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void anObjectiveFindingWithSeveralNumbersIsRefused(String version) throws Exception {
+        String body = "<section><code code=\"OBJFIND\"/><entry><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                + "<code code=\"%s\"/><effectiveTime value=\"20160601\"/>%s</observation></entry></section>";
+        String cda = new String(units(version), StandardCharsets.UTF_8);
+        String unitless = value("80", "");
+        String index =
+                "<value xsi:type=\"RTO\"><numerator value=\"80\" unit=\"kg\"/><denominator value=\"3\"/></value>";
+        for (String code : List.of("363809009", "50373000", "276361009", "420236003", "60621009", "364075005")) {
+            for (String values :
+                    List.of(unitless + value("176", "cm"), value("80", "kg") + value("81", "kg"), index + index)) {
+                byte[] several = cda.replaceFirst(
+                                "<component><section>",
+                                "<component>" + body.formatted(code, values) + "</component><component><section>")
+                        .getBytes(StandardCharsets.UTF_8);
+                var refusal = assertThrows(
+                        CdaXmlException.class,
+                        () -> CdaStylesheets.renderStrict(several, StrictEvidence.OPTIONS),
+                        code + values);
+                assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), code);
+            }
+            byte[] one = cda.replaceFirst(
+                            "<component><section>",
+                            "<component>" + body.formatted(code, unitless) + "</component><component><section>")
+                    .getBytes(StandardCharsets.UTF_8);
+            strict(one);
+        }
+        // The fault itself, on the published sample: the first number beside the unit of the second.
+        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        String weight = "<ns:value xsi:type=\"PQ\" value=\"45\" unit=\"kg\"/>";
+        assertTrue(sample.contains(weight));
+        String mixed = sample.replace(
+                weight,
+                "<ns:value xsi:type=\"PQ\" value=\"80\"/><ns:value xsi:type=\"PQ\" value=\"176\" unit=\"cm\"/>");
+        String page = Jsoup.parse(StrictPages.published(mixed.getBytes(StandardCharsets.UTF_8)))
+                .text()
+                .replaceAll("[\\s\\u00a0]+", " ");
+        assertTrue(page.contains("Kehakaal 80 cm"), version);
+        assertThrows(
+                CdaXmlException.class,
+                () -> CdaStylesheets.renderStrict(mixed.getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS));
+    }
+
     /** Each finding of a colonoscopy has a row, beside its own site and detail; the page writes the names as one word. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})
