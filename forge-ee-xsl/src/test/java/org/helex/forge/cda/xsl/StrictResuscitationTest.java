@@ -781,6 +781,17 @@ class StrictResuscitationTest {
         assertTrue(
                 items(page).contains("Vererõhk süstoolne: 91 mmHg"), items(page).toString());
         assertTrue(items(page).contains("Vererõhk diastoolne: 51 mmHg"));
+        // The only diastolic one is of the other measuring.
+        page = changed(cda -> {
+            Element first = one(cda, battery), second = again(first.parent());
+            finding(first, "12.24.8.2").parent().remove();
+            value(second, "12.24.8.1").attr("value", "91");
+            value(second, "12.24.8.2").attr("value", "51");
+        });
+        assertEquals(List.of(), filled(row(page, "Hemodünaamika", "Vererõhk")));
+        for (String said : List.of("130", "91"))
+            assertTrue(items(page).contains("Vererõhk süstoolne: " + said + " mmHg"));
+        assertTrue(items(page).contains("Vererõhk diastoolne: 51 mmHg"));
         // Nobody can tell which of the two the diastolic pressures belong to.
         page = changed(cda -> {
             Element systolic = finding(one(cda, battery), "12.24.8.1").parent();
