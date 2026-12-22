@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Set;
@@ -247,6 +248,119 @@ class StrictCertificatesTest {
                 strict(passport(version)).select("h1").eachText());
     }
 
+    private static final List<String> DEATH_NOTICES =
+            List.of("CDA_Surmateatis", "CDA_Surma_pohjuse_teatis", "CDA_Perinataalsurma_pohjuse_teatis");
+
+    /** The three death notices; the published 7.0 and 8.0 samples carry the same data, and 9.0 has none. */
+    private static byte[] deathNotice(String version, String sample) throws Exception {
+        return StrictEvidence.naming(StrictEvidence.read("notice/" + sample + ".xml"), version + "/surmateatis.xsl");
+    }
+
+    private static byte[] replaced(byte[] cda, String pattern, String by) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        String changed = xml.replaceAll(pattern, by);
+        assertFalse(changed.equals(xml), pattern);
+        return changed.getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The perinatal notice of a patient whose identifier is of no kind the page knows, so it shows the OID too. */
+    private static byte[] unknownIdentifier(String version) throws Exception {
+        return replaced(
+                deathNotice(version, "CDA_Perinataalsurma_pohjuse_teatis"),
+                "(?s)(<patientRole[^>]*>.*?<id root=\")[^\"]*\"",
+                "$11.2.3.4\"");
+    }
+
+    /** The perinatal notice with a phone, an e-mail and a fax of the institution, which no published sample has. */
+    private static byte[] institutionContacts(String version) throws Exception {
+        return replaced(
+                deathNotice(version, "CDA_Perinataalsurma_pohjuse_teatis"),
+                "(?s)(<representedOrganization[^>]*>.*?</name>)",
+                "$1<telecom value=\"tel:+3725000001\"/><telecom value=\"mailto:asutus@example.org\"/>"
+                        + "<telecom value=\"fax:+3725000002\"/>");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"7.0", "8.0", "9.0"})
+    void theDeathNoticesShowWhatTheirPublishedPagesShow(String version) throws Exception {
+        String name = version + "/surmateatis.xsl";
+        var documents = new ArrayList<byte[]>();
+        for (String sample : DEATH_NOTICES) documents.add(deathNotice(version, sample));
+        documents.add(unknownIdentifier(version));
+        documents.add(institutionContacts(version));
+        for (byte[] cda : documents) {
+            StrictEvidence.compare(name, cda);
+            Document doc = strict(cda);
+            assertTrue(doc.select("script,style,input,label,img,a,form,[id],[style],[onclick],[href]")
+                    .isEmpty());
+            assertFalse(doc.body().text().contains("E-TERVIS"));
+        }
+        assertEquals(Set.of(), StrictEvidence.unreached(name, documents), name);
+        assertTrue(strict(unknownIdentifier(version)).body().text().contains("OID: 1.2.3.4"));
+        String contacts = strict(institutionContacts(version)).body().text();
+        for (String contact : List.of("+3725000001", "asutus@example.org", "+3725000002")) {
+            assertTrue(contacts.contains(contact), contact);
+        }
+    }
+
+    /** The published page sets these values apart by column widths, which strict leaves out: each keeps its own cell. */
+    @ParameterizedTest
+    @ValueSource(strings = {"7.0", "8.0", "9.0"})
+    void theInfantDetailsStayInCellsOfTheirOwn(String version) throws Exception {
+        Document doc = strict(deathNotice(version, "CDA_Perinataalsurma_pohjuse_teatis"));
+        var rows = doc.select("tr:has(> th:contains(Sündis matsereerunult))")
+                .first()
+                .parent()
+                .children();
+        assertEquals(
+                List.of(
+                        "Mass surma põhjuse tuvastamisel",
+                        "Sündis matsereerunult",
+                        "Vastsündinu ajalisus",
+                        "Sündinud laste arv",
+                        "Raseduskestus sünnihetkel"),
+                rows.get(0).children().eachText());
+        assertEquals(
+                List.of("3450 g", "jah", "ajaline", "2", "39 nädalat"),
+                rows.get(1).children().eachText());
+    }
+
+    /**
+     * Infant details without a single value: the page draws their table 0% wide. It would hold nothing, but a width of
+     * zero is none a reviewer can accept, so the document is refused.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"7.0", "8.0", "9.0"})
+    void infantDetailsWithoutAnyValueAreRefused(String version) throws Exception {
+        byte[] cda = infantDetailsWithoutValues(version);
+        String page = CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html();
+        assertTrue(page.contains("style=\"width: 0%\""), "the case the test is about");
+        var refusal =
+                assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
+        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+    }
+
+    /** A notice that says nothing about the infant has no such table, so the refusal above does not touch it. */
+    @ParameterizedTest
+    @ValueSource(strings = {"7.0", "8.0", "9.0"})
+    void aNoticeWithoutInfantDetailsIsShown(String version) throws Exception {
+        byte[] cda = deathNotice(version, "CDA_Perinataalsurma_pohjuse_teatis");
+        for (String code : List.of("198901003", "57891003", "366323009", "246435002", "27113001")) {
+            cda = replaced(cda, "code=\"" + code + "\"", "code=\"0\"");
+        }
+        StrictEvidence.compare(version + "/surmateatis.xsl", cda);
+        assertFalse(strict(cda).body().text().contains("Imiku surma täpsustavad andmed"));
+    }
+
+    private static byte[] infantDetailsWithoutValues(String version) throws Exception {
+        byte[] cda = deathNotice(version, "CDA_Perinataalsurma_pohjuse_teatis");
+        cda = replaced(cda, "code=\"198901003\"", "code=\"0\"");
+        for (String code : List.of("57891003", "366323009", "246435002", "27113001")) {
+            cda = replaced(cda, "(?s)(<code code=\"" + code + "\"[^>]*/>)((?:\\s|<!--.*?-->)*)<value[^>]*/>", "$1$2");
+        }
+        return cda;
+    }
+
     /** As StrictPilotTest.outputsMatchTheirDraftReferences, for these entries. */
     @Test
     void outputsMatchTheirDraftReferences() throws Exception {
@@ -261,6 +375,11 @@ class StrictCertificatesTest {
         }
         cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_1.html"), tsk("6.1"));
         cases.put(root.resolve("7.0-tsk/CDA_TSK_KM_1.html"), tsk("7.0"));
+        for (String version : List.of("7.0", "8.0", "9.0")) {
+            for (String sample : DEATH_NOTICES) {
+                cases.put(root.resolve(version + "-surmateatis/" + sample + ".html"), deathNotice(version, sample));
+            }
+        }
         for (var c : cases.entrySet()) {
             String html = CdaStylesheets.renderStrict(c.getValue(), StrictEvidence.OPTIONS)
                     .html();
