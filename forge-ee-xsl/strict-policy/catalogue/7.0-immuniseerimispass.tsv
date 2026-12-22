@@ -12,7 +12,7 @@ hide	id	print-version-part
 hide	class	openable
 hide	class	show-cell-only-in-print
 preline	class	text_content
-module	strict/controls-passport.xsl	forge-owned check: refuses a passport with a disease that has no name, which no part of the published page would show; draws nothing itself
+module	strict/controls-passport.xsl	forge-owned check: refuses a passport with a vaccination against no disease or against one that has no name, which no part of the published page would show; draws nothing itself
 site	7.0/immuniseerimispass.xsl	21	meta	DROP	page metadata
 site	7.0/immuniseerimispass.xsl	22	meta	DROP	page metadata
 site	7.0/immuniseerimispass.xsl	23	script	DROP	page script; strict output runs no script

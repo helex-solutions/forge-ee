@@ -272,6 +272,13 @@ class StrictCertificatesTest {
                     assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
             assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
         }
+        // The sample's second vaccination, against three diseases, with none of them given.
+        byte[] none = replaced(passport(version), "<methodCode code=\"(?:102|105|109)\"[^>]*/>", "");
+        String page = CdaStylesheets.render(none, CdaStylesheets.Scripts.KEEP).html();
+        assertTrue(page.contains("10.10.2015") && !page.contains("Difteeria"), "the published page names no disease");
+        var refusal =
+                assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(none, StrictEvidence.OPTIONS));
+        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
     }
 
     /** The heading of the regrouped table is ours and of a lower level, so the published ones still name the parts. */
