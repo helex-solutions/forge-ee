@@ -1,0 +1,15 @@
+# Referral answers that draw their lab table in the stylesheet, on the samples published for each version.
+page	6.0/vastusSaatekirjale.xsl	cases/6.0/Vastus_saatekirjale.xml
+page	6.0/vastusSaatekirjale.xsl	cases/6.0/Vastus_saatekirjale_e-konsultatsioon.xml
+page	7.0/vastusSaatekirjale.xsl	cases/7.0/Vastus_saatekirjale.xml
+page	7.0/vastusSaatekirjale.xsl	cases/7.0/Vastus_saatekirjale_e-konsultatsioon.xml
+missing	6.0/vastusSaatekirjale.xsl	Kuva proovimaterjalid	link that opens content the strict page shows
+missing	6.0/vastusSaatekirjale.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.0/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.0/vastusSaatekirjale.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	6.0/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Kuva proovimaterjalid	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
