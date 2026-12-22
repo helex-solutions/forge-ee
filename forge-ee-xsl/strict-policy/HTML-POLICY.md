@@ -144,8 +144,13 @@ This is deliberately conservative; it may remove presentation or semantics and m
         - neither of two bounds is inclusive and the result is not between them: the page has no case for such a reference and marks nothing. A bound without `inclusive` is not inclusive, as everywhere on these pages.
     - A coded result or another text beside bounds is shown without a mark, as published.
     - The lab tables drawn by script (`strict/labs.xsl`) refuse a result or a bound that the script reads only in part, `3,5` as 3 and `1 000` as 1 (PROVENANCE-AND-FIDELITY.md, refusals).
-25. **A space between a number and its unit** (proposed 2026-12-22 for the product owner's approval).
+25. **A space between a number and its unit** (product owner's decision, 2026-12-22).
     - Some published templates write a unit directly after its number. The pulse of the published sample of `ambulatoorne.xsl` 5.1 and 5.2 is 65 with the unit `1/min`, and its page reads `651/min`. The publisher put a space there from 6.0 on.
     - A `SPACE` site is the loop, or the `value-of` of the unit, where a stylesheet does so. Strict writes one space before a unit that is not empty. Nothing else changes.
     - The places: blood pressure and pulse in `ambulatoorne.xsl` 5.1 and 5.2; the strength of a medicine and the size of an invasive device in `oendusepikriis.xsl` 8.0 to 9.0 and `saatekiri.xsl` 8.0 to 9.0, where `5MG 1ML` now reads `5 MG 1 ML`.
     - The tests give every unit of every document a digit of its own at the front and look for one that stands directly after another digit. The health certificate has the same fault, and its repair comes with its own change.
+26. **A lab result without the time its table is ordered by** (product owner's decision, 2026-12-22).
+    - The lab tables that the stylesheets of 4.0 to 7.0 draw have a column for each time, and a result stands under its own. A result without that time has no column. The published page leaves it out and says nothing. Strict refuses the document with `UNSAFE_FIDELITY`.
+    - Which time it is differs. The table of `epikriis.xsl` and `ambulatoorne.xsl` 5.0 to 5.2 goes by the sample time, that of `epikriis.xsl` 4.0 and of all pages of 6.0 to 7.0 by the time of the analysis, and the table for the oldest documents, also in `vastusSaatekirjale.xsl` 5.0 to 5.2, by the time of the result itself. Another time in the document does not help: the page does not look at it.
+    - A `DATED` site is the variable such a table takes its analyses or its times from. The check takes the path of the time from the stylesheet.
+    - An analysis without a result needs no time and is drawn as before. In the table for the oldest documents, though, a time without a value also takes the column from the time after it, so there it is refused beside any result.

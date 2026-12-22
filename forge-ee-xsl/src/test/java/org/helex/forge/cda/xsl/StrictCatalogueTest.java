@@ -192,7 +192,8 @@ class StrictCatalogueTest {
             "param\tREFERENCE\tx",
             "variable\tCOMPARED\tx",
             "for-each\tSPACE\tx",
-            "value-of\tSPACE\tx"
+            "value-of\tSPACE\tx",
+            "variable\tDATED\tx"
         }) parse(entry, self, record + good);
         for (String bad : new String[] {
             "td\tSINGLE\tx",
@@ -202,6 +203,7 @@ class StrictCatalogueTest {
             "for-each\tCOMPARED\tx",
             "variable\tSPACE\tx",
             "td\tSPACE\tx",
+            "for-each\tDATED\tx",
             "if\tAPART\tx",
             "for-each\tKEEP\tx",
             "for-each\tDROP\tx"

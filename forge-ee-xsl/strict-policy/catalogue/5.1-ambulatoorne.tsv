@@ -134,3 +134,5 @@ site	5.1/ambulatoorne.xsl	3694	param	REFERENCE	bounds and unit are each taken fr
 site	5.1/ambulatoorne.xsl	3565	variable	COMPARED	a result the page cannot compare with this reference would stand without a mark; it is refused (HTML policy rule 24)
 site	5.1/ambulatoorne.xsl	2415	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
 site	5.1/ambulatoorne.xsl	2421	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	5.1/ambulatoorne.xsl	3190	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
+site	5.1/ambulatoorne.xsl	3322	variable	DATED	its table has a column for each sample time or time of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)

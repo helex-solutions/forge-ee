@@ -138,3 +138,5 @@ site	6.0/epikriis.xsl	3572	value-of	SINGLE	the result of the analysis stands dir
 site	6.0/epikriis.xsl	3632	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
 site	6.0/epikriis.xsl	3677	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
 site	6.0/epikriis.xsl	3808	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)
+site	6.0/epikriis.xsl	3445	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
+site	6.0/epikriis.xsl	3581	variable	DATED	its table has a column for each sample time or time of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)

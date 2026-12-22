@@ -125,3 +125,4 @@ site	6.0/vastusSaatekirjale.xsl	3247	for-each	SINGLE	only one value is expected 
 site	6.0/vastusSaatekirjale.xsl	3256	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
 site	6.0/vastusSaatekirjale.xsl	3295	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
 site	6.0/vastusSaatekirjale.xsl	3303	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	6.0/vastusSaatekirjale.xsl	3016	variable	DATED	its table has a column for each sample time or time of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
