@@ -21,7 +21,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 /**
  * The strict page of {@code certificatemain}: health declarations, health certificates and declarations of will. The
- * samples are TEHIK's; a version without a sample of its own draws a neighbour's.
+ * samples are the published ones; a version without a sample of its own draws a neighbour's.
  */
 class StrictCertificatemainTest {
     private static final List<String> VERSIONS =
@@ -118,18 +118,19 @@ class StrictCertificatemainTest {
     void theMarkedUpTextOfADeclarationIsShown(String version) throws Exception {
         String name = version + "/certificatemain.xsl";
         String text =
-                "<text><list ID=\"a\"><item><caption>Pealkiri</caption><paragraph><content>Sisu<sub>1</sub><sup>2</sup></content> lisa<br/>rida"
+                "<text><list ID=\"a\"><caption>Loend</caption><item><caption>Pealkiri</caption><paragraph><content>Sisu<sub>1</sub><sup>2</sup></content> lisa<br/>rida"
                         + "</paragraph><footnote>Joonealune</footnote></item></list>"
                         + "<list listType=\"ordered\"><item>Punkt</item></list>"
-                        + "<paragraph><linkHtml href=\"http://example.org\">Viide</linkHtml></paragraph>"
-                        + "<table><colgroup><col/></colgroup><thead><tr><th>P1</th><th>P2</th></tr></thead>"
+                        + "<paragraph><linkHtml href=\"http://example.org\" title=\"Leht\">Viide</linkHtml></paragraph>"
+                        + "<table><caption>Tabel</caption><colgroup><col/></colgroup><thead><tr><th>P1</th><th>P2</th></tr></thead>"
                         + "<tfoot><tr><td>J1</td><td>J2</td></tr></tfoot>"
                         + "<tbody><tr><td>12</td><td>34</td></tr></tbody></table></text>";
         byte[] cda = replaced(sample(version, ORGANS), "(?s)(<structuredBody.*?)<text>.*?</text>", "$1" + text);
         StrictEvidence.compare(name, cda);
         Document doc = strict(cda);
         String shown = doc.body().text();
-        for (String part : List.of("Pealkiri", "lisa rida", "Joonealune", "Punkt", "Viide", "P1 P2 12 34 J1 J2"))
+        for (String part : List.of(
+                "Pealkiri", "lisa rida", "Joonealune", "Punkt", "Viide", "Loend", "Tabel", "Leht", "P1 P2 12 34 J1 J2"))
             assertTrue(shown.contains(part), part + ": " + shown);
         assertEquals(1, doc.select("ol").size());
         var documents = new ArrayList<byte[]>(List.of(cda));
@@ -298,7 +299,18 @@ class StrictCertificatemainTest {
                 {"</item>", "<renderMultimedia><caption>lisatingimus</caption></renderMultimedia></item>"},
                 {"(?s)<content>(.*?)</content>", "<paragraph><content>$1</content></paragraph>"},
                 {"(?s)<content>(.*?)</content>", "<content>$1<sup>lisatingimus</sup></content>"}
-            }) assertWholeText(replaced(will, change[0], change[1]), version + " " + sample + " " + change[1]);
+            }) {
+                String what = version + " " + sample + " " + change[1];
+                byte[] changed = replaced(will, change[0], change[1]);
+                assertWholeText(changed, what);
+                // A caption that the page draws twice does not make up for the piece.
+                assertWholeText(
+                        replaced(
+                                changed,
+                                "<list\\b[^>]*>",
+                                "$0<caption>Väga pikk pealkiri selle loendi kohal</caption>"),
+                        what + " below a caption");
+            }
             assertRefused(
                     replaced(
                             will, "<list\\b", "<paragraph><sup><content>lisatingimus</content></sup></paragraph><list"),
@@ -360,6 +372,62 @@ class StrictCertificatemainTest {
         assertRefused(will, version);
     }
 
+    /**
+     * From 7.0 on, and from 6.1 for the Ministry of Defence, the page shows only the text that stands directly in an item.
+     * A word in bold is lost, and "ei" is one that turns a decision round. It stands elsewhere in the text too, and a
+     * caption that the page draws twice is longer than the word, so neither a search nor a length would notice.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aWordInInnerMarkupIsShown(String version) throws Exception {
+        String bold = "<content styleCode=\"Bold\">EI</content>";
+        var wills = new java.util.LinkedHashMap<String, byte[]>();
+        for (String sample : List.of(ORGANS, WILL + "keha_yleandmine_oppetooks_EI-7.0", SHARING + "KM_jah-7.0"))
+            if (!sample.startsWith(SHARING) || !before(version, "6.1")) wills.put(sample, sample(version, sample));
+        // A cross-border consent, and up to 6.1 a refusal, which these versions show as one; all with a list.
+        if (!before(version, "7.0"))
+            wills.put(
+                    "270",
+                    replaced(
+                            wills.get(SHARING + "KM_jah-7.0"),
+                            "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.298",
+                            "1.3.6.1.4.1.28284.6.1.1.270"));
+        else
+            for (String sample : List.of("valisriigis-4.0", "valisriigis_tyhistamine-4.0"))
+                wills.put(
+                        "270 " + sample,
+                        replaced(
+                                sample(version, SHARING + sample),
+                                "(?s)(<text\\b[^>]*>).*?</text>",
+                                "$1<list><item><caption>Otsus</caption><content>Annan loa</content></item></list></text>"));
+        for (var will : wills.entrySet()) {
+            for (String[] change : new String[][] {
+                {"(?s)<content>(.*?)</content>", "<content>AAA " + bold + " LUBA</content>"},
+                {"(?s)<content>(.*?)</content>", "<content>EI ole nii: $1 " + bold + " LUBA</content>"},
+                {"(?s)<caption>(.*?)</caption>", "<caption>$1 " + bold + "</caption>"},
+                {
+                    "(?s)<list\\b[^>]*>(.*?)<content>(.*?)</content>",
+                    "<list><caption>Väga pikk pealkiri, EI</caption>$1<content>$2 " + bold + " LUBA</content>"
+                },
+                {
+                    "(?s)<caption>(.*?)</caption>(\\s*)<content>(.*?)</content>",
+                    "<caption>$1, EI</caption>$2<content>$3 " + bold + " LUBA</content>"
+                },
+                {
+                    "(?s)<item>(.*?)<content>(.*?)</content>",
+                    "<item><caption>Väga pikk pealkiri</caption>$1<paragraph><content>AAA " + bold
+                            + " LUBA</content></paragraph>"
+                }
+            }) {
+                if (!new String(will.getValue(), StandardCharsets.UTF_8).contains("<caption>")
+                        && change[0].contains("<caption>")) continue;
+                assertWholeText(
+                        replaced(will.getValue(), change[0], change[1]),
+                        version + " " + will.getKey() + " " + change[1]);
+            }
+        }
+    }
+
     private static void assertWholeText(byte[] cda, String what) {
         var text = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser())
                 .select("structuredBody section > text")
@@ -373,7 +441,11 @@ class StrictCertificatemainTest {
             assertTrue(page.contains(wanted), what + ": " + piece + ": " + shown);
         }
         // Together too, so that a short piece is not found somewhere else on the page.
-        assertTrue(page.contains(text.wholeText().replaceAll("[\\s\\u00a0]+", "")), what + ": in its order: " + shown);
+        String once = text.wholeText().replaceAll("[\\s\\u00a0]+", "");
+        // The templates of a free text draw the caption of a list twice; nothing else may stand between the pieces.
+        for (var caption : text.select("list > caption")) caption.appendText(caption.wholeText());
+        String twice = text.wholeText().replaceAll("[\\s\\u00a0]+", "");
+        assertTrue(page.contains(once) || page.contains(twice), what + ": in its order: " + shown);
         assertFalse(shown.contains("märgitud"), what);
     }
 

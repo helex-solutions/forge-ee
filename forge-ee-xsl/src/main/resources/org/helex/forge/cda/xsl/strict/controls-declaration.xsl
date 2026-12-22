@@ -13,8 +13,8 @@
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:urn="urn:hl7-org:v3"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:urn="urn:hl7-org:v3" xmlns:forge="urn:forge-strict"
     exclude-result-prefixes="#all">
 
   <!-- A yes/no question: called for each value, of which the free text beside the answer is one. -->
@@ -111,22 +111,16 @@
 
   <!--
     A declaration of will with its decision. Each version of the published page leaves out other parts of the text: a
-    paragraph, a footnote, whatever stands beside the list. The product owner decided on 2026-12-22 that the full text is
-    shown then. The published page is drawn to see whether it is complete: it holds the heading and, once for each act or
-    once in all, the text. Both are measured without spaces. A caption may be drawn twice
-    and hide a loss within a superscript, so that is looked for by itself. If nothing is missing, the page stays.
+    paragraph, a footnote, a word in bold, whatever stands beside the list. The product owner decided on 2026-12-22 that
+    the full text is shown then. The published page is drawn to see whether it is complete (forge:holds). If nothing is
+    missing, the page stays.
   -->
   <xsl:template match="urn:structuredBody" mode="willhealthcare willhealthcare_record_sharing" priority="1">
     <xsl:variable name="published">
       <xsl:apply-imports/>
     </xsl:variable>
-    <xsl:variable name="sharing" select="/urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = ('1.3.6.1.4.1.28284.6.1.1.270', '1.3.6.1.4.1.28284.6.1.1.298')"/>
-    <xsl:variable name="heading" select="if ($sharing) then string-join(urn:component/urn:section/urn:title, '') else $forge-will-heading"/>
-    <xsl:variable name="texts" select="for $section in urn:component/urn:section return
-        (if ($sharing) then 1 else count($section/urn:entry/urn:act[@negationInd])) * string-length(replace(string-join($section/urn:text, ''), $forge-spaces, ''))"/>
     <xsl:choose>
-      <xsl:when test="urn:component/urn:section/urn:text//(urn:sub | urn:sup)/*[normalize-space()]
-          or string-length(replace(string($published), $forge-spaces, '')) lt string-length(replace($heading, $forge-spaces, '')) + sum($texts)">
+      <xsl:when test="some $text in urn:component/urn:section/urn:text satisfies not(forge:holds(string($published), $text))">
         <xsl:call-template name="forge-will"/>
       </xsl:when>
       <xsl:otherwise>
@@ -170,6 +164,31 @@
   <xsl:variable name="forge-will-heading" select="'Tervishoiuteenuse tahteavalduse otsus'"/>
   <xsl:variable name="forge-spaces" select="'[\s&#160;]+'"/>
 
+  <!--
+    Whether the page has the words of the text in their order, with nothing left out or added between them; white space
+    does not count. Words found one by one would not do: a lost "ei" may stand in another sentence. The order is that of
+    the document or that in which the templates of a free text draw it (forge:drawn), and no other.
+  -->
+  <xsl:function name="forge:holds" as="xs:boolean">
+    <xsl:param name="page" as="xs:string"/>
+    <xsl:param name="text" as="element()"/>
+    <xsl:variable name="words" select="replace($page, $forge-spaces, '')"/>
+    <xsl:sequence select="some $order in (string($text), forge:drawn($text)) satisfies contains($words, replace($order, $forge-spaces, ''))"/>
+  </xsl:function>
+
+  <!-- The caption of a list twice, the foot of a table below its body, and the title of a link before it. -->
+  <xsl:function name="forge:drawn" as="xs:string">
+    <xsl:param name="node" as="node()"/>
+    <xsl:sequence select="
+        if ($node[self::comment() or self::processing-instruction()]) then ''
+        else if ($node[self::text()]) then string($node)
+        else string-join((
+            $node/self::urn:list/urn:caption/forge:drawn(.),
+            $node/self::urn:linkHtml/string(@title),
+            $node/(node() except urn:tfoot)/forge:drawn(.),
+            $node/urn:tfoot/forge:drawn(.)), '')"/>
+  </xsl:function>
+
   <!-- The heading and the whole text of a declaration of will. -->
   <xsl:template name="forge-will">
     <xsl:param name="undecided" select="false()"/>
@@ -178,8 +197,7 @@
     <xsl:variable name="drawn">
       <xsl:apply-templates select="urn:component/urn:section/urn:text" mode="text"/>
     </xsl:variable>
-    <xsl:if test="urn:component/urn:section/urn:text//(urn:sub | urn:sup)/*[normalize-space()]
-        or string-length(replace(string($drawn), $forge-spaces, '')) lt string-length(replace(string-join(urn:component/urn:section/urn:text, ''), $forge-spaces, ''))">
+    <xsl:if test="some $text in urn:component/urn:section/urn:text satisfies not(forge:holds(string($drawn), $text))">
       <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'will: a text that cannot be drawn')"/>
     </xsl:if>
     <tr>
