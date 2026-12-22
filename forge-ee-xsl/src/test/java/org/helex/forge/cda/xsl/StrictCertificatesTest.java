@@ -687,7 +687,7 @@ class StrictCertificatesTest {
 
     /** The page writes a pulse of 65 with the unit 1/min as 651/min, on the published sample itself. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void aSpaceStandsBetweenAPulseOrBloodPressureAndItsUnit(String version) throws Exception {
         String page = Jsoup.parse(StrictPages.published(tsk(version))).text();
         String text = strict(tsk(version)).text();
@@ -701,7 +701,7 @@ class StrictCertificatesTest {
 
     /** The repair is the published template of each version but for the two spaces. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void theRepairOfThePulseChangesNothingElse(String version) throws Exception {
         String space = "<xsl:text> </xsl:text>";
         String repaired = template("strict/repair-tsk-pulse.xsl");
@@ -721,14 +721,14 @@ class StrictCertificatesTest {
 
     /** Of several numbers in one finding the page writes the first, beside the first unit it finds. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void anObjectiveFindingWithSeveralNumbersIsRefused(String version) throws Exception {
         String body = "<section><code code=\"OBJFIND\"/><entry><observation classCode=\"OBS\" moodCode=\"EVN\">"
                 + "<code code=\"%s\"/><effectiveTime value=\"20160601\"/>%s</observation></entry></section>";
         String cda = new String(units(version), StandardCharsets.UTF_8);
         String unitless = value("80", "");
         String index =
-                "<value xsi:type=\"RTO\"><numerator value=\"80\" unit=\"kg\"/><denominator value=\"3\"/></value>";
+                "<value xsi:type=\"RTO\"><numerator value=\"80\" unit=\"kg\"/><denominator value=\"3\" unit=\"m2\"/></value>";
         for (String code : List.of("363809009", "50373000", "276361009", "420236003", "60621009", "364075005")) {
             for (String values : List.of(
                     unitless + value("176", "cm"),
@@ -774,7 +774,7 @@ class StrictCertificatesTest {
 
     /** Every kind of value at every measurement of the page: a number is drawn, anything else refuses the document. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void aMeasurementThatIsNoNumberIsRefused(String version) throws Exception {
         String sample = new String(tsk(version), StandardCharsets.UTF_8);
         String type = "<ns:value xsi:type=\"";
@@ -834,12 +834,20 @@ class StrictCertificatesTest {
                 ratio.formatted("<ns:numerator unit=\"kg\"/><ns:denominator value=\"2\" unit=\"m2\"/>"),
                 ratio.formatted(mass + "<ns:denominator value=\"0\" unit=\"m2\"/>"),
                 ratio.formatted(mass + "<ns:denominator value=\"2,28\" unit=\"m2\"/>"),
-                ratio.formatted(mass + "<ns:denominator value=\"22801\" unit=\"cm2\"/>")))
+                ratio.formatted(mass + "<ns:denominator value=\"22801\" unit=\"cm2\"/>"),
+                ratio.formatted(mass + "<ns:denominator value=\"22801\"/>"),
+                ratio.formatted(mass + "<ns:denominator value=\"2.25\"/>"),
+                // The height itself: the page writes 30.00 kg/m2 where 20.00 is right.
+                ratio.formatted(mass + "<ns:denominator value=\"1.5\" unit=\"m\"/>")))
             assertRefused(measured(sample, index, value), index + " " + value);
-        String drawn = strict(
-                        measured(sample, index, ratio.formatted(mass + "<ns:denominator value=\"2.25\" unit=\"m2\"/>")))
-                .text();
-        assertTrue(drawn.contains("20.00"), version);
+        for (String unit : List.of("m2", " m2 ", "m^2", "m\u00b2")) {
+            String drawn = strict(measured(
+                            sample,
+                            index,
+                            ratio.formatted(mass + "<ns:denominator value=\"2.25\" unit=\"" + unit + "\"/>")))
+                    .text();
+            assertTrue(drawn.contains("20.00"), version + unit);
+        }
     }
 
     /** The sample with another value of the first measurement of the code. */

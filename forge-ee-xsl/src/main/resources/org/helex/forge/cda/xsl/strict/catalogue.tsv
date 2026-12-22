@@ -1176,8 +1176,8 @@ entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file ve
 resource	6.1/tsk.xsl	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36
 resource	6.1/tsk.xsl	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0
 resource	6.1/tsk.xsl	strict/controls-tsk-units.xsl	1a14f0890217462927a465088f15ed5547ae47852a78a99a4bf441fd43afc83b
-resource	6.1/tsk.xsl	strict/controls-tsk-findings.xsl	7a7edc7e71874de7225c41a39bd5d9d291be37c3e94530e7d9182327ab3c9d38
-resource	6.1/tsk.xsl	strict/repair-tsk-pulse.xsl	bffa5ab9bbbb258fa80c4277928a85de50151f26acf789d2bcbdec47010e5131
+resource	6.1/tsk.xsl	strict/controls-tsk-findings.xsl	747d58275404734ff41a4c032398ce5ba822ef297f71fa6bd08688da2600c19f
+resource	6.1/tsk.xsl	strict/repair-tsk-pulse.xsl	5f3319c6fe6e92140106e2585c8d263b957d7bb33114d6f056ad6e3fde3ac3b7
 hide	6.1/tsk.xsl	id	print-select
 hide	6.1/tsk.xsl	class	show-in-print
 hide	6.1/tsk.xsl	class	show-text-in-print
@@ -1651,8 +1651,8 @@ select	7.0/surmateatis.xsl	id	whole-Page-Wrapper
 entry	7.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; its lab table marks no abnormal result, which a note before the table says; a lab result without a unit has an empty cell, where the page writes the first unit of the analysis into its first row; in an analysis without a date each result has its own, where the page writes the first beside all; several results of one parameter have a row each, where the page joins them into one number, and so have several findings of a colonoscopy; an objective finding with several values, of which the page shows the first number with the first unit, or with a value that is no number is refused, and so is an analysis with dated and undated results; known limits, lost on the published page too and not marked yet, among others: a second ward of a hospital stay with its dates, a second state at discharge, a second result of an examination, a second radiology result, a second diagnosis, the immunisations of a document that names this version, a second specimen of an analysis or in pathology, a second value of the spread of a tumour, a second eye measurement of one kind, the further codes of an operation or an analysis and the further price list codes of a radiology examination, and the pathology diagnosis on a certificate of incapacity for work; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	7.0/tsk.xsl	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527
 resource	7.0/tsk.xsl	strict/controls-tsk-units.xsl	1a14f0890217462927a465088f15ed5547ae47852a78a99a4bf441fd43afc83b
-resource	7.0/tsk.xsl	strict/controls-tsk-findings.xsl	7a7edc7e71874de7225c41a39bd5d9d291be37c3e94530e7d9182327ab3c9d38
-resource	7.0/tsk.xsl	strict/repair-tsk-pulse.xsl	bffa5ab9bbbb258fa80c4277928a85de50151f26acf789d2bcbdec47010e5131
+resource	7.0/tsk.xsl	strict/controls-tsk-findings.xsl	747d58275404734ff41a4c032398ce5ba822ef297f71fa6bd08688da2600c19f
+resource	7.0/tsk.xsl	strict/repair-tsk-pulse.xsl	5f3319c6fe6e92140106e2585c8d263b957d7bb33114d6f056ad6e3fde3ac3b7
 hide	7.0/tsk.xsl	id	print-select
 hide	7.0/tsk.xsl	class	show-in-print
 hide	7.0/tsk.xsl	class	show-text-in-print
@@ -2365,11 +2365,13 @@ select	8.0/surmateatis.xsl	id	table-death
 select	8.0/surmateatis.xsl	id	tele-med-block
 select	8.0/surmateatis.xsl	id	top-small-table
 select	8.0/surmateatis.xsl	id	whole-Page-Wrapper
-entry	8.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; known limit, as on the published page: a document with immunisations that names this version shows none; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; known limit, as on the published page: a document with immunisations that names this version shows none; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/tsk.xsl	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086
 resource	8.0/tsk.xsl	strict/labs-tsk.xsl	025f912571a9e33f0444d62237d558923cb927c45ffc5b3eae59e126bd554bd0
 resource	8.0/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
 resource	8.0/tsk.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
+resource	8.0/tsk.xsl	strict/controls-tsk-findings.xsl	747d58275404734ff41a4c032398ce5ba822ef297f71fa6bd08688da2600c19f
+resource	8.0/tsk.xsl	strict/repair-tsk-pulse.xsl	5f3319c6fe6e92140106e2585c8d263b957d7bb33114d6f056ad6e3fde3ac3b7
 hide	8.0/tsk.xsl	id	print-select
 hide	8.0/tsk.xsl	class	show-in-print
 hide	8.0/tsk.xsl	class	show-text-in-print
@@ -2382,6 +2384,8 @@ preline	8.0/tsk.xsl	class	text-content
 flag	8.0/tsk.xsl	class	red-left-border	box
 module	8.0/tsk.xsl	strict/labs-tsk.xsl
 module	8.0/tsk.xsl	strict/labs-tsk-8.0.xsl
+module	8.0/tsk.xsl	strict/controls-tsk-findings.xsl
+module	8.0/tsk.xsl	strict/repair-tsk-pulse.xsl
 select	8.0/tsk.xsl	id	Arstid-block
 select	8.0/tsk.xsl	id	Diagnoosid-block
 select	8.0/tsk.xsl	id	HaiglasViibimised-block
@@ -3022,10 +3026,12 @@ select	8.1/saatekiri.xsl	id-prefix	div-ravim5-
 select	8.1/saatekiri.xsl	id-prefix	div-uuring-
 select	8.1/saatekiri.xsl	id-prefix	div-vahend-
 select	8.1/saatekiri.xsl	id-prefix	print-
-entry	8.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.1/tsk.xsl	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
 resource	8.1/tsk.xsl	strict/labs-tsk.xsl	025f912571a9e33f0444d62237d558923cb927c45ffc5b3eae59e126bd554bd0
 resource	8.1/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.1/tsk.xsl	strict/controls-tsk-findings.xsl	747d58275404734ff41a4c032398ce5ba822ef297f71fa6bd08688da2600c19f
+resource	8.1/tsk.xsl	strict/repair-tsk-pulse.xsl	5f3319c6fe6e92140106e2585c8d263b957d7bb33114d6f056ad6e3fde3ac3b7
 hide	8.1/tsk.xsl	id	print-select
 hide	8.1/tsk.xsl	class	show-in-print
 hide	8.1/tsk.xsl	class	show-text-in-print
@@ -3037,6 +3043,8 @@ hide	8.1/tsk.xsl	class	show-cell-only-in-print
 preline	8.1/tsk.xsl	class	text-content
 flag	8.1/tsk.xsl	class	red-left-border	box
 module	8.1/tsk.xsl	strict/labs-tsk.xsl
+module	8.1/tsk.xsl	strict/controls-tsk-findings.xsl
+module	8.1/tsk.xsl	strict/repair-tsk-pulse.xsl
 select	8.1/tsk.xsl	id	Arstid-block
 select	8.1/tsk.xsl	id	Diagnoosid-block
 select	8.1/tsk.xsl	id	HaiglasViibimised-block
@@ -3352,10 +3360,12 @@ select	8.2/saatekiri.xsl	id-prefix	div-ravim5-
 select	8.2/saatekiri.xsl	id-prefix	div-uuring-
 select	8.2/saatekiri.xsl	id-prefix	div-vahend-
 select	8.2/saatekiri.xsl	id-prefix	print-
-entry	8.2/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.2/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.2/tsk.xsl	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
 resource	8.2/tsk.xsl	strict/labs-tsk.xsl	025f912571a9e33f0444d62237d558923cb927c45ffc5b3eae59e126bd554bd0
 resource	8.2/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.2/tsk.xsl	strict/controls-tsk-findings.xsl	747d58275404734ff41a4c032398ce5ba822ef297f71fa6bd08688da2600c19f
+resource	8.2/tsk.xsl	strict/repair-tsk-pulse.xsl	5f3319c6fe6e92140106e2585c8d263b957d7bb33114d6f056ad6e3fde3ac3b7
 hide	8.2/tsk.xsl	id	print-select
 hide	8.2/tsk.xsl	class	show-in-print
 hide	8.2/tsk.xsl	class	show-text-in-print
@@ -3367,6 +3377,8 @@ hide	8.2/tsk.xsl	class	show-cell-only-in-print
 preline	8.2/tsk.xsl	class	text-content
 flag	8.2/tsk.xsl	class	red-left-border	box
 module	8.2/tsk.xsl	strict/labs-tsk.xsl
+module	8.2/tsk.xsl	strict/controls-tsk-findings.xsl
+module	8.2/tsk.xsl	strict/repair-tsk-pulse.xsl
 select	8.2/tsk.xsl	id	Arstid-block
 select	8.2/tsk.xsl	id	Diagnoosid-block
 select	8.2/tsk.xsl	id	HaiglasViibimised-block
@@ -4117,10 +4129,12 @@ select	9.0/surmateatis.xsl	id	table-death
 select	9.0/surmateatis.xsl	id	tele-med-block
 select	9.0/surmateatis.xsl	id	top-small-table
 select	9.0/surmateatis.xsl	id	whole-Page-Wrapper
-entry	9.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/tsk.xsl	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
 resource	9.0/tsk.xsl	strict/labs-tsk.xsl	025f912571a9e33f0444d62237d558923cb927c45ffc5b3eae59e126bd554bd0
 resource	9.0/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	9.0/tsk.xsl	strict/controls-tsk-findings.xsl	747d58275404734ff41a4c032398ce5ba822ef297f71fa6bd08688da2600c19f
+resource	9.0/tsk.xsl	strict/repair-tsk-pulse.xsl	5f3319c6fe6e92140106e2585c8d263b957d7bb33114d6f056ad6e3fde3ac3b7
 hide	9.0/tsk.xsl	id	print-select
 hide	9.0/tsk.xsl	class	show-in-print
 hide	9.0/tsk.xsl	class	show-text-in-print
@@ -4132,6 +4146,8 @@ hide	9.0/tsk.xsl	class	show-cell-only-in-print
 preline	9.0/tsk.xsl	class	text-content
 flag	9.0/tsk.xsl	class	red-left-border	box
 module	9.0/tsk.xsl	strict/labs-tsk.xsl
+module	9.0/tsk.xsl	strict/controls-tsk-findings.xsl
+module	9.0/tsk.xsl	strict/repair-tsk-pulse.xsl
 select	9.0/tsk.xsl	id	Arstid-block
 select	9.0/tsk.xsl	id	Diagnoosid-block
 select	9.0/tsk.xsl	id	HaiglasViibimised-block
@@ -5731,9 +5747,9 @@ record	R104657526130	strict/controls-tsk-units.xsl	1a14f0890217462927a465088f15e
 record	R2555e867cdf1	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective psychiatric finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	R42b43fddb7ff	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R76a06f4dd5c4	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	R25bd8f6fbb50	strict/repair-tsk-pulse.xsl	bffa5ab9bbbb258fa80c4277928a85de50151f26acf789d2bcbdec47010e5131	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
-record	R5a9521bdeb2e	strict/repair-tsk-pulse.xsl	bffa5ab9bbbb258fa80c4277928a85de50151f26acf789d2bcbdec47010e5131	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	Rc385d67db5db	strict/repair-tsk-pulse.xsl	bffa5ab9bbbb258fa80c4277928a85de50151f26acf789d2bcbdec47010e5131	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R25bd8f6fbb50	strict/repair-tsk-pulse.xsl	5f3319c6fe6e92140106e2585c8d263b957d7bb33114d6f056ad6e3fde3ac3b7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R5a9521bdeb2e	strict/repair-tsk-pulse.xsl	5f3319c6fe6e92140106e2585c8d263b957d7bb33114d6f056ad6e3fde3ac3b7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Rc385d67db5db	strict/repair-tsk-pulse.xsl	5f3319c6fe6e92140106e2585c8d263b957d7bb33114d6f056ad6e3fde3ac3b7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R2683761158c9	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R5b7003bc19c5	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R6a87a442062d	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
@@ -6829,9 +6845,7 @@ record	Rd67afc4f7f33	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe
 record	R9e4acbb024ff	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	R3e03e7c50bd3	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	Rb67ec845e916	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	R7cb1e098a60f	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
-record	R45ca1b690fce	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	Rb14500b3d83b	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R1a6bb28b1cd5	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]	tr	UNSUPPORTED	blood pressure and pulse, whose number runs into its unit; strict/repair-tsk-pulse.xsl draws them instead; reached only if the module is missing
 record	Rda599d5cd10f	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	R49de8e1b6302	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R7da6fb1768be	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
@@ -7360,9 +7374,7 @@ record	R7730c74e9d5d	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42b
 record	R49b02aaf6b4f	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	R03cb2bfe13f4	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R3e3ab17bec3c	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	R5df83ae67dc2	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
-record	R748eb6b56825	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	R77da81fe7fa2	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Rd0e2db6b0628	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]	tr	UNSUPPORTED	blood pressure and pulse, whose number runs into its unit; strict/repair-tsk-pulse.xsl draws them instead; reached only if the module is missing
 record	R6f07aaa2e2e0	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	R85349388f053	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R6cccbe9a6702	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
@@ -7611,9 +7623,7 @@ record	R8b1457bbb400	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42b
 record	Re36902ed7e7d	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	R6c2a1b59eae0	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R492e5d9c7888	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	Rdc141faf90fa	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
-record	R0cd29db85066	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	R3d5b3e01b1ee	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R6c3a0cf741b3	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]	tr	UNSUPPORTED	blood pressure and pulse, whose number runs into its unit; strict/repair-tsk-pulse.xsl draws them instead; reached only if the module is missing
 record	R8da862970f17	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	Rd137a10fd19a	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	Reac561f3a19a	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
@@ -8205,9 +8215,7 @@ record	Rdc20e4f4f8f7	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42b
 record	Rd03b53e240e4	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	Rc0717b15df07	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R7a3a9e75460e	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	R4ad8213342b6	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
-record	R68f032b08c36	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	R1375dfee2200	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R79baf703a79f	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]	tr	UNSUPPORTED	blood pressure and pulse, whose number runs into its unit; strict/repair-tsk-pulse.xsl draws them instead; reached only if the module is missing
 record	R25807d01067a	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	Rbfa6e19aa246	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R41294bb12681	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only

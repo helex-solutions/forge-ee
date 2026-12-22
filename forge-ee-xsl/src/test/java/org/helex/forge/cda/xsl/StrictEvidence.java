@@ -96,12 +96,15 @@ final class StrictEvidence {
         var factory = StrictSaxonFactory.create(resolver);
         String file = name.substring(name.lastIndexOf('/') + 1);
         Templates templates = factory.newTemplates(
-                entry.modules().contains(UNITS)
+                entry.modules().contains(PULSE)
                         ? new StreamSource(
                                 new java.io.StringReader("<xsl:stylesheet version=\"3.0\""
                                         + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
                                         + file
-                                        + "\"/><xsl:include href=\"../" + UNITS + "\"/>"
+                                        + "\"/>"
+                                        + (entry.modules().contains(UNITS)
+                                                ? "<xsl:include href=\"../" + UNITS + "\"/>"
+                                                : "")
                                         + (always ? "<xsl:include href=\"../" + PULSE + "\"/>" : "")
                                         + "</xsl:stylesheet>"),
                                 "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
