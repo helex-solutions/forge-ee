@@ -153,6 +153,9 @@ final class StrictInstrumenter {
     private static final String LAB_SECTION =
             "urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code='ANA']";
 
+    /** The name of a coded value. */
+    private static final String NAME = "@displayName";
+
     private static final String PATHOLOGY = "PatoloogiaUuringud";
     private static final java.util.Set<String> CHOOSES =
             java.util.Set.of("if", "choose", "when", "otherwise", "for-each");
@@ -197,6 +200,7 @@ final class StrictInstrumenter {
                     throw new IllegalStateException("catalogue record " + record.id() + " names another condition");
                 }
                 site.setAttribute("test", "true()");
+                nameUnnamed(site);
             } else if (record.action() == StrictCatalogue.Action.NAME) {
                 named.put(record, site);
             } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
@@ -569,10 +573,39 @@ final class StrictInstrumenter {
         Element each = doc.createElementNS(XSL, "xsl:for-each");
         each.setAttribute("select", select);
         Element value = doc.createElementNS(XSL, "xsl:value-of");
-        value.setAttribute("select", "@displayName");
+        value.setAttribute("select", NAME);
         each.appendChild(value);
+        each.appendChild(unnamed(doc, "."));
         td.appendChild(each);
         return td;
+    }
+
+    /**
+     * After each name in the cells of a result, the unprocessable words for a value that has none (HTML policy rule 20):
+     * an empty cell would say that no result was given.
+     */
+    private static void nameUnnamed(Element site) {
+        for (Node n = site.getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (!(n instanceof Element e)) continue;
+            String select = e.getAttribute("select");
+            if (XSL.equals(e.getNamespaceURI())
+                    && "value-of".equals(e.getLocalName())
+                    && site.getNamespaceURI() == null
+                    && (select.equals(NAME) || select.endsWith("/" + NAME))) {
+                String value = select.equals(NAME) ? "." : select.substring(0, select.length() - NAME.length() - 1);
+                site.insertBefore(unnamed(site.getOwnerDocument(), value), e.getNextSibling());
+            } else nameUnnamed(e);
+        }
+    }
+
+    /** The place of the words when the element at this path has no name to show; nothing when there is no element. */
+    private static Element unnamed(Document doc, String path) {
+        Element when = doc.createElementNS(XSL, "xsl:if");
+        when.setAttribute("test", path + "/self::*[not(normalize-space(" + NAME + "))]");
+        Element place = doc.createElementNS(null, "span");
+        place.setAttributeNS(null, MARKER, "{$" + NONCE_PARAM + "}:" + StrictParts.PLACE);
+        when.appendChild(place);
+        return when;
     }
 
     private static Element onlyChild(Element site) {

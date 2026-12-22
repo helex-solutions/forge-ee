@@ -206,21 +206,38 @@ public final class CdaStylesheets {
         }
     }
 
-    /** Strict output and the identities of the rules and resources used to produce it. */
+    /**
+     * Strict output and the identities of the rules and resources used to produce it.
+     *
+     * @param unprocessedParts how many parts of the page give way to the words {@code [ei saa töödelda]}, in the
+     *     language of the document; when there is one, a line at the top of the page says so
+     */
     public record StrictRendered(
             String html,
             String version,
             String entry,
             String declared,
             String resourceManifestSha256,
-            String rendererVersion) {}
+            String rendererVersion,
+            int unprocessedParts) {
+        /** A page on which every part is shown. */
+        public StrictRendered(
+                String html,
+                String version,
+                String entry,
+                String declared,
+                String resourceManifestSha256,
+                String rendererVersion) {
+            this(html, version, entry, declared, resourceManifestSha256, rendererVersion, 0);
+        }
+    }
 
     /**
      * Renders a national CDA document for reading under the strict policy (forge-ee-xsl/strict-policy): only an
      * entry the pinned catalogue approves renders, every resource it reads must match its pinned digest, the
-     * stylesheet's output is reparsed as HTML and rebuilt from an allowlist, and anything that cannot be classified
-     * safely fails the whole render. The result is complete HTML or an exception, never part of a page, and it is
-     * still untrusted: show it in a sandboxed frame under a restrictive Content-Security-Policy.
+     * stylesheet's output is reparsed as HTML and rebuilt from an allowlist. A part that cannot be shown safely gives
+     * way to fixed words, and the rest is shown; a problem that has no place on the page fails the whole render. The
+     * result is a complete page or an exception, and it is still untrusted: show it in a sandboxed frame under a restrictive Content-Security-Policy.
      *
      * @throws NullPointerException when {@code cda} or {@code options} is null
      * @throws CdaXmlException with one of the fixed categories {@code INVALID_XML}, {@code UNSUPPORTED_DOCUMENT},
@@ -249,29 +266,67 @@ public final class CdaStylesheets {
         }
         // Rule 8: the page's own CSS and scripts act on classes and ids, and a copied narrative element keeps its
         // attributes, presentational ones included. None of REFUSED_ATTRIBUTES is a CDA attribute, so any is refused;
-        // an ID fails only when the page acts on it.
-        if (input.refusedAttribute()) throw new CdaXmlException("UNSAFE_FIDELITY");
+        // an ID only when the page acts on it. An element of the narrative with one gives way (rule 20); any other
+        // element
+        // belongs to no place on the page.
+        StrictRender.Marked marked = marked(input, entry);
         // C3 and rule 8: the lab pages copy the document into an HTML comment, and a processing instruction whose data
         // ends in "--" ends that comment early, so the page's lab script fails and what follows becomes live markup.
         // Strict replaces that copy, so it would draw what the page does not: any instruction after the root's start
         // fails.
         if (input.bodyInstruction()) throw new CdaXmlException("UNSAFE_FIDELITY");
-        for (String id : input.ids()) if (entry.selectsId(id)) throw new CdaXmlException("UNSAFE_FIDELITY");
         String nonce = StrictRender.nonce();
-        byte[] intermediate = StrictRender.transform(entry, cda, nonce, options.maxIntermediateBytes());
-        String html = StrictHtmlReconstructor.reconstruct(
-                intermediate, options.maxIntermediateBytes(), options.maxHtmlBytes(), nonce, entry);
+        byte[] intermediate = StrictRender.transform(entry, cda, marked, nonce, options.maxIntermediateBytes());
+        StrictHtmlReconstructor.Page page = StrictHtmlReconstructor.reconstruct(
+                intermediate,
+                options.maxIntermediateBytes(),
+                options.maxHtmlBytes(),
+                nonce,
+                entry,
+                StrictParts.Words.of(input.language()));
+        if (marked != null && marked.mark().in(page.html())) throw new CdaXmlException("UNSAFE_FIDELITY");
         String version = entry.name().substring(0, entry.name().indexOf('/'));
         return new StrictRendered(
-                html, version, entry.name(), selection.href(), catalogue.sha256(), StrictRender.rendererVersion());
+                page.html(),
+                version,
+                entry.name(),
+                selection.href(),
+                catalogue.sha256(),
+                StrictRender.rendererVersion(),
+                page.parts());
     }
 
-    /** What the selection parse found: the stylesheet, and the class and id attributes the document carries. */
+    /** The elements of the narrative that give way because of an attribute the page acts on, or null for none. */
+    private static StrictRender.Marked marked(StrictInput input, StrictCatalogue.Entry entry) {
+        var elements = new java.util.HashMap<Integer, Boolean>();
+        for (Suspect suspect : input.suspects()) {
+            if (suspect.id() != null && !entry.selectsId(suspect.id())) continue;
+            if (suspect.element() < 0) throw new CdaXmlException("UNSAFE_FIDELITY");
+            elements.put(suspect.element(), suspect.group());
+        }
+        if (elements.isEmpty()) return null;
+        var mark = StrictMarkedDocument.Mark.notIn(input.privateUse());
+        if (mark == null) throw new CdaXmlException("UNSAFE_FIDELITY");
+        return new StrictRender.Marked(mark, elements);
+    }
+
+    /**
+     * An attribute the page may act on.
+     *
+     * @param id the id it gives, or null for an attribute refused in every entry
+     * @param element the element of the narrative that gives way for it, counted from 0 in the order of the document,
+     *     or -1 when it stands outside the narrative
+     * @param group whether that element is a table or a list
+     */
+    private record Suspect(String id, int element, boolean group) {}
+
+    /** What the selection parse found: the stylesheet, and what in the document the page could act on. */
     private record StrictInput(
             StrictStylesheetSelector.Selection selection,
-            boolean refusedAttribute,
+            java.util.List<Suspect> suspects,
             boolean bodyInstruction,
-            java.util.List<String> ids) {}
+            String language,
+            java.util.BitSet privateUse) {}
 
     /**
      * HTML policy rule 8: attributes a copied narrative element would carry into the page, where they hide, move or
@@ -279,9 +334,6 @@ public final class CdaStylesheets {
      * on white), a background image, a font face that draws other glyphs. None is a CDA attribute.
      */
     static final Set<String> REFUSED_ATTRIBUTES = Set.of("class", "color", "bgcolor", "background", "face");
-    // Also refused, on one element each (HTML policy rule 8): a form's name becomes a property of the page's document
-    // and replaces what its scripts call (name="createElement" stops every script); align on a table floats it, and on
-    // a caption moves it below the table. CDA has none of them.
 
     /**
      * C2/C3: a hardened parse of the document that also finds its single stylesheet instruction, and the attributes
@@ -321,22 +373,57 @@ public final class CdaStylesheets {
                     } else if ("urn:hl7-org:v3".equals(uri) && "nonXMLBody".equals(localName)) {
                         nonXmlBody = true;
                     }
-                    String element = StrictHtmlReconstructor.asciiLower(localName);
+                    int ordinal = ++elements;
+                    boolean hl7 = "urn:hl7-org:v3".equals(uri);
+                    if (narrative < 0 && hl7 && localName.equals("text") && "section".equals(open.peek())) {
+                        narrative = open.size();
+                    }
+                    if (open.size() == 1 && hl7 && localName.equals("languageCode") && language == null) {
+                        language = attributes.getValue("", "code");
+                    }
+                    int table = tables.isEmpty() ? -1 : tables.peek();
+                    if (hl7 && localName.equals("table")) table = ordinal;
+                    tables.push(table);
+                    open.push(hl7 ? localName : "");
+                    // A part of a table gives way with its table.
+                    int place = narrative < 0
+                            ? -1
+                            : table >= 0 && StrictMarkedDocument.TABLE_PARTS.contains(localName) ? table : ordinal;
+                    boolean group = place >= 0 && (place == table && table >= 0 || localName.equals("list"));
                     for (int i = 0; i < attributes.getLength(); i++) {
+                        note(attributes.getValue(i));
                         if (!attributes.getURI(i).isEmpty()) continue;
                         String name = StrictHtmlReconstructor.asciiLower(attributes.getQName(i));
-                        if (REFUSED_ATTRIBUTES.contains(name)) refusedAttribute = true;
-                        else if (name.equals("id")) ids.add(attributes.getValue(i));
-                        else if (name.equals("name") && element.equals("form")) refusedAttribute = true;
-                        else if (name.equals("align") && (element.equals("table") || element.equals("caption"))) {
-                            refusedAttribute = true;
-                        }
+                        if (StrictMarkedDocument.refused(localName, name))
+                            suspects.add(new Suspect(null, place, group));
+                        else if (name.equals("id")) suspects.add(new Suspect(attributes.getValue(i), place, group));
                     }
                 }
 
-                private boolean refusedAttribute;
+                @Override
+                public void endElement(String uri, String localName, String qName) {
+                    open.pop();
+                    tables.pop();
+                    if (open.size() == narrative) narrative = -1;
+                }
+
+                @Override
+                public void characters(char[] ch, int start, int length) {
+                    StrictMarkedDocument.Mark.note(ch, start, length, privateUse);
+                }
+
+                private void note(String value) {
+                    StrictMarkedDocument.Mark.note(value.toCharArray(), 0, value.length(), privateUse);
+                }
+
                 private boolean bodyInstruction;
-                private final java.util.List<String> ids = new java.util.ArrayList<>();
+                private int elements = -1;
+                private int narrative = -1;
+                private String language;
+                private final java.util.Deque<String> open = new java.util.ArrayDeque<>();
+                private final java.util.Deque<Integer> tables = new java.util.ArrayDeque<>();
+                private final java.util.List<Suspect> suspects = new java.util.ArrayList<>();
+                private final java.util.BitSet privateUse = new java.util.BitSet();
                 private boolean rootSeen;
                 private boolean nonXmlBody;
                 private int stylesheetCount;
@@ -369,7 +456,8 @@ public final class CdaStylesheets {
             StrictStylesheetSelector.Selection selection =
                     handler.stylesheetCount == 1 ? StrictStylesheetSelector.select(handler.stylesheet) : null;
             if (selection == null) throw new CdaXmlException("UNSUPPORTED_STYLESHEET");
-            return new StrictInput(selection, handler.refusedAttribute, handler.bodyInstruction, handler.ids);
+            return new StrictInput(
+                    selection, handler.suspects, handler.bodyInstruction, handler.language, handler.privateUse);
         } catch (javax.xml.parsers.ParserConfigurationException
                 | org.xml.sax.SAXNotRecognizedException
                 | org.xml.sax.SAXNotSupportedException

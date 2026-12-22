@@ -113,6 +113,33 @@ def report(n):
     return f'<reference typeCode="REFR"><externalDocument><id root="1.2.3" extension="R-{n}"/></externalDocument></reference>'
 
 
+def deeper(value='', ref='', text=''):
+    """An observation inside the analysis (or parameter) that holds a result of its own."""
+    return ana(value, ref, text).replace('code="ANA"', 'code="R"').replace('typeCode="REFR"', 'typeCode="COMP"')
+
+
+def antibiotic(name, body):
+    return ('<entryRelationship typeCode="COMP"><procedure classCode="PROC" moodCode="EVN">'
+            f'<code code="AB" displayName="{name}"/><statusCode code="completed"/>' + body
+            + '</procedure></entryRelationship>')
+
+
+def culture(*antibiotics):
+    return proc('culture', '<entryRelationship typeCode="COMP"><procedure classCode="PROC" moodCode="EVN">'
+                '<code code="C1" displayName="samastamine"/><statusCode code="completed"/>' + ''.join(antibiotics)
+                + '</procedure></entryRelationship>')
+
+
+def named(name, observation):
+    return observation.replace('code="R"', f'code="R" displayName="{name}"', 1)
+
+
+NA, K = rng(ivl('136', '145')), rng(ivl('3.5', '5.1'))
+# References with nothing to compare a result with, and what is shown when that of the analysis is NA.
+NO_REFERENCE = [('tühi', rng()), ('väärtuseta', rng('<value xsi:type="IVL_PQ"/>')),
+                ('muu', rng('<value xsi:type="CD" nullFlavor="OTH" displayName="muu"/>')), ('teadmata', rng('<value xsi:type="IVL_PQ" nullFlavor="UNK"/>')), ('tekst', rng(text='vt markust'))]
+SAID = [('tühi', NA), ('väärtuseta', NA), ('muu', rng(ivl('136', '145'), 'muu')), ('teadmata', NA), ('tekst', rng(ivl('136', '145'), 'vt markust'))]
+
 VALUES = [
     proc('within', ana(pq('5.5'), rng(ivl('3.5', '7.5')))),
     proc('above', ana(pq('8'), rng(ivl('3.5', '7.5')))),
@@ -410,6 +437,102 @@ DEFECTS = {
                                          '<code code="AB" displayName="antibiootikum"/><statusCode code="completed"/>'
                                          + ana(pq('1', 'mg/L'))
                                          + '</procedure></entryRelationship></procedure></entryRelationship>')]),
+    # A result kept one level deeper than its analysis (owner decision 2026-12-22, row 14). The page leaves the first
+    # unmarked beside its reference; it reads the normal one and the one with a reference above it as this module does.
+    'defect-nested-level1': ([proc('Naatrium', ana(inner=deeper(pq('147'), NA))),
+                              proc('normal', ana(inner=deeper(pq('140'), NA))),
+                              proc('reference above', ana(ref=NA, inner=deeper(pq('149')))),
+                              proc('reference below', ana(pq('151'), inner=deeper(ref=NA)))],
+                             [proc('Naatrium', ana(inner=deeper(pq('141'), NA))),
+                              proc('normal', ana(inner=deeper(pq('140'), NA))),
+                              proc('reference above', ana(ref=NA, inner=deeper(pq('149')))),
+                              proc('reference below', ana(pq('143'), inner=deeper(ref=NA)))]),
+    # A reference above the result and one of its own: its own decides and is shown.
+    'defect-nested-both': ([proc('Kaalium', ana(ref=NA, inner=deeper(pq('6.1'), K)) + param('teine', ana(pq('6.2'), K) + NA))],
+                           [proc('Kaalium', ana(pq('6.1'), K) + param('teine', ana(pq('6.2'), K)))]),
+    # Several, each with a reference of its own, or with none: a row each. 140 is no result of the range 3.5 to 5.1.
+    'defect-nested-several': ([proc('paneel', ana(text='ühine', inner=deeper(pq('147'), NA, 'esimene')
+                                                  + deeper(pq('4.0', 'mmol/kg'), K, 'teine') + deeper(pq('140', 'g/L')))
+                                    + param('param', ana(pq('3'))))],
+                              [proc('paneel', ana(pq('147'), NA, 'ühine\nesimene')),
+                               proc('paneel', ana(pq('4.0', 'mmol/kg'), K, 'ühine\nteine')),
+                               proc('paneel', ana(pq('140', 'g/L'), text='ühine') + param('param', ana(pq('3'))))]),
+    # A reference that is empty, null or only a text has nothing to compare with: the one of the analysis decides, as on
+    # the page, and is shown, with the text beside it.
+    'defect-nested-empty-reference': (
+        [proc(name, ana(ref=NA, inner=deeper(pq('147'), ref))) for name, ref in NO_REFERENCE]
+        + [proc('paneel', ''.join(param(name, ana(pq('147'), ref) + NA) for name, ref in NO_REFERENCE))]
+        + [culture(*(antibiotic(name, ana(pq('147'), ref) + NA) for name, ref in NO_REFERENCE))],
+        [proc(name, ana(pq('147'), ref)) for name, ref in SAID]
+        + [proc('paneel', ''.join(param(name, ana(pq('147'), ref)) for name, ref in SAID))]
+        + [culture(*(antibiotic(name, ana(pq('147'), ref)) for name, ref in SAID))]),
+    # The analysis has a result of its own, which the page shows: nothing of the other result stands beside it.
+    'defect-nested-own-result': (
+        [proc('oma', ana('<value xsi:type="INT" value="147"/>', inner=deeper(pq('4.0'), K, 'teise märkus')))],
+        [proc('oma', ana('<value xsi:type="INT" value="147"/>'))]),
+    # Level 3 is compared with the reference of the procedure: that one is shown, not none or another.
+    'defect-nested-level3-reference': (
+        [culture(antibiotic('ülal', ana(pq('9')) + rng(ivl(high='8'))),
+                 antibiotic('kaks', ana(pq('9')) + ana(ref=rng(ivl(high='10'))) + rng(ivl(high='8'))))],
+        [culture(antibiotic('ülal', ana(pq('9'), rng(ivl(high='8')))),
+                 antibiotic('kaks', ana(pq('9'), rng(ivl(high='8')))))]),
+    # What is said of the whole analysis, by itself or by an observation without a result, stands with each result.
+    'defect-nested-whole': (
+        [proc('paneel', ana(interp='kõik', inner=deeper(pq('147'), NA, 'esimene') + deeper(text='lisa')
+                            + deeper(pq('4.0'), K)))],
+        [proc('paneel', ana(pq('147'), NA, 'esimene\nlisa', 'kõik')), proc('paneel', ana(pq('4.0'), K, 'lisa', 'kõik'))]),
+    'defect-nested-named': (
+        [proc('paneel', ana(inner=named('Naatrium', deeper(pq('147'), NA)) + named('Kaalium', deeper(pq('4.0'), K))))],
+        [proc('paneel: Naatrium', ana(pq('147'), NA)), proc('paneel: Kaalium', ana(pq('4.0'), K))]),
+    # The analyses below follow the last of the rows, once.
+    'defect-nested-once': (
+        [proc('paneel', param('kaks', ana(pq('147'), NA) + ana(pq('4.0'), K) + antibiotic('all', ana(pq('1')))))],
+        [proc('paneel', param('kaks', ana(pq('147'), NA)) + param('kaks', ana(pq('4.0'), K) + antibiotic('all', ana(pq('1')))))]),
+    # A status is flagged by the value it stands for, against the reference of that value.
+    'defect-nested-status': (
+        [proc('kõrge', ana(ref=K, inner=deeper(pq('147'), NA)), status='active'),
+         proc('normis', ana(ref=K, inner=deeper(pq('140'), NA)), status='active')],
+        [proc('kõrge', ana(pq('147'), NA)), proc('normis', ana(pq('140'), NA))]),
+    # A result one level deeper still: the page loses it without a sign.
+    'defect-nested-too-deep': (
+        [proc('üks', ana(inner=deeper(ref=deeper(pq('147'), NA)))),
+         proc('paneel', param('kaks', ana(inner=deeper(pq('147'), NA)))),
+         culture(antibiotic('kolm', ana(inner=deeper(pq('147'), NA))))],
+        [proc('üks', ana(pq('147'), NA)), proc('paneel', param('kaks', ana(pq('147'), NA))),
+         culture(antibiotic('kolm', ana(pq('147'), NA)))]),
+    'defect-nested-level2': ([proc('paneel', param('kaks', ana(pq('147'), NA) + ana(pq('4.0'), K))
+                                   + param('oma', ana(pq('6.2'), K) + pq('7'))
+                                   + param('üks', ana(pq('5.9'), K)) + param('omad', ana(ref=NA) + pq('4.2') + K))],
+                             [proc('paneel', param('kaks', ana(pq('147'), NA)) + param('kaks', ana(pq('4.0'), K))
+                                   + param('oma', ana(pq('6.2'), K)) + param('oma', pq('7'))
+                                   + param('üks', ana(pq('5.9'), K)) + param('omad', pq('4.2') + K))]),
+    'defect-nested-level3': ([culture(antibiotic('kaks', ana(pq('1', 'mg/L'), rng(ivl(low='2')))
+                                                 + ana(pq('3', 'mg/L'), rng(ivl(low='2')))),
+                                      antibiotic('mõlemad', ana(pq('9', 'mg/L'), rng(ivl(high='8'))) + rng(ivl(high='10'))))],
+                             [culture(antibiotic('kaks', ana(pq('1', 'mg/L'), rng(ivl(low='2')))),
+                                      antibiotic('kaks', ana(pq('3', 'mg/L'), rng(ivl(low='2')))),
+                                      antibiotic('mõlemad', ana(pq('9', 'mg/L'), rng(ivl(high='8')))))]),
+    # What groups the rows cannot be read: no table. The row's own time is another cell, and stays out of it.
+    'defect-group-time': ([proc('üks', ana(pq('1'))), proc('kaks', ana(pq('2')), sample='2014051709')],
+                          [proc('üks', ana(pq('1'))), proc('kaks', ana(pq('2')), sample='201405170900')]),
+    # One of several results of a cell: the whole cell. The abnormal results beside it keep their marks.
+    'defect-part-among-results': (
+        [proc('enne', ana(pq('147'), NA)),
+         proc('kaks', ana(ref=NA, inner=deeper(pq('149')) + deeper('<value xsi:type="ST">5<br/>10</value>'))),
+         proc('pärast', ana(pq('148'), NA))],
+        [proc('enne', ana(pq('147'), NA)), proc('kaks', ana(ref=NA, inner=deeper(pq('149')) + deeper(pq('140')))),
+         proc('pärast', ana(pq('148'), NA))]),
+    # The result can be compared, but which of the two references it was compared with cannot be shown.
+    'defect-range-and-text': ([proc('Hemoglobiin', ana(pq('125'), rng(ivl('120', '160')) + rng(text='mehed')))],
+                              [proc('Hemoglobiin', ana(pq('125'), rng(ivl('120', '160'), 'mehed')))]),
+    'defect-reference-markup': ([proc('viide', ana(pq('7'), rng('<value xsi:type="ED">5<br/>10</value>'))),
+                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
+                                 culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
+                                         antibiotic('mitu', ana(ref=NA + rng(text='mehed'))))],
+                                [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">5 10</value>'))),
+                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5 10</value>'))),
+                                 culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5 10</value>'))),
+                                         antibiotic('mitu', ana(ref=rng(ivl('136', '145'), 'mehed'))))]),
     # The copy is serialized with indentation, which the script reads as text inside markup.
     # The same, in a document indented at its source: the interpretation holds only white space around its markup.
     'defect-markup-indented': ([proc('indented interpretation', ana(pq('7'), interp='\n          <reference value="#x"/>\n        '))],
@@ -441,6 +564,8 @@ cases['8.0-text'] = doc(TEXT[2:], '8.0 epikriis: text', V80)
 cases['8.0-nbsp'] = doc([proc('two\u00a0words', ana(pq('1')))], '8.0 epikriis: a non-breaking space', V80)
 # The 8.0 script cannot parse its copy of a document with a "<" in an attribute, and draws no table at all; 8.1 repairs
 # the copy first.
+cases['defect-8.0-nested'] = doc([proc('Naatrium', ana(inner=deeper(pq('147'), NA)))], '8.0: a result one level deeper', V80)
+cases['twin-8.0-nested'] = doc([proc('Naatrium', ana(inner=deeper(pq('141'), NA)))], 'twin of 8.0-nested', V80)
 cases['defect-8.0-attr-lt'] = doc([proc('lt &lt;5', ana(pq('1')))], '8.0 page without a table: a < in an attribute', V80)
 cases['twin-8.0-attr-lt'] = doc([proc('lt 5', ana(pq('1')))], 'twin of 8.0-attr-lt', V80)
 cases['defect-8.0-coded'] = doc(MATCH, 'a coded result equal to its reference', V80)
@@ -486,6 +611,9 @@ cases['defect-prefix-ext'] = prefixed(cases['values'], ext='ee', xsi='x')
 cases['twin-prefix-ext'] = cases['values']
 # An xsi:type with an empty prefix (":ED") is no type name: the page compares it as written and misses ED, and the port
 # reads it the same way (row 12 reads a prefixed type by namespace, and an empty prefix names none).
+# A cancelled analysis is marked whatever its reference says, so it does not read as normal.
+cases['part-nullified'] = doc([proc('tühine', ana(pq('125'), rng(ivl('120', '160')) + rng(ivl('130', '180'))),
+                                    status='nullified')], 'a cancelled analysis with two references')
 cases['type-empty-prefix'] = doc([proc('empty type prefix', ana('<value xsi:type=":ED">vaata kirjeldust</value>',
                                                                   rng(ivl('1', '2'))))], 'xsi:type=":ED"')
 
