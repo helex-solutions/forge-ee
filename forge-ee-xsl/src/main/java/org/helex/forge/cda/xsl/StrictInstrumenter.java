@@ -260,6 +260,12 @@ final class StrictInstrumenter {
         // After the variables of each row.
         units.forEach((record, site) -> units(site, record));
         guardPairs(root);
+        // The answers of 5.x have a row only for a result below the analysis; this needs no record, as it only refuses.
+        for (Element loop : instructions(root, "for-each"))
+            if (loop.getAttribute("select")
+                    .equals("urn:entry/urn:procedure[urn:entryRelationship/urn:observation/" + RESULT + "]"))
+                refuseWhen(
+                        loop, OWN_RESULT + " or " + ANALYSIS + TOO_DEEP, "a lab result that no row of its table shows");
         if (entryModule) {
             nameDoctypes(root);
             declareNonce(doc, root);
@@ -311,10 +317,14 @@ final class StrictInstrumenter {
             test = "count(" + values + "[normalize-space(.)]) > 1";
         } else {
             test = "count(" + values + "[" + SAYS + "]) > 1";
-            // The result of a row in an answer to a referral, which shows the unit of the reference alone.
+            // The result of a row in an answer to a referral. One of the analysis itself would leave the row empty.
             String select = site.getAttribute("select");
-            if (select.endsWith("urn:observation/" + RESULT) && !marksByComparing(site))
-                test += " or " + severalUnits(select.substring(0, select.length() - RESULT.length() - 1), RESULT);
+            if (select.endsWith("urn:observation/" + RESULT)) {
+                String analysis = select.substring(0, select.length() - RESULT.length() - 1);
+                test += " or " + analysis + "/urn:value[" + SAYS + "] or " + analysis + TOO_DEEP;
+                // The row shows the unit of the reference alone.
+                if (!marksByComparing(site)) test += " or " + severalUnits(analysis, RESULT);
+            }
         }
         Node at = site;
         while (param && at instanceof Element e && "param".equals(e.getLocalName())) at = nextElement(at);
@@ -496,21 +506,40 @@ final class StrictInstrumenter {
         if (XSL.equals(site.getNamespaceURI()) && nextElement(site) != null) {
             if ("data".equals(site.getAttribute("name")) && LAB_SECTION.equals(site.getAttribute("select"))) {
                 test = undatedByKey(site);
-                rowless = ROWLESS_BY_KEY;
+                // The table of the first answers shows only a result of the analysis itself, the others only one below.
+                boolean below = writes(site.getParentNode(), "urn:observation/" + RESULT);
+                rowless = "$data/" + (below ? OWN_RESULT : DEEPER_RESULT) + " or " + ROWLESS_BY_KEY;
             } else if ("allTimeList".equals(site.getAttribute("name"))) {
                 test = undatedInList(site);
                 // The table for the oldest documents goes by the times of results, and has a row for each.
                 if (instructions(site, "for-each").stream()
                         .allMatch(e -> e.getAttribute("select").equals("urn:entry/urn:procedure/urn:effectiveTime")))
                     rowless = ROWLESS_IN_LIST;
+                // It shows a result of the analysis itself only when it has a column for the time of one.
+                else if (instructions(site, "for-each").stream()
+                        .noneMatch(e -> e.getAttribute("select").equals(ANALYSIS + "/urn:effectiveTime")))
+                    rowless = OWN_RESULT;
             }
         }
         if (test == null)
             throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
         Element next = (Element) nextElement(site);
         refuseWhen(next, test, "a lab result without one time that its table is ordered by");
-        if (rowless != null) refuseWhen(next, rowless, "a lab result that no row of its table shows");
+        String deep = ("data".equals(site.getAttribute("name")) ? "$data/" : "") + ANALYSIS + TOO_DEEP;
+        refuseWhen(
+                next, rowless == null ? deep : deep + " or " + rowless, "a lab result that no row of its table shows");
     }
+
+    private static final String ANALYSIS = "urn:entry/urn:procedure/urn:entryRelationship/urn:observation";
+
+    /** A result that an analysis has itself: most of these tables show only one a level below, and leave its row empty. */
+    private static final String OWN_RESULT = ANALYSIS + "/urn:value[" + SAYS + "]";
+
+    private static final String DEEPER_RESULT = ANALYSIS + "//urn:observation/urn:value[" + SAYS + "]";
+
+    /** None of these tables, nor of the answers, looks further than one level below the analysis. */
+    private static final String TOO_DEEP =
+            "/urn:entryRelationship/urn:observation//urn:observation/urn:value[" + SAYS + "]";
 
     private static final String RESULT_BELOW = "//urn:observation/urn:value[" + SAYS + "]";
 
@@ -526,8 +555,9 @@ final class StrictInstrumenter {
             + "/urn:procedure/urn:entryRelationship/urn:observation/urn:code/@code = 'ANA'))";
 
     /** The table of 4.0 finds the results of a row by the codes of the analysis and of the parameter. */
-    private static final String ROWLESS_IN_LIST = "urn:entry/urn:procedure[not(urn:code/@code)]" + RESULT_BELOW
-            + " or urn:entry/urn:procedure/urn:entryRelationship/urn:observation[not(urn:code/@code)]" + RESULT_BELOW;
+    private static final String ROWLESS_IN_LIST = OWN_RESULT + " or urn:entry/urn:procedure[not(urn:code/@code)]"
+            + RESULT_BELOW + " or urn:entry/urn:procedure/urn:entryRelationship/urn:observation[not(urn:code/@code)]"
+            + RESULT_BELOW;
 
     private static String undatedByKey(Element data) {
         String analyses = LAB_SECTION + "/urn:entry/urn:procedure/";

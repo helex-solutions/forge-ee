@@ -501,6 +501,160 @@ class LabViewEquivalenceTest {
         assertEquals(0, LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())));
     }
 
+    private static final String CODE = "<code code=\"X\" displayName=\"NAME\"/>";
+
+    private static String observation(String name, String content) {
+        return "<entryRelationship><observation>" + CODE.replace("NAME", name) + content
+                + "</observation></entryRelationship>";
+    }
+
+    private static String procedure(String name, String content) {
+        return "<procedure>" + CODE.replace("NAME", name) + "<statusCode code=\"completed\"/>" + content
+                + "</procedure>";
+    }
+
+    private static String number(String value) {
+        return "<value xsi:type=\"PQ\" value=\"" + value + "\" unit=\"g/L\"/>";
+    }
+
+    private static String sampled(String day) {
+        return "<ext:specimen><ext:productOf><ext:process><ext:effectiveTime value=\"" + day
+                + "0900\"/></ext:process></ext:productOf></ext:specimen>";
+    }
+
+    /** The cells of the rows of a lab section with this analysis alone, or the refusal. */
+    private static List<List<String>> rows(String analysis) throws Exception {
+        var outcome = run(withEntry("<entry typeCode=\"COMP\">" + analysis + "</entry>"));
+        if (outcome.refusal() != null) return List.of(List.of(outcome.refusal()));
+        return Jsoup.parse(outcome.html()).select("table tr:has(> td)").stream()
+                .map(row -> row.select("> td").eachText())
+                .toList();
+    }
+
+    private static final String DAY = "<effectiveTime value=\"201405161030\"/>";
+
+    /** The page draws the sub-analyses that are procedures, and leaves out the others beside them. */
+    @Test
+    void aSubAnalysisOfEitherKindHasARow() throws Exception {
+        String inner = procedure("esimene", observation("tulemus", number("92.2")));
+        String one = "<entryRelationship>" + inner + "</entryRelationship>", two = observation("teine", number("93.3"));
+        for (String both : List.of(one + two, two + one)) {
+            var rows = rows(procedure("paneel", DAY + both));
+            assertEquals(3, rows.size(), rows.toString());
+            int first = both.startsWith("<entryRelationship><procedure>") ? 1 : 2;
+            assertTrue(rows.get(first).containsAll(List.of("esimene", "92.2")), rows.toString());
+            assertTrue(rows.get(3 - first).containsAll(List.of("teine", "93.3")), rows.toString());
+        }
+    }
+
+    /** A result where the page never looks has the words, and those beside it stay. */
+    @Test
+    void aResultThatNoRowReadsHasTheWords() throws Exception {
+        String good = observation("hea", number("77.7")), lost = observation("kadunud", number("93.3"));
+        String deep = lost;
+        for (int i = 0; i < 3; i++) deep = "<entryRelationship>" + procedure("samm", deep) + "</entryRelationship>";
+        for (String place : List.of(
+                "<entryRelationship><act>" + lost + "</act></entryRelationship>",
+                "<entryRelationship><organizer><component>" + lost.replaceAll("</?entryRelationship>", "")
+                        + "</component></organizer></entryRelationship>",
+                deep)) {
+            String page = rows(procedure("paneel", DAY + good + place)).toString();
+            assertTrue(page.contains("77.7") && !page.contains("93.3") && page.contains(LabTable.WORDS), page);
+        }
+        String page = rows(procedure("paneel", DAY + good)).toString();
+        assertTrue(!page.contains(LabTable.WORDS), page);
+    }
+
+    /** One cell cannot say which of two values belongs to which name. */
+    @Test
+    void resultsWithNamesOfTheirOwnHaveARowEach() throws Exception {
+        String two = observation("DX", number("92.2")) + observation("EX", number("4.4"));
+        for (String analysis : List.of(
+                procedure(
+                        "PX",
+                        DAY + "<entryRelationship><observation><code code=\"ANA\"/>" + two
+                                + "</observation></entryRelationship>"),
+                procedure("paneel", DAY + observation("PX", two)),
+                procedure(
+                        "paneel",
+                        DAY + "<entryRelationship>"
+                                + procedure(
+                                        "samm", "<entryRelationship>" + procedure("PX", two) + "</entryRelationship>")
+                                + "</entryRelationship>"))) {
+            var rows = rows(analysis);
+            assertTrue(rows.stream().anyMatch(r -> r.containsAll(List.of("PX: DX", "92.2"))), rows.toString());
+            assertTrue(rows.stream().anyMatch(r -> r.containsAll(List.of("PX: EX", "4.4"))), rows.toString());
+            // The same name is no difference, nor is that of the analysis.
+            var same = rows(analysis.replace("\"EX\"", "\"DX\""));
+            assertEquals(rows.size() - 1, same.size(), same.toString());
+        }
+    }
+
+    /** The unit of a coded result stands beside it, and "1" beside a text is none. */
+    @Test
+    void aValueWithAUnitAloneIsNoResult() throws Exception {
+        String coded = "<value xsi:type=\"CD\" code=\"POS\" displayName=\"positiivne\"/>",
+                text = "<value xsi:type=\"ED\">21.0</value>";
+        for (String[] pair :
+                new String[][] {{coded, "%", "positiivne"}, {coded, "1", "positiivne"}, {text, "1", "21.0"}})
+            for (String entry :
+                    atEachLevel("completed", pair[0] + "<value xsi:type=\"PQ\" unit=\"" + pair[1] + "\"/>")) {
+                var body = Jsoup.parse(run(withEntry(entry)).html()).body();
+                assertEquals(0, LabTable.unshown(LabTable.fromStrict(body, List.of())), entry);
+                var row = body.select("tr:has(> td:containsOwn(uuritav)) > td").eachText();
+                assertTrue(row.contains(pair[2]), row + entry);
+                if (pair[1].equals("%")) assertTrue(row.contains("%"), row + entry);
+            }
+    }
+
+    /** The heading of a group has one date, and every result below it is of that day. */
+    @Test
+    void aResultOfAnotherDayThanItsHeadingIsRefused() throws Exception {
+        List<List<String>> refused = List.of(List.of("lab view: an analysis with samples of different days"));
+        String own = sampled("20140516");
+        for (String[] analysis : new String[][] {
+            // Samples below: of another day than the analysis, or of two days.
+            {own, sampled("20140514"), sampled("20140516")},
+            {DAY, sampled("20140514"), ""},
+            {"", sampled("20140514"), sampled("20140516")},
+            {"", sampled("20140514"), ""}
+        }) assertEquals(refused, rows(days(analysis)), String.join(" ", analysis));
+        for (String[] analysis : new String[][] {
+            {own, sampled("20140516").replace("0900", "1200"), ""},
+            {own, "<effectiveTime value=\"201405170900\"/>", ""},
+            {DAY, sampled("20140516"), sampled("20140516")},
+            // Without a sample the time of a result does not count: the heading is the last one, as published.
+            {"", "<effectiveTime value=\"201405140900\"/>", "<effectiveTime value=\"201405160900\"/>"}
+        }) {
+            String page = rows(days(analysis)).toString();
+            assertTrue(page.contains("92.2") && page.contains("93.3"), page);
+        }
+        // The nearest sample is the result's own, whatever the step between says.
+        String between = procedure(
+                "paneel",
+                own + "<entryRelationship>"
+                        + procedure(
+                                "samm",
+                                sampled("20140514") + "<entryRelationship>"
+                                        + procedure(
+                                                "aine", sampled("20140516") + observation("tulemus", number("92.2")))
+                                        + "</entryRelationship>")
+                        + "</entryRelationship>");
+        assertTrue(rows(between).toString().contains("92.2"), rows(between).toString());
+        assertEquals(refused, rows(between.replaceFirst("(?s)(?<step>aine.*?)20140516", "${step}20140514")));
+        // One without a result has none that could stand under a wrong date.
+        String page = rows(procedure(
+                        "paneel", own + observation("hea", number("92.2")) + observation("tühi", sampled("20140514"))))
+                .toString();
+        assertTrue(page.contains("92.2"), page);
+    }
+
+    private static String days(String[] of) {
+        return procedure(
+                "paneel",
+                of[0] + observation("esimene", of[1] + number("92.2")) + observation("teine", of[2] + number("93.3")));
+    }
+
     /** The words for a result in another unit: Estonian, unless the document is Russian or English. */
     @Test
     void theWordsForAnotherUnitFollowTheLanguageOfTheDocument() throws Exception {

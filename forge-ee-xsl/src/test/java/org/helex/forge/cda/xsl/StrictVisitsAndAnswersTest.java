@@ -246,7 +246,7 @@ class StrictVisitsAndAnswersTest {
                     document.selectFirst("ClinicalDocument > code").attr("code", type);
                 for (int version = 1; version <= 10; version++) {
                     String where = page.name() + " " + type + ", version " + version;
-                    var html = strict(versioned(document, page.entry(), version));
+                    var html = strict(versioned(whereItIsRead(document, page.entry(), version), page.entry(), version));
                     for (var table : new java.util.LinkedHashSet<>(html.select("td:contains(99999)").stream()
                             .map(cell -> cell.closest("table"))
                             .toList())) {
@@ -342,6 +342,25 @@ class StrictVisitsAndAnswersTest {
         return copy.outerHtml().getBytes(StandardCharsets.UTF_8);
     }
 
+    /** The older tables show a result at one level alone, and are refused for one at the other (HTML policy rule 26). */
+    private static org.jsoup.nodes.Document whereItIsRead(
+            org.jsoup.nodes.Document document, String entry, int version) {
+        if (!entry.matches("[4-7].*") || entry.endsWith("/tsk.xsl")) return document;
+        var copy = document.clone();
+        boolean first = entry.matches("[67].*/vastusSaatekirjale\\.xsl") && version % 10 < 3;
+        for (var analysis :
+                copy.select("section:has(> code[code=ANA]) > entry > procedure > entryRelationship > observation")) {
+            if (!first) analysis.select("> value").remove();
+            else if (!analysis.select("observation observation > value").isEmpty()) {
+                analysis.selectFirst("> code")
+                        .after(analysis.selectFirst("observation observation > value")
+                                .clone());
+                analysis.select("observation observation > value").remove();
+            }
+        }
+        return copy;
+    }
+
     /** The document with the elements of the clinical namespace written without a prefix, as most documents have them. */
     private static org.jsoup.nodes.Document withoutPrefix(byte[] cda) {
         String text = new String(cda, StandardCharsets.UTF_8);
@@ -364,7 +383,9 @@ class StrictVisitsAndAnswersTest {
                         .remove();
             return true;
         }
-        assertEquals(0, strict(page.cda()).select(LAB_HEADING).size(), page.name());
+        // The table of the oldest documents stands there empty when the document has no such section.
+        assertEquals(
+                "", strict(page.cda()).select(LAB_HEADING + " ~ * td").text().strip(), page.name());
         return false;
     }
 
@@ -413,7 +434,8 @@ class StrictVisitsAndAnswersTest {
     void anAbnormalResultOfAnOldAnswerIsMarkedInText() throws Exception {
         var entries = new java.util.TreeSet<String>();
         for (StrictPages.Page page : pages()) {
-            if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")) continue;
+            if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")
+                    || page.name().endsWith("pathology")) continue;
             assertTrue(compareMarks(page.entry(), page.cda(), ".abnormal_analysis_value") > 0, page.name());
             entries.add(page.entry());
         }

@@ -357,9 +357,7 @@ LEVELS = [
          '<entryRelationship typeCode="COMP"><procedure classCode="PROC" moodCode="EVN">'
          '<code code="AB3" codeSystem="2.16.840.1.113883.6.1" displayName="Tsiprofloksatsiin"/>'
          '<statusCode code="nullified"/>' + ana(pq('1', 'mg/L')) + '</procedure></entryRelationship>'
-         '</procedure></entryRelationship>'
-         '<entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN">'
-         '<code code="IGNORED" displayName="observation next to a procedure"/>' + ana(pq('9')) + '</observation></entryRelationship>'),
+         '</procedure></entryRelationship>'),
     proc('level-2 own value', param('bold by translation',
          '<value xsi:type="CD" code="Q" displayName="kvalitatiivne"><translation code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.9"/></value>',
          extra='<text>level 2 note</text>')),
@@ -485,6 +483,7 @@ def statuses(*codes):
 
 # Portal defects (the port refuses or corrects these, as the owner decided on 2026-12-16) and the twin each one is
 # checked beside.
+POSITIVE = '<value xsi:type="CD" code="POS" displayName="positiivne"/>'
 DEFECTS = {
     'defect-status-level1': ([proc('aborted', ana(pq('1')), status='aborted')],
                              [proc('aborted', ana(pq('1')), status='completed')]),
@@ -668,6 +667,9 @@ DEFECTS = {
     # Each analysis under its own date (row 16), whichever comes first.
     'defect-dates': (dated('AB') + dated('BA') + dated('AC') + dated('CA'), dated('AB', 1) + dated('BA', 1) + dated('AC', 1) + dated('CA', 1)),
     'defect-two-sample-days': ([twice('201404010800', '201404030800')], [twice('201404030800', '201404031200')]),
+    'defect-sub-sample-days': (
+        [proc('paneel', param('üks', ana(pq('1')), spec('201405140900')) + param('kaks', ana(pq('2')), spec('201405160900')), sample=None)],
+        [proc('paneel', param('üks', ana(pq('1')), spec('201405160800')) + param('kaks', ana(pq('2')), spec('201405160900')), sample=None)]),
     'defect-nested-units': (
         [proc('ühikud', ana(inner=deeper(pq('5')) + deeper(pq('90', 'mg/dL')) + deeper('<value xsi:type="INT" value="7"/>'))),
          proc('üks ühikuta', ana(inner=deeper(pq('5')) + deeper('<value xsi:type="INT" value="8"/>'))),
@@ -741,6 +743,18 @@ DEFECTS = {
     'defect-nested-named': (
         [proc('paneel', ana(inner=named('Naatrium', deeper(pq('147'), NA)) + named('Kaalium', deeper(pq('4.0'), K))))],
         [proc('paneel: Naatrium', ana(pq('147'), NA)), proc('paneel: Kaalium', ana(pq('4.0'), K))]),
+    # Different names are a difference too, when unit, reference and remarks are the same.
+    'defect-nested-names': (
+        [proc('paneel', ana(inner=named('DX', deeper(pq('92.2'))) + named('EX', deeper(pq('4.4')))))],
+        [proc('paneel: DX', ana(pq('92.2'))), proc('paneel: EX', ana(pq('4.4')))]),
+    # Beside a sub-analysis written as a procedure, the page leaves out one that is an observation.
+    'defect-both-kinds': (
+        [proc('paneel', antibiotic('esimene', ana(pq('140'), NA)) + param('teine', ana(pq('147'), NA)))],
+        [proc('paneel', param('esimene', ana(pq('140'), NA)) + param('teine', ana(pq('147'), NA)))]),
+    # A coded result has no place for its unit, as a text has none; "1" beside a text is no unit.
+    'defect-coded-unit': (
+        [proc('kood', ana(POSITIVE + '<value xsi:type="PQ" unit="%"/>')), proc('tekst', ana(text('21.0') + '<value xsi:type="PQ" unit="1"/>'))],
+        [proc('kood', ana(POSITIVE.replace('/>', ' unit="%"/>'))), proc('tekst', ana(text('21.0', '1')))]),
     # The analyses below follow the last of the rows, once.
     'defect-nested-once': (
         [proc('paneel', param('kaks', ana(pq('147'), NA) + ana(pq('4.0'), K) + antibiotic('all', ana(pq('1')))))],

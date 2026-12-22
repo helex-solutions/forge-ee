@@ -98,6 +98,9 @@ case__defect-nested-own-result	correct	base: case__twin-nested-own-result
 case__defect-nested-whole	correct	base: case__twin-nested-whole
 case__defect-nested-named	correct	base: case__twin-nested-named
 case__defect-nested-once	correct	base: case__twin-nested-once
+case__defect-nested-names	correct	base: case__twin-nested-names
+case__defect-both-kinds	correct	base: case__twin-both-kinds
+case__defect-coded-unit	correct	base: case__twin-coded-unit
 case__defect-nested-status	correct	base: case__twin-nested-status; result: 147 => tellitud; result: 140 => tellitud
 # A result in another unit than its reference is not compared and says so; a number written as text is compared; each
 # analysis stands under its own date (owner decisions 2026-12-22, rows 15 to 17).
@@ -121,6 +124,7 @@ case__defect-units-two-bounds	refuse	bounds in two units
 case__defect-text-results	correct	base: case__twin-text-results
 case__defect-dates	correct	base: case__twin-dates
 case__defect-two-sample-days	refuse	an analysis with samples of different days
+case__defect-sub-sample-days	refuse	an analysis with samples of different days
 case__defect-nested-too-deep	part	a result deeper than the script reads	unshown: üks => result
 case__defect-nested-too-deep-2	part	a result deeper than the script reads	unshown: kaks => result
 case__defect-nested-too-deep-3	part	a result deeper than the script reads	unshown: kolm => result
