@@ -22,10 +22,10 @@ class StrictModuleTest {
      * Modules beside the lab ones that draw, each by a decision of the product owner (PROVENANCE-AND-FIDELITY.md §
      * Forge-owned modules). By name, so that another one needs a decision of its own.
      */
-    private static final java.util.Set<String> DRAWS = java.util.Set.of("controls-declaration.xsl");
+    private static final java.util.Set<String> DRAWS = java.util.Set.of();
 
     /** Modules that replace a published template that cannot run by its corrected later version, listed there too. */
-    private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl");
+    private static final java.util.Set<String> REPAIRS = java.util.Set.of();
 
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
     private static final Pattern REFUSAL =
@@ -63,19 +63,23 @@ class StrictModuleTest {
         assertTrue(seen >= 2, "the lab modules at least");
     }
 
-    /** A name above is not enough: the module must be described, with its decision, where a reviewer looks for it. */
+    /**
+     * A name above is not enough: the module must be described, with its decision, where a reviewer looks for it. Nor is
+     * a description: name, description and module come together, so that the policy tells of nothing that is not here.
+     */
     @Test
-    void everyModuleExemptedByNameIsDescribed() throws Exception {
+    void theModulesExemptedByNameAreTheOnesDescribed() throws Exception {
         String described = Files.readString(
                 Path.of(System.getProperty("forge.cda.reference")).resolveSibling("PROVENANCE-AND-FIDELITY.md"));
-        for (var names : List.of(DRAWS, REPAIRS))
-            for (String name : names)
-                assertTrue(
-                        Pattern.compile("(?m)^ +- `strict/" + Pattern.quote(name)
-                                        + "` \\(decided \\d{4}-\\d\\d-\\d\\d\\)")
-                                .matcher(described)
-                                .find(),
-                        name);
+        var modules = new java.util.TreeSet<String>();
+        var match = Pattern.compile("(?m)^ +- `strict/([^`]+)` \\(decided \\d{4}-\\d\\d-\\d\\d\\)")
+                .matcher(described);
+        while (match.find()) modules.add(match.group(1));
+        var exempted = new java.util.TreeSet<>(DRAWS);
+        exempted.addAll(REPAIRS);
+        assertEquals(exempted, modules);
+        for (String name : modules)
+            assertTrue(CdaStylesheets.class.getResource("/org/helex/forge/cda/xsl/strict/" + name) != null, name);
     }
 
     @Test
