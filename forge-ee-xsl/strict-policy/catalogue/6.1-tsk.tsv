@@ -4,6 +4,9 @@
 # Line 3518 writes text into the cell of an abnormal psychiatric finding before the attribute that marks it, an XSLT error
 # that 7.0 repaired. A document with such a finding is refused (RENDER_FAILED), the published 6.1 samples 1 and 3 among
 # them. The comparison with the published page rests on sample 1 with the two abnormal marks of those findings removed.
+# Two more kinds of document are refused. A free text with marks under a prefix ("ns:br", "ns:sup") is copied as it is, and a
+# browser runs its lines or digits together. A laboratory panel without a parameter, or with more than 100, gives its cell a
+# row count strict does not take.
 entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; compared on the published sample with two abnormal marks removed, a document with an abnormal psychiatric finding is refused; PROPOSED 2026-12-22 for the clinical owner's approval
 hide	id	print-select
 hide	class	show-in-print
@@ -54,7 +57,7 @@ site	6.1/tsk.xsl	3455	label	DROP	opener checkbox or its styled label for an expa
 site	6.1/tsk.xsl	3477	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	6.1/tsk.xsl	3495	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	6.1/tsk.xsl	3496	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
-site	6.1/tsk.xsl	3518	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	3518	td	KEEP	objective psychiatric finding; the abnormal case stops the stylesheet and is refused
 site	6.1/tsk.xsl	3535	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	6.1/tsk.xsl	3536	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	6.1/tsk.xsl	3812	div	DROP	side bar: section navigation menu, print menu, print choices and the logo

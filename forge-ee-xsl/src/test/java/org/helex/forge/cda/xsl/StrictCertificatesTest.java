@@ -125,11 +125,43 @@ class StrictCertificatesTest {
      */
     @Test
     void anAbnormalPsychiatricFindingIsRefusedIn61() throws Exception {
-        byte[] cda = StrictEvidence.naming(tsk("7.0"), "6.1/tsk.xsl");
-        assertThrows(CdaXmlException.class, () -> CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP));
+        String sample = new String(tsk("6.1"), StandardCharsets.UTF_8);
+        String text = "<ns:text>Psüühilise seisundi kirjeldus</ns:text>";
+        assertTrue(sample.contains(text));
+        // The one mark the sample was relieved of, so that nothing else tells this document from the one shown.
+        byte[] cda = sample.replaceFirst(text, text + "<ns:interpretationCode code=\"FINDING\"/>")
+                .getBytes(StandardCharsets.UTF_8);
+        var published =
+                assertThrows(CdaXmlException.class, () -> CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP));
+        var reasons = new StringBuilder();
+        for (Throwable cause = published; cause != null; cause = cause.getCause())
+            reasons.append(cause).append('\n');
+        assertTrue(reasons.toString().contains("line 3518 of module tsk.xsl"), reasons.toString());
         var refusal =
                 assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
         assertEquals("RENDER_FAILED", refusal.getMessage());
+    }
+
+    /**
+     * The page copies the marks of a free text as they are written. A browser does not know a prefixed one: it runs two
+     * lines together and draws 10 to the ninth as 109. Strict refuses such a document and shows the unprefixed marks.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aPrefixedMarkInAFreeTextIsRefused(String version) throws Exception {
+        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        String content = "<ns:content>Anamneesi tekst</ns:content>";
+        assertTrue(sample.contains(content));
+        for (String mark : List.of("esimene<%sbr/>teine", "10<%ssup>9</%ssup>")) {
+            byte[] plain = sample.replace(content, "<ns:content>" + mark.replace("%s", "") + "</ns:content>")
+                    .getBytes(StandardCharsets.UTF_8);
+            StrictEvidence.compare(version + "/tsk.xsl", plain);
+            byte[] prefixed = sample.replace(content, "<ns:content>" + mark.replace("%s", "ns:") + "</ns:content>")
+                    .getBytes(StandardCharsets.UTF_8);
+            var refusal = assertThrows(
+                    CdaXmlException.class, () -> CdaStylesheets.renderStrict(prefixed, StrictEvidence.OPTIONS), mark);
+            assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), mark);
+        }
     }
 
     @ParameterizedTest
