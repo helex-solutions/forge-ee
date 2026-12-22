@@ -286,7 +286,7 @@ class StrictCertificatesTest {
         Document doc = strict(tsk(version));
         var table = doc.selectFirst("h2:containsOwn(Laboratoorsed uuringud) ~ table");
         assertEquals(
-                "Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.",
+                "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.",
                 table.previousElementSibling().text());
         var row = table.selectFirst("tr:has(td:contains(B-HGB))");
         assertTrue(row.text().contains("75") && row.text().contains("130"), row.text());
@@ -948,8 +948,11 @@ class StrictCertificatesTest {
         var notes = new ArrayList<Boolean>();
         for (String cda : List.of(first, later, none)) {
             var before = labTable(strict(cda.getBytes(StandardCharsets.UTF_8))).previousElementSibling();
-            notes.add(before != null
-                    && before.text().equals("Selles dokumendis ei ole normist erinevad laboritulemused märgistatud."));
+            notes.add(
+                    before != null
+                            && before.text()
+                                    .equals(
+                                            "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud."));
         }
         assertEquals(List.of(true, true, false), notes);
     }

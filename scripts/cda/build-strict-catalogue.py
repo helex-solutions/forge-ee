@@ -174,8 +174,7 @@ REFERRAL_TYPE = "(urn:code/@code ='63.5') or (urn:code/@code ='63.6') or (urn:co
 VERSION = re.compile(r'number\(\$documentVersion\) < [1-9]|' + re.escape(REFERRAL_TYPE))
 VERSION_EITHER = re.compile(r'number\(\$documentVersion\) (<|>=) [1-9]')
 # The notes the product owner decided (rule 14, StrictCatalogue.NOTES).
-NOTES = {'Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.',
-         'Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.'}
+NOTES = {'Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.'}
 
 
 def place_style_problem(style, explained):
