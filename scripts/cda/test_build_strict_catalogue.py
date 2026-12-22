@@ -297,5 +297,70 @@ class NamesInCss(unittest.TestCase):
                 list(builder.names_after('#', text))
 
 
+
+class RuntimeLookups(unittest.TestCase):
+    """A stylesheet that reads a vocabulary at run time: a published file is pinned, an unpublished one needs a module."""
+    LABELS = '9.0/PS/epSOSDisplayLabels.xml'
+    MATCH = '/n1:SNOMEDCTInformation/n1:SNOMEDCTEntry'
+
+    def modules(self, entry, names, match=True):
+        """What the builder says of the look-ups of an entry whose only module defines these templates."""
+        templates = ''.join(f'<xsl:template name="{name}"' + (f' match="{self.MATCH}"/>' if name == 'show-unknownInfo' and match else '/>')
+                            for name in names)
+        with tempfile.NamedTemporaryFile('w', suffix='.xsl', dir=builder.XSL_ROOT / 'strict', prefix='test') as module:
+            module.write(f'<xsl:stylesheet version="3.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:n1="urn:hl7-org:v3">{templates}</xsl:stylesheet>')
+            module.flush()
+            name = 'strict/' + Path(module.name).name
+            with tempfile.TemporaryDirectory() as folder:
+                (Path(folder) / 'one.tsv').write_text(f'entry\t{entry}\tpilot\ttest\nmodule\t{name}\ttest\n', encoding='utf-8')
+                builder.SOURCES = Path(folder)
+                out, errors = builder.build()
+        return [e for e in errors if 'reads' in e], out
+
+    UNPUBLISHED = ['show-noneFlavor', 'show-unknownInfo', 'show-unitMeasures', 'check-unitMeasures']
+
+    def test_a_missing_vocabulary_without_a_module_is_refused(self):
+        errors, _ = self.modules('9.0/main.xsl', [])
+        self.assertEqual(4, len(errors), errors)
+        self.assertIn('show-noneFlavor of 9.0/PS/cdaCommon.xsl reads 9.0/EpsosRepository/NullFlavor.xml', errors[0])
+
+    def test_each_reader_of_a_missing_vocabulary_must_be_replaced(self):
+        for left in self.UNPUBLISHED:
+            errors, _ = self.modules('9.0/main.xsl', [name for name in self.UNPUBLISHED if name != left])
+            self.assertEqual(1, len(errors), errors)
+            self.assertIn(left, errors[0])
+
+    def test_a_reader_that_also_matches_must_be_replaced_for_both(self):
+        errors, _ = self.modules('9.0/main.xsl', self.UNPUBLISHED, match=False)
+        self.assertEqual(1, len(errors), errors)
+        self.assertIn('show-unknownInfo', errors[0])
+
+    def test_a_published_vocabulary_is_pinned(self):
+        errors, out = self.modules('9.0/main.xsl', self.UNPUBLISHED)
+        self.assertEqual([], errors)
+        digest = builder.hashlib.sha256((builder.XSL_ROOT / self.LABELS).read_bytes()).hexdigest()
+        self.assertIn(f'resource\t9.0/main.xsl\t{self.LABELS}\t{digest}\n', out)
+
+    def test_a_vocabulary_missing_in_one_version_is_not_taken_from_another(self):
+        errors, out = self.modules('4.0/main.xsl', self.UNPUBLISHED)
+        self.assertEqual(1, len(errors), errors)
+        self.assertIn('show-displayLabels of 4.0/PS/cdaCommon.xsl reads 4.0/PS/epSOSDisplayLabels.xml', errors[0])
+        self.assertNotIn('epSOSDisplayLabels', out)
+        self.assertEqual([], self.modules('4.0/main.xsl', self.UNPUBLISHED + ['show-displayLabels'])[0])
+
+    def test_a_look_up_that_cannot_be_read_is_refused(self):
+        tree = lambda select, more='': {'x.xsl': builder.parse((
+            '<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:param name="dir" select="\'../d\'"/>'
+            f'<xsl:template name="t">{more}<xsl:value-of select="{select}"/></xsl:template></xsl:stylesheet>').encode())}
+        variable = '<xsl:variable name="f" select="concat($dir,\'/a.xml\')"/>'
+        self.assertEqual([('x.xsl', 't', '../d/a.xml')], builder.lookups(tree('document($f)/a', variable), ['x.xsl']))
+        self.assertEqual([('x.xsl', 't', 'b.xml')], builder.lookups(tree("document('b.xml')/a"), ['x.xsl']))
+        for select, more in (('document(@href)', ''), ('document($f)', ''), ('document($f)', variable + variable),
+                             ("document('b.xml', /)", ''), ("document('b.xml')/a[document(@x)]", ''), ("doc('b.xml')", ''),
+                             ("document ('b.xml')", ''), ("unparsed-text('b.xml')", '')):
+            with self.assertRaises(ValueError, msg=select):
+                builder.lookups(tree(select, more), ['x.xsl'])
+
+
 if __name__ == '__main__':
     unittest.main()

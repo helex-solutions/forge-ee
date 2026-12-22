@@ -30,6 +30,10 @@ colour, a fixed height, a text size or a float needs an EXPLANATION: why nothing
 come from the candidate dependency closure and are re-checked against the vendored bytes. A module is pinned by the
 digest of its own bytes and checked like the closure: whatever it can emit must be classified too.
 
+A stylesheet that reads a file while the page is drawn is accepted when each file is published for that version, and
+pinned like the stylesheets, or when a module stands in place of every template that reads an unpublished one. The words
+such a module writes are ours; a file from another version never fills the place.
+
 A heading is one of HEADINGS, which the product owner decided, and must be a text of the same stylesheet. A note is one of
 NOTES, decided likewise; no stylesheet writes it.
 
@@ -517,6 +521,81 @@ def load_source(path, errors):
     return entry, hides, prelines, flags, modules, sites, headings, follows, own_rows
 
 
+# What reads a file while the page is drawn. Matched in every attribute: also in one that XSLT would not evaluate.
+READS = re.compile(r'(?<![\w.-])(?:[\w.-]+:)?(document|doc|doc-available|collection|uri-collection|unparsed-text(?:-lines|-available)?|json-doc|'
+                   r'stream-available|transform)\s*\(')
+LITERAL = r"'([^']*)'"
+CONCAT = re.compile(rf"concat\(\s*(?:{LITERAL}|\$([\w-]+))\s*,\s*{LITERAL}\s*\)")
+
+
+def lookups(trees, files):
+    """The files that the stylesheets read while a page is drawn: (stylesheet, named template, address from the stylesheet).
+
+    Only the one form that the published stylesheets have can be read: document() of a literal, or of a variable of the
+    same template that joins a literal, or a global parameter with a literal, with a literal. Raises ValueError otherwise.
+    """
+    literals = {}
+    for file in files:
+        for element in trees[file].children:
+            if element.is_xsl and element.local in ('param', 'variable') and 'name' in element.attrs:
+                literals.setdefault(element.attrs['name'], []).append(element.attrs.get('select', ''))
+    found = []
+    for file in files:
+        for element in walk(trees[file]):
+            for value in element.attrs.values():
+                calls = READS.findall(value)
+                if not calls:
+                    continue
+                where = f'{file}:{element.line}'
+                call = re.fullmatch(rf"document\((?:{LITERAL}|\$([\w-]+))\)([^()]*)", value)
+                if not call or not element.is_xsl or len(calls) != 1:
+                    raise ValueError(f'{where}: a look-up of a file in a form that cannot be read')
+                template = element
+                while template and not (template.is_xsl and template.local == 'template'):
+                    template = template.parent
+                if not template or 'name' not in template.attrs:
+                    raise ValueError(f'{where}: a look-up of a file outside a named template')
+                target = call[1]
+                if target is None:
+                    named = [e for e in walk(template) if e.is_xsl and e.local in ('variable', 'param') and e.attrs.get('name') == call[2]]
+                    joined = CONCAT.fullmatch(named[0].attrs.get('select', '')) if len(named) == 1 else None
+                    start = joined and joined[1]
+                    if joined and start is None:
+                        given = literals.get(joined[2], [])
+                        literal = re.fullmatch(LITERAL, given[0]) if len(given) == 1 else None
+                        start = literal and literal[1]
+                    if start is None:
+                        raise ValueError(f'{where}: a look-up of a file whose address cannot be read')
+                    target = start + joined[3]
+                found.append((file, template.attrs['name'], target))
+    return found
+
+
+def lookup_problems(name, trees, compiled, modules, pins, out):
+    """Pins each published file that the entry reads. An unpublished one needs a module in place of its reader."""
+    problems = []
+    try:
+        if lookups(trees, [m for m in trees if m not in compiled]):
+            problems.append(f'{name}: a module reads a file')
+        read = lookups(trees, compiled)
+    except ValueError as ex:
+        return problems + [f'{name}: {ex}']
+    for file, template, address in read:
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(file), address))
+        version = file.split('/')[0] + '/'
+        if target.startswith(version) and (XSL_ROOT / target).is_file():
+            if target not in pins:
+                pins[target] = hashlib.sha256((XSL_ROOT / target).read_bytes()).hexdigest()
+                out.append('\t'.join(['resource', name, target, pins[target]]))
+            continue
+        published = [e for e in trees[file].children if e.is_xsl and e.local == 'template' and e.attrs.get('name') == template]
+        replaced = [e for m in modules if m in trees for e in trees[m].children if e.is_xsl and e.local == 'template'
+                    and e.attrs.get('name') == template and all(e.attrs.get('match') == p.attrs.get('match') for p in published)]
+        if not replaced:
+            problems.append(f'{name}: {template} of {file} reads {target}, which is not published, and no module stands in its place')
+    return problems
+
+
 def record_id(file, path):
     return 'R' + hashlib.sha256((file + '\0' + path).encode('utf-8')).hexdigest()[:12]
 
@@ -536,8 +615,8 @@ def build():
             errors.append(f'{source.name}: {name} is not a candidate entry')
             continue
         spec = closure[name]
-        if spec.get('missing_compile') or spec.get('runtime_expressions'):
-            errors.append(f'{source.name}: {name} has unresolved includes or runtime document() targets')
+        if spec.get('missing_compile'):
+            errors.append(f'{source.name}: {name} has unresolved includes')
             continue
         out.append('\t'.join(['entry', name, status, note]))
         trees = {}
@@ -572,6 +651,8 @@ def build():
                 trees[imported] = parse(data)
                 if any(e.is_xsl and e.local in ('import', 'include') for e in walk(trees[imported])):
                     errors.append(f'{source.name}: {imported} imports further; only one level is pinned')
+        compiled = [file for file in trees if file in spec['compile_files']]
+        errors += lookup_problems(name, trees, compiled, [m for m in trees if m not in compiled], pins, out)
         hidden_classes = {t for k, t in hides_declared if k == 'class'}
         hidden_ids = {t for k, t in hides_declared if k == 'id'}
         for kind, token in hides_declared:
