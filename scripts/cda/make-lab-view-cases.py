@@ -269,6 +269,8 @@ TEXTS = [
     ('üle piiri', ana(text('&gt;100').replace('ED', 'ST'), FIO2), unread('&gt;100')),
     ('tühik', ana(text('1 000'), FIO2), unread('1 000')),
     ('alla teises ühikus', ana(apart('&lt;5', 'g/L'), FIO2), uncompared('&lt;5', 'g/L', '3.5 - 7.5 %')),
+    ('alla tekstväärtusega', ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>')),
+     ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>'))),
     ('alla tekstiga', ana(text('&lt;5'), rng(text='vt markust')), ana(text('&lt;5'), rng(text='vt markust'))),
     ('tekst viitena', ana(text('21.0'), rng(text='vt markust')), ana(text('21.0'), rng(text='vt markust'))),
 ]

@@ -2876,6 +2876,132 @@
        "level": 1,
        "shape": 2,
        "name": {
+        "text": "alla tekstväärtusega",
+        "raw": "alla tekstväärtusega"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5",
+          "raw": "<5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "vt markust",
+        "raw": "vt markust\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "alla tekstväärtusega",
+        "raw": "alla tekstväärtusega"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5",
+          "raw": "<5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "vt markust",
+        "raw": "vt markust\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "alla tekstväärtusega",
+        "raw": "alla tekstväärtusega"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5",
+          "raw": "<5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "vt markust",
+        "raw": "vt markust\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
         "text": "alla tekstiga",
         "raw": "alla tekstiga"
        },

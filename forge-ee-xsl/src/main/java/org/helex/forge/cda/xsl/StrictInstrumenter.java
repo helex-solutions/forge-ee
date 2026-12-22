@@ -126,9 +126,9 @@ final class StrictInstrumenter {
             + " if (number($b/@value) = number($b/@value)) then string(number($b/@value)) else $b/@value),"
             + " normalize-space($v)), '|')";
 
-    /** The same with the unit "1", and one text for every reference that says nothing. */
+    /** The same with one text for every reference that says nothing. */
     private static final String REFERENCE_OR_NONE =
-            "(" + REFERENCE.replace("[. != '1']", "") + " ! (if (translate(., '|', '') = '') then '' else .))";
+            "(" + REFERENCE + " ! (if (translate(., '|', '') = '') then '' else .))";
 
     /**
      * Whether the page leaves a result unmarked without having compared it. The result is a number, an interval or a
