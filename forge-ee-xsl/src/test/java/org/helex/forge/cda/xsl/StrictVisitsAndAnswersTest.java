@@ -384,6 +384,9 @@ class StrictVisitsAndAnswersTest {
                 var analysis = observation.parent().closest("observation");
                 if (observation.select("observation").size() > 1
                         || analysis != null && analysis.selectFirst("value[value=99999]") != null) continue;
+                // The table of 4.0 is refused when only some results of an analysis have a reference (rule 28).
+                if (analysis != null && analysis.selectFirst("> referenceRange") == null)
+                    analysis.append("<referenceRange><observationRange></observationRange></referenceRange>");
                 if (observation.selectFirst("> effectiveTime") == null)
                     observation.selectFirst("> code").after("<effectiveTime value=\"201401010101\"/>");
                 observation

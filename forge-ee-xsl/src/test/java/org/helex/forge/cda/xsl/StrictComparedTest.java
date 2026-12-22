@@ -138,10 +138,11 @@ class StrictComparedTest {
         }
         assertEquals(9, marks.size(), marks.toString());
         for (String entry : marks)
-            assertTrue(
-                    StrictCatalogue.pinned().entry(entry).records().values().stream()
-                            .anyMatch(r -> r.action() == StrictCatalogue.Action.COMPARED),
-                    entry);
+            for (var action : List.of(StrictCatalogue.Action.COMPARED, StrictCatalogue.Action.UNITS))
+                assertTrue(
+                        StrictCatalogue.pinned().entry(entry).records().values().stream()
+                                .anyMatch(r -> r.action() == action),
+                        entry + " " + action);
     }
 
     /** The tables that a script draws on the published page. It reads 3,5 as 3 and 1 000 as 1. */

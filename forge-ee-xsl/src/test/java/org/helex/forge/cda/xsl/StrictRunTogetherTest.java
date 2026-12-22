@@ -47,15 +47,15 @@ class StrictRunTogetherTest {
      * records would lose its tests with them.
      */
     private static final String CHECKS = """
-            4.0/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=2 SINGLE=2
-            5.0/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2
-            5.0/vastusSaatekirjale.xsl APART=2 COMPARED=1 DATED=1 REFERENCE=1 SINGLE=4
-            5.1/ambulatoorne.xsl       COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 SPACE=2
-            5.1/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2
-            5.1/vastusSaatekirjale.xsl APART=2 COMPARED=1 DATED=1 REFERENCE=1 SINGLE=4
-            5.2/ambulatoorne.xsl       COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 SPACE=2
-            5.2/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2
-            5.2/vastusSaatekirjale.xsl APART=2 COMPARED=1 DATED=1 REFERENCE=1 SINGLE=4
+            4.0/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=2 SINGLE=2 UNITS=2
+            5.0/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            5.0/vastusSaatekirjale.xsl APART=2 COMPARED=1 DATED=1 REFERENCE=1 SINGLE=4 UNITS=3
+            5.1/ambulatoorne.xsl       COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 SPACE=2 UNITS=3
+            5.1/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            5.1/vastusSaatekirjale.xsl APART=2 COMPARED=1 DATED=1 REFERENCE=1 SINGLE=4 UNITS=3
+            5.2/ambulatoorne.xsl       COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 SPACE=2 UNITS=3
+            5.2/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            5.2/vastusSaatekirjale.xsl APART=2 COMPARED=1 DATED=1 REFERENCE=1 SINGLE=4 UNITS=3
             6.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2
             6.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2
             6.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1
@@ -190,7 +190,7 @@ class StrictRunTogetherTest {
                 continue;
             refusedAt(entry, 5, GRID, change);
         }
-        // 5 and 5.0 are one number, and a result without a reference says nothing against that of the row.
+        // 5 and 5.0 are one number.
         drawn(
                 entry,
                 5,
@@ -199,14 +199,25 @@ class StrictRunTogetherTest {
                         .nextElementSibling()
                         .selectFirst("referenceRange low")
                         .attr("value", "3.0")));
-        drawn(
+        // A result without a reference says nothing against that of the row, unless the row marks results.
+        Consumer<Element> later = same.andThen(value -> value.closest("entry")
+                .nextElementSibling()
+                .select("referenceRange")
+                .remove());
+        if (showsUnits(entry)) refusedAt(entry, 5, GRID, later);
+        else drawn(entry, 5, GRID, later);
+        // The row shows none, so the reference of the later result would be lost.
+        refusedAt(
                 entry,
                 5,
                 GRID,
-                same.andThen(value -> value.closest("entry")
-                        .nextElementSibling()
-                        .select("referenceRange")
-                        .remove()));
+                same.andThen(
+                        value -> value.closest("entry").select("referenceRange").remove()));
+    }
+
+    /** The tables that mark by comparing show the unit of such a result instead ({@link StrictUnitsTest}). */
+    private static boolean showsUnits(String entry) {
+        return CHECKS.lines().anyMatch(line -> line.startsWith(entry + " ") && line.contains(" UNITS="));
     }
 
     /** The tables print the unit of the reference alone: a result in another unit would be read in that one. */
@@ -219,7 +230,7 @@ class StrictRunTogetherTest {
                 {"g/L", "g/L", "shown"},
                 {"g/L", "g / l", "shown"},
                 {"g/L", "", "shown"},
-                {"g/L", "1", "shown"},
+                {"g/L", "1", "refused"},
                 {"g/L", "mg/L", "refused"},
                 {"g/L", "G/L", "refused"},
                 {"", "mg/L", reference ? "refused" : "shown"},
@@ -231,16 +242,19 @@ class StrictRunTogetherTest {
                     if (reference) value.parent().parent().parent().appendChild(range(3, 9, "g/L"));
                     value.attr("value", "777").attr("unit", units[0]);
                     Element next = twin(first);
-                    next.select("referenceRange").remove();
+                    // A row that marks shows a result without a reference in none of its own.
+                    if (!showsUnits(entry)) next.select("referenceRange").remove();
                     next.select("value[value=777]").attr("value", "888").attr("unit", units[1]);
                     for (Element e : next.getAllElements())
                         if (e.normalName().endsWith("effectivetime") && e.hasAttr("value")) e.attr("value", "20200102");
                 };
                 String where = entry + " " + reference + " " + String.join(", ", units);
-                if (units[2].equals("refused")) refusedAt(entry, 5, GRID, two);
+                if (units[2].equals("refused") && !showsUnits(entry)) refusedAt(entry, 5, GRID, two);
                 else {
                     String shown = drawn(entry, 5, GRID, two);
                     assertTrue(shown.contains("777") && shown.contains("888"), where);
+                    if (units[2].equals("refused") && (reference || !units[1].equals("1")))
+                        assertTrue(shown.contains("888 " + units[1].replace("1", "[võrdlemata")), where);
                 }
             }
     }
@@ -250,7 +264,7 @@ class StrictRunTogetherTest {
     void aResultIsNeverReadInTheUnitOfItsReference(String entry) throws Exception {
         // The first row of an analysis and a later one are written by two loops.
         for (boolean later : new boolean[] {false, true})
-            for (String unit : List.of("g/L", "g/l", "", "mg/L", "G/L")) {
+            for (String unit : List.of("g/L", "g/l", "", "1", "mg/L", "G/L")) {
                 Consumer<Element> one = value -> {
                     Element analysis = value.parent().parent().parent();
                     if (later) {
@@ -262,7 +276,8 @@ class StrictRunTogetherTest {
                     analysis.appendChild(range(3, 9, "g/L"));
                     value.attr("value", "777").attr("unit", unit);
                 };
-                if (unit.matches("mg/L|G/L")) refused(entry, LAB + " > value[value]", "777", one);
+                if (unit.matches("1|mg/L|G/L") && !showsUnits(entry))
+                    refused(entry, LAB + " > value[value]", "777", one);
                 else shown(entry, LAB + " > value[value]", "777", one);
             }
     }

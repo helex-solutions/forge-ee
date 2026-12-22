@@ -11,6 +11,7 @@ hide	class	show_text_in_print
 preline	class	text_content
 flag	class	abnormal_analysis_value
 flag	class	abnormal_analysis_valueabnormal_analysis_value
+module	strict/units.xsl	forge-owned: functions for the units of a result and its reference in the lab table (HTML policy rule 28); it writes no element and replaces no template
 site	5.1/vastusSaatekirjale.xsl	16	meta	DROP	page metadata
 site	5.1/vastusSaatekirjale.xsl	17	meta	DROP	page metadata
 site	5.1/vastusSaatekirjale.xsl	18	script	DROP	page script; strict output runs no script
@@ -86,6 +87,9 @@ site	5.1/vastusSaatekirjale.xsl	1399	for-each	SINGLE	only one value is expected 
 site	5.1/vastusSaatekirjale.xsl	1427	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
 site	5.1/vastusSaatekirjale.xsl	1446	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
 site	5.1/vastusSaatekirjale.xsl	1585	variable	COMPARED	a result the page cannot compare with this reference would stand without a mark; it is refused (HTML policy rule 24)
+site	5.1/vastusSaatekirjale.xsl	1400	call-template	UNITS	the unit of a result in another unit than its reference, and that the two are not compared (HTML policy rule 28)
+site	5.1/vastusSaatekirjale.xsl	1447	call-template	UNITS	the unit of a result in another unit than its reference, and that the two are not compared (HTML policy rule 28)
+site	5.1/vastusSaatekirjale.xsl	1755	value-of	UNITS	the unit of a reference, which the page does not show when it stands on the bounds (HTML policy rule 28)
 site	5.1/vastusSaatekirjale.xsl	1207	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
 site	5.1/vastusSaatekirjale.xsl	1408	for-each	APART	several remarks would follow each other with nothing between them; refused when their numbers would touch (HTML policy rule 22)
 site	5.1/vastusSaatekirjale.xsl	1454	for-each	APART	several remarks would follow each other with nothing between them; refused when their numbers would touch (HTML policy rule 22)
