@@ -33,6 +33,7 @@ class StrictHtmlReconstructorTest {
                             "record\tR000000000009\tt/e.xsl\t" + SHA + "\t/a[9]\ttitle\tDROP\ta title not to show",
                             "record\tR00000000000a\tt/e.xsl\t" + SHA + "\t/a[10]\ttitle\tKEEP\tthe page title",
                             "record\tR00000000000b\tt/e.xsl\t" + SHA + "\t/a[11]\ttd\tKEEP\tfinding cell",
+                            "record\tR00000000000c\tt/e.xsl\t" + SHA + "\t/a[12]\tspan\tKEEP\tlab result",
                             "")
                     .getBytes(StandardCharsets.UTF_8))
             .entry("t/e.xsl");
@@ -247,6 +248,12 @@ class StrictHtmlReconstructorTest {
         assertTrue(reconstruct(cell).contains("<td>Süda (!)</td>"));
         assertTrue(reconstruct(cell.replace("red-left-border", "x")).contains("<td>Süda</td>"));
         assertEquals("UNSAFE_FIDELITY", failure(cell.replace(mark("R00000000000b"), "")));
+        // The older epicrises mark a lab result on a span inside its cell.
+        String span = "<table><tr><td>1 <span class='red-left-border'" + mark("R00000000000c")
+                + "><b>361</b></span></td></tr></table>";
+        assertEquals(
+                "1 361 (!)", Jsoup.parse(reconstruct(span)).selectFirst("td").text());
+        assertEquals("UNSAFE_FIDELITY", failure(span.replace(mark("R00000000000c"), "")));
         assertEquals("UNSAFE_FIDELITY", failure("<p class='red-left-border'" + mark("R000000000002") + ">x</p>"));
         // The lab module writes the same marker.
         try (var in = CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + "strict/labs.xsl")) {
@@ -347,6 +354,29 @@ class StrictHtmlReconstructorTest {
         assertEquals("UNSAFE_FIDELITY", failure("<iframe" + mark("R000000000008") + ">x</iframe><p>after</p>"));
         assertEquals("UNSAFE_FIDELITY", failure("<script" + mark("R000000000006") + ">x()</script>"));
         assertEquals("UNSAFE_FIDELITY", failure("<template" + mark("R000000000006") + "><p>x</p></template>"));
+    }
+
+    @Test
+    void theNursingEpicrisisStylesPassAndTheirNeighboursDoNot() {
+        var doc = Jsoup.parse(reconstruct("<h2 style='padding-top: 0px'>Algus</h2><p style='color:brown'>"
+                + "<b>KINNITAMATA EPIKRIIS - TEENUS JÄTKUB!</b></p>"));
+        assertEquals("Algus", doc.selectFirst("h2").text());
+        assertEquals(
+                "KINNITAMATA EPIKRIIS - TEENUS JÄTKUB!",
+                doc.selectFirst("p > b").text());
+        assertTrue(doc.select("[style]").isEmpty());
+        for (String style : new String[] {"padding-top:-20px", "padding:0px", "color:brown;background:brown"})
+            assertEquals("UNSAFE_FIDELITY", failure("<p style='" + style + "'>1</p>"), style);
+    }
+
+    @Test
+    void theOldAnswersTextSizePassesAndNoOtherDoes() {
+        var doc = Jsoup.parse(reconstruct("<table style='font-size: 12px;line-height: 17px;'><tr><td><b>Sugu: </b>"
+                + "<span>naine</span></td></tr></table>"));
+        assertEquals("Sugu: naine", doc.selectFirst("table td").text());
+        assertTrue(doc.select("[style]").isEmpty());
+        for (String style : new String[] {"font-size:1px", "font-size:12%", "line-height:0", "line-height:1px"})
+            assertEquals("UNSAFE_FIDELITY", failure("<p style='" + style + "'>1</p>"), style);
     }
 
     @Test

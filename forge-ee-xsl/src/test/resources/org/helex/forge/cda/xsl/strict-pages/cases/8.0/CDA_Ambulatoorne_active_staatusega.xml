@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.0/XSL/ambulatoorne.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!--Märksõna muudatuste otsinguks = Versioon 8-->
+	<!--Märksõna muudatuste otsinguks = Versioon 9-->
+	<!--Märksõna muudatuste otsinguks = Versioon 10-->
+	<!-- Mall: Tehniline dokumendi tüüp  [1] -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Mall: Standardi versiooni number [1]: Ambulatoorne epikriis, versioon nr 10-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.5.10"/>
+	<!-- Mall: Dokumendi number [1]-->
+	<!-- OID ja dokumendi number peavad moodustama unikaalse kombinatsiooni üle kõikide DL dokumentide-->
+	<id root="DokumendiNumbriOID" extension="113"/>
+	<!-- Mall: Dokumendi tüüp: ambulatoorne epikriis [1]-->
+	<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+	<!-- Mall: Pealkiri [1]-->
+	<title>Ambulatoorne epikriis</title>
+	<!-- Mall: Koostamise aeg [1]-->
+	<effectiveTime value="20141116114723"/>
+	<!--Mall: Konfidentsiaalsus [1]-->
+	<!-- konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="V" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="suletud">
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule-->
+		<translation code="R" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="piiratud"/>
+		<!--konfidentsiaalsuse tunnus arstile-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!-- Mall: Keel  [1]-->
+	<languageCode code="EST"/>
+	<!--Mall: Haigusjuhtumi number [1]-->
+	<!-- Haigusjuhtumi OID ja number peavad moodustama unikaalse kombinatsiooni üle kõikide DL haigusjuhtude-->
+	<setId root="HaigusjuhtumiOID" extension="31 300"/>
+	<!--Mall: Versiooni number [1]-->
+	<versionNumber value="1"/>
+	<!--Mall: Patsient_epikriis [1]-->
+	<recordTarget typeCode="RCT">
+		<!-- isiku roll dokumendis (tehniline).  "PAT" - patsient -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi kood ja OID  [1]-->
+			<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga. Näites on kasutatud Eesti isikukoodi OID-i-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!--tegelik elukoht  [0..1]-->
+			<addr use="PHYS">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<!--maakond-->
+				<county>Harju maakond</county>
+				<!--vald/linn-->
+				<city>Tallinn</city>
+				<!-- streetAddressLine kasutatakse mitte-struktureeritud aadressi korral-->
+				<!--<streetAddressLine>Eesti, Harju maakond, Tallinn, Toompuiestee 30-25, 50706</streetAddressLine>-->
+				<!--Tänav-->
+				<streetName>Toompuiestee</streetName>
+				<!--maja nr-->
+				<houseNumber>30</houseNumber>
+				<!--korter-->
+				<additionalLocator>25</additionalLocator>
+				<!-- EHAK klassifikaatori kood-->
+				<unitID>0614</unitID>
+				<!--postiindeks-->
+				<postalCode>10149</postalCode>
+			</addr>
+			<telecom value="tel:+37250000005"/>
+			<telecom value="mailto:patsient.test@example.org"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- ees- ja perekonnanimi  [0..1]-->
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+				</name>
+				<!-- sugu  [1]-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg  [0..1]-->
+				<birthTime value="19890505"/>
+				<!--Mall: Muud osalejad [0..*]-->
+				<!-- sünnikoht [0..1]-->
+				<!-- NB! CDA skeemi laiendus!!!  COCT_MT030200UV04.Person -->
+				<!-- Mall: Patsiendi töökoht [0..1]-->
+				<!-- NB! CDA skeemi laiendus!!! PRPA_MT201102UV01.PatientOfOtherProvider-->
+				<!-- Mall: Patsiendi perearst [0..1]-->
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- Mall: Tervishoiutöötaja_autor [1]-->
+	<author typeCode="AUT">
+		<!-- seotud objekti loomise kuupäev ja kellaaeg (dokumendi koostamise aeg) [1]-->
+		<time value="20140516114723"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- tervishoiutöötaja (arsti) kood  [1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+			<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+			<!--Mall: Eriala [0..1]-->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!-- eriala kood ja nimetus-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E260" assigningAuthorityName="ortopeedia"/>
+			</ext:asLicencedEntity>
+			<!-- laienduse lõpp-->
+			<!-- tervishoiutöötaja tüüp (tehniline)  [1]-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!-- ees-ja perekonnanimi  [1]-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Mari</given>
+					<!-- perekonnanimi-->
+					<family>Mänd</family>
+				</name>
+			</assignedPerson>
+			<!-- MALL: Tervishoiuasutus_autor [1]-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--asutuse kood. OID näitab, et asutus on THA-s registreeritud  [1] -->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- asutuse nimi  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<!-- asutuse kontaktandmed algus  [1..*] -->
+				<telecom value="tel:+3725000001"/>
+				<telecom value="mailto:info.haigla@example.org"/>
+				<telecom value="fax:+3725000001"/>
+				<!-- asutuse kontaktandmed lõpp -->
+				<!-- asutuse aadress või konkreetse korpuse (praksise) tegevuskoha aadress  [1]-->
+				<addr use="PHYS">
+					<!-- riigi kood -->
+					<country>EST</country>
+					<!-- maakond-->
+					<county>Harju</county>
+					<!-- linn/vald-->
+					<city>Tallinn</city>
+					<!-- kasutatakse struktureerimata aadressi korral-->
+					<!--<streetAddressLine>Eesti, Harju maakond, J.Sütiste 19, 50700</streetAddressLine>-->
+					<!-- tänav/küla-->
+					<streetName>J.Sütiste</streetName>
+					<!--maja nr-->
+					<houseNumber>19</houseNumber>
+					<!--EHAKi kood-->
+					<unitID>0784</unitID>
+					<!-- postiindeks-->
+					<postalCode>50700</postalCode>
+				</addr>
+				<!-- asutuse aadress lõpp-->
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- Mall: Vastutaja [1]-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse (TTO) registrikood  [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- vastutaja asutuse nimetus  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!--Mall: Kontaktisik [0..*]-->
+	<participant typeCode="NOT">
+		<associatedEntity classCode="PRS">
+			<!-- kontaktisiku isikukood ja OID  [0..1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="39107077773"/>
+			<!-- kontaktisiku liik (seos patsiendiga)  [1]-->
+			<code code="11" codeSystem="1.3.6.1.4.1.28284.6.2.3.5.2" codeSystemName="Patsiendi kontaktisikud" displayName="muu sugulane"/>
+			<!-- kontaktid  [1..*]-->
+			<telecom value="tel:+37250000004"/>
+			<!-- kontaktisiku ees-ja perekonnanimi [1]-->
+			<associatedPerson>
+				<name>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+					<!-- eesnimi -->
+					<given>Janec</given>
+				</name>
+			</associatedPerson>
+		</associatedEntity>
+	</participant>
+	<!-- Mall: Seotud dokument [0..1]-->
+	<!--Mall: Saatekirja number [0..1]-->
+	<!--Mall: Koondhaigusjuht [1]-->
+	<componentOf>
+		<encompassingEncounter>
+			<!-- haigusjuhtumi number ja OID [1] -->
+			<!-- Haigusjuhtumi OID ja haigusjuhtumi number peavad moodustama unikaalse kombinatsiooni üle kõikide DL haigusjuhtude-->
+			<id root="HaigusjuhtumiOID" extension="31 300"/>
+			<!-- haigusjuhtumi liik [1] -->
+			<code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Ambulatoorne haigusjuht"/>
+			<!-- haigusjuhtumi algus- ja lõppaeg [1] -->
+			<effectiveTime>
+				<!-- haigusjuhtumi alguskuupäev ja kellaaeg-->
+				<low value="20140504143000"/>
+				<!-- haigusjuhtumi lõppkuupäev ja kellaaeg. Versioon 10: lõppkuupäev võib puududa kinnitamata (active) staatusega ambulatoorse epikriisi korral
+				<high value="20140515143000"/>-->
+			</effectiveTime>
+			<!-- NB! CDA skeemi laiendus! COCT_MT010000UV01 -->
+			<!--Mall: Koondhaigusjuht_AMB [1]  ja Mall: Haigusjuhtumi laiendus [1] -->
+			<ext:encounter ext:HL7-ClassName="ENC" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+				<!-- haigusjuhtumi number ja OID [1] -->
+				<ext:id root="HaigusjuhtumiNumbriOID" extension="31 300"/>
+				<!--haigusjuhtumi liik [1] -->
+				<ext:code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Ambulatoorne haigusjuht"/>
+				<!-- haigusjuhtumi staatus [1] .Versioon 10: kinnitamata (active) staatusega ambulatoorse epikriisi korral on haigusjuhtumi staatus 'active'-->
+				<ext:statusCode code="active"/>
+				<!-- saabumise viis [1] -->
+				<ext:admissionReferralSourceCode code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.10.2" codeSystemName="Patsiendi pöördumise viis" displayName="tuli ise"/>
+				<!--patsient algus (sama, mis <recordTarget><patientRole> -->
+				<ext:subject>
+					<ext:patient>
+						<!--patsiendi isikukood või tundmatu isiku kood [1] -->
+						<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+						<ext:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+						<!-- patsiendi staatus, alati "active" [1] -->
+						<ext:statusCode code="active"/>
+						<ext:patientPerson>
+							<!-- patsiendi nimi [1] . Kui ei ole teada, siis edastatakse tühi element sõnumis-->
+							<ext:name>
+								<!-- eesnimi-->
+								<ext:given>Ly</ext:given>
+								<!-- perenimi-->
+								<ext:family>Cuusk</ext:family>
+							</ext:name>
+						</ext:patientPerson>
+					</ext:patient>
+				</ext:subject>
+				<!--patsient lõpp-->
+			</ext:encounter>
+			<!--Mall: Suunaja [0..1] -->
+		</encompassingEncounter>
+	</componentOf>
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!--Mall: Ambulatoorne haigusjuhtum [1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) "AMBS" [1] -->
+					<code code="AMBS" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Ambulatoorne haigusjuht"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Ambulatoorne haigusjuhtum</title>
+					<!-- sektsiooni sisu inimloetaval kujul [1]-->
+					<text>
+						<paragraph>
+							<content>
+Külastused 
+Visiidi kuupäev Pöördumise erakorralisus Tüüp Liik 
+04.05.2014 1 - plaaniline 2 - koduvisiit 1 - esmane 
+12.05.2014 1 - plaaniline 1 - visiit 1 - esmane
+14.05.2014 1 - plaaniline 1 - visiit 2 - korduv
+Surma aeg: 15.05.2014 kell 12:00
+							</content>
+						</paragraph>
+					</text>
+					<!--Mall: Ambulatoorne visiit [1..*]-->
+					<entry typeCode="COMP">
+						<encounter classCode="ENC" moodCode="EVN">
+							<!-- ravil viibimine (tehniline) [1] "AMB" -->
+							<code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.1" codeSystemName="Ravil viibimine" displayName="ambulatoorne haigusjuht">
+								<!-- visiidi liik [1]-->
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.30.2" codeSystemName="Visiidi liik" displayName="esmane" xsi:type="CD"/>
+								</qualifier>
+								<!-- visiidi tüüp [1]-->
+								<qualifier>
+									<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.32.1" codeSystemName="Visiidi tüüp" displayName="koduvisiit" xsi:type="CD"/>
+								</qualifier>
+							</code>
+							<!-- visiidi kuupäev ja kellaaeg [1]-->
+							<effectiveTime value="20140504123045"/>
+							<!-- pöördumise erakorralisus [1]-->
+							<priorityCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.65.1" codeSystemName="Pöördumise erakorralisus" displayName="plaaniline"/>
+						</encounter>
+					</entry>
+					<!--Mall: Ambulatoorne visiit-->
+					<entry typeCode="COMP">
+						<encounter classCode="ENC" moodCode="EVN">
+							<!-- ravil viibimine (tehniline) [1] "AMB"-->
+							<code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.1" codeSystemName="Ravil viibimine" displayName="ambulatoorne haigusjuht">
+								<!-- visiidi liik [1]-->
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.30.2" codeSystemName="Visiidi liik" displayName="esmane" xsi:type="CD"/>
+								</qualifier>
+								<!-- visiidi tüüp [1]-->
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.32.1" codeSystemName="Visiidi tüüp" displayName="visiit" xsi:type="CD"/>
+								</qualifier>
+							</code>
+							<!-- visiidi kuupäev ja kellaaeg [1]-->
+							<effectiveTime value="20140512123045"/>
+							<!-- pöördumise erakorralisus [1]-->
+							<priorityCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.65.1" codeSystemName="Pöördumise erakorralisus" displayName="plaaniline"/>
+						</encounter>
+					</entry>
+					<!--Mall: Ambulatoorne visiit-->
+					<entry typeCode="COMP">
+						<encounter classCode="ENC" moodCode="EVN">
+							<!-- ravil viibimine (tehniline) [1] "AMB"-->
+							<code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.1" codeSystemName="Ravil viibimine" displayName="ambulatoorne haigusjuht">
+								<!-- visiidi liik [1]-->
+								<qualifier>
+									<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.30.2" codeSystemName="Visiidi liik" displayName="korduv" xsi:type="CD"/>
+								</qualifier>
+								<!-- visiidi tüüp [1]-->
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.32.1" codeSystemName="Visiidi tüüp" displayName="visiit" xsi:type="CD"/>
+								</qualifier>
+							</code>
+							<!-- visiidi kuupäev ja kellaaeg [1]-->
+							<effectiveTime value="20140514123045"/>
+							<!-- pöördumise erakorralisus [1]-->
+							<priorityCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.65.1" codeSystemName="Pöördumise erakorralisus" displayName="plaaniline"/>
+						</encounter>
+					</entry>
+					<!--Versioon 9 lisatud: MALL: Surmaaeg [0..1]-->
+				</section>
+			</component>
+			<!-- Versioon 9: eemaldatud mall: Surm [0..1] ja Surma aeg [0..1]-->
+			<!-- Mall: Lõplik kliiniline diagnoos [0..1]. Versioon 8: muudetud-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "DGN"-->
+					<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Lõplik kliiniline diagnoos"/>
+					<!-- sektsiooni pealkiri [1]  -->
+					<title>Lõplik kliiniline diagnoos</title>
+					<!-- tekstilise kirjelduse algus-->
+					<text>
+						<paragraph>
+							<content>
+Põhihaigus :  Z20.9 Ühekordne või pikaajaline kontakt täpsustamata nakkushaigusega
+
+					</content>
+						</paragraph>
+					</text>
+					<!-- tekstilise kirjelduse lõpp -->
+					<!-- Mall: Põhihaiguse diagnoos [1].-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- observation liik (tehniline) "DGN" [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus (tehniline): lõplik [1]-->
+							<statusCode code="completed"/>
+							<!-- diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1]-->
+							<value code="Z20.9" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Ühekordne või pikaajaline kontakt täpsustamata nakkushaigusega" xsi:type="CD">
+								<!-- arsti sõnaline diagnoos [1]-->
+								<originalText>Pikaajaline kontakt haigestunud lähedasega (abikaasa)</originalText>
+								<!-- Mall: Diagnoosi statistline liik [1]-->
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="+"/>
+								</qualifier>
+							</value>
+							<!-- diagnoosi liik (põhihaigus "MAIN") [1]-->
+							<interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Põhihaigus"/>
+							<!--Mall: Patomorfoloogiline diagnoos [0..*] Versioon 8: lisatud-->
+							<!--Mall: Pahaloomulise kasvaja levik [0..1] Versioon 8: tõstetud eraldi entry alt põhihaiguse või kaasuva haiguse alla -->
+						</observation>
+					</entry>
+					<!-- Mall: Põhihaiguse tüsistus [0..*] -->
+					<!--Mall: Kaasuv haigus [0..*] -->
+                    <entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<!-- observation liik (tehniline) "DGN" [1]-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<!-- staatus (tehniline): lõplik [1]-->
+							<statusCode code="completed"/>
+							<!-- diagnoosi RHK-10 kood ja diagnoosi nimetus RHK-10 järgi [1]-->
+							<value code="U07.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="COVID-19, laboratoorselt kinnitatud" xsi:type="CD">
+								<!-- arsti sõnaline diagnoos [1] -->
+								<originalText>COVID-19, laboratoorselt kinnitatud</originalText>
+								<!-- Mall: Diagnoosi statistline liik [1]-->
+								<qualifier>
+									<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="-"/>
+								</qualifier>
+							</value>
+							<!-- diagnoosi liik (kaasuv haigus "BY_ILLNESS") [1] -->
+							<interpretationCode code="BY_ILLNESS" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Kaasuv haigus"/>
+						</observation>
+					</entry>
+					<!--Mall: Välispõhjus [0..*] -->
+				</section>
+			</component>
+			<!--Mall: Anamnees [1]-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) "ANAM" [1]-->
+					<code code="ANAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Anamnees, diagnoosi põhjendus ja haiguse kulg"/>
+					<!-- sektsiooni pealkiri [1]-->
+					<title>Anamnees, diagnoosi põhjendus ja haiguse kulg</title>
+					<!-- anamnees [1]-->
+					<text>
+						<!-- struktureerimata kirjeldus: anamnees ja haiguse kulg
+						<paragraph ID="ANAMSUM">
+							<content>Parema põlveliigese väline deformatsioon koos koormus- ja rahuoleku valusündroomiga pikemat aega.   Konservatiivne ravi edutu ja nüüd TEP op-le 
+						Vasaku põlveliigese TEP op 2004.a 
+						01.02.07.a Op- TEP genu dx- NexGen LPS tüüpi tsemendiline põlveliigese alloendoprotees </content>
+						</paragraph>-->
+						<!-- anamneesi, dgn ja haiguse kulg sisu, kui võimalik struktureeritud-->
+						<list ID="ANMALIST">
+							<item ID="ANA">
+								<caption>Anamnees</caption>
+								<content>Anamneesi tekst </content>
+							</item>
+							<item ID="DGN">
+								<caption>Diagnoosi põhjendus</caption>
+								<content>Diagnoosi põhjenduse tekst</content>
+							</item>
+							<item ID="CASE">
+								<caption>Haiguse kulg</caption>
+								<content>Haiguse kulg - tekst</content>
+							</item>
+						</list>
+					</text>
+					<!-- anamnees lõpp-->
+				</section>
+			</component>
+			<!--Mall: Allergia sektsioon [0..1]-->
+			<!--Mall: Objektiivse leiu sektsioon [0..1]-->
+			<!--Mall: Uuringu/Protseduuri sektsioon [0..1]-->
+			<!-- Mall: Endoskoopia uuringu sektsioon [0..1] -->
+			<!-- Mall: Radioloogilise uuringu sektsioon [0..1] Versioon 8: muudetud-->
+			<!--Mall: Patoloogia uuringud sektsioon [0..1] Versioon 8, Versioon 9: muudetud-->
+			<!--Mall: Operatsiooni sektsioon [0..1]-->
+			<!-- Mall: Analüüsi sektsioon [0..1] Versioon 8 ja Versioon 10: muudetud-->
+			<!-- Mall: Immuniseerimise sektsioon [0..1]-->
+			<!--Mall: Kokkuvõte patsiendi ravist [1]-->
+            <component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) [1] "SUM" -->
+					<code code="SUM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Kokkuvõte patsiendi ravist"/>
+					<!-- sektsiooni pealkiri [1] -->
+					<title>Kokkuvõte patsiendi ravist</title>
+					<!-- kokkuvõte [1]-->
+					<text>
+						<!-- kokkuvõtte sisu struktureerimata kujul -->
+						<paragraph ID="SUMSUM">
+							<content>..Kokkuvõtte sisu kirjeldus ...</content>
+						</paragraph>
+						<!-- kokkuvõtte sisu, kui võimalik, struktureeritud kujul-->
+						<list ID="SUMLIST">
+							<item ID="DRUG">
+								<caption>Manustatud ravimid</caption>
+								<content>...Manustatud ravimite kirjeldus...</content>
+							</item>
+							<item ID="PRC">
+								<caption>Protseduurid</caption>
+								<content>...Teostatud protseduuride kirjeldus...</content>
+							</item>
+						</list>
+					</text>
+					<!-- tekstiline kirjeldus lõpp-->
+				</section>
+			</component>
+			<!-- Mall: Režiimi ja ravialased soovitused [0..1]-->
+			<!--Mall: Töökorralduse (-keskkonna) muutmise sektsioon [0..1]-->
+			<!--Mall: Väljakirjutatud ravimite sektsioon [0..1]-->
+			<!--Mall: Väljastatud dokumendid [0..1]-->
+			<!--Mall: Ambulatoorsele vastuvõtule pöördumine [0..1]-->
+			<!--Mall: Telemeditsiini konsultatsiooni sektsioon [0..1]-->
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>

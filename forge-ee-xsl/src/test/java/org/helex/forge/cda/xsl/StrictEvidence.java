@@ -9,6 +9,7 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -145,12 +146,62 @@ final class StrictEvidence {
         var result = CdaStylesheets.renderStrict(cda, OPTIONS);
         assertEquals(name, result.entry());
         var strict = Jsoup.parse(result.html());
+        removeLabTables(strict);
+        assertEquals(audit.body().text(), strict.body().text(), name);
+    }
+
+    /**
+     * Asserts that a document's strict page is its draft reference, byte for byte, or writes the reference under
+     * {@code -Pforge.cda.reference.update}. A reference shows that the output is stable; it is not approved as right.
+     */
+    static void compareReference(String file, byte[] cda) throws Exception {
+        Path reference = Path.of(System.getProperty("forge.cda.reference")).resolve(file);
+        String html = CdaStylesheets.renderStrict(cda, OPTIONS).html();
+        if (Boolean.getBoolean("forge.cda.reference.update")) {
+            Files.createDirectories(reference.getParent());
+            Files.writeString(reference, html);
+            return;
+        }
+        assertTrue(Files.exists(reference), file + " is missing; run with -Pforge.cda.reference.update");
+        assertEquals(Files.readString(reference), html, file);
+    }
+
+    /**
+     * Asserts that the strict page marks exactly the values the published page marks as abnormal by a class alone, and
+     * returns how many. Compared by their text, so a mark on the wrong value fails even when the number is right.
+     */
+    static int compareMarks(String name, byte[] cda, String flaggedOnThePage) throws Exception {
+        var published = new ArrayList<String>();
+        for (var value : Jsoup.parse(
+                        CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
+                .select(flaggedOnThePage)) published.add(value.text());
+        var result = CdaStylesheets.renderStrict(cda, OPTIONS);
+        assertEquals(name, result.entry());
+        var page = Jsoup.parse(result.html());
+        removeLabTables(page);
+        var strict = new ArrayList<String>();
+        for (var value : page.select("td, th, span")) {
+            if (!value.ownText().endsWith(StrictHtmlReconstructor.ABNORMAL_MARKER.strip())) continue;
+            String text = value.text();
+            strict.add(text.substring(
+                            0,
+                            text.length()
+                                    - StrictHtmlReconstructor.ABNORMAL_MARKER
+                                            .strip()
+                                            .length())
+                    .strip());
+        }
+        assertEquals(published, strict, name);
+        return published.size();
+    }
+
+    /** Takes out what a lab module drew, which the published page holds only once its script ran. */
+    private static void removeLabTables(Document strict) {
         for (var table : strict.select("table")) {
             var head = table.selectFirst("> thead > tr");
             if (head != null && head.children().eachText().equals(LabTable.HEADER))
                 table.parent().parent().remove();
         }
-        assertEquals(audit.body().text(), strict.body().text(), name);
     }
 
     /** The record of the vendored template the lab module overrides: the script-filled lab block. */

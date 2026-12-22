@@ -167,6 +167,9 @@ final class StrictHtmlReconstructor {
      * {@code Bold} copied into a style. {@code text-align:left} and {@code line-height:1.6} move no text;
      * {@code border:0px} draws nothing; {@code word-wrap:break-word} only breaks a word too long for its box, which
      * on the published page can split a long number across two lines and in strict output never does.
+     * {@code padding-top:0px} takes space away above a line. {@code color:brown} is the colour of a warning whose
+     * words say what it warns of; strict output shows the words and not the colour. {@code font-size:12px} and
+     * {@code line-height:17px} are the text of one table, readable at that size with space between its lines.
      */
     static final Set<String> NEUTRAL_STYLES = Set.of(
             "text-align:left",
@@ -174,8 +177,12 @@ final class StrictHtmlReconstructor {
             "border:0px",
             "line-height:1.6",
             "padding:8px",
+            "font-size:12px",
+            "line-height:17px",
             "min-width:220px",
-            "max-width:300px");
+            "max-width:300px",
+            "padding-top:0px",
+            "color:brown");
 
     static final String CARRIED_BLOCK = "display:block";
     /**
@@ -373,7 +380,7 @@ final class StrictHtmlReconstructor {
     }
 
     /** Trims CSS white space (space, tab, line feed, carriage return, form feed) and nothing else. */
-    private static String cssTrim(String s) {
+    static String cssTrim(String s) {
         return s.replaceAll("^[ \\t\\n\\r\\f]+|[ \\t\\n\\r\\f]+$", "");
     }
 
@@ -434,11 +441,16 @@ final class StrictHtmlReconstructor {
             }
             boolean flagged = element.classNames().stream().anyMatch(entry.flagClasses()::contains);
             // Rule 12: only a reviewed site may say that a finding is abnormal.
-            if (flagged && (record == null || !(tag.equals("td") || tag.equals("th")))) {
+            if (flagged && (record == null || !(tag.equals("td") || tag.equals("th") || tag.equals("span")))) {
                 throw new CdaXmlException("UNSAFE_FIDELITY");
             }
             boolean childPreline = preline || element.classNames().stream().anyMatch(entry.prelineClasses()::contains);
-            boolean block = blockStyle(element.attr("style"));
+            boolean block = false;
+            if (record != null && record.style() != null) {
+                // Rule 8: the style reviewed at this site and no other; it is left out like every style.
+                if (!StrictPlaceStyle.matches(record.style(), element.attr("style")))
+                    throw new CdaXmlException("UNSAFE_FIDELITY");
+            } else block = blockStyle(element.attr("style"));
             boolean rebuilt = (block && !(BLOCK_ALREADY.contains(tag) || BLOCKS.contains(tag)))
                     || (BLOCKS.contains(tag) && !ALLOWED.contains(tag));
             if (block && ALLOWED.contains(tag) && !INLINE.contains(tag) && !BLOCK_ALREADY.contains(tag)) {

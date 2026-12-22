@@ -1,0 +1,25 @@
+# Nursing epicrises. No published sample names 9.0: it is shown the 8.2 one.
+page	8.0/oendusepikriis.xsl	samples/readable/NURSING_EPICRISIS_V1.xml
+page	8.1/oendusepikriis.xsl	cases/8.1/CDA_Kodu-ja_iseseisva_statsionaarse_oenduse_epikriis.xml
+page	8.2/oendusepikriis.xsl	samples/nursing/CDA_Kodu-ja_iseseisva_statsionaarse_oenduse_epikriis.xml
+page	9.0/oendusepikriis.xsl	samples/nursing/CDA_Kodu-ja_iseseisva_statsionaarse_oenduse_epikriis.xml
+missing	8.0/oendusepikriis.xsl	Haigusjuhtumi nr OenduslooNumber. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.0/oendusepikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/oendusepikriis.xsl	Saatekiri: Saatekiri õendusabiteenusele nr SaatekirjaNumber.	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.0/oendusepikriis.xsl	Vaata annustamist	link that opens content the strict page shows
+missing	8.0/oendusepikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.1/oendusepikriis.xsl	Haigusjuhtumi nr OenduslooNumber. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/oendusepikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/oendusepikriis.xsl	Saatekiri: Saatekiri õendusabiteenusele nr SaatekirjaNumber.	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/oendusepikriis.xsl	Vaata annustamist	link that opens content the strict page shows
+missing	8.1/oendusepikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.2/oendusepikriis.xsl	Haigusjuhtumi nr OenduslooNumber. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.2/oendusepikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.2/oendusepikriis.xsl	Saatekiri: Saatekiri õendusabiteenusele nr SaatekirjaNumber.	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.2/oendusepikriis.xsl	Vaata annustamist	link that opens content the strict page shows
+missing	8.2/oendusepikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/oendusepikriis.xsl	Haigusjuhtumi nr OenduslooNumber. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	9.0/oendusepikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/oendusepikriis.xsl	Saatekiri: Saatekiri õendusabiteenusele nr SaatekirjaNumber.	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	9.0/oendusepikriis.xsl	Vaata annustamist	link that opens content the strict page shows
+missing	9.0/oendusepikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows

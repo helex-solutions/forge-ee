@@ -10,6 +10,7 @@ hide	id	print-version-part
 hide	class	openable
 hide	class	show-cell-only-in-print
 preline	class	text_content
+flag	class	abnormal-analysis-value
 site	5.2/epikriis.xsl	21	meta	DROP	page metadata
 site	5.2/epikriis.xsl	22	meta	DROP	page metadata
 site	5.2/epikriis.xsl	23	script	DROP	page script; strict output runs no script
@@ -80,8 +81,10 @@ site	5.2/epikriis.xsl	2810	input	DROP	lab-table print selection checkbox or its 
 site	5.2/epikriis.xsl	2811	label	DROP	lab-table print selection checkbox or its label; UI only
 site	5.2/epikriis.xsl	2836	input	DROP	lab-table print selection checkbox or its label; UI only
 site	5.2/epikriis.xsl	2837	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/epikriis.xsl	2859	span	KEEP	lab result; the class the stylesheet computes for it alone marks an abnormal one
 site	5.2/epikriis.xsl	2887	input	DROP	lab-table print selection checkbox or its label; UI only
 site	5.2/epikriis.xsl	2888	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/epikriis.xsl	2912	span	KEEP	lab result; the class the stylesheet computes for it alone marks an abnormal one
 site	5.2/epikriis.xsl	3268	td	KEEP	content the screen view shows only in print or on click
 site	5.2/epikriis.xsl	3470	h2	KEEP	content the screen view shows only in print or on click
 site	5.2/epikriis.xsl	3471	p	KEEP	content the screen view shows only in print or on click

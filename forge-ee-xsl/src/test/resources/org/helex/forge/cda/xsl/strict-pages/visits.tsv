@@ -1,0 +1,76 @@
+# Outpatient and day care epicrises. No published sample names 9.0: it is shown the 8.1 one.
+page	5.1/ambulatoorne.xsl	cases/5.1/CDA_Ambulatoorne.xml
+page	5.2/ambulatoorne.xsl	cases/5.2/CDA_Ambulatoorne.xml
+page	6.0/ambulatoorne.xsl	cases/6.0/CDA_Ambulatoorne.xml
+page	7.0/ambulatoorne.xsl	samples/readable/EPICRISIS_OUTPATIENT_V9.xml
+page	8.0/ambulatoorne.xsl	samples/readable/EPICRISIS_OUTPATIENT_V10.xml
+page	8.0/ambulatoorne.xsl	cases/8.0/CDA_Ambulatoorne_active_staatusega.xml
+page	8.1/ambulatoorne.xsl	samples/CDA_Ambulatoorne.xml
+page	9.0/ambulatoorne.xsl	samples/CDA_Ambulatoorne.xml
+page	8.1/paevaravi.xsl	samples/CDA_Paevaravi.xml
+page	9.0/paevaravi.xsl	samples/CDA_Paevaravi.xml
+missing	5.1/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	5.1/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	5.1/ambulatoorne.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	5.1/ambulatoorne.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	5.1/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	5.1/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	5.1/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	5.2/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	6.0/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	7.0/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.0/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Digiloo haigusjuhtumi nr 31 200. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/paevaravi.xsl	Kuva külastused	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	9.0/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Digiloo haigusjuhtumi nr 31 200. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	9.0/paevaravi.xsl	Kuva külastused	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
