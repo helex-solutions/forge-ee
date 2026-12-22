@@ -350,6 +350,19 @@ class StrictHtmlReconstructorTest {
     }
 
     @Test
+    void theNursingEpicrisisStylesPassAndTheirNeighboursDoNot() {
+        var doc = Jsoup.parse(reconstruct("<h2 style='padding-top: 0px'>Algus</h2><p style='color:brown'>"
+                + "<b>KINNITAMATA EPIKRIIS - TEENUS JÄTKUB!</b></p>"));
+        assertEquals("Algus", doc.selectFirst("h2").text());
+        assertEquals(
+                "KINNITAMATA EPIKRIIS - TEENUS JÄTKUB!",
+                doc.selectFirst("p > b").text());
+        assertTrue(doc.select("[style]").isEmpty());
+        for (String style : new String[] {"padding-top:-20px", "padding:0px", "color:brown;background:brown"})
+            assertEquals("UNSAFE_FIDELITY", failure("<p style='" + style + "'>1</p>"), style);
+    }
+
+    @Test
     void anInlineStyleOutsideTheAllowlistFails() {
         for (String style : new String[] {
             "font-size:0",

@@ -81,7 +81,7 @@ TEMPLATE_ATTRIBUTES = ('style', 'dir', 'hidden', 'popover')
 # declaration that changes nothing a reader reads. Every other declaration fails the render, except display:block,
 # which is carried. A literal style the strict page can reach must pass it, or the entry fails every such render.
 NEUTRAL_STYLES = {'text-align:left', 'word-wrap:break-word', 'border:0px', 'line-height:1.6', 'padding:8px',
-                  'min-width:220px', 'max-width:300px', 'padding-top:0px'}
+                  'min-width:220px', 'max-width:300px', 'padding-top:0px', 'color:brown'}
 CARRIED_STYLES = {'display:block'}
 STYLE_FORBIDDEN = ('{', '}', '(', ')', '[', ']', '"', "'", '\\', '!', '@', '<', '/*')
 HTML_SPACE = ' \t\n\f\r'
