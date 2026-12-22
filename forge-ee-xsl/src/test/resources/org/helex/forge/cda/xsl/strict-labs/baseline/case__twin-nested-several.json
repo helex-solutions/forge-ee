@@ -80,8 +80,8 @@
       {
        "level": 1,
        "remark": {
-        "text": "Tulemuse märkus: teine",
-        "raw": "Tulemuse märkus: teine"
+        "text": "Tulemuse märkus: ühine teine",
+        "raw": "Tulemuse märkus: ühine\n                                          teine"
        }
       },
       {
@@ -112,6 +112,13 @@
        "time": {
         "text": "16.05.2014 10:30",
         "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: ühine",
+        "raw": "Tulemuse märkus: ühine"
        }
       },
       {
