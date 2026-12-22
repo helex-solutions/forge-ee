@@ -303,26 +303,26 @@ class StrictCertificatesTest {
         assertEquals(
                 List.of(
                         "11",
-                        "12 mmol/L",
+                        "12 mkat/L",
                         "13 g/L",
-                        "21 mmol/L",
+                        "21 mkat/L",
                         "22",
                         "23 g/L",
-                        "31 mmol/L",
+                        "31 mkat/L",
                         "32 g/L",
                         "33",
                         "41",
-                        "42 mmol/L",
+                        "42 mkat/L",
                         "51 g/L",
-                        "52 mmol/L",
+                        "52 mkat/L",
                         "",
-                        "62 mmol/L",
+                        "62 mkat/L",
                         "71 %",
-                        "72 mmol/L",
+                        "72 mkat/L",
                         "81",
                         "82"),
                 shown);
-        assertEquals(List.of("11: mmol/L -> ", "41: mmol/L -> ", "51: mmol/Lg/L -> g/L", ": mmol/L -> "), differences);
+        assertEquals(List.of("11: mkat/L -> ", "41: mkat/L -> ", "51: mkat/Lg/L -> g/L", ": mkat/L -> "), differences);
     }
 
     private static String value(String number, String unit) {
@@ -394,7 +394,7 @@ class StrictCertificatesTest {
                         }
                     } else {
                         int number = 20 + name.charAt(1) - '0';
-                        String unit = List.of("mmol/L", "", "g/L").get(number - 21);
+                        String unit = List.of("mkat/L", "", "g/L").get(number - 21);
                         expected.add(List.of(name + " - " + name, "", "" + number, unit));
                     }
                 }
@@ -439,6 +439,24 @@ class StrictCertificatesTest {
                     range("4", "6") + deeper(value("5", "") + range("1", "2")),
                     deeper(range("1", "2")),
                     deeper(deeper(value("5", ""))),
+                    // Drawn as an empty cell, or as a sign alone.
+                    deeper("<value xsi:type=\"IVL_PQ\"><center value=\"5\"/></value>"),
+                    deeper("<value xsi:type=\"RTO\"><numerator value=\"5\"/></value>"),
+                    deeper("<value xsi:type=\"PQ\" value=\"\">viis</value>"),
+                    deeper(value("5", "") + range("4", "6").replaceAll("<low.*/>", "<center value=\"5\"/>")),
+                    deeper(value("5", "")
+                            + range("4", "6").replaceAll("<low.*/>", "<numerator><low value=\"1\"/></numerator>")),
+                    deeper(
+                            value("5", "")
+                                    + "<referenceRange><observationRange><value xsi:type=\"PQ\" value=\"5\"/></observationRange></referenceRange>"),
+                    deeper(
+                            value("5", "")
+                                    + "<referenceRange><observationRange><value xsi:type=\"CD\" code=\"N\"/></observationRange></referenceRange>"),
+                    // Units that the one cell cannot tell apart.
+                    deeper(
+                            "<value xsi:type=\"IVL_PQ\"><low value=\"4\" unit=\"g/L\"/><high value=\"6\" unit=\"mg/L\"/></value>"),
+                    deeper(
+                            "<value xsi:type=\"RTO\"><numerator value=\"5\" unit=\"mg\"/><denominator value=\"1\" unit=\"L\"/></value>"),
                     "<code code=\"Y\" displayName=\"Y\"/>" + deeper(value("5", "")))) {
                 byte[] cda = parameterWith(version, place, content);
                 var refusal = assertThrows(
@@ -447,6 +465,55 @@ class StrictCertificatesTest {
                         place + " " + content);
                 assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), content);
             }
+        }
+    }
+
+    /** Where the page leaves a unit out: that of a range, and that of a reference which is not the result's. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aUnitThatThePageLeavesOutIsShown(String version) throws Exception {
+        var shapes = new LinkedHashMap<String, List<String>>();
+        String four = "<value xsi:type=\"IVL_PQ\"><high value=\"4\" unit=\"g/L\"/></value>";
+        shapes.put(deeper(four), List.of("", "<4", "g/L"));
+        shapes.put(
+                deeper(value("5", "g/L") + range("4", "6").replace("\"/>", "\" unit=\"mg/L\"/>")),
+                List.of("4 - 6 mg/L", "5", "g/L"));
+        shapes.put(
+                deeper(value("5", "10*9/L") + range("4", "6").replace("\"/>", "\" unit=\"10^9/L\"/>")),
+                List.of("4 - 6", "5", "10*9/L"));
+        shapes.put(
+                deeper(value("5", "") + range("4", "6").replace("\"/>", "\" unit=\"g/L\"/>")),
+                List.of("4 - 6 g/L", "5", ""));
+        // A parameter without a result keeps the unit that it has.
+        shapes.put(deeper("<value xsi:type=\"PQ\" unit=\"g/L\"/>"), List.of("", "", "g/L"));
+        for (var shape : shapes.entrySet())
+            assertEquals(
+                    shape.getValue(),
+                    cells(labTable(strict(parameterWith(version, "B2", shape.getKey()))))
+                            .get(5)
+                            .subList(1, 4),
+                    shape.getKey());
+    }
+
+    /** Each source document of an analysis or a colonoscopy has a line of its own, with its own number. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void severalSourceDocumentsHaveALineEach(String version) throws Exception {
+        String cda = new String(units(version), StandardCharsets.UTF_8);
+        for (String name : List.of("keskmine", "skoopia2")) {
+            int at = cda.indexOf("extension=\"" + name + "-allikas\"");
+            int start = cda.lastIndexOf("<reference", at);
+            int end = cda.indexOf("</reference>", at) + "</reference>".length();
+            String other = cda.substring(start, end)
+                    .replace(name + "-allikas", "teine")
+                    .replace("Ambulatoorne", "Statsionaarne");
+            cda = cda.substring(0, end) + other + cda.substring(end);
+        }
+        Document doc = strict(cda.getBytes(StandardCharsets.UTF_8));
+        for (String name : List.of("keskmine", "skoopia2")) {
+            var cell = doc.selectFirst("td:contains(nr " + name + "-allikas)");
+            assertEquals("Ambulatoorne epikriis nr " + name + "-allikas Statsionaarne epikriis nr teine", cell.text());
+            assertEquals(1, cell.select("br").size(), name);
         }
     }
 
@@ -513,8 +580,15 @@ class StrictCertificatesTest {
         String index =
                 "<value xsi:type=\"RTO\"><numerator value=\"80\" unit=\"kg\"/><denominator value=\"3\"/></value>";
         for (String code : List.of("363809009", "50373000", "276361009", "420236003", "60621009", "364075005")) {
-            for (String values :
-                    List.of(unitless + value("176", "cm"), value("80", "kg") + value("81", "kg"), index + index)) {
+            for (String values : List.of(
+                    unitless + value("176", "cm"),
+                    value("80", "kg") + value("81", "kg"),
+                    index + index,
+                    // A number written as text, whose unit alone the page would show: "Pulss: 1/min".
+                    "<value xsi:type=\"ED\">65</value><value xsi:type=\"PQ\" unit=\"1/min\"/>",
+                    "<value xsi:type=\"ED\">kaalub 97</value>" + value("45", "kg"),
+                    "<value xsi:type=\"PQ\" unit=\"1/min\"/>",
+                    "<value xsi:type=\"PQ\" unit=\"1/min\">65</value>")) {
                 byte[] several = cda.replaceFirst(
                                 "<component><section>",
                                 "<component>" + body.formatted(code, values) + "</component><component><section>")

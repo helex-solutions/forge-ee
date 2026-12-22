@@ -36,8 +36,8 @@ missing	6.1/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the id
 missing	6.1/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
 missing	6.1/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	6.1/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
-missing	6.1/tsk.xsl	mmol/Lg/L	two units run together; strict shows the unit of the result, g/L (HTML policy rule 23)
-missing	6.1/tsk.xsl	mmol/L	unit of a later result beside the first one, or beside none (HTML policy rule 23)
+missing	6.1/tsk.xsl	mkat/Lg/L	two units run together; strict shows the unit of the result, g/L (HTML policy rule 23)
+missing	6.1/tsk.xsl	mkat/L	unit of a later result beside the first one, or beside none (HTML policy rule 23)
 missing	6.1/tsk.xsl	9192	two results run together; strict has a row for each (HTML policy rule 23)
 missing	6.1/tsk.xsl	9394	two results run together; strict has a row for each (HTML policy rule 23)
 missing	6.1/tsk.xsl	9695	two results run together; strict has a row for each (HTML policy rule 23)
@@ -56,8 +56,8 @@ missing	7.0/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the id
 missing	7.0/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
 missing	7.0/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	7.0/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
-missing	7.0/tsk.xsl	mmol/Lg/L	two units run together; strict shows the unit of the result, g/L (HTML policy rule 23)
-missing	7.0/tsk.xsl	mmol/L	unit of a later result beside the first one, or beside none (HTML policy rule 23)
+missing	7.0/tsk.xsl	mkat/Lg/L	two units run together; strict shows the unit of the result, g/L (HTML policy rule 23)
+missing	7.0/tsk.xsl	mkat/L	unit of a later result beside the first one, or beside none (HTML policy rule 23)
 missing	7.0/tsk.xsl	9192	two results run together; strict has a row for each (HTML policy rule 23)
 missing	7.0/tsk.xsl	9394	two results run together; strict has a row for each (HTML policy rule 23)
 missing	7.0/tsk.xsl	9695	two results run together; strict has a row for each (HTML policy rule 23)

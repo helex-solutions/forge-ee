@@ -35,6 +35,14 @@
         or exists($value/descendant-or-self::*/(@value | @code | @displayName)[normalize-space(.) != ''])"/>
   </xsl:function>
 
+  <!-- What the published template draws of a value or reference that says something. Nothing but a sign loses it. -->
+  <xsl:function name="ft:drawn" as="xs:string">
+    <xsl:param name="value" as="element()"/>
+    <xsl:param name="drawn" as="xs:string"/>
+    <xsl:sequence select="if (ft:says($value) and translate(normalize-space($drawn), '&lt;&gt;= ', '') = '')
+        then ft:refuse('a value or reference that the table would leave out') else $drawn"/>
+  </xsl:function>
+
   <!-- The results of a parameter: its own, then those one level deeper, in the order of the document. -->
   <xsl:function name="ft:results" as="element()*">
     <xsl:param name="parameter" as="element()?"/>
@@ -49,8 +57,11 @@
   <xsl:function name="ft:unit" as="xs:string">
     <xsl:param name="result" as="element()"/>
     <xsl:variable name="apart" select="distinct-values($result/../urn:value[not(ft:says(.))]/@unit[. != ''])"/>
-    <xsl:variable name="own" select="string($result/@unit)"/>
-    <xsl:sequence select="if (empty($apart)) then $own
+    <xsl:variable name="within" select="distinct-values($result/(urn:low, urn:high, urn:center)/@unit[. != ''])"/>
+    <xsl:variable name="own" select="string(($result/@unit[. != ''], $within)[1])"/>
+    <xsl:sequence select="if ($within != $own or $result/(urn:numerator, urn:denominator)/descendant-or-self::*/@unit[not(. = ('', '1'))])
+          then ft:refuse('a result of several units')
+        else if (empty($apart)) then $own
         else if (count($result/../urn:value[ft:says(.)]) gt 1 or count($apart) gt 1 or not($own = ('', $apart)))
           then ft:refuse('a unit that may belong to several results')
         else string($apart)"/>
@@ -66,6 +77,18 @@
     <xsl:param name="result" as="element()"/>
     <xsl:param name="parameter" as="element()"/>
     <xsl:sequence select="if (exists(ft:ranges($result/..))) then ft:ranges($result/..) else ft:ranges($parameter)"/>
+  </xsl:function>
+
+  <!--
+    The unit of a reference, when it is another than that of the result beside it. The page leaves it out, so that 5 g/L
+    beside 4 to 6 mg/L reads as within it. 10^9/L and 10*9/L are the same unit.
+  -->
+  <xsl:function name="ft:other-unit" as="xs:string">
+    <xsl:param name="reference" as="element()"/>
+    <xsl:param name="unit" as="xs:string"/>
+    <xsl:variable name="units" select="distinct-values($reference/descendant-or-self::*/@unit[not(normalize-space(.) = ('', '1'))] ! normalize-space(.))"/>
+    <xsl:sequence select="if (every $each in $units satisfies translate($each, '^', '*') = translate(normalize-space($unit), '^', '*')) then ''
+        else string-join($units, ' / ')"/>
   </xsl:function>
 
   <!-- A parameter whose results, references, names or times would be lost, or stand beside the wrong one. -->
@@ -178,19 +201,30 @@
                   <xsl:for-each select="if ($result) then ft:references($result, $parameter) else ft:ranges($parameter)">
                     <xsl:if test="position() gt 1"><br/></xsl:if>
                     <xsl:for-each select="urn:observationRange/urn:text, urn:observationRange/urn:value">
-                      <xsl:call-template name="Referents">
-                        <xsl:with-param name="ref" select="."/>
-                      </xsl:call-template>
+                      <xsl:variable name="drawn" as="xs:string">
+                        <xsl:value-of>
+                          <xsl:call-template name="Referents">
+                            <xsl:with-param name="ref" select="."/>
+                          </xsl:call-template>
+                        </xsl:value-of>
+                      </xsl:variable>
+                      <xsl:value-of select="ft:drawn(., $drawn)"/>
+                      <xsl:if test="$result"><xsl:value-of select="ft:other-unit(., ft:unit($result))"/></xsl:if>
                     </xsl:for-each>
                   </xsl:for-each>
                 </td>
                 <!-- Tulemus -->
                 <td>
                   <xsl:if test="$result">
-                    <xsl:call-template name="LaboriVäärtus">
-                      <xsl:with-param name="andmed" select="$result"/>
-                      <xsl:with-param name="kuva" select="'true'"/>
-                    </xsl:call-template>
+                    <xsl:variable name="drawn" as="xs:string">
+                      <xsl:value-of>
+                        <xsl:call-template name="LaboriVäärtus">
+                          <xsl:with-param name="andmed" select="$result"/>
+                          <xsl:with-param name="kuva" select="'true'"/>
+                        </xsl:call-template>
+                      </xsl:value-of>
+                    </xsl:variable>
+                    <xsl:value-of select="ft:drawn($result, $drawn)"/>
                   </xsl:if>
                 </td>
                 <!-- Ühik -->
@@ -264,11 +298,14 @@
                 <xsl:if test="position() = 1">
                   <td>
                     <xsl:if test="exists($span)"><xsl:attribute name="rowspan" select="$span"/></xsl:if>
-                    <a>
-                      <xsl:value-of select="$examination/urn:reference/urn:externalDocument/urn:code/@displayName"/>
-                      <xsl:text> nr </xsl:text>
-                      <xsl:value-of select="$examination/urn:reference/urn:externalDocument/urn:id/@extension"/>
-                    </a>
+                    <xsl:for-each select="if ($examination/urn:reference) then $examination/urn:reference else $examination">
+                      <xsl:if test="position() gt 1"><br/></xsl:if>
+                      <a>
+                        <xsl:value-of select="self::urn:reference/urn:externalDocument/urn:code/@displayName"/>
+                        <xsl:text> nr </xsl:text>
+                        <xsl:value-of select="self::urn:reference/urn:externalDocument/urn:id/@extension"/>
+                      </a>
+                    </xsl:for-each>
                   </td>
                 </xsl:if>
               </tr>
