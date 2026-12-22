@@ -67,7 +67,7 @@ final class StrictEvidence {
         return audit(name, cda, nonce, true);
     }
 
-    /** Without what strict draws for every version of a document (HTML policy rule 17), this is the published page. */
+    /** Without what strict adds to the pathology table (HTML policy rules 17 to 19), this is the published page. */
     private static Document audit(String name, byte[] cda, String nonce, boolean always) throws Exception {
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         var resolver = new StrictResourceResolver(
@@ -75,7 +75,7 @@ final class StrictEvidence {
                 path -> CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + path),
                 (path, bytes, systemId) -> {
                     var records = entry.recordsFor(path).stream()
-                            .filter(r -> always || r.action() != StrictCatalogue.Action.ALWAYS)
+                            .filter(r -> always || !r.action().addsToThePage())
                             .toList();
                     boolean entryModule = path.equals(name);
                     if (records.isEmpty() && !entryModule) return null;
@@ -182,12 +182,13 @@ final class StrictEvidence {
         }
         var strict = Jsoup.parse(CdaStylesheets.renderStrict(cda, OPTIONS).html());
         removeLabTables(strict);
-        // HTML policy rule 17: without the column strict adds, the rest of the table is the published one.
-        if (entry.records().values().stream().anyMatch(r -> r.action() == StrictCatalogue.Action.ALWAYS)
-                && page.select(PATHOLOGY + " th:containsOwn(Tulemus)").isEmpty()) {
-            for (var value : pathologyResults(strict)) value.empty();
-            strict.select(PATHOLOGY + " th:containsOwn(Tulemus)").empty();
-        }
+        // HTML policy rules 17 to 19: without the columns strict adds, the rest of the table is the published one.
+        if (entry.records().values().stream().anyMatch(r -> r.action().addsToThePage()))
+            for (String heading : java.util.List.of(RESULT, EXAMINATION, ADEQUACY)) {
+                if (!pathologyHeading(page, heading).isEmpty()) continue;
+                for (var value : pathologyValues(strict, heading)) value.empty();
+                pathologyHeading(strict, heading).forEach(Element::empty);
+            }
         number(page);
         number(strict);
         assertEquals(
@@ -213,12 +214,23 @@ final class StrictEvidence {
 
     static final String PATHOLOGY = "h2:containsOwn(Patoloogia uuringud) ~ table";
 
-    /** The cells of the pathology table that hold text and stand under the heading "Tulemus", in document order. */
-    static java.util.List<Element> pathologyResults(Document html) {
+    static final String RESULT = "Tulemus";
+    static final String EXAMINATION = "Uuring LOINC järgi";
+    static final String ADEQUACY = "Proovimaterjali adekvaatsus";
+
+    /** The headings of the pathology table with exactly this text. */
+    static java.util.List<Element> pathologyHeading(Document html, String text) {
+        return html.select(PATHOLOGY + " th").stream()
+                .filter(th -> th.text().equals(text))
+                .toList();
+    }
+
+    /** The cells of the pathology table that hold text and stand under this heading, in document order. */
+    static java.util.List<Element> pathologyValues(Document html, String heading) {
         number(html);
         var out = new ArrayList<Element>();
         for (var cell : headings(html).entrySet())
-            if (cell.getValue() != null && cell.getValue().text().equals("Tulemus")) {
+            if (cell.getValue() != null && cell.getValue().text().equals(heading)) {
                 Element value = html.selectFirst("[data-cell=" + cell.getKey() + "]");
                 if (html.select(PATHOLOGY).stream()
                         .anyMatch(table -> value.parents().contains(table))) out.add(value);

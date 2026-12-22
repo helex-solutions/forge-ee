@@ -1,6 +1,6 @@
 # 9.0/saatekiri.xsl strict classification, approved by the owner 2026-12-16: every DROP removes content the published
 # screen view shows or hides, every KEEP shows content the screen view hides until clicked or printed.
-entry	9.0/saatekiri.xsl	pilot	second pilot entry: real referral samples without lab sections; classification approved by the owner 2026-12-16; since then, for the owner's approval: for a referral to an analysis, an examination or a procedure the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14)
+entry	9.0/saatekiri.xsl	pilot	second pilot entry: real referral samples without lab sections; classification approved by the owner 2026-12-16; since then, for the owner's approval: for a referral to an analysis, an examination or a procedure the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -162,3 +162,15 @@ site	9.0/common/templates/obj_leid-template.xsl	1021	input	DROP	opener checkbox 
 site	9.0/common/templates/obj_leid-template.xsl	1022	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/common/templates/analysis-template.xsl	351	table	KEEP	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so
 note	9.0/common/templates/analysis-template.xsl	351	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+site	9.0/saatekiri.xsl	3204	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/saatekiri.xsl	3289	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/saatekiri.xsl	3338	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/saatekiri.xsl	3358	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/saatekiri.xsl	3194	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	9.0/saatekiri.xsl	3237	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	9.0/saatekiri.xsl	3293	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/saatekiri.xsl	3298	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/saatekiri.xsl	3305	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/saatekiri.xsl	3202	th	ADEQUACY	pathology: after it the adequacy of the specimen, a column TEHIK has switched off in the referrals; shown when a specimen has it (HTML policy rule 19)
+site	9.0/saatekiri.xsl	3276	td	ADEQUACY	pathology: after it the adequacy of the specimen, a column TEHIK has switched off in the referrals; shown when a specimen has it (HTML policy rule 19)
+follows	9.0/saatekiri.xsl	3305	3293	3298

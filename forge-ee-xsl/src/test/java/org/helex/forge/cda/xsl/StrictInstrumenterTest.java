@@ -112,6 +112,35 @@ class StrictInstrumenterTest {
         }
     }
 
+    /** What NAME and ADEQUACY put into the page stands only after the heading or cell they are for. */
+    @Test
+    void aPathologyColumnIsAddedOnlyAfterItsHeadingOrCell() throws Exception {
+        String site = TEMPLATE + "/" + X + "if[1]";
+        java.util.function.Function<String, byte[]> module = inserted -> new String(MODULE, StandardCharsets.UTF_8)
+                .replace("<xsl:value-of", inserted + "<xsl:value-of")
+                .getBytes(StandardCharsets.UTF_8);
+        String older = "<xsl:if test=\"number($documentVersion) &lt; 6\">";
+        var name = record("R000000000001", site, "if", StrictCatalogue.Action.NAME);
+        String out = text(StrictInstrumenter.instrument(
+                module.apply(older + "<th>Uuring</th></xsl:if>"), List.of(name), false, true));
+        assertTrue(out.contains("<xsl:if test=\"not(number($documentVersion) &lt; 6) and urn:entry/"), out);
+        assertEquals(3, out.split("<th>Uuring</th>|<th xmlns[^>]*>Uuring</th>", -1).length, out);
+        for (String bad : new String[] {
+            older + "<p>x</p></xsl:if>",
+            older + "<td>x</td><td>y</td></xsl:if>",
+            older + "</xsl:if>",
+            "<xsl:if test=\"@code\"><td>x</td></xsl:if>"
+        })
+            assertThrows(
+                    IllegalStateException.class,
+                    () -> StrictInstrumenter.instrument(module.apply(bad), List.of(name), false, true),
+                    bad);
+        var adequacy = record("R000000000001", TEMPLATE + "/div[1]", "div", StrictCatalogue.Action.ADEQUACY);
+        assertThrows(
+                IllegalStateException.class,
+                () -> StrictInstrumenter.instrument(MODULE, List.of(adequacy), true, true));
+    }
+
     @Test
     void rejectsAWrongMissingOrInstructionSite() {
         for (var bad : List.of(

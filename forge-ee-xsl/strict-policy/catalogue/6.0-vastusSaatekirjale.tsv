@@ -1,6 +1,6 @@
 # 6.0/vastusSaatekirjale.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	6.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 6 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): TEHIK's sample says that it repeats the pathology diagnosis, which TEHIK is asked to confirm
+entry	6.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 6 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): TEHIK's sample says that it repeats the pathology diagnosis, which TEHIK is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -119,3 +119,5 @@ site	6.0/vastusSaatekirjale.xsl	3090	td	KEEP	a result of the lab table; the note
 site	6.0/vastusSaatekirjale.xsl	3143	td	KEEP	a result of the lab table; the note before the table is about it
 site	6.0/vastusSaatekirjale.xsl	3246	td	KEEP	a result of the lab table; the note before the table is about it
 site	6.0/vastusSaatekirjale.xsl	3294	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/vastusSaatekirjale.xsl	2758	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	6.0/vastusSaatekirjale.xsl	2802	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)

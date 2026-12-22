@@ -149,3 +149,8 @@ unreached	8.1/ambulatoorne.xsl	Rba3104e337f7	lab table copied from the text of t
 unreached	9.0/ambulatoorne.xsl	R51efe82f1be9	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so
 unreached	8.1/paevaravi.xsl	Rba3104e337f7	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
 unreached	9.0/paevaravi.xsl	R51efe82f1be9	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.0/ambulatoorne.xsl	R6cb96e512e7d	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.1/ambulatoorne.xsl	R6a30ab4a689e	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	9.0/ambulatoorne.xsl	Rc982a978db25	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.1/paevaravi.xsl	Rf2914f5190b1	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	9.0/paevaravi.xsl	Rf7475e3a9b50	pathology: a cell the empty result cell is placed by (HTML policy rule 15)

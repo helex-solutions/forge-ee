@@ -55,7 +55,9 @@ SOURCES = REPO / 'forge-ee-xsl/strict-policy/catalogue'
 CLOSURE = REPO / 'forge-ee-xsl/strict-policy/dependency-closure.json'
 OUTPUT = XSL_ROOT / 'strict/catalogue.tsv'
 XSL = 'http://www.w3.org/1999/XSL/Transform'
-ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED', 'ALWAYS'}
+ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED', 'ALWAYS', 'NAME', 'ADEQUACY'}
+# Those that mark no element of the page but add to it (StrictCatalogue.Action.addsToThePage).
+ON_A_CONDITION = {'ALWAYS', 'NAME'}
 CONTAINERS = {'DROP', 'UNSUPPORTED'}
 # The reconstructor's element sets (StrictHtmlReconstructor.java, HTML-POLICY.md rule 1), which StrictRuleSyncTest
 # holds equal to these: every element the renderer rejects or drops when unmarked needs a classification here first.
@@ -156,8 +158,9 @@ def style_passes(value):
 
 # The headings the product owner decided (HTML-POLICY.md rule 13, StrictCatalogue.HEADINGS).
 HEADINGS = {'Täiendvaade'}
-# The one condition an ALWAYS site may name (rule 17, StrictInstrumenter.VERSION).
-VERSION = re.compile(r'number\(\$documentVersion\) < [1-9]')
+# The conditions an ALWAYS or NAME site may name (rules 17 and 18, StrictInstrumenter.VERSION).
+REFERRAL_TYPE = "(urn:code/@code ='63.5') or (urn:code/@code ='63.6') or (urn:code/@code ='63.7')"
+VERSION = re.compile(r'number\(\$documentVersion\) < [1-9]|' + re.escape(REFERRAL_TYPE))
 VERSION_EITHER = re.compile(r'number\(\$documentVersion\) (<|>=) [1-9]')
 # The notes the product owner decided (rule 14, StrictCatalogue.NOTES).
 NOTES = {'Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.',
@@ -572,9 +575,12 @@ def build():
                 errors.append(f'{where}: {len(matches)} <{tag}> elements start on {file}:{line}')
                 continue
             element = matches[0]
-            if (action == 'ALWAYS') != (element.is_xsl and element.local == 'if') or action == 'ALWAYS' and (
+            if action == 'ADEQUACY' and (element.local not in ('th', 'td') or len(reason) > 1):
+                errors.append(f'{where}: ADEQUACY is for the heading or the cell of a specimen (rule 19)')
+                continue
+            if (action in ON_A_CONDITION) != (element.is_xsl and element.local == 'if') or action in ON_A_CONDITION and (
                     len(reason) > 1 or not VERSION.fullmatch(element.attrs.get('test', ''))):
-                errors.append(f'{where}: ALWAYS is for an xsl:if on the version of the document alone (rule 17)')
+                errors.append(f'{where}: ALWAYS and NAME are for an xsl:if on the version of the document alone (rules 17 and 18)')
                 continue
             if element.is_xsl and element.local not in ('element', 'if'):
                 errors.append(f'{where}: an xsl:{element.local} cannot be marked; classify its element')

@@ -1,6 +1,6 @@
 # 6.0/saatekiri.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	6.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0
+entry	6.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -145,3 +145,15 @@ follows	6.0/saatekiri.xsl	4566	4551	4558
 own-row	6.0/saatekiri.xsl	4529
 site	6.0/saatekiri.xsl	4892	td	KEEP	a result of the lab table; the note before the table is about it
 site	6.0/saatekiri.xsl	4945	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/saatekiri.xsl	4508	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	6.0/saatekiri.xsl	4583	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	6.0/saatekiri.xsl	4631	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	6.0/saatekiri.xsl	4650	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	6.0/saatekiri.xsl	4498	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	6.0/saatekiri.xsl	4537	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	6.0/saatekiri.xsl	4587	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	6.0/saatekiri.xsl	4592	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	6.0/saatekiri.xsl	4599	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	6.0/saatekiri.xsl	4506	th	ADEQUACY	pathology: after it the adequacy of the specimen, a column TEHIK has switched off in the referrals; shown when a specimen has it (HTML policy rule 19)
+site	6.0/saatekiri.xsl	4571	td	ADEQUACY	pathology: after it the adequacy of the specimen, a column TEHIK has switched off in the referrals; shown when a specimen has it (HTML policy rule 19)
+follows	6.0/saatekiri.xsl	4599	4587	4592
