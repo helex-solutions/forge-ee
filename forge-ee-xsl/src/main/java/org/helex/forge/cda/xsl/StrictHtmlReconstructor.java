@@ -24,6 +24,8 @@ import org.jsoup.parser.Parser;
  * way to the unprocessable words ({@link StrictParts}); what has no place on the page fails the whole render.
  */
 final class StrictHtmlReconstructor {
+    private static final Set<String> TABLE_FRAME = Set.of("table", "thead", "tbody", "tfoot", "tr", "th", "td");
+
     static final Set<String> ALLOWED = Set.of(
             "p",
             "div",
@@ -389,6 +391,13 @@ final class StrictHtmlReconstructor {
                 || PREFIXED_CONTENT.matcher(tag).matches();
     }
 
+    /** Whether this is a table, row or cell with nothing in it: no text and no element but its own empty rows and cells. */
+    private static boolean holdsNothing(Element element) {
+        return TABLE_FRAME.contains(element.normalName())
+                && element.wholeText().isBlank()
+                && element.getAllElements().stream().allMatch(e -> TABLE_FRAME.contains(e.normalName()));
+    }
+
     /**
      * Folds ASCII letters only, as HTML and CSS fold names and keywords. Unicode case folding would also turn U+212A
      * KELVIN SIGN into {@code k}, so {@code display:bloc\u212A} would read as {@code display:block}, which a browser
@@ -521,7 +530,10 @@ final class StrictHtmlReconstructor {
             boolean block = false;
             if (record != null && record.style() != null && !StrictParts.isReplaced(element, nonce)) {
                 // Rule 8: the style reviewed at this site and no other; it is left out like every style.
-                if (!StrictPlaceStyle.matches(record.style(), element.attr("style"))) throw problem();
+                String actual = element.attr("style");
+                if (!StrictPlaceStyle.matches(record.style(), actual)
+                        && !(holdsNothing(element) && StrictPlaceStyle.matchesEmpty(record.style(), actual)))
+                    throw problem();
             } else block = blockStyle(element.attr("style"));
             boolean rebuilt = (block && !(BLOCK_ALREADY.contains(tag) || BLOCKS.contains(tag)))
                     || (BLOCKS.contains(tag) && !ALLOWED.contains(tag));

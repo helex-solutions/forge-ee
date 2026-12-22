@@ -234,6 +234,23 @@ class StrictPlaceStyleTest {
         assertTrue(StrictPlaceStyle.matches(COMPUTED, "width: 33.5%"));
     }
 
+    /** A width of zero hides whatever stands there. Where nothing does, no word of a problem may appear. */
+    @Test
+    void aComputedWidthOfZeroIsAcceptedOnlyRoundNothing() throws Exception {
+        java.util.function.BiFunction<String, String, byte[]> with =
+                (style, cells) -> new String(stylesheet(style, ""), StandardCharsets.UTF_8)
+                        .replace("<td>Mass</td>", cells)
+                        .getBytes(StandardCharsets.UTF_8);
+        for (String empty : new String[] {"", "<td/>", "<td> </td><th/>"}) {
+            String html = render(with.apply(COMPUTED, empty), COMPUTED, "<d mass='0'/>");
+            assertFalse(html.contains(StrictParts.Words.EST.part), html);
+            assertEquals(1, Jsoup.parse(html).select("table").size(), html);
+        }
+        for (String something : new String[] {"<td>0</td>", "<td>\u00a0</td>", "<td><br/></td>", "<td><input/></td>"})
+            refused(with.apply(COMPUTED, something), COMPUTED, "<d mass='0'/>");
+        refused(with.apply(COMPUTED, "<td/>"), COMPUTED, "<d mass='-1'/>");
+    }
+
     @Test
     void onlyAWidthMayBeComputedAndOnlyFromArithmetic() {
         assertTrue(StrictPlaceStyle.acceptable(COMPUTED, false));

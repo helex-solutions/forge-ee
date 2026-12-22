@@ -405,33 +405,32 @@ class StrictCertificatesTest {
     }
 
     /**
-     * Infant details without a single value: the page draws their table 0% wide. It would hold nothing, but a width of
-     * zero is none a reviewer can accept, so the table gives way and its heading stays.
+     * Infant details without a single value: the page draws their table 0% wide. Nothing is lost with it, so the words
+     * for a part that cannot be shown would warn of a problem that is not there. The heading stays, over an empty table.
      */
     @ParameterizedTest
     @ValueSource(strings = {"7.0", "8.0", "9.0"})
-    void infantDetailsWithoutAnyValueGiveWay(String version) throws Exception {
+    void infantDetailsWithoutAnyValueStayEmpty(String version) throws Exception {
         byte[] cda = infantDetailsWithoutValues(version);
         String page = CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html();
         assertTrue(page.contains("style=\"width: 0%\""), "the case the test is about");
+        StrictEvidence.compare(version + "/surmateatis.xsl", cda);
         var strict = CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS);
-        assertEquals(1, strict.unprocessedParts());
-        // The page of the notice with its values, but for the words where their table stood under its heading.
+        assertEquals(0, strict.unprocessedParts());
+        // The page of the notice with its values, but for the table under the heading.
         var whole = strict(deathNotice(version, "CDA_Perinataalsurma_pohjuse_teatis"));
-        var table = whole.select("table").stream()
+        whole.select("table").stream()
                 .filter(t -> t.text().contains("Sündinud laste arv")
                         && t.select("table").size() == 1)
                 .findFirst()
-                .orElseThrow();
-        table.replaceWith(new org.jsoup.nodes.Element("div").text(StrictParts.Words.EST.part));
-        var shown = Jsoup.parse(strict.html()).body();
-        assertEquals(StrictParts.Words.EST.topLine, shown.child(0).text());
-        shown.child(0).remove();
-        assertEquals(whole.body().text(), shown.text());
-        assertTrue(shown.text().contains("Imiku surma täpsustavad andmed " + StrictParts.Words.EST.part));
+                .orElseThrow()
+                .remove();
+        String shown = Jsoup.parse(strict.html()).body().text();
+        assertEquals(whole.body().text(), shown);
+        assertTrue(shown.contains("Imiku surma täpsustavad andmed"));
     }
 
-    /** A notice that says nothing about the infant has no such table, so nothing gives way in it. */
+    /** A notice that says nothing about the infant has no such table and no heading. */
     @ParameterizedTest
     @ValueSource(strings = {"7.0", "8.0", "9.0"})
     void aNoticeWithoutInfantDetailsIsShown(String version) throws Exception {

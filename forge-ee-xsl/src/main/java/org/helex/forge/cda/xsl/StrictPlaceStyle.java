@@ -86,6 +86,11 @@ final class StrictPlaceStyle {
         return Pattern.matches(pattern.toString(), actual) && holds(actual, true);
     }
 
+    /** As {@link #matches}, for an element that holds nothing: a computed width of zero then hides nothing. */
+    static boolean matchesEmpty(String recorded, String actual) {
+        return recorded.contains("{") && matches(recorded, actual.replaceAll("(?<=width:) ?0(?=%|px)", " 50"));
+    }
+
     /** Whether every declaration is one a reviewer may accept, or one rule 8 accepts anywhere. */
     private static boolean holds(String style, boolean explained) {
         boolean color = false;
