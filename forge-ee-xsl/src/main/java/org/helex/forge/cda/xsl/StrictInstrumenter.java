@@ -262,6 +262,7 @@ final class StrictInstrumenter {
                 }
                 if (record.action() == StrictCatalogue.Action.DROP && emptyDrops) clear(site);
                 site.setAttributeNS(null, MARKER, value);
+                if (record.attributeResult()) addAttributeResults(site, record);
             }
         }
         // Last: the heading it copies has its own markers by now.
@@ -1490,6 +1491,64 @@ final class StrictInstrumenter {
         when.setAttribute("test", path + "/self::*[not(normalize-space(" + NAME + "))]");
         when.appendChild(place(doc));
         return when;
+    }
+
+    /**
+     * After each result this cell writes, that result where it has no text: its value and unit, or the unprocessable
+     * words when it says something else, such as a code (HTML policy rule 21). As the page does, of the first value only.
+     */
+    private static void addAttributeResults(Element site, StrictCatalogue.Record record) {
+        List<Element> written = new java.util.ArrayList<>();
+        for (Node n = site.getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (n instanceof Element e
+                    && XSL.equals(e.getNamespaceURI())
+                    && "value-of".equals(e.getLocalName())
+                    && e.getAttribute("select").endsWith("/urn:value")) written.add(e);
+            else if (n instanceof Element
+                    || n instanceof org.w3c.dom.Text text && !text.getData().isBlank()) written.add(null);
+        }
+        if (written.isEmpty() || written.contains(null))
+            throw new IllegalStateException("catalogue record " + record.id() + " names no cell of results alone");
+        for (Element result : written) {
+            Element first = instruction(site, "for-each", "select", "(" + result.getAttribute("select") + ")[1]");
+            Element bare = instruction(site, "if", "test", "not(normalize-space(.))");
+            first.appendChild(bare);
+            Element choose = instruction(site, "choose", null, null);
+            bare.appendChild(choose);
+            Element number = instruction(site, "when", "test", "normalize-space(@value)");
+            choose.appendChild(number);
+            // The cell may write two results. A space keeps this one apart from the other.
+            if (written.size() > 1) number.appendChild(space(site));
+            number.appendChild(instruction(site, "value-of", "select", "@value"));
+            Element unit = instruction(site, "if", "test", "normalize-space(@unit) and normalize-space(@unit) != '1'");
+            unit.appendChild(space(site));
+            unit.appendChild(instruction(site, "value-of", "select", "@unit"));
+            number.appendChild(unit);
+            if (written.size() > 1) number.appendChild(space(site));
+            Element other = instruction(
+                    site,
+                    "when",
+                    "test",
+                    "descendant-or-self::*/@*[local-name() = 'value' or local-name() = 'code' or local-name() = 'displayName']"
+                            + "[normalize-space(.)]");
+            Element place = site.getOwnerDocument().createElementNS(null, "span");
+            place.setAttributeNS(null, MARKER, "{$" + NONCE_PARAM + "}:" + StrictParts.PLACE);
+            other.appendChild(place);
+            choose.appendChild(other);
+            site.insertBefore(first, result.getNextSibling());
+        }
+    }
+
+    private static Element instruction(Element site, String name, String attribute, String expression) {
+        Element e = site.getOwnerDocument().createElementNS(XSL, "xsl:" + name);
+        if (attribute != null) e.setAttribute(attribute, expression);
+        return e;
+    }
+
+    private static Element space(Element site) {
+        Element text = instruction(site, "text", null, null);
+        text.setTextContent(" ");
+        return text;
     }
 
     private static Element onlyChild(Element site) {

@@ -88,12 +88,13 @@ final class StrictEvidence {
 
     /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
     static Document audit(String name, byte[] cda, String nonce) throws Exception {
-        return audit(name, cda, nonce, true);
+        return audit(name, cda, nonce, true, true);
     }
 
-    /** Without what strict adds (HTML policy rules 17 to 19 and 24), this is the published page. */
-    private static Document audit(String name, byte[] cda, String nonce, boolean always) throws Exception {
-        var transformer = auditTemplates(name, always).newTransformer();
+    /** Without what strict adds (HTML policy rules 17 to 19, 21 and 24), this is the published page. */
+    private static Document audit(String name, byte[] cda, String nonce, boolean always, boolean attributes)
+            throws Exception {
+        var transformer = auditTemplates(name, always, attributes).newTransformer();
         transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
         transformer.setOutputProperty(OutputKeys.METHOD, "html");
         transformer.setOutputProperty(OutputKeys.VERSION, "5.0");
@@ -106,6 +107,13 @@ final class StrictEvidence {
         page.select("p:has(> [" + StrictInstrumenter.MARKER + "=" + nonce + ":" + StrictParts.PLACE + "])")
                 .remove();
         return page;
+    }
+
+    /** Writes the words where a cell has a place for them; whether there was one. */
+    private static boolean writePlaces(Document page, String nonce) {
+        var places = page.select("[" + StrictInstrumenter.MARKER + "=" + nonce + ":" + StrictParts.PLACE + "]");
+        places.forEach(place -> place.replaceWith(new org.jsoup.nodes.TextNode(StrictParts.Words.EST.part)));
+        return !places.isEmpty();
     }
 
     /** Takes these lines from the strict page, with the line at the top that tells of them. */
@@ -131,8 +139,27 @@ final class StrictEvidence {
         }
     };
 
-    private static synchronized Templates auditTemplates(String name, boolean always) throws Exception {
-        Templates known = AUDITS.get(name + always);
+    /** The published page leaves a result written as attributes out (HTML policy rule 21). */
+    private static StrictCatalogue.Record withoutAttributeResult(StrictCatalogue.Record r) {
+        return new StrictCatalogue.Record(
+                r.id(),
+                r.file(),
+                r.fileSha256(),
+                r.path(),
+                r.tag(),
+                r.action(),
+                r.reason(),
+                r.style(),
+                r.before(),
+                r.follows(),
+                r.ownRow(),
+                r.results(),
+                false);
+    }
+
+    private static synchronized Templates auditTemplates(String name, boolean always, boolean attributes)
+            throws Exception {
+        Templates known = AUDITS.get(name + always + attributes);
         if (known != null) return known;
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         var resolver = new StrictResourceResolver(
@@ -141,6 +168,7 @@ final class StrictEvidence {
                 (path, bytes, systemId) -> {
                     var records = entry.recordsFor(path).stream()
                             .filter(r -> always || !r.action().addsToThePage())
+                            .map(r -> attributes ? r : withoutAttributeResult(r))
                             .toList();
                     boolean entryModule = path.equals(name);
                     if (records.isEmpty() && !entryModule) return null;
@@ -165,7 +193,7 @@ final class StrictEvidence {
                                         + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
                                         + file + "\"/>" + includes + "</xsl:stylesheet>"),
                                 "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "modules.xsl"));
-        AUDITS.put(name + always, templates);
+        AUDITS.put(name + always + attributes, templates);
         return templates;
     }
 
@@ -213,10 +241,12 @@ final class StrictEvidence {
                         CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
                 .body()
                 .text();
-        assertEquals(published, audit(name, cda, nonce, false).body().text(), name);
+        assertEquals(published, audit(name, cda, nonce, false, false).body().text(), name);
 
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         int dropped = 0;
+        // A result that is no number stands in its cell as the words (HTML policy rule 21).
+        boolean places = writePlaces(audit, nonce);
         for (var marked : audit.select("[" + StrictInstrumenter.MARKER + "]")) {
             String value = marked.attr(StrictInstrumenter.MARKER);
             assertTrue(value.startsWith(nonce + ":"), value);
@@ -239,6 +269,11 @@ final class StrictEvidence {
         var strict = Jsoup.parse(result.html());
         removeLabTables(strict);
         removeLinesOfResults(strict);
+        if (places)
+            strict.select("p").stream()
+                    .filter(p -> p.text().equals(StrictParts.Words.EST.topLine))
+                    .toList()
+                    .forEach(Element::remove);
         assertEquals(audit.body().text(), strict.body().text(), name);
     }
 
@@ -249,7 +284,9 @@ final class StrictEvidence {
      */
     static void compareColumns(String name, byte[] cda) throws Exception {
         String nonce = StrictRender.nonce();
-        Document page = audit(name, cda, nonce, false);
+        // With the results written as attributes: each has a cell that stands under a heading too (rule 21).
+        Document page = audit(name, cda, nonce, false, true);
+        writePlaces(page, nonce);
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         for (var marked : page.select("[" + StrictInstrumenter.MARKER + "]")) {
             var record =

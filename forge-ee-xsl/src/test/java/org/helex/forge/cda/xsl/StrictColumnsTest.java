@@ -240,10 +240,14 @@ class StrictColumnsTest {
             String entry = sample.getKey();
             for (int version : List.of(2, 5, 8)) {
                 String where = entry + ", version " + version;
-                var whole = strict(with(sample.getValue(), examinations + bare, entry, version));
+                // The document itself may have lab results that are no number (rule 21).
+                var named = CdaStylesheets.renderStrict(
+                        with(sample.getValue(), examinations + bare, entry, version), StrictEvidence.OPTIONS);
+                var whole = org.jsoup.Jsoup.parse(named.html());
+                if (named.unprocessedParts() > 0) whole.body().child(0).remove();
                 var page = CdaStylesheets.renderStrict(
                         with(sample.getValue(), unnamed + bare, entry, version), StrictEvidence.OPTIONS);
-                assertEquals(results, page.unprocessedParts(), where);
+                assertEquals(named.unprocessedParts() + results, page.unprocessedParts(), where);
                 var expected = texts(whole, StrictEvidence.RESULT).stream()
                         .map(text -> text.matches("tulemus ([1-9]\\.1|4\\.2)") ? words : text)
                         .toList();
