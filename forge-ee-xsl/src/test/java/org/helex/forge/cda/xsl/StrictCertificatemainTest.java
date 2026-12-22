@@ -2,7 +2,6 @@ package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -10,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.TextNode;
@@ -59,7 +57,7 @@ class StrictCertificatemainTest {
                 WILL + "vere_ylekandmine_JAH_kehtuvusajaga-7.0"));
         if (before(version, "7.0"))
             names.addAll(List.of(SHARING + "valisriigis-4.0", SHARING + "valisriigis_tyhistamine-4.0"));
-        if (!before(version, "6.1")) names.addAll(List.of(SHARING + "KM_ei-7.0", SHARING + "KM_jah-7.0"));
+        if (!before(version, "6.1")) names.addAll(List.of(SHARING + "KM_jah-7.0"));
         if (!before(version, "8.0"))
             names.addAll(List.of(SHARING + "valisriigis_jah-7.0", SHARING + "valisriigis_jah_eP-8.2"));
         return names;
@@ -70,10 +68,23 @@ class StrictCertificatemainTest {
                 CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html());
     }
 
-    private static void assertRefused(byte[] cda, String why) {
-        var refusal = assertThrows(
-                CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS), why);
-        assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), why);
+    private static final String WORDS = "[ei saa töödelda]";
+    private static final String TOP_LINE =
+            "Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga " + WORDS + ".";
+
+    /** The page of a document of which this many parts give way, without the line at the top. */
+    private static String marked(byte[] cda, int parts, String why) {
+        var rendered = CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS);
+        String text = Jsoup.parse(rendered.html()).body().text();
+        assertEquals(parts, rendered.unprocessedParts(), why + ": " + text);
+        assertTrue(text.startsWith(TOP_LINE), why + ": " + text);
+        text = text.substring(TOP_LINE.length()).strip();
+        assertEquals(parts, count(text, WORDS), why + ": " + text);
+        return text;
+    }
+
+    private static String squeezed(String text) {
+        return text.replaceAll("[\\s\\u00a0]+", " ").strip();
     }
 
     private static byte[] replaced(byte[] cda, String pattern, String by) {
@@ -148,6 +159,45 @@ class StrictCertificatemainTest {
                         .count());
     }
 
+    /** What the page has is drawn by these templates and no others: another one needs a decision of its own. */
+    @Test
+    void theModuleReplacesTheseTemplatesAlone() throws Exception {
+        var templates = new java.util.TreeSet<String>();
+        for (String name : List.of("controls-declaration", "controls-declaration-4.0", "controls-declaration-6.1"))
+            for (var e : Jsoup.parse(
+                            new String(
+                                    CdaStylesheets.class
+                                            .getResourceAsStream("/org/helex/forge/cda/xsl/strict/" + name + ".xsl")
+                                            .readAllBytes(),
+                                    StandardCharsets.UTF_8),
+                            "",
+                            org.jsoup.parser.Parser.xmlParser())
+                    .select("xsl|template"))
+                templates.add(
+                        e.hasAttr("name")
+                                ? e.attr("name")
+                                : e.attr("match").replaceAll("(?s)\\[.*", "") + " mode " + e.attr("mode") + " priority "
+                                        + e.attr("priority"));
+        String will = "urn:structuredBody mode willhealthcare";
+        assertEquals(
+                new java.util.TreeSet<>(List.of(
+                        "(urn:sub | urn:sup) mode text priority 1",
+                        "(urn:title | urn:titleContent | urn:titleFootnote | urn:footnoteRef | urn:renderMultimedia mode text priority 1",
+                        "chooseCertificateDocument",
+                        "emptyRadiobutton",
+                        "forge-not-recorded",
+                        "forge-will",
+                        "forge-words",
+                        "option",
+                        "radiobutton",
+                        will + " willhealthcare_epSOS willhealthcare_record_sharing priority 2",
+                        will + " willhealthcare_epSOS willhealthcare_record_sharing priority 3",
+                        will + " willhealthcare_record_sharing priority 1",
+                        will + "_epSOS priority 1",
+                        will + "_record_sharing priority 4")),
+                templates);
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "9.0"})
     void everyAnswerOfAFilledDeclarationHasItsState(String version) throws Exception {
@@ -203,80 +253,120 @@ class StrictCertificatemainTest {
         return code.attr("displayName").strip().replaceAll("\\s+", " ");
     }
 
+    /** The words stand in place of the boxes, beside the question; the rest of the page is the one with the answer. */
     @Test
-    void anAnswerThatIsNotYesNoOrUnknownIsRefused() throws Exception {
+    void anAnswerThatIsNotYesNoOrUnknownGivesWay() throws Exception {
         for (String version : VERSIONS) {
             byte[] cda = sample(version, DECLARATION);
-            strict(cda);
             for (String question : List.of("1.1", "3.1", "19.2.1")) {
-                for (String value : new String[] {
-                    "<value xsi:type=\"BL\" value=\"1\"/>",
-                    "<value xsi:type=\"BL\" value=\"TRUE\"/>",
-                    "<value xsi:type=\"BL\" value=\"\"/>",
-                    "<value xsi:type=\"BL\"/>",
-                    "<value xsi:type=\"BL\" value=\"true\" nullFlavor=\"UNK\"/>",
-                    "<value xsi:type=\"BL\" value=\"true\"/><value xsi:type=\"BL\" value=\"false\"/>",
-                    "<value xsi:type=\"ED\">vahel</value>",
-                    "<value xsi:type=\"ED\" nullFlavor=\"UNK\"/>",
-                    "<value xsi:type=\"CD\" code=\"1\" displayName=\"jah\"/>"
-                }) assertRefused(answer(cda, question, value), version + " " + question + " " + value);
+                boolean box = !question.equals("1.1");
+                String yes = squeezed(strict(answer(
+                                answer(cda, question, "<value/>"), question, "<value xsi:type=\"BL\" value=\"true\"/>"))
+                        .body()
+                        .text());
+                String label = squeezed(label(cda, question));
+                String asked = box ? "[x] " + label : label + " [x] jah [ ] ei";
+                // The first of its name on the page: other sections have a box of the same name.
+                assertTrue(yes.contains(asked), version + " " + question + ": " + yes);
+                String gone = box ? WORDS + " " + label : label + " " + WORDS;
+                for (String[] value : new String[][] {
+                    {"<value xsi:type=\"BL\" value=\"1\"/>", ""},
+                    {"<value xsi:type=\"BL\" value=\"TRUE\"/>", ""},
+                    {"<value xsi:type=\"BL\" value=\"\"/>", ""},
+                    {"<value xsi:type=\"BL\"/>", ""},
+                    {"<value xsi:type=\"BL\" value=\"true\" nullFlavor=\"UNK\"/>", ""},
+                    {"<value xsi:type=\"BL\" value=\"true\"/><value xsi:type=\"BL\" value=\"false\"/>", ""},
+                    {"<value xsi:type=\"ED\">vahel</value>", " vahel"},
+                    {"<value xsi:type=\"ED\" nullFlavor=\"UNK\"/>", ""},
+                    {"<value xsi:type=\"CD\" code=\"1\" displayName=\"jah\"/>", ""}
+                }) {
+                    String what = version + " " + question + " " + value[0];
+                    assertEquals(
+                            yes.replaceFirst(
+                                    java.util.regex.Pattern.quote(asked),
+                                    java.util.regex.Matcher.quoteReplacement(gone + value[1])),
+                            squeezed(marked(answer(cda, question, value[0]), 1, what)),
+                            what);
+                }
             }
             // No value at all is an empty answer: the page shows its boxes empty.
-            strict(answer(cda, "1.1", ""));
+            assertFalse(strict(answer(cda, "1.1", "")).body().text().contains(WORDS));
         }
     }
 
+    /** The published page shows the header alone; here the words stand in place of the body. */
     @Test
-    void aTypeWithoutALayoutIsRefused() throws Exception {
+    void aTypeWithoutALayoutHasTheWordsForItsBody() throws Exception {
         for (String version : VERSIONS) {
             byte[] cda = sample(version, ORGANS);
-            strict(cda);
-            String type = "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.265";
+            var without = new java.util.LinkedHashMap<String, byte[]>();
             for (String other : List.of("248", "26"))
-                assertRefused(replaced(cda, type, "1.3.6.1.4.1.28284.6.1.1." + other), version + " " + other);
-            assertRefused(
-                    replaced(
-                            sample(version, "CDA_Tervisetoend_otsus-7.0"),
-                            "(?s)<structuredBody.*</structuredBody>",
-                            ""),
-                    version + " no structured body");
+                without.put(
+                        other,
+                        replaced(
+                                cda,
+                                "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.265",
+                                "1.3.6.1.4.1.28284.6.1.1." + other));
+            without.put("no structured body", replaced(cda, "(?s)<structuredBody.*</structuredBody>", ""));
             if (before(version, "6.1"))
                 for (String sample : List.of("KM_ei-7.0", "KM_jah-7.0"))
-                    assertRefused(sample(version, SHARING + sample), version + " " + sample);
+                    without.put(sample, sample(version, SHARING + sample));
+            for (var document : without.entrySet()) {
+                String what = version + " " + document.getKey();
+                String header = StrictEvidence.audit(version + "/certificatemain.xsl", document.getValue(), "n")
+                        .body()
+                        .text();
+                assertTrue(header.contains("Ly Cuusk"), what);
+                assertEquals(
+                        (header + WORDS).replaceAll("[\\s\\u00a0]+", ""),
+                        marked(document.getValue(), 1, what).replaceAll("[\\s\\u00a0]+", ""),
+                        what);
+            }
         }
     }
 
-    /** From 7.0 on the page never says that the declaration is a refusal; before, it shows the words of the refusal. */
+    /**
+     * Where the page draws the text alone, from 7.0 on and from 6.1 for the Ministry of Defence, it never says that the
+     * declaration is a refusal: its title stays, and nothing of its text. Before, it shows the words of the refusal.
+     */
     @Test
-    void aCrossBorderRefusalThatReadsAsAConsentIsRefused() throws Exception {
+    void aRefusalOfSharingThatCanReadAsAConsentShowsItsTitleAlone() throws Exception {
         for (String version : VERSIONS) {
             byte[] refusal = sample(version, SHARING + "valisriigis_tyhistamine-4.0");
-            if (before(version, "7.0")) {
+            if (before(version, "7.0"))
                 assertTrue(strict(refusal).body().text().contains("Keelan juurdepääsu"), version);
-                assertRefused(
-                        replaced(refusal, "(<act [^>]*negationInd=)\"true\"", "$1\"1\""),
-                        version + " without its dates");
-                continue;
+            else {
+                assertTitleAlone(refusal, version);
+                assertTitleAlone(sample(version, SHARING + "valisriigis_ei-7.0"), version);
+                byte[] listed = replaced(
+                        sample(version, SHARING + "KM_jah-7.0"),
+                        "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.298",
+                        "1.3.6.1.4.1.28284.6.1.1.270");
+                assertFalse(strict(listed).body().text().contains(WORDS));
+                assertTitleAlone(
+                        replaced(listed, "(<(?:act|observation) [^>]*negationInd=)\"false\"", "$1\"true\""),
+                        version + " in a list");
+                byte[] consent = sample(version, SHARING + "valisriigis_jah-7.0");
+                assertFalse(strict(consent).body().text().contains(WORDS));
+                for (String negation : List.of("true", "1", "TRUE", "0"))
+                    assertTitleAlone(
+                            replaced(consent, "(<act [^>]*negationInd=)\"false\"", "$1\"" + negation + "\""),
+                            version + " " + negation);
             }
-            assertRefused(refusal, version);
-            assertRefused(sample(version, SHARING + "valisriigis_ei-7.0"), version);
-            // A text the page of 7.0 shows too, so that only the decision is left to refuse it for.
-            byte[] listed = replaced(
-                    sample(version, SHARING + "KM_jah-7.0"),
-                    "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.298",
-                    "1.3.6.1.4.1.28284.6.1.1.270");
-            strict(listed);
-            assertRefused(
-                    replaced(listed, "(<(?:act|observation) [^>]*negationInd=)\"false\"", "$1\"true\""),
-                    version + " in a list");
-            if (before(version, "8.0")) continue;
-            byte[] consent = sample(version, SHARING + "valisriigis_jah-7.0");
-            strict(consent);
-            for (String negation : List.of("true", "1"))
-                assertRefused(
-                        replaced(consent, "(<act [^>]*negationInd=)\"false\"", "$1\"" + negation + "\""),
-                        version + " " + negation);
+            if (!before(version, "6.1")) assertTitleAlone(sample(version, SHARING + "KM_ei-7.0"), version + " defence");
         }
+    }
+
+    private static void assertTitleAlone(byte[] cda, String why) {
+        var section = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser())
+                .select("structuredBody section")
+                .first();
+        String text = squeezed(marked(cda, 1, why));
+        String title = squeezed(section.children().select("title").first().text());
+        assertTrue(text.endsWith(title + " " + WORDS), why + ": " + text);
+        for (var piece : section.children().select("text").first().getAllElements())
+            if (piece.ownText().strip().length() > 12)
+                assertFalse(text.contains(squeezed(piece.ownText())), why + ": " + piece.ownText());
     }
 
     /** A text of which this version's page leaves out a part is shown in full (product owner, 2026-12-22). */
@@ -298,7 +388,8 @@ class StrictCertificatemainTest {
                 {"</item>", "<footnote>joonealune</footnote><titleFootnote>lisatingimus</titleFootnote></item>"},
                 {"</item>", "<renderMultimedia><caption>lisatingimus</caption></renderMultimedia></item>"},
                 {"(?s)<content>(.*?)</content>", "<paragraph><content>$1</content></paragraph>"},
-                {"(?s)<content>(.*?)</content>", "<content>$1<sup>lisatingimus</sup></content>"}
+                {"(?s)<content>(.*?)</content>", "<content>$1<sup>lisatingimus</sup></content>"},
+                {"<list\\b", "<paragraph><sup><content>lisatingimus</content></sup></paragraph><list"}
             }) {
                 String what = version + " " + sample + " " + change[1];
                 byte[] changed = replaced(will, change[0], change[1]);
@@ -311,10 +402,12 @@ class StrictCertificatemainTest {
                                 "$0<caption>Väga pikk pealkiri selle loendi kohal</caption>"),
                         what + " below a caption");
             }
-            assertRefused(
-                    replaced(
-                            will, "<list\\b", "<paragraph><sup><content>lisatingimus</content></sup></paragraph><list"),
+            // Of a table, the published templates draw nothing that stands beside its parts.
+            String beside = marked(
+                    replaced(will, "<list\\b", "<table>lisatingimus<tbody><tr><td>1</td></tr></tbody></table><list"),
+                    1,
                     version + " " + sample + " a text that no template draws");
+            assertTrue(beside.endsWith(WORDS), beside);
         }
         if (!before(version, "7.0")) assertWholeText(sample(version, SHARING + "valisriigis_jah-7.0"), version);
     }
@@ -369,7 +462,7 @@ class StrictCertificatemainTest {
                 sample(version, ORGANS),
                 "(?s)<list>(.*?)<content>(.*?)</content>",
                 "<list><caption>Pikk pealkiri</caption>$1<paragraph><content>$2<sup><content>ei</content></sup></content></paragraph>");
-        assertRefused(will, version);
+        assertWholeText(will, version);
     }
 
     /**
@@ -446,7 +539,7 @@ class StrictCertificatemainTest {
         for (var caption : text.select("list > caption")) caption.appendText(caption.wholeText());
         String twice = text.wholeText().replaceAll("[\\s\\u00a0]+", "");
         assertTrue(page.contains(once) || page.contains(twice), what + ": in its order: " + shown);
-        assertFalse(shown.contains("märgitud"), what);
+        assertFalse(shown.contains("[ei ole märgitud]"), what);
     }
 
     /** Without a decision the page says so and shows the text of the document (product owner, 2026-12-22). */
@@ -462,12 +555,15 @@ class StrictCertificatemainTest {
         else if (!version.equals("7.0"))
             wills.put(
                     SHARING + "valisriigis_jah-7.0", List.of("Nõusolek terviseandmete", "Siia tuleb nõusoleku tekst"));
-        if (!before(version, "6.1"))
-            wills.put(SHARING + "KM_ei-7.0", List.of("Terviseandmete avamise otsus", "Keeldun nõusoleku andmisest"));
+        if (!before(version, "6.1")) wills.put(SHARING + "KM_jah-7.0", List.of("Terviseandmete avamise otsus"));
         for (var will : wills.entrySet()) {
             byte[] cda = sample(version, will.getKey());
             assertFalse(strict(cda).body().text().contains("märgitud"), "a decision is recorded");
-            for (String decision : new String[] {"", " negationInd=\"\"", " negationInd=\"vahel\""})
+            // Where the page never says that it is a refusal, any value but "false" is taken for one.
+            boolean fromText =
+                    will.getKey().startsWith(SHARING) && !will.getKey().contains("valisriigis-4.0");
+            for (String decision :
+                    fromText ? new String[] {""} : new String[] {"", " negationInd=\"\"", " negationInd=\"vahel\""})
                 assertUndecided(all(cda, "(<act\\b[^>]*?) negationInd=\"[^\"]*\"", "$1" + decision), will.getValue());
             assertUndecided(all(cda, "(?s)<entry\\b.*?</entry>", ""), will.getValue());
         }
@@ -517,22 +613,49 @@ class StrictCertificatemainTest {
         return changed.getBytes(StandardCharsets.UTF_8);
     }
 
-    /** The page has one place for the decision, so it could not say which of them is missing. */
+    /** The words stand for the decision that is missing or written in another way; the whole text stands below. */
     @Test
-    void aDeclarationOfWillWithOnlySomeOfItsDecisionsIsRefused() throws Exception {
+    void aDecisionThatIsNotClearGivesWayAboveTheWholeText() throws Exception {
         for (String version : VERSIONS) {
-            byte[] two = replaced(
-                    sample(version, ORGANS), "(?s)(<entry\\b.*?</entry>)", "$1<entry><act classCode=\"ACT\"/></entry>");
-            assertRefused(two, version + " organs");
-            assertRefused(
+            byte[] organs = sample(version, ORGANS);
+            byte[] sharing = sample(version, SHARING + (before(version, "7.0") ? "valisriigis-4.0" : "KM_jah-7.0"));
+            var unclear = new java.util.LinkedHashMap<String, byte[]>();
+            unclear.put(
+                    "organs",
+                    replaced(organs, "(?s)(<entry\\b.*?</entry>)", "$1<entry><act classCode=\"ACT\"/></entry>"));
+            unclear.put(
+                    "a decision where the page does not look",
                     replaced(
-                            sample(version, ORGANS),
+                            organs,
                             "(?s)<act\\b([^>]*)>(.*?)</act>",
-                            "<act><entryRelationship><act$1>$2</act></entryRelationship></act>"),
-                    version + " a decision where the page does not look");
-            byte[] sharing = sample(version, SHARING + (before(version, "7.0") ? "valisriigis-4.0" : "KM_ei-7.0"));
-            strict(sharing);
-            assertRefused(replaced(sharing, "(<act [^>]*?) negationInd=\"[^\"]*\"", "$1"), version + " sharing");
+                            "<act><entryRelationship><act$1>$2</act></entryRelationship></act>"));
+            unclear.put(
+                    "sharing",
+                    replaced(sharing, "(?s)(<entry\\b.*?</entry>)", "$1<entry><act classCode=\"ACT\"/></entry>"));
+            for (String other : List.of("1", "0", "TRUE"))
+                unclear.put(
+                        "organs " + other,
+                        replaced(organs, "(<act [^>]*?negationInd=)\"[^\"]*\"", "$1\"" + other + "\""));
+            for (var will : unclear.entrySet()) {
+                String what = version + " " + will.getKey();
+                String text = marked(will.getValue(), 1, what);
+                assertWholeText(will.getValue(), what);
+                String own = Jsoup.parse(
+                                new String(will.getValue(), StandardCharsets.UTF_8),
+                                "",
+                                org.jsoup.parser.Parser.xmlParser())
+                        .select("structuredBody section > text content")
+                        .first()
+                        .text();
+                assertTrue(squeezed(text).indexOf(WORDS) < squeezed(text).indexOf(squeezed(own)), what + ": " + text);
+            }
+            if (!before(version, "7.0")) continue;
+            // One of three countries: the other two stay, and the text has all of them.
+            byte[] one = replaced(sharing, "(<act [^>]*?negationInd=)\"[^\"]*\"", "$1\"1\"");
+            marked(one, 1, version + " one country");
+            assertWholeText(one, version + " one country");
+            String bare = marked(replaced(one, "(?s)<list>.*</list>", ""), 1, version + " one country, no table");
+            assertEquals(2, count(bare, "Riik: "), bare);
         }
     }
 

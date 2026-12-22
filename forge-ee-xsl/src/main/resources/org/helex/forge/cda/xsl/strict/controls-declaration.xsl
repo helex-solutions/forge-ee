@@ -8,8 +8,16 @@
   document as the labels are. The words stand in brackets, as the boxes do on the strict page, so that "ei ole märgitud"
   cannot be read as the answer "ei".
 
+  An answer that is neither yes, no nor unknown, one that contradicts itself, a second answer and a free text without its
+  answer have the unprocessable words in place of the boxes, beside their question; a free text stays in its own cell.
   Everything else is drawn as published, with a space around each box: "[x] jah [ ] ei", not "[x]jah[ ]ei".
-  strict/controls-certificate.xsl refuses every other value before this module draws anything.
+
+  Of the other certificates of the page it draws what the published one shows wrongly, in part or not at all: a document
+  of a type that the page has no layout for, and a declaration of will without a decision, with only some of its decisions,
+  that refuses the sharing of data, or whose text is not on the page as a whole.
+
+  This is the module of 7.0 to 9.0; controls-declaration-6.1.xsl and controls-declaration-4.0.xsl import it and say which
+  layouts their page has.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -17,10 +25,57 @@
     xmlns:urn="urn:hl7-org:v3" xmlns:forge="urn:forge-strict"
     exclude-result-prefixes="#all">
 
+  <!-- Set by the renderer for each render: the place of the unprocessable words needs it. -->
+  <xsl:param name="forge-strict-nonce"/>
+
+  <!-- The types of a declaration of will that the page of this version draws from the text of the document alone: on data in
+       another country (270) and for the Ministry of Defence (298). -->
+  <xsl:variable name="forge-from-text" as="xs:string*" select="('1.3.6.1.4.1.28284.6.1.1.270', '1.3.6.1.4.1.28284.6.1.1.298')"/>
+
+  <!-- The type of the document. The published page tests them in this order. -->
+  <xsl:function name="forge:type" as="xs:string">
+    <xsl:param name="node" as="node()"/>
+    <xsl:variable name="types" select="root($node)/urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27)"/>
+    <xsl:sequence select="string((for $n in ('251', '250', '249', '265', '266', '267', '270', '298') return $types[. = '1.3.6.1.4.1.28284.6.1.1.' || $n])[1])"/>
+  </xsl:function>
+
+  <xsl:template name="forge-words">
+    <span data-forge-strict="{$forge-strict-nonce}:part"/>
+  </xsl:template>
+
+  <!--
+    The layout of each type, as published. A type without one, or a document without a structured body, shows its header
+    alone on the published page; here the words stand in place of the body.
+  -->
+  <xsl:template name="chooseCertificateDocument">
+    <xsl:variable name="type" select="forge:type(.)"/>
+    <xsl:variable name="body" select="urn:component/urn:structuredBody"/>
+    <xsl:choose>
+      <xsl:when test="not($body)"><xsl:call-template name="forge-words"/></xsl:when>
+      <xsl:when test="ends-with($type, '.251')"><xsl:apply-templates select="$body" mode="healthdeclaration"/></xsl:when>
+      <xsl:when test="ends-with($type, '.250') or ends-with($type, '.249')"><xsl:apply-templates select="$body" mode="healthcertificate"/></xsl:when>
+      <xsl:when test="$type = $forge-from-text"><xsl:apply-templates select="$body" mode="willhealthcare_record_sharing"/></xsl:when>
+      <xsl:when test="ends-with($type, '.270')"><xsl:apply-templates select="$body" mode="willhealthcare_epSOS"/></xsl:when>
+      <xsl:when test="$type != '' and not(ends-with($type, '.298'))"><xsl:apply-templates select="$body" mode="willhealthcare"/></xsl:when>
+      <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+  <!-- Whether the answer to a yes/no question cannot be told: it needs one value of the type BL that is true, false or unknown. -->
+  <xsl:function name="forge:unclear" as="xs:boolean">
+    <xsl:param name="question" as="element()?"/>
+    <xsl:variable name="answers" select="$question/urn:value[tokenize(@xsi:type, ':')[last()] = 'BL']"/>
+    <xsl:sequence select="exists($question/urn:value) and (count($answers) != 1
+        or exists($answers[not(@nullFlavor) and not(@value = ('true', 'false')) or @nullFlavor and @value]))"/>
+  </xsl:function>
+
   <!-- A yes/no question: called for each value, of which the free text beside the answer is one. -->
   <xsl:template name="radiobutton">
     <xsl:text> </xsl:text>
     <xsl:choose>
+      <xsl:when test="forge:unclear(..)">
+        <xsl:if test="not(preceding-sibling::urn:value)"><xsl:call-template name="forge-words"/></xsl:if>
+      </xsl:when>
       <xsl:when test="@value = 'true'">
         <input type="radio" checked="Y" disabled="disabled"/>
         <xsl:text> </xsl:text>
@@ -67,6 +122,7 @@
             <xsl:text>&#160;&#160;&#160;&#160;&#160;&#160; </xsl:text>
           </xsl:if>
           <xsl:choose>
+            <xsl:when test="forge:unclear(.)"><xsl:call-template name="forge-words"/></xsl:when>
             <xsl:when test="urn:value/@value = 'true'">
               <input type="checkbox" checked="Y" disabled="disabled"/>
             </xsl:when>
@@ -110,6 +166,36 @@
   </xsl:template>
 
   <!--
+    A declaration that refuses the sharing of data, where the page draws the text alone and never says so: the words stand
+    in place of the decision and of its text, which may read as a consent (product owner, 2026-12-22, until the national
+    health IT centre has answered). Any negationInd but "false" counts, also 1 and TRUE.
+  -->
+  <xsl:template match="urn:structuredBody[.//@negationInd != 'false']" mode="willhealthcare_record_sharing" priority="4">
+    <tr>
+      <td class="rowValue">
+        <xsl:for-each select="urn:component/urn:section">
+          <table>
+            <tr><td><span class="title"><xsl:value-of select="urn:title"/></span></td></tr>
+            <tr><td><xsl:call-template name="forge-words"/></td></tr>
+          </table>
+        </xsl:for-each>
+      </td>
+    </tr>
+  </xsl:template>
+
+  <!--
+    A declaration of will of whose decisions some are missing, stand where the page does not look, or are written in another
+    way than true or false: the words in place of each of these, with its country and dates, and the whole text below.
+  -->
+  <xsl:template match="urn:structuredBody[urn:component/urn:section/urn:entry//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')]
+        and (not(urn:component/urn:section/urn:entry/urn:act) or urn:component/urn:section/urn:entry/urn:act[not(@negationInd = ('true', 'false'))])]"
+      mode="willhealthcare willhealthcare_epSOS willhealthcare_record_sharing" priority="3">
+    <xsl:call-template name="forge-will">
+      <xsl:with-param name="unclear" select="true()"/>
+    </xsl:call-template>
+  </xsl:template>
+
+  <!--
     A declaration of will with its decision. Each version of the published page leaves out other parts of the text: a
     paragraph, a footnote, a word in bold, whatever stands beside the list. The product owner decided on 2026-12-22 that
     the full text is shown then. The published page is drawn to see whether it is complete (forge:holds). If nothing is
@@ -117,14 +203,14 @@
   -->
   <xsl:template match="urn:structuredBody" mode="willhealthcare willhealthcare_record_sharing" priority="1">
     <xsl:variable name="published">
-      <xsl:apply-imports/>
+      <xsl:next-match/>
     </xsl:variable>
     <xsl:choose>
       <xsl:when test="some $text in urn:component/urn:section/urn:text satisfies not(forge:holds(string($published), $text))">
         <xsl:call-template name="forge-will"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:apply-imports/>
+        <xsl:next-match/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
@@ -136,7 +222,7 @@
   -->
   <xsl:template match="urn:structuredBody" mode="willhealthcare_epSOS" priority="1">
     <xsl:variable name="published">
-      <xsl:apply-imports/>
+      <xsl:next-match/>
     </xsl:variable>
     <xsl:variable name="tables" select="$published//table[not(.//table)]/replace(string(.), $forge-spaces, '')"/>
     <xsl:variable name="text" select="urn:component/urn:section/urn:text"/>
@@ -148,7 +234,7 @@
         </xsl:call-template>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:apply-imports/>
+        <xsl:next-match/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
@@ -159,6 +245,13 @@
     <xsl:text> </xsl:text>
     <xsl:apply-templates select="node()" mode="text"/>
     <xsl:text> </xsl:text>
+  </xsl:template>
+
+  <!-- A superscript or subscript with markup in it, of which the published templates draw the text outside that markup alone. -->
+  <xsl:template match="(urn:sub | urn:sup)[*][matches(forge:type(.), '\.(265|266|267|270|298)$')]" mode="text" priority="1">
+    <span class="{if (self::urn:sub) then 'text_sub' else 'text_sup'}">
+      <xsl:apply-templates select="node()" mode="text"/>
+    </span>
   </xsl:template>
 
   <xsl:variable name="forge-will-heading" select="'Tervishoiuteenuse tahteavalduse otsus'"/>
@@ -192,14 +285,13 @@
   <!-- The heading and the whole text of a declaration of will. -->
   <xsl:template name="forge-will">
     <xsl:param name="undecided" select="false()"/>
-    <xsl:param name="entries" select="$undecided"/>
+    <xsl:param name="unclear" select="false()"/>
+    <xsl:param name="entries" select="$undecided or $unclear"/>
     <!-- What the templates of a free text still leave out, such as an element within a superscript. -->
     <xsl:variable name="drawn">
       <xsl:apply-templates select="urn:component/urn:section/urn:text" mode="text"/>
     </xsl:variable>
-    <xsl:if test="some $text in urn:component/urn:section/urn:text satisfies not(forge:holds(string($drawn), $text))">
-      <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'will: a text that cannot be drawn')"/>
-    </xsl:if>
+    <xsl:variable name="whole" select="every $text in urn:component/urn:section/urn:text satisfies forge:holds(string($drawn), $text)"/>
     <tr>
       <td class="rowValue">
         <xsl:for-each select="urn:component/urn:section">
@@ -220,15 +312,23 @@
                 </td>
               </tr>
             </xsl:if>
+            <xsl:if test="$unclear">
+              <xsl:for-each select="(urn:entry/urn:act[not(@negationInd = ('true', 'false'))], .[not(urn:entry/urn:act)])">
+                <tr><td><xsl:call-template name="forge-words"/></td></tr>
+              </xsl:for-each>
+            </xsl:if>
             <tr>
               <td>
-                <xsl:apply-templates select="urn:text" mode="text"/>
+                <xsl:choose>
+                  <xsl:when test="$whole"><xsl:apply-templates select="urn:text" mode="text"/></xsl:when>
+                  <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>
+                </xsl:choose>
               </td>
             </tr>
             <!-- A cross-border declaration has its countries and dates in the entries as well. An entry is added unless
               the text has a table that says the same, so a reader sees both where they differ. -->
             <xsl:variable name="tables" select="urn:text//urn:table/replace(string(.), $forge-spaces, '')"/>
-            <xsl:for-each select="urn:entry/urn:act[$entries and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
+            <xsl:for-each select="urn:entry/urn:act[$entries and (not($unclear) or @negationInd = ('true', 'false')) and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
               <xsl:variable name="country" select="string-join(urn:participant/urn:participantRole/urn:code/@displayName, ' ')"/>
               <xsl:variable name="from">
                 <xsl:if test="urn:effectiveTime/urn:low/@value">
@@ -269,7 +369,7 @@
   </xsl:template>
 
   <xsl:template name="forge-not-recorded">
-    <xsl:variable name="language" select="//urn:languageCode/@code"/>
+    <xsl:variable name="language" select="upper-case(string((/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
     <xsl:value-of select="if ($language = 'RUS') then '[не указано]'
         else if ($language = 'ENG') then '[not recorded]'
         else '[ei ole märgitud]'"/>
