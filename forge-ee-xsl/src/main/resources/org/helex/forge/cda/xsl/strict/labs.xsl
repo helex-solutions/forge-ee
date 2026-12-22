@@ -1136,7 +1136,8 @@
       <xsl:try>
         <xsl:sequence select="fl:nothing-below($inner)"/>
         <xsl:choose>
-          <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
+          <!-- "Cancelled" can be read whatever the results are. -->
+          <xsl:when test="empty($read) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="map:contains($fl:STATUS, $status)">
             <xsl:call-template name="fl:status-result">
               <xsl:with-param name="status" select="$status"/>
@@ -1211,7 +1212,7 @@
       <xsl:try>
         <xsl:if test="not($unread)">
           <xsl:variable name="results" select="if (exists($part)) then fl:results($part)
-              else fl:either(fl:said(($inner, $a)), (fl:kids($inner, 'value'), fl:single($own, 'lab results')))"/>
+              else fl:either(fl:said(($inner, $a)), (fl:kids($inner, 'value'), fl:single(fl:values($a), 'lab results')))"/>
           <xsl:sequence select="map{
               'results': $results,
               'unit': if (exists($part)) then fl:unit($part)
@@ -1235,7 +1236,8 @@
       <xsl:try>
         <xsl:sequence select="fl:nothing-below($inner)"/>
         <xsl:choose>
-          <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
+          <!-- "Cancelled" can be read whatever the results are. -->
+          <xsl:when test="empty($read) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="map:contains($fl:STATUS, $status)">
             <xsl:call-template name="fl:status-result">
               <xsl:with-param name="status" select="$status"/>
@@ -1340,13 +1342,14 @@
       <xsl:try>
         <xsl:sequence select="fl:nothing-below($inner)"/>
         <xsl:choose>
-          <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
+          <!-- "Cancelled" can be read whatever the results are. -->
+          <xsl:when test="empty($read) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
           <xsl:otherwise>
             <xsl:variable name="v" select="fl:single($results, 'lab results')"/>
             <!-- Without a result there is none to compare. The page flags the empty cell beside a reference; nobody sees it. -->
             <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:result-value($v)}"
                 normal="{$status != 'nullified' and (if (empty($v) and not(map:contains($fl:STATUS, $status))) then empty($refs) else fl:normal($refs, $v))}" bold="false"
-                beside="{if (map:contains($fl:STATUS, $status)) then '' else fl:beside($refs, $v)}"/>
+                beside="{if (empty($v) or map:contains($fl:STATUS, $status)) then '' else fl:beside($refs, $v)}"/>
           </xsl:otherwise>
         </xsl:choose>
         <xsl:catch errors="forge:UNSAFE_FIDELITY"><fl:result unshown="true"/></xsl:catch>
