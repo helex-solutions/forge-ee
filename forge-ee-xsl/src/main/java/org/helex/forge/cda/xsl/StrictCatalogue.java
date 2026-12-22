@@ -27,10 +27,12 @@ import java.util.regex.Pattern;
  * resource  ENTRY  PATH  SHA256
  * hide      ENTRY  class|id  TOKEN
  * preline   ENTRY  class  TOKEN
- * flag      ENTRY  class  TOKEN
+ * flag      ENTRY  class  TOKEN  text|box
  * select    ENTRY  id|id-prefix  TOKEN
  * module    ENTRY  PATH
- * record    ID  FILE  FILE_SHA256  ELEMENT_PATH  TAG  ACTION  REASON
+ * record    ID  FILE  FILE_SHA256  ELEMENT_PATH  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
+ * heading   ID  TEXT
+ * note      ID  TEXT
  * </pre>
  *
  * A record applies to every entry whose resources include its file with the same digest. Only {@code pilot}
@@ -39,7 +41,10 @@ import java.util.regex.Pattern;
  * included, so a module's templates take precedence over the vendored ones. A {@code select} line names an id the
  * entry's page acts on (its CSS selects it, its scripts name it, or its own markup writes it), or the literal start of
  * one a template or script builds; a document that carries such an id fails the render (HTML policy rule 8). A
- * {@code flag} line names a class by which alone the page marks an abnormal finding (HTML policy rule 12).
+ * {@code flag} line names a class by which alone the page marks an abnormal finding (HTML policy rule 12). A
+ * {@code KEEP} record may name the inline style a reviewer accepted at its site ({@link StrictPlaceStyle}).
+ * A {@code heading} line puts a heading the product owner decided before the table a {@code KEEP} record names (HTML
+ * policy rule 13), a {@code note} line a note (rule 14).
  */
 final class StrictCatalogue {
     static final String RESOURCE = CdaStylesheets.XSL_ROOT + "strict/catalogue.tsv";
@@ -58,7 +63,29 @@ final class StrictCatalogue {
         UNSUPPORTED
     }
 
-    record Record(String id, String file, String fileSha256, String path, String tag, Action action, String reason) {}
+    /**
+     * {@code style} is the inline style accepted at this site, as the stylesheet writes it, or null; {@code before} the
+     * decided heading or note put before it, or null; {@code follows} the ids of the cells one of which must stand
+     * directly before this one, or empty (HTML policy rule 15); {@code ownRow} that a {@code rowspan} of 0 in this row
+     * is one row (rule 16).
+     */
+    record Record(
+            String id,
+            String file,
+            String fileSha256,
+            String path,
+            String tag,
+            Action action,
+            String reason,
+            String style,
+            String before,
+            Set<String> follows,
+            boolean ownRow) {
+        /** What a table with this text before it needs: a note is about its values, so an empty one gets none. */
+        boolean isNote() {
+            return before != null && NOTES.contains(before);
+        }
+    }
 
     record Entry(
             String name,
@@ -68,6 +95,7 @@ final class StrictCatalogue {
             Set<String> hiddenIds,
             Set<String> prelineClasses,
             Set<String> flagClasses,
+            Set<String> boxFlagClasses,
             List<String> modules,
             Map<String, Record> records,
             Set<String> selectedIds,
@@ -100,11 +128,24 @@ final class StrictCatalogue {
         }
     }
 
+    /**
+     * The headings the product owner decided (HTML policy rule 13). A catalogue line with any other text is refused, so
+     * nobody words a clinical page by editing it. The catalogue builder holds the same set.
+     */
+    static final Set<String> HEADINGS = Set.of("Täiendvaade");
+
+    /** The notes the product owner decided (rule 14), held the same way. */
+    static final Set<String> NOTES =
+            Set.of("Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.");
+
     private static final Pattern SHA = Pattern.compile("[0-9a-f]{64}");
     private static final Pattern ID = Pattern.compile("R[0-9a-f]{12}");
     private static final Pattern TOKEN = Pattern.compile("[A-Za-z0-9_-]+");
-    /** An id as the published markup writes it: 4.0 numbers its blocks {@code div[1]}. */
-    private static final Pattern SELECTED = Pattern.compile("[A-Za-z0-9_\\[\\]-]+");
+    /**
+     * An id as the published markup writes it: 4.0 numbers its blocks {@code div[1]}, and the health certificates
+     * name theirs in Estonian ({@code part-Töövõimetuslehed}).
+     */
+    private static final Pattern SELECTED = Pattern.compile("[\\p{L}\\p{N}_\\[\\]-]+");
 
     private final String sha256;
     private final Map<String, Entry> entries;
@@ -160,6 +201,7 @@ final class StrictCatalogue {
         Map<String, Set<String>> ids = new LinkedHashMap<>();
         Map<String, Set<String>> prelines = new LinkedHashMap<>();
         Map<String, Set<String>> flags = new LinkedHashMap<>();
+        Map<String, Set<String>> boxFlags = new LinkedHashMap<>();
         Map<String, Set<String>> selected = new LinkedHashMap<>();
         Map<String, Set<String>> selectedPrefixes = new LinkedHashMap<>();
         Map<String, List<String>> modules = new LinkedHashMap<>();
@@ -197,7 +239,9 @@ final class StrictCatalogue {
                     require(
                             f.length == 4
                                     && status.containsKey(f[1])
-                                    && TOKEN.matcher(f[3]).matches(),
+                                    && ("id".equals(f[2]) ? SELECTED : TOKEN)
+                                            .matcher(f[3])
+                                            .matches(),
                             lineNo);
                     switch (f[2]) {
                         case "class" ->
@@ -210,15 +254,20 @@ final class StrictCatalogue {
                     }
                 }
                 case "preline", "flag" -> {
+                    boolean flag = "flag".equals(f[0]);
                     require(
-                            f.length == 4
+                            f.length == (flag ? 5 : 4)
+                                    && (!flag || "box".equals(f[4]) || "text".equals(f[4]))
                                     && status.containsKey(f[1])
                                     && "class".equals(f[2])
                                     && TOKEN.matcher(f[3]).matches(),
                             lineNo);
-                    ("flag".equals(f[0]) ? flags : prelines)
+                    (flag ? flags : prelines)
                             .computeIfAbsent(f[1], k -> new LinkedHashSet<>())
                             .add(f[3]);
+                    if (flag && "box".equals(f[4]))
+                        boxFlags.computeIfAbsent(f[1], k -> new LinkedHashSet<>())
+                                .add(f[3]);
                 }
                 case "select" -> {
                     require(
@@ -251,7 +300,8 @@ final class StrictCatalogue {
                 }
                 case "record" -> {
                     require(
-                            f.length == 8
+                            f.length >= 8
+                                    && f.length <= 10
                                     && ID.matcher(f[1]).matches()
                                     && validPath(f[2])
                                     && SHA.matcher(f[3]).matches()
@@ -265,10 +315,93 @@ final class StrictCatalogue {
                     } catch (IllegalArgumentException ex) {
                         throw new IllegalStateException("strict catalogue line " + lineNo + " is malformed");
                     }
+                    String style = f.length > 8 ? f[8] : null;
                     require(
-                            records.putIfAbsent(f[1], new Record(f[1], f[2], f[3], f[4], f[5], action, f[7])) == null,
+                            style == null
+                                    || (action == Action.KEEP
+                                            && !style.isBlank()
+                                            && !"element".equals(f[5])
+                                            && (f.length == 9 || !f[9].isBlank())
+                                            && StrictPlaceStyle.acceptable(style, f.length == 10)),
+                            lineNo);
+                    require(
+                            records.putIfAbsent(
+                                            f[1],
+                                            new Record(
+                                                    f[1], f[2], f[3], f[4], f[5], action, f[7], style, null, Set.of(),
+                                                    false))
+                                    == null,
                             lineNo);
                     require(sites.add(f[2] + "\t" + f[3] + "\t" + f[4]), lineNo);
+                }
+                case "heading", "note" -> {
+                    require(f.length == 3 && ("note".equals(f[0]) ? NOTES : HEADINGS).contains(f[2]), lineNo);
+                    Record r = records.get(f[1]);
+                    require(
+                            r != null && r.action() == Action.KEEP && "table".equals(r.tag()) && r.before() == null,
+                            lineNo);
+                    records.put(
+                            f[1],
+                            new Record(
+                                    r.id(),
+                                    r.file(),
+                                    r.fileSha256(),
+                                    r.path(),
+                                    r.tag(),
+                                    r.action(),
+                                    r.reason(),
+                                    r.style(),
+                                    f[2],
+                                    r.follows(),
+                                    r.ownRow()));
+                }
+                case "follows" -> {
+                    require(f.length >= 3, lineNo);
+                    Set<String> others = new LinkedHashSet<>(List.of(f).subList(2, f.length));
+                    Record r = records.get(f[1]);
+                    require(
+                            isKeptCell(r)
+                                    && r.follows().isEmpty()
+                                    && others.size() == f.length - 2
+                                    && !others.contains(r.id()),
+                            lineNo);
+                    for (String other : others)
+                        require(
+                                isKeptCell(records.get(other))
+                                        && records.get(other).file().equals(r.file()),
+                                lineNo);
+                    records.put(
+                            f[1],
+                            new Record(
+                                    r.id(),
+                                    r.file(),
+                                    r.fileSha256(),
+                                    r.path(),
+                                    r.tag(),
+                                    r.action(),
+                                    r.reason(),
+                                    r.style(),
+                                    r.before(),
+                                    Collections.unmodifiableSet(others),
+                                    r.ownRow()));
+                }
+                case "own-row" -> {
+                    Record r = f.length == 2 ? records.get(f[1]) : null;
+                    require(r != null && r.action() == Action.KEEP && "tr".equals(r.tag()) && !r.ownRow(), lineNo);
+                    records.put(
+                            f[1],
+                            new Record(
+                                    r.id(),
+                                    r.file(),
+                                    r.fileSha256(),
+                                    r.path(),
+                                    r.tag(),
+                                    r.action(),
+                                    r.reason(),
+                                    r.style(),
+                                    r.before(),
+                                    r.follows(),
+                                    true));
                 }
                 default -> require(false, lineNo);
             }
@@ -299,6 +432,7 @@ final class StrictCatalogue {
                             Collections.unmodifiableSet(ids.getOrDefault(name, Set.of())),
                             Collections.unmodifiableSet(prelines.getOrDefault(name, Set.of())),
                             Collections.unmodifiableSet(flags.getOrDefault(name, Set.of())),
+                            Collections.unmodifiableSet(boxFlags.getOrDefault(name, Set.of())),
                             List.copyOf(own),
                             Collections.unmodifiableMap(applicable),
                             Collections.unmodifiableSet(selected.getOrDefault(name, Set.of())),
@@ -323,6 +457,10 @@ final class StrictCatalogue {
                 || path.contains("//")) return false;
         for (String part : path.split("/")) if (part.equals(".") || part.equals("..")) return false;
         return true;
+    }
+
+    private static boolean isKeptCell(Record r) {
+        return r != null && r.action() == Action.KEEP && "td".equals(r.tag());
     }
 
     private static void require(boolean condition, int lineNo) {

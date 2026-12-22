@@ -67,7 +67,8 @@ final class StrictHtmlReconstructor {
             "q",
             "ruby",
             "rt",
-            "rp");
+            "rp",
+            "wbr");
     /**
      * Unlisted elements a browser draws as a block, each on its own line (HTML policy rule 1). Unwrapped, their text
      * would join the text beside them ({@code 1} and {@code 0} on two lines reading as {@code 10}), so each is rebuilt as
@@ -167,6 +168,9 @@ final class StrictHtmlReconstructor {
      * {@code Bold} copied into a style. {@code text-align:left} and {@code line-height:1.6} move no text;
      * {@code border:0px} draws nothing; {@code word-wrap:break-word} only breaks a word too long for its box, which
      * on the published page can split a long number across two lines and in strict output never does.
+     * {@code padding-top:0px} takes space away above a line. {@code color:brown} is the colour of a warning whose
+     * words say what it warns of; strict output shows the words and not the colour. {@code font-size:12px} and
+     * {@code line-height:17px} are the text of one table, readable at that size with space between its lines.
      */
     static final Set<String> NEUTRAL_STYLES = Set.of(
             "text-align:left",
@@ -174,8 +178,12 @@ final class StrictHtmlReconstructor {
             "border:0px",
             "line-height:1.6",
             "padding:8px",
+            "font-size:12px",
+            "line-height:17px",
             "min-width:220px",
-            "max-width:300px");
+            "max-width:300px",
+            "padding-top:0px",
+            "color:brown");
 
     static final String CARRIED_BLOCK = "display:block";
     /**
@@ -230,7 +238,6 @@ final class StrictHtmlReconstructor {
             "font",
             "label",
             "nobr",
-            "wbr",
             "rb",
             "rtc",
             "col",
@@ -244,6 +251,13 @@ final class StrictHtmlReconstructor {
             "footnoteref",
             "linkhtml",
             "rendermultimedia");
+    /**
+     * The one CDA narrative name also unwrapped with a namespace prefix, as a document written under a prefix holds it
+     * ({@code ns:content}). A browser draws every prefixed name in the line and nothing else: right for {@code content},
+     * but the page itself joins the lines or the exponent of {@code ns:br}, {@code ns:paragraph} and {@code ns:sup}, so
+     * those still fail.
+     */
+    private static final java.util.regex.Pattern PREFIXED_CONTENT = java.util.regex.Pattern.compile("[^:]+:content");
     /** Kept elements that draw their text smaller than their parent's (rule 8). */
     private static final Set<String> SHRINKING = Set.of("small", "sub", "sup");
 
@@ -373,7 +387,7 @@ final class StrictHtmlReconstructor {
     }
 
     /** Trims CSS white space (space, tab, line feed, carriage return, form feed) and nothing else. */
-    private static String cssTrim(String s) {
+    static String cssTrim(String s) {
         return s.replaceAll("^[ \\t\\n\\r\\f]+|[ \\t\\n\\r\\f]+$", "");
     }
 
@@ -429,16 +443,24 @@ final class StrictHtmlReconstructor {
                 }
             }
             // Rule 1: an element that is neither listed nor known to draw inline with its content fails.
-            if (!(ALLOWED.contains(tag) || BLOCKS.contains(tag) || UNWRAPPED.contains(tag))) {
+            if (!(ALLOWED.contains(tag)
+                    || BLOCKS.contains(tag)
+                    || UNWRAPPED.contains(tag)
+                    || PREFIXED_CONTENT.matcher(tag).matches())) {
                 throw new CdaXmlException("UNSAFE_FIDELITY");
             }
             boolean flagged = element.classNames().stream().anyMatch(entry.flagClasses()::contains);
             // Rule 12: only a reviewed site may say that a finding is abnormal.
-            if (flagged && (record == null || !(tag.equals("td") || tag.equals("th")))) {
+            if (flagged && (record == null || !(tag.equals("td") || tag.equals("th") || tag.equals("span")))) {
                 throw new CdaXmlException("UNSAFE_FIDELITY");
             }
             boolean childPreline = preline || element.classNames().stream().anyMatch(entry.prelineClasses()::contains);
-            boolean block = blockStyle(element.attr("style"));
+            boolean block = false;
+            if (record != null && record.style() != null) {
+                // Rule 8: the style reviewed at this site and no other; it is left out like every style.
+                if (!StrictPlaceStyle.matches(record.style(), element.attr("style")))
+                    throw new CdaXmlException("UNSAFE_FIDELITY");
+            } else block = blockStyle(element.attr("style"));
             boolean rebuilt = (block && !(BLOCK_ALREADY.contains(tag) || BLOCKS.contains(tag)))
                     || (BLOCKS.contains(tag) && !ALLOWED.contains(tag));
             if (block && ALLOWED.contains(tag) && !INLINE.contains(tag) && !BLOCK_ALREADY.contains(tag)) {
@@ -449,6 +471,14 @@ final class StrictHtmlReconstructor {
                 // Rule 8: small, sub and sup are kept and each shrinks the text again; big and a font size, which undo
                 // that on the page, are unwrapped, so strict would draw the text smaller than the page, down to 6px.
                 throw new CdaXmlException("UNSAFE_FIDELITY");
+            }
+            if (record != null
+                    && record.before() != null
+                    && (!record.isNote() || element.select("td").stream().anyMatch(cell -> hasVisibleText(cell)))) {
+                // Rules 13 and 14. A heading or paragraph would close an open paragraph when a browser parses the
+                // output.
+                if (inParagraph(target)) throw new CdaXmlException("UNSAFE_FIDELITY");
+                target.appendElement(record.isNote() ? "p" : "h2").text(record.before());
             }
             Element next;
             boolean lineAfter = false;
@@ -479,9 +509,31 @@ final class StrictHtmlReconstructor {
             } else {
                 next = target;
             }
+            if (record != null && !record.follows().isEmpty() && !followsOneOf(element, record.follows())) {
+                // Rule 15: the page leaves this cell out of a row without a value for it, in a column its screen hides.
+                // Strict shows the column, so every later value of the row would stand under a wrong heading.
+                Element empty = new Element("td");
+                if (next.hasAttr("rowspan")) empty.attr("rowspan", next.attr("rowspan"));
+                next.before(empty);
+            }
             for (Node child : element.childNodes()) copy(child, next, depth + 1, childPreline, inHead);
-            if (flagged) next.appendChild(new TextNode(ABNORMAL_MARKER));
+            // Rule 12: a colour on an element without text shows nothing on the page, so strict says nothing either; a
+            // border shows without text too.
+            if (flagged
+                    && (hasVisibleText(element)
+                            || element.classNames().stream().anyMatch(entry.boxFlagClasses()::contains)))
+                next.appendChild(new TextNode(ABNORMAL_MARKER));
             if (lineAfter) target.appendElement("br");
+        }
+
+        /** Whether the page has a character to colour here: not only white space, no-break spaces or joiners. */
+        private static boolean hasVisibleText(Element element) {
+            return element.wholeText()
+                    .codePoints()
+                    .anyMatch(c -> !Character.isWhitespace(c)
+                            && !Character.isSpaceChar(c)
+                            && !Character.isISOControl(c)
+                            && Character.getType(c) != Character.FORMAT);
         }
 
         /** Inside a bdo of the output, below the paragraph a carried line is drawn in. */
@@ -502,6 +554,18 @@ final class StrictHtmlReconstructor {
             for (Element e = target; e != null; e = e.parent())
                 if (e.normalName().equals("p")) return true;
             return false;
+        }
+
+        /** Whether the page's own row holds this cell, and the catalogue says that its rowspan of 0 is one row. */
+        private boolean inOwnRow(Element cell) {
+            StrictCatalogue.Record row = cell.parent() == null ? null : record(cell.parent());
+            return row != null && row.ownRow();
+        }
+
+        private boolean followsOneOf(Element cell, Set<String> ids) {
+            Element previous = cell.previousElementSibling();
+            StrictCatalogue.Record record = previous == null ? null : record(previous);
+            return record != null && ids.contains(record.id());
         }
 
         /** The record a marker on this element names; a marker that is not this render's fails the render. */
@@ -539,7 +603,7 @@ final class StrictHtmlReconstructor {
             return Set.of("ltr", "rtl", "auto").contains(dir) ? dir : null;
         }
 
-        private static Element allowed(Element element, String tag, Element target) {
+        private Element allowed(Element element, String tag, Element target) {
             Element next = target.appendElement(tag);
             for (String name : new String[] {"title", "lang"}) {
                 if (element.hasAttr(name)) next.attr(name, element.attr(name));
@@ -556,6 +620,7 @@ final class StrictHtmlReconstructor {
                     if (!element.hasAttr(name)) continue;
                     // HTML's own integer parsing skips ASCII white space only; leading zeros are normalized.
                     String value = element.attr(name).replaceAll("^[ \\t\\n\\f\\r]+|[ \\t\\n\\f\\r]+$", "");
+                    if (name.equals("rowspan") && value.equals("0") && inOwnRow(element)) continue; // Rule 16.
                     if (!value.matches("0*[1-9][0-9]{0,2}")) throw new CdaXmlException("UNSAFE_FIDELITY");
                     int span = Integer.parseInt(value.replaceFirst("^0+", ""));
                     if (span > 100) throw new CdaXmlException("UNSAFE_FIDELITY");

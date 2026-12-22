@@ -1,0 +1,36 @@
+# Referral answers that draw their lab table in the stylesheet, on the samples published for each version.
+page	6.0/vastusSaatekirjale.xsl	cases/6.0/Vastus_saatekirjale.xml
+page	6.0/vastusSaatekirjale.xsl	cases/6.0/Vastus_saatekirjale_e-konsultatsioon.xml
+page	7.0/vastusSaatekirjale.xsl	cases/7.0/Vastus_saatekirjale.xml
+page	7.0/vastusSaatekirjale.xsl	cases/7.0/Vastus_saatekirjale_e-konsultatsioon.xml
+missing	6.0/vastusSaatekirjale.xsl	Kuva proovimaterjalid	link that opens content the strict page shows
+missing	6.0/vastusSaatekirjale.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.0/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.0/vastusSaatekirjale.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	6.0/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Kuva proovimaterjalid	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+page	5.0/vastusSaatekirjale.xsl	cases/5.0/Vastus_saatekirjale.xml
+page	5.1/vastusSaatekirjale.xsl	cases/5.1/Vastus_saatekirjale.xml
+page	5.2/vastusSaatekirjale.xsl	cases/5.2/Vastus_saatekirjale.xml
+# Synthetic: pathology with 0 to 3 alternative codes and 1 to 4 results, in a document of an older version.
+page	5.2/vastusSaatekirjale.xsl	cases/synthetic/answer_pathology.xml
+page	6.0/vastusSaatekirjale.xsl	cases/synthetic/answer_pathology.xml
+page	7.0/vastusSaatekirjale.xsl	cases/synthetic/answer_pathology.xml
+missing	5.0/vastusSaatekirjale.xsl	Kuva proovimaterjalid	link that opens content the strict page shows
+missing	5.0/vastusSaatekirjale.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	5.0/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	5.0/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	5.1/vastusSaatekirjale.xsl	Kuva proovimaterjalid	link that opens content the strict page shows
+missing	5.1/vastusSaatekirjale.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	5.1/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	5.1/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	5.2/vastusSaatekirjale.xsl	Kuva proovimaterjalid	link that opens content the strict page shows
+missing	5.2/vastusSaatekirjale.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	5.2/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	5.2/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	6.0/vastusSaatekirjale.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows

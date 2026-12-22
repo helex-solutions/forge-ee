@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""What the builder refuses: a style nobody reviewed, and lines that differ from the page's own CSS.
+
+    python3 scripts/cda/test_build_strict_catalogue.py
+
+StrictPlaceStyleTest covers the same rule in the renderer, StrictRuleSyncTest that both hold the same lists.
+"""
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+SPEC = importlib.util.spec_from_file_location('builder', Path(__file__).with_name('build-strict-catalogue.py'))
+builder = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(builder)
+SOURCES = builder.SOURCES
+
+
+def errors_at(entry, line, site, more=''):
+    """What the builder says about one line of an entry catalogued with this one site."""
+    with tempfile.TemporaryDirectory() as folder:
+        text = f'entry\t{entry}\tpilot\ttest\n' + (f'site\t{entry}\t{line}\t{site}\n' if site else '') + more
+        (Path(folder) / 'one.tsv').write_text(text, encoding='utf-8')
+        builder.SOURCES = Path(folder)
+        out, errors = builder.build()
+    # What it says of the record itself, and of the line; the rest of the entry is unclassified here.
+    return [e for e in errors if e.startswith('one.tsv:') or f'{entry}:{line} ' in e], out
+
+
+class PlaceStyle(unittest.TestCase):
+    CARD, DEATH = '8.0/elustamine.xsl', '8.0/surmateatis.xsl'
+    WIDTH = 'width: {$Mass*30+$LasteArv*15+$Kestus*20 + $Ajalisus*15 + $Matsereerunud*20}%'
+
+    def test_a_style_nobody_reviewed_is_refused(self):
+        self.assertIn('refuses', errors_at(self.CARD, 3303, None)[0][0])
+        self.assertIn('refuses', errors_at(self.CARD, 3303, 'td\tKEEP\tlayout')[0][0])
+
+    def test_the_exact_style_is_accepted_and_recorded(self):
+        errors, out = errors_at(self.CARD, 3303, 'td\tKEEP\tlayout\twidth:15px')
+        self.assertEqual([], errors)
+        self.assertIn('\ttd\tKEEP\tlayout\twidth:15px\n', out)
+
+    def test_a_style_the_stylesheet_does_not_have_fails(self):
+        for style in ('width:16px', 'width: 15px', 'width:15px;'):
+            self.assertIn('the stylesheet has', errors_at(self.CARD, 3303, f'td\tKEEP\tlayout\t{style}')[0][0])
+
+    def test_a_colour_needs_its_explanation(self):
+        site = 'div\tKEEP\theading\tbackground-color:#EBF1DE'
+        self.assertIn('needs an explanation', errors_at(self.CARD, 3304, site)[0][0])
+        self.assertEqual([], errors_at(self.CARD, 3304, site + '\tthe colour of the section, which its heading names')[0])
+
+    def test_a_computed_width_is_recorded_as_its_template(self):
+        errors, out = errors_at(self.DEATH, 962, f'table\tKEEP\tlayout\t{self.WIDTH}')
+        self.assertEqual([], errors)
+        self.assertIn(f'\tlayout\t{self.WIDTH}\n', out)
+
+    def test_a_width_that_is_not_css_is_recorded_as_written(self):
+        # A browser ignores it, so leaving it out loses nothing.
+        site = "td\tKEEP\tlayout\twidth='30%'"
+        self.assertEqual([], errors_at('7.0/surmateatis.xsl', 981, site)[0])
+        self.assertIn('the stylesheet has', errors_at('7.0/surmateatis.xsl', 981, site.replace('30', '31'))[0][0])
+        for style in ("display='none'", "opacity='0%'", "visibility='0%'", "width='30%' display:none",
+                      "width='30%';display:none", "width='30%'display"):
+            self.assertIsNotNone(builder.place_style_problem(style, True), style)
+
+    def test_a_hiding_style_cannot_be_accepted(self):
+        errors, _ = errors_at('8.0/tsk.xsl', 2913, 'div\tKEEP\tx\tdisplay:none\twhy')
+        self.assertIn('display:none cannot be accepted', errors[0])
+        self.assertEqual([], errors_at('8.0/tsk.xsl', 2913, 'div\tDROP\tthe source copy a script reads')[0])
+
+    def test_only_a_kept_site_names_a_style(self):
+        self.assertIn('only a KEEP site', errors_at(self.CARD, 3303, 'td\tDROP\tlayout\twidth:15px')[0][0])
+        self.assertIn('malformed', errors_at(self.CARD, 3303, 'td\tKEEP\tlayout\t')[0][0])
+
+    def test_computed_values_and_their_place(self):
+        for style in ('padding:{$x}px', '{$x}', 'width:{@w}px', "width:{'50'}px", 'width:{{50}}px', 'width:{$x}',
+                      'width:0px', 'margin-left:-10px', 'opacity:1', 'position:absolute', 'color:red;background-color:red'):
+            self.assertIsNotNone(builder.place_style_problem(style, True), style)
+
+    def test_a_heading_is_a_decided_text_before_a_kept_table(self):
+        passport, site = '8.0/immuniseerimispass.xsl', 'table\tKEEP\tthe second table'
+
+        def heading(text, line=955, site=site):
+            return errors_at(passport, 955, site, f'heading\t{passport}\t{line}\t{text}\n')
+
+        errors, out = heading('Täiendvaade')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nrecord\t(R[0-9a-f]{12})\t[^\n]*\nheading\t\1\tTäiendvaade\n')
+        self.assertIn('did not decide', heading('Põhivaade')[0][0])
+        self.assertIn('no table is kept', heading('Täiendvaade', line=843)[0][0])
+        self.assertIn('no table is kept', heading('Täiendvaade', site='table\tDROP\tx')[0][0])
+        self.assertIn('does not write', errors_at(self.DEATH, 962, f'table\tKEEP\tx\t{self.WIDTH}',
+                                                  'heading\t8.0/surmateatis.xsl\t962\tTäiendvaade\n')[0][0])
+
+    def test_a_copied_document_id_without_an_element_needs_no_decision(self):
+        entry, file = '8.0/certificatemain.xsl', '8.0/narrativeBlocks.xsl'
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'one.tsv').write_text(f'entry\t{entry}\tpilot\ttest\n', encoding='utf-8')
+            builder.SOURCES = Path(folder)
+            errors = [e for e in builder.build()[1] if f'{file}:' in e]
+        self.assertEqual([], [e for e in errors if f'{file}:185 ' in e])
+        # Those on an element of the stylesheet are still decided there.
+        self.assertTrue(any('dynamic id attribute' in e for e in errors), errors)
+
+    def test_only_a_plain_copy_of_the_document_id_is_let_through(self):
+        def attribute(attrs, content):
+            return builder.parse(f'<xsl:attribute xmlns:xsl="{builder.XSL}" {attrs}>{content}</xsl:attribute>'.encode())
+
+        self.assertTrue(builder.copies_document_id(attribute('name="id"', '<xsl:value-of select="@id"/>')))
+        self.assertTrue(builder.copies_document_id(attribute('name="id"', '<xsl:value-of select="@ID"/>')))
+        for attrs, content in (
+                ('name="class"', '<xsl:value-of select="@id"/>'),
+                ('name="style"', '<xsl:value-of select="@id"/>'),
+                ('name="id" select="@id"', ''),
+                ('name="id"', 'print-select'),
+                ('name="id"', 'print-<xsl:value-of select="@id"/>'),
+                ('name="id"', '<xsl:value-of select="@code"/>'),
+                ('name="id"', '<xsl:value-of select="."/>'),
+                ('name="id"', "<xsl:value-of select=\"concat('print-', @id)\"/>"),
+                ('name="id"', '<xsl:value-of select="@id"/><xsl:value-of select="@id"/>'),
+                ('name="id"', '<xsl:if test="true()"><xsl:value-of select="@id"/></xsl:if>')):
+            self.assertFalse(builder.copies_document_id(attribute(attrs, content)), (attrs, content))
+
+
+class ScreenCss(unittest.TestCase):
+    """The hide, preline and flag lines of an entry are those its screen CSS asks for."""
+
+    @staticmethod
+    def changed(source, old, new=''):
+        """What the builder says of a committed entry once one of its lines is changed."""
+        text = (SOURCES / source).read_text(encoding='utf-8')
+        assert text.count(old) == 1, old
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / source).write_text(text.replace(old, new), encoding='utf-8')
+            builder.SOURCES = Path(folder)
+            return builder.build()[1]
+
+    def test_a_forgotten_or_invented_line_is_refused(self):
+        for source, line, message in (
+                ('9.0-ambulatoorne.tsv', 'preline\tclass\ttext-content\n', "line breaks of the class 'text-content'"),
+                ('5.0-epikriis.tsv', 'preline\tclass\ttext_content\n', "line breaks of the class 'text_content'"),
+                ('8.1-paevaravi.tsv', 'hide\tid\tprint-version-part\n', "hides the id 'print-version-part'"),
+                ('8.1-paevaravi.tsv', 'hide\tclass\tshow-in-print\n', "hides the class 'show-in-print'")):
+            with self.subTest(source=source, line=line):
+                self.assertEqual([], self.changed(source, line, line))
+                self.assertTrue(any(message in e for e in self.changed(source, line)))
+        line = 'hide\tid\tprint-version-part\n'
+        for extra, message in (('hide\tclass\tnever\n', 'does not hide it'),
+                               ('preline\tclass\tnever\n', 'does not keep its line breaks'),
+                               ('flag\tclass\tnever\n', 'has no rule for it')):
+            with self.subTest(extra=extra):
+                self.assertTrue(any(message in e for e in self.changed('8.1-paevaravi.tsv', line, line + extra)))
+
+    @staticmethod
+    def rules(css, attributes=''):
+        head = f'<html xmlns:xsl="{builder.XSL}"><style {attributes}><![CDATA[{css}]]></style></html>'
+        return builder.screen_rules({'t.xsl': builder.parse(head.encode())})
+
+    def problems(self, css, attributes=''):
+        return list(builder.css_problems(self.rules(css, attributes), [], [], []))
+
+    def test_each_way_to_hide_counts(self):
+        for css in ('.a{display:none}', '.a { DISPLAY : None !important; }', '.a{visibility:hidden}', '.a{opacity:0}',
+                    '.a{opacity:0.0}', '.a{content-visibility:hidden}', '.b,\n.a{color:red;display:none}',
+                    '@media screen{.a{display:none}}', '/* x */.a{/*y*/display:none}', '@media print{.b{x:y}}.a{display:none}'):
+            with self.subTest(css=css):
+                self.assertTrue(any("hides the class 'a'" in p for p in self.problems(css)), css)
+        for css in ('.a{opacity:0.5}', '.a{display:block}', '@media print{.a{display:none}}', '/*.a{display:none}*/'):
+            with self.subTest(css=css):
+                self.assertEqual([], self.problems(css))
+        self.assertEqual([], self.problems('.a{display:none}', 'media="print"'))
+
+    def test_a_selector_no_line_can_name_must_be_listed(self):
+        self.assertIn('OTHER_HIDING', self.problems('div .a{display:none}')[0])
+        self.assertEqual([], self.problems('#analysis-table td:nth-child(4){display:none}'))
+        self.assertIn('no preline line can name', self.problems('div .a{white-space:pre-wrap}')[0])
+
+    def test_css_that_cannot_be_read_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'braces'):
+            self.rules('.a{display:none')
+        with self.assertRaisesRegex(ValueError, 'not published'):
+            builder.screen_rules({'t.xsl': builder.parse(b'<html><link rel="stylesheet" href="x.css"/></html>')})
+
+    def test_a_mark_that_shows_without_text_is_told_from_a_colour(self):
+        rules = self.rules('.a{box-shadow:inset 8px 0 0 red}.b{color:red;font-weight:bolder}.c{border-left:1px solid red}')
+        self.assertEqual(['box', 'text', 'box'], [builder.flag_kind(rules, token) for token in 'abc'])
+
+
+class Notes(unittest.TestCase):
+    def test_only_a_decided_note_is_accepted_and_no_stylesheet_has_to_write_it(self):
+        entry, site, note = '7.0/ambulatoorne.xsl', 'table\tKEEP\tlab results', next(iter(builder.NOTES))
+        errors, out = errors_at(entry, 4734, site, f'note\t{entry}\t4734\t{note}\n')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nrecord\t(R[0-9a-f]{12})\t[^\n]*\nnote\t\1\t')
+        for line in (f'note\t{entry}\t4734\tother words\n', f'heading\t{entry}\t4734\t{note}\n',
+                     f'note\t{entry}\t4734\tTäiendvaade\n'):
+            self.assertIn('did not decide', errors_at(entry, 4734, site, line)[0][0])
+
+
+class Follows(unittest.TestCase):
+    def test_a_cell_follows_kept_cells_before_it_in_the_same_row(self):
+        entry = '6.0/vastusSaatekirjale.xsl'
+        cells = ''.join(f'site\t{entry}\t{line}\ttd\tKEEP\tx\n' for line in (2816, 2823, 2836, 3227))
+        def said(line):
+            return errors_at(entry, 2831, 'td\tKEEP\tx', cells + f'follows\t{entry}\t{line}\n')
+        errors, out = said('2831\t2816\t2823')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nfollows\tR[0-9a-f]{12}\tR[0-9a-f]{12}\tR[0-9a-f]{12}\n')
+        # A later cell, one of another row, one written only under a condition, one that is not kept, and none.
+        for line, problem in (('2831\t2836', 'every row'), ('3227\t2816', 'every row'), ('2823\t2816', 'every row'),
+                              ('2831\t2801', 'one kept td'), ('2831', 'malformed')):
+            self.assertIn(problem, said(line)[0][0], line)
+
+
+class OwnRow(unittest.TestCase):
+    def test_only_a_kept_row_is_a_row_of_its_own(self):
+        entry = '6.0/vastusSaatekirjale.xsl'
+        errors, out = errors_at(entry, 2794, 'tr\tKEEP\tx', f'own-row\t{entry}\t2794\n')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nown-row\tR[0-9a-f]{12}\n')
+        for site in ('tr\tDROP\tx', None):
+            self.assertIn('no row is kept', errors_at(entry, 2794, site, f'own-row\t{entry}\t2794\n')[0][0])
+
+
+class DoubledClass(unittest.TestCase):
+    def test_a_class_written_twice_is_known_by_the_rule_for_it_once(self):
+        rules = [('.ab', {'color': 'red'}), ('.x', {'border-left': '1px'})]
+        self.assertEqual([], list(builder.css_problems(rules, [], [], ['ab', 'abab', 'xx'])))
+        self.assertEqual(['text', 'box'], [builder.flag_kind(rules, token) for token in ('abab', 'xx')])
+        for token in ('aba', 'ababab', 'abcd'):
+            self.assertEqual(1, len(list(builder.css_problems(rules, [], [], [token]))), token)
+
+
+class NamesInCss(unittest.TestCase):
+    def test_a_name_cut_short_by_an_unknown_character_is_refused(self):
+        self.assertEqual(['part-Töö', 'a_1'], [m.group(1) for m in builder.names_after('#', '#part-Töö .x #a_1{')])
+        for text in ('#part-To\u0308o\u0308', '#a\u200db', '#a\u2116', '#\u0308a'):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'cannot be read'):
+                list(builder.names_after('#', text))
+
+
+if __name__ == '__main__':
+    unittest.main()

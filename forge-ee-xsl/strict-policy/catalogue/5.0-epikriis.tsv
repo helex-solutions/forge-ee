@@ -1,6 +1,6 @@
 # 5.0/epikriis.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	5.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
+entry	5.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -10,6 +10,8 @@ hide	id	print-version-part
 hide	class	openable
 hide	class	show-cell-only-in-print
 preline	class	text_content
+flag	class	abnormal-analysis-value
+flag	class	abnormal-analysis-valueabnormal-analysis-value
 site	5.0/epikriis.xsl	21	meta	DROP	page metadata
 site	5.0/epikriis.xsl	22	meta	DROP	page metadata
 site	5.0/epikriis.xsl	23	script	DROP	page script; strict output runs no script
@@ -53,6 +55,7 @@ site	5.0/epikriis.xsl	2264	div	KEEP	content the screen view shows only in print 
 site	5.0/epikriis.xsl	2346	span	KEEP	content the screen view shows only in print or on click
 site	5.0/epikriis.xsl	2348	th	KEEP	content the screen view shows only in print or on click
 site	5.0/epikriis.xsl	2354	a	DROP	toggle link text for content that is kept
+site	5.0/epikriis.xsl	2361	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	5.0/epikriis.xsl	2371	span	KEEP	content the screen view shows only in print or on click
 site	5.0/epikriis.xsl	2378	td	KEEP	content the screen view shows only in print or on click
 site	5.0/epikriis.xsl	2408	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
@@ -76,8 +79,10 @@ site	5.0/epikriis.xsl	2670	input	DROP	lab-table print selection checkbox or its 
 site	5.0/epikriis.xsl	2671	label	DROP	lab-table print selection checkbox or its label; UI only
 site	5.0/epikriis.xsl	2696	input	DROP	lab-table print selection checkbox or its label; UI only
 site	5.0/epikriis.xsl	2697	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.0/epikriis.xsl	2719	span	KEEP	lab result; the class the stylesheet computes for it alone marks an abnormal one
 site	5.0/epikriis.xsl	2747	input	DROP	lab-table print selection checkbox or its label; UI only
 site	5.0/epikriis.xsl	2748	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.0/epikriis.xsl	2772	span	KEEP	lab result; the class the stylesheet computes for it alone marks an abnormal one
 site	5.0/epikriis.xsl	3128	td	KEEP	content the screen view shows only in print or on click
 site	5.0/epikriis.xsl	3330	h2	KEEP	content the screen view shows only in print or on click
 site	5.0/epikriis.xsl	3331	p	KEEP	content the screen view shows only in print or on click
@@ -89,3 +94,4 @@ site	5.0/epikriis.xsl	3461	td	KEEP	content the screen view shows only in print o
 site	5.0/epikriis.xsl	3596	td	KEEP	content the screen view shows only in print or on click
 site	5.0/epikriis.xsl	3639	td	KEEP	content the screen view shows only in print or on click
 site	5.0/epikriis.xsl	3746	div	KEEP	content the screen view shows only in print or on click
+own-row	5.0/epikriis.xsl	2361

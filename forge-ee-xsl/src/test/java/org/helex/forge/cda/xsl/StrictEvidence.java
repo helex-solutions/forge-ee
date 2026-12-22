@@ -1,0 +1,321 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.ByteArrayInputStream;
+import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Templates;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import javax.xml.transform.stream.StreamSource;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+
+/** What the tests of the strict entries share: the sample documents, and the strict page against its published one. */
+final class StrictEvidence {
+    private StrictEvidence() {}
+
+    static final CdaStylesheets.StrictOptions OPTIONS =
+            new CdaStylesheets.StrictOptions(10_485_760, 25_165_824, 25_165_824);
+
+    static byte[] read(String sample) throws Exception {
+        return Files.readAllBytes(
+                Path.of(System.getProperty("forge.cda.samples")).resolve(sample));
+    }
+
+    /** The document, naming the same stylesheet of another version. */
+    static byte[] renamed(byte[] cda, String from, String to) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        String old = "Standards/" + from.replace("/", "/XSL/");
+        assertTrue(xml.contains(old), from);
+        return xml.replace(old, "Standards/" + to.replace("/", "/XSL/")).getBytes(StandardCharsets.UTF_8);
+    }
+
+    private static final Pattern STYLESHEET_OR_COMMENT =
+            Pattern.compile("<!--.*?-->|<\\?xml-stylesheet[^>]*\\?>", Pattern.DOTALL);
+
+    /** The document, naming this entry's published address in its one live stylesheet instruction. */
+    static byte[] naming(byte[] cda, String entry) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        int root = xml.indexOf("<ClinicalDocument");
+        assertTrue(root > 0, "a ClinicalDocument");
+        int[] seen = {0};
+        String prolog = STYLESHEET_OR_COMMENT.matcher(xml.substring(0, root)).replaceAll(m -> {
+            if (m.group().startsWith("<!--")) return Matcher.quoteReplacement(m.group());
+            seen[0]++;
+            return Matcher.quoteReplacement("<?xml-stylesheet type=\"text/xsl\" href=\"http://pub.e-tervis.ee/"
+                    + "standards2/Standards/" + entry.replace("/", "/XSL/") + "\"?>");
+        });
+        assertEquals(1, seen[0], "live stylesheet instructions");
+        return (prolog + xml.substring(root)).getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
+    static Document audit(String name, byte[] cda, String nonce) throws Exception {
+        StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
+        var resolver = new StrictResourceResolver(
+                entry.resources(),
+                path -> CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + path),
+                (path, bytes, systemId) -> {
+                    var records = entry.recordsFor(path);
+                    boolean entryModule = path.equals(name);
+                    if (records.isEmpty() && !entryModule) return null;
+                    return new DOMSource(StrictInstrumenter.instrument(bytes, records, entryModule, false), systemId);
+                },
+                () -> {});
+        var factory = StrictSaxonFactory.create(resolver);
+        Templates templates = factory.newTemplates(
+                resolver.resolve(name.substring(name.lastIndexOf('/') + 1), "forge-strict:/" + name));
+        var transformer = templates.newTransformer();
+        transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
+        transformer.setOutputProperty(OutputKeys.METHOD, "html");
+        transformer.setOutputProperty(OutputKeys.VERSION, "5.0");
+        StringWriter out = new StringWriter();
+        transformer.transform(new StreamSource(new ByteArrayInputStream(cda)), new StreamResult(out));
+        return Jsoup.parse(out.toString());
+    }
+
+    /** How {@link #compare} brings the published page's text to the strict page's at one marked site. */
+    @FunctionalInterface
+    interface SiteText {
+        void apply(Element site, StrictCatalogue.Record record);
+    }
+
+    /** What each action does to the text; an action absent here changes nothing. */
+    private static final Map<StrictCatalogue.Action, SiteText> SITE_TEXT = Map.of(
+            StrictCatalogue.Action.DROP,
+            (site, record) -> site.remove(),
+            StrictCatalogue.Action.UNSUPPORTED,
+            (site, record) -> {
+                // The published lab block, its placeholders unfilled: the lab module draws it instead, and
+                // LabViewEquivalenceTest compares the two tables.
+                if (isLabView(record)) site.remove();
+            });
+
+    static void compare(String name, byte[] cda) throws Exception {
+        compare(name, cda, Map.of());
+    }
+
+    /**
+     * Asserts that instrumentation changes nothing a reader sees, and that the strict text is the published text with
+     * each site's action applied. It cannot see a site that should not have been dropped: {@link StrictPageTextTest}
+     * compares the strict text with the page as a browser draws it.
+     *
+     * @param siteText what an action does to the text, in place of or beside the defaults ({@code CONTROL})
+     */
+    static void compare(String name, byte[] cda, Map<StrictCatalogue.Action, SiteText> siteText) throws Exception {
+        String nonce = StrictRender.nonce();
+        Document audit = audit(name, cda, nonce);
+        String published = Jsoup.parse(
+                        CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
+                .body()
+                .text();
+        assertEquals(published, audit.body().text(), name);
+
+        StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
+        int dropped = 0;
+        for (var marked : audit.select("[" + StrictInstrumenter.MARKER + "]")) {
+            String value = marked.attr(StrictInstrumenter.MARKER);
+            assertTrue(value.startsWith(nonce + ":"), value);
+            var record = entry.records().get(value.substring(nonce.length() + 1));
+            assertNotNull(record, value);
+            if (record.action() == StrictCatalogue.Action.DROP) dropped++;
+            SiteText text = siteText.getOrDefault(record.action(), SITE_TEXT.get(record.action()));
+            if (text != null) text.apply(marked, record);
+            if (entry.flagClasses().stream().anyMatch(marked::hasClass) && showsAMark(marked)) {
+                // HTML policy rule 12.
+                marked.appendText(StrictHtmlReconstructor.ABNORMAL_MARKER);
+            }
+            // HTML policy rules 13 and 14.
+            if (record.before() != null
+                    && (!record.isNote() || !marked.select("td").text().isBlank()))
+                marked.before(new Element(record.isNote() ? "p" : "h2").text(record.before()));
+        }
+        assertTrue(dropped > 0, name);
+        var result = CdaStylesheets.renderStrict(cda, OPTIONS);
+        assertEquals(name, result.entry());
+        var strict = Jsoup.parse(result.html());
+        removeLabTables(strict);
+        assertEquals(audit.body().text(), strict.body().text(), name);
+    }
+
+    /**
+     * Asserts that each table cell the published screen view shows stands under the same heading on the strict page.
+     * Strict also shows the columns the screen hides, and a row that lacks a cell of such a column would move its later
+     * values under a wrong heading; no comparison of text sees that.
+     */
+    static void compareColumns(String name, byte[] cda) throws Exception {
+        String nonce = StrictRender.nonce();
+        Document page = audit(name, cda, nonce);
+        StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
+        for (var marked : page.select("[" + StrictInstrumenter.MARKER + "]")) {
+            var record =
+                    entry.records().get(marked.attr(StrictInstrumenter.MARKER).substring(nonce.length() + 1));
+            if (record.action() == StrictCatalogue.Action.DROP || isLabView(record)) marked.remove();
+        }
+        var strict = Jsoup.parse(CdaStylesheets.renderStrict(cda, OPTIONS).html());
+        removeLabTables(strict);
+        number(page);
+        number(strict);
+        assertEquals(
+                page.select("[data-cell]").size(), strict.select("[data-cell]").size(), name + ": cells");
+        for (String hidden : entry.hiddenClasses()) page.select("." + hidden).remove();
+        for (String hidden : entry.hiddenIds())
+            page.select("[id=" + hidden + "]").remove();
+        var onScreen = headings(page);
+        var inStrict = headings(strict);
+        for (var cell : onScreen.entrySet()) {
+            Element heading = inStrict.get(cell.getKey());
+            assertEquals(
+                    cell.getValue() == null ? "" : cell.getValue().attr("data-cell"),
+                    heading == null ? "" : heading.attr("data-cell"),
+                    () -> name + ": \""
+                            + strict.selectFirst("[data-cell=" + cell.getKey() + "]")
+                                    .text()
+                            + "\" stands under \"" + (heading == null ? "" : heading.text())
+                            + "\", on the screen under \""
+                            + (cell.getValue() == null ? "" : cell.getValue().text()) + "\"");
+        }
+    }
+
+    /** Numbers the cells that hold text, which are the same ones, in the same order, on both pages. */
+    private static void number(Document html) {
+        int n = 0;
+        for (var cell : html.select("td, th"))
+            if (!cell.text().replace('\u00a0', ' ').isBlank()) cell.attr("data-cell", String.valueOf(n++));
+    }
+
+    /** Each numbered value cell with the nearest heading above it in its column, or null. */
+    private static Map<String, Element> headings(Document html) {
+        var out = new java.util.LinkedHashMap<String, Element>();
+        for (var table : html.select("table")) {
+            var taken = new java.util.HashMap<Integer, Integer>();
+            var above = new java.util.HashMap<Integer, Element>();
+            for (var row : table.select("> tr, > thead > tr, > tbody > tr, > tfoot > tr")) {
+                int column = 0;
+                var next = new java.util.HashMap<Integer, Integer>();
+                taken.forEach((c, left) -> {
+                    if (left > 1) next.put(c, left - 1);
+                });
+                for (var cell : row.children()) {
+                    while (taken.getOrDefault(column, 0) > 0) column++;
+                    if (cell.hasAttr("data-cell") && cell.normalName().equals("td"))
+                        out.put(cell.attr("data-cell"), above.get(column));
+                    int across = span(cell, "colspan");
+                    for (int c = column; c < column + across; c++) {
+                        if (cell.normalName().equals("th")) above.put(c, cell);
+                        if (span(cell, "rowspan") > 1) next.put(c, span(cell, "rowspan") - 1);
+                    }
+                    column += across;
+                }
+                taken.clear();
+                taken.putAll(next);
+            }
+        }
+        return out;
+    }
+
+    private static int span(Element cell, String attribute) {
+        String value = cell.attr(attribute).strip();
+        return value.matches("[1-9][0-9]{0,3}") ? Integer.parseInt(value) : 1;
+    }
+
+    /**
+     * Asserts that a document's strict page is its draft reference, byte for byte, or writes the reference under
+     * {@code -Pforge.cda.reference.update}. A reference shows that the output is stable; it is not approved as right.
+     */
+    static void compareReference(String file, byte[] cda) throws Exception {
+        Path reference = Path.of(System.getProperty("forge.cda.reference")).resolve(file);
+        String html = CdaStylesheets.renderStrict(cda, OPTIONS).html();
+        if (Boolean.getBoolean("forge.cda.reference.update")) {
+            Files.createDirectories(reference.getParent());
+            Files.writeString(reference, html);
+            return;
+        }
+        assertTrue(Files.exists(reference), file + " is missing; run with -Pforge.cda.reference.update");
+        assertEquals(Files.readString(reference), html, file);
+    }
+
+    /**
+     * Asserts that the strict page marks exactly the values the published page marks as abnormal by a class alone, and
+     * returns how many. Compared by their text, so a mark on the wrong value fails even when the number is right.
+     */
+    static int compareMarks(String name, byte[] cda, String flaggedOnThePage) throws Exception {
+        var published = new ArrayList<String>();
+        for (var value : Jsoup.parse(
+                        CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
+                .select(flaggedOnThePage)) if (showsAMark(value)) published.add(value.text());
+        var result = CdaStylesheets.renderStrict(cda, OPTIONS);
+        assertEquals(name, result.entry());
+        var page = Jsoup.parse(result.html());
+        removeLabTables(page);
+        var strict = new ArrayList<String>();
+        for (var value : page.select("td, th, span")) {
+            if (!value.ownText().endsWith(StrictHtmlReconstructor.ABNORMAL_MARKER.strip())) continue;
+            String text = value.text();
+            strict.add(text.substring(
+                            0,
+                            text.length()
+                                    - StrictHtmlReconstructor.ABNORMAL_MARKER
+                                            .strip()
+                                            .length())
+                    .strip());
+        }
+        assertEquals(published, strict, name);
+        return published.size();
+    }
+
+    /** The page's red border shows on an empty cell; its red letters need a letter. */
+    private static boolean showsAMark(Element value) {
+        return value.hasClass("red-left-border")
+                || !value.text().replace('\u00a0', ' ').isBlank();
+    }
+
+    /** Takes out what a lab module drew, which the published page holds only once its script ran. */
+    private static void removeLabTables(Document strict) {
+        for (var table : strict.select("table")) {
+            var head = table.selectFirst("> thead > tr");
+            if (head != null && head.children().eachText().equals(LabTable.HEADER))
+                table.parent().parent().remove();
+        }
+    }
+
+    /** The record of the vendored template the lab module overrides: the script-filled lab block. */
+    static boolean isLabView(StrictCatalogue.Record record) {
+        return record.file().endsWith("/common/templates/analysis-template.xsl")
+                && record.path().contains("template[5]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]");
+    }
+
+    /**
+     * The KEEP and CONTROL sites of an entry that none of these documents reaches, as {@code id reason} with a
+     * tab between: what its tests say nothing about.
+     */
+    static TreeSet<String> unreached(String name, Iterable<byte[]> documents) throws Exception {
+        StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
+        var open = new TreeSet<String>();
+        for (var record : entry.records().values()) {
+            if (record.action() == StrictCatalogue.Action.KEEP || record.action() == StrictCatalogue.Action.CONTROL)
+                open.add(record.id());
+        }
+        for (byte[] cda : documents) {
+            String nonce = StrictRender.nonce();
+            for (var marked : audit(name, cda, nonce).select("[" + StrictInstrumenter.MARKER + "]"))
+                open.remove(marked.attr(StrictInstrumenter.MARKER).substring(nonce.length() + 1));
+        }
+        var out = new TreeSet<String>();
+        for (String id : open) out.add(id + "\t" + entry.records().get(id).reason());
+        return out;
+    }
+}

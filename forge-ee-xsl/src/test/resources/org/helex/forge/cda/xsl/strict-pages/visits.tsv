@@ -1,0 +1,136 @@
+# Outpatient and day care epicrises. No published sample names 9.0: it is shown the 8.1 one.
+page	5.1/ambulatoorne.xsl	cases/5.1/CDA_Ambulatoorne.xml
+page	5.2/ambulatoorne.xsl	cases/5.2/CDA_Ambulatoorne.xml
+page	6.0/ambulatoorne.xsl	cases/6.0/CDA_Ambulatoorne.xml
+page	7.0/ambulatoorne.xsl	samples/readable/EPICRISIS_OUTPATIENT_V9.xml
+page	8.0/ambulatoorne.xsl	samples/readable/EPICRISIS_OUTPATIENT_V10.xml
+page	8.0/ambulatoorne.xsl	cases/8.0/CDA_Ambulatoorne_active_staatusega.xml
+page	8.1/ambulatoorne.xsl	samples/CDA_Ambulatoorne.xml
+page	9.0/ambulatoorne.xsl	samples/CDA_Ambulatoorne.xml
+page	8.1/paevaravi.xsl	samples/CDA_Paevaravi.xml
+page	9.0/paevaravi.xsl	samples/CDA_Paevaravi.xml
+missing	5.1/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	5.1/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	5.1/ambulatoorne.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	5.1/ambulatoorne.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	5.1/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	5.1/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	5.1/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	5.2/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	5.2/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	6.0/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	6.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	7.0/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	7.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.0/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Digiloo haigusjuhtumi nr 31 200. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/paevaravi.xsl	Kuva külastused	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	9.0/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Digiloo haigusjuhtumi nr 31 200. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	9.0/paevaravi.xsl	Kuva külastused	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+unreached	5.1/ambulatoorne.xsl	Rb03f1f6f52a8	content the screen view shows only in print or on click
+unreached	5.1/ambulatoorne.xsl	Re9e39397694e	content the screen view shows only in print or on click
+unreached	5.2/ambulatoorne.xsl	R0361ef43d66d	content the screen view shows only in print or on click
+unreached	5.2/ambulatoorne.xsl	R2d77c559378a	content the screen view shows only in print or on click
+unreached	5.2/ambulatoorne.xsl	R9ef3982b29ae	content the screen view shows only in print or on click
+unreached	5.2/ambulatoorne.xsl	Rd2275f5d2d4f	content the screen view shows only in print or on click
+unreached	5.2/ambulatoorne.xsl	Rf04aa25b6e67	content the screen view shows only in print or on click
+unreached	6.0/ambulatoorne.xsl	R0a56bce90559	content the screen view shows only in print or on click
+unreached	6.0/ambulatoorne.xsl	R25d60a5afeb4	content the screen view shows only in print or on click
+unreached	6.0/ambulatoorne.xsl	R35758104aaeb	content the screen view shows only in print or on click
+unreached	6.0/ambulatoorne.xsl	R4ccf98f273bf	content the screen view shows only in print or on click
+unreached	6.0/ambulatoorne.xsl	R8eccaba285c5	content the screen view shows only in print or on click
+unreached	6.0/ambulatoorne.xsl	Ra0da009a505e	content the screen view shows only in print or on click
+unreached	6.0/ambulatoorne.xsl	Rb100007a8766	content the screen view shows only in print or on click
+unreached	7.0/ambulatoorne.xsl	R35845d64248e	content the screen view shows only in print or on click
+unreached	7.0/ambulatoorne.xsl	R3aacc09838bd	content the screen view shows only in print or on click
+unreached	7.0/ambulatoorne.xsl	R45bb65a6b47e	content the screen view shows only in print or on click
+unreached	7.0/ambulatoorne.xsl	R4872066b1a24	content the screen view shows only in print or on click
+unreached	7.0/ambulatoorne.xsl	R64ad70e655c1	content the screen view shows only in print or on click
+unreached	7.0/ambulatoorne.xsl	R8d4e5f05ec03	content the screen view shows only in print or on click
+unreached	7.0/ambulatoorne.xsl	Rcf6e23f5249d	content the screen view shows only in print or on click
+unreached	7.0/ambulatoorne.xsl	Rfdf0c1b65434	content the screen view shows only in print or on click
+unreached	8.0/ambulatoorne.xsl	R178c4150f0d7	content the screen view shows only in print or on click
+unreached	8.0/ambulatoorne.xsl	R2faf5a53df26	code prefix shown only in print
+unreached	8.0/ambulatoorne.xsl	R33d3b5846cfb	code prefix shown only in print
+unreached	8.0/ambulatoorne.xsl	Ra2ffd210e469	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.0/ambulatoorne.xsl	Rb39d976f7716	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.0/ambulatoorne.xsl	Rc8155ab3d8dc	content the screen view shows only in print or on click
+unreached	8.0/ambulatoorne.xsl	Rda77675bf31f	print-only clinical text or block, shown on screen only by the show-all link
+unreached	8.0/ambulatoorne.xsl	Re1b81d25a55f	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/ambulatoorne.xsl	R2811564c1fb9	content the screen view shows only in print or on click
+unreached	8.1/ambulatoorne.xsl	R2e942bb076dd	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/ambulatoorne.xsl	R84a8c038a6a7	print-only clinical text or block, shown on screen only by the show-all link
+unreached	8.1/ambulatoorne.xsl	R8f9732e67462	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/ambulatoorne.xsl	R993a1230a156	code prefix shown only in print
+unreached	8.1/ambulatoorne.xsl	Rd5440f7b1cc7	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/ambulatoorne.xsl	Re9b633a41b95	code prefix shown only in print
+unreached	8.1/ambulatoorne.xsl	Rf61282a7806f	content the screen view shows only in print or on click
+unreached	9.0/ambulatoorne.xsl	R042b59b274ae	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/ambulatoorne.xsl	R0ea9752b2fba	content the screen view shows only in print or on click
+unreached	9.0/ambulatoorne.xsl	R2610c20bf12b	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/ambulatoorne.xsl	R6beac85d4aff	content the screen view shows only in print or on click
+unreached	9.0/ambulatoorne.xsl	Rb55e33896367	print-only clinical text or block, shown on screen only by the show-all link
+unreached	9.0/ambulatoorne.xsl	Rc38f98cda28c	code prefix shown only in print
+unreached	9.0/ambulatoorne.xsl	Ree29fe5fe2f1	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/ambulatoorne.xsl	Rff2ff064b3ba	code prefix shown only in print
+unreached	8.1/paevaravi.xsl	R0c4cd9c4e979	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/paevaravi.xsl	R7805cf0c2faa	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/paevaravi.xsl	R8ed893273a32	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/paevaravi.xsl	R9504343b3145	expandable details, hidden until opened on screen
+unreached	8.1/paevaravi.xsl	Rc3152050d079	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/paevaravi.xsl	Rcbe569b58ff0	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/paevaravi.xsl	R33250ba1c365	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/paevaravi.xsl	R7278546052a1	expandable details, hidden until opened on screen
+unreached	9.0/paevaravi.xsl	R911407c7d9db	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/paevaravi.xsl	Rc2402ce8b322	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/paevaravi.xsl	Rc609123d1f84	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/paevaravi.xsl	Rc9c91f4d9dd4	print-only cell or row: codes, translations or details not shown on screen
+unreached	6.0/ambulatoorne.xsl	R7e78a8122543	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+unreached	7.0/ambulatoorne.xsl	R8fabe46b250c	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
