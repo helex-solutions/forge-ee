@@ -5,6 +5,8 @@
 # The page says that lymphovascular invasion is present under diagnoses that record none.
 # The page writes two aids without a space between them.
 # The laboratory table has the whole of a text the page cuts after 250 characters.
+# The unit of a reference stands beside it where the document writes it otherwise than that of the result.
+# A value that only gives the unit is no second, empty result.
 # The doctor's own words for a diagnosis are shown.
 - Diagnoos: J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused
 + Diagnoos: J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused / Arsti sõnaline diagnoos siin
@@ -78,5 +80,9 @@
 - Põhidiagnoos: A30 - Leepra e pidalitõbi [Hanseni tõbi]
 + Põhidiagnoos: A30 - Leepra e pidalitõbi [Hanseni tõbi] / pidalitõbi
 == lab
+- 2 B-WBC: 7.95, 10^9/L, 4.0 - 10.0
++ 2 B-WBC: 7.95, 10^9/L, 4.0 - 10.0 10*9/L
+- 2 Glükoos: 28; , mmol/L, 0,28-44,4
++ 2 Glükoos: 28, mmol/L, 0,28-44,4
 - 1 Luuüdi aspiraadi tsütoloogiline uuring: MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid luuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane. ...
 + 1 Luuüdi aspiraadi tsütoloogiline uuring: MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid luuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane. Müelomatoosne prevaskulaarne ja interstitsiaalne infiltratsioon ca 40-50% ulatuses, morfol. monomortne, väikeserakuline. Granulopoeesi koosseis ja küpsemin normis, morfol. normilähedane, kerge eosinofiilide leid; perif. veres WBC 6,1 x 109/L, leukogramm patoloogiata. Erütropoeesi koosseis paiguti noorenenud, mofol. normilähedane perif. veres RBC, Hb ja Hct referentsväärtuste piires, erütrotsüütide tugev aglomergatsioon. Rauavärvingul depoorauda piisavalt, raua väärkasutuse tunnused puuduvad. Megakarüotsüütide hulk ja mofrol. normilähedane; perif. veres Plt hulk normis. Lümfotsüütide hulk ca 5%; perif. veres lümfotsüütide hulk 2,0x109/L - 33%. LÕPPOTSUS: Müeloom, maliigsusaste madal, väikerakuline subtüüp, infiltratsioon mõõdukas.

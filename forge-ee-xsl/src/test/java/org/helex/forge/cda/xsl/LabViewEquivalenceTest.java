@@ -243,6 +243,7 @@ class LabViewEquivalenceTest {
             String name = file.getFileName().toString().replaceFirst("\\.json$", "");
             byte[] cda = Files.readAllBytes(documents.get(name));
             String[] expectation = expected.getOrDefault(name, new String[] {name, "match"});
+            if (expectation[1].equals("skip")) continue;
             String outcome;
             try {
                 var result = CdaStylesheets.renderStrict(cda, options);
@@ -327,6 +328,30 @@ class LabViewEquivalenceTest {
         }
     }
 
+    /** The words for a result in another unit: Estonian, unless the document is Russian or English. */
+    @Test
+    void theWordsForAnotherUnitFollowTheLanguageOfTheDocument() throws Exception {
+        String document = Files.readString(documents().get("case__defect-units"));
+        String code = "<languageCode code=\"";
+        int at = document.indexOf(code) + code.length();
+        assertTrue(at > code.length(), "the document has a language");
+        for (var language : Map.of(
+                        "EST", "[võrdlemata: erinev ühik]",
+                        "FIN", "[võrdlemata: erinev ühik]",
+                        "RUS", "[не сравнивалось: другая единица]",
+                        "eng", "[not compared: different unit]")
+                .entrySet()) {
+            String html = run((document.substring(0, at)
+                                    + language.getKey()
+                                    + document.substring(document.indexOf('"', at)))
+                            .getBytes(StandardCharsets.UTF_8))
+                    .html();
+            assertTrue(html.contains("4.0 " + language.getValue()), language.getKey());
+            for (String other : List.of("[võrdlemata", "[не сравнивалось", "[not compared"))
+                assertEquals(language.getValue().startsWith(other), html.contains(other), language + " " + other);
+        }
+    }
+
     /**
      * T5: the refusals the module can raise, the cases that refuse for each, and the canonical refusal table of
      * PROVENANCE-AND-FIDELITY.md name exactly the same reasons, so the table neither lists a reason the module cannot
@@ -350,7 +375,7 @@ class LabViewEquivalenceTest {
             assertTrue(what.matches("'[^']+'"), "fl:single's second argument is a literal: " + what);
             module.add("several " + what.substring(1, what.length() - 1) + " where the script reads one");
         }
-        assertEquals(16, module.size(), "the module's reasons: " + module);
+        assertEquals(18, module.size(), "the module's reasons: " + module);
 
         java.util.Set<String> cased = new java.util.TreeSet<>();
         for (String[] line : expected.values()) if (line[1].equals("refuse")) cased.add(line[2]);

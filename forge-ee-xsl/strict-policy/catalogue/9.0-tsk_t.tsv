@@ -1,7 +1,7 @@
 # 9.0/tsk_t.xsl strict classification. The published page is drawn by its script from a copy of the document; a module draws the
 # whole page here, and none of the sites of the published markup is reached. Without that module each of them fails the render.
 # Proposed 2026-12-22 for the owner's approval with the pull request that adds it.
-entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limits: the laboratory table shows an analysis that the document denies as a fact, and one lab result a level too deep refuses the document; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limits: the laboratory table shows an analysis that the document denies as a fact, and one lab result a level too deep refuses the document; not marked, as on the published page: a result written as text that is no plain number, such as 3,5 or <5; an analysis with samples of different days is refused; PROPOSED 2026-12-22 for the clinical owner's approval
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
