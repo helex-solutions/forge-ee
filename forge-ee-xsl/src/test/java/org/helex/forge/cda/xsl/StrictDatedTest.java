@@ -25,6 +25,13 @@ class StrictDatedTest {
     private static final String ANALYSIS = "analysis";
     private static final String RESULT = "result";
 
+    /** How a result is written: the tables for the oldest documents show its text, the others its number. */
+    private enum Form {
+        TEXT,
+        NUMBER,
+        BOTH
+    }
+
     /** A lab table: the entry, the version of a document drawn in it, and the time its columns go by. */
     record Table(String entry, int version, String time) {}
 
@@ -33,6 +40,13 @@ class StrictDatedTest {
         for (String entry :
                 StrictRunTogetherTest.entries(StrictCatalogue.Action.DATED).toList()) {
             boolean answer = entry.contains("vastusSaatekirjale"), five = entry.startsWith("5.");
+            // The day care epicrisis has such a table for its oldest documents alone.
+            if (entry.contains("paevaravi")) {
+                tables.add(new Table(entry, 2, RESULT));
+                continue;
+            }
+            // Others of 8.1 and 9.0 share its file and never draw that table.
+            if (entry.matches("[89].*")) continue;
             // The answers of later versions are drawn in tables without times.
             if (answer) tables.add(new Table(entry, 2, five ? RESULT : ANALYSIS));
             else tables.add(new Table(entry, 5, five ? SAMPLE : ANALYSIS));
@@ -44,6 +58,17 @@ class StrictDatedTest {
 
     /** Two results of one analysis, 777 of 3 April and 888 of 5 April, with the second entry changed. */
     static String outcome(Table table, Consumer<Element> change) throws Exception {
+        // The answers of 6.0 and 7.0 show the result of the analysis itself.
+        return outcome(
+                table.entry(),
+                table.version(),
+                table.time().equals(RESULT) ? Form.TEXT : Form.NUMBER,
+                table.entry().matches("[67].*vastus.*"),
+                change);
+    }
+
+    private static String outcome(String entry, int version, Form form, boolean own, Consumer<Element> change)
+            throws Exception {
         Consumer<Element> two = value -> {
             Element first = value.closest("entry");
             first.siblingElements()
@@ -57,9 +82,9 @@ class StrictDatedTest {
                 if (e.normalName().equals("entryrelationship")) e.remove();
             for (Element e : List.copyOf(value.siblingElements()))
                 if (e.normalName().equals("value")) e.remove();
-            // The table for the oldest documents shows the text of a result, the others its number.
-            if (table.time().equals(RESULT)) value.removeAttr("value").text("777");
-            else value.attr("value", "777");
+            if (form != Form.TEXT) value.attr("value", "777");
+            else value.removeAttr("value");
+            if (form != Form.NUMBER) value.text("777");
             value.closest("section").selectFirst("> code").attr("code", "ANA");
             analysis.selectFirst("> code").attr("code", "ANA");
             for (Element time : List.copyOf(times(first))) time.remove();
@@ -70,8 +95,7 @@ class StrictDatedTest {
             procedure.append("<effectiveTime value=\"20200403\"/><ext:specimen><ext:productOf><ext:process>"
                     + "<ext:effectiveTime value=\"20200403\"/></ext:process></ext:productOf></ext:specimen>");
             value.before("<effectiveTime value=\"20200403\"/>");
-            // The answers of 6.0 and 7.0 show the result of the analysis itself.
-            if (table.entry().matches("[67].*vastus.*")) {
+            if (own) {
                 Element inner = value.parent();
                 analysis.appendChild(value);
                 inner.parent().remove();
@@ -80,15 +104,15 @@ class StrictDatedTest {
             Element second = first.clone();
             first.after(second);
             Element result = result(second);
-            if (result.hasAttr("value")) result.attr("value", "888");
-            else result.text("888");
+            if (form != Form.TEXT) result.attr("value", "888");
+            if (form != Form.NUMBER) result.text("888");
             times(second).forEach(time -> time.attr("value", "20200405"));
             change.accept(second);
         };
-        String results = table.entry().contains("vastusSaatekirjale")
+        String results = entry.contains("vastusSaatekirjale")
                 ? StrictRunTogetherTest.LAB + " > value[value]"
                 : StrictRunTogetherTest.GRID;
-        byte[] cda = StrictRunTogetherTest.at(table.entry(), table.version(), results, two);
+        byte[] cda = StrictRunTogetherTest.at(entry, version, results, two);
         assertTrue(new String(cda, StandardCharsets.UTF_8).contains("777"));
         try {
             var page = Jsoup.parse(
@@ -272,6 +296,48 @@ class StrictDatedTest {
         }
     }
 
+    /**
+     * By what the pages show and not by what their stylesheets say: in no entry, for no version of the document and
+     * wherever the result stands, does the lack of a time take a result out of the page.
+     */
+    @Test
+    void noResultIsLostForItsTimeInAnyVersion() {
+        // With results in the published sample, or in that of 8.0 with the same templates.
+        var entries = StrictCatalogue.pinned().entries().keySet().stream()
+                .filter(e -> e.matches(".*/(epikriis|ambulatoorne|paevaravi|saatekiri|vastusSaatekirjale)\\.xsl"))
+                .toList();
+        var wrong = new java.util.concurrent.ConcurrentSkipListSet<String>();
+        var compared = new java.util.concurrent.ConcurrentSkipListSet<String>();
+        var drawn = new java.util.concurrent.atomic.AtomicInteger();
+        entries.parallelStream().forEach(entry -> {
+            for (int version = 1; version <= 10; version++)
+                for (boolean own : new boolean[] {true, false})
+                    try {
+                        if (!outcome(entry, version, Form.BOTH, own, second -> {})
+                                .equals("777 888")) continue;
+                        compared.add(entry);
+                        drawn.incrementAndGet();
+                        for (String kind : List.of(SAMPLE, ANALYSIS, RESULT)) {
+                            String without = outcome(
+                                    entry,
+                                    version,
+                                    Form.BOTH,
+                                    own,
+                                    second -> time(second, kind).remove());
+                            if (!without.matches("777 888|UNSAFE_FIDELITY"))
+                                wrong.add(entry + " " + version + " without the time of the " + kind);
+                        }
+                    } catch (Exception e) {
+                        throw new AssertionError(entry + " " + version, e);
+                    }
+        });
+        assertEquals(java.util.Set.of(), wrong);
+        assertEquals(java.util.Set.copyOf(entries), compared);
+        assertEquals(30, entries.size());
+        // Of 600; the rest draw the table of the narrative, or never the result of the analysis itself.
+        assertEquals(405, drawn.get());
+    }
+
     /** No catalogued page has a lab table with a column for each time and no check. */
     @Test
     void everyTableWithAColumnForEachTimeIsChecked() throws Exception {
@@ -284,6 +350,9 @@ class StrictDatedTest {
             int expected = xsl.split("<xsl:variable name=\"allTimeList\"", -1).length - 1;
             for (String template : xsl.split("<xsl:template "))
                 if (template.contains("key('TimeKey'") && !template.startsWith("name=\"AllTimes\"")) expected++;
+            // The table for the oldest documents of the day care epicrisis, in a file that others include and never
+            // use.
+            if (entry.getKey().matches("(8\\.1|9\\.0)/(epikriis|ambulatoorne|paevaravi|saatekiri)\\.xsl")) expected++;
             assertEquals(
                     expected,
                     entry.getValue().records().values().stream()
@@ -292,6 +361,6 @@ class StrictDatedTest {
                     entry.getKey());
             tables += expected;
         }
-        assertEquals(28, tables);
+        assertEquals(36, tables);
     }
 }

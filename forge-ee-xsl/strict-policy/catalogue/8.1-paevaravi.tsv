@@ -123,3 +123,4 @@ site	8.1/paevaravi.xsl	2265	td	KEEP	pathology: a cell the empty result cell is p
 site	8.1/paevaravi.xsl	2270	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 site	8.1/paevaravi.xsl	2277	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 follows	8.1/paevaravi.xsl	2277	2265	2270
+site	8.1/common/templates/analysis-template.xsl	205	variable	DATED	its table has a column for each time of a result; a result without one would be missing without a word, and is refused (HTML policy rule 26)

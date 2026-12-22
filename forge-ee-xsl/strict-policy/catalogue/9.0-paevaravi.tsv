@@ -123,3 +123,4 @@ site	9.0/paevaravi.xsl	2280	td	KEEP	pathology: a cell the empty result cell is p
 site	9.0/common/templates/analysis-template.xsl	329	td	KEEP	a result of the lab table; the note before the table is about it
 note	9.0/common/templates/analysis-template.xsl	197	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	329
 follows	9.0/paevaravi.xsl	2280	2268	2273
+site	9.0/common/templates/analysis-template.xsl	205	variable	DATED	its table has a column for each time of a result; a result without one would be missing without a word, and is refused (HTML policy rule 26)

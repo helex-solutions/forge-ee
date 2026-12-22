@@ -67,12 +67,18 @@ class StrictRunTogetherTest {
             7.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=4
             8.0/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
             8.0/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
+            8.1/ambulatoorne.xsl       DATED=1
+            8.1/epikriis.xsl           DATED=1
             8.1/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
-            8.1/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
+            8.1/paevaravi.xsl          DATED=1
+            8.1/saatekiri.xsl          APART=13 DATED=1 SINGLE=1 SPACE=6
             8.2/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
             8.2/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
+            9.0/ambulatoorne.xsl       DATED=1
+            9.0/epikriis.xsl           DATED=1
             9.0/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
-            9.0/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
+            9.0/paevaravi.xsl          DATED=1
+            9.0/saatekiri.xsl          APART=13 DATED=1 SINGLE=1 SPACE=6
             """;
 
     /** The entries with a check of this kind. */
