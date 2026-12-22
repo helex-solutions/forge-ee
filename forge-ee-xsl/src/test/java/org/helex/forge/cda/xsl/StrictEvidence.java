@@ -193,6 +193,11 @@ final class StrictEvidence {
                         .anyMatch(words -> cell.text().endsWith(": " + words.part)))
                 .toList()
                 .forEach(Element::remove);
+        // The recorded decision of a declaration of will has a cell of its own too.
+        strict.select("td").stream()
+                .filter(cell -> cell.text().matches("Otsus: (nõusolek|keeldumine)"))
+                .toList()
+                .forEach(Element::remove);
         // HTML policy rules 17 to 19: without the columns strict adds, the rest of the table is the published one.
         if (entry.records().values().stream().anyMatch(r -> r.action().addsToThePage()))
             for (String heading : java.util.List.of(RESULT, EXAMINATION, ADEQUACY)) {

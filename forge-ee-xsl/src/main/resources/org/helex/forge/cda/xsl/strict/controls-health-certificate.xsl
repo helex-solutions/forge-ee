@@ -16,6 +16,9 @@
   - Any other result that is not on the page as it stands in the document has the words in its cell: a second value, one
     in a unit that is left out, a body mass index of other parts than kg and m2, which the page writes as kg/m²,
     or the result of an examination that the page does not know, of which it writes the name alone.
+  - The form of 4.0 records which limit a result exceeds, and whether a disease is a relative or an absolute
+    contraindication. The page has neither, and calls every contraindication absolute, by the name of the list. The words
+    stand beside the result, and beside a contraindication whose recorded kind is not the one of the list.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -65,9 +68,11 @@
       </xsl:when>
       <xsl:when test="$lost">
         <xsl:apply-templates select="$drawn" mode="fc:pulse"/>
+        <xsl:if test="$readings[fc:limits(.)]"><xsl:call-template name="fc:limit"/></xsl:if>
       </xsl:when>
       <xsl:otherwise>
         <xsl:next-match/>
+        <xsl:if test="$readings[fc:limits(.)]"><xsl:call-template name="fc:limit"/></xsl:if>
       </xsl:otherwise>
     </xsl:choose>
     <!-- A diastolic value without any systolic one, for which the page has no row. -->
@@ -95,6 +100,44 @@
     </xsl:copy>
   </xsl:template>
 
+  <!-- Whether a result has a limit that it exceeds. -->
+  <xsl:function name="fc:limits" as="xs:boolean">
+    <xsl:param name="reading" as="element()"/>
+    <xsl:sequence select="exists($reading/urn:reference/urn:externalObservation/urn:code[@code or @displayName])"/>
+  </xsl:function>
+  <xsl:template name="fc:limit">
+    <xsl:text> </xsl:text>
+    <xsl:call-template name="forge-words"/>
+  </xsl:template>
+
+  <!--
+    The diseases with their contraindications. The titles of these on the drawn page are the codes of the document in the
+    same order; the words stand beside the title of one whose recorded kind the page leaves out.
+  -->
+  <xsl:template match="urn:section[urn:entry/urn:observation/urn:reference/urn:externalObservation/urn:code/urn:qualifier]" mode="pastDiagnoses" priority="1">
+    <xsl:variable name="drawn">
+      <xsl:next-match/>
+    </xsl:variable>
+    <xsl:variable name="codes" select="urn:entry/urn:observation/urn:reference/urn:externalObservation/urn:code"/>
+    <xsl:variable name="titles" select="$drawn/table/tr/td[3]/span"/>
+    <xsl:apply-templates select="$drawn" mode="fc:kind">
+      <xsl:with-param name="marked" select="for $n in 1 to count($titles) return $titles[$n][fc:kind-is-lost($codes[$n])]" tunnel="yes"/>
+    </xsl:apply-templates>
+  </xsl:template>
+  <!-- An absolute contraindication (56136002) in a list of absolute ones is what the page says. -->
+  <xsl:function name="fc:kind-is-lost" as="xs:boolean">
+    <xsl:param name="code" as="element()"/>
+    <xsl:sequence select="exists($code/urn:qualifier[not(urn:value/@code = '56136002' and contains(lower-case($code/@codeSystemName), 'absoluut'))])"/>
+  </xsl:function>
+  <xsl:template match="node()" mode="fc:kind">
+    <xsl:param name="marked" as="element()*" tunnel="yes"/>
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:apply-templates mode="#current"/>
+    </xsl:copy>
+    <xsl:if test="exists(. intersect $marked)"><xsl:call-template name="fc:limit"/></xsl:if>
+  </xsl:template>
+
   <!-- The blood pressures of the arm of a reading, itself included, in the order of the document. -->
   <xsl:function name="fc:readings" as="element()*">
     <xsl:param name="reading" as="element()"/>
@@ -113,6 +156,7 @@
         <xsl:value-of select="$said/@value"/>
         <xsl:text>  </xsl:text>
         <xsl:value-of select="$said/@unit"/>
+        <xsl:if test="fc:limits(.)"><xsl:call-template name="fc:limit"/></xsl:if>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
@@ -177,6 +221,9 @@
           </td>
           <td class="rowValue">
             <xsl:choose>
+              <xsl:when test="urn:value[@nullFlavor][not(@value or @displayName or @code or * or normalize-space(.))] and count(urn:value) = 1">
+                <xsl:call-template name="forge-not-recorded"/>
+              </xsl:when>
               <xsl:when test="count($said) gt 1 or $said[*/@value or @displayName or @code or @value and normalize-space(.) or not(@value) and @unit]">
                 <xsl:call-template name="forge-words"/>
               </xsl:when>
@@ -191,6 +238,7 @@
                 <xsl:value-of select="(urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:desc)[1]"/>
               </xsl:otherwise>
             </xsl:choose>
+            <xsl:if test="fc:limits(.)"><xsl:call-template name="fc:limit"/></xsl:if>
           </td>
           <td class="rowValue">
             <xsl:choose>
