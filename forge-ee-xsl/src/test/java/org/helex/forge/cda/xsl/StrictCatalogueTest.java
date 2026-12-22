@@ -141,7 +141,7 @@ class StrictCatalogueTest {
         String table = record + "table\tKEEP\tsecond table";
         String heading = "heading\tR000000000001\tTäiendvaade";
         var kept = parse(entry, self, table, heading).entry("v/one.xsl").records();
-        assertEquals("Täiendvaade", kept.get("R000000000001").heading());
+        assertEquals("Täiendvaade", kept.get("R000000000001").before());
         for (String[] bad : new String[][] {
             {table, "heading\tR000000000001\tPõhivaade"},
             {table, "heading\tR000000000002\tTäiendvaade"},

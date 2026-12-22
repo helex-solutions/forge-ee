@@ -12,6 +12,7 @@ hide	id	print-version-part
 preline	class	text_content
 flag	class	red-left-border
 flag	class	abnormal-analysis-value
+flag	class	abnormal-analysis-valueabnormal-analysis-value
 site	5.2/ambulatoorne.xsl	21	meta	DROP	page metadata
 site	5.2/ambulatoorne.xsl	22	meta	DROP	page metadata
 site	5.2/ambulatoorne.xsl	23	script	DROP	page script; strict output runs no script

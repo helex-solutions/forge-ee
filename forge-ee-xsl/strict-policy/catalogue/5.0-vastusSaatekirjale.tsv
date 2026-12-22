@@ -10,6 +10,7 @@ hide	class	show_table_row_in_print
 hide	class	show_text_in_print
 preline	class	text_content
 flag	class	abnormal_analysis_value
+flag	class	abnormal_analysis_valueabnormal_analysis_value
 site	5.0/vastusSaatekirjale.xsl	16	meta	DROP	page metadata
 site	5.0/vastusSaatekirjale.xsl	17	meta	DROP	page metadata
 site	5.0/vastusSaatekirjale.xsl	18	script	DROP	page script; strict output runs no script

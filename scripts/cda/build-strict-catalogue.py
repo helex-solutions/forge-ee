@@ -14,6 +14,7 @@ Sources: forge-ee-xsl/strict-policy/catalogue/*.tsv, one per entry. Tab-separate
                                     imports the entry and includes the module, so the module's templates win
     site     FILE  LINE  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
     heading  FILE  LINE  TEXT       a heading put before the table a KEEP site keeps
+    note     FILE  LINE  TEXT       a note put before the table a KEEP site keeps, when it has a value
 
 A site names the stylesheet element of that local name that starts on that line of that file. The builder resolves
 it to the namespace-aware element path the renderer instruments, so a reviewer reads a line number and the renderer
@@ -28,7 +29,8 @@ colour, a fixed height, a text size or a float needs an EXPLANATION: why nothing
 come from the candidate dependency closure and are re-checked against the vendored bytes. A module is pinned by the
 digest of its own bytes and checked like the closure: whatever it can emit must be classified too.
 
-A heading is one of HEADINGS, which the product owner decided, and must be a text of the same stylesheet.
+A heading is one of HEADINGS, which the product owner decided, and must be a text of the same stylesheet. A note is one of
+NOTES, decided likewise; no stylesheet writes it.
 
 The catalogue also lists, per entry, the ids its page acts on ('select ENTRY id TOKEN') and the literal starts of
 ids a template or script builds ('select ENTRY id-prefix TOKEN'): every #id its CSS selects, every #id or
@@ -149,6 +151,8 @@ def style_passes(value):
 
 # The headings the product owner decided (HTML-POLICY.md rule 13, StrictCatalogue.HEADINGS).
 HEADINGS = {'Täiendvaade'}
+# The notes the product owner decided (rule 14, StrictCatalogue.NOTES). The wording waits for them, hence the brackets.
+NOTES = {'[TEKST KINNITAMISEL] Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.'}
 
 
 def place_style_problem(style, explained):
@@ -270,13 +274,19 @@ def css_problems(rules, hide_lines, preline_lines, flag_lines):
     for token in sorted(set(preline_lines) - lines):
         yield f'the class {token!r} has a preline line, but the screen CSS does not keep its line breaks'
     for token in flag_lines:
-        if not any(selector == '.' + token for selector, _ in rules):
+        if not any(selector == '.' + written_once(token) for selector, _ in rules):
             yield f'the class {token!r} has a flag line, but the screen CSS has no rule for it'
+
+
+def written_once(token):
+    """The class itself, for one a stylesheet writes twice without a space when two of its checks are true (rule 12)."""
+    half = token[:len(token) // 2]
+    return half if token == half * 2 else token
 
 
 def flag_kind(rules, token):
     """'box' if the class shows on an element without text, as a border does; 'text' if it only colours the text."""
-    return 'box' if any(selector == '.' + token and any(DRAWS_BOX.match(name) for name in declared)
+    return 'box' if any(selector == '.' + written_once(token) and any(DRAWS_BOX.match(name) for name in declared)
                         for selector, declared in rules) else 'text'
 
 
@@ -448,8 +458,8 @@ def load_source(path, errors):
         elif f[0] == 'site' and 6 <= len(f) <= 8 and f[2].isdigit() and f[4] in ACTIONS \
                 and all(value.strip() for value in f[5:]):
             sites.append((f[1], int(f[2]), f[3], f[4], tuple(f[5:]), where))
-        elif f[0] == 'heading' and len(f) == 4 and f[2].isdigit():
-            headings.append((f[1], int(f[2]), f[3], where))
+        elif f[0] in ('heading', 'note') and len(f) == 4 and f[2].isdigit():
+            headings.append((f[0], f[1], int(f[2]), f[3], where))
         else:
             errors.append(f'{where}: malformed line')
     if entry is None:
@@ -557,19 +567,19 @@ def build():
                     continue
             classified[element] = (file, tag, action, reason)
         headed = {}
-        for file, line, text, where in headings:
+        for kind, file, line, text, where in headings:
             kept = [e for e, (f, tag, action, _) in classified.items()
                     if f == file and e.line == line and tag == 'table' and action == 'KEEP']
             if len(kept) != 1:
                 errors.append(f'{where}: no table is kept at {file}:{line}')
-            elif text not in HEADINGS:
-                errors.append(f'{where}: the product owner did not decide the heading {text!r}')
-            elif not any(not e.is_xsl and e.text.strip() == text for e in walk(trees[file])):
+            elif text not in (HEADINGS if kind == 'heading' else NOTES):
+                errors.append(f'{where}: the product owner did not decide the {kind} {text!r}')
+            elif kind == 'heading' and not any(not e.is_xsl and e.text.strip() == text for e in walk(trees[file])):
                 errors.append(f'{where}: {file} does not write {text!r}')
             elif kept[0] in headed:
-                errors.append(f'{where}: {file}:{line} has a heading already')
+                errors.append(f'{where}: {file}:{line} has a heading or note already')
             else:
-                headed[kept[0]] = text
+                headed[kept[0]] = (kind, text)
         for element, (file, tag, action, reason) in classified.items():
             ancestor = element.parent
             while ancestor is not None:
@@ -631,7 +641,7 @@ def build():
             rid = record_id(file, element.path)
             previous = records.get(rid)
             row = ['record', rid, file, pins[file], element.path, tag, action, *reason]
-            rows = [row] + ([['heading', rid, headed[element]]] if element in headed else [])
+            rows = [row] + ([[headed[element][0], rid, headed[element][1]]] if element in headed else [])
             if previous is not None:
                 if previous != rows:
                     errors.append(f'{file}:{element.line} is classified differently by two entries')

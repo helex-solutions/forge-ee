@@ -7,6 +7,7 @@ import static org.helex.forge.cda.xsl.StrictEvidence.compareReference;
 import static org.helex.forge.cda.xsl.StrictEvidence.naming;
 import static org.helex.forge.cda.xsl.StrictEvidence.read;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -166,6 +167,81 @@ class StrictVisitsAndAnswersTest {
                 "UNSAFE_FIDELITY",
                 assertThrows(CdaXmlException.class, () -> strict(cda)).getMessage());
         assertTrue(strict(naming(cda, "9.0/paevaravi.xsl")).text().contains("Patoloogia uuringud"));
+    }
+
+    /**
+     * When both bounds of a titre are above the reference, a 5.x stylesheet writes its class twice without a space, and
+     * no CSS rule colours the value. The product owner decided on 2026-12-22 that strict marks it, once.
+     */
+    @Test
+    void aResultJudgedAbnormalTwiceIsMarkedOnce() throws Exception {
+        for (var family : java.util.Map.of(
+                        "CDA_Ambulatoorne.xml",
+                        List.of(
+                                "5.1/ambulatoorne.xsl",
+                                "5.2/ambulatoorne.xsl",
+                                "5.0/epikriis.xsl",
+                                "5.1/epikriis.xsl",
+                                "5.2/epikriis.xsl"),
+                        "Vastus_saatekirjale.xml",
+                        List.of(
+                                "5.0/vastusSaatekirjale.xsl",
+                                "5.1/vastusSaatekirjale.xsl",
+                                "5.2/vastusSaatekirjale.xsl"))
+                .entrySet()) {
+            String sample = java.nio.file.Files.readString(Path.of(StrictVisitsAndAnswersTest.class
+                    .getResource("/org/helex/forge/cda/xsl/strict-pages/cases/5.1/" + family.getKey())
+                    .toURI()));
+            String both = sample.replaceFirst(
+                    "<numerator value=\"1\"/>\\s*<denominator value=\"1000\"/>",
+                    "<numerator xsi:type=\"IVL_PQ\"><high value=\"1\"/></numerator><denominator xsi:type=\"IVL_PQ\">"
+                            + "<low value=\"1000\"/><high value=\"2000\"/></denominator>");
+            assertNotEquals(sample, both);
+            for (String entry : family.getValue()) {
+                byte[] cda = naming(both.getBytes(StandardCharsets.UTF_8), entry);
+                String twice = "[class~=^(abnormal[-_]analysis[-_]value){2}$]";
+                var published = Jsoup.parse(StrictPages.published(cda)).select(twice);
+                assertEquals(1, published.size(), entry);
+                compare(entry, cda);
+                String value = published.first().text();
+                assertTrue(value.contains("2000"), entry + ": " + value);
+                String text = strict(cda).body().text();
+                assertTrue(text.contains(value + " (!)"), entry);
+                assertFalse(text.contains("(!) (!)"), entry);
+            }
+        }
+    }
+
+    /** These two versions mark no abnormal lab result, and say so where there is one to look at. */
+    @Test
+    void aPageThatMarksNoLabResultSaysSo() throws Exception {
+        String note = StrictCatalogue.NOTES.iterator().next();
+        int shown = 0;
+        for (StrictPages.Page page : pages()) {
+            boolean says = page.entry().matches("[67]\\.0/ambulatoorne\\.xsl");
+            var html = strict(page.cda());
+            assertEquals(
+                    says ? 1 : 0,
+                    html.select("p:containsOwn(" + note.substring(note.indexOf(']') + 2) + ") + table")
+                            .size(),
+                    page.name());
+            if (!says) continue;
+            shown++;
+            String sample = new String(page.cda(), StandardCharsets.UTF_8);
+            // The older lab section, which these stylesheets draw by another template.
+            String older = sample.replaceFirst("(<templateId [^>]*extension=\"[0-9.]*)[0-9]\"", "$14\"");
+            assertNotEquals(sample, older);
+            assertTrue(strict(older.getBytes(StandardCharsets.UTF_8)).text().contains(note), page.name() + ", older");
+            int start = sample.indexOf("<code code=\"ANA\"");
+            int end = sample.indexOf("</section>", start);
+            String none = sample.substring(0, start)
+                    + sample.substring(start, end).replaceAll("(?s)<entry[ >].*</entry>", "")
+                    + sample.substring(end);
+            String text = strict(none.getBytes(StandardCharsets.UTF_8)).text();
+            assertTrue(text.contains("Analüüsid"), page.name());
+            assertFalse(text.contains(note), page.name() + ", without a result");
+        }
+        assertEquals(2, shown);
     }
 
     /** The oldest answers mark an abnormal lab result by a computed class alone. */

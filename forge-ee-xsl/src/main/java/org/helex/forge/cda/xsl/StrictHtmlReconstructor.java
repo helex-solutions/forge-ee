@@ -462,10 +462,13 @@ final class StrictHtmlReconstructor {
                 // that on the page, are unwrapped, so strict would draw the text smaller than the page, down to 6px.
                 throw new CdaXmlException("UNSAFE_FIDELITY");
             }
-            if (record != null && record.heading() != null) {
-                // Rule 13. A heading would close an open paragraph when a browser parses the output.
+            if (record != null
+                    && record.before() != null
+                    && (!record.isNote() || element.select("td").stream().anyMatch(cell -> hasVisibleText(cell)))) {
+                // Rules 13 and 14. A heading or paragraph would close an open paragraph when a browser parses the
+                // output.
                 if (inParagraph(target)) throw new CdaXmlException("UNSAFE_FIDELITY");
-                target.appendElement("h2").text(record.heading());
+                target.appendElement(record.isNote() ? "p" : "h2").text(record.before());
             }
             Element next;
             boolean lineAfter = false;

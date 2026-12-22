@@ -138,8 +138,10 @@ final class StrictEvidence {
                 // HTML policy rule 12.
                 marked.appendText(StrictHtmlReconstructor.ABNORMAL_MARKER);
             }
-            // HTML policy rule 13.
-            if (record.heading() != null) marked.before(new Element("h2").text(record.heading()));
+            // HTML policy rules 13 and 14.
+            if (record.before() != null
+                    && (!record.isNote() || !marked.select("td").text().isBlank()))
+                marked.before(new Element(record.isNote() ? "p" : "h2").text(record.before()));
         }
         assertTrue(dropped > 0, name);
         var result = CdaStylesheets.renderStrict(cda, OPTIONS);

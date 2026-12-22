@@ -186,6 +186,26 @@ class ScreenCss(unittest.TestCase):
         self.assertEqual(['box', 'text', 'box'], [builder.flag_kind(rules, token) for token in 'abc'])
 
 
+class Notes(unittest.TestCase):
+    def test_only_a_decided_note_is_accepted_and_no_stylesheet_has_to_write_it(self):
+        entry, site, note = '7.0/ambulatoorne.xsl', 'table\tKEEP\tlab results', next(iter(builder.NOTES))
+        errors, out = errors_at(entry, 4734, site, f'note\t{entry}\t4734\t{note}\n')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nrecord\t(R[0-9a-f]{12})\t[^\n]*\nnote\t\1\t')
+        for line in (f'note\t{entry}\t4734\tother words\n', f'heading\t{entry}\t4734\t{note}\n',
+                     f'note\t{entry}\t4734\tTäiendvaade\n'):
+            self.assertIn('did not decide', errors_at(entry, 4734, site, line)[0][0])
+
+
+class DoubledClass(unittest.TestCase):
+    def test_a_class_written_twice_is_known_by_the_rule_for_it_once(self):
+        rules = [('.ab', {'color': 'red'}), ('.x', {'border-left': '1px'})]
+        self.assertEqual([], list(builder.css_problems(rules, [], [], ['ab', 'abab', 'xx'])))
+        self.assertEqual(['text', 'box'], [builder.flag_kind(rules, token) for token in ('abab', 'xx')])
+        for token in ('aba', 'ababab', 'abcd'):
+            self.assertEqual(1, len(list(builder.css_problems(rules, [], [], [token]))), token)
+
+
 class NamesInCss(unittest.TestCase):
     def test_a_name_cut_short_by_an_unknown_character_is_refused(self):
         self.assertEqual(['part-Töö', 'a_1'], [m.group(1) for m in builder.names_after('#', '#part-Töö .x #a_1{')])

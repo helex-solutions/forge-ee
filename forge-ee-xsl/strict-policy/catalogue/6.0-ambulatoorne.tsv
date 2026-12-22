@@ -108,6 +108,7 @@ site	6.0/ambulatoorne.xsl	4405	td	KEEP	content the screen view shows only in pri
 site	6.0/ambulatoorne.xsl	4428	td	KEEP	content the screen view shows only in print or on click
 site	6.0/ambulatoorne.xsl	4459	div	KEEP	content the screen view shows only in print or on click
 site	6.0/ambulatoorne.xsl	4530	a	DROP	toggle link text for content that is kept
+site	6.0/ambulatoorne.xsl	4538	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	6.0/ambulatoorne.xsl	4587	input	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/ambulatoorne.xsl	4588	label	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/ambulatoorne.xsl	4599	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -117,6 +118,7 @@ site	6.0/ambulatoorne.xsl	4609	label	DROP	lab-table print selection checkbox or 
 site	6.0/ambulatoorne.xsl	4641	input	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/ambulatoorne.xsl	4642	label	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/ambulatoorne.xsl	4686	a	DROP	toggle link text for content that is kept
+site	6.0/ambulatoorne.xsl	4694	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	6.0/ambulatoorne.xsl	4698	input	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/ambulatoorne.xsl	4699	label	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/ambulatoorne.xsl	4707	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -142,3 +144,5 @@ site	6.0/ambulatoorne.xsl	5543	td	KEEP	content the screen view shows only in pri
 site	6.0/ambulatoorne.xsl	5681	td	KEEP	content the screen view shows only in print or on click
 site	6.0/ambulatoorne.xsl	5724	td	KEEP	content the screen view shows only in print or on click
 site	6.0/ambulatoorne.xsl	5830	div	KEEP	content the screen view shows only in print or on click
+note	6.0/ambulatoorne.xsl	4538	[TEKST KINNITAMISEL] Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	6.0/ambulatoorne.xsl	4694	[TEKST KINNITAMISEL] Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.

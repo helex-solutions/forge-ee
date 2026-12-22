@@ -32,6 +32,7 @@ import java.util.regex.Pattern;
  * module    ENTRY  PATH
  * record    ID  FILE  FILE_SHA256  ELEMENT_PATH  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
  * heading   ID  TEXT
+ * note      ID  TEXT
  * </pre>
  *
  * A record applies to every entry whose resources include its file with the same digest. Only {@code pilot}
@@ -43,7 +44,7 @@ import java.util.regex.Pattern;
  * {@code flag} line names a class by which alone the page marks an abnormal finding (HTML policy rule 12). A
  * {@code KEEP} record may name the inline style a reviewer accepted at its site ({@link StrictPlaceStyle}).
  * A {@code heading} line puts a heading the product owner decided before the table a {@code KEEP} record names (HTML
- * policy rule 13).
+ * policy rule 13), a {@code note} line a note (rule 14).
  */
 final class StrictCatalogue {
     static final String RESOURCE = CdaStylesheets.XSL_ROOT + "strict/catalogue.tsv";
@@ -63,8 +64,8 @@ final class StrictCatalogue {
     }
 
     /**
-     * {@code style} is the inline style accepted at this site, as the stylesheet writes it, or null; {@code heading} the
-     * text of the heading put before it, or null.
+     * {@code style} is the inline style accepted at this site, as the stylesheet writes it, or null; {@code before} the
+     * decided heading or note put before it, or null.
      */
     record Record(
             String id,
@@ -75,7 +76,12 @@ final class StrictCatalogue {
             Action action,
             String reason,
             String style,
-            String heading) {}
+            String before) {
+        /** What a table with this text before it needs: a note is about its values, so an empty one gets none. */
+        boolean isNote() {
+            return before != null && NOTES.contains(before);
+        }
+    }
 
     record Entry(
             String name,
@@ -123,6 +129,10 @@ final class StrictCatalogue {
      * nobody words a clinical page by editing it. The catalogue builder holds the same set.
      */
     static final Set<String> HEADINGS = Set.of("Täiendvaade");
+
+    /** The notes the product owner decided (rule 14), held the same way. The wording waits for them, hence the brackets. */
+    static final Set<String> NOTES = Set.of(
+            "[TEKST KINNITAMISEL] Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.");
 
     private static final Pattern SHA = Pattern.compile("[0-9a-f]{64}");
     private static final Pattern ID = Pattern.compile("R[0-9a-f]{12}");
@@ -317,11 +327,11 @@ final class StrictCatalogue {
                             lineNo);
                     require(sites.add(f[2] + "\t" + f[3] + "\t" + f[4]), lineNo);
                 }
-                case "heading" -> {
-                    require(f.length == 3 && HEADINGS.contains(f[2]), lineNo);
+                case "heading", "note" -> {
+                    require(f.length == 3 && ("note".equals(f[0]) ? NOTES : HEADINGS).contains(f[2]), lineNo);
                     Record r = records.get(f[1]);
                     require(
-                            r != null && r.action() == Action.KEEP && "table".equals(r.tag()) && r.heading() == null,
+                            r != null && r.action() == Action.KEEP && "table".equals(r.tag()) && r.before() == null,
                             lineNo);
                     records.put(
                             f[1],

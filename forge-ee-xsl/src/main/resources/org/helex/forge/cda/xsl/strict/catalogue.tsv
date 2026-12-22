@@ -94,6 +94,7 @@ hide	5.0/epikriis.xsl	class	openable
 hide	5.0/epikriis.xsl	class	show-cell-only-in-print
 preline	5.0/epikriis.xsl	class	text_content
 flag	5.0/epikriis.xsl	class	abnormal-analysis-value	text
+flag	5.0/epikriis.xsl	class	abnormal-analysis-valueabnormal-analysis-value	text
 select	5.0/epikriis.xsl	id	analysis-block
 select	5.0/epikriis.xsl	id	analysis-container
 select	5.0/epikriis.xsl	id	analysis-table
@@ -163,6 +164,7 @@ hide	5.0/vastusSaatekirjale.xsl	class	show_table_row_in_print
 hide	5.0/vastusSaatekirjale.xsl	class	show_text_in_print
 preline	5.0/vastusSaatekirjale.xsl	class	text_content
 flag	5.0/vastusSaatekirjale.xsl	class	abnormal_analysis_value	text
+flag	5.0/vastusSaatekirjale.xsl	class	abnormal_analysis_valueabnormal_analysis_value	text
 select	5.0/vastusSaatekirjale.xsl	id	analys-list-link
 select	5.0/vastusSaatekirjale.xsl	id	analysis_container
 select	5.0/vastusSaatekirjale.xsl	id	analysis_table
@@ -229,6 +231,7 @@ hide	5.1/ambulatoorne.xsl	id	print-version-part
 preline	5.1/ambulatoorne.xsl	class	text_content
 flag	5.1/ambulatoorne.xsl	class	red-left-border	box
 flag	5.1/ambulatoorne.xsl	class	abnormal-analysis-value	text
+flag	5.1/ambulatoorne.xsl	class	abnormal-analysis-valueabnormal-analysis-value	text
 select	5.1/ambulatoorne.xsl	id	analysis-block
 select	5.1/ambulatoorne.xsl	id	analysis-container
 select	5.1/ambulatoorne.xsl	id	analysis-table
@@ -307,6 +310,7 @@ hide	5.1/epikriis.xsl	class	openable
 hide	5.1/epikriis.xsl	class	show-cell-only-in-print
 preline	5.1/epikriis.xsl	class	text_content
 flag	5.1/epikriis.xsl	class	abnormal-analysis-value	text
+flag	5.1/epikriis.xsl	class	abnormal-analysis-valueabnormal-analysis-value	text
 select	5.1/epikriis.xsl	id	analysis-block
 select	5.1/epikriis.xsl	id	analysis-container
 select	5.1/epikriis.xsl	id	analysis-table
@@ -376,6 +380,7 @@ hide	5.1/vastusSaatekirjale.xsl	class	show_table_row_in_print
 hide	5.1/vastusSaatekirjale.xsl	class	show_text_in_print
 preline	5.1/vastusSaatekirjale.xsl	class	text_content
 flag	5.1/vastusSaatekirjale.xsl	class	abnormal_analysis_value	text
+flag	5.1/vastusSaatekirjale.xsl	class	abnormal_analysis_valueabnormal_analysis_value	text
 select	5.1/vastusSaatekirjale.xsl	id	analys-list-link
 select	5.1/vastusSaatekirjale.xsl	id	analysis_container
 select	5.1/vastusSaatekirjale.xsl	id	analysis_table
@@ -442,6 +447,7 @@ hide	5.2/ambulatoorne.xsl	id	print-version-part
 preline	5.2/ambulatoorne.xsl	class	text_content
 flag	5.2/ambulatoorne.xsl	class	red-left-border	box
 flag	5.2/ambulatoorne.xsl	class	abnormal-analysis-value	text
+flag	5.2/ambulatoorne.xsl	class	abnormal-analysis-valueabnormal-analysis-value	text
 select	5.2/ambulatoorne.xsl	id	analysis-block
 select	5.2/ambulatoorne.xsl	id	analysis-container
 select	5.2/ambulatoorne.xsl	id	analysis-table
@@ -520,6 +526,7 @@ hide	5.2/epikriis.xsl	class	openable
 hide	5.2/epikriis.xsl	class	show-cell-only-in-print
 preline	5.2/epikriis.xsl	class	text_content
 flag	5.2/epikriis.xsl	class	abnormal-analysis-value	text
+flag	5.2/epikriis.xsl	class	abnormal-analysis-valueabnormal-analysis-value	text
 select	5.2/epikriis.xsl	id	analysis-block
 select	5.2/epikriis.xsl	id	analysis-container
 select	5.2/epikriis.xsl	id	analysis-table
@@ -589,6 +596,7 @@ hide	5.2/vastusSaatekirjale.xsl	class	show_table_row_in_print
 hide	5.2/vastusSaatekirjale.xsl	class	show_text_in_print
 preline	5.2/vastusSaatekirjale.xsl	class	text_content
 flag	5.2/vastusSaatekirjale.xsl	class	abnormal_analysis_value	text
+flag	5.2/vastusSaatekirjale.xsl	class	abnormal_analysis_valueabnormal_analysis_value	text
 select	5.2/vastusSaatekirjale.xsl	id	analys-list-link
 select	5.2/vastusSaatekirjale.xsl	id	analysis_container
 select	5.2/vastusSaatekirjale.xsl	id	analysis_table
@@ -4132,6 +4140,8 @@ record	R1c674e2f454d	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b6
 record	Rb100007a8766	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
 record	R9f4dcd3af2b8	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
 record	Rbe37ed31eaa0	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/a[2]	a	DROP	toggle link text for content that is kept
+record	R7e78a8122543	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/fieldset[1]/div[1]/div[1]/table[1]	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+note	R7e78a8122543	[TEKST KINNITAMISEL] Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 record	R18100fc8c1f4	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/thead[1]/tr[1]/td[1]/input[1]	input	DROP	lab-table print selection checkbox or its label; UI only
 record	R4048c38f16cb	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/thead[1]/tr[1]/td[1]/label[1]	label	DROP	lab-table print selection checkbox or its label; UI only
 record	Rf96a7c35b6e7	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/thead[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/td[1]/input[1]	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -4141,6 +4151,8 @@ record	R7aeffb199afd	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b6
 record	Rbbc75633d991	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]/input[1]	input	DROP	lab-table print selection checkbox or its label; UI only
 record	R31201bf696f9	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]/label[1]	label	DROP	lab-table print selection checkbox or its label; UI only
 record	R54c914e3450c	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/div[1]/a[2]	a	DROP	toggle link text for content that is kept
+record	R8684a82a54d5	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/div[1]/fieldset[1]/div[1]/div[1]/table[1]	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+note	R8684a82a54d5	[TEKST KINNITAMISEL] Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 record	R43effceb50b8	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/div[1]/fieldset[1]/div[1]/div[1]/table[1]/thead[1]/tr[1]/td[1]/input[1]	input	DROP	lab-table print selection checkbox or its label; UI only
 record	R25f47416e7be	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/div[1]/fieldset[1]/div[1]/div[1]/table[1]/thead[1]/tr[1]/td[1]/label[1]	label	DROP	lab-table print selection checkbox or its label; UI only
 record	R966a94944dfc	6.0/ambulatoorne.xsl	82c2573dafec0f29cadd07574090f7f43199b623f62080989a6ba387de692d6b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/div[1]/fieldset[1]/div[1]/div[1]/table[1]/thead[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/td[1]/input[1]	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -4702,6 +4714,8 @@ record	R95cb0ed7144b	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e
 record	R35845d64248e	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
 record	R959f88bfb28e	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
 record	Re0bb522d796e	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/a[2]	a	DROP	toggle link text for content that is kept
+record	R8fabe46b250c	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/fieldset[1]/div[1]/div[1]/table[1]	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+note	R8fabe46b250c	[TEKST KINNITAMISEL] Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 record	Ra30d54df4d20	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/thead[1]/tr[1]/td[1]/input[1]	input	DROP	lab-table print selection checkbox or its label; UI only
 record	R47c13aa7a1fb	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/thead[1]/tr[1]/td[1]/label[1]	label	DROP	lab-table print selection checkbox or its label; UI only
 record	R9e90cf866c90	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/thead[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/td[1]/input[1]	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -4711,6 +4725,8 @@ record	Rabb1ef79c2a5	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e
 record	R1d491d4867f3	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]/input[1]	input	DROP	lab-table print selection checkbox or its label; UI only
 record	R91d0b9e95c22	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]/label[1]	label	DROP	lab-table print selection checkbox or its label; UI only
 record	R8037063bc3bd	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/div[1]/a[2]	a	DROP	toggle link text for content that is kept
+record	Rc773f2fb6d30	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/div[1]/fieldset[1]/div[1]/div[1]/table[1]	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+note	Rc773f2fb6d30	[TEKST KINNITAMISEL] Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 record	R5391ffa192af	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/div[1]/fieldset[1]/div[1]/div[1]/table[1]/thead[1]/tr[1]/td[1]/input[1]	input	DROP	lab-table print selection checkbox or its label; UI only
 record	R4f2e93d806a6	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/div[1]/fieldset[1]/div[1]/div[1]/table[1]/thead[1]/tr[1]/td[1]/label[1]	label	DROP	lab-table print selection checkbox or its label; UI only
 record	R51e26d62ff32	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/div[1]/fieldset[1]/div[1]/div[1]/table[1]/thead[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/td[1]/input[1]	input	DROP	lab-table print selection checkbox or its label; UI only
