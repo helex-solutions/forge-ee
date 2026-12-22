@@ -100,10 +100,83 @@
     A declaration of will without any decision: no act has a negationInd that is true or false. The published page then
     shows nothing of it, or its text alone, which may read as a consent. The product owner decided on 2026-12-22 that
     the page says "Otsus: [ei ole märgitud]" under the heading and shows the text of the document below. A declaration
-    with its decision is left to the published templates.
+    with its decision is left to the template after this one.
   -->
   <xsl:template match="urn:structuredBody[not(urn:component/urn:section/urn:entry//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')])]"
-      mode="willhealthcare willhealthcare_epSOS willhealthcare_record_sharing">
+      mode="willhealthcare willhealthcare_epSOS willhealthcare_record_sharing" priority="2">
+    <xsl:call-template name="forge-will">
+      <xsl:with-param name="undecided" select="true()"/>
+    </xsl:call-template>
+  </xsl:template>
+
+  <!--
+    A declaration of will with its decision. Each version of the published page leaves out other parts of the text: a
+    paragraph, a footnote, whatever stands beside the list. The product owner decided on 2026-12-22 that the full text is
+    shown then. The published page is drawn to see whether it is complete: it holds the heading and, once for each act or
+    once in all, the text. Both are measured without spaces. If nothing is missing, it stays as published.
+  -->
+  <xsl:template match="urn:structuredBody" mode="willhealthcare willhealthcare_record_sharing" priority="1">
+    <xsl:variable name="published">
+      <xsl:apply-imports/>
+    </xsl:variable>
+    <xsl:variable name="sharing" select="/urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = ('1.3.6.1.4.1.28284.6.1.1.270', '1.3.6.1.4.1.28284.6.1.1.298')"/>
+    <xsl:variable name="heading" select="if ($sharing) then string-join(urn:component/urn:section/urn:title, '') else $forge-will-heading"/>
+    <xsl:variable name="texts" select="for $section in urn:component/urn:section return
+        (if ($sharing) then 1 else count($section/urn:entry/urn:act[@negationInd])) * string-length(replace(string-join($section/urn:text, ''), $forge-spaces, ''))"/>
+    <xsl:choose>
+      <xsl:when test="string-length(replace(string($published), $forge-spaces, '')) lt string-length(replace($heading, $forge-spaces, '')) + sum($texts)">
+        <xsl:call-template name="forge-will"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:apply-imports/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+  <!--
+    The page of a cross-border declaration up to 6.1 shows the paragraphs of the text, and countries and dates from the
+    entries in place of its tables. So each piece of the text is looked for on the page; if one is not there, the full
+    text is shown, with what only the entries have.
+  -->
+  <xsl:template match="urn:structuredBody" mode="willhealthcare_epSOS" priority="1">
+    <xsl:variable name="published">
+      <xsl:apply-imports/>
+    </xsl:variable>
+    <xsl:variable name="page" select="replace(string($published), $forge-spaces, '')"/>
+    <xsl:choose>
+      <xsl:when test="some $piece in urn:component/urn:section/urn:text//text() satisfies not(contains($page, replace($piece, $forge-spaces, '')))">
+        <xsl:call-template name="forge-will">
+          <xsl:with-param name="entries" select="true()"/>
+        </xsl:call-template>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:apply-imports/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+  <!-- The published templates of a free text drop these; in a declaration of will they are part of its text. -->
+  <xsl:template match="(urn:title | urn:titleContent | urn:titleFootnote | urn:footnoteRef | urn:renderMultimedia[normalize-space()])[/urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = ('1.3.6.1.4.1.28284.6.1.1.265', '1.3.6.1.4.1.28284.6.1.1.266', '1.3.6.1.4.1.28284.6.1.1.267', '1.3.6.1.4.1.28284.6.1.1.270', '1.3.6.1.4.1.28284.6.1.1.298')]"
+      mode="text" priority="1">
+    <xsl:text> </xsl:text>
+    <xsl:apply-templates select="node()" mode="text"/>
+    <xsl:text> </xsl:text>
+  </xsl:template>
+
+  <xsl:variable name="forge-will-heading" select="'Tervishoiuteenuse tahteavalduse otsus'"/>
+  <xsl:variable name="forge-spaces" select="'[\s&#160;]+'"/>
+
+  <!-- The heading and the whole text of a declaration of will. -->
+  <xsl:template name="forge-will">
+    <xsl:param name="undecided" select="false()"/>
+    <xsl:param name="entries" select="$undecided"/>
+    <!-- What the templates of a free text still leave out, such as an element within a superscript. -->
+    <xsl:variable name="drawn">
+      <xsl:apply-templates select="urn:component/urn:section/urn:text" mode="text"/>
+    </xsl:variable>
+    <xsl:if test="string-length(replace(string($drawn), $forge-spaces, '')) lt string-length(replace(string-join(urn:component/urn:section/urn:text, ''), $forge-spaces, ''))">
+      <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'will: a text that cannot be drawn')"/>
+    </xsl:if>
     <tr>
       <td class="rowValue">
         <xsl:for-each select="urn:component/urn:section">
@@ -112,16 +185,18 @@
               <td>
                 <span class="title">
                   <xsl:value-of select="if (/urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = ('1.3.6.1.4.1.28284.6.1.1.270', '1.3.6.1.4.1.28284.6.1.1.298'))
-                      then urn:title else 'Tervishoiuteenuse tahteavalduse otsus'"/>
+                      then urn:title else $forge-will-heading"/>
                 </span>
               </td>
             </tr>
-            <tr>
-              <td>
-                <xsl:text>Otsus: </xsl:text>
-                <xsl:call-template name="forge-not-recorded"/>
-              </td>
-            </tr>
+            <xsl:if test="$undecided">
+              <tr>
+                <td>
+                  <xsl:text>Otsus: </xsl:text>
+                  <xsl:call-template name="forge-not-recorded"/>
+                </td>
+              </tr>
+            </xsl:if>
             <tr>
               <td>
                 <xsl:apply-templates select="urn:text" mode="text"/>
@@ -129,7 +204,7 @@
             </tr>
             <!-- A cross-border declaration has its countries and dates here as well. The published page takes them from
               here; the text has them in a table each, so only a country that the text leaves out is added, and the dates of an entry without a country. -->
-            <xsl:for-each select="urn:entry/urn:act[/urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']
+            <xsl:for-each select="urn:entry/urn:act[$entries and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']
                 [not(urn:participant/urn:participantRole/urn:code/@displayName = current()/urn:text//urn:td)]">
               <xsl:if test="urn:participant/urn:participantRole/urn:code/@displayName">
                 <tr>

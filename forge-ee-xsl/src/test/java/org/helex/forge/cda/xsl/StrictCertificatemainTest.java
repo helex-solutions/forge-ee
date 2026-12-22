@@ -278,29 +278,71 @@ class StrictCertificatemainTest {
         }
     }
 
-    @Test
-    void aDeclarationOfWillWhoseTextThePageLosesIsRefused() throws Exception {
-        for (String version : VERSIONS) {
-            byte[] will = sample(version, ORGANS);
-            assertRefused(replaced(will, "<list\\b", "<paragraph>lisatingimus</paragraph><list"), version + " text");
-
-            byte[] inParagraph = replaced(
-                    will, "(?s)(<item>.*?)<content>(.*?)</content>", "$1<paragraph><content>$2</content></paragraph>");
-            if (before(version, "8.0")) assertRefused(inParagraph, version + " paragraph in an item");
-            else assertTrue(strict(inParagraph).body().text().contains("nõusoleku"), version);
-
-            byte[] footnote = replaced(will, "</item>", "<footnote>joonealune</footnote></item>");
-            if (version.startsWith("8."))
-                assertTrue(strict(footnote).body().text().contains("joonealune"), version);
-            else assertRefused(footnote, version + " footnote");
-
-            if (version.equals("7.0"))
-                assertRefused(sample(version, SHARING + "valisriigis_jah-7.0"), "7.0 loses the text of the consent");
-            if (!before(version, "6.1"))
-                assertRefused(
-                        replaced(sample(version, SHARING + "KM_jah-7.0"), "<list\\b", "<br/>lisatingimus<list"),
-                        version + " text beside the list");
+    /** A text of which this version's page leaves out a part is shown in full (product owner, 2026-12-22). */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aDeclarationOfWillShowsItsFullText(String version) throws Exception {
+        var samples = new ArrayList<String>(List.of(ORGANS, WILL + "keha_yleandmine_oppetooks_EI-7.0"));
+        if (!before(version, "6.1")) samples.add(SHARING + "KM_jah-7.0");
+        for (String sample : samples) {
+            byte[] will = sample(version, sample);
+            for (String[] change : new String[][] {
+                {"<list\\b", "<paragraph>lisatingimus</paragraph><list"},
+                {"<list\\b", "lisatingimus<list"},
+                {"<list\\b", "<br/>7<list"},
+                {"</list>", "</list><table><tbody><tr><td>lisatingimus</td></tr></tbody></table>"},
+                {"<item>", "<item>lisatingimus"},
+                {"</item>", "<footnote>lisatingimus</footnote></item>"},
+                {"</item>", "<titleContent>lisatingimus</titleContent></item>"},
+                {"</item>", "<footnote>joonealune</footnote><titleFootnote>lisatingimus</titleFootnote></item>"},
+                {"</item>", "<renderMultimedia><caption>lisatingimus</caption></renderMultimedia></item>"},
+                {"(?s)<content>(.*?)</content>", "<paragraph><content>$1</content></paragraph>"},
+                {"(?s)<content>(.*?)</content>", "<content>$1<sup>lisatingimus</sup></content>"}
+            }) assertWholeText(replaced(will, change[0], change[1]), version + " " + sample + " " + change[1]);
+            assertRefused(
+                    replaced(
+                            will, "<list\\b", "<paragraph><sup><content>lisatingimus</content></sup></paragraph><list"),
+                    version + " " + sample + " a text that no template draws");
         }
+        if (!before(version, "7.0")) assertWholeText(sample(version, SHARING + "valisriigis_jah-7.0"), version);
+    }
+
+    /** Up to 6.1 the page of a cross-border declaration shows its paragraphs, and the entries in place of its tables. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aCrossBorderDeclarationShowsItsFullText(String version) throws Exception {
+        for (String sample : List.of("valisriigis-4.0", "valisriigis_tyhistamine-4.0")) {
+            byte[] will = sample(version, SHARING + sample);
+            for (String change :
+                    List.of("<paragraph>lisatingimus</paragraph>", "lisatingimus", "<caption>lisatingimus</caption>"))
+                assertWholeText(replaced(will, "</text>", change + "</text>"), version + " " + sample + " " + change);
+        }
+        byte[] consent = sample(version, SHARING + "valisriigis-4.0");
+        byte[] unnamed = replaced(consent, "(?s)<entry\\b.*?</entry>", "");
+        assertWholeText(unnamed, version + " a country without its entry");
+        assertEquals(1, count(strict(unnamed).body().text(), "Austria"), version);
+        String entry = strict(replaced(consent, "<td>Austria</td>", "<td>Soome</td>"))
+                .body()
+                .text();
+        for (String part : List.of("Soome", "Riik: Austria", "Kehtiv kuni: 23.03.2011"))
+            assertTrue(entry.contains(part), part + ": " + entry);
+    }
+
+    private static void assertWholeText(byte[] cda, String what) {
+        var text = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser())
+                .select("structuredBody section > text")
+                .first();
+        String shown = strict(cda).body().text();
+        String page = shown.replaceAll("[\\s\\u00a0]+", "");
+        var pieces = new ArrayList<String>();
+        text.nodeStream(TextNode.class).map(TextNode::text).forEach(pieces::add);
+        for (String piece : pieces) {
+            String wanted = piece.replaceAll("[\\s\\u00a0]+", "");
+            assertTrue(page.contains(wanted), what + ": " + piece + ": " + shown);
+        }
+        // Together too, so that a short piece is not found somewhere else on the page.
+        assertTrue(page.contains(text.wholeText().replaceAll("[\\s\\u00a0]+", "")), what + ": in its order: " + shown);
+        assertFalse(shown.contains("märgitud"), what);
     }
 
     /** Without a decision the page says so and shows the text of the document (product owner, 2026-12-22). */

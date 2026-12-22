@@ -5,7 +5,6 @@
   the next.
 
   - The type 298 came with 6.1; before it the page shows the header alone.
-  - The page shows only the caption and the content of each list item. Any other text of the declaration is lost.
   - The page of a cross-border declaration (270) shows no country and no date when its decision is written in another way
     than true or false, as 1 or TRUE. A refusal is shown as such, in the words of the document.
 -->
@@ -19,10 +18,6 @@
   <xsl:template match="/">
     <xsl:if test="/urn:ClinicalDocument[urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.298']">
       <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'certificate: a type without a layout')"/>
-    </xsl:if>
-    <xsl:if test="/urn:ClinicalDocument[urn:templateId/substring(@extension, 1, 27) = ('1.3.6.1.4.1.28284.6.1.1.265', '1.3.6.1.4.1.28284.6.1.1.266', '1.3.6.1.4.1.28284.6.1.1.267')
-        and urn:component/urn:structuredBody/urn:component/urn:section/urn:text[(.//text()[normalize-space()] except urn:list/urn:item/(urn:caption | urn:content)/text())]]">
-      <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'will: a text the page does not show')"/>
     </xsl:if>
     <xsl:if test="/urn:ClinicalDocument[urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270'
         and urn:component/urn:structuredBody/urn:component/urn:section/urn:entry/urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0') and not(@negationInd = ('true', 'false'))]]">
