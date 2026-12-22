@@ -167,6 +167,7 @@ final class StrictHtmlReconstructor {
      * {@code Bold} copied into a style. {@code text-align:left} and {@code line-height:1.6} move no text;
      * {@code border:0px} draws nothing; {@code word-wrap:break-word} only breaks a word too long for its box, which
      * on the published page can split a long number across two lines and in strict output never does.
+     * {@code padding-top:0px} takes space away above a line.
      */
     static final Set<String> NEUTRAL_STYLES = Set.of(
             "text-align:left",
@@ -175,7 +176,8 @@ final class StrictHtmlReconstructor {
             "line-height:1.6",
             "padding:8px",
             "min-width:220px",
-            "max-width:300px");
+            "max-width:300px",
+            "padding-top:0px");
 
     static final String CARRIED_BLOCK = "display:block";
     /**
