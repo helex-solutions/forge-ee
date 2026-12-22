@@ -222,7 +222,7 @@ class StrictVisitsAndAnswersTest {
             "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.";
 
     /** The note of the health certificate, whose table is the same for every version of the document. */
-    private static final String TSK_LAB_NOTE = "Selles dokumendis ei ole normist erinevad tulemused märgistatud.";
+    private static final String TSK_LAB_NOTE = "Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.";
 
     private static final String LAB_HEADING = "h2:matchesOwn(^(Analüüsid|Laboratoorsed uuringud)$)";
 

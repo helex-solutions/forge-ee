@@ -68,7 +68,7 @@ site	strict/controls-tsk-units.xsl	163	tr	KEEP	the row of an analysis, whose cel
 site	strict/controls-tsk-units.xsl	208	td	KEEP	a result of the lab table; the note before the table is about it
 site	strict/controls-tsk-units.xsl	178	span	KEEP	laboratory analysis code, which the screen view shows only in print
 site	strict/controls-tsk-units.xsl	186	span	KEEP	laboratory analysis code, which the screen view shows only in print
-note	strict/controls-tsk-units.xsl	136	Selles dokumendis ei ole normist erinevad tulemused märgistatud.	208
+note	strict/controls-tsk-units.xsl	136	Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.	208
 own-row	strict/controls-tsk-units.xsl	163
 site	strict/repair-tsk-pulse.xsl	31	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	strict/repair-tsk-pulse.xsl	62	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
