@@ -161,3 +161,7 @@ site	6.0/saatekiri.xsl	2063	for-each	APART	several texts follow each other with 
 site	6.0/saatekiri.xsl	2164	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
 site	6.0/saatekiri.xsl	2265	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
 site	6.0/saatekiri.xsl	2358	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	6.0/saatekiri.xsl	4995	param	SINGLE	the table shows only the first of several results of one analysis; a second is refused (HTML policy rule 22)
+site	6.0/saatekiri.xsl	4867	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	6.0/saatekiri.xsl	4916	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	6.0/saatekiri.xsl	5064	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)

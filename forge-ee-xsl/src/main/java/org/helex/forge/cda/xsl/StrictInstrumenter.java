@@ -56,6 +56,31 @@ final class StrictInstrumenter {
     /** Stands between two values while they are compared; a document that holds it can only be refused more often. */
     private static final String BETWEEN = "\uE000";
 
+    /** Whether a reference is written with the bounds, the unit or the name of more than one. */
+    private static final String MIXED = "count(REF[urn:low/@value or urn:numerator/urn:low/@value][1]"
+            + " | REF[urn:high/@value or urn:numerator/urn:high/@value][1] | REF[urn:numerator/@value][1]"
+            + " | REF[@displayName][1] | REF[@unit][1] | REF[normalize-space(.)][1]) > 1";
+
+    /** The analyses with a result that the older lab tables put in one row. */
+    private static final String RESULTS = "$data/urn:entry/urn:procedure[urn:code/@code = %s]/urn:entryRelationship"
+            + "/urn:observation[urn:entryRelationship/urn:observation/urn:value]%s";
+
+    private static final String SAME_PARAMETER = "[urn:code/@code = $ThisParameter]";
+
+    /** The table of {@code epikriis.xsl} 4.0 has a row for each pair of bounds, but not for each unit. */
+    private static final String SAME_BOUNDS = "[urn:code/@code = $param/urn:code/@code]"
+            + "[not(urn:referenceRange//urn:low/@value) or urn:referenceRange//urn:low/@value"
+            + " = $param/urn:referenceRange//urn:low/@value]"
+            + "[not(urn:referenceRange//urn:high) or urn:referenceRange//urn:high/@value"
+            + " = $param/urn:referenceRange//urn:high/@value]";
+
+    /** The reference of an analysis as one text; 5 and 5.0 are one number. */
+    private static final String REFERENCE = "string-join(for $v in urn:referenceRange/urn:observationRange/urn:value"
+            + " return (string-join($v//@unit, '+'), string-join($v//@displayName, '+'),"
+            + " for $b in $v//*[@value] | $v[@value] return concat(local-name($b), $b/@inclusive = 'true',"
+            + " if (number($b/@value) = number($b/@value)) then string(number($b/@value)) else $b/@value),"
+            + " normalize-space($v)), '|')";
+
     /** Two attributes of one element that a page writes side by side. */
     private static final String[][] PAIRS = {{"@value", "@unit"}, {"@code", "@displayName"}};
 
@@ -105,7 +130,7 @@ final class StrictInstrumenter {
                 named.put(record, site);
             } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
                 addAdequacy(site, record);
-            } else if (record.action().guardsALoop()) {
+            } else if (!record.action().guarded().isEmpty()) {
                 guard(site, record);
             } else if (XSL.equals(site.getNamespaceURI())) {
                 if (!"element".equals(site.getLocalName())) {
@@ -136,32 +161,72 @@ final class StrictInstrumenter {
         return doc;
     }
 
-    /** Before a loop that writes its values without anything between them, the check that nothing is misread (rule 22). */
-    private static void guard(Element loop, StrictCatalogue.Record record) {
-        if (!XSL.equals(loop.getNamespaceURI()) || !"for-each".equals(loop.getLocalName())) {
-            throw new IllegalStateException("catalogue record " + record.id() + " names no loop");
+    /** Before an instruction that writes values of a document, the check that none is misread (rule 22). */
+    private static void guard(Element site, StrictCatalogue.Record record) {
+        String kind = site.getLocalName();
+        if (!XSL.equals(site.getNamespaceURI()) || !record.action().guarded().contains(kind)) {
+            throw new IllegalStateException("catalogue record " + record.id() + " names another instruction");
         }
-        String values = "(" + loop.getAttribute("select") + ")";
-        if (record.action() == StrictCatalogue.Action.APART && loopBefore(loop) instanceof Element before)
-            values = "(" + before.getAttribute("select") + ", " + loop.getAttribute("select") + ")";
-        refuseWhen(
-                loop,
-                record.action() == StrictCatalogue.Action.SINGLE
-                        ? "count(" + values
-                                + "[@value or @code or @displayName or .//@value or normalize-space(.)]) > 1"
-                        : "matches(string-join(for $n in " + values + " return concat('" + BETWEEN
-                                + "', normalize-space($n)), ''), '[0-9][-.,/]?" + BETWEEN + "+[-.,/]?[0-9]')",
-                "values would run together");
+        boolean param = "param".equals(kind);
+        String values = param ? "$" + site.getAttribute("name") : "(" + site.getAttribute("select") + ")";
+        String test;
+        if (record.action() == StrictCatalogue.Action.REFERENCE) {
+            test = param ? MIXED.replace("REF", values) : "count(distinct-values(" + references(site) + ")) > 1";
+        } else if (record.action() == StrictCatalogue.Action.APART) {
+            if (before(site, "for-each") instanceof Element loop)
+                values = "(" + loop.getAttribute("select") + ", " + site.getAttribute("select") + ")";
+            test = "matches(string-join(for $n in " + values + " return concat('" + BETWEEN
+                    + "', normalize-space($n)), ''), '[0-9][-.,/]?" + BETWEEN + "+[-.,/]?[0-9]')";
+        } else if ("value-of".equals(kind)) {
+            if (before(site, "value-of") instanceof Element first)
+                values = "(" + first.getAttribute("select") + " | " + site.getAttribute("select") + ")";
+            test = "count(" + values + "[normalize-space(.)]) > 1";
+        } else {
+            test = "count(" + values + "[@value or @code or @displayName or .//@value or normalize-space(.)]) > 1";
+        }
+        Node at = site;
+        while (param && at instanceof Element e && "param".equals(e.getLocalName())) at = nextElement(at);
+        if (!(at instanceof Element first))
+            throw new IllegalStateException(
+                    "catalogue record " + record.id() + " names a template that writes nothing");
+        refuseWhen(first, test, "values would run together or be mixed");
     }
 
-    /** The loop that stands directly before this one, so that its last text touches the first one of this, or null. */
-    private static Element loopBefore(Element loop) {
-        Node n = loop.getPreviousSibling();
+    private static Node nextElement(Node n) {
+        do n = n.getNextSibling();
+        while (n != null && !(n instanceof Element));
+        return n;
+    }
+
+    /** The references of the results that the row of this variable shows, each as one text; one without is left out. */
+    private static String references(Element variable) {
+        String row = null;
+        for (Node n = variable.getParentNode(); row == null && n instanceof Element e; n = n.getParentNode()) {
+            if (!XSL.equals(e.getNamespaceURI())) continue;
+            if ("AnalüüsidSisu".equals(e.getAttribute("name")))
+                row = RESULTS.formatted("$procedure/urn:code/@code", SAME_BOUNDS);
+            else if ("template".equals(e.getLocalName())) row = RESULTS.formatted("$ThisAnalysis", "");
+            else if (declares(e, "ThisParameter"))
+                row = "(. | " + RESULTS.formatted("$ThisAnalysis", SAME_PARAMETER) + ")";
+        }
+        return row + "/" + REFERENCE + "[translate(., '|', '') != '']";
+    }
+
+    private static boolean declares(Element parent, String variable) {
+        for (Node n = parent.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e
+                    && XSL.equals(e.getNamespaceURI())
+                    && "variable".equals(e.getLocalName())
+                    && variable.equals(e.getAttribute("name"))) return true;
+        return false;
+    }
+
+    /** Such an instruction directly before this one, so that its last text touches the first one of this, or null. */
+    private static Element before(Element site, String kind) {
+        Node n = site.getPreviousSibling();
         while (n instanceof org.w3c.dom.Comment
                 || n instanceof org.w3c.dom.Text t && t.getData().isBlank()) n = n.getPreviousSibling();
-        return n instanceof Element e && XSL.equals(e.getNamespaceURI()) && "for-each".equals(e.getLocalName())
-                ? e
-                : null;
+        return n instanceof Element e && XSL.equals(e.getNamespaceURI()) && kind.equals(e.getLocalName()) ? e : null;
     }
 
     /**

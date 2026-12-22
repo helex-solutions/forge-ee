@@ -163,3 +163,8 @@ site	7.0/ambulatoorne.xsl	4796	td	KEEP	a result of the lab table; the note befor
 site	7.0/ambulatoorne.xsl	4849	td	KEEP	a result of the lab table; the note before the table is about it
 site	7.0/ambulatoorne.xsl	4318	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
 site	7.0/ambulatoorne.xsl	4357	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	7.0/ambulatoorne.xsl	4899	param	SINGLE	the table shows only the first of several results of one analysis; a second is refused (HTML policy rule 22)
+site	7.0/ambulatoorne.xsl	4713	value-of	SINGLE	the result of the analysis stands directly after the one below it; only one may be there (HTML policy rule 22)
+site	7.0/ambulatoorne.xsl	4771	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	7.0/ambulatoorne.xsl	4820	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	7.0/ambulatoorne.xsl	4958	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)

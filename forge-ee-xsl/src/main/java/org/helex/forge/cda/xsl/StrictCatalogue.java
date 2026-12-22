@@ -51,6 +51,9 @@ final class StrictCatalogue {
     static final String RESOURCE = CdaStylesheets.XSL_ROOT + "strict/catalogue.tsv";
 
     /** What reconstruction does with an element a record marks as trusted stylesheet output. */
+    /** The instructions only a record that refuses may name; none is an element of HTML the pages write. */
+    private static final Set<String> INSTRUCTIONS = Set.of("for-each", "value-of", "variable");
+
     enum Action {
         /** UI-only chrome, controls or a raw source copy: dropped with its content. */
         DROP,
@@ -79,18 +82,29 @@ final class StrictCatalogue {
         ADEQUACY,
         /**
          * An {@code xsl:for-each} that writes each value directly after the one before, where only one is expected: a
-         * document with a second is refused, or 5 and 72 would read 572 (rule 22).
+         * document with a second is refused, or 5 and 72 would read 572 (rule 22). Also an {@code xsl:value-of}, with
+         * the one directly before it, and an {@code xsl:param} of which the template shows only the first element.
          */
         SINGLE,
         /**
          * Such an {@code xsl:for-each} over names or instructions: several may stand there, but a document is refused
          * when a digit would touch a digit, or "1 tbl x 3" and "2 tbl x 2" would read "1 tbl x 32 tbl x 2" (rule 22).
          */
-        APART;
+        APART,
+        /**
+         * The {@code xsl:variable} with the reference of a row that shows several lab results, or the {@code xsl:param}
+         * a reference is written from: refused when the numbers or units of two references would meet (rule 22).
+         */
+        REFERENCE;
 
-        /** Whether the record names a loop that writes values without anything between them. */
-        boolean guardsALoop() {
-            return this == SINGLE || this == APART;
+        /** The instructions a record that only refuses may name; none for any other record. */
+        Set<String> guarded() {
+            return switch (this) {
+                case SINGLE -> Set.of("for-each", "value-of", "param");
+                case APART -> Set.of("for-each");
+                case REFERENCE -> Set.of("variable", "param");
+                default -> Set.of();
+            };
         }
 
         /** Whether the record names a place in the stylesheet and marks no element of the page. */
@@ -354,7 +368,11 @@ final class StrictCatalogue {
                         throw new IllegalStateException("strict catalogue line " + lineNo + " is malformed");
                     }
                     require((action == Action.ALWAYS || action == Action.NAME) == "if".equals(f[5]), lineNo);
-                    require(action.guardsALoop() == "for-each".equals(f[5]), lineNo);
+                    require(
+                            action.guarded().isEmpty()
+                                    ? !INSTRUCTIONS.contains(f[5])
+                                    : action.guarded().contains(f[5]),
+                            lineNo);
                     require(action != Action.ADEQUACY || "th".equals(f[5]) || "td".equals(f[5]), lineNo);
                     String style = f.length > 8 ? f[8] : null;
                     require(

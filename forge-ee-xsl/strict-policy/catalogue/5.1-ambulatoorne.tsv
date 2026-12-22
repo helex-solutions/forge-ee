@@ -126,3 +126,8 @@ own-row	5.1/ambulatoorne.xsl	3041
 site	5.1/ambulatoorne.xsl	3311	td	KEEP	a result of the lab table; the note before the table is about it
 site	5.1/ambulatoorne.xsl	3182	table	KEEP	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
 note	5.1/ambulatoorne.xsl	3182	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3311
+site	5.1/ambulatoorne.xsl	3500	param	SINGLE	the table shows only the first of several results of one analysis; a second is refused (HTML policy rule 22)
+site	5.1/ambulatoorne.xsl	3312	value-of	SINGLE	the table shows only the first of several results of one time; a second is refused (HTML policy rule 22)
+site	5.1/ambulatoorne.xsl	3373	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	5.1/ambulatoorne.xsl	3423	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	5.1/ambulatoorne.xsl	3694	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)

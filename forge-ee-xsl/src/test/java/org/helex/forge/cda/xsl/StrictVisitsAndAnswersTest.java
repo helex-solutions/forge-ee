@@ -372,6 +372,10 @@ class StrictVisitsAndAnswersTest {
             for (var observation : section.select("observation")) {
                 observation.select("> value").remove();
                 if (!results) continue;
+                // One result for each analysis: with a second the older tables are refused (HTML policy rule 22).
+                var analysis = observation.parent().closest("observation");
+                if (observation.select("observation").size() > 1
+                        || analysis != null && analysis.selectFirst("value[value=99999]") != null) continue;
                 if (observation.selectFirst("> effectiveTime") == null)
                     observation.selectFirst("> code").after("<effectiveTime value=\"201401010101\"/>");
                 observation

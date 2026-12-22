@@ -133,3 +133,8 @@ site	6.0/epikriis.xsl	3653	td	KEEP	a result of the lab table; the note before th
 site	6.0/epikriis.xsl	3698	td	KEEP	a result of the lab table; the note before the table is about it
 site	6.0/epikriis.xsl	3182	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
 site	6.0/epikriis.xsl	3221	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	6.0/epikriis.xsl	3749	param	SINGLE	the table shows only the first of several results of one analysis; a second is refused (HTML policy rule 22)
+site	6.0/epikriis.xsl	3572	value-of	SINGLE	the result of the analysis stands directly after the one below it; only one may be there (HTML policy rule 22)
+site	6.0/epikriis.xsl	3632	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	6.0/epikriis.xsl	3677	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	6.0/epikriis.xsl	3808	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)

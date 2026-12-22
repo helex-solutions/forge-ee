@@ -28,6 +28,8 @@ class StrictRunTogetherTest {
     private static final String NAME = "manufacturedLabeledDrug > name";
     private static final String SIZE = "entryRelationship:has(> observation > code[code=255506008])";
 
+    private static final String GRID = "section:has(> code[code=ANA]) > entry > " + LAB + " > value[value]";
+
     private static StrictPages pages;
 
     private static synchronized StrictPages pages() throws Exception {
@@ -44,6 +46,7 @@ class StrictRunTogetherTest {
         return pages().pages.stream()
                 .map(StrictPages.Page::entry)
                 .distinct()
+                .sorted()
                 .filter(entry -> StrictCatalogue.pinned().entry(entry).records().values().stream()
                         .anyMatch(r -> r.action() == action));
     }
@@ -53,7 +56,12 @@ class StrictRunTogetherTest {
     }
 
     static Stream<String> devices() throws Exception {
-        return entries(StrictCatalogue.Action.SINGLE).filter(e -> !e.contains("vastusSaatekirjale"));
+        return entries(StrictCatalogue.Action.SINGLE).filter(e -> e.matches("[89].*"));
+    }
+
+    /** The pages of 4.0 to 7.0 that draw a table with a row for each analysis and a column for each time. */
+    static Stream<String> grids() throws Exception {
+        return entries(StrictCatalogue.Action.REFERENCE);
     }
 
     static Stream<String> medicines() throws Exception {
@@ -88,6 +96,107 @@ class StrictRunTogetherTest {
                     + "</observationRange>");
             twin(range);
         });
+    }
+
+    /** One row, one reference and one unit for all results: a result in another unit would be read in the first one. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void aRowOfResultsHasOneReference(String entry) throws Exception {
+        Consumer<Element> same = value -> {
+            Element first = value.closest("entry");
+            first.select("referenceRange").remove();
+            value.parent().parent().parent().appendChild(range(3, 9, "g/L"));
+            value.attr("value", "777");
+            Element next = twin(first);
+            next.select("value[value=777]").attr("value", "888");
+            // Of another time: 4.0 has one cell for each time and shows one result in it.
+            for (Element e : next.getAllElements())
+                if (e.normalName().endsWith("effectivetime") && e.hasAttr("value")) e.attr("value", "20200102");
+        };
+        String shown = drawn(entry, 5, GRID, same);
+        assertTrue(shown.contains("3 - 9 g/L") && shown.contains("777") && shown.contains("888"), entry);
+        for (Consumer<Element> other : List.<Consumer<Element>>of(
+                v -> v.attr("unit", "mg/L"), v -> v.selectFirst("high").attr("value", "8"), v -> {
+                    v.selectFirst("high").remove();
+                    v.selectFirst("low").attr("value", "3.0");
+                })) {
+            Consumer<Element> change = same.andThen(value ->
+                    other.accept(value.closest("entry").nextElementSibling().selectFirst("referenceRange value")));
+            // 4.0 gives other bounds a row of their own.
+            if (entry.startsWith("4.")
+                    && !new String(at(entry, 5, GRID, change), StandardCharsets.UTF_8).contains("mg/L")) continue;
+            refusedAt(entry, 5, GRID, change);
+        }
+        // 5 and 5.0 are one number, and a result without a reference says nothing against that of the row.
+        drawn(
+                entry,
+                5,
+                GRID,
+                same.andThen(value -> value.closest("entry")
+                        .nextElementSibling()
+                        .selectFirst("referenceRange low")
+                        .attr("value", "3.0")));
+        drawn(
+                entry,
+                5,
+                GRID,
+                same.andThen(value -> value.closest("entry")
+                        .nextElementSibling()
+                        .select("referenceRange")
+                        .remove()));
+    }
+
+    @ParameterizedTest
+    @MethodSource("grids")
+    void aSecondResultOfOneAnalysisIsNotLeftOut(String entry) throws Exception {
+        refusedAt(entry, 5, GRID, value -> twin(value).attr("value", "72"));
+        refusedAt(
+                entry,
+                5,
+                GRID,
+                value -> twin(value.parent().parent()).selectFirst("value").attr("value", "72"));
+    }
+
+    /** From one reference the lower bound and from the next the upper one: a range nobody wrote. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void aReferenceIsNeverMadeOfTwo(String entry) throws Exception {
+        refusedAt(entry, 5, GRID, value -> {
+            Element analysis = value.parent().parent().parent();
+            analysis.select("> referenceRange").remove();
+            Element low = range(3, 9, "g/L");
+            low.selectFirst("high").remove();
+            Element high = range(3, 7, "g/L");
+            high.selectFirst("low").remove();
+            analysis.appendChild(low);
+            analysis.appendChild(high);
+        });
+    }
+
+    /** Documents of the first versions: a result of the analysis and one below it, both of one time. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void twoResultsOfOneTimeAreRefusedInTheFirstVersions(String entry) throws Exception {
+        if (entry.contains("saatekiri")) return; // They show the table of the narrative.
+        Consumer<Element> below = value -> {
+            value.parent().select("> effectiveTime").remove();
+            value.before("<effectiveTime value=\"20200102\"/>");
+            value.text("5");
+        };
+        assertTrue(drawn(entry, 2, GRID, below).contains("02.01.2020"), entry);
+        refusedAt(
+                entry,
+                2,
+                GRID,
+                below.andThen(value ->
+                        twin(value.parent().parent()).selectFirst("value").text("72")));
+        if (entry.matches("[67].*")) {
+            refusedAt(entry, 2, GRID, below.andThen(value -> {
+                Element analysis = value.parent().parent().parent();
+                analysis.select("> effectiveTime, > value").remove();
+                analysis.selectFirst("> code").after("<effectiveTime value=\"20200102\"/><value>72</value>");
+            }));
+        }
     }
 
     @ParameterizedTest
@@ -148,6 +257,16 @@ class StrictRunTogetherTest {
         }
     }
 
+    private static Element range(int low, int high, String unit) {
+        return Jsoup.parse(
+                        "<referenceRange><observationRange><value unit=\"" + unit + "\"><low value=\"" + low
+                                + "\"/><high value=\"" + high
+                                + "\"/></value></observationRange></referenceRange>",
+                        "",
+                        Parser.xmlParser())
+                .selectFirst("referenceRange");
+    }
+
     private static Element twin(Element e) {
         Element copy = e.clone();
         e.after(copy);
@@ -170,6 +289,25 @@ class StrictRunTogetherTest {
         String html = CdaStylesheets.renderStrict(changed(entry, selector, change), StrictEvidence.OPTIONS)
                 .html();
         assertTrue(Jsoup.parse(html).text().contains(text), entry + ": " + text);
+    }
+
+    private static String drawn(String entry, int version, String selector, Consumer<Element> change) throws Exception {
+        return Jsoup.parse(CdaStylesheets.renderStrict(at(entry, version, selector, change), StrictEvidence.OPTIONS)
+                        .html())
+                .text();
+    }
+
+    private static void refusedAt(String entry, int version, String selector, Consumer<Element> change)
+            throws Exception {
+        byte[] cda = at(entry, version, selector, change);
+        var refusal = assertThrows(
+                CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS), entry);
+        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+    }
+
+    private static byte[] at(String entry, int version, String selector, Consumer<Element> change) throws Exception {
+        String cda = new String(changed(entry, selector, change), StandardCharsets.UTF_8);
+        return StrictVisitsAndAnswersTest.versioned(Jsoup.parse(cda, "", Parser.xmlParser()), entry, version);
     }
 
     /** A page of the entry that has such an element, with the first one changed; else one of version 8.0. */

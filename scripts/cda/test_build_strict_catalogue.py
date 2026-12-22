@@ -242,9 +242,9 @@ class RunTogether(unittest.TestCase):
             errors, out = errors_at(entry, 3289, f'for-each\t{action}\tx')
             self.assertEqual([], errors)
             self.assertRegex(out, rf'\tfor-each\t{action}\tx\n')
-        for site in ('for-each\tKEEP\tx', 'for-each\tSINGLE\tx\twidth:15px'):
-            self.assertIn('SINGLE and APART are for', errors_at(entry, 3289, site)[0][0], site)
-        self.assertIn('SINGLE and APART are for', errors_at(entry, 2855, 'td\tSINGLE\tx')[0][0])
+        for site in ('for-each\tKEEP\tx', 'for-each\tSINGLE\tx\twidth:15px', 'for-each\tREFERENCE\tx'):
+            self.assertIn('SINGLE, APART and REFERENCE are for', errors_at(entry, 3289, site)[0][0], site)
+        self.assertIn('SINGLE, APART and REFERENCE are for', errors_at(entry, 2855, 'td\tSINGLE\tx')[0][0])
 
 
 class AlwaysDrawn(unittest.TestCase):
