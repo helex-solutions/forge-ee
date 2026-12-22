@@ -69,6 +69,18 @@ class StrictVisitsAndAnswersTest {
         }
     }
 
+    /** The oldest answers mark an abnormal lab result by a computed class alone. */
+    @Test
+    void anAbnormalResultOfAnOldAnswerIsMarkedInText() throws Exception {
+        int entries = 0;
+        for (StrictPages.Page page : pages()) {
+            if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")) continue;
+            assertTrue(compareMarks(page.entry(), page.cda(), ".abnormal_analysis_value") > 0, page.name());
+            entries++;
+        }
+        assertEquals(3, entries);
+    }
+
     /** An open case says so on the page, in brown; a finished one does not. */
     @Test
     void anOpenCaseSaysThatItIsNotFinished() throws Exception {

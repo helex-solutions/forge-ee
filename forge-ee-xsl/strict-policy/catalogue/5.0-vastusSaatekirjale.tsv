@@ -1,0 +1,77 @@
+# 5.0/vastusSaatekirjale.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
+# lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
+entry	5.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+hide	class	div_show_only_in_print
+hide	class	hidden
+hide	class	regular-checkbox
+hide	class	show_cell_only_in_print
+hide	class	show_in_print
+hide	class	show_table_row_in_print
+hide	class	show_text_in_print
+preline	class	text_content
+flag	class	abnormal_analysis_value
+site	5.0/vastusSaatekirjale.xsl	16	meta	DROP	page metadata
+site	5.0/vastusSaatekirjale.xsl	17	meta	DROP	page metadata
+site	5.0/vastusSaatekirjale.xsl	18	script	DROP	page script; strict output runs no script
+site	5.0/vastusSaatekirjale.xsl	28	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	5.0/vastusSaatekirjale.xsl	132	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	5.0/vastusSaatekirjale.xsl	237	div	DROP	side bar: section navigation menu and print menu
+site	5.0/vastusSaatekirjale.xsl	246	div	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	299	tr	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	309	tr	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	320	tr	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	335	tr	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	380	a	DROP	toggle link text for content that is kept
+site	5.0/vastusSaatekirjale.xsl	683	th	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	687	a	DROP	toggle link text for content that is kept
+site	5.0/vastusSaatekirjale.xsl	703	span	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	708	td	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	719	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.0/vastusSaatekirjale.xsl	720	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.0/vastusSaatekirjale.xsl	725	div	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	788	th	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	793	a	DROP	toggle link text for content that is kept
+site	5.0/vastusSaatekirjale.xsl	798	a	DROP	toggle link text for content that is kept
+site	5.0/vastusSaatekirjale.xsl	840	td	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	842	span	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	866	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.0/vastusSaatekirjale.xsl	867	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.0/vastusSaatekirjale.xsl	870	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.0/vastusSaatekirjale.xsl	871	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.0/vastusSaatekirjale.xsl	876	div	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	952	div	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1040	span	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1042	th	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1049	a	DROP	toggle link text for content that is kept
+site	5.0/vastusSaatekirjale.xsl	1066	span	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1073	td	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1103	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.0/vastusSaatekirjale.xsl	1104	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.0/vastusSaatekirjale.xsl	1119	div	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1190	a	DROP	toggle link text for content that is kept
+site	5.0/vastusSaatekirjale.xsl	1242	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.0/vastusSaatekirjale.xsl	1243	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.0/vastusSaatekirjale.xsl	1254	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.0/vastusSaatekirjale.xsl	1255	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.0/vastusSaatekirjale.xsl	1263	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.0/vastusSaatekirjale.xsl	1264	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.0/vastusSaatekirjale.xsl	1295	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.0/vastusSaatekirjale.xsl	1296	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.0/vastusSaatekirjale.xsl	1338	span	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1340	th	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1343	span	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1360	span	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1364	td	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1372	span	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1398	td	KEEP	lab result; the class the stylesheet computes for it alone marks an abnormal one
+site	5.0/vastusSaatekirjale.xsl	1414	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.0/vastusSaatekirjale.xsl	1415	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.0/vastusSaatekirjale.xsl	1423	span	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1445	td	KEEP	lab result; the class the stylesheet computes for it alone marks an abnormal one
+site	5.0/vastusSaatekirjale.xsl	1463	div	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1841	tr	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1853	tr	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1863	tr	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1873	tr	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1888	div	KEEP	content the screen view shows only in print or on click
+site	5.0/vastusSaatekirjale.xsl	1351	a	DROP	screen-only toggle link in the lab table heading; the specimens it opens are kept
