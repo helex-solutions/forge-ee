@@ -46,9 +46,12 @@ final class StrictInstrumenter {
     /** Whether the row of a pathology examination does not name it by an alternative code. */
     private static final String UNNAMED = "[not(urn:code/urn:translation[normalize-space(@displayName)])]";
 
-    /** The adequacy of a specimen, as {@code epikriis.xsl} 9.0 selects it. */
-    private static final String ADEQUATE = "ext:specimen/ext:subjectOf1/ext:specimenObservationEvent"
-            + "[ext:code/@code='SPECVALUE']/ext:value[starts-with(@codeSystem, '1.3.6.1.4.1.28284.6.2.1.271.')]";
+    /**
+     * The adequacy of a specimen. {@code epikriis.xsl} 9.0 also asks for the published code list. Its column is there in
+     * any case, but here a value of another list would leave the reader without the column and without a sign of it.
+     */
+    private static final String ADEQUATE =
+            "ext:specimen/ext:subjectOf1/ext:specimenObservationEvent" + "[ext:code/@code='SPECVALUE']/ext:value";
 
     private static final String PATHOLOGY = "PatoloogiaUuringud";
     private static final java.util.Set<String> CHOOSES =

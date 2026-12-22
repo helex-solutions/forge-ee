@@ -124,5 +124,5 @@ This is deliberately conservative; it may remove presentation or semantics and m
     - `NAME` sites in the catalogue name the `xsl:if` round the heading and the one round the cell, with the conditions of rule 17. The renderer puts the added heading or cell after them.
 19. **The adequacy of the specimen in referrals** (decided 2026-12-22).
     - Every published `saatekiri.xsl` has the column "Proovimaterjali adekvaatsus" switched off with a comment. The epicrises and the answers have it.
-    - When at least one specimen of the table has the value, strict shows the column after "Proovimaterjal", with the value `epikriis.xsl` 9.0 selects; a specimen without it has an empty cell. When none has it, there is no such column.
+    - When at least one specimen of the table has the value, strict shows the column after "Proovimaterjal", with its `displayName`; a specimen without it has an empty cell. `epikriis.xsl` 9.0 shows only a value of the published code list. Strict shows one of any list, since the column itself is missing when no value counts, and nothing would tell the reader. When none has it, there is no such column.
     - `ADEQUACY` sites in the catalogue name the heading and the cell of the specimen, after which the renderer puts them. The heading is the text of the switched-off one.
