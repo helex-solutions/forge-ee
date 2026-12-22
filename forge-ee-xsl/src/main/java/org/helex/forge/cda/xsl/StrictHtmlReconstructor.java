@@ -168,7 +168,8 @@ final class StrictHtmlReconstructor {
      * {@code border:0px} draws nothing; {@code word-wrap:break-word} only breaks a word too long for its box, which
      * on the published page can split a long number across two lines and in strict output never does.
      * {@code padding-top:0px} takes space away above a line. {@code color:brown} is the colour of a warning whose
-     * words say what it warns of; strict output shows the words and not the colour.
+     * words say what it warns of; strict output shows the words and not the colour. {@code font-size:12px} and
+     * {@code line-height:17px} are the text of one table, readable at that size with space between its lines.
      */
     static final Set<String> NEUTRAL_STYLES = Set.of(
             "text-align:left",
@@ -176,6 +177,8 @@ final class StrictHtmlReconstructor {
             "border:0px",
             "line-height:1.6",
             "padding:8px",
+            "font-size:12px",
+            "line-height:17px",
             "min-width:220px",
             "max-width:300px",
             "padding-top:0px",

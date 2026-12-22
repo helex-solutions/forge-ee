@@ -370,6 +370,16 @@ class StrictHtmlReconstructorTest {
     }
 
     @Test
+    void theOldAnswersTextSizePassesAndNoOtherDoes() {
+        var doc = Jsoup.parse(reconstruct("<table style='font-size: 12px;line-height: 17px;'><tr><td><b>Sugu: </b>"
+                + "<span>naine</span></td></tr></table>"));
+        assertEquals("Sugu: naine", doc.selectFirst("table td").text());
+        assertTrue(doc.select("[style]").isEmpty());
+        for (String style : new String[] {"font-size:1px", "font-size:12%", "line-height:0", "line-height:1px"})
+            assertEquals("UNSAFE_FIDELITY", failure("<p style='" + style + "'>1</p>"), style);
+    }
+
+    @Test
     void anInlineStyleOutsideTheAllowlistFails() {
         for (String style : new String[] {
             "font-size:0",
