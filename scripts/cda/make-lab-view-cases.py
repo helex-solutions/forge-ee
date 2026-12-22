@@ -159,10 +159,130 @@ SAID = [('tühi', NA), ('väärtuseta', NA), ('muu', rng(ivl('136', '145'), 'muu
 
 OWN = [('tekst', '<value xsi:type="ST">vt allpool</value>'), ('ühikuta', '<value xsi:type="INT" value="140"/>'),
        ('kood', '<value xsi:type="CD" code="Q" displayName="kvalitatiivne"/>'), ('teine ühik', pq('4.0', 'g/L'))]
-# A result, its unit and the unit of its reference (136 to 145).
-UNITS = [('4.0', 'g/L', 'mmol/L'), ('150', 'mmol/L', 'mmol/L'), ('150', 'mmol/l', 'mmol/L'), ('150', 'G/L', 'g/L'),
-         ('150', ' mmol/L ', 'mmol/L'), ('150', '', 'mmol/L'), ('150', 'mmol/L', ''), ('150', '1', 'mmol/L'),
-         ('150', 'mmol/L', '1'), ('150', '10^9/L', '10*9/L'), ('150', '\u00b5mol/L', '\u03bcmol/L')]
+
+
+def text(v, unit=''):
+    """A result written as text. The page compares it with nothing."""
+    return f'<value xsi:type="ED"' + (f' unit="{unit}"' if unit else '') + f'>{v}</value>'
+
+
+def apart(v, unit):
+    """As the published samples write one: the unit in a second value that holds nothing else."""
+    return text(v) + f'<value xsi:type="PQ" unit="{unit}"/>'
+
+
+def marked(v, unit, reference):
+    """Drawn with a mark beside this reference: the page marks a number beside a text that says something else."""
+    return ana(pq(v, unit), rng(f'<value xsi:type="ED">{reference}</value>'))
+
+
+def unmarked(v, unit, reference):
+    """Drawn without a mark beside this reference."""
+    return ana(pq(v, unit), rng(text=reference))
+
+
+def uncompared(v, unit, reference):
+    """Drawn with the words for a result in another unit than its reference."""
+    return ana(text(v + ' [võrdlemata: erinev ühik]', unit), rng(text=reference))
+
+
+def bounds(low, high):
+    """A reference from 136 to 145 with a unit on each bound."""
+    return (f'<value xsi:type="IVL_PQ"><low value="136" unit="{low}"/><high value="145" unit="{high}"/></value>'
+            .replace(' unit=""', ''))
+
+
+def ratio(numerator, denominator, one='', other=''):
+    return (f'<value xsi:type="RTO"><numerator value="{numerator}" unit="{one}"/><denominator value="{denominator}"'
+            f' unit="{other}"/></value>').replace(' unit=""', '')
+
+
+# Pairs of a result and a range in one unit, as the page takes them all to be: compared, the unit of the range shown
+# only where it is written otherwise. A line for each kind of spelling that does not count, and for no unit.
+ONE_UNIT = [('mmol/L', 'mmol/L', ''), ('', 'mmol/L', ''), ('1', 'mmol/L', ''), (' ', 'mmol/L', ''), ('mmol/L', '', ''),
+            ('mmol/L', '1', ''), (' mmol/L ', 'mmol/L', '')] + [(u, r, r) for u, r in (
+                ('mmol / L', 'mmol/L'), ('mmol/l', 'mmol/L'), ('G/L', 'g/L'), ('10^9/L', '10*9/L'),
+                ('10E9/L', '10*9/L'), ('10⁹/L', '10*9/L'), ('x10^9/L', '10*9/L'), ('×10⁹/L', '10*9/L'),
+                ('*10^12/L', '10*12/L'), ('\u00b5mol/L', '\u03bcmol/L'), ('umol/L', '\u00b5mol/L'), ('mcg/L', '\u00b5g/L'),
+                ('mg\u2044L', 'mg/L'), ('mg\u2215L', 'mg/L'), ('/min', '1/min'), ('1/L', '/L'), ('mmHg', 'mm[Hg]'),
+                ('Cel', '\u00b0C'), ('IU/L', '[iU]/L'), ('m[iU]/L', 'mIU/L'))]
+# Pairs in two units: not compared.
+TWO_UNITS = [('g/L', 'mmol/L'), ('G/L', '10*9/L'), ('U/L', 'IU/L'), ('mg/L', 'g/L'), ('%', 'L/L'), ('m2', 'm\u00b2'),
+             ('RÜ/L', 'IU/L'), ('10*9/L', '10*6/L'), ('mg/dL', 'mg/L')]
+# Each with what the page draws for the document that reads as it should.
+UNITS = [(f'{u} ja {r}', ana(pq('150', u), rng(ivl('136', '145', unit=r))),
+          marked('150', u, '136 - 145' + (f' {shown}' if shown else ''))) for u, r, shown in ONE_UNIT]
+UNITS += [(f'{v} {u} ja {r}', ana(pq(v, u), rng(ivl('136', '145', unit=r))), uncompared(v, u, f'136 - 145 {r}'))
+          for u, r in TWO_UNITS for v in ('4.0', '140')]
+UNITS += [
+    ('piirides', ana(pq('4.0', 'g/L'), rng(bounds('mmol/L', 'mmol/L'))), uncompared('4.0', 'g/L', '136 - 145 mmol/L')),
+    ('piirides aste', ana(pq('150', '10^9/L'), rng(bounds('10*9/L', '10*9/L'))), marked('150', '10^9/L', '136 - 145 10*9/L')),
+    ('ühe piiri ühik', ana(pq('150'), rng(bounds('mmol/L', ''))), marked('150', 'mmol/L', '136 - 145')),
+    ('ühe piiri muu ühik', ana(pq('150', 'g/L'), rng(bounds('', 'mmol/L'))), uncompared('150', 'g/L', '136 - 145 mmol/L')),
+    ('piirid eri kirjas', ana(pq('150'), rng(bounds('mmol/L', 'mmol/l'))), marked('150', 'mmol/L', '136 mmol/L - 145 mmol/l')),
+    ('piirid eri kirjas ühikuta', ana(pq('150', ''), rng(bounds('mmol/L', 'mmol/l'))), marked('150', '', '136 mmol/L - 145 mmol/l')),
+    ('normis', ana(pq('140', 'mmol/l'), NA), unmarked('140', 'mmol/l', '136 - 145 mmol/L')),
+    ('üks piir', ana(pq('4.0', 'g/L'), rng(ivl(low='10', li='true'))), uncompared('4.0', 'g/L', '&gt;=10 mmol/L')),
+    ('vahemik', ana('<value xsi:type="IVL_PQ"><low value="10" unit="l/min"/><high value="12" unit="l/min"/></value>',
+                    rng(ivl('2', '4', unit='mL/min'))), uncompared('&lt;12 &gt;10', 'l/min', '2 - 4 mL/min')),
+    ('vahemik viiteta', ana('<value xsi:type="IVL_PQ"><low value="10" unit="l/min"/><high value="12" unit="mL/min"/></value>'),
+     ana(text('&lt;12 &gt;10', 'l/min - mL/min'))),
+    ('suhe', ana(ratio(5, 1, 'mg', 'mL')), ana(text('5:1', 'mg / mL'))),
+    ('suhe ühe ühikuga', ana(ratio(5, 1, '', 'mL')), ana(text('5:1', '1 / mL'))),
+    ('suhe ühikuta', ana(ratio(5, 1)), ana(text('5:1'))),
+    ('suhe ja viide', ana(ratio(1, 80, 'mg', 'mL'), rng(ratio(1, 40, 'g', 'mL'))), uncompared('1:80', 'mg / mL', '1:40 g / mL')),
+    ('suhe ja viide, nimetaja', ana(ratio(1, 80, 'mg', 'L'), rng(ratio(1, 40, 'mg', 'mL'))), uncompared('1:80', 'mg / L', '1:40 mg / mL')),
+    ('suhe ja viide, üks ühik', ana(ratio(1, 80, 'mg', 'ml'), rng(ratio(1, 40, 'mg', 'mL'))), marked('1:80', 'mg / ml', '1:40 mg / mL')),
+    # What says nothing, or is no quantity, is not compared by its unit, and there is nothing to add to it.
+    ('tulemuseta', ana('<value xsi:type="PQ" unit="g/L"/>', NA), ana('<value xsi:type="PQ" unit="g/L"/>', rng('<value xsi:type="ED">136 - 145 mmol/L</value>'))),
+    ('kood', ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', NA),
+     ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', rng('<value xsi:type="ED">136 - 145</value>'))),
+]
+FIO2 = rng(ivl('3.5', '7.5', unit='%'))
+TEXTS = [
+    ('üle', ana(apart('21.0', '%'), FIO2), marked('21.0', '%', '3.5 - 7.5')),
+    ('normis', ana(apart('5.0', '%'), FIO2), unmarked('5.0', '%', '3.5 - 7.5')),
+    ('tühikutega', ana(apart(' 21.0 ', '%'), FIO2), marked('21.0', '%', '3.5 - 7.5')),
+    ('teine ühik', ana(apart('21.0', 'g/L'), FIO2), uncompared('21.0', 'g/L', '3.5 - 7.5 %')),
+    ('sõna', ana(apart('negatiivne', '%'), FIO2), ana(text('negatiivne', '%'), rng(text='3.5 - 7.5'))),
+    ('sõna teises ühikus', ana(apart('negatiivne', 'g/L'), FIO2), ana(text('negatiivne', 'g/L'), rng(text='3.5 - 7.5 %'))),
+    ('ühikuta', ana(text('21.0'), FIO2), marked('21.0', '', '3.5 - 7.5')),
+    ('märgiga', ana(text('-1'), FIO2), marked('-1', '', '3.5 - 7.5')),
+    ('ühik samas', ana(text('21.0', '%'), FIO2), marked('21.0', '%', '3.5 - 7.5')),
+    ('ST', ana(text('5').replace('ED', 'ST'), rng(ivl(high='10'))), unmarked('5', '', '&lt;10')),
+    ('ülemine piir', ana(text('12'), rng(ivl(high='10'))), marked('12', '', '&lt;10')),
+    ('piiril', ana(text('7.50'), rng(ivl('3.5', '7.5', hi='true'))), unmarked('7.50', '', '3.5 - 7.5')),
+    # Open: a comma or a sign. As on the page, without a mark.
+    ('koma', ana(text('21,0'), FIO2), ana(text('21,0'), rng(text='3.5 - 7.5'))),
+    ('märk', ana(text('&gt;100'), FIO2), ana(text('&gt;100'), rng(text='3.5 - 7.5'))),
+    ('tekst viitena', ana(text('21.0'), rng(text='vt markust')), ana(text('21.0'), rng(text='vt markust'))),
+]
+def own_alone(own):
+    """One of OWN beside its range, which one of them is not compared with."""
+    return uncompared('4.0', 'g/L', '136 - 145 mmol/L') if own == pq('4.0', 'g/L') else ana(own, NA)
+
+
+# An analysis of 1 April with a later time below it, beside samples of 3 April: the page writes one date over both.
+APRIL = [('A', dict(time='201404011000', sample=None), '201404030900'), ('B', dict(time='201404031000', sample='201404030800'), '201404030900'),
+         ('C', dict(time='201404021000', sample=None), '201404030900')]
+
+
+def dated(order, day=None):
+    out = []
+    for n, name in enumerate(order):
+        _, when, below = next(x for x in APRIL if x[0] == name)
+        when = dict(when, sample=when['sample'] or when['time']) if day else when
+        out.append(proc(name, param('osa', ana(pq('5')), f'<effectiveTime value="{below}"/>'), extra=report(order), **when))
+    return out
+
+
+def stopped(body):
+    return culture(antibiotic('katkestatud', body).replace('completed', 'aborted'))
+
+
+def twice(first, second):
+    return proc('kaks proovi', ana(pq('5')), sample=None, extra=spec(first) + spec(second))
+
 
 VALUES = [
     proc('within', ana(pq('5.5'), rng(ivl('3.5', '7.5')))),
@@ -268,11 +388,6 @@ JQUERY = [
 
 cases = {
     'values': doc(VALUES, 'values, references and abnormal flags'),
-    # The page compares the bare numbers, whatever the units are, and so does the port until a rule is decided.
-    'units': doc(sum((flat(f'{v} {u} vs {ru}', ana(pq(v, u), rng(ivl('136', '145', unit=ru)))) for v, u, ru in UNITS), [])
-                 + flat('ühe piiri ühik', ana(pq('150'), rng(HALF)))
-                 + flat('piirid eri ühikutes', ana(pq('150'), rng(HALF.replace('<high ', '<high unit="g/L" ')))),
-                 'units of a result and its reference'),
     'levels': doc(LEVELS, 'levels 1-3, bold coded results, first-path rule'),
     'groups': doc(GROUPS, 'grouping by sample day and report, ordering, ties'),
     'text': doc(TEXT, 'escaping, non-breaking spaces, narrative markup'),
@@ -514,9 +629,25 @@ DEFECTS = {
         [proc('oma', ana('<value xsi:type="INT" value="147"/>')),
          proc('oma: Kaalium', ana(pq('6.0'), K, 'teise märkus', 'teise tõlgendus')),
          proc('oma', ana(pq('4.0'), K) + param('all', ana(pq('3')))),
-         proc('sama', ana(pq('140'), NA, 'oma märkus')), proc('sama', ana(pq('149'), NA)), proc('sama', ana(pq('4.0', 'g/L'), NA)),
+         proc('sama', ana(pq('140'), NA, 'oma märkus')), proc('sama', ana(pq('149'), NA)), proc('sama', uncompared('4.0', 'g/L', '136 - 145 mmol/L')),
          proc('teadmata', ana(pq('148'), NA, 'ühine'))]),
     # Results in different units, or in none: a row each. In one unit they share a row, as published.
+    # Numbers of two units are not compared, and both units stand on the page (row 15).
+    'defect-units': (sum((flat(name, one) for name, one, _ in UNITS), []) + nested('ümber', ana(pq('4.0', 'g/L')), NA)
+                     # A result that is not shown is neither compared nor called so.
+                     + [stopped(ana(pq('4.0', 'g/L'), NA))],
+                     sum((flat(name, one) for name, _, one in UNITS), []) + flat('ümber', uncompared('4.0', 'g/L', '136 - 145 mmol/L'))
+                     + [stopped(ana(text('4.0', 'g/L'), rng(text='136 - 145 mmol/L')))]),
+    'defect-units-two-bounds': ([proc('kaks', ana(pq('150'), rng(bounds('mmol/L', 'g/L'))))],
+                                [proc('kaks', ana(pq('150'), rng(bounds('mmol/L', 'mmol/L'))))]),
+    # A number written as text is compared like any other (row 17).
+    'defect-text-results': (sum((flat(name, one) for name, one, _ in TEXTS), []) + nested('ümber', ana(apart('21.0', '%')), FIO2)
+                            + nested('tekst ees', ana(apart('21.0', '%'), TEXT_REFERENCE[0][1]), FIO2),
+                            sum((flat(name, one) for name, _, one in TEXTS), []) + flat('ümber', marked('21.0', '%', '3.5 - 7.5'))
+                            + flat('tekst ees', ana(pq('21.0', '%'), rng(ivl('3.5', '7.5', unit='%'), 'vt markust')))),
+    # Each analysis under its own date (row 16), whichever comes first.
+    'defect-dates': (dated('AB') + dated('BA') + dated('AC') + dated('CA'), dated('AB', 1) + dated('BA', 1) + dated('AC', 1) + dated('CA', 1)),
+    'defect-two-sample-days': ([twice('201404010800', '201404030800')], [twice('201404030800', '201404031200')]),
     'defect-nested-units': (
         [proc('ühikud', ana(inner=deeper(pq('5')) + deeper(pq('90', 'mg/dL')) + deeper('<value xsi:type="INT" value="7"/>'))),
          proc('üks ühikuta', ana(inner=deeper(pq('5')) + deeper('<value xsi:type="INT" value="8"/>'))),
@@ -539,8 +670,8 @@ DEFECTS = {
     'defect-nested-own-text': (
         [proc(name, ana(own, NA, inner=deeper(pq('150')))) for name, own in OWN]
         + [proc('paneel', param(name, own + NA + deeper(pq('150')))) for name, own in OWN],
-        sum(([proc(name, ana(own, NA)), proc(name, ana(pq('150'), NA))] for name, own in OWN), [])
-        + [proc('paneel', param(name, ana(own, NA)) + param(name, ana(pq('150'), NA))) for name, own in OWN]),
+        sum(([proc(name, own_alone(own)), proc(name, ana(pq('150'), NA))] for name, own in OWN), [])
+        + [proc('paneel', param(name, own_alone(own)) + param(name, ana(pq('150'), NA))) for name, own in OWN]),
     # A remark on one of two results is a difference; the same one on both is not, and stands once.
     'defect-nested-one-remark': (
         [proc('ühel', ana(inner=deeper(pq('147'), text='hemolüüs') + deeper(pq('140')))),
@@ -699,7 +830,8 @@ def prefixed(text, hl7=None, ext=None, xsi=None):
 # A document whose namespaces are bound to other prefixes. The page's script removes `ns:` from its copy as text and
 # matches every other name as written, so the ns: document draws like the plain one; under any other HL7 or extension
 # prefix the page misses what it looks for (owner decision 15, correction row 12): the port reads by namespace.
-EPIKRIIS = (SAMPLES / 'CDA_Epikriis.xml').read_text(encoding='utf-8')
+# Its unit is written as in its reference: what the port adds to the other spelling has cases of its own (row 15).
+EPIKRIIS = (SAMPLES / 'CDA_Epikriis.xml').read_text(encoding='utf-8').replace('10^9/L', '10*9/L')
 cases['prefix-ns-text'] = prefixed(cases['text'], hl7='ns')
 cases['defect-prefix-ns-values'] = prefixed(cases['values'], hl7='ns')
 cases['twin-prefix-ns-values'] = cases['values']
