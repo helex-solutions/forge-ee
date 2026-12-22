@@ -1,6 +1,6 @@
 # 9.0/saatekiri.xsl strict classification, approved by the owner 2026-12-16: every DROP removes content the published
 # screen view shows or hides, every KEEP shows content the screen view hides until clicked or printed.
-entry	9.0/saatekiri.xsl	pilot	second pilot entry: real referral samples without lab sections; classification approved by the owner 2026-12-16
+entry	9.0/saatekiri.xsl	pilot	second pilot entry: real referral samples without lab sections; classification approved by the owner 2026-12-16; since then, for the owner's approval: for a referral to an analysis, an examination or a procedure the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14); the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -119,7 +119,10 @@ site	9.0/saatekiri.xsl	4319	label	DROP	opener checkbox or its styled label; scre
 site	9.0/saatekiri.xsl	4324	div	KEEP	content the screen view shows only in print or on click
 site	9.0/common/templates/analysis-template.xsl	17	div	DROP	raw source copy inside a comment for the lab-results script; never displayed
 site	9.0/common/templates/analysis-template.xsl	33	div	UNSUPPORTED	lab table the published page fills with its script; strict/labs.xsl overrides this template, so the site is reached only without that module
-site	9.0/common/templates/analysis-template.xsl	187	div	UNSUPPORTED	older lab table: column visibility depends on nth-child screen rules and a script toggle; not classified
+site	9.0/common/templates/analysis-template.xsl	190	a	DROP	toggle link text for content that is kept
+site	9.0/common/templates/analysis-template.xsl	197	table	KEEP	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+site	9.0/common/templates/analysis-template.xsl	329	td	KEEP	a result of the lab table; the note before the table is about it
+note	9.0/common/templates/analysis-template.xsl	197	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	329
 site	9.0/common/templates/analysis-template.xsl	246	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/common/templates/analysis-template.xsl	247	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/common/templates/analysis-template.xsl	258	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
@@ -160,3 +163,37 @@ site	9.0/common/templates/obj_leid-template.xsl	981	label	DROP	opener checkbox o
 site	9.0/common/templates/obj_leid-template.xsl	1003	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	9.0/common/templates/obj_leid-template.xsl	1021	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/common/templates/obj_leid-template.xsl	1022	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/analysis-template.xsl	351	table	KEEP	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so
+note	9.0/common/templates/analysis-template.xsl	351	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+site	9.0/saatekiri.xsl	3204	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/saatekiri.xsl	3289	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/saatekiri.xsl	3338	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/saatekiri.xsl	3358	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/saatekiri.xsl	3194	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	9.0/saatekiri.xsl	3237	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	9.0/saatekiri.xsl	3293	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/saatekiri.xsl	3298	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/saatekiri.xsl	3305	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/saatekiri.xsl	3202	th	ADEQUACY	pathology: after it the adequacy of the specimen, a column the published referrals have switched off; shown when a specimen has it (HTML policy rule 19)
+site	9.0/saatekiri.xsl	3276	td	ADEQUACY	pathology: after it the adequacy of the specimen, a column the published referrals have switched off; shown when a specimen has it (HTML policy rule 19)
+follows	9.0/saatekiri.xsl	3305	3293	3298
+site	9.0/saatekiri.xsl	1152	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	1174	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	1274	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	1296	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	1393	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	1415	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	1512	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	1534	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	1592	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	4105	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	4108	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	4181	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	4203	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/saatekiri.xsl	4288	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	9.0/saatekiri.xsl	1134	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/saatekiri.xsl	1256	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/saatekiri.xsl	1375	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/saatekiri.xsl	1494	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/saatekiri.xsl	4163	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/saatekiri.xsl	4290	value-of	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)

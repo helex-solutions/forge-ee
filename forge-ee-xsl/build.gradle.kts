@@ -51,6 +51,22 @@ tasks.register<JavaExec>("labViewPages") {
     )
 }
 
+// The published pages behind the page-text baseline (see scripts/cda/page-text-baseline.py): every document the
+// strict-pages lists name, rendered with its scripts kept.
+tasks.register<JavaExec>("strictPages") {
+    description = "Writes the published pages that scripts/cda/page-text-baseline.py opens in Chrome."
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("org.helex.forge.cda.xsl.StrictPages")
+    args(
+        project(":forge-ee").file("src/test/resources/org/helex/forge/cda/samples").absolutePath,
+        file("src/test/resources/org/helex/forge/cda/xsl/strict-pages").absolutePath,
+        layout.buildDirectory
+            .dir("strict-pages")
+            .get()
+            .asFile.absolutePath,
+    )
+}
+
 // The strict renderer's rendererVersion: this module's version and the SHA-256 of the pinned policy documents it
 // implements (HTML-POLICY.md, a NUL byte, PROVENANCE-AND-FIDELITY.md), fixed at build time so a result names the
 // exact rules that produced it.

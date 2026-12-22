@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class StrictCatalogueTest {
@@ -74,12 +75,17 @@ class StrictCatalogueTest {
             {entry, self, record.replace("\tmenu", "\t")},
             {entry, self, "hide\tv/one.xsl\tstyle\tx"},
             {entry, self, "preline\tv/one.xsl\tid\tx"},
-            {entry, self, "flag\tv/one.xsl\tid\tx"},
-            {entry, self, "flag\tv/other.xsl\tclass\tx"},
+            {entry, self, "flag\tv/one.xsl\tid\tx\ttext"},
+            {entry, self, "flag\tv/other.xsl\tclass\tx\ttext"},
+            {entry, self, "flag\tv/one.xsl\tclass\tx"},
+            {entry, self, "flag\tv/one.xsl\tclass\tx\tother"},
             // A select line names an id or an id prefix of a known entry, as a plain token.
             {entry, self, "select\tv/one.xsl\tclass\tx"},
             {entry, self, "select\tv/other.xsl\tid\tx"},
             {entry, self, "select\tv/one.xsl\tid\ta b"},
+            {entry, self, "select\tv/one.xsl\tid\tosa-t\u00f6\u00f6."},
+            {entry, self, "hide\tv/one.xsl\tid\tosa t\u00f6\u00f6"},
+            {entry, self, "hide\tv/one.xsl\tclass\tt\u00f6\u00f6"},
             {entry, self, "select\tv/one.xsl\tid-prefix\t"},
             {entry, self, "select\tv/one.xsl\tid"},
             // A module must be a forge stylesheet under strict/, pinned for its entry, named once.
@@ -126,5 +132,148 @@ class StrictCatalogueTest {
                 new String[] {"REFCAUSE", "analysis-table2", "xanalysis-table", "div-uuring", "div-ravim-1", ""}) {
             assertFalse(entry.selectsId(id), id);
         }
+    }
+
+    @Test
+    void aCellFollowsOnlyKeptCellsOfItsStylesheet() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String cell = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\ttd\tKEEP\tx";
+        String hidden = "record\tR000000000002\tv/one.xsl\t" + A + "\t/x[2]\ttd\tKEEP\tx";
+        String follows = "follows\tR000000000001\tR000000000002";
+        var kept = parse(entry, self, cell, hidden, follows).entry("v/one.xsl").records();
+        assertEquals(Set.of("R000000000002"), kept.get("R000000000001").follows());
+        assertEquals(Set.of(), kept.get("R000000000002").follows());
+        for (String[] bad : new String[][] {
+            {cell, hidden, "follows\tR000000000001"},
+            {cell, hidden, "follows\tR000000000001\tR000000000001"},
+            {cell, hidden, follows + "\tR000000000002"},
+            {cell, hidden, follows, follows},
+            {cell, follows, hidden},
+            {cell.replace("td\tKEEP", "td\tDROP"), hidden, follows},
+            {cell, hidden.replace("td\tKEEP", "td\tDROP"), follows},
+            {cell, hidden.replace("td\tKEEP", "th\tKEEP"), follows},
+            {cell, hidden.replace("v/one.xsl", "v/two.xsl"), follows}
+        }) {
+            var lines = new java.util.ArrayList<>(java.util.List.of(entry, self));
+            lines.addAll(java.util.List.of(bad));
+            assertThrows(
+                    IllegalStateException.class, () -> parse(lines.toArray(String[]::new)), String.join(" | ", bad));
+        }
+    }
+
+    @Test
+    void onlyAConditionCanAlwaysHold() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String record = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\t";
+        for (String good : new String[] {"if\tALWAYS\tx", "if\tNAME\tx", "th\tADEQUACY\tx", "td\tADEQUACY\tx"})
+            parse(entry, self, record + good);
+        for (String bad : new String[] {
+            "td\tALWAYS\tx",
+            "td\tNAME\tx",
+            "if\tADEQUACY\tx",
+            "tr\tADEQUACY\tx",
+            "if\tKEEP\tx",
+            "if\tDROP\tx",
+            "if\tALWAYS\tx\twidth:15px"
+        }) assertThrows(IllegalStateException.class, () -> parse(entry, self, record + bad), bad);
+    }
+
+    @Test
+    void onlyALoopIsGuarded() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String record = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\t";
+        for (String good : new String[] {
+            "for-each\tSINGLE\tx",
+            "for-each\tAPART\tx",
+            "value-of\tSINGLE\tx",
+            "param\tREFERENCE\tx",
+            "variable\tCOMPARED\tx",
+            "for-each\tSPACE\tx",
+            "value-of\tSPACE\tx",
+            "variable\tDATED\tx"
+        }) parse(entry, self, record + good);
+        for (String bad : new String[] {
+            "td\tSINGLE\tx",
+            "param\tAPART\tx",
+            "variable\tSINGLE\tx",
+            "variable\tKEEP\tx",
+            "for-each\tCOMPARED\tx",
+            "variable\tSPACE\tx",
+            "td\tSPACE\tx",
+            "for-each\tDATED\tx",
+            "if\tAPART\tx",
+            "for-each\tKEEP\tx",
+            "for-each\tDROP\tx"
+        }) assertThrows(IllegalStateException.class, () -> parse(entry, self, record + bad), bad);
+    }
+
+    @Test
+    void onlyAKeptRowIsARowOfItsOwn() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String row = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\ttr\tKEEP\tx";
+        String own = "own-row\tR000000000001";
+        assertTrue(parse(entry, self, row, own)
+                .entry("v/one.xsl")
+                .records()
+                .get("R000000000001")
+                .ownRow());
+        for (String[] bad : new String[][] {
+            {row, own, own},
+            {own, row},
+            {row, own + "\tmore"},
+            {row.replace("tr\tKEEP", "td\tKEEP"), own},
+            {row.replace("tr\tKEEP", "tr\tDROP"), own}
+        }) {
+            var lines = new java.util.ArrayList<>(java.util.List.of(entry, self));
+            lines.addAll(java.util.List.of(bad));
+            assertThrows(
+                    IllegalStateException.class, () -> parse(lines.toArray(String[]::new)), String.join(" | ", bad));
+        }
+    }
+
+    @Test
+    void aHeadingIsADecidedTextBeforeAKeptTable() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String record = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\t";
+        String table = record + "table\tKEEP\tsecond table";
+        String heading = "heading\tR000000000001\tTäiendvaade";
+        var kept = parse(entry, self, table, heading).entry("v/one.xsl").records();
+        assertEquals("Täiendvaade", kept.get("R000000000001").before());
+        for (String[] bad : new String[][] {
+            {table, "heading\tR000000000001\tPõhivaade"},
+            {table, "heading\tR000000000002\tTäiendvaade"},
+            {table, heading, heading},
+            {heading, table},
+            {record + "table\tDROP\tx", heading},
+            {record + "p\tKEEP\tx", heading},
+            {table, heading + "\tmore"}
+        }) {
+            var lines = new java.util.ArrayList<>(java.util.List.of(entry, self));
+            lines.addAll(java.util.List.of(bad));
+            assertThrows(
+                    IllegalStateException.class, () -> parse(lines.toArray(String[]::new)), String.join(" | ", bad));
+        }
+    }
+
+    @Test
+    void anIdMayHoldLettersOutsideAscii() {
+        // 8.0 to 9.0 tsk.xsl name a block part-Töövõimetuslehed; a document id equal to it must still be caught.
+        StrictCatalogue.Entry entry = parse(
+                        "entry\tv/one.xsl\tpilot\tn",
+                        "resource\tv/one.xsl\tv/one.xsl\t" + A,
+                        "hide\tv/one.xsl\tid\tperioodi-päis",
+                        "select\tv/one.xsl\tid\tpart-Töövõimetuslehed",
+                        "select\tv/one.xsl\tid-prefix\tüksus-")
+                .entry("v/one.xsl");
+        for (String id : new String[] {"part-Töövõimetuslehed", "PART-Töövõimetuslehed", "perioodi-päis", "üksus-3"})
+            assertTrue(entry.selectsId(id), id);
+        // Ids fold ASCII letters only, in HTML as here.
+        for (String id : new String[] {"part-TÖÖVÕIMETUSLEHED", "part-Toovoimetuslehed"})
+            assertFalse(entry.selectsId(id), id);
     }
 }

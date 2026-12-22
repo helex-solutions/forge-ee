@@ -1,0 +1,126 @@
+# 9.0/paevaravi.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it, after 8.1/epikriis.xsl,
+# from which the page differs in a few lines.
+entry	9.0/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); where one immunisation entry holds several vaccines the page shows the name, batch and dose of the first alone and says nothing of the others, and so does strict until it marks such a place (HTML policy rule 22, known limits)
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	class	openable
+hide	class	show-cell-only-in-print
+hide	id	analysis_table_print
+hide	id	print-select
+hide	id	print-version-part
+preline	class	text-content
+preline	class	description-text
+preline	class	analyse-result-3
+preline	class	analyse-remark
+module	strict/labs.xsl	forge-owned lab view: replaces the template Analüüsid, which the published page fills with its lab script, with the same table drawn on the server (strict-labs/baseline holds the reference)
+site	9.0/paevaravi.xsl	39	meta	DROP	page metadata
+site	9.0/paevaravi.xsl	40	meta	DROP	page metadata
+site	9.0/paevaravi.xsl	42	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
+site	9.0/paevaravi.xsl	46	style	DROP	print stylesheet; print layout is not rendered
+site	9.0/paevaravi.xsl	51	script	DROP	page script; strict output runs no script
+site	9.0/paevaravi.xsl	163	div	DROP	side bar: section navigation menu and print menu
+site	9.0/paevaravi.xsl	261	div	DROP	print options panel: print checkboxes and print button
+site	9.0/paevaravi.xsl	357	div	KEEP	case, document number and version shown only in print; not repeated on screen
+site	9.0/paevaravi.xsl	363	div	DROP	header of a partial print; repeats the identifiers of print-version-all
+site	9.0/paevaravi.xsl	394	a	DROP	toggle link text for content that is kept
+site	9.0/paevaravi.xsl	410	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	450	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	465	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	498	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/paevaravi.xsl	503	a	DROP	show-all toggle link; the content it reveals is kept
+site	9.0/paevaravi.xsl	572	div	KEEP	stays by department, shown on screen by a toggle link
+site	9.0/paevaravi.xsl	592	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/paevaravi.xsl	990	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/paevaravi.xsl	994	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/paevaravi.xsl	1209	th	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	1213	a	DROP	toggle link text for content that is kept
+site	9.0/paevaravi.xsl	1226	span	KEEP	code prefix shown only in print
+site	9.0/paevaravi.xsl	1234	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	1248	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1249	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1254	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/paevaravi.xsl	1322	a	DROP	toggle link text for content that is kept
+site	9.0/paevaravi.xsl	1354	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1355	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1360	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/paevaravi.xsl	1540	a	DROP	toggle link text for content that is kept
+site	9.0/paevaravi.xsl	1667	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1668	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1694	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/paevaravi.xsl	1713	a	DROP	toggle link text for content that is kept
+site	9.0/paevaravi.xsl	1726	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1727	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1736	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/paevaravi.xsl	1757	a	DROP	toggle link text for content that is kept
+site	9.0/paevaravi.xsl	1768	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1769	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1785	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1786	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	1805	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/paevaravi.xsl	1820	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/paevaravi.xsl	1892	th	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	1906	a	DROP	toggle link text for content that is kept
+site	9.0/paevaravi.xsl	1909	a	DROP	toggle link text for content that is kept
+site	9.0/paevaravi.xsl	1957	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	1959	span	KEEP	code prefix shown only in print
+site	9.0/paevaravi.xsl	2001	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	2002	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	2005	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	2006	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	2011	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/paevaravi.xsl	2081	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/paevaravi.xsl	2176	span	KEEP	code prefix shown only in print
+site	9.0/paevaravi.xsl	2179	th	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2187	a	DROP	toggle link text for content that is kept
+site	9.0/paevaravi.xsl	2218	span	KEEP	code prefix shown only in print
+site	9.0/paevaravi.xsl	2229	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2236	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2245	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2281	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	2282	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	2293	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2303	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2326	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2357	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/paevaravi.xsl	2491	tr	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2590	a	DROP	toggle link text for content that is kept
+site	9.0/paevaravi.xsl	2638	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	2639	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/paevaravi.xsl	2644	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/paevaravi.xsl	2860	h2	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/paevaravi.xsl	2861	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/paevaravi.xsl	2871	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/paevaravi.xsl	2961	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2973	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2983	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	2996	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	3134	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	3177	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/paevaravi.xsl	3283	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/common/templates/analysis-template.xsl	33	div	UNSUPPORTED	lab table the published page fills with its script; strict/labs.xsl overrides this template, so the site is reached only without that module
+site	9.0/common/templates/analysis-template.xsl	190	a	DROP	toggle link text for content that is kept
+site	9.0/common/templates/analysis-template.xsl	197	table	KEEP	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+site	9.0/common/templates/analysis-template.xsl	17	div	DROP	raw source copy inside a comment for the lab-results script; never displayed
+site	9.0/common/templates/analysis-template.xsl	246	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/analysis-template.xsl	247	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/analysis-template.xsl	258	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/analysis-template.xsl	259	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/analysis-template.xsl	267	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/analysis-template.xsl	268	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/analysis-template.xsl	300	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/analysis-template.xsl	301	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/paevaravi.xsl	2183	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/paevaravi.xsl	2264	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/paevaravi.xsl	2312	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/paevaravi.xsl	2331	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/paevaravi.xsl	2173	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	9.0/paevaravi.xsl	2215	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	9.0/paevaravi.xsl	2268	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/paevaravi.xsl	2273	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/paevaravi.xsl	2280	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/common/templates/analysis-template.xsl	329	td	KEEP	a result of the lab table; the note before the table is about it
+note	9.0/common/templates/analysis-template.xsl	197	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	329
+follows	9.0/paevaravi.xsl	2280	2268	2273
+site	9.0/common/templates/analysis-template.xsl	205	variable	DATED	its table has a column for each time of a result; a result without one would be missing without a word, and is refused (HTML policy rule 26)

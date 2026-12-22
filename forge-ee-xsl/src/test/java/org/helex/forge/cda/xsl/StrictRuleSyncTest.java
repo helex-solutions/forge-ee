@@ -41,7 +41,11 @@ class StrictRuleSyncTest {
         assertEquals(StrictHtmlReconstructor.VOID_DROPPED, new HashSet<>(literal(source, "VOID_DROPPED")));
         assertEquals(StrictHtmlReconstructor.ALLOWED, new HashSet<>(literal(source, "ALLOWED")));
         assertEquals(StrictHtmlReconstructor.BLOCKS, new HashSet<>(literal(source, "BLOCKS")));
+        assertEquals(StrictCatalogue.HEADINGS, new HashSet<>(literal(source, "HEADINGS")));
+        assertEquals(StrictCatalogue.NOTES, new HashSet<>(literal(source, "NOTES")));
         assertEquals(StrictHtmlReconstructor.UNWRAPPED, new HashSet<>(literal(source, "UNWRAPPED")));
+        assertTrue(
+                source.contains("\nREFERRAL_TYPE = \"" + StrictInstrumenter.REFERRAL_TYPE + "\"\n"), "REFERRAL_TYPE");
         assertTrue(
                 source.contains("\nRISKY = UNSAFE | CONTAINER_TAGS | VOID_DROPPED | REVIEWED_TOO\n"),
                 "RISKY must include every reconstructor set");
@@ -61,6 +65,21 @@ class StrictRuleSyncTest {
         assertEquals(StrictHtmlReconstructor.STYLE_FORBIDDEN, forbidden);
         assertEquals(StrictHtmlReconstructor.HIDING_STYLES, literal(source, "HIDING_STYLES"));
         assertEquals(StrictHtmlReconstructor.UNREADABLE_STYLES, literal(source, "UNREADABLE_STYLES"));
+        // What a reviewer may accept at one place: a table of raw strings, each pattern on a line of its own.
+        Matcher table = Pattern.compile("(?ms)^PLACE_STYLES = \\{\n(.*?)^}").matcher(source);
+        assertTrue(table.find(), "PLACE_STYLES not found in the builder");
+        java.util.Map<String, String> places = new java.util.HashMap<>();
+        Matcher row = Pattern.compile("(?m)^    '([a-z-]+)': r'(.*)',$").matcher(table.group(1));
+        while (row.find()) places.put(row.group(1), row.group(2));
+        assertEquals(StrictPlaceStyle.PROPERTIES, places);
+        assertEquals(StrictPlaceStyle.EXPLAINED, new HashSet<>(literal(source, "PLACE_EXPLAINED")));
+        assertEquals(StrictPlaceStyle.COMPUTED, new HashSet<>(literal(source, "PLACE_COMPUTED")));
+        assertTrue(source.contains("\nPLACE_IGNORED = r\"" + StrictPlaceStyle.IGNORED + "\"\n"), "PLACE_IGNORED");
+        // Python's \\w is Java's letters, numbers and the underscore.
+        assertTrue(
+                source.contains("\nPLACE_EXPRESSION = r'" + StrictPlaceStyle.EXPRESSION.replace("\\p{L}\\p{N}_", "\\w")
+                        + "'\n"),
+                "PLACE_EXPRESSION");
         // The removed characters: the builder writes them out, Java names them; both must be exactly this set.
         assertTrue(
                 source.contains("\nSTYLE_SPACE = re.compile('[ \\t\\n\\x0b\\f\\r\\x00-\\x1f\\x7f-\\x9f]')\n"),

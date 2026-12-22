@@ -1,0 +1,35 @@
+# 7.0/immuniseerimiseTeatis.xsl strict classification: read site by site; differs from 8.0 only in the notice of the former child health check.
+# Proposed 2026-12-22 for the owner's approval with the pull request that adds it. The page has no clinical control, no
+# laboratory table and no abnormal mark, so it needs no module and no flag.
+entry	7.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+hide	id	print-select
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	id	print-version-part
+hide	class	openable
+hide	class	show-cell-only-in-print
+preline	class	text_content
+site	7.0/immuniseerimiseTeatis.xsl	17	meta	DROP	page metadata
+site	7.0/immuniseerimiseTeatis.xsl	18	meta	DROP	page metadata
+site	7.0/immuniseerimiseTeatis.xsl	19	script	DROP	page script; it only opens and closes content that is kept
+site	7.0/immuniseerimiseTeatis.xsl	104	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	7.0/immuniseerimiseTeatis.xsl	610	style	DROP	print stylesheet; print layout is not rendered
+site	7.0/immuniseerimiseTeatis.xsl	760	div	DROP	side bar: section navigation menu, print button and logo
+site	7.0/immuniseerimiseTeatis.xsl	817	div	KEEP	document number and version shown only in print; not repeated on screen
+site	7.0/immuniseerimiseTeatis.xsl	839	a	DROP	show-all toggle link; the content it reveals is kept
+site	7.0/immuniseerimiseTeatis.xsl	906	a	DROP	toggle link text for content that is kept
+site	7.0/immuniseerimiseTeatis.xsl	954	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/immuniseerimiseTeatis.xsl	955	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/immuniseerimiseTeatis.xsl	960	div	KEEP	vaccine code, vaccinator and specialty, hidden until opened on screen
+site	7.0/immuniseerimiseTeatis.xsl	1065	tr	KEEP	age group of a former child health check notice, shown only in print
+site	7.0/immuniseerimiseTeatis.xsl	1310	td	KEEP	address of the author's institution, shown only in print
+site	7.0/immuniseerimiseTeatis.xsl	1322	td	KEEP	phone of the author's institution, shown only in print
+site	7.0/immuniseerimiseTeatis.xsl	1332	td	KEEP	e-mail of the author's institution, shown only in print
+site	7.0/immuniseerimiseTeatis.xsl	1342	td	KEEP	fax of the author's institution, shown only in print
+site	7.0/immuniseerimiseTeatis.xsl	1460	td	KEEP	patient's sex, shown only in print
+site	7.0/immuniseerimiseTeatis.xsl	1485	td	KEEP	patient's age in a former child health check notice, shown only in print
+site	7.0/immuniseerimiseTeatis.xsl	1555	td	KEEP	patient's place of birth, shown only in print
+site	7.0/immuniseerimiseTeatis.xsl	1726	td	KEEP	fax of the attending clinician, shown only in print
+site	7.0/immuniseerimiseTeatis.xsl	1752	div	KEEP	document date, language, confidentiality and custodian, shown only in print

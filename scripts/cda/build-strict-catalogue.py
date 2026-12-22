@@ -12,7 +12,10 @@ Sources: forge-ee-xsl/strict-policy/catalogue/*.tsv, one per entry. Tab-separate
     flag     class  TOKEN           a class by which alone the page marks an abnormal finding; shown as ' (!)'
     module   PATH  NOTE             a forge-owned stylesheet under strict/ compiled over the entry: the renderer
                                     imports the entry and includes the module, so the module's templates win
-    site     FILE  LINE  TAG  ACTION  REASON
+    site     FILE  LINE  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
+    heading  FILE  LINE  TEXT       a heading put before the table a KEEP site keeps
+    note     FILE  LINE  TEXT  [LINE...]  a note put before the table a KEEP site keeps, when one of the td kept at
+                                    these lines (without any, a td of the table) has a value
 
 A site names the stylesheet element of that local name that starts on that line of that file. The builder resolves
 it to the namespace-aware element path the renderer instruments, so a reviewer reads a line number and the renderer
@@ -20,9 +23,24 @@ pins a path. Every element of the entry's compile-time closure that can hide or 
 an image, a script or style, a hidden class or id, an inline hiding style or popover, a dynamic element, a dynamic
 class/style/id/dir attribute, or a style/dir/hidden/popover an attribute value template builds) must be classified or
 lie inside a DROP or UNSUPPORTED site; a missing, duplicate, ambiguous or nested classification fails the build. So
-does a literal style that HTML policy rule 8's allowlist refuses, outside a DROP or UNSUPPORTED site. Resource digests
+does a literal style that HTML policy rule 8's allowlist refuses, outside a DROP or UNSUPPORTED site, unless its KEEP
+site names that style. STYLE is the site's style attribute exactly as the stylesheet writes it, a computed value as its
+template; one that differs fails the build. It must be a style a reviewer may accept at a place (PLACE_STYLES), and a
+colour, a fixed height, a text size or a float needs an EXPLANATION: why nothing the reader needs is lost. Resource digests
 come from the candidate dependency closure and are re-checked against the vendored bytes. A module is pinned by the
 digest of its own bytes and checked like the closure: whatever it can emit must be classified too.
+
+A heading is one of HEADINGS, which the product owner decided, and must be a text of the same stylesheet. A note is one of
+NOTES, decided likewise; no stylesheet writes it.
+
+'follows FILE LINE LINE...' names a kept cell every row has, and the cells of the column before it. A row that has none
+of them gets an empty cell there, so its later values stay under their own headings (HTML-POLICY.md rule 15). 'own-row FILE LINE' names a kept tr: a rowspan of 0 on its cells is
+one row (rule 16).
+
+A SINGLE, APART or REFERENCE site names an instruction that would write two values as one or mix two (rule 22), a
+COMPARED site the reference an older lab table compares a result with (rule 24), a SPACE site an instruction that writes a
+unit directly after its number (rule 25), a DATED
+site the variable such a table takes its analyses or its times from (rule 26).
 
 The catalogue also lists, per entry, the ids its page acts on ('select ENTRY id TOKEN') and the literal starts of
 ids a template or script builds ('select ENTRY id-prefix TOKEN'): every #id its CSS selects, every #id or
@@ -42,7 +60,15 @@ SOURCES = REPO / 'forge-ee-xsl/strict-policy/catalogue'
 CLOSURE = REPO / 'forge-ee-xsl/strict-policy/dependency-closure.json'
 OUTPUT = XSL_ROOT / 'strict/catalogue.tsv'
 XSL = 'http://www.w3.org/1999/XSL/Transform'
-ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED'}
+ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED', 'ALWAYS', 'NAME', 'ADEQUACY', 'SINGLE', 'APART', 'REFERENCE',
+           'COMPARED', 'SPACE', 'DATED'}
+# Those that mark no element of the page but add to it (StrictCatalogue.Action.addsToThePage).
+ON_A_CONDITION = {'ALWAYS', 'NAME'}
+# The actions that mark no element, with the instructions each may name (rules 22 to 26, StrictCatalogue.Action.guarded).
+GUARDS = {'SINGLE': {'for-each', 'value-of', 'param'}, 'APART': {'for-each'}, 'REFERENCE': {'variable', 'param'},
+          'COMPARED': {'variable'}, 'SPACE': {'for-each', 'value-of'},
+          'DATED': {'variable'}}
+GUARDED = set().union(*GUARDS.values())
 CONTAINERS = {'DROP', 'UNSUPPORTED'}
 # The reconstructor's element sets (StrictHtmlReconstructor.java, HTML-POLICY.md rule 1), which StrictRuleSyncTest
 # holds equal to these: every element the renderer rejects or drops when unmarked needs a classification here first.
@@ -59,11 +85,11 @@ RISKY = UNSAFE | CONTAINER_TAGS | VOID_DROPPED | REVIEWED_TOO
 # render (a browser may draw it without its content), so the builder refuses it; the shell is the stylesheet's own.
 ALLOWED = {'p', 'div', 'span', 'br', 'hr', 'b', 'strong', 'i', 'em', 'u', 's', 'sub', 'sup', 'small', 'h1', 'h2',
            'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'dl', 'dt', 'dd', 'table', 'caption', 'thead', 'tbody',
-           'tfoot', 'tr', 'th', 'td', 'pre', 'code', 'blockquote', 'bdo', 'bdi', 'q', 'ruby', 'rt', 'rp'}
+           'tfoot', 'tr', 'th', 'td', 'pre', 'code', 'blockquote', 'bdo', 'bdi', 'q', 'ruby', 'rt', 'rp', 'wbr'}
 BLOCKS = {'address', 'article', 'aside', 'center', 'dir', 'fieldset', 'figcaption', 'figure', 'footer', 'form',
           'header', 'hgroup', 'legend', 'main', 'menu', 'nav', 'search', 'section', 'summary'}
 UNWRAPPED = {'a', 'abbr', 'acronym', 'cite', 'dfn', 'kbd', 'samp', 'var', 'tt', 'big', 'mark', 'time', 'data',
-             'ins', 'del', 'strike', 'font', 'label', 'nobr', 'wbr', 'rb', 'rtc', 'col', 'colgroup', 'text',
+             'ins', 'del', 'strike', 'font', 'label', 'nobr', 'rb', 'rtc', 'col', 'colgroup', 'text',
              'content', 'paragraph', 'list', 'item', 'footnote', 'footnoteref', 'linkhtml', 'rendermultimedia'}
 KNOWN = ALLOWED | BLOCKS | UNWRAPPED | RISKY | {'html', 'head', 'body'}
 # The reconstructor's inline-style rule (HTML-POLICY.md rule 8): the style without white space or control characters
@@ -81,11 +107,41 @@ TEMPLATE_ATTRIBUTES = ('style', 'dir', 'hidden', 'popover')
 # declaration that changes nothing a reader reads. Every other declaration fails the render, except display:block,
 # which is carried. A literal style the strict page can reach must pass it, or the entry fails every such render.
 NEUTRAL_STYLES = {'text-align:left', 'word-wrap:break-word', 'border:0px', 'line-height:1.6', 'padding:8px',
-                  'min-width:220px', 'max-width:300px'}
+                  'min-width:220px', 'max-width:300px', 'padding-top:0px', 'color:brown', 'font-size:12px', 'line-height:17px'}
 CARRIED_STYLES = {'display:block'}
 STYLE_FORBIDDEN = ('{', '}', '(', ')', '[', ']', '"', "'", '\\', '!', '@', '<', '/*')
 HTML_SPACE = ' \t\n\f\r'
-IDENT = r'-?[_a-zA-Z][\w-]*'
+# What a reviewer may accept at one place (HTML-POLICY.md rule 8, StrictPlaceStyle.java, which StrictRuleSyncTest holds
+# equal to these): per property the values, matched whole; which of them need an explanation; what a template may compute.
+PLACE_STYLES = {
+    'width': r'[1-9][0-9]{1,3}px|[1-9][0-9]{0,2}(?:\.[0-9]+)?%',
+    'min-width': r'[1-9][0-9]{1,3}px',
+    'max-width': r'[1-9][0-9]{2,3}px',
+    'height': r'[1-9][0-9]{1,3}px(?: ?!important)?',
+    'min-height': r'[1-9][0-9]{1,3}px',
+    'padding': r'0|[0-9]{1,2}px',
+    'padding-top': r'0|[0-9]{1,2}px',
+    'padding-right': r'0|[0-9]{1,2}px',
+    'padding-bottom': r'0|[0-9]{1,2}px',
+    'margin-top': r'0|[0-9]{1,2}px',
+    'margin-left': r'0|[0-9]{1,2}px',
+    'border-top': r'1px solid #000',
+    'border-bottom': r'1px solid #000',
+    'border-left': r'1px solid #000',
+    'vertical-align': r'top|middle',
+    'word-break': r'break-all',
+    'display': r'inline-block|inline-table',
+    'float': r'right',
+    'font-size': r'[89]px|[1-9][0-9]px',
+    'color': r'red',
+    'background-color': r'#ebf1de|#f3f3f3',
+}
+PLACE_EXPLAINED = {'color', 'background-color', 'height', 'font-size', 'float'}
+PLACE_COMPUTED = {'width', 'min-width', 'max-width'}
+PLACE_EXPRESSION = r'\{[\w\s$*+.()-]+\}'
+PLACE_IGNORED = r"(?:width='[0-9]+%')?"
+# A name may use letters outside ASCII, as 'part-Töövõimetuslehed' does; one that starts with such a letter counts too.
+IDENT = r'-?[^\W\d][\w-]*'
 # HTML and CSS fold ASCII letters only; str.lower() would also turn U+212A KELVIN SIGN into 'k' (as Java's does), so
 # 'display:bloc\u212a' would read as display:block, which a browser ignores. StrictHtmlReconstructor.asciiLower.
 ASCII_LOWER = str.maketrans('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')
@@ -111,6 +167,163 @@ def style_passes(value):
     return True
 
 
+# The headings the product owner decided (HTML-POLICY.md rule 13, StrictCatalogue.HEADINGS).
+HEADINGS = {'Täiendvaade'}
+# The conditions an ALWAYS or NAME site may name (rules 17 and 18, StrictInstrumenter.VERSION).
+REFERRAL_TYPE = "(urn:code/@code ='63.5') or (urn:code/@code ='63.6') or (urn:code/@code ='63.7')"
+VERSION = re.compile(r'number\(\$documentVersion\) < [1-9]|' + re.escape(REFERRAL_TYPE))
+VERSION_EITHER = re.compile(r'number\(\$documentVersion\) (<|>=) [1-9]')
+# The notes the product owner decided (rule 14, StrictCatalogue.NOTES).
+NOTES = {'Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.',
+         'Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.'}
+
+
+def place_style_problem(style, explained):
+    """Why a reviewer may not accept this style at a place, or None (StrictPlaceStyle.acceptable)."""
+    for piece in style.split(';'):
+        if '{' in piece and ascii_lower(piece.split(':', 1)[0]).strip(HTML_SPACE) not in PLACE_COMPUTED:
+            return f'{piece.strip()!r} is computed; only a width may be'
+    seen = set()
+    for raw in ascii_lower(re.sub(PLACE_EXPRESSION, '50', style)).split(';'):
+        piece = raw.strip(HTML_SPACE)
+        if ':' not in piece:
+            if not re.fullmatch(PLACE_IGNORED, piece):
+                return f'{piece!r} cannot be read'
+            continue
+        name, value = (part.strip(HTML_SPACE) for part in piece.split(':', 1))
+        if name in PLACE_EXPLAINED and not explained:
+            return f'{name} needs an explanation'
+        seen.add(name)
+        if not re.fullmatch(PLACE_STYLES.get(name, '(?!)'), value) and f'{name}:{value}' not in NEUTRAL_STYLES:
+            return f'{name}:{value} cannot be accepted at a place'
+    if {'color', 'background-color'} <= seen:
+        return 'a text colour together with a background can make the text unreadable'
+    return None
+
+
+# Rules of the screen CSS that hide something but name no single class or id. Neither the page nor strict can tell from an
+# element alone that one applies, so each was read and is listed with what strict does instead.
+CELLS = 'a column or line of the lab table, which strict keeps or its lab module draws'
+OTHER_HIDING = {
+    '#analysis-table td hr:last-child': CELLS,
+    '#analysis-table td:nth-child(4)': CELLS,
+    '#analysis-table th:nth-child(4)': CELLS,
+    '#analysis_table td:nth-child(4)': CELLS,
+    '#analysis_table th:nth-child(4)': CELLS,
+    '#analysis-table thead tr td': CELLS,
+    'input[type="checkbox"]': 'a control: every input needs a site of its own',
+    'input[type = "checkbox"]': 'a control: every input needs a site of its own',
+}
+KEEPS_LINES = {'pre', 'pre-line', 'pre-wrap', 'break-spaces'}
+# Properties that draw something in an element without text.
+DRAWS_BOX = re.compile(r'border|background|box-shadow|outline')
+
+
+def screen_rules(trees):
+    """The (selector, {property: value}) rules of the CSS an entry's page has on screen, one per selector of a list."""
+    named = {}
+    for tree in trees.values():
+        for e in walk(tree):
+            if e.is_xsl and e.local == 'template' and 'name' in e.attrs:
+                named.setdefault(e.attrs['name'], []).append(e)
+
+    def text(element, seen):
+        parts = [element.text]
+        for child in element.children:
+            parts.append(text(child, seen))
+            called = child.attrs.get('name') if child.is_xsl and child.local == 'call-template' else None
+            if called in named and called not in seen:
+                parts += [text(e, seen | {called}) for e in named[called]]
+        return '\n'.join(parts)
+
+    rules = []
+    for file, tree in trees.items():
+        for e in walk(tree):
+            if e.is_xsl:
+                continue
+            attrs = {ascii_lower(k): ascii_lower(v).strip(HTML_SPACE) for k, v in e.attrs.items()}
+            if attrs.get('media') == 'print':
+                continue
+            if ascii_lower(e.local) == 'link' and 'stylesheet' in attrs.get('rel', ''):
+                raise ValueError(f'{file}:{e.line}: the page loads CSS that is not published with it')
+            if ascii_lower(e.local) != 'style':
+                continue
+            css = re.sub(r'/\*.*?\*/', ' ', text(e, frozenset()), flags=re.S)
+            if css.count('{') != css.count('}'):
+                raise ValueError(f'{file}:{e.line}: the braces of this CSS do not match, so it cannot be read')
+            around = []
+            for before, brace in re.findall(r'([^{}]*)([{}])', css):
+                if brace == '{':
+                    around.append(' '.join(before.split()))
+                    continue
+                selectors = around.pop()
+                if selectors.startswith('@') or '@media print' in around:
+                    continue
+                declared = {}
+                for piece in ascii_lower(before).split(';'):
+                    name, _, value = piece.partition(':')
+                    declared[name.strip()] = value.replace('!important', '').strip()
+                rules += [(selector.strip(), declared) for selector in selectors.split(',')]
+    return rules
+
+
+def hides(declared):
+    return (declared.get('display') == 'none' or declared.get('visibility') in ('hidden', 'collapse')
+            or declared.get('content-visibility') == 'hidden'
+            or re.fullmatch(r'0*\.?0*%?', declared.get('opacity', '1')) is not None)
+
+
+def css_problems(rules, hide_lines, preline_lines, flag_lines):
+    """Where the hide, preline and flag lines of an entry differ from its screen CSS."""
+    hidden, lines = set(), set()
+    for selector, declared in rules:
+        simple = re.fullmatch('([.#])(' + IDENT + ')', selector)
+        if hides(declared):
+            if simple:
+                hidden.add(('class' if simple.group(1) == '.' else 'id', simple.group(2)))
+            elif selector not in OTHER_HIDING:
+                yield f'its screen CSS hides {selector!r}, which no hide line can name; read it and list it in OTHER_HIDING'
+        if declared.get('white-space') in KEEPS_LINES:
+            if simple and simple.group(1) == '.':
+                lines.add(simple.group(2))
+            else:
+                yield f'its screen CSS keeps the line breaks of {selector!r}, which no preline line can name'
+    for kind, token in sorted(hidden - set(hide_lines)):
+        yield f'its screen CSS hides the {kind} {token!r}, which has no hide line'
+    for kind, token in sorted(set(hide_lines) - hidden):
+        yield f'the {kind} {token!r} has a hide line, but the screen CSS does not hide it'
+    for token in sorted(lines - set(preline_lines)):
+        yield f'its screen CSS keeps the line breaks of the class {token!r}, which has no preline line'
+    for token in sorted(set(preline_lines) - lines):
+        yield f'the class {token!r} has a preline line, but the screen CSS does not keep its line breaks'
+    for token in flag_lines:
+        if not any(selector == '.' + written_once(token) for selector, _ in rules):
+            yield f'the class {token!r} has a flag line, but the screen CSS has no rule for it'
+
+
+def written_once(token):
+    """The class itself, for one a stylesheet writes twice without a space when two of its checks are true (rule 12)."""
+    half = token[:len(token) // 2]
+    return half if token == half * 2 else token
+
+
+def flag_kind(rules, token):
+    """'box' if the class shows on an element without text, as a border does; 'text' if it only colours the text."""
+    return 'box' if any(selector == '.' + written_once(token) and any(DRAWS_BOX.match(name) for name in declared)
+                        for selector, declared in rules) else 'text'
+
+
+def names_after(mark, text):
+    """The names that follow a mark in CSS or a script. One cut short by a character this reading does not know (a
+    combining mark, a joiner) would be another name, so it is refused."""
+    for m in re.finditer(mark + '(' + IDENT + ')?', text):
+        after = text[m.end():m.end() + 1]
+        if after and not after.isascii():
+            raise ValueError(f'the name at {text[m.start():m.end() + 1]!r} holds U+{ord(after):04X}, which cannot be read')
+        if m.group(1):
+            yield m
+
+
 def selected_ids(files):
     """Ids the entry's page acts on: selected by its CSS or named by its scripts, or written by its own markup
     (exact), and the literal start of an id a template or script builds (prefix). A document id among them fails the
@@ -121,16 +334,16 @@ def selected_ids(files):
         css = text if '/css/' in f else ''.join(re.findall(r'<style[^>]*>(.*?)</style>', text, re.S))
         css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
         css = re.sub(r'\{[^{}]*\}', ' ', css)
-        exact |= set(re.findall('#(' + IDENT + ')', css))
+        exact |= {m.group(1) for m in names_after('#', css)}
         # A script resource, and any script a stylesheet writes inline.
         script = text if '/js/' in f else ''.join(re.findall(r'<script[^>]*>(.*?)</script>', text, re.S))
         if script:
             for quoted in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'', script):
                 s = quoted[0] or quoted[1]
-                for m in re.finditer('#(' + IDENT + ')', s):
+                for m in names_after('#', s):
                     token = m.group(1)
                     (prefixes if s.endswith(token) and token[-1] in '-_' else exact).add(token)
-            exact |= set(re.findall(r'getElementById\(\s*["\'](' + IDENT + ')', script))
+            exact |= {m.group(1) for m in names_after(r'getElementById\(\s*["\']', script)}
         if f.endswith('.xsl'):
             for e in walk(parse(text.encode('utf-8'))):
                 value = None if e.is_xsl else e.attrs.get('id')
@@ -146,10 +359,25 @@ def selected_ids(files):
     return exact, prefixes
 
 
+def in_pathology(element):
+    """Whether the element stands in the template that draws the pathology table (StrictInstrumenter.inPathology)."""
+    while element is not None and not (element.is_xsl and element.local == 'template'):
+        element = element.parent
+    return element is not None and element.attrs.get('name') == 'PatoloogiaUuringud'
+
+
+def writes_only_cells(instruction):
+    """Whether all it can write is headings and cells (StrictInstrumenter.writesOnlyCells)."""
+    return not instruction.text.strip() and all(
+        (e.local == 'variable' or e.local in ('if', 'choose', 'when', 'otherwise', 'for-each') and writes_only_cells(e))
+        if e.is_xsl else e.local in ('th', 'td') for e in instruction.children)
+
+
 class Element:
     def __init__(self, clark, attrs, line, parent):
         self.clark, self.attrs, self.line, self.parent = clark, attrs, line, parent
         self.children = []
+        self.text = ''
         self.path = None
 
     @property
@@ -181,6 +409,10 @@ def parse(data):
         stack.append(element)
 
     parser.StartElementHandler = start
+    def characters(data):
+        stack[-1].text += data
+
+    parser.CharacterDataHandler = characters
     parser.EndElementHandler = lambda name: stack.pop()
     parser.Parse(data, True)
     return root[0]
@@ -234,9 +466,24 @@ def must_record(element, hidden_classes, hidden_ids):
     return ', '.join(reasons) or None
 
 
+def copies_document_id(attribute):
+    """An xsl:attribute that does nothing but copy the id of the document's element."""
+    return attribute.attrs == {'name': 'id'} and not attribute.text.strip() and [
+        (c.clark, c.attrs, c.text.strip(), c.children) for c in attribute.children] in (
+        [('{' + XSL + '}value-of', {'select': select}, '', [])] for select in ('@id', '@ID'))
+
+
+def literal_parent(element):
+    """The element the stylesheet writes this one into, past the instructions between them."""
+    parent = element.parent
+    while parent is not None and parent.is_xsl:
+        parent = parent.parent
+    return parent
+
+
 def load_source(path, errors):
     entry = None
-    hides, prelines, flags, modules, sites = [], [], [], [], []
+    hides, prelines, flags, modules, sites, headings, follows, own_rows = [], [], [], [], [], [], [], []
     for number, line in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
         if not line or line.startswith('#'):
             continue
@@ -253,13 +500,21 @@ def load_source(path, errors):
         elif f[0] == 'module' and len(f) == 3 and f[1].startswith('strict/') and f[1].endswith('.xsl') \
                 and '..' not in f[1] and f[2].strip():
             modules.append(f[1])
-        elif f[0] == 'site' and len(f) == 6 and f[2].isdigit() and f[4] in ACTIONS and f[5].strip():
-            sites.append((f[1], int(f[2]), f[3], f[4], f[5], where))
+        elif f[0] == 'site' and 6 <= len(f) <= 8 and f[2].isdigit() and f[4] in ACTIONS \
+                and all(value.strip() for value in f[5:]):
+            sites.append((f[1], int(f[2]), f[3], f[4], tuple(f[5:]), where))
+        elif f[0] in ('heading', 'note') and f[2:3] and f[2].isdigit() and (
+                len(f) == 4 or f[0] == 'note' and len(f) > 4 and all(value.isdigit() for value in f[4:])):
+            headings.append((f[0], f[1], int(f[2]), f[3], [int(value) for value in f[4:]], where))
+        elif f[0] == 'own-row' and len(f) == 3 and f[2].isdigit():
+            own_rows.append((f[1], int(f[2]), where))
+        elif f[0] == 'follows' and len(f) >= 4 and all(value.isdigit() for value in f[2:]):
+            follows.append((f[1], int(f[2]), [int(value) for value in f[3:]], where))
         else:
             errors.append(f'{where}: malformed line')
     if entry is None:
         errors.append(f'{path.name}: no entry line')
-    return entry, hides, prelines, flags, modules, sites
+    return entry, hides, prelines, flags, modules, sites, headings, follows, own_rows
 
 
 def record_id(file, path):
@@ -271,9 +526,9 @@ def build():
     closure = json.loads(CLOSURE.read_text(encoding='utf-8'))['entries']
     out = ['# Strict-rendering catalogue. Generated by scripts/cda/build-strict-catalogue.py from',
            '# forge-ee-xsl/strict-policy/catalogue/*.tsv; do not edit. Its SHA-256 is resourceManifestSha256.']
-    records = {}
+    records, followers, one_rows, heads = {}, {}, {}, {}
     for source in sorted(SOURCES.glob('*.tsv')):
-        entry, hides, prelines, flags, modules, sites = load_source(source, errors)
+        entry, hides_declared, prelines, flags, modules, sites, headings, follows, own_rows = load_source(source, errors)
         if entry is None:
             continue
         name, status, note = entry
@@ -317,14 +572,21 @@ def build():
                 trees[imported] = parse(data)
                 if any(e.is_xsl and e.local in ('import', 'include') for e in walk(trees[imported])):
                     errors.append(f'{source.name}: {imported} imports further; only one level is pinned')
-        hidden_classes = {t for k, t in hides if k == 'class'}
-        hidden_ids = {t for k, t in hides if k == 'id'}
-        for kind, token in hides:
+        hidden_classes = {t for k, t in hides_declared if k == 'class'}
+        hidden_ids = {t for k, t in hides_declared if k == 'id'}
+        for kind, token in hides_declared:
             out.append('\t'.join(['hide', name, kind, token]))
         for token in prelines:
             out.append('\t'.join(['preline', name, 'class', token]))
+        try:
+            rules = screen_rules(trees)
+        except ValueError as ex:
+            errors.append(f'{name}: {ex}')
+            rules = []
+        else:
+            errors += [f'{name}: {problem}' for problem in css_problems(rules, hides_declared, prelines, flags)]
         for token in flags:
-            out.append('\t'.join(['flag', name, 'class', token]))
+            out.append('\t'.join(['flag', name, 'class', token, flag_kind(rules, token)]))
         for module in modules:
             if module in pins:
                 out.append('\t'.join(['module', name, module]))
@@ -338,13 +600,86 @@ def build():
                 errors.append(f'{where}: {len(matches)} <{tag}> elements start on {file}:{line}')
                 continue
             element = matches[0]
-            if element.is_xsl and element.local != 'element':
+            if action == 'ADEQUACY' and (element.local not in ('th', 'td') or len(reason) > 1):
+                errors.append(f'{where}: ADEQUACY is for the heading or the cell of a specimen (rule 19)')
+                continue
+            if (action in ON_A_CONDITION) != (element.is_xsl and element.local == 'if') or action in ON_A_CONDITION and (
+                    len(reason) > 1 or not VERSION.fullmatch(element.attrs.get('test', ''))):
+                errors.append(f'{where}: ALWAYS and NAME are for an xsl:if on the version of the document alone (rules 17 and 18)')
+                continue
+            if action in ON_A_CONDITION | {'ADEQUACY'} and not in_pathology(element):
+                errors.append(f'{where}: {action} is for the pathology table alone (rules 17 to 19)')
+                continue
+            if action == 'ALWAYS' and not writes_only_cells(element):
+                errors.append(f'{where}: ALWAYS is for a condition round headings and cells alone (rule 17)')
+                continue
+            if (action in GUARDS) != (element.is_xsl and element.local in GUARDED) or (
+                    action in GUARDS and (element.local not in GUARDS[action] or len(reason) > 1)):
+                errors.append(f'{where}: {", ".join(sorted(GUARDS))} are for {sorted(GUARDED)} of a stylesheet (rules 22 to 26)')
+                continue
+            if element.is_xsl and element.local not in {'element', 'if'} | GUARDED:
                 errors.append(f'{where}: an xsl:{element.local} cannot be marked; classify its element')
                 continue
             if element in classified:
                 errors.append(f'{where}: {file}:{line} is classified twice')
                 continue
+            if len(reason) > 1:
+                problem = place_style_problem(reason[1], len(reason) == 3)
+                if action != 'KEEP' or element.is_xsl:
+                    problem = 'only a KEEP site of a literal element may name a style'
+                elif element.attrs.get('style') != reason[1]:
+                    problem = f"the stylesheet has {element.attrs.get('style')!r}, the site names {reason[1]!r}"
+                if problem:
+                    errors.append(f'{where}: {file}:{line} <{tag}> style: {problem}')
+                    continue
             classified[element] = (file, tag, action, reason)
+        headed = {}
+        for kind, file, line, text, results, where in headings:
+            kept = [e for e, (f, tag, action, _) in classified.items()
+                    if f == file and e.line == line and tag == 'table' and action == 'KEEP']
+            if len(kept) != 1:
+                errors.append(f'{where}: no table is kept at {file}:{line}')
+            elif text not in (HEADINGS if kind == 'heading' else NOTES):
+                errors.append(f'{where}: the product owner did not decide the {kind} {text!r}')
+            elif kind == 'heading' and not any(not e.is_xsl and e.text.strip() == text for e in walk(trees[file])):
+                errors.append(f'{where}: {file} does not write {text!r}')
+            elif kept[0] in headed:
+                errors.append(f'{where}: {file}:{line} has a heading or note already')
+            else:
+                cells = [e for number in results for e, (f, tag, action, _) in classified.items()
+                         if f == file and e.line == number and tag == 'td' and action == 'KEEP']
+                if len(cells) != len(results) or len(set(cells)) != len(cells):
+                    errors.append(f'{where}: each result must be one td kept in {file}')
+                    continue
+                headed[kept[0]] = (kind, text, *(record_id(file, e.path) for e in cells))
+        for file, line, where in own_rows:
+            rows = [e for e, (f, tag, action, _) in classified.items()
+                    if f == file and e.line == line and tag == 'tr' and action == 'KEEP']
+            if len(rows) != 1:
+                errors.append(f'{where}: no row is kept at {file}:{line}')
+                continue
+            rid = record_id(file, rows[0].path)
+            one_rows[rid] = ['own-row', rid]
+        for file, line, others, where in follows:
+            cells = [[e for e, (f, tag, action, _) in classified.items()
+                      if f == file and e.line == number and tag == 'td' and action == 'KEEP']
+                     for number in [line, *others]]
+            if any(len(found) != 1 for found in cells):
+                errors.append(f'{where}: {file}:{line} and the cells before it must each be one kept td')
+                continue
+            cell, *before = [found[0] for found in cells]
+            # A cell written for some versions of the document only is there in all rows of a table or in none.
+            row = cell.parent
+            while row.is_xsl and row.local == 'if' and VERSION_EITHER.fullmatch(row.attrs.get('test', '')):
+                row = row.parent
+            if row.is_xsl or row.local != 'tr' or cell in before or any(
+                    e.line >= line or literal_parent(e) is not row for e in before):
+                errors.append(f'{where}: {file}:{line} must be written in every row, after the others of the same tr')
+                continue
+            rid = record_id(file, cell.path)
+            line_out = ['follows', rid, *(record_id(file, e.path) for e in before)]
+            if followers.setdefault(rid, line_out) != line_out:
+                errors.append(f'{where}: {file}:{line} follows other cells in another entry')
         for element, (file, tag, action, reason) in classified.items():
             ancestor = element.parent
             while ancestor is not None:
@@ -364,6 +699,10 @@ def build():
                         owner = owner.parent
                     if owner is not None and owner in classified:
                         continue
+                    # In a template that writes no element of its own there is nothing to classify. The renderer refuses
+                    # a document with an id the page acts on (the select and hide lines), so a copied one does nothing.
+                    if owner is None and copies_document_id(element):
+                        continue
                 inside = element.parent
                 while inside is not None and not (inside in classified and classified[inside][2] in CONTAINERS):
                     inside = inside.parent
@@ -374,7 +713,8 @@ def build():
                 style = None if element.is_xsl else element.attrs.get('style')
                 if style is None or '{' in style or style_passes(style):
                     continue
-                if element in classified and classified[element][2] in ('DROP', 'UNSUPPORTED', 'CONTROL', 'IMAGE'):
+                if element in classified and (len(classified[element][3]) > 1 or classified[element][2]
+                                              in ('DROP', 'UNSUPPORTED', 'CONTROL', 'IMAGE')):
                     continue
                 inside = element.parent
                 while inside is not None and not (inside in classified and classified[inside][2] in CONTAINERS):
@@ -388,26 +728,27 @@ def build():
             errors.append(f'{source.name}: {ex}')
             exact, prefixes = set(), set()
         for token in sorted(exact):
-            if re.fullmatch(r'[A-Za-z0-9_\[\]-]+', token):
+            if re.fullmatch(r'[\w\[\]-]+', token):
                 out.append('\t'.join(['select', name, 'id', token]))
             else:
                 errors.append(f'{source.name}: selected id {token!r} is not a plain token')
         for token in sorted(prefixes):
-            if re.fullmatch('[A-Za-z0-9_-]+', token):
+            if re.fullmatch(r'[\w-]+', token):
                 out.append('\t'.join(['select', name, 'id-prefix', token]))
             else:
                 errors.append(f'{source.name}: selected id prefix {token!r} is not a plain token')
         for element, (file, tag, action, reason) in sorted(classified.items(), key=lambda kv: (kv[1][0], kv[0].line)):
             rid = record_id(file, element.path)
             previous = records.get(rid)
-            row = ['record', rid, file, pins[file], element.path, tag, action, reason]
+            row = ['record', rid, file, pins[file], element.path, tag, action, *reason]
+            head = [headed[element][0], rid, *headed[element][1:]] if element in headed else None
             if previous is not None:
-                if previous != row:
+                if previous != row or heads[rid] != head:
                     errors.append(f'{file}:{element.line} is classified differently by two entries')
                 continue
-            records[rid] = row
-    for row in records.values():
-        out.append('\t'.join(row))
+            records[rid], heads[rid] = row, head
+    out.extend('\t'.join(row) for row in records.values())
+    out.extend('\t'.join(row) for row in (*filter(None, heads.values()), *followers.values(), *one_rows.values()))
     return '\n'.join(out) + '\n', errors
 
 

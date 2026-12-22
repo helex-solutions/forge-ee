@@ -1,0 +1,194 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+import org.helex.forge.cda.CdaXmlException;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Element;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
+/**
+ * HTML policy rule 24: a lab result that the published page could not compare with its reference never stands without a
+ * mark, as if it were normal. The published page shows it so, and comparing with it cannot find this.
+ */
+class StrictComparedTest {
+    private static final String REFUSED = "refused";
+    private static final String MARKED = "marked";
+    private static final String PLAIN = "plain";
+
+    static Stream<String> oldLabTables() throws Exception {
+        return StrictRunTogetherTest.entries(StrictCatalogue.Action.COMPARED);
+    }
+
+    /** What the document holds as the result and as the reference, and what strict does with it. */
+    private record Case(String value, String reference, String outcome) {}
+
+    private static String number(String value) {
+        return "<value xsi:type=\"PQ\" value=\"" + value + "\"/>";
+    }
+
+    private static String bounds(String low, String high) {
+        return "<value xsi:type=\"IVL_PQ\">" + bound("low", low) + bound("high", high) + "</value>";
+    }
+
+    /** A bound with the value, inclusive unless it is written with "ex ". */
+    private static String bound(String name, String value) {
+        if (value == null) return "";
+        boolean inclusive = !value.startsWith("ex ");
+        return "<" + name + " value=\"" + value.replaceFirst("^ex ", "") + "\" inclusive=\"" + inclusive + "\"/>";
+    }
+
+    private static String ratio(String denominator) {
+        return "<value><numerator value=\"1\"/><denominator value=\"" + denominator + "\"/></value>";
+    }
+
+    private static final List<Case> CASES = List.of(
+            new Case(number("4.0"), bounds("3.5", "5.1"), PLAIN),
+            new Case(number("3.2"), bounds("3.5", "5.1"), MARKED),
+            new Case(number("3.5"), bounds("3.5", "5.1"), PLAIN),
+            new Case(number("3.2"), bounds("3,5", "5.1"), REFUSED),
+            new Case(number("5,9"), bounds("3.5", "5.5"), REFUSED),
+            new Case(number("4"), bounds("1 000", "9 000"), REFUSED),
+            new Case(number("4.0"), bounds("3.5", "abc"), REFUSED),
+            new Case(number("3.2"), bounds("3,5", null), REFUSED),
+            new Case(number("3.2"), bounds("3.5", null), MARKED),
+            new Case(number("4,2"), bounds("3.5", null), REFUSED),
+            new Case(number("5.9"), bounds(null, "5,1"), REFUSED),
+            new Case(number("5.9"), bounds(null, "5.1"), MARKED),
+            new Case("<value>3.2</value>", bounds("3,5", "5.1"), REFUSED),
+            new Case("<value>mitteleitav</value>", bounds("3,5", "5.1"), PLAIN),
+            new Case("<value>mitteleitav</value>", bounds("3.5", "5.1"), PLAIN),
+            // The page has no case for two bounds of which neither is inclusive.
+            new Case(number("4.0"), bounds("ex 3.5", "ex 5.1"), PLAIN),
+            new Case(number("3.2"), bounds("ex 3.5", "ex 5.1"), REFUSED),
+            new Case(number("5.1"), bounds("ex 3.5", "ex 5.1"), REFUSED),
+            new Case(number("3.2"), bounds("ex 3.5", "5.1"), MARKED),
+            // An interval beside two bounds, a number beside a ratio and a ratio beside bounds.
+            new Case("<value><high value=\"2\"/></value>", bounds("3.5", "5.1"), REFUSED),
+            new Case(number("80"), ratio("40"), REFUSED),
+            new Case(ratio("80"), bounds("3.5", null), REFUSED));
+
+    @ParameterizedTest
+    @MethodSource("oldLabTables")
+    void aResultThatCannotBeComparedIsRefused(String entry) throws Exception {
+        boolean answer = entry.contains("vastusSaatekirjale");
+        var wrong = new ArrayList<String>();
+        for (Case c : CASES) {
+            java.util.function.Consumer<Element> change = value -> {
+                Element analysis = value.parent().parent().parent();
+                analysis.select("> referenceRange").remove();
+                analysis.append(
+                        "<referenceRange><observationRange>" + c.reference() + "</observationRange></referenceRange>");
+                // Only this result is in the row, and it is the only one with its text.
+                value.closest("entry")
+                        .siblingElements()
+                        .select("> procedure > code")
+                        .forEach(e -> {
+                            if (e.attr("code")
+                                    .equals(value.closest("procedure")
+                                            .selectFirst("> code")
+                                            .attr("code"))) e.closest("entry").remove();
+                        });
+                value.after(c.value());
+                value.remove();
+            };
+            String selector = StrictRunTogetherTest.GRID;
+            byte[] cda = answer
+                    ? StrictRunTogetherTest.changed(entry, StrictRunTogetherTest.LAB + " > value[value]", change)
+                    : StrictRunTogetherTest.at(entry, 5, selector, change);
+            String outcome;
+            try {
+                String html =
+                        CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html();
+                String shown = Jsoup.parse("<x>" + c.value() + "</x>")
+                                .selectFirst("value")
+                                .hasAttr("value")
+                        ? c.value().replaceAll(".*value=\"([^\"]*)\"/>", "$1")
+                        : Jsoup.parse(c.value()).text();
+                outcome = Jsoup.parse(html).select("td, span").eachText().contains(shown + " (!)") ? MARKED : PLAIN;
+                if (outcome.equals(PLAIN)
+                        && !Jsoup.parse(html).select("td, span").eachText().contains(shown)) outcome = "not shown";
+            } catch (CdaXmlException refusal) {
+                outcome = refusal.getMessage().equals("UNSAFE_FIDELITY") ? REFUSED : refusal.getMessage();
+            }
+            // The table of 4.0 leaves out an analysis whose result is not a number (a known limit, its entry note).
+            String expected = entry.startsWith("4.") && !c.value().contains("PQ") ? "not shown" : c.outcome();
+            if (!outcome.equals(expected)) wrong.add(c + " is " + outcome);
+        }
+        assertEquals(List.of(), wrong, entry);
+    }
+
+    @Test
+    void everyTableThatMarksByComparingIsChecked() throws Exception {
+        var marks = new ArrayList<String>();
+        for (String entry : StrictCatalogue.pinned().entries().keySet()) {
+            String xsl = new String(
+                    CdaStylesheets.class
+                            .getResourceAsStream(CdaStylesheets.XSL_ROOT + entry)
+                            .readAllBytes(),
+                    java.nio.charset.StandardCharsets.UTF_8);
+            if (xsl.contains("template name=\"LaboriVäärtusNormistVäljas\"")) marks.add(entry);
+        }
+        assertEquals(9, marks.size(), marks.toString());
+        for (String entry : marks)
+            assertTrue(
+                    StrictCatalogue.pinned().entry(entry).records().values().stream()
+                            .anyMatch(r -> r.action() == StrictCatalogue.Action.COMPARED),
+                    entry);
+    }
+
+    /** The tables that a script draws on the published page. It reads 3,5 as 3 and 1 000 as 1. */
+    @Test
+    void aNumberThatTheScriptReadsInPartIsRefused() throws Exception {
+        String twin = new String(
+                LabViewEquivalenceTest.class
+                        .getResourceAsStream("strict-labs/cases/twin-number-in-part.xml")
+                        .readAllBytes(),
+                java.nio.charset.StandardCharsets.UTF_8);
+        String[][] cases = {
+            {"3.2", "3.5", "5.1", MARKED},
+            {"4.0", "3.5", "5.1", PLAIN},
+            {"4.0", "0.35e1", "5.1", PLAIN},
+            {"3.2", "3,5", "5.1", REFUSED},
+            {"5,9", "3.5", "5.5", REFUSED},
+            {"4", "1 000", "9 000", REFUSED},
+            {"4.0", "3.5", "abc", REFUSED},
+            {"3.2", "3,5", null, REFUSED},
+            {"3,2", "3.5", null, REFUSED},
+            {"5.9", null, "5,1", REFUSED},
+            {"5,9", null, "5.1", REFUSED},
+            {"5.9", null, "5.1", MARKED}
+        };
+        for (String[] c : cases) {
+            var doc = Jsoup.parse(twin, "", org.jsoup.parser.Parser.xmlParser());
+            doc.outputSettings().prettyPrint(false);
+            Element range = doc.selectFirst("observationRange > value");
+            for (int i = 1; i < 3; i++) {
+                Element bound = range.selectFirst(i == 1 ? "low" : "high");
+                if (c[i] == null) bound.remove();
+                else bound.attr("value", c[i]);
+            }
+            range.closest("observation").selectFirst("> value").attr("value", c[0]);
+            byte[] cda = doc.outerHtml().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            String name = String.join(" ", java.util.Arrays.asList(c));
+            if (c[3].equals(REFUSED)) {
+                var refusal = assertThrows(
+                        CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS), name);
+                assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), name);
+                continue;
+            }
+            String text = Jsoup.parse(CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS)
+                            .html())
+                    .text();
+            assertTrue(text.contains(c[0]), name);
+            assertEquals(c[3].equals(MARKED), text.contains(c[0] + " (!)"), name);
+        }
+    }
+}

@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/immuniseerimispass.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Standard: Immuniseerimispass ver.1 -->
+	<!-- Mall: Tehniline dokumendi tüüp [1] (konstantne väärtus) -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Mall: Standardi versiooni number: Immuniseerimispassi OID on "1.3.6.1.4.1.28284.6.1.1.281.1", versioon nr 1 (konstantne väärtus) -->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.281.1"/>
+	<!-- Mall: Dokumendi number [1] -->
+	<!-- Dokumendi numbri OID ja dokumendi number peavad moodustama unikaalse kombinatsiooni üle kõikide DL dokumentide -->
+	<!-- OID: 1.3.6.1.4.1.28284.6.2.4.96 tähistab Immuniseerimispassi. extension sisaldab digiloo poolt genereeritud numbrit (järjekorranumbrit) -->
+	<id root="1.3.6.1.4.1.28284.6.2.4.96" extension="1034"/>
+	<!-- Mall: Dokumendi tüüp: Immuniseerimispass  (konstantne väärtus) -->
+	<code code="83" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.5" codeSystemName="Dokumendi tüüp" displayName="Immuniseerimispass"/>
+	<!-- Mall: Pealkiri [1] (konstantne väärtus) -->
+	<title>Immuniseerimispass</title>
+	<!-- Mall: Koostamise aeg [1] formaadis AAAAKKPPTTMMSS (muutuv väärtus) -->
+	<effectiveTime value="20150904092700"/>
+	<!--Mall: Konfidentsiaalsus [1] -->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud"/>
+	<!-- Mall: Keel [1] (sisuliselt konstantne väärtus) -->
+	<languageCode code="EST"/>
+	<!--Mall: Versiooni number [1] (konstantne väärtus, sest see on dünaamiliselt genereeritud dokument) -->
+	<versionNumber value="1"/>
+	<!-- IMMUNISEERITAVA ISIKU ANDMED -->
+	<!-- Mall: Patsient [1] -->
+	<recordTarget typeCode="RCT">
+		<!-- isiku roll dokumendis (tehniline).  "PAT" - patsient -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi kood ja OID  [1] -->
+			<!-- OID määrab kas tegu on Eesti isikukoodiga või välisriigi isikukoodiga. Isikukood kirjutatakse "extension" juurde -->
+			<!-- Allolevas näites on Eesti isikukood. Välisriigi isikukoodi korral tuleb kasutada OIDi algusega -->
+			<!-- 1.3.6.1.4.1.28284.6.2.2.16 ja täiendada seda vastava riigi numbriga, näiteks Soome on .246, Saksamaa on .276 ja Läti on .428 -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!-- patsiendi eesnimi ja perekonnanimi  [1] -->
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perekonnanimi -->
+					<family>Cuusk</family>
+				</name>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- DOKUMENDI KOOSTAJA ANDMED. Koostajaks on alati Digilugu ehk Tervise infosüsteem -->
+	<!-- Mall: Autor ja vastutaja Digilugu [1] -->
+	<author typeCode="AUT">
+		<!-- Dokumendi kinnitamise aeg, formaadis AAAAKKPPTTMMSS (samane väärtus koostamise ajaga, sest tegu on genereeritud dokumendiga) -->
+		<time value="20150904092702"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- Vastutaja kood  [1] -->
+			<!-- See ja järgnevad on konstantsed väärtused, sest dokumendi genereerib TIS ehk Digilugu. -->
+			<!-- Atribuut on käigus XSD kohustuslikkuse nõude tõttu. -->
+			<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!-- Asutuse / süsteemi kood [1] (konstantne väärtus) -->
+				<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+				<!-- Asutuse / süsteemi nimi [1] (konstantne väärtus) -->
+				<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- VASTUTAJA ANDMED. Vastutajaks on alati Digilugu ehk Tervise infosüsteem -->
+	<!-- Mall: Autor ja vastutaja Digilugu [1] -->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- Vastutaja asutuse kood [1]. Analoogselt autori asutuse koodiga fikseeritud väärtus. -->
+				<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- SISUOSA ALGUS -->
+	<!-- Mall: Immuniseerimise sektsioon [1] -->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!-- IMMUNISEERIMINE, ALGUS -->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood (tehniline) "IMM" (konstantne väärtus) -->
+					<code code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.6" codeSystemName="Sektsiooni kodeering" displayName="Immuniseerimine"/>
+					<!-- sektsiooni pealkiri (konstantne väärtus) -->
+					<title>Immuniseerimine</title>
+					<!-- sektsiooni sisu inimloetaval kujul -->
+					<text>
+						<paragraph>
+							<content>
+Immuniseerimine 05.06.2015
+Mille vastu: Tuberkuloos 
+Vaktsiin: BCG VACCINE SSI 
+Partii: ABS32413 
+Annus: 0.75 ml
+Annuse kordsus: 1 
+Immuniseerija: Laine Mere Registreerimiskood D90004 
+Asutus: Pelgulinna Sünnitusmaja
+Järgmine immuniseerimine: 20.05.2025
+							</content>
+						</paragraph>
+						<paragraph>
+							<content>
+Immuniseerimine 10.10.2015
+Mille vastu: Difteeria, Teetanus, Läkaköha
+Vaktsiin: INFANRIX-IPV+HIB 
+Partii: DIF00028 
+Annus: 0.5 ml
+Annuse kordsus: 1 
+Immuniseerija: Maire Jänes Registreerimiskood N90002 
+Asutus: OÜ Perearst Marika Teder
+Järgmine immuniseerimine: Immuniseerimine lõpetatud 
+							</content>
+						</paragraph>
+					</text>
+					<!-- Mall: Immuniseerimine [0..*] -->
+			<!--======================================-->
+			<!-- Immuniseerimise näidise esimene rida -->
+			<!--======================================-->
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- protseduuri tüüp (tehniline) [1] -->
+							<code code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.10.1" codeSystemName="Protseduuri tüüp" displayName="Immuniseerimine"/>
+							<!-- staatus = "completed" [1] -->
+							<statusCode code="completed"/>
+							<!-- immuniseerimise kuupäev formaadis AAAAKKPP  [1] -->
+							<effectiveTime value="20150605"/>
+							<!-- mille vastu immuniseeriti [1..M] (siin võib olla mitu rida, kui üks vaktsiin annab immuunsust mitme haiguse vastu) -->
+							<methodCode code="110" codeSystem="1.3.6.1.4.1.28284.6.2.1.278.1" codeSystemName="Vaktsiinvälditavad haigused ja haigustekitajad" displayName="Tuberkuloos"/>
+							<!--===== immuniseerimise andmete loogilise järjekorra katkestus XSD atribuutide järjekorrast tuleneval põhjusel =======-->
+							<!-- Mall: Immuniseerija  [1] (isiku ja asutuse andmed, kes immuniseerimise vahetult teostas) -->
+							<performer typeCode="PRF">
+								<!-- tervishoiutöötaja roll (tehniline) [1] -->
+								<modeCode code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="immuniseerija"/>
+								<assignedEntity>
+									<!-- tervishoiutöötaja kood [1] -->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+									<!-- tervishoiutöötaja tüüp (tehniline) [1] -->
+									<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+									<!-- tervishoiutöötaja ees- ja perekonnanimi [1] -->
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<!-- eesnimi-->
+											<given>Laine</given>
+											<!-- perekonnanimi-->
+											<family>Mere</family>
+										</name>
+									</assignedPerson>
+								</assignedEntity>
+							</performer>
+							<!-- Mall: Allikas [1] (dokumendi ja seal oleva koostaja andmed millest immuniseerimise andmed võeti) -->
+							<author typeCode="AUT">
+								<!-- allika (dokumendi koostamise) aeg formaadis AAAAKKPP  [1] -->
+								<time value="201506050"/>
+								<assignedAuthor classCode="ASSIGNED">
+									<!-- tervishoiutöötaja kood [1] -->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+									<assignedPerson>
+										<!-- tervishoiutöötaja ees- ja perekonnanimi [1] -->
+										<name>
+											<family>Laine</family>
+											<given>Mere</given>
+										</name>
+									</assignedPerson>
+									<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+										<!-- asutuse registrikood või FIE isikukood (dokumendi väljastaja asutus) [1] -->
+										<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="90005937"/>
+										<!-- tervishoiuasutuse nimi [1] -->
+										<name>Pelgulinna Sünnitusmaja</name>
+									</representedOrganization>
+								</assignedAuthor>
+							</author>
+							<!-- allika kirjeldamine jätkub malliga Allikdokument (vt. lõiku <reference><externalDocument>) -->
+							<!-- ========= -->
+							<!-- Immuniseerimise sisuandmed jätkuvad -->
+							<!-- vaktsiin ja annus algus -->
+							<entryRelationship typeCode="REFR">
+								<!-- manustatud annuse kordsus  [1] (näitab mitmes immuniseerimine antud immuniseerimise sarjas. Võimalik vaid täisarvulised väärtused 1 kuni 6 ) -->
+								<sequenceNumber value="1"/>
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- manustatud annus (unit="ml" on konstantne väärtus) [1] -->
+									<doseQuantity value="0.75" unit="ml"/>
+									<!-- vaktsiini iseloomustavad andmed  [1] -->
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<!-- immuunpreparaadi nimetus [1] (kommertstoote nimetus) -->
+												<name>BCG VACCINE SSI</name>
+												<!-- partii number [1] -->
+												<lotNumberText>ABS32413</lotNumberText>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+								</substanceAdministration>
+							</entryRelationship>
+							<!-- järgmise immuniseerimise korra andmed [1] -->
+							<entryRelationship typeCode="REFR">
+								<procedure classCode="PROC" moodCode="INT">
+								    <!-- protseduuri tüüp (tehniline) [1] (konstantsed väärtused järgmise immuniseerimise aja ütlemiseks) -->
+								    <code code="171279008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Järgmise immuniseerimise kuupäev"/> 
+									<!-- järgmise immuniseerimise kuupäev formaadis AAAAKKPP, täitmine kohustuslik, kui pole viimane immuniseerimine. -->
+									<effectiveTime value="20250520"/>
+								</procedure>
+							</entryRelationship>
+							<!-- Mall: Allikdokument [1] -->
+							<reference typeCode="REFR">
+								<externalDocument>
+									<!-- dokumendi number [1] (näites toodud OID on väljamõeldud, mis peaks muidu tähistama asutuse jaoks registreeritud dokumendi OIDi -->
+									<!-- extension lahtris on viidatava asutuse dokumendi number. OID ja number peavad moodustama unikaalse tunnuse) -->
+									<id root="1.3.6.1.4.1.28284.1.1666.2.2.6" extension="2943"/>
+									<!-- dokumendi liik [1] -->
+									<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.6" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+									<!-- versiooni number [1] -->
+									<versionNumber value="1"/>
+								</externalDocument>
+							</reference>
+						</procedure>
+					</entry>
+			<!--====================================-->
+			<!-- Immuniseerimise näidise teine rida -->
+			<!--====================================-->					
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<!-- protseduuri tüüp (tehniline) [1] -->
+							<code code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.10.1" codeSystemName="Protseduuri tüüp" displayName="Immuniseerimine"/>
+							<!-- staatus = "completed" [1] -->
+							<statusCode code="completed"/>
+							<!-- immuniseerimise kuupäev formaadis AAAAKKPP [1] -->
+							<effectiveTime value="20151010"/>
+							<!-- mille vastu immuniseeriti [1] (näide kolme haiguse vastu immuniseerimisest) -->
+							<methodCode code="102" codeSystem="1.3.6.1.4.1.28284.6.2.1.278.1" codeSystemName="Vaktsiinvälditavad haigused ja haigustekitajad" displayName="Difteeria"/>
+							<methodCode code="109" codeSystem="1.3.6.1.4.1.28284.6.2.1.278.1" codeSystemName="Vaktsiinvälditavad haigused ja haigustekitajad" displayName="Teetanus"/>
+							<methodCode code="105" codeSystem="1.3.6.1.4.1.28284.6.2.1.278.1" codeSystemName="Vaktsiinvälditavad haigused ja haigustekitajad" displayName="Läkaköha"/>
+							<!--===== immuniseerimise andmete katkestus =======-->
+							<!-- Mall: Immuniseerija  [1] (see plokk asub immuniseerimise andmete vahel, sest XSD seda nõuab) -->
+							<performer typeCode="PRF">
+								<!-- tervishoiutöötaja roll (tehniline) [1] -->
+								<modeCode code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="immuniseerija"/>
+								<assignedEntity>
+									<!-- tervishoiutöötaja kood [1] -->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="N90002"/>
+									<!-- tervishoiutöötaja tüüp (tehniline) [1] -->
+									<code code="NURSE" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="õde"/>
+									<!-- tervishoiutöötaja ees- ja perekonnanimi [1] -->
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<!-- eesnimi-->
+											<given>Maire</given>
+											<!-- perekonnanimi-->
+											<family>Jänes</family>
+										</name>
+									</assignedPerson>
+								</assignedEntity>
+							</performer>
+							<!-- Mall: Allikas [1] (dokumendi ja seal oleva koostaja andmed millest immuniseerimise andmed võeti) -->
+							<author typeCode="AUT">
+								<!-- allika (dokumendi koodstamise) aeg formaadis AAAAKKPP [1] -->
+								<time value="20151010"/>
+								<assignedAuthor classCode="ASSIGNED">
+									<!-- tervishoiutöötaja kood [1] (OID on konstantne) -->
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90005"/>
+									<assignedPerson>
+										<!-- tervishoiutöötaja ees- ja perekonnanimi [1] -->
+										<name>
+											<given>Teder</given>
+											<family>Marika</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+										<!-- asutuse registrikood või FIE isikukood  [1] -->
+										<id root="1.3.6.1.4.1.28284.4" extension="10931120"/>
+										<!-- tervishoiuasutuse nimi [1] -->
+										<name>OÜ Perearst Marika Teder</name>
+									</representedOrganization>
+								</assignedAuthor>
+							</author>
+							<!-- immuniseerimise andmete jätk -->
+							<!-- vaktsiin ja annus algus -->
+							<entryRelationship typeCode="REFR">
+								<!-- manustatud annuse kordsus  [1] (antud näites teine ja viimane immuniseerimine selle preparaadi sarjas) -->
+								<sequenceNumber value="2"/>
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- manustatud annus (unit="ml" on konstantne väärtus) [1] -->
+									<doseQuantity value="0.5" unit="ml"/>
+									<!-- vaktsiini algus [1] -->
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<!-- vaktsiini kood ja nimetus [1] -->
+												<code code="J07CA06" codeSystem="2.16.840.1.113883.6.73" codeSystemName="WHO Anatomical Therapeutic Chemical classification" displayName="Diphtheria toxoid Tetanus toxoid Pertussis, purified antigen Poliomyelitis, trivalent, inactivated"/>
+												<!-- immuunpreparaadi nimetus [1] -->
+												<name>Infanrix-IPV+Hib</name>
+												<!-- partii number [1] -->
+												<lotNumberText>DIF00028</lotNumberText>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+								</substanceAdministration>
+							</entryRelationship>
+							<!-- järgmise immuniseerimise korra andmed [1] -->
+							<entryRelationship typeCode="REFR">
+								<procedure classCode="PROC" moodCode="INT">
+								    <!-- protseduuri tüüp (tehniline) [1] (konstantsed väärtused immuniseerimise lõpetamise ütlemiseks) -->
+									<code code="171258008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Immuniseerimine lõpetatud"/> 
+									<!-- immuniseerimine lõpetatud, täidetud kui antud immuniseerimist rohkem vaja ei ole. Kuupäeva ei näidata. -->
+									<text>Immuniseerimine on lõpetatud.</text>
+								</procedure>
+							</entryRelationship>
+							<!-- Mall: Allikdokument [1] --> 
+							<reference typeCode="REFR">
+								<externalDocument>
+									<!-- dokumendi number [1] (näites on OÜ Perearst Marika Teder päevaravi epikriisi dokumendi OID ja välja mõeldud järjekorranumber) -->
+									<id root="1.3.6.1.4.1.28284.1.29.2.2.8" extension="4031"/>
+									<!-- dokumendi tüüp [1] -->
+									<code code="84" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.6" codeSystemName="Dokumendi tüüp" displayName="Immuniseerimise teatis"/>
+									<!-- versiooni number [1] (antud näites on tegu teise versiooniga) -->
+									<versionNumber value="2"/>
+								</externalDocument>
+							</reference>
+						</procedure>
+					</entry>					
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>

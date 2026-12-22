@@ -1,0 +1,98 @@
+# 5.2/vastusSaatekirjale.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
+# lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
+entry	5.2/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1.1 and 1.2 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
+hide	class	div_show_only_in_print
+hide	class	hidden
+hide	class	regular-checkbox
+hide	class	show_cell_only_in_print
+hide	class	show_in_print
+hide	class	show_table_row_in_print
+hide	class	show_text_in_print
+preline	class	text_content
+flag	class	abnormal_analysis_value
+flag	class	abnormal_analysis_valueabnormal_analysis_value
+site	5.2/vastusSaatekirjale.xsl	16	meta	DROP	page metadata
+site	5.2/vastusSaatekirjale.xsl	17	meta	DROP	page metadata
+site	5.2/vastusSaatekirjale.xsl	18	script	DROP	page script; strict output runs no script
+site	5.2/vastusSaatekirjale.xsl	28	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	5.2/vastusSaatekirjale.xsl	160	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	5.2/vastusSaatekirjale.xsl	265	div	DROP	side bar: section navigation menu and print menu
+site	5.2/vastusSaatekirjale.xsl	274	div	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	327	tr	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	337	tr	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	348	tr	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	363	tr	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	408	a	DROP	toggle link text for content that is kept
+site	5.2/vastusSaatekirjale.xsl	711	th	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	715	a	DROP	toggle link text for content that is kept
+site	5.2/vastusSaatekirjale.xsl	731	span	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	736	td	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	747	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/vastusSaatekirjale.xsl	748	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/vastusSaatekirjale.xsl	753	div	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	816	th	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	821	a	DROP	toggle link text for content that is kept
+site	5.2/vastusSaatekirjale.xsl	826	a	DROP	toggle link text for content that is kept
+site	5.2/vastusSaatekirjale.xsl	874	td	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	876	span	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	911	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/vastusSaatekirjale.xsl	912	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/vastusSaatekirjale.xsl	915	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/vastusSaatekirjale.xsl	916	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/vastusSaatekirjale.xsl	921	div	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	997	div	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1096	span	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1098	th	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1105	a	DROP	toggle link text for content that is kept
+site	5.2/vastusSaatekirjale.xsl	1122	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
+site	5.2/vastusSaatekirjale.xsl	1132	span	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1143	td	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1150	td	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1158	td	KEEP	pathology: the first cell after the alternative code, which the page leaves out where there is none (HTML policy rule 15)
+site	5.2/vastusSaatekirjale.xsl	1190	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/vastusSaatekirjale.xsl	1191	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/vastusSaatekirjale.xsl	1202	td	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1212	td	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1234	td	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1262	div	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1333	a	DROP	toggle link text for content that is kept
+site	5.2/vastusSaatekirjale.xsl	1385	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/vastusSaatekirjale.xsl	1386	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/vastusSaatekirjale.xsl	1397	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/vastusSaatekirjale.xsl	1398	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/vastusSaatekirjale.xsl	1406	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/vastusSaatekirjale.xsl	1407	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/vastusSaatekirjale.xsl	1438	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/vastusSaatekirjale.xsl	1439	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/vastusSaatekirjale.xsl	1481	span	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1483	th	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1486	span	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1503	span	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1507	td	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1515	span	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1541	td	KEEP	lab result; the class the stylesheet computes for it alone marks an abnormal one
+site	5.2/vastusSaatekirjale.xsl	1557	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/vastusSaatekirjale.xsl	1558	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/vastusSaatekirjale.xsl	1566	span	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1588	td	KEEP	lab result; the class the stylesheet computes for it alone marks an abnormal one
+site	5.2/vastusSaatekirjale.xsl	1606	div	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1984	tr	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1996	tr	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	2006	tr	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	2016	tr	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	2031	div	KEEP	content the screen view shows only in print or on click
+site	5.2/vastusSaatekirjale.xsl	1494	a	DROP	screen-only toggle link in the lab table heading; the specimens it opens are kept
+follows	5.2/vastusSaatekirjale.xsl	1158	1143	1150
+own-row	5.2/vastusSaatekirjale.xsl	1122
+site	5.2/vastusSaatekirjale.xsl	1461	td	KEEP	a result of the lab table; the note before the table is about it
+site	5.2/vastusSaatekirjale.xsl	1342	table	KEEP	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+note	5.2/vastusSaatekirjale.xsl	1342	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	1461
+site	5.2/vastusSaatekirjale.xsl	1520	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1542	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1570	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1589	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1728	variable	COMPARED	a result the page cannot compare with this reference would stand without a mark; it is refused (HTML policy rule 24)
+site	5.2/vastusSaatekirjale.xsl	1350	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
+site	5.2/vastusSaatekirjale.xsl	1551	for-each	APART	several remarks would follow each other with nothing between them; refused when their numbers would touch (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1597	for-each	APART	several remarks would follow each other with nothing between them; refused when their numbers would touch (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1852	param	REFERENCE	text, bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)

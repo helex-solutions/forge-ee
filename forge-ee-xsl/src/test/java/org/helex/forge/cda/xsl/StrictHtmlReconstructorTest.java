@@ -20,7 +20,8 @@ class StrictHtmlReconstructorTest {
                             "hide\tt/e.xsl\tclass\tshow-in-print",
                             "hide\tt/e.xsl\tid\tprint-select",
                             "preline\tt/e.xsl\tclass\ttext-content",
-                            "flag\tt/e.xsl\tclass\tred-left-border",
+                            "flag\tt/e.xsl\tclass\tred-left-border\tbox",
+                            "flag\tt/e.xsl\tclass\tabnormal\ttext",
                             "record\tR000000000001\tt/e.xsl\t" + SHA + "\t/a[1]\tdiv\tDROP\tmenu",
                             "record\tR000000000002\tt/e.xsl\t" + SHA + "\t/a[2]\tp\tKEEP\tprint-only text",
                             "record\tR000000000003\tt/e.xsl\t" + SHA + "\t/a[3]\tinput\tCONTROL\tclinical checkbox",
@@ -33,6 +34,9 @@ class StrictHtmlReconstructorTest {
                             "record\tR000000000009\tt/e.xsl\t" + SHA + "\t/a[9]\ttitle\tDROP\ta title not to show",
                             "record\tR00000000000a\tt/e.xsl\t" + SHA + "\t/a[10]\ttitle\tKEEP\tthe page title",
                             "record\tR00000000000b\tt/e.xsl\t" + SHA + "\t/a[11]\ttd\tKEEP\tfinding cell",
+                            "record\tR00000000000c\tt/e.xsl\t" + SHA + "\t/a[12]\tspan\tKEEP\tlab result",
+                            "record\tR00000000000d\tt/e.xsl\t" + SHA + "\t/a[13]\ttable\tKEEP\tsecond table",
+                            "heading\tR00000000000d\tTäiendvaade",
                             "")
                     .getBytes(StandardCharsets.UTF_8))
             .entry("t/e.xsl");
@@ -247,6 +251,12 @@ class StrictHtmlReconstructorTest {
         assertTrue(reconstruct(cell).contains("<td>Süda (!)</td>"));
         assertTrue(reconstruct(cell.replace("red-left-border", "x")).contains("<td>Süda</td>"));
         assertEquals("UNSAFE_FIDELITY", failure(cell.replace(mark("R00000000000b"), "")));
+        // The older epicrises mark a lab result on a span inside its cell.
+        String span = "<table><tr><td>1 <span class='red-left-border'" + mark("R00000000000c")
+                + "><b>361</b></span></td></tr></table>";
+        assertEquals(
+                "1 361 (!)", Jsoup.parse(reconstruct(span)).selectFirst("td").text());
+        assertEquals("UNSAFE_FIDELITY", failure(span.replace(mark("R00000000000c"), "")));
         assertEquals("UNSAFE_FIDELITY", failure("<p class='red-left-border'" + mark("R000000000002") + ">x</p>"));
         // The lab module writes the same marker.
         try (var in = CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + "strict/labs.xsl")) {
@@ -347,6 +357,80 @@ class StrictHtmlReconstructorTest {
         assertEquals("UNSAFE_FIDELITY", failure("<iframe" + mark("R000000000008") + ">x</iframe><p>after</p>"));
         assertEquals("UNSAFE_FIDELITY", failure("<script" + mark("R000000000006") + ">x()</script>"));
         assertEquals("UNSAFE_FIDELITY", failure("<template" + mark("R000000000006") + "><p>x</p></template>"));
+    }
+
+    @Test
+    void theNursingEpicrisisStylesPassAndTheirNeighboursDoNot() {
+        var doc = Jsoup.parse(reconstruct("<h2 style='padding-top: 0px'>Algus</h2><p style='color:brown'>"
+                + "<b>KINNITAMATA EPIKRIIS - TEENUS JÄTKUB!</b></p>"));
+        assertEquals("Algus", doc.selectFirst("h2").text());
+        assertEquals(
+                "KINNITAMATA EPIKRIIS - TEENUS JÄTKUB!",
+                doc.selectFirst("p > b").text());
+        assertTrue(doc.select("[style]").isEmpty());
+        for (String style : new String[] {"padding-top:-20px", "padding:0px", "color:brown;background:brown"})
+            assertEquals("UNSAFE_FIDELITY", failure("<p style='" + style + "'>1</p>"), style);
+    }
+
+    /** A missing result compared with a reference "differs" from it, but a red colour on no text shows nothing. */
+    @Test
+    void anEmptyElementIsMarkedOnlyWhereThePageShowsTheMarkWithoutText() {
+        String text = "<p>a<span class=abnormal" + mark("R00000000000c") + ">%s</span>b</p>";
+        assertEquals("a7 (!)b", reconstructText(text.formatted("7")));
+        for (String nothing : new String[] {"", " ", "&nbsp;", "\u200b\u2060", "<b></b>"})
+            assertFalse(reconstructText(text.formatted(nothing)).contains("!"), nothing);
+        String cell = "<table><tr><td class=red-left-border" + mark("R00000000000b") + ">%s</td></tr></table>";
+        assertEquals("x (!)", reconstructText(cell.formatted("x")));
+        assertEquals("(!)", reconstructText(cell.formatted("")));
+    }
+
+    @Test
+    void aDecidedHeadingStandsBeforeItsTableEachTimeAndNowhereElse() {
+        String second = "<table" + mark("R00000000000d") + "><tr><td>2</td></tr></table>";
+        var doc = Jsoup.parse(reconstruct("<table><tr><td>1</td></tr></table>" + second + "<p>x</p>" + second));
+        assertEquals("1 Täiendvaade 2 x Täiendvaade 2", doc.body().text());
+        assertEquals(2, doc.select("h2 + table").size());
+        assertEquals("1", reconstructText("<table><tr><td>1</td></tr></table>"));
+        // In quirks mode a table stays in an open paragraph, which the heading would close.
+        assertEquals("UNSAFE_FIDELITY", failure("<!DOCTYPE><p>x" + second));
+    }
+
+    /** It lets a long run wrap; the characters a reader reads or copies stay the document's. */
+    @Test
+    void aBreakOpportunityIsKeptAndAddsNoCharacter() {
+        String html = reconstruct("<p>1234567<wbr>89012<b>AB<wbr>CD</b></p>");
+        assertTrue(html.contains("1234567<wbr>89012<b>AB<wbr>CD</b>"), html);
+        assertEquals("123456789012ABCD", Jsoup.parse(html).body().text());
+    }
+
+    private static String reconstructText(String input) {
+        return Jsoup.parse(reconstruct(input)).body().text();
+    }
+
+    /** What Chrome draws: "10" for the first; the refused ones read as 10, 10 and 109 on the page itself. */
+    @Test
+    void onlyContentIsUnwrappedUnderAPrefix() {
+        assertEquals("a 10 b", reconstructText("<p>a <ns:content styleCode='Bold'>1</ns:content>0 b</p>"));
+        assertEquals("a b", reconstructText("<p>a <x:content/>b</p>"));
+        for (String joined : new String[] {
+            "1<ns:br></ns:br>0",
+            "<ns:paragraph>1</ns:paragraph><ns:paragraph>0</ns:paragraph>",
+            "10<ns:sup>9</ns:sup>",
+            "H<ns:sub>2</ns:sub>O",
+            "<ns:table>1</ns:table>",
+            "<a:b:content>1</a:b:content>"
+        }) assertEquals("UNSAFE_FIDELITY", failure("<p>" + joined + "</p>"), joined);
+        assertEquals("UNSAFE_FIDELITY", failure("<p><ns:content style='display:none'>1</ns:content></p>"));
+    }
+
+    @Test
+    void theOldAnswersTextSizePassesAndNoOtherDoes() {
+        var doc = Jsoup.parse(reconstruct("<table style='font-size: 12px;line-height: 17px;'><tr><td><b>Sugu: </b>"
+                + "<span>naine</span></td></tr></table>"));
+        assertEquals("Sugu: naine", doc.selectFirst("table td").text());
+        assertTrue(doc.select("[style]").isEmpty());
+        for (String style : new String[] {"font-size:1px", "font-size:12%", "line-height:0", "line-height:1px"})
+            assertEquals("UNSAFE_FIDELITY", failure("<p style='" + style + "'>1</p>"), style);
     }
 
     @Test

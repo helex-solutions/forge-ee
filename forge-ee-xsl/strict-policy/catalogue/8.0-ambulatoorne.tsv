@@ -1,0 +1,149 @@
+# 8.0/ambulatoorne.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. The file is the same in 8.0, 8.1 and 9.0;
+# the shared lab and finding templates are classified as in the epicrisis and referral of this version.
+entry	8.0/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); where one immunisation entry holds several vaccines the page shows the name, batch and dose of the first alone and says nothing of the others, and so does strict until it marks such a place (HTML policy rule 22, known limits)
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	class	openable
+hide	class	show-cell-only-in-print
+hide	id	analysis_table_print
+hide	id	print-select
+hide	id	print-version-part
+preline	class	text-content
+preline	class	description-text
+flag	class	red-left-border
+module	strict/labs-8.0.xsl	forge-owned lab view for the 8.0 lab script and template: labs.xsl with the remark rows of the 8.0 template
+site	8.0/ambulatoorne.xsl	63	meta	DROP	page metadata
+site	8.0/ambulatoorne.xsl	64	meta	DROP	page metadata
+site	8.0/ambulatoorne.xsl	66	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
+site	8.0/ambulatoorne.xsl	71	style	DROP	print stylesheet; print layout is not rendered
+site	8.0/ambulatoorne.xsl	77	script	DROP	page script; strict output runs no script
+site	8.0/ambulatoorne.xsl	194	div	DROP	side bar: section navigation menu and print menu
+site	8.0/ambulatoorne.xsl	300	div	DROP	print options panel: print checkboxes and print button
+site	8.0/ambulatoorne.xsl	405	div	KEEP	case, document number and version shown only in print; not repeated on screen
+site	8.0/ambulatoorne.xsl	418	div	DROP	header of a partial print; repeats the identifiers of print-version-all
+site	8.0/ambulatoorne.xsl	449	a	DROP	toggle link text for content that is kept
+site	8.0/ambulatoorne.xsl	455	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	495	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	510	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	542	a	DROP	show-all toggle link; the content it reveals is kept
+site	8.0/ambulatoorne.xsl	610	div	KEEP	stays by department, shown on screen by a toggle link
+site	8.0/ambulatoorne.xsl	1030	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	8.0/ambulatoorne.xsl	1034	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	8.0/ambulatoorne.xsl	1300	th	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	8.0/ambulatoorne.xsl	1304	a	DROP	toggle link text for content that is kept
+site	8.0/ambulatoorne.xsl	1317	span	KEEP	code prefix shown only in print
+site	8.0/ambulatoorne.xsl	1325	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	1339	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1340	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1345	div	KEEP	expandable details, hidden until opened on screen
+site	8.0/ambulatoorne.xsl	1401	a	DROP	toggle link text for content that is kept
+site	8.0/ambulatoorne.xsl	1433	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1434	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1439	div	KEEP	expandable details, hidden until opened on screen
+site	8.0/ambulatoorne.xsl	1606	a	DROP	toggle link text for content that is kept
+site	8.0/ambulatoorne.xsl	1733	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1734	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1760	div	KEEP	expandable details, hidden until opened on screen
+site	8.0/ambulatoorne.xsl	1779	a	DROP	toggle link text for content that is kept
+site	8.0/ambulatoorne.xsl	1792	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1793	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1802	div	KEEP	expandable details, hidden until opened on screen
+site	8.0/ambulatoorne.xsl	1823	a	DROP	toggle link text for content that is kept
+site	8.0/ambulatoorne.xsl	1834	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1835	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1851	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1852	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	1871	div	KEEP	expandable details, hidden until opened on screen
+site	8.0/ambulatoorne.xsl	1886	div	KEEP	expandable details, hidden until opened on screen
+site	8.0/ambulatoorne.xsl	1958	th	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	8.0/ambulatoorne.xsl	1972	a	DROP	toggle link text for content that is kept
+site	8.0/ambulatoorne.xsl	1975	a	DROP	toggle link text for content that is kept
+site	8.0/ambulatoorne.xsl	2023	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	2025	span	KEEP	code prefix shown only in print
+site	8.0/ambulatoorne.xsl	2067	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	2068	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	2071	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	2072	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	2077	div	KEEP	expandable details, hidden until opened on screen
+site	8.0/ambulatoorne.xsl	2147	div	KEEP	expandable details, hidden until opened on screen
+site	8.0/ambulatoorne.xsl	2242	span	KEEP	code prefix shown only in print
+site	8.0/ambulatoorne.xsl	2245	th	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	8.0/ambulatoorne.xsl	2253	a	DROP	toggle link text for content that is kept
+site	8.0/ambulatoorne.xsl	2284	span	KEEP	code prefix shown only in print
+site	8.0/ambulatoorne.xsl	2295	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	8.0/ambulatoorne.xsl	2302	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	2311	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	8.0/ambulatoorne.xsl	2347	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	2348	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	2359	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	2369	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	8.0/ambulatoorne.xsl	2392	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	2423	div	KEEP	expandable details, hidden until opened on screen
+site	8.0/ambulatoorne.xsl	2557	tr	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	8.0/ambulatoorne.xsl	2656	a	DROP	toggle link text for content that is kept
+site	8.0/ambulatoorne.xsl	2704	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	2705	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	8.0/ambulatoorne.xsl	2710	div	KEEP	expandable details, hidden until opened on screen
+site	8.0/ambulatoorne.xsl	2926	h2	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	8.0/ambulatoorne.xsl	2927	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	8.0/ambulatoorne.xsl	2937	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	8.0/ambulatoorne.xsl	3027	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	3039	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	3049	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	3062	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	3200	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	3243	td	KEEP	content the screen view shows only in print or on click
+site	8.0/ambulatoorne.xsl	3349	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	8.0/common/templates/analysis-template.xsl	33	div	UNSUPPORTED	lab table the published page fills with its script; strict/labs.xsl overrides this template, so the site is reached only without that module
+site	8.0/common/templates/analysis-template.xsl	175	div	UNSUPPORTED	older lab table: column visibility depends on nth-child screen rules and a script toggle; not classified
+site	8.0/common/templates/analysis-template.xsl	17	div	DROP	raw source copy inside a comment for the lab-results script; never displayed
+site	8.0/common/templates/analysis-template.xsl	234	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	235	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	246	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	247	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	255	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	256	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	288	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	289	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	89	a	DROP	toggle link text for content that is kept
+site	8.0/common/templates/obj_leid-template.xsl	124	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	146	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	168	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	190	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	212	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	234	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	324	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	347	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	702	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	720	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	721	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	743	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	774	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	775	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	798	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	832	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	833	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	869	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	898	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	899	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	921	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	939	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	940	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	962	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	980	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	981	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	1003	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/common/templates/obj_leid-template.xsl	1021	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/obj_leid-template.xsl	1022	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/ambulatoorne.xsl	2249	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.0/ambulatoorne.xsl	2330	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.0/ambulatoorne.xsl	2378	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.0/ambulatoorne.xsl	2397	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.0/ambulatoorne.xsl	2239	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	8.0/ambulatoorne.xsl	2281	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	8.0/ambulatoorne.xsl	2334	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	8.0/ambulatoorne.xsl	2339	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	8.0/ambulatoorne.xsl	2346	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+follows	8.0/ambulatoorne.xsl	2346	2334	2339

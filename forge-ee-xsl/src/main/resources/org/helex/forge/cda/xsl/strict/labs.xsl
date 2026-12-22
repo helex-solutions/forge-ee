@@ -226,6 +226,18 @@
                           else xs:double(replace(string($m), '^\+', ''))"/>
   </xsl:function>
 
+  <!--
+    A number the page compares as parseFloat reads it. The script reads "3,5" as 3 and "1 000" as 1, so a result would
+    stand without a mark, or with one, by a bound nobody wrote: refused. A coded result or a text beside a bound is no
+    number at all, and the page marks it; a blank is no number either.
+  -->
+  <xsl:function name="fl:compared" as="xs:double">
+    <xsl:param name="s" as="xs:string?"/>
+    <xsl:param name="numeric" as="xs:boolean"/>
+    <xsl:sequence select="if ($numeric and normalize-space($s) != '' and string(fl:num($s)) = 'NaN')
+        then fl:refuse('a result or a bound that is not a plain number') else fl:pf($s)"/>
+  </xsl:function>
+
   <!-- Number(): the whole string as a decimal literal after trimming, '' is 0, anything else NaN. -->
   <xsl:function name="fl:num" as="xs:double">
     <xsl:param name="s" as="xs:string?"/>
@@ -269,14 +281,15 @@
   -->
   <xsl:function name="fl:lowest" as="xs:double">
     <xsl:param name="raw" as="xs:string*"/>
-    <xsl:variable name="numbers" select="$raw ! fl:pf(.)"/>
+    <xsl:variable name="numbers" select="if (count($raw) = 1) then fl:compared($raw, true()) else $raw ! fl:pf(.)"/>
     <xsl:choose>
       <xsl:when test="empty($raw)"><xsl:sequence select="xs:double('NaN')"/></xsl:when>
       <xsl:when test="count($raw) = 1"><xsl:sequence select="$numbers"/></xsl:when>
       <xsl:otherwise>
         <!-- Correction: the lowest number, where the page takes the first in text order ("10" before "9"). -->
         <xsl:sequence select="if (some $n in $numbers satisfies string($n) = 'NaN')
-            then fl:refuse('an interval with a value that is not a number against a lower bound') else min($numbers)"/>
+            then fl:refuse('an interval with a value that is not a number against a lower bound')
+            else min($raw ! fl:compared(., true()))"/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:function>
@@ -284,7 +297,7 @@
   <!-- highestValue: the last candidate (high, else low, else the value). -->
   <xsl:function name="fl:highest" as="xs:double">
     <xsl:param name="raw" as="xs:string*"/>
-    <xsl:sequence select="if (empty($raw)) then xs:double('NaN') else fl:pf($raw[last()])"/>
+    <xsl:sequence select="if (empty($raw)) then xs:double('NaN') else fl:compared($raw[last()], true())"/>
   </xsl:function>
 
   <!-- ===== Dates ===== -->
@@ -444,7 +457,11 @@
               </xsl:when>
               <xsl:otherwise>
                 <!-- Correction: at an inclusive bound, equal as numbers ("3.50" at "3.5"); the page compares text. -->
-                <xsl:sequence select="(fl:pf($lo) lt fl:pf($value) and fl:pf($value) lt fl:pf($hi))
+                <xsl:variable name="numeric" select="exists(fl:attr($v, 'value'))"/>
+                <xsl:variable name="n" select="fl:compared($value, $numeric)"/>
+                <xsl:variable name="l" select="fl:compared($lo, $numeric)"/>
+                <xsl:variable name="h" select="fl:compared($hi, $numeric)"/>
+                <xsl:sequence select="($l lt $n and $n lt $h)
                                       or (fl:inclusive($low) and fl:at-bound($lo, $value))
                                       or (fl:inclusive($high) and fl:at-bound($hi, $value))"/>
               </xsl:otherwise>
@@ -453,12 +470,12 @@
           <xsl:when test="exists($low) and empty($high)">
             <xsl:variable name="lo" select="(fl:first-attr($low, 'value'), '')[1]"/>
             <xsl:variable name="n" select="fl:lowest($candidates)"/>
-            <xsl:sequence select="fl:pf($lo) lt $n or (fl:inclusive($low) and fl:eq-num($lo, $n))"/>
+            <xsl:sequence select="fl:compared($lo, exists($candidates)) lt $n or (fl:inclusive($low) and fl:eq-num($lo, $n))"/>
           </xsl:when>
           <xsl:when test="empty($low) and exists($high)">
             <xsl:variable name="hi" select="(fl:first-attr($high, 'value'), '')[1]"/>
             <xsl:variable name="n" select="fl:highest($candidates)"/>
-            <xsl:sequence select="fl:pf($hi) gt $n or (fl:inclusive($high) and fl:eq-num($hi, $n))"/>
+            <xsl:sequence select="fl:compared($hi, exists($candidates)) gt $n or (fl:inclusive($high) and fl:eq-num($hi, $n))"/>
           </xsl:when>
           <xsl:when test="(exists(fl:kids($rnum, 'high')) and exists(fl:kids($rden, 'high')))
                           or (exists(fl:kids($rnum, 'low')) and exists(fl:kids($rden, 'low')))
@@ -477,14 +494,14 @@
               </xsl:when>
               <xsl:when test="exists(fl:kids($rnum, 'high')) and exists(fl:kids($rden, 'high'))">
                 <xsl:variable name="rd" select="(fl:first-attr(fl:kids($rden, 'high'), 'value'), '')[1]"/>
-                <xsl:sequence select="fl:pf($dv) lt fl:pf($rd) or (fl:inclusive(fl:kids($rnum, 'high')) and fl:at-bound($rd, $dv))"/>
+                <xsl:sequence select="fl:compared($dv, true()) lt fl:compared($rd, true()) or (fl:inclusive(fl:kids($rnum, 'high')) and fl:at-bound($rd, $dv))"/>
               </xsl:when>
               <xsl:when test="exists(fl:kids($rnum, 'low')) and exists(fl:kids($rden, 'low'))">
                 <xsl:variable name="rd" select="(fl:first-attr(fl:kids($rden, 'low'), 'value'), '')[1]"/>
-                <xsl:sequence select="fl:pf($dv) gt fl:pf($rd) or (fl:inclusive(fl:kids($rnum, 'low')) and fl:at-bound($rd, $dv))"/>
+                <xsl:sequence select="fl:compared($dv, true()) gt fl:compared($rd, true()) or (fl:inclusive(fl:kids($rnum, 'low')) and fl:at-bound($rd, $dv))"/>
               </xsl:when>
               <xsl:otherwise>
-                <xsl:sequence select="fl:pf($dv) lt fl:pf(fl:first-attr($rden, 'value'))"/>
+                <xsl:sequence select="fl:compared($dv, true()) lt fl:compared(fl:first-attr($rden, 'value'), true())"/>
               </xsl:otherwise>
             </xsl:choose>
           </xsl:when>
@@ -855,9 +872,11 @@
 
   <xsl:template match="fl:result" mode="fl:result">
     <xsl:variable name="value" select="fl:out(@value)"/>
+    <!-- The page only colours the text, so it shows nothing for a result that is not given (HTML policy rule 12). -->
+    <xsl:variable name="marker" select="if (matches($value, '[^\s\p{Z}\p{Cc}\p{Cf}]')) then $fl:abnormal-marker else ''"/>
     <xsl:choose>
-      <xsl:when test="@normal = 'false' and @bold = 'true'"><strong><b><xsl:value-of select="$value"/></b></strong><xsl:value-of select="$fl:abnormal-marker"/></xsl:when>
-      <xsl:when test="@normal = 'false'"><strong><xsl:value-of select="$value"/></strong><xsl:value-of select="$fl:abnormal-marker"/></xsl:when>
+      <xsl:when test="@normal = 'false' and @bold = 'true'"><strong><b><xsl:value-of select="$value"/></b></strong><xsl:value-of select="$marker"/></xsl:when>
+      <xsl:when test="@normal = 'false'"><strong><xsl:value-of select="$value"/></strong><xsl:value-of select="$marker"/></xsl:when>
       <xsl:when test="@bold = 'true'"><b><xsl:value-of select="$value"/></b></xsl:when>
       <xsl:otherwise><xsl:value-of select="$value"/></xsl:otherwise>
     </xsl:choose>
