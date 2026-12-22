@@ -50,6 +50,15 @@ class PlaceStyle(unittest.TestCase):
     def test_a_computed_width_is_recorded_as_its_template(self):
         self.assertEqual([], errors_at(self.DEATH, 961, f'table\tKEEP\tlayout\t{self.WIDTH}')[0])
 
+    def test_a_width_that_is_not_css_is_recorded_as_written(self):
+        # A browser ignores it, so leaving it out loses nothing.
+        site = "td\tKEEP\tlayout\twidth='30%'"
+        self.assertEqual([], errors_at('7.0/surmateatis.xsl', 981, site)[0])
+        self.assertIn('the stylesheet has', errors_at('7.0/surmateatis.xsl', 981, site.replace('30', '31'))[0][0])
+        for style in ("display='none'", "opacity='0%'", "visibility='0%'", "width='30%' display:none",
+                      "width='30%';display:none", "width='30%'display"):
+            self.assertIsNotNone(builder.place_style_problem(style, True), style)
+
     def test_a_hiding_style_cannot_be_accepted(self):
         errors, _ = errors_at('8.0/tsk.xsl', 2913, 'div\tKEEP\tx\tdisplay:none\twhy')
         self.assertIn('display:none cannot be accepted', errors[0])

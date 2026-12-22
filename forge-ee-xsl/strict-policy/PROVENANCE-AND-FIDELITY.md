@@ -62,12 +62,14 @@ The specification (its criteria are cited as C1, AC3, OQ1 and so on) and the dec
 
 ## Forge-owned modules
 
-A forge-owned module is a stylesheet under `strict/` in `forge-ee-xsl`, written in this repository, that replaces vendored templates whose published output depends on script. It is the only stylesheet the strict path may add to a vendored entry.
+A forge-owned module is a stylesheet under `strict/` in `forge-ee-xsl`, written in this repository, of one of two kinds. It is the only stylesheet the strict path may add to a vendored entry.
+  - *It draws*: it replaces vendored templates whose published output depends on script. These are the lab modules, `strict/labs*.xsl`.
+  - *It only checks*: it refuses a document the published page would show wrongly or in part, and draws nothing. Each of its templates matches the document or its `ClinicalDocument`, raises the refusal below under its conditions, and otherwise ends in `xsl:apply-imports`, which hands the document to the published template unchanged. It holds nothing else: no text, element, variable, mode, output setting or import. Every module under `strict/` that is not a lab module must be of this kind (`StrictModuleTest`).
 - A `module` line in the entry's catalogue names it, and the builder pins its SHA-256 as one of the entry's resources. A module outside `strict/`, an unpinned module and a duplicate are rejected.
-- The renderer compiles a wrapper that imports the entry and includes each module, so a module's templates take precedence over the vendored ones. The vendored site it replaces stays classified, normally `UNSUPPORTED`, and is reached only if the module is missing.
+- The renderer compiles a wrapper that imports the entry and includes each module, so a module's templates take precedence over the vendored ones. The vendored site a drawing module replaces stays classified, normally `UNSUPPORTED`, and is reached only if the module is missing.
 - The builder runs the same unclassified-output check over a module as over the entry's closure.
 - A module refuses a document by raising `forge:UNSAFE_FIDELITY` in the namespace `urn:forge-strict`. The renderer maps that to `UNSAFE_FIDELITY` and discards the module's reason, which only tests read.
-- A module's output is forge-authored. It is not national stylesheet output, and its fidelity is measured against what the published page shows (§ Script-filled lab results).
+- A drawing module's output is forge-authored. It is not national stylesheet output, and its fidelity is measured against what the published page shows (§ Script-filled lab results).
 
 ## Script-filled lab results
 

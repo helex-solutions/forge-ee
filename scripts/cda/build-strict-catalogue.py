@@ -116,7 +116,7 @@ PLACE_STYLES = {
 PLACE_EXPLAINED = {'color', 'background-color', 'height', 'font-size', 'float'}
 PLACE_COMPUTED = {'width', 'min-width', 'max-width'}
 PLACE_EXPRESSION = r'\{[\w\s$*+.()-]+\}'
-PLACE_IGNORED = r"(?:[a-z]+='[0-9]+%')?"
+PLACE_IGNORED = r"(?:width='[0-9]+%')?"
 # A name may use letters outside ASCII, as 'part-Töövõimetuslehed' does; one that starts with such a letter counts too.
 IDENT = r'-?[^\W\d][\w-]*'
 # HTML and CSS fold ASCII letters only; str.lower() would also turn U+212A KELVIN SIGN into 'k' (as Java's does), so

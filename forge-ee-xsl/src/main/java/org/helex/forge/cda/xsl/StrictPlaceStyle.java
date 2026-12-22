@@ -46,8 +46,11 @@ final class StrictPlaceStyle {
     /** Arithmetic over variables: no string, path or list, which could hold text. */
     static final String EXPRESSION = "\\{[\\p{L}\\p{N}_\\s$*+.()-]+\\}";
 
-    /** A piece that is no declaration, so a browser ignores it: {@code width='15%'}, or nothing. */
-    static final String IGNORED = "(?:[a-z]+='[0-9]+%')?";
+    /**
+     * A piece that is no declaration, so a browser ignores it: nothing, or {@code width='30%'}, a mistake the death
+     * notices make. No other is accepted, least of all one that names a property which can hide.
+     */
+    static final String IGNORED = "(?:width='[0-9]+%')?";
 
     private static final Pattern COMPUTATION = Pattern.compile(EXPRESSION);
     private static final String NUMBER = "[0-9]+(?:\\.[0-9]+)?";

@@ -186,6 +186,26 @@ class StrictPlaceStyleTest {
         }
     }
 
+    /** The death notices write five widths as an attribute inside the style, which a browser ignores. */
+    @Test
+    void aWidthThatIsNotCssIsAcceptedAsWritten() throws Exception {
+        Document page = Jsoup.parse(render(stylesheet("width='30%'", ""), "width='30%'", "<d/>"));
+        assertEquals("Mass", page.selectFirst("table td").text());
+        assertTrue(page.select("[style]").isEmpty());
+        refused(stylesheet("width='30%'", "width='30%'"), "width='30%'", "<d/>");
+        for (String style : new String[] {
+            "display='none'",
+            "display='0%'",
+            "opacity='0%'",
+            "visibility='0%'",
+            "visibility",
+            "width='30%' display:none",
+            "width='30%';display:none",
+            "width='30%'display",
+            "width='display'"
+        }) assertFalse(StrictPlaceStyle.acceptable(style, true), style);
+    }
+
     @Test
     void aComputedWidthIsAcceptedOnlyAsANumber() throws Exception {
         byte[] stylesheet = stylesheet(COMPUTED, "");
