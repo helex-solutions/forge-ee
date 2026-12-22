@@ -181,6 +181,30 @@ class StrictCatalogueTest {
     }
 
     @Test
+    void onlyAKeptCellReadsAttributes() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String cell = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\ttd\tKEEP\tx";
+        String line = "attribute-result\tR000000000001";
+        assertTrue(parse(entry, self, cell, line)
+                .entry("v/one.xsl")
+                .records()
+                .get("R000000000001")
+                .attributeResult());
+        for (String[] bad : new String[][] {
+            {cell, line, line},
+            {line, cell},
+            {cell, line + "\tmore"},
+            {cell.replace("td\tKEEP", "tr\tKEEP"), line},
+            {cell.replace("td\tKEEP", "td\tDROP"), line}
+        }) {
+            var lines = new java.util.ArrayList<>(java.util.List.of(entry, self));
+            lines.addAll(java.util.List.of(bad));
+            assertThrows(IllegalStateException.class, () -> parse(lines.toArray(String[]::new)));
+        }
+    }
+
+    @Test
     void onlyAKeptRowIsARowOfItsOwn() {
         String entry = "entry\tv/one.xsl\tpilot\tn";
         String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;

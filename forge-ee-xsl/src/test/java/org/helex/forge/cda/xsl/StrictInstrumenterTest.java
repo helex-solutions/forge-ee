@@ -43,7 +43,8 @@ class StrictInstrumenterTest {
                 null,
                 java.util.Set.of(),
                 false,
-                java.util.Set.of());
+                java.util.Set.of(),
+                false);
     }
 
     private static String text(Document doc) throws Exception {
@@ -130,6 +131,36 @@ class StrictInstrumenterTest {
                         List.of(adequacy),
                         false,
                         true));
+    }
+
+    /** Only a cell that writes results and nothing else can take one from attributes: beside other text it would mislead. */
+    @Test
+    void onlyACellOfResultsReadsAttributes() throws Exception {
+        String result = "<xsl:value-of select=\"$a/urn:value\"/>";
+        var record = new StrictCatalogue.Record(
+                "R000000000001",
+                "t/m.xsl",
+                SHA,
+                TEMPLATE + "/td[1]",
+                "td",
+                StrictCatalogue.Action.KEEP,
+                "test",
+                null,
+                null,
+                java.util.Set.of(),
+                false,
+                java.util.Set.of(),
+                true);
+        for (String fits : new String[] {result, result + "<!-- x -->" + result})
+            StrictInstrumenter.instrument(pathology("<td>" + fits + "</td>"), List.of(record), false, true);
+        for (String other : new String[] {
+            "", "x" + result, result + "<b/>", "<xsl:value-of select=\"$a/urn:code\"/>", "<b>" + result + "</b>"
+        })
+            assertThrows(
+                    IllegalStateException.class,
+                    () -> StrictInstrumenter.instrument(
+                            pathology("<td>" + other + "</td>"), List.of(record), false, true),
+                    other);
     }
 
     /** An ALWAYS record makes a condition on the document's version hold, writes no marker, and names nothing else. */
