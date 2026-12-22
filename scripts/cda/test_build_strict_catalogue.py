@@ -196,6 +196,19 @@ class Notes(unittest.TestCase):
                      f'note\t{entry}\t4734\tTäiendvaade\n'):
             self.assertIn('did not decide', errors_at(entry, 4734, site, line)[0][0])
 
+    def test_a_note_names_the_cells_that_hold_results(self):
+        entry, site, note = '7.0/ambulatoorne.xsl', 'table\tKEEP\tlab results', sorted(builder.NOTES)[0]
+        cells = f'site\t{entry}\t4796\ttd\tKEEP\tx\nsite\t{entry}\t4849\ttd\tDROP\tx\n'
+
+        def said(lines):
+            return errors_at(entry, 4734, site, cells + f'note\t{entry}\t4734\t{note}\t{lines}\n')
+        errors, out = said('4796')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nnote\tR[0-9a-f]{12}\t[^\t\n]*\tR[0-9a-f]{12}\n')
+        for lines in ('4849', '4797', '4734', '4796\t4796'):
+            self.assertIn('each result must be', said(lines)[0][0])
+        self.assertIn('malformed', said('x')[0][0])
+
 
 class Follows(unittest.TestCase):
     def test_a_cell_follows_kept_cells_before_it_in_the_same_row(self):

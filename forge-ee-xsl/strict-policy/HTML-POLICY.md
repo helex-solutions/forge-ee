@@ -95,10 +95,14 @@ This is deliberately conservative; it may remove presentation or semantics and m
     - The text must be one of this list, which the builder and the renderer hold, and a text the same stylesheet writes:
       - `Täiendvaade`, before the second table of `immuniseerimispass.xsl` 6.0 to 9.0.
 14. **Notes the product owner decided** (2026-12-22).
-    - `ambulatoorne.xsl`, `epikriis.xsl` and `vastusSaatekirjale.xsl` 6.0 and 7.0, and `saatekiri.xsl` 6.0, 6.1 and 7.0, mark no abnormal lab result, while other versions do. A reader used to the mark could take its absence for a normal result.
-    - A `note` line in the catalogue puts a `p` with a fixed text before a table kept at a catalogued `KEEP` site, when a cell of the table (`td`) has a visible character. An empty table gets none. Inside an open paragraph it fails `UNSAFE_FIDELITY`, as a heading does.
+    - Some lab tables mark no abnormal result, while others do. A reader used to the mark could take its absence for a normal result, so the product owner decided that every such page says so:
+      - every lab table of `ambulatoorne.xsl`, `epikriis.xsl` and `vastusSaatekirjale.xsl` 6.0 and 7.0, and of `saatekiri.xsl` 6.0, 6.1 and 7.0;
+      - the older table that `epikriis.xsl` 4.0 to 5.2, `ambulatoorne.xsl` 5.1 and 5.2 and `vastusSaatekirjale.xsl` 5.0 to 5.2 draw for documents of an early structure. TEHIK commented its mark out;
+      - the table that `saatekiri.xsl` 8.0 to 9.0 copies from the text of the document: up to 8.2 when the last digit of the document's version is 0, 1 or 2, so for version 10 too; in 9.0 for every referral to an analysis, an examination or a procedure (`63.5`, `63.6`, `63.7`).
+    - The newer table of the last two groups marks, so it has no note.
+    - A `note` line in the catalogue puts a `p` with a fixed text before a table kept at a catalogued `KEEP` site, when it shows a result. The line names the cells that hold results, and one of them must have a visible character: analyses listed without a result get no note. In the tables copied from the text of the document nothing tells a result from another cell, so there any `td` with a visible character counts, and the line names none. Inside an open paragraph it fails `UNSAFE_FIDELITY`, as a heading does.
     - The text must be one of this list, which the builder and the renderer hold. No stylesheet writes it:
-      - `Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.`, before the lab tables of these nine entries.
+      - `Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.`, before these lab tables.
       - `Selles dokumendis ei ole normist erinevad tulemused märgistatud.`, for the health certificate (`tsk.xsl`), whose page marks no abnormal lab result either.
 15. **An empty cell where the page leaves one out** (2026-12-22).
     - The pathology table of `ambulatoorne.xsl`, `epikriis.xsl` and `vastusSaatekirjale.xsl` 5.2 and 6.0, and `saatekiri.xsl` 6.0 and 6.1, has a column "Uuring EHK järgi" that its screen hides. The heading is always written, the cell only when the examination has an alternative code. Strict shows the column, so without the cell every later value would stand one heading too far left: the site of the examination under "Uuring EHK järgi", the specimen under "Uuringu paige". The later versions write an empty cell, and so does strict.

@@ -116,8 +116,8 @@ site	6.0/epikriis.xsl	4428	td	KEEP	content the screen view shows only in print o
 site	6.0/epikriis.xsl	4563	td	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	4606	td	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	4711	div	KEEP	content the screen view shows only in print or on click
-note	6.0/epikriis.xsl	3437	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
-note	6.0/epikriis.xsl	3593	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	6.0/epikriis.xsl	3437	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3569
+note	6.0/epikriis.xsl	3593	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3653	3698
 follows	6.0/epikriis.xsl	3250	3235	3242
 own-row	6.0/epikriis.xsl	3213
 site	6.0/epikriis.xsl	3192	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
@@ -128,3 +128,6 @@ site	6.0/epikriis.xsl	3270	td	KEEP	pathology: a cell of the row, kept so that a 
 site	6.0/epikriis.xsl	3275	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
 site	6.0/epikriis.xsl	3282	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
 follows	6.0/epikriis.xsl	3282	3270	3275
+site	6.0/epikriis.xsl	3569	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/epikriis.xsl	3653	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/epikriis.xsl	3698	td	KEEP	a result of the lab table; the note before the table is about it

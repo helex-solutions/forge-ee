@@ -141,5 +141,7 @@ site	7.0/saatekiri.xsl	5321	td	KEEP	content the screen view shows only in print 
 site	7.0/saatekiri.xsl	5364	td	KEEP	content the screen view shows only in print or on click
 site	7.0/saatekiri.xsl	5470	div	KEEP	content the screen view shows only in print or on click
 note	7.0/saatekiri.xsl	4704	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
-note	7.0/saatekiri.xsl	4770	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	7.0/saatekiri.xsl	4770	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	4832	4885
 own-row	7.0/saatekiri.xsl	4464
+site	7.0/saatekiri.xsl	4832	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/saatekiri.xsl	4885	td	KEEP	a result of the lab table; the note before the table is about it
