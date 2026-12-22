@@ -110,16 +110,40 @@ class StrictCertificatesTest {
 
     /**
      * The published sample of each version; that of 6.1 without the abnormal mark of its two psychiatric findings, on
-     * which its published page stops. {@link #marked61} has them.
+     * which its published page stops. {@link #marked61} has them. 8.1 and 9.0 have no sample and take that of 8.2.
      */
     private static byte[] tsk(String version) throws Exception {
+        if (version.compareTo("8") > 0) {
+            String folder = version.equals("8.0") ? version : "8.2";
+            return StrictEvidence.naming(pageCase(folder + "/CDA_TSK_KM_1"), version + "/tsk.xsl");
+        }
         return StrictEvidence.read("certificate/CDA_TSK_KM_1-" + version + ".xml");
     }
 
-    private static byte[] marked61(String sample) throws Exception {
-        try (var in = StrictCertificatesTest.class.getResourceAsStream("strict-pages/cases/6.1/" + sample + ".xml")) {
+    private static byte[] pageCase(String name) throws Exception {
+        try (var in = StrictCertificatesTest.class.getResourceAsStream("strict-pages/cases/" + name + ".xml")) {
             return in.readAllBytes();
         }
+    }
+
+    private static byte[] marked61(String sample) throws Exception {
+        return pageCase("6.1/" + sample);
+    }
+
+    /**
+     * From 8.0 on a script draws the laboratory table, so the page without its script has none to compare. {@link
+     * LabTskViewTest} compares the table and its place; here the document has no laboratory section.
+     */
+    private static byte[] tskWithoutLabs(String version) throws Exception {
+        byte[] cda = tsk(version);
+        if (version.compareTo("8") < 0) return cda;
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        int code = xml.indexOf("code=\"ANA\" codeSystem=\"1.3.6.1.4.1.28284.6.2.2.11.");
+        int start = xml.lastIndexOf("<ns:component ", code);
+        String end = "</ns:component>";
+        assertTrue(start > 0 && code > start, "a laboratory section");
+        return (xml.substring(0, start) + xml.substring(xml.indexOf(end, code) + end.length()))
+                .getBytes(StandardCharsets.UTF_8);
     }
 
     /** The repaired template of 6.1 leaves out the word that the published one writes before a psychiatric finding. */
@@ -195,9 +219,9 @@ class StrictCertificatesTest {
      * lines together and draws 10 to the ninth as 109. Strict refuses such a document and shows the unprefixed marks.
      */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void aPrefixedMarkInAFreeTextIsRefused(String version) throws Exception {
-        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        String sample = new String(tskWithoutLabs(version), StandardCharsets.UTF_8);
         String content = "<ns:content>Anamneesi tekst</ns:content>";
         assertTrue(sample.contains(content));
         for (String mark : List.of("esimene<%sbr/>teine", "10<%ssup>9</%ssup>")) {
@@ -213,9 +237,9 @@ class StrictCertificatesTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void theStateOfHealthShowsWhatItsPublishedPageShows(String version) throws Exception {
-        byte[] cda = tsk(version);
+        byte[] cda = tskWithoutLabs(version);
         String name = version + "/tsk.xsl";
         compareTsk(version, cda);
         // The page read here is the published one, without the cell that the repair of 6.1 draws.
@@ -497,7 +521,8 @@ class StrictCertificatesTest {
         }
         cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_1.html"), marked61("CDA_TSK_KM_1"));
         cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_3.html"), marked61("CDA_TSK_KM_3"));
-        cases.put(root.resolve("7.0-tsk/CDA_TSK_KM_1.html"), tsk("7.0"));
+        for (String version : List.of("7.0", "8.0", "8.1", "8.2", "9.0"))
+            cases.put(root.resolve(version + "-tsk/CDA_TSK_KM_1.html"), tsk(version));
         for (String version : List.of("7.0", "8.0", "9.0")) {
             for (String sample : DEATH_NOTICES) {
                 cases.put(root.resolve(version + "-surmateatis/" + sample + ".html"), deathNotice(version, sample));

@@ -1,0 +1,61 @@
+# 8.1/tsk.xsl strict classification. The file is 9.0/tsk.xsl byte for byte, and so is this list.
+# Proposed 2026-12-22 for the owner's approval with the pull request that adds it. As in 7.0, a free text with marks under a
+# prefix ("ns:br", "ns:sup") is refused.
+entry	8.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; PROPOSED 2026-12-22 for the clinical owner's approval
+hide	id	print-select
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	id	print-version-part
+hide	class	openable
+hide	class	show-cell-only-in-print
+preline	class	text-content
+flag	class	red-left-border
+module	strict/labs-tsk.xsl	forge-owned lab view: replaces the template LaboratoorsedUuringud, which the published page fills with its script, with the same table drawn on the server (strict-labs-tsk/baseline holds the reference tables)
+site	8.1/tsk.xsl	35	meta	DROP	page metadata
+site	8.1/tsk.xsl	36	meta	DROP	page metadata
+site	8.1/tsk.xsl	37	script	DROP	page script; strict output runs no script
+site	8.1/tsk.xsl	1936	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	8.1/tsk.xsl	2746	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	8.1/tsk.xsl	2951	div	DROP	raw source copy inside a comment for the page's script; never displayed
+site	8.1/tsk.xsl	2979	a	DROP	toggle link text for content that is kept
+site	8.1/tsk.xsl	2983	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+site	8.1/tsk.xsl	3021	a	DROP	toggle link text for content that is kept
+site	8.1/tsk.xsl	3025	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+site	8.1/tsk.xsl	4098	div	UNSUPPORTED	lab table the published page fills with its script; the lab module overrides this template, so the site is reached only without that module
+site	8.1/tsk.xsl	4376	a	DROP	toggle link text for content that is kept
+site	8.1/tsk.xsl	4408	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	4430	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	4452	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	4474	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	4496	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	4518	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	4584	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	4608	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	4930	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	4949	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	4950	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	4972	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	5001	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5002	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5025	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	5059	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5060	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5096	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	5125	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5126	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5148	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	5166	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5167	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5189	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	5207	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5208	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5230	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.1/tsk.xsl	5247	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5248	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.1/tsk.xsl	5524	div	DROP	side bar: section navigation menu, print menu, print choices and the logo
+site	8.1/tsk.xsl	5619	div	DROP	print options panel: print checkboxes and print button
+site	8.1/tsk.xsl	5747	div	DROP	header of a partial print; repeats the identifiers of the full header
+site	8.1/tsk.xsl	5756	div	KEEP	print header with the document number, which the screen view shows only in print
+site	8.1/tsk.xsl	5795	a	DROP	toggle link text for content that is kept

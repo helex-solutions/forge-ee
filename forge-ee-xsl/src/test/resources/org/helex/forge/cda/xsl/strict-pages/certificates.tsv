@@ -9,6 +9,10 @@ page	9.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Immuniseerimise_teatis.xml
 page	9.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Tervisekontroll_immuniseerimise_teatis.xml
 page	6.1/tsk.xsl	samples/certificate/CDA_TSK_KM_1-6.1.xml
 page	7.0/tsk.xsl	samples/certificate/CDA_TSK_KM_1-7.0.xml
+page	8.0/tsk.xsl	cases/8.0/CDA_TSK_KM_1.xml
+page	8.1/tsk.xsl	cases/8.2/CDA_TSK_KM_1.xml
+page	8.2/tsk.xsl	cases/8.2/CDA_TSK_KM_1.xml
+page	9.0/tsk.xsl	cases/8.2/CDA_TSK_KM_1.xml
 page	6.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-6.0.xml
 page	7.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-7.0.xml
 page	8.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-8.0.xml
@@ -39,6 +43,26 @@ missing	7.0/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the id
 missing	7.0/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
 missing	7.0/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	7.0/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.0/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.0/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
+missing	8.0/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.0/tsk.xsl	MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid luuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane. ...	laboratory result the page cuts after 250 characters; the strict page has the whole text (product owner, 2026-12-22)
+missing	8.1/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
+missing	8.1/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.1/tsk.xsl	MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid luuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane. ...	laboratory result the page cuts after 250 characters; the strict page has the whole text (product owner, 2026-12-22)
+missing	8.2/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.2/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
+missing	8.2/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.2/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.2/tsk.xsl	MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid luuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane. ...	laboratory result the page cuts after 250 characters; the strict page has the whole text (product owner, 2026-12-22)
+missing	9.0/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	9.0/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
+missing	9.0/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/tsk.xsl	MIKROSKOOPILINE LEID: Luuüdi histoloogilist materjali vähe. Leidub kergelt hüpertsellulaarseid luuüdi fragmente, raskvkoe osakaal ca 30-40%, granulo- / erütropoeesi suhe normilähedane. ...	laboratory result the page cuts after 250 characters; the strict page has the whole text (product owner, 2026-12-22)
 missing	6.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	6.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
 missing	7.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
