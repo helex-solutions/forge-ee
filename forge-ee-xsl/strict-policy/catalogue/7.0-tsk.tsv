@@ -6,7 +6,7 @@
 # browser runs its lines or digits together. A laboratory panel with more than 100 parameters gives its cell a row count
 # strict does not take. One without a parameter, and so without a result, has a row of its own (HTML policy rule 16).
 # The laboratory table marks no abnormal result, as the published page; a note before it says so (HTML policy rule 14).
-entry	7.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; its lab table marks no abnormal result, which a note before the table says; a lab result without a unit has an empty cell, where the page writes the first unit of the analysis into its first row; several results of one parameter have a row each, where the page joins them into one number, and so have several findings of a colonoscopy; an objective finding with several numbers, of which the page shows the first with the first unit, is refused; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	7.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; its lab table marks no abnormal result, which a note before the table says; a lab result without a unit has an empty cell, where the page writes the first unit of the analysis into its first row; in an analysis without a date each result has its own, where the page writes the first beside all; several results of one parameter have a row each, where the page joins them into one number, and so have several findings of a colonoscopy; an objective finding with several values, of which the page shows the first number with the first unit, or with a value that is no number is refused, and so is an analysis with dated and undated results; known limits, lost on the published page too and not marked yet, among others: a second ward of a hospital stay with its dates, a second state at discharge, a second result of an examination, a second radiology result, a second diagnosis, the immunisations of a document that names this version, a second specimen of an analysis or in pathology, a second value of the spread of a tumour, a second eye measurement of one kind, the further codes of an operation or an analysis and the further price list codes of a radiology examination, and the pathology diagnosis on a certificate of incapacity for work; PROPOSED 2026-12-22 for the clinical owner's approval
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -18,7 +18,7 @@ hide	class	show-cell-only-in-print
 preline	class	text-content
 flag	class	red-left-border
 module	strict/controls-tsk-units.xsl	forge-owned: the published lab table with a row for each result and its own unit; the page joins several results of a parameter and writes the first unit of the analysis into its first row; the colonoscopy table with a row for each finding
-module	strict/controls-tsk-findings.xsl	forge-owned check: refuses an objective finding with several numbers, of which the page writes the first number beside the first unit
+module	strict/controls-tsk-findings.xsl	forge-owned check: refuses an objective finding with several values or a value that is no number; the page writes the first number beside the first unit, leaves out a text, a range or a code, and computes the body mass index from any two parts
 module	strict/repair-tsk-pulse.xsl	forge-owned: the published template of blood pressure and pulse with the publisher's later space between number and unit; without it 65 1/min reads 651/min
 site	7.0/tsk.xsl	35	meta	DROP	page metadata
 site	7.0/tsk.xsl	36	meta	DROP	page metadata
@@ -63,13 +63,13 @@ site	7.0/tsk.xsl	3901	div	DROP	print options panel: print checkboxes and print b
 site	7.0/tsk.xsl	4021	div	DROP	header of a partial print; repeats the identifiers of the full header
 site	7.0/tsk.xsl	4030	div	KEEP	print header with the document number, which the screen view shows only in print
 site	7.0/tsk.xsl	4069	a	DROP	toggle link text for content that is kept
-site	strict/controls-tsk-units.xsl	109	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
-site	strict/controls-tsk-units.xsl	132	tr	KEEP	the row of an analysis, whose cells the page gives rowspan 0 when it has no result (HTML policy rule 16)
-site	strict/controls-tsk-units.xsl	188	td	KEEP	a result of the lab table; the note before the table is about it
-site	strict/controls-tsk-units.xsl	164	span	KEEP	laboratory analysis code, which the screen view shows only in print
-site	strict/controls-tsk-units.xsl	172	span	KEEP	laboratory analysis code, which the screen view shows only in print
-note	strict/controls-tsk-units.xsl	109	Selles dokumendis ei ole normist erinevad tulemused märgistatud.	188
-own-row	strict/controls-tsk-units.xsl	132
+site	strict/controls-tsk-units.xsl	137	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+site	strict/controls-tsk-units.xsl	170	tr	KEEP	the row of an analysis, whose cells the page gives rowspan 0 when it has no result (HTML policy rule 16)
+site	strict/controls-tsk-units.xsl	215	td	KEEP	a result of the lab table; the note before the table is about it
+site	strict/controls-tsk-units.xsl	185	span	KEEP	laboratory analysis code, which the screen view shows only in print
+site	strict/controls-tsk-units.xsl	193	span	KEEP	laboratory analysis code, which the screen view shows only in print
+note	strict/controls-tsk-units.xsl	137	Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.	215
+own-row	strict/controls-tsk-units.xsl	170
 site	strict/repair-tsk-pulse.xsl	31	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	strict/repair-tsk-pulse.xsl	62	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	strict/repair-tsk-pulse.xsl	63	label	DROP	opener checkbox or its styled label for an expandable finding; UI only

@@ -194,7 +194,7 @@ class StrictCertificatesTest {
         Document doc = strict(tsk(version));
         var table = doc.selectFirst("h2:containsOwn(Laboratoorsed uuringud) ~ table");
         assertEquals(
-                "Selles dokumendis ei ole normist erinevad tulemused märgistatud.",
+                "Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.",
                 table.previousElementSibling().text());
         var row = table.selectFirst("tr:has(td:contains(B-HGB))");
         assertTrue(row.text().contains("75") && row.text().contains("130"), row.text());
@@ -303,26 +303,26 @@ class StrictCertificatesTest {
         assertEquals(
                 List.of(
                         "11",
-                        "12 mmol/L",
+                        "12 mkat/L",
                         "13 g/L",
-                        "21 mmol/L",
+                        "21 mkat/L",
                         "22",
                         "23 g/L",
-                        "31 mmol/L",
+                        "31 mkat/L",
                         "32 g/L",
                         "33",
                         "41",
-                        "42 mmol/L",
+                        "42 mkat/L",
                         "51 g/L",
-                        "52 mmol/L",
+                        "52 mkat/L",
                         "",
-                        "62 mmol/L",
+                        "62 mkat/L",
                         "71 %",
-                        "72 mmol/L",
+                        "72 mkat/L",
                         "81",
                         "82"),
                 shown);
-        assertEquals(List.of("11: mmol/L -> ", "41: mmol/L -> ", "51: mmol/Lg/L -> g/L", ": mmol/L -> "), differences);
+        assertEquals(List.of("11: mkat/L -> ", "41: mkat/L -> ", "51: mkat/Lg/L -> g/L", ": mkat/L -> "), differences);
     }
 
     private static String value(String number, String unit) {
@@ -394,7 +394,7 @@ class StrictCertificatesTest {
                         }
                     } else {
                         int number = 20 + name.charAt(1) - '0';
-                        String unit = List.of("mmol/L", "", "g/L").get(number - 21);
+                        String unit = List.of("mkat/L", "", "g/L").get(number - 21);
                         expected.add(List.of(name + " - " + name, "", "" + number, unit));
                     }
                 }
@@ -439,6 +439,28 @@ class StrictCertificatesTest {
                     range("4", "6") + deeper(value("5", "") + range("1", "2")),
                     deeper(range("1", "2")),
                     deeper(deeper(value("5", ""))),
+                    // Drawn as an empty cell, or as a sign alone.
+                    deeper("<value xsi:type=\"IVL_PQ\"><center value=\"5\"/></value>"),
+                    deeper("<value xsi:type=\"RTO\"><numerator value=\"5\"/></value>"),
+                    deeper("<value xsi:type=\"PQ\" value=\"\">viis</value>"),
+                    deeper(value("5", "") + range("4", "6").replaceAll("<low.*/>", "<center value=\"5\"/>")),
+                    deeper(value("5", "")
+                            + range("4", "6").replaceAll("<low.*/>", "<numerator><low value=\"1\"/></numerator>")),
+                    deeper(
+                            value("5", "")
+                                    + "<referenceRange><observationRange><value xsi:type=\"PQ\" value=\"5\"/></observationRange></referenceRange>"),
+                    deeper(
+                            value("5", "")
+                                    + "<referenceRange><observationRange><value xsi:type=\"CD\" code=\"N\"/></observationRange></referenceRange>"),
+                    // Units that the one cell cannot tell apart.
+                    deeper(
+                            "<value xsi:type=\"IVL_PQ\"><low value=\"4\" unit=\"g/L\"/><high value=\"6\" unit=\"mg/L\"/></value>"),
+                    deeper(
+                            "<value xsi:type=\"RTO\"><numerator value=\"5\" unit=\"mg\"/><denominator value=\"1\" unit=\"L\"/></value>"),
+                    deeper(value("5", "g/L")
+                            + range("4", "6")
+                                    .replace("low value=\"4\"", "low value=\"4\" unit=\"mg/L\"")
+                                    .replace("high value=\"6\"", "high value=\"6\" unit=\"g/L\"")),
                     "<code code=\"Y\" displayName=\"Y\"/>" + deeper(value("5", "")))) {
                 byte[] cda = parameterWith(version, place, content);
                 var refusal = assertThrows(
@@ -450,22 +472,135 @@ class StrictCertificatesTest {
         }
     }
 
-    /** The table has one date: that of the analysis or, where it has none, the one its results share. */
+    /** Where the page leaves a unit out: that of a range, and that of a reference which is not the result's. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})
-    void resultsOfDifferentTimesNeedTheDateOfTheAnalysis(String version) throws Exception {
+    void aUnitThatThePageLeavesOutIsShown(String version) throws Exception {
+        var shapes = new LinkedHashMap<String, List<String>>();
+        String four = "<value xsi:type=\"IVL_PQ\"><high value=\"4\" unit=\"g/L\"/></value>";
+        shapes.put(deeper(four), List.of("", "<4", "g/L"));
+        shapes.put(
+                deeper(value("5", "g/L") + range("4", "6").replace("\"/>", "\" unit=\"mg/L\"/>")),
+                List.of("4 - 6 mg/L", "5", "g/L"));
+        shapes.put(
+                deeper(value("5", "10*9/L") + range("4", "6").replace("\"/>", "\" unit=\"10^9/L\"/>")),
+                List.of("4 - 6", "5", "10*9/L"));
+        shapes.put(
+                deeper(value("5", "") + range("4", "6").replace("\"/>", "\" unit=\"g/L\"/>")),
+                List.of("4 - 6 g/L", "5", ""));
+        // A parameter without a result keeps the unit that it has, and its reference its own.
+        shapes.put(range("4", "6").replace("\"/>", "\" unit=\"mg/L\"/>"), List.of("4 - 6 mg/L", "", ""));
+        shapes.put(deeper("<value xsi:type=\"PQ\" unit=\"g/L\"/>"), List.of("", "", "g/L"));
+        for (var shape : shapes.entrySet())
+            assertEquals(
+                    shape.getValue(),
+                    cells(labTable(strict(parameterWith(version, "B2", shape.getKey()))))
+                            .get(5)
+                            .subList(1, 4),
+                    shape.getKey());
+    }
+
+    /** Each source document of an analysis or a colonoscopy has a line of its own, with its own number. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void severalSourceDocumentsHaveALineEach(String version) throws Exception {
+        String cda = new String(units(version), StandardCharsets.UTF_8);
+        for (String name : List.of("keskmine", "skoopia2")) {
+            int at = cda.indexOf("extension=\"" + name + "-allikas\"");
+            int start = cda.lastIndexOf("<reference", at);
+            int end = cda.indexOf("</reference>", at) + "</reference>".length();
+            String other = cda.substring(start, end)
+                    .replace(name + "-allikas", "teine")
+                    .replace("Ambulatoorne", "Statsionaarne");
+            cda = cda.substring(0, end) + other + cda.substring(end);
+        }
+        Document doc = strict(cda.getBytes(StandardCharsets.UTF_8));
+        for (String name : List.of("keskmine", "skoopia2")) {
+            var cell = doc.selectFirst("td:contains(nr " + name + "-allikas)");
+            assertEquals("Ambulatoorne epikriis nr " + name + "-allikas Statsionaarne epikriis nr teine", cell.text());
+            assertEquals(1, cell.select("br").size(), name);
+        }
+    }
+
+    /** An analysis without a date of its own has that of each result beside it; the page has the first date for all. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void eachResultHasItsOwnDateWhereTheAnalysisHasNone(String version) throws Exception {
         String first = deeper("<effectiveTime value=\"20160701\"/>" + value("5", ""));
         String second = deeper("<effectiveTime value=\"20160702\"/>" + value("72", ""));
         for (String place : List.of("B1", "B3")) {
             byte[] dated = parameterWith(version, place, first + second);
             assertEquals("02.06.2016", cells(labTable(strict(dated))).get(4).get(0), place);
-            byte[] undated = new String(dated, StandardCharsets.UTF_8)
-                    .replace("<effectiveTime value=\"20160602\"/>", "")
+            // B1, B2 and B3 are the parameters. An empty date below another reads as that one.
+            assertRefused(without(dated), place);
+            byte[] all = new String(without(dated), StandardCharsets.UTF_8)
+                    .replaceAll("(<code code=\"B[123]\"[^>]*/>)", "$1<effectiveTime value=\"20160703\"/>")
                     .getBytes(StandardCharsets.UTF_8);
-            var refusal = assertThrows(
-                    CdaXmlException.class, () -> CdaStylesheets.renderStrict(undated, StrictEvidence.OPTIONS), place);
-            assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), place);
+            var table = labTable(strict(all));
+            var rows = cells(table).subList(4, 8);
+            assertEquals(List.of(7, 5, 5, 5), rows.stream().map(List::size).toList(), place);
+            // The time of a result stands before that of its parameter.
+            assertEquals(
+                    place.equals("B1")
+                            ? List.of("01.07.2016", "02.07.2016", "03.07.2016", "03.07.2016")
+                            : List.of("03.07.2016", "03.07.2016", "01.07.2016", "02.07.2016"),
+                    rows.stream().map(row -> row.get(0)).toList(),
+                    place);
+            assertEquals(
+                    place.equals("B1") ? List.of("5", "72", "22", "23") : List.of("21", "22", "5", "72"),
+                    rows.stream().map(row -> row.get(row.size() == 7 ? 4 : 3)).toList(),
+                    place);
+            assertEquals("03.06.2016", cells(table).get(1).get(0), place);
+            assertEquals("04.06.2016", cells(table).get(8).get(0), place);
         }
+        // Results of one date, or of none, keep the one cell the page has.
+        for (String time : List.of("20160701", "")) {
+            String cda = new String(
+                    without(parameterWith(version, "B1", deeper(value("5", "")) + deeper(value("72", "")))),
+                    StandardCharsets.UTF_8);
+            var same = cells(labTable(
+                    strict(cda.replaceAll("(<code code=\"B[123]\"[^>]*/>)", "$1<effectiveTime value=\"" + time + "\"/>")
+                            .getBytes(StandardCharsets.UTF_8))));
+            assertEquals(
+                    List.of(7, 4, 4, 4),
+                    same.subList(4, 8).stream().map(List::size).toList());
+            assertEquals(time.isEmpty() ? "" : "01.07.2016", same.get(4).get(0));
+        }
+        // A time given as a range is not in the column of the page.
+        String span = "<effectiveTime><low value=\"20160701\"/><high value=\"20160702\"/></effectiveTime>";
+        assertRefused(without(parameterWith(version, "B1", deeper(span + value("5", "")))), "a range of time");
+        assertRefused(
+                new String(units(version, "viimane", "keskmine", "otse"), StandardCharsets.UTF_8)
+                        .replace("<effectiveTime value=\"20160602\"/>", span)
+                        .getBytes(StandardCharsets.UTF_8),
+                "a range of time of the analysis");
+        // Between parameters: the time of the parameter where the result has none.
+        String parameters = new String(
+                without(parameterWith(version, "B1", "<effectiveTime value=\"20160301\"/>" + deeper(value("5", "")))),
+                StandardCharsets.UTF_8);
+        byte[] each = parameters
+                .replaceFirst("(<code code=\"B2\"[^>]*/>)", "$1<effectiveTime value=\"20160415\"/>")
+                .replaceFirst("(<code code=\"B3\"[^>]*/>)", "$1<effectiveTime value=\"20160416\"/>")
+                .getBytes(StandardCharsets.UTF_8);
+        assertEquals(
+                List.of("01.03.2016", "15.04.2016", "16.04.2016"),
+                cells(labTable(strict(each))).subList(4, 7).stream()
+                        .map(row -> row.get(0))
+                        .toList());
+        assertRefused(parameters.getBytes(StandardCharsets.UTF_8), "one dated parameter");
+    }
+
+    private static void assertRefused(byte[] cda, String what) {
+        var refusal = assertThrows(
+                CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS), what);
+        assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), what);
+    }
+
+    /** The middle analysis without its own date. */
+    private static byte[] without(byte[] cda) {
+        return new String(cda, StandardCharsets.UTF_8)
+                .replace("<effectiveTime value=\"20160602\"/>", "")
+                .getBytes(StandardCharsets.UTF_8);
     }
 
     /** The page writes a pulse of 65 with the unit 1/min as 651/min, on the published sample itself. */
@@ -513,8 +648,15 @@ class StrictCertificatesTest {
         String index =
                 "<value xsi:type=\"RTO\"><numerator value=\"80\" unit=\"kg\"/><denominator value=\"3\"/></value>";
         for (String code : List.of("363809009", "50373000", "276361009", "420236003", "60621009", "364075005")) {
-            for (String values :
-                    List.of(unitless + value("176", "cm"), value("80", "kg") + value("81", "kg"), index + index)) {
+            for (String values : List.of(
+                    unitless + value("176", "cm"),
+                    value("80", "kg") + value("81", "kg"),
+                    index + index,
+                    // A number written as text, whose unit alone the page would show: "Pulss: 1/min".
+                    "<value xsi:type=\"ED\">65</value><value xsi:type=\"PQ\" unit=\"1/min\"/>",
+                    "<value xsi:type=\"ED\">kaalub 97</value>" + value("45", "kg"),
+                    "<value xsi:type=\"PQ\" unit=\"1/min\"/>",
+                    "<value xsi:type=\"PQ\" unit=\"1/min\">65</value>")) {
                 byte[] several = cda.replaceFirst(
                                 "<component><section>",
                                 "<component>" + body.formatted(code, values) + "</component><component><section>")
@@ -527,7 +669,8 @@ class StrictCertificatesTest {
             }
             byte[] one = cda.replaceFirst(
                             "<component><section>",
-                            "<component>" + body.formatted(code, unitless) + "</component><component><section>")
+                            "<component>" + body.formatted(code, code.equals("60621009") ? index : unitless)
+                                    + "</component><component><section>")
                     .getBytes(StandardCharsets.UTF_8);
             strict(one);
         }
@@ -545,6 +688,89 @@ class StrictCertificatesTest {
         assertThrows(
                 CdaXmlException.class,
                 () -> CdaStylesheets.renderStrict(mixed.getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS));
+    }
+
+    /** Every kind of value at every measurement of the page: a number is drawn, anything else refuses the document. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aMeasurementThatIsNoNumberIsRefused(String version) throws Exception {
+        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        String type = "<ns:value xsi:type=\"";
+        var lost = List.of(
+                type + "ST\">65</ns:value>",
+                type + "ED\">65 korda</ns:value>",
+                type + "PQ\">65</ns:value>",
+                type + "PQ\" unit=\"cm\">65</ns:value>",
+                type + "PQ\" unit=\"cm\"/>",
+                type + "PQ\" value=\" \">65</ns:value>",
+                type + "ED\"><ns:reference value=\"#a\"/></ns:value>",
+                type + "IVL_PQ\"><ns:low value=\"60\" unit=\"cm\"/><ns:high value=\"70\" unit=\"cm\"/></ns:value>",
+                type + "IVL_PQ\"><ns:high value=\"70\"/></ns:value>",
+                type + "IVL_PQ\"><ns:center value=\"65\"/></ns:value>",
+                type + "CD\" code=\"N\"/>",
+                type + "CD\" displayName=\"normis\"/>",
+                type + "CD\" nullFlavor=\"OTH\"><ns:originalText>65</ns:originalText></ns:value>",
+                type + "PQ\" nullFlavor=\"OTH\"><ns:translation value=\"65\"/></ns:value>",
+                type + "PQ\" value=\"65\"/>" + type + "PQ\" value=\"66\"/>");
+        String ratio = type + "RTO_PQ_PQ\">%s</ns:value>";
+        String mass = "<ns:numerator value=\"45\" unit=\"kg\"/>";
+        for (String code : List.of(
+                "363809009",
+                "50373000",
+                "276361009",
+                "420236003",
+                "364075005",
+                "271649006",
+                "271650006",
+                "386709002",
+                "386708005",
+                "420050001",
+                "397535006",
+                "397534005",
+                "397536007")) {
+            for (String value : lost) assertRefused(measured(sample, code, value), code + " " + value);
+            assertRefused(
+                    measured(sample, code, ratio.formatted(mass + "<ns:denominator value=\"2\"/>")), code + " ratio");
+            for (String unit : List.of("", " unit=\"cm\""))
+                assertTrue(
+                        strict(measured(sample, code, type + "PQ\" value=\"77.31\"" + unit + "/>"))
+                                .text()
+                                .contains("77.31"),
+                        code);
+            // Where the document has no value itself, the place stays empty.
+            for (String none : List.of("", type + "PQ\" nullFlavor=\"UNK\"/>"))
+                assertFalse(strict(measured(sample, code, none)).text().contains("77.31"), code);
+        }
+        String index = "60621009";
+        for (String value : lost) assertRefused(measured(sample, index, value), index + " " + value);
+        for (String value : List.of(
+                "",
+                type + "RTO_PQ_PQ\" nullFlavor=\"UNK\"/>",
+                type + "PQ\" value=\"19.7\" unit=\"kg/m2\"/>",
+                ratio.formatted(mass),
+                ratio.formatted("<ns:denominator value=\"2\" unit=\"m2\"/>"),
+                ratio.formatted("<ns:numerator unit=\"kg\"/><ns:denominator value=\"2\" unit=\"m2\"/>"),
+                ratio.formatted(mass + "<ns:denominator value=\"0\" unit=\"m2\"/>"),
+                ratio.formatted(mass + "<ns:denominator value=\"2,28\" unit=\"m2\"/>"),
+                ratio.formatted(mass + "<ns:denominator value=\"22801\" unit=\"cm2\"/>")))
+            assertRefused(measured(sample, index, value), index + " " + value);
+        String drawn = strict(
+                        measured(sample, index, ratio.formatted(mass + "<ns:denominator value=\"2.25\" unit=\"m2\"/>")))
+                .text();
+        assertTrue(drawn.contains("20.00"), version);
+    }
+
+    /** The sample with another value of the first measurement of the code. */
+    private static byte[] measured(String sample, String code, String value) {
+        var place = java.util.regex.Pattern.compile(
+                        "(<ns:code code=\"" + code
+                                + "\"(?:<ns:qualifier>.*?</ns:qualifier>|(?!</ns:observation>|<ns:value).)*)"
+                                + "(?:<ns:value[^>]*/>|<ns:value[^>]*>.*?</ns:value>)",
+                        java.util.regex.Pattern.DOTALL)
+                .matcher(sample);
+        assertTrue(place.find(), code);
+        return (sample.substring(0, place.start()) + place.group(1) + value + sample.substring(place.end()))
+                .getBytes(StandardCharsets.UTF_8);
     }
 
     /** Each finding of a colonoscopy has a row, beside its own site and detail; the page writes the names as one word. */
@@ -621,7 +847,7 @@ class StrictCertificatesTest {
         for (String cda : List.of(first, later, none)) {
             var before = labTable(strict(cda.getBytes(StandardCharsets.UTF_8))).previousElementSibling();
             notes.add(before != null
-                    && before.text().equals("Selles dokumendis ei ole normist erinevad tulemused märgistatud."));
+                    && before.text().equals("Selles dokumendis ei ole normist erinevad laboritulemused märgistatud."));
         }
         assertEquals(List.of(true, true, false), notes);
     }

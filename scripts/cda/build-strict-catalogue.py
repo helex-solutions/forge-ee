@@ -164,7 +164,7 @@ VERSION = re.compile(r'number\(\$documentVersion\) < [1-9]|' + re.escape(REFERRA
 VERSION_EITHER = re.compile(r'number\(\$documentVersion\) (<|>=) [1-9]')
 # The notes the product owner decided (rule 14, StrictCatalogue.NOTES).
 NOTES = {'Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.',
-         'Selles dokumendis ei ole normist erinevad tulemused märgistatud.'}
+         'Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.'}
 
 
 def place_style_problem(style, explained):
