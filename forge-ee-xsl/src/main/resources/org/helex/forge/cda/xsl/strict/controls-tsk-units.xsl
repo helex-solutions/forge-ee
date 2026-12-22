@@ -90,14 +90,15 @@
 
   <!--
     The unit of a reference, when it is another than that of the result beside it. The page leaves it out, so that 5 g/L
-    beside 4 to 6 mg/L reads as within it. 10^9/L and 10*9/L are the same unit.
+    beside 4 to 6 mg/L reads as within it. 10^9/L and 10*9/L are the same unit. Bounds of two units cannot be told apart.
   -->
   <xsl:function name="ft:other-unit" as="xs:string">
     <xsl:param name="reference" as="element()"/>
     <xsl:param name="unit" as="xs:string"/>
     <xsl:variable name="units" select="distinct-values($reference/descendant-or-self::*/@unit[not(normalize-space(.) = ('', '1'))] ! normalize-space(.))"/>
     <xsl:sequence select="if (every $each in $units satisfies translate($each, '^', '*') = translate(normalize-space($unit), '^', '*')) then ''
-        else string-join($units, ' / ')"/>
+        else if (count(distinct-values($units ! translate(., '^', '*'))) gt 1) then ft:refuse('a reference of several units')
+        else $units[1]"/>
   </xsl:function>
 
   <!-- A parameter whose results, references or names would be lost, or stand beside the wrong one. -->
@@ -157,9 +158,15 @@
             <xsl:variable name="date" select="(ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value, urn:effectiveTime/@value)[normalize-space(.)][1]"/>
             <xsl:variable name="dates" as="xs:string*" select="for $row in (if (exists($rows)) then $rows else $analysis)
                 return string(if ($date) then $date else ft:time($row))"/>
+            <!-- An empty date below another reads as that one; a time given as a range has no place in the column. -->
+            <xsl:if test="($dates = '' and $dates != '') or (empty($date) and .//*:effectiveTime/*/@value[normalize-space(.)])">
+              <xsl:sequence select="ft:refuse('a result without a date beside dated ones, or a time that is a range')"/>
+            </xsl:if>
             <xsl:for-each select="if (exists($rows)) then $rows else $analysis">
               <xsl:variable name="result" select="self::urn:value"/>
               <xsl:variable name="parameter" select="$analysis/urn:entryRelationship[. intersect current()/ancestor-or-self::*]/urn:observation"/>
+              <xsl:variable name="unit" select="if ($result) then ft:unit($result)
+                  else string-join(distinct-values(($parameter/urn:value, $parameter/urn:entryRelationship/urn:observation/urn:value)/@unit[. != '']), ' ')"/>
               <tr>
                 <!-- Kuupäev -->
                 <xsl:if test="position() = 1 or count(distinct-values($dates)) gt 1">
@@ -200,7 +207,7 @@
                         </xsl:value-of>
                       </xsl:variable>
                       <xsl:value-of select="ft:drawn(., $drawn)"/>
-                      <xsl:if test="$result"><xsl:value-of select="ft:other-unit(., ft:unit($result))"/></xsl:if>
+                      <xsl:value-of select="ft:other-unit(., $unit)"/>
                     </xsl:for-each>
                   </xsl:for-each>
                 </td>
@@ -220,8 +227,7 @@
                 </td>
                 <!-- Ühik -->
                 <td>
-                  <xsl:value-of select="if ($result) then ft:unit($result)
-                      else distinct-values(($parameter/urn:value, $parameter/urn:entryRelationship/urn:observation/urn:value)/@unit[. != ''])" separator=" "/>
+                  <xsl:value-of select="$unit"/>
                 </td>
                 <!-- Viide (link tervikdokumendile) -->
                 <xsl:if test="position() = 1">
