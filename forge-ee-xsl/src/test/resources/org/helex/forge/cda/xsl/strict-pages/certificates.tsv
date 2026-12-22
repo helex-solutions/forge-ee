@@ -1,0 +1,60 @@
+# Certificates and notices: the documents whose published pages are compared with their strict ones.
+page	6.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Immuniseerimise_teatis.xml
+page	6.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Tervisekontroll_immuniseerimise_teatis.xml
+page	7.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Immuniseerimise_teatis.xml
+page	7.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Tervisekontroll_immuniseerimise_teatis.xml
+page	8.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Immuniseerimise_teatis.xml
+page	8.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Tervisekontroll_immuniseerimise_teatis.xml
+page	9.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Immuniseerimise_teatis.xml
+page	9.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Tervisekontroll_immuniseerimise_teatis.xml
+page	6.1/tsk.xsl	samples/certificate/CDA_TSK_KM_1-6.1.xml
+page	7.0/tsk.xsl	samples/certificate/CDA_TSK_KM_1-7.0.xml
+page	6.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-6.0.xml
+page	7.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-7.0.xml
+page	8.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-8.0.xml
+page	9.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-8.0.xml
+page	7.0/surmateatis.xsl	samples/notice/CDA_Surmateatis.xml
+page	7.0/surmateatis.xsl	samples/notice/CDA_Surma_pohjuse_teatis.xml
+page	7.0/surmateatis.xsl	samples/notice/CDA_Perinataalsurma_pohjuse_teatis.xml
+page	8.0/surmateatis.xsl	samples/notice/CDA_Surmateatis.xml
+page	8.0/surmateatis.xsl	samples/notice/CDA_Surma_pohjuse_teatis.xml
+page	8.0/surmateatis.xsl	samples/notice/CDA_Perinataalsurma_pohjuse_teatis.xml
+page	9.0/surmateatis.xsl	samples/notice/CDA_Surmateatis.xml
+page	9.0/surmateatis.xsl	samples/notice/CDA_Surma_pohjuse_teatis.xml
+page	9.0/surmateatis.xsl	samples/notice/CDA_Perinataalsurma_pohjuse_teatis.xml
+missing	6.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	7.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.1/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	6.1/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
+missing	6.1/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.1/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	7.0/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	7.0/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
+missing	7.0/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
+missing	7.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
+missing	8.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
+missing	9.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
+unreached	7.0/surmateatis.xsl	R0a5cbc7e347a	contact of the institution, which the screen view shows only in print
+unreached	7.0/surmateatis.xsl	R1943c0e1ad0a	contact of the institution, which the screen view shows only in print
+unreached	7.0/surmateatis.xsl	R599d9a7ffbf4	contact of the institution, which the screen view shows only in print
+unreached	7.0/surmateatis.xsl	Rf22fcf8eca80	the patient's OID when no Estonian code is known
+unreached	8.0/surmateatis.xsl	R3e6143876bfc	the patient's OID when no Estonian code is known
+unreached	8.0/surmateatis.xsl	R5df8b40d4202	contact of the institution, which the screen view shows only in print
+unreached	8.0/surmateatis.xsl	R7d3683306c1a	contact of the institution, which the screen view shows only in print
+unreached	8.0/surmateatis.xsl	Re1df960081ca	contact of the institution, which the screen view shows only in print
+unreached	9.0/surmateatis.xsl	R2b4decc2df69	contact of the institution, which the screen view shows only in print
+unreached	9.0/surmateatis.xsl	R366ff4796663	the patient's OID when no Estonian code is known
+unreached	9.0/surmateatis.xsl	R3aa1c3118b72	contact of the institution, which the screen view shows only in print
+unreached	9.0/surmateatis.xsl	Ra2ee13c03a94	contact of the institution, which the screen view shows only in print

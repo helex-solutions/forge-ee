@@ -1,0 +1,31 @@
+# 7.0/surmateatis.xsl strict classification: read site by site against the page CSS. Proposed 2026-12-22 for the owner's approval with the pull
+# request that adds it. The page has no script, no clinical control, no laboratory table and no abnormal mark, so it needs no module
+# and no flag. Its inline styles set widths and text sizes only and are left out, each at its own reviewed place.
+entry	7.0/surmateatis.xsl	pilot	death notice, cause of death notice and perinatal cause of death notice, single-file version; known limits: infant details without any value are refused; a cause of death without a kind, or of a kind the page does not know, is left out, as on the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+hide	id	print-select
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	id	print-version-part
+hide	class	openable
+hide	class	show-cell-only-in-print
+preline	class	text-content
+site	7.0/surmateatis.xsl	32	meta	DROP	page metadata
+site	7.0/surmateatis.xsl	33	meta	DROP	page metadata
+site	7.0/surmateatis.xsl	34	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	7.0/surmateatis.xsl	653	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	7.0/surmateatis.xsl	768	table	KEEP	table of the patient data; layout width	width: 35%
+site	7.0/surmateatis.xsl	848	span	KEEP	the patient's OID when no Estonian code is known	font-size: 16px;	text of that size is easily read; it is only smaller than the code above it
+site	7.0/surmateatis.xsl	961	table	KEEP	table of the infant details; its width follows the number of columns	width: {$Mass*30+$LasteArv*15+$Kestus*20 + $Ajalisus*15 + $Matsereerunud*20}%
+site	7.0/surmateatis.xsl	981	td	KEEP	infant detail; the style is not valid CSS and a browser ignores it	width='30%'
+site	7.0/surmateatis.xsl	988	td	KEEP	infant detail; the style is not valid CSS and a browser ignores it	width='15%'
+site	7.0/surmateatis.xsl	1000	td	KEEP	infant detail; the style is not valid CSS and a browser ignores it	width='20%'
+site	7.0/surmateatis.xsl	1005	td	KEEP	infant detail; the style is not valid CSS and a browser ignores it	width='15%'
+site	7.0/surmateatis.xsl	1010	td	KEEP	infant detail; the style is not valid CSS and a browser ignores it	width='20%'
+site	7.0/surmateatis.xsl	1061	p	KEEP	label of the explanation of the cause of death	font-size: 12px	text of that size is easily read; the label is bold on the strict page too
+site	7.0/surmateatis.xsl	1535	td	KEEP	contact of the institution, which the screen view shows only in print
+site	7.0/surmateatis.xsl	1545	td	KEEP	contact of the institution, which the screen view shows only in print
+site	7.0/surmateatis.xsl	1558	td	KEEP	contact of the institution, which the screen view shows only in print
+site	7.0/surmateatis.xsl	1681	div	DROP	side bar: print icon and logo
+site	7.0/surmateatis.xsl	1689	div	DROP	print panel: its close button only
