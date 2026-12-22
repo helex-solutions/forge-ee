@@ -229,7 +229,423 @@ class StrictCertificatesTest {
         assertEquals(
                 List.of("", "", "", ""),
                 bare.subList(2, 6).stream().map(td -> td.text().strip()).toList());
+        assertEquals(
+                published(cda).select("tr").get(1).select("td").last().text(),
+                bare.get(6).text(),
+                "the link to the document");
         assertEquals("01.06.2016", rows.get(2).select("td").get(0).text(), "the next analysis starts a row");
+    }
+
+    private static final String UNITS = "strict-pages/cases/synthetic/state_of_health_units.xml";
+
+    /** The synthetic laboratory section, with these of its analyses alone, or with all of them. */
+    private static byte[] units(String version, String... analyses) throws Exception {
+        String cda;
+        try (var in = StrictCertificatesTest.class.getResourceAsStream(UNITS)) {
+            cda = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        if (analyses.length > 0) {
+            var kept = new StringBuilder();
+            for (String name : analyses) {
+                int start = cda.indexOf(
+                        "<entry typeCode=\"COMP\"><procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"" + name
+                                + "\"");
+                assertTrue(start > 0, name);
+                kept.append(cda, start, cda.indexOf("</entry>", start) + "</entry>".length());
+            }
+            int first = cda.indexOf("<entry typeCode=\"COMP\">");
+            cda = cda.substring(0, first) + kept + cda.substring(cda.lastIndexOf("</entry>") + "</entry>".length());
+        }
+        return StrictEvidence.naming(cda.getBytes(StandardCharsets.UTF_8), version + "/tsk.xsl");
+    }
+
+    private static org.jsoup.nodes.Element labTable(Document doc) {
+        return doc.selectFirst("h2:containsOwn(Laboratoorsed uuringud) ~ table");
+    }
+
+    private static org.jsoup.nodes.Element published(byte[] cda) throws Exception {
+        return labTable(Jsoup.parse(StrictPages.published(cda)));
+    }
+
+    private static List<List<String>> cells(org.jsoup.nodes.Element table) {
+        return table.select("tr").stream()
+                .map(row ->
+                        row.children().stream().map(cell -> cell.text().strip()).toList())
+                .toList();
+    }
+
+    /**
+     * The page writes the first unit of an analysis into its first row. Strict shows the unit of the result itself, or
+     * none (product owner, 2026-12-22), and every other cell is that of the page.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void noLaboratoryResultTakesTheUnitOfAnother(String version) throws Exception {
+        byte[] cda =
+                units(version, "esimene", "keskmine", "viimane", "otse", "segamini", "tulemuseta", "tekstina", "ilma");
+        var page = cells(published(cda));
+        var strict = cells(labTable(strict(cda)));
+        assertEquals(page.size(), strict.size());
+        var differences = new ArrayList<String>();
+        var shown = new ArrayList<String>();
+        for (int i = 1; i < page.size(); i++) {
+            var row = strict.get(i);
+            // The first row of an analysis begins with its date and its name, and ends with the link.
+            int unit = row.size() == 7 ? 5 : 3;
+            assertTrue(row.size() == 7 || row.size() == 4, row.toString());
+            shown.add((row.get(unit - 1) + " " + row.get(unit)).strip());
+            for (int cell = 0; cell < row.size(); cell++) {
+                if (page.get(i).get(cell).equals(row.get(cell))) continue;
+                assertEquals(unit, cell, row.toString());
+                differences.add(row.get(unit - 1) + ": " + page.get(i).get(cell) + " -> " + row.get(cell));
+            }
+        }
+        assertEquals(
+                List.of(
+                        "11",
+                        "12 mmol/L",
+                        "13 g/L",
+                        "21 mmol/L",
+                        "22",
+                        "23 g/L",
+                        "31 mmol/L",
+                        "32 g/L",
+                        "33",
+                        "41",
+                        "42 mmol/L",
+                        "51 g/L",
+                        "52 mmol/L",
+                        "",
+                        "62 mmol/L",
+                        "71 %",
+                        "72 mmol/L",
+                        "81",
+                        "82"),
+                shown);
+        assertEquals(List.of("11: mmol/L -> ", "41: mmol/L -> ", "51: mmol/Lg/L -> g/L", ": mmol/L -> "), differences);
+    }
+
+    private static String value(String number, String unit) {
+        return "<value xsi:type=\"PQ\" value=\"" + number + "\"" + (unit.isEmpty() ? "" : " unit=\"" + unit + "\"")
+                + "/>";
+    }
+
+    private static String range(String low, String high) {
+        return "<referenceRange><observationRange><value xsi:type=\"IVL_PQ\"><low value=\"" + low + "\"/><high value=\""
+                + high + "\"/></value></observationRange></referenceRange>";
+    }
+
+    private static String deeper(String content) {
+        return "<entryRelationship typeCode=\"REFR\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                + "<code code=\"ANA\"/>" + content + "</observation></entryRelationship>";
+    }
+
+    /** Three analyses; the parameter of the middle one that has this place holds this content alone. */
+    private static byte[] parameterWith(String version, String place, String content) throws Exception {
+        String cda = new String(units(version, "viimane", "keskmine", "otse"), StandardCharsets.UTF_8);
+        int code = cda.indexOf("<code code=\"" + place + "\"");
+        int start = cda.indexOf("/>", code) + 2;
+        String end = "</observation></entryRelationship>";
+        // The one deeper result of the parameter ends first, then the parameter.
+        int stop = cda.indexOf(end, cda.indexOf(end, start) + end.length());
+        assertTrue(code > 0 && stop > start);
+        return (cda.substring(0, start) + content + cda.substring(stop)).getBytes(StandardCharsets.UTF_8);
+    }
+
+    /**
+     * Several results of one parameter, which the page writes as one number, have a row each with the name of the
+     * parameter, their own reference and their own unit (product owner, 2026-12-22). The analyses round them keep theirs.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void severalResultsOfOneParameterHaveARowEach(String version) throws Exception {
+        var shapes = new LinkedHashMap<String, List<List<String>>>();
+        shapes.put(
+                deeper(value("5", "")) + deeper(value("72", "mmol/L")),
+                List.of(List.of("", "5", ""), List.of("", "72", "mmol/L")));
+        shapes.put(
+                deeper(value("5", "g/L")) + deeper(value("6", "")) + deeper(value("7", "mmol/L")),
+                List.of(List.of("", "5", "g/L"), List.of("", "6", ""), List.of("", "7", "mmol/L")));
+        shapes.put(
+                deeper(value("5", "g/L") + value("72", "")), List.of(List.of("", "5", "g/L"), List.of("", "72", "")));
+        shapes.put(value("5", "") + value("72", "mmol/L"), List.of(List.of("", "5", ""), List.of("", "72", "mmol/L")));
+        shapes.put(
+                value("5", "") + deeper(value("72", "mmol/L")),
+                List.of(List.of("", "5", ""), List.of("", "72", "mmol/L")));
+        shapes.put(
+                deeper(value("5", "g/L")) + deeper(value("5", "g/L")),
+                List.of(List.of("", "5", "g/L"), List.of("", "5", "g/L")));
+        // A reference of the parameter is that of each result without one of its own.
+        shapes.put(
+                range("4", "6") + deeper(value("5", "g/L")) + deeper(value("72", "") + range("70", "80")),
+                List.of(List.of("4 - 6", "5", "g/L"), List.of("70 - 80", "72", "")));
+        for (String place : List.of("B1", "B2", "B3")) {
+            for (var shape : shapes.entrySet()) {
+                byte[] cda = parameterWith(version, place, shape.getKey());
+                var table = labTable(strict(cda));
+                String where = place + " " + shape.getKey();
+                var expected = new ArrayList<List<String>>();
+                for (String name : List.of("B1", "B2", "B3")) {
+                    if (name.equals(place)) {
+                        for (var row : shape.getValue()) {
+                            var cells = new ArrayList<>(List.of(name + " - " + name));
+                            cells.addAll(row);
+                            expected.add(cells);
+                        }
+                    } else {
+                        int number = 20 + name.charAt(1) - '0';
+                        String unit = List.of("mmol/L", "", "g/L").get(number - 21);
+                        expected.add(List.of(name + " - " + name, "", "" + number, unit));
+                    }
+                }
+                int rows = expected.size();
+                var all = table.select("tr");
+                assertEquals(1 + 3 + rows + 2, all.size(), where);
+                var found = cells(table).subList(4, 4 + rows);
+                assertEquals("02.06.2016", found.get(0).get(0), where);
+                assertTrue(found.get(0).get(1).endsWith("keskmine"), where);
+                assertEquals(
+                        "Ambulatoorne epikriis nr keskmine-allikas",
+                        found.get(0).get(6),
+                        where);
+                for (int i = 0; i < rows; i++)
+                    assertEquals(expected.get(i), i == 0 ? found.get(0).subList(2, 6) : found.get(i), where);
+                for (int first : List.of(1, 4, 4 + rows)) {
+                    var spanning = all.get(first).children().stream()
+                            .filter(cell -> cell.hasAttr("rowspan"))
+                            .map(cell -> cell.attr("rowspan"))
+                            .toList();
+                    String span = "" + (first == 1 ? 3 : first == 4 ? rows : 2);
+                    assertEquals(List.of(span, span, span), spanning, where);
+                }
+                assertEquals("03.06.2016", cells(table).get(1).get(0), where);
+                assertEquals("04.06.2016", cells(table).get(4 + rows).get(0), where);
+            }
+        }
+    }
+
+    /** What the table has no right place for, in the first row and in a later one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aLaboratoryResultWithoutARightRowIsRefused(String version) throws Exception {
+        String unitAlone = "<value xsi:type=\"PQ\" unit=\"g/L\"/>";
+        String two = value("5", "") + value("72", "");
+        for (String place : List.of("B1", "B3")) {
+            for (String content : List.of(
+                    deeper(two + unitAlone),
+                    unitAlone + deeper(value("5", "")),
+                    deeper(value("5", "mmol/L") + unitAlone),
+                    deeper(value("5", "")).replace("code=\"ANA\"", "code=\"X\" displayName=\"X\""),
+                    range("4", "6") + deeper(value("5", "") + range("1", "2")),
+                    deeper(range("1", "2")),
+                    deeper(deeper(value("5", ""))),
+                    "<code code=\"Y\" displayName=\"Y\"/>" + deeper(value("5", "")))) {
+                byte[] cda = parameterWith(version, place, content);
+                var refusal = assertThrows(
+                        CdaXmlException.class,
+                        () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS),
+                        place + " " + content);
+                assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), content);
+            }
+        }
+    }
+
+    /** The table has one date: that of the analysis or, where it has none, the one its results share. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void resultsOfDifferentTimesNeedTheDateOfTheAnalysis(String version) throws Exception {
+        String first = deeper("<effectiveTime value=\"20160701\"/>" + value("5", ""));
+        String second = deeper("<effectiveTime value=\"20160702\"/>" + value("72", ""));
+        for (String place : List.of("B1", "B3")) {
+            byte[] dated = parameterWith(version, place, first + second);
+            assertEquals("02.06.2016", cells(labTable(strict(dated))).get(4).get(0), place);
+            byte[] undated = new String(dated, StandardCharsets.UTF_8)
+                    .replace("<effectiveTime value=\"20160602\"/>", "")
+                    .getBytes(StandardCharsets.UTF_8);
+            var refusal = assertThrows(
+                    CdaXmlException.class, () -> CdaStylesheets.renderStrict(undated, StrictEvidence.OPTIONS), place);
+            assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), place);
+        }
+    }
+
+    /** The page writes a pulse of 65 with the unit 1/min as 651/min, on the published sample itself. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aSpaceStandsBetweenAPulseOrBloodPressureAndItsUnit(String version) throws Exception {
+        String page = Jsoup.parse(StrictPages.published(tsk(version))).text();
+        String text = strict(tsk(version)).text();
+        assertTrue(page.contains("Pulss ehk löögisagedus: 651/min"));
+        assertTrue(text.contains("Pulss ehk löögisagedus: 65 1/min"));
+        assertFalse(text.contains("651/min"));
+        assertTrue(java.util.regex.Pattern.compile("\\d+mmHg").matcher(page).find());
+        assertFalse(java.util.regex.Pattern.compile("\\d+mmHg").matcher(text).find());
+        assertTrue(java.util.regex.Pattern.compile("\\d+ mmHg").matcher(text).find());
+    }
+
+    /** The repair is the published template of each version but for the two spaces. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void theRepairOfThePulseChangesNothingElse(String version) throws Exception {
+        String space = "<xsl:text> </xsl:text>";
+        String repaired = template("strict/repair-tsk-pulse.xsl");
+        assertEquals(3, repaired.split(space, -1).length, "two spaces");
+        assertEquals(
+                template(version + "/tsk.xsl").replaceAll("\\s+", ""),
+                repaired.replace(space, "").replaceAll("\\s+", ""));
+    }
+
+    private static String template(String file) throws Exception {
+        try (var in = CdaStylesheets.class.getResourceAsStream("/org/helex/forge/cda/xsl/" + file)) {
+            String xsl = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            int start = xsl.indexOf("<xsl:template name=\"ObjektiivneLeidSyda\"");
+            return xsl.substring(start, xsl.indexOf("</xsl:template>", start));
+        }
+    }
+
+    /** Of several numbers in one finding the page writes the first, beside the first unit it finds. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void anObjectiveFindingWithSeveralNumbersIsRefused(String version) throws Exception {
+        String body = "<section><code code=\"OBJFIND\"/><entry><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                + "<code code=\"%s\"/><effectiveTime value=\"20160601\"/>%s</observation></entry></section>";
+        String cda = new String(units(version), StandardCharsets.UTF_8);
+        String unitless = value("80", "");
+        String index =
+                "<value xsi:type=\"RTO\"><numerator value=\"80\" unit=\"kg\"/><denominator value=\"3\"/></value>";
+        for (String code : List.of("363809009", "50373000", "276361009", "420236003", "60621009", "364075005")) {
+            for (String values :
+                    List.of(unitless + value("176", "cm"), value("80", "kg") + value("81", "kg"), index + index)) {
+                byte[] several = cda.replaceFirst(
+                                "<component><section>",
+                                "<component>" + body.formatted(code, values) + "</component><component><section>")
+                        .getBytes(StandardCharsets.UTF_8);
+                var refusal = assertThrows(
+                        CdaXmlException.class,
+                        () -> CdaStylesheets.renderStrict(several, StrictEvidence.OPTIONS),
+                        code + values);
+                assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), code);
+            }
+            byte[] one = cda.replaceFirst(
+                            "<component><section>",
+                            "<component>" + body.formatted(code, unitless) + "</component><component><section>")
+                    .getBytes(StandardCharsets.UTF_8);
+            strict(one);
+        }
+        // The fault itself, on the published sample: the first number beside the unit of the second.
+        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        String weight = "<ns:value xsi:type=\"PQ\" value=\"45\" unit=\"kg\"/>";
+        assertTrue(sample.contains(weight));
+        String mixed = sample.replace(
+                weight,
+                "<ns:value xsi:type=\"PQ\" value=\"80\"/><ns:value xsi:type=\"PQ\" value=\"176\" unit=\"cm\"/>");
+        String page = Jsoup.parse(StrictPages.published(mixed.getBytes(StandardCharsets.UTF_8)))
+                .text()
+                .replaceAll("[\\s\\u00a0]+", " ");
+        assertTrue(page.contains("Kehakaal 80 cm"), version);
+        assertThrows(
+                CdaXmlException.class,
+                () -> CdaStylesheets.renderStrict(mixed.getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS));
+    }
+
+    /** Each finding of a colonoscopy has a row, beside its own site and detail; the page writes the names as one word. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void eachFindingOfAColonoscopyHasARow(String version) throws Exception {
+        byte[] cda = units(version);
+        String heading = "h2:containsOwn(Koloskoopia uuringud) + table";
+        assertTrue(Jsoup.parse(StrictPages.published(cda))
+                .selectFirst(heading)
+                .text()
+                .contains("leid2leid3leid4"));
+        var table = strict(cda).selectFirst(heading);
+        var rows = cells(table);
+        assertEquals(6, rows.size());
+        assertEquals(
+                List.of(
+                        "11.06.2016",
+                        "skoopia1 - skoopia1",
+                        "leid1",
+                        "paik1,",
+                        "täpsustus1",
+                        "Ambulatoorne epikriis nr skoopia1-allikas"),
+                rows.get(1));
+        assertEquals(
+                List.of(
+                        "12.06.2016",
+                        "skoopia2 - skoopia2",
+                        "leid2",
+                        "paik2,",
+                        "täpsustus2",
+                        "Ambulatoorne epikriis nr skoopia2-allikas"),
+                rows.get(2));
+        assertEquals(List.of("leid3", "", ""), rows.get(3));
+        assertEquals(List.of("leid4", "paik4,", "täpsustus4"), rows.get(4));
+        assertEquals(
+                List.of("13.06.2016", "skoopia3 - skoopia3", "", "", "", "Ambulatoorne epikriis nr skoopia3-allikas"),
+                rows.get(5));
+        assertEquals(
+                List.of("3", "3", "3"),
+                table.select("td[rowspan]").stream()
+                        .map(td -> td.attr("rowspan"))
+                        .toList());
+    }
+
+    /** Two references of one result stand on a line each, every text beside its own values. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void severalReferencesOfOneResultDoNotRunTogether(String version) throws Exception {
+        String men = range("4", "6").replace("<observationRange>", "<observationRange><text>mehed</text>");
+        String women = range("3", "5").replace("<observationRange>", "<observationRange><text>naised</text>");
+        for (String place : List.of("B1", "B3")) {
+            byte[] cda = parameterWith(version, place, men + women + deeper(value("5", "g/L")));
+            assertTrue(published(cda).text().contains("mehed naised 4 - 6 3 - 5"), "the page parts text and values");
+            var cell = labTable(strict(cda))
+                    .select("tr")
+                    .get(place.equals("B1") ? 4 : 6)
+                    .select("td")
+                    .get(place.equals("B1") ? 3 : 1);
+            assertEquals(1, cell.select("br").size());
+            assertEquals("mehed 4 - 6 naised 3 - 5", cell.text().strip());
+        }
+    }
+
+    /** The note stands wherever one result does: in the first row of an analysis alone, or in a later one alone. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void oneLaboratoryResultIsEnoughForTheNote(String version) throws Exception {
+        String later = new String(units(version, "tulemuseta"), StandardCharsets.UTF_8);
+        String first = new String(units(version, "otse"), StandardCharsets.UTF_8)
+                .replaceAll("<value xsi:type=\"PQ\" value=\"42\"[^>]*/>", "");
+        String none = later.replaceAll("<value xsi:type=\"PQ\"[^>]*/>", "");
+        var notes = new ArrayList<Boolean>();
+        for (String cda : List.of(first, later, none)) {
+            var before = labTable(strict(cda.getBytes(StandardCharsets.UTF_8))).previousElementSibling();
+            notes.add(before != null
+                    && before.text().equals("Selles dokumendis ei ole normist erinevad tulemused märgistatud."));
+        }
+        assertEquals(List.of(true, true, false), notes);
+    }
+
+    /** An analysis without a result between two others keeps its row, its date and its link, and they keep theirs. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void anAnalysisWithoutAResultStandsBetweenItsNeighbours(String version) throws Exception {
+        String cda = new String(units(version, "keskmine", "otse", "viimane"), StandardCharsets.UTF_8);
+        int start = cda.indexOf("<entryRelationship", cda.indexOf("<code code=\"otse\""));
+        int end = cda.indexOf("<reference", start);
+        byte[] bare = (cda.substring(0, start) + cda.substring(end)).getBytes(StandardCharsets.UTF_8);
+        assertTrue(StrictPages.published(bare).contains("rowspan=\"0\""));
+        var rows = cells(labTable(strict(bare)));
+        assertEquals(8, rows.size());
+        assertEquals("02.06.2016", rows.get(1).get(0));
+        assertEquals("23", rows.get(3).get(2));
+        assertEquals(7, rows.get(4).size());
+        assertEquals("04.06.2016", rows.get(4).get(0));
+        assertTrue(rows.get(4).get(1).endsWith("otse"), rows.get(4).toString());
+        assertEquals(List.of("", "", "", ""), rows.get(4).subList(2, 6));
+        assertEquals("Ambulatoorne epikriis nr otse-allikas", rows.get(4).get(6));
+        assertEquals("03.06.2016", rows.get(5).get(0));
+        assertEquals("Ambulatoorne epikriis nr viimane-allikas", rows.get(5).get(6));
     }
 
     /** The published sample of the version; 9.0 has none and takes that of 8.0. */

@@ -241,11 +241,7 @@ class StrictVisitsAndAnswersTest {
         var marked = new java.util.TreeMap<String, java.util.TreeSet<Integer>>();
         for (StrictPages.Page page : allPages()) {
             var document = withoutPrefix(page.cda());
-            if (!prepareLabResults(document, true)) {
-                // A lab table this test cannot fill would pass it without a word.
-                assertEquals(0, strict(page.cda()).select(LAB_HEADING).size(), page.name());
-                continue;
-            }
+            if (!hasLabResults(page, document, true)) continue;
             String labNote = labNote(page.entry());
             for (String type : types(page.entry(), document)) {
                 if (!type.isEmpty())
@@ -319,7 +315,7 @@ class StrictVisitsAndAnswersTest {
         for (StrictPages.Page page : allPages()) {
             if (!page.entry().matches("[4-7].*")) continue;
             var document = withoutPrefix(page.cda());
-            if (!prepareLabResults(document, false)) continue;
+            if (!hasLabResults(page, document, false)) continue;
             for (int version : List.of(1, 2, 9)) {
                 var html = strict(versioned(document, page.entry(), version));
                 assertEquals(1, html.select(LAB_HEADING).size(), page.name());
@@ -348,11 +344,6 @@ class StrictVisitsAndAnswersTest {
         return copy.outerHtml().getBytes(StandardCharsets.UTF_8);
     }
 
-    /**
-     * Gives the lab section results where any version of the page looks for them, as the entries and as the text of the
-     * section, all 99999 against a reference of 4 to 6; or takes every result out. Whether the document has such a
-     * section.
-     */
     /** The document with the elements of the clinical namespace written without a prefix, as most documents have them. */
     private static org.jsoup.nodes.Document withoutPrefix(byte[] cda) {
         String text = new String(cda, StandardCharsets.UTF_8);
@@ -365,6 +356,25 @@ class StrictVisitsAndAnswersTest {
         return Jsoup.parse(text, "", org.jsoup.parser.Parser.xmlParser());
     }
 
+    /** A document whose lab section these tests cannot fill must draw no lab table, or it would pass them unseen. */
+    private static boolean hasLabResults(StrictPages.Page page, org.jsoup.nodes.Document document, boolean results)
+            throws Exception {
+        if (prepareLabResults(document, results)) {
+            // The health certificate has one date for the results of a parameter, so there the deeper one stands alone.
+            if (page.entry().endsWith("/tsk.xsl"))
+                document.select("section:has(> code[code=ANA]) observation:has(observation) > value")
+                        .remove();
+            return true;
+        }
+        assertEquals(0, strict(page.cda()).select(LAB_HEADING).size(), page.name());
+        return false;
+    }
+
+    /**
+     * Gives the lab section results where any version of the page looks for them, as the entries and as the text of the
+     * section, all 99999 against a reference of 4 to 6; or takes every result out. Whether the document has such a
+     * section.
+     */
     private static boolean prepareLabResults(org.jsoup.nodes.Document document, boolean results) {
         boolean found = false;
         for (var section : document.select("section:has(> code[code=ANA])")) {
