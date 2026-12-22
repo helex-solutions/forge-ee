@@ -1,6 +1,6 @@
 # 8.0/saatekiri.xsl strict classification, carried over from 9.0/saatekiri.xsl: every site stands on the same line of text, between the
 # same neighbouring lines. Proposed 2026-12-20 for the owner's approval with the pull request that adds it.
-entry	8.0/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it
+entry	8.0/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; for a document whose version ends in 0, 1 or 2 the page copies the lab table from the text and marks nothing, and a note says so (HTML policy rule 14)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -154,3 +154,5 @@ site	8.0/common/templates/obj_leid-template.xsl	981	label	DROP	opener checkbox o
 site	8.0/common/templates/obj_leid-template.xsl	1003	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	8.0/common/templates/obj_leid-template.xsl	1021	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	8.0/common/templates/obj_leid-template.xsl	1022	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/common/templates/analysis-template.xsl	339	table	KEEP	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+note	8.0/common/templates/analysis-template.xsl	339	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.

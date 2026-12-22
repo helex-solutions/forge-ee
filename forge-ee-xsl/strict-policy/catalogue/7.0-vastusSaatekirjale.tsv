@@ -102,8 +102,8 @@ site	7.0/vastusSaatekirjale.xsl	3629	td	KEEP	content the screen view shows only 
 site	7.0/vastusSaatekirjale.xsl	3639	td	KEEP	content the screen view shows only in print or on click
 site	7.0/vastusSaatekirjale.xsl	3649	td	KEEP	content the screen view shows only in print or on click
 site	7.0/vastusSaatekirjale.xsl	3663	div	KEEP	content the screen view shows only in print or on click
-note	7.0/vastusSaatekirjale.xsl	3067	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
-note	7.0/vastusSaatekirjale.xsl	3236	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	7.0/vastusSaatekirjale.xsl	3067	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3129	3182
+note	7.0/vastusSaatekirjale.xsl	3236	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3288	3340
 own-row	7.0/vastusSaatekirjale.xsl	2817
 site	7.0/vastusSaatekirjale.xsl	2791	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
 site	7.0/vastusSaatekirjale.xsl	2887	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
@@ -115,3 +115,7 @@ site	7.0/vastusSaatekirjale.xsl	2904	td	KEEP	pathology: a cell of the row, kept 
 site	7.0/vastusSaatekirjale.xsl	2910	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
 follows	7.0/vastusSaatekirjale.xsl	2904	2891	2896
 follows	7.0/vastusSaatekirjale.xsl	2910	2891	2896	2904
+site	7.0/vastusSaatekirjale.xsl	3129	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/vastusSaatekirjale.xsl	3182	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/vastusSaatekirjale.xsl	3288	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/vastusSaatekirjale.xsl	3340	td	KEEP	a result of the lab table; the note before the table is about it

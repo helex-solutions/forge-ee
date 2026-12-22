@@ -138,3 +138,14 @@ unreached	6.0/epikriis.xsl	R1dcc5b91cb6f	pathology: a cell of the row, kept so t
 unreached	7.0/epikriis.xsl	R05f9f7162c19	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
 unreached	6.0/ambulatoorne.xsl	R695c78dc7b4f	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
 unreached	7.0/ambulatoorne.xsl	R5113538ddc0a	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+unreached	5.1/ambulatoorne.xsl	R732a029cd8b0	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	5.1/ambulatoorne.xsl	Rfc253b0373b3	a result of the lab table; the note before the table is about it
+unreached	5.2/ambulatoorne.xsl	R08cf41536f08	a result of the lab table; the note before the table is about it
+unreached	5.2/ambulatoorne.xsl	Rc7f0758ca8f1	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	6.0/ambulatoorne.xsl	R64b899f704d2	a result of the lab table; the note before the table is about it
+unreached	7.0/ambulatoorne.xsl	R61c9b18fb39a	a result of the lab table; the note before the table is about it
+unreached	8.0/ambulatoorne.xsl	R4a8e46f5594e	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.1/ambulatoorne.xsl	Rba3104e337f7	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	9.0/ambulatoorne.xsl	R51efe82f1be9	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.1/paevaravi.xsl	Rba3104e337f7	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	9.0/paevaravi.xsl	R51efe82f1be9	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so

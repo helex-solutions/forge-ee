@@ -101,8 +101,8 @@ site	6.0/vastusSaatekirjale.xsl	3579	td	KEEP	content the screen view shows only 
 site	6.0/vastusSaatekirjale.xsl	3589	td	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	3599	td	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	3614	div	KEEP	content the screen view shows only in print or on click
-note	6.0/vastusSaatekirjale.xsl	3028	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
-note	6.0/vastusSaatekirjale.xsl	3199	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	6.0/vastusSaatekirjale.xsl	3028	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3090	3143
+note	6.0/vastusSaatekirjale.xsl	3199	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3246	3294
 follows	6.0/vastusSaatekirjale.xsl	2831	2816	2823
 own-row	6.0/vastusSaatekirjale.xsl	2794
 site	6.0/vastusSaatekirjale.xsl	2768	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
@@ -115,3 +115,7 @@ site	6.0/vastusSaatekirjale.xsl	2866	td	KEEP	pathology: a cell of the row, kept 
 site	6.0/vastusSaatekirjale.xsl	2872	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
 follows	6.0/vastusSaatekirjale.xsl	2866	2853	2858
 follows	6.0/vastusSaatekirjale.xsl	2872	2853	2858	2866
+site	6.0/vastusSaatekirjale.xsl	3090	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/vastusSaatekirjale.xsl	3143	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/vastusSaatekirjale.xsl	3246	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/vastusSaatekirjale.xsl	3294	td	KEEP	a result of the lab table; the note before the table is about it

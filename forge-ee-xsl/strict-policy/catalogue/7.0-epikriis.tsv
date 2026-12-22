@@ -117,8 +117,8 @@ site	7.0/epikriis.xsl	4456	td	KEEP	content the screen view shows only in print o
 site	7.0/epikriis.xsl	4591	td	KEEP	content the screen view shows only in print or on click
 site	7.0/epikriis.xsl	4634	td	KEEP	content the screen view shows only in print or on click
 site	7.0/epikriis.xsl	4739	div	KEEP	content the screen view shows only in print or on click
-note	7.0/epikriis.xsl	3465	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
-note	7.0/epikriis.xsl	3621	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	7.0/epikriis.xsl	3465	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3597
+note	7.0/epikriis.xsl	3621	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3681	3726
 own-row	7.0/epikriis.xsl	3236
 site	7.0/epikriis.xsl	3215	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
 site	7.0/epikriis.xsl	3294	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
@@ -128,3 +128,6 @@ site	7.0/epikriis.xsl	3298	td	KEEP	pathology: a cell of the row, kept so that a 
 site	7.0/epikriis.xsl	3303	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
 site	7.0/epikriis.xsl	3310	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
 follows	7.0/epikriis.xsl	3310	3298	3303
+site	7.0/epikriis.xsl	3597	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/epikriis.xsl	3681	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/epikriis.xsl	3726	td	KEEP	a result of the lab table; the note before the table is about it

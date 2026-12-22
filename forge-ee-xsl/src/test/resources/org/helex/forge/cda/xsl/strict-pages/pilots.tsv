@@ -321,3 +321,18 @@ unreached	9.0/saatekiri.xsl	Rfe68d989f74a	content the screen view shows only in 
 unreached	9.0/saatekiri.xsl	Rffca83e46a2f	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	6.0/epikriis.xsl	Re67e113293f2	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 unreached	7.0/epikriis.xsl	R37d69565269c	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+unreached	4.0/epikriis.xsl	R284c0e073468	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	4.0/epikriis.xsl	R64fe9748606a	a result of the lab table; the note before the table is about it
+unreached	5.0/epikriis.xsl	R71c2ede385a3	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	5.0/epikriis.xsl	Re22806b44b0e	a result of the lab table; the note before the table is about it
+unreached	5.1/epikriis.xsl	Rb1372075240a	a result of the lab table; the note before the table is about it
+unreached	5.1/epikriis.xsl	Rbfb9d13e7986	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	5.2/epikriis.xsl	R2842381762a9	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	5.2/epikriis.xsl	Rd7adc313d2b2	a result of the lab table; the note before the table is about it
+unreached	6.0/epikriis.xsl	Rcdec302fb959	a result of the lab table; the note before the table is about it
+unreached	7.0/epikriis.xsl	R1e5241aced6f	a result of the lab table; the note before the table is about it
+unreached	8.0/epikriis.xsl	R4a8e46f5594e	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.1/epikriis.xsl	Rba3104e337f7	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.1/saatekiri.xsl	Rba3104e337f7	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.2/saatekiri.xsl	Rd5cdb73bffce	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	9.0/epikriis.xsl	R51efe82f1be9	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so

@@ -147,8 +147,8 @@ site	7.0/ambulatoorne.xsl	5583	td	KEEP	content the screen view shows only in pri
 site	7.0/ambulatoorne.xsl	5721	td	KEEP	content the screen view shows only in print or on click
 site	7.0/ambulatoorne.xsl	5764	td	KEEP	content the screen view shows only in print or on click
 site	7.0/ambulatoorne.xsl	5870	div	KEEP	content the screen view shows only in print or on click
-note	7.0/ambulatoorne.xsl	4578	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
-note	7.0/ambulatoorne.xsl	4734	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	7.0/ambulatoorne.xsl	4578	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	4710
+note	7.0/ambulatoorne.xsl	4734	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	4796	4849
 own-row	7.0/ambulatoorne.xsl	4349
 site	7.0/ambulatoorne.xsl	4328	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
 site	7.0/ambulatoorne.xsl	4406	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
@@ -158,3 +158,6 @@ site	7.0/ambulatoorne.xsl	4410	td	KEEP	pathology: a cell of the row, kept so tha
 site	7.0/ambulatoorne.xsl	4415	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
 site	7.0/ambulatoorne.xsl	4422	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
 follows	7.0/ambulatoorne.xsl	4422	4410	4415
+site	7.0/ambulatoorne.xsl	4710	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/ambulatoorne.xsl	4796	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/ambulatoorne.xsl	4849	td	KEEP	a result of the lab table; the note before the table is about it

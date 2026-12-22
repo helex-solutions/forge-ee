@@ -100,6 +100,15 @@ final class StrictEvidence {
         void apply(Element site, StrictCatalogue.Record record);
     }
 
+    /** HTML policy rule 14: a value in a cell the note names or, where it names none, in any cell. */
+    private static boolean showsAResult(Element table, StrictCatalogue.Record note, String nonce) {
+        return table.select("td").stream()
+                .filter(cell -> note.results().isEmpty()
+                        || note.results()
+                                .contains(cell.attr(StrictInstrumenter.MARKER).replace(nonce + ":", "")))
+                .anyMatch(cell -> !cell.text().isBlank());
+    }
+
     /** What each action does to the text; an action absent here changes nothing. */
     private static final Map<StrictCatalogue.Action, SiteText> SITE_TEXT = Map.of(
             StrictCatalogue.Action.DROP,
@@ -146,8 +155,7 @@ final class StrictEvidence {
                 marked.appendText(StrictHtmlReconstructor.ABNORMAL_MARKER);
             }
             // HTML policy rules 13 and 14.
-            if (record.before() != null
-                    && (!record.isNote() || !marked.select("td").text().isBlank()))
+            if (record.before() != null && (!record.isNote() || showsAResult(marked, record, nonce)))
                 marked.before(new Element(record.isNote() ? "p" : "h2").text(record.before()));
         }
         assertTrue(dropped > 0, name);
