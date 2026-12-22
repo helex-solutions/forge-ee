@@ -2443,6 +2443,93 @@ select	8.0/tsk.xsl	id-prefix	div-
 select	8.0/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.0/tsk.xsl	id-prefix	div-visiidid-
 select	8.0/tsk.xsl	id-prefix	print-
+entry	8.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	8.0/tsk_t.xsl	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0
+resource	8.0/tsk_t.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
+resource	8.0/tsk_t.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.0/tsk_t.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
+resource	8.0/tsk_t.xsl	strict/controls-tsk-t-8.0.xsl	cb5e557e8dffb11cab5d045c6129e4e0c9325b9bd0837d1fd0e948aaf27dad01
+resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	0603ae4c0f016afaf3efbea313e8d5dbe37f0edebebf5075e8a94c7d9a71f348
+hide	8.0/tsk_t.xsl	id	print-select
+hide	8.0/tsk_t.xsl	class	show-in-print
+hide	8.0/tsk_t.xsl	class	show-text-in-print
+hide	8.0/tsk_t.xsl	class	show-cell-in-print
+hide	8.0/tsk_t.xsl	class	hide-in-browser
+hide	8.0/tsk_t.xsl	class	openable
+hide	8.0/tsk_t.xsl	id	print-version-part
+hide	8.0/tsk_t.xsl	class	show-cell-only-in-print
+preline	8.0/tsk_t.xsl	class	text-content
+module	8.0/tsk_t.xsl	strict/labs-tsk.xsl
+module	8.0/tsk_t.xsl	strict/labs-tsk-8.0.xsl
+module	8.0/tsk_t.xsl	strict/controls-tsk-t-8.0.xsl
+select	8.0/tsk_t.xsl	id	AmbulatoorsedEpikriisid-block
+select	8.0/tsk_t.xsl	id	AntropomeetrilisedNäitajad-block
+select	8.0/tsk_t.xsl	id	Arstid-block
+select	8.0/tsk_t.xsl	id	Diagnoosid-block
+select	8.0/tsk_t.xsl	id	Immuniseerimine-block
+select	8.0/tsk_t.xsl	id	LaboratoorsedUuringud-block
+select	8.0/tsk_t.xsl	id	MeditsiiniSeadmed-block
+select	8.0/tsk_t.xsl	id	Operatsioonid-block
+select	8.0/tsk_t.xsl	id	Ravimid-block
+select	8.0/tsk_t.xsl	id	StatsionaarsedEpikriisid-block
+select	8.0/tsk_t.xsl	id	Template-HaiglasLõplikKliinilineDiagnoos
+select	8.0/tsk_t.xsl	id	Template-HaiglasViibimisedAnamnees
+select	8.0/tsk_t.xsl	id	Template-HaiglasViibimisedKokkuvõtePatsiendiRavist
+select	8.0/tsk_t.xsl	id	Template-HaiglasViibimisedRežiimiJaRavialasedSoovitusedShTaastusraviks
+select	8.0/tsk_t.xsl	id	Template-HaiglasViibimisedSeisundVäljakirjutamisel
+select	8.0/tsk_t.xsl	id	Template-ObjektiivneLeid
+select	8.0/tsk_t.xsl	id	Template-VisiididLõplikKliinilineDiagnoos
+select	8.0/tsk_t.xsl	id	Template-patomorphologyTable
+select	8.0/tsk_t.xsl	id	Terviseriskid-block
+select	8.0/tsk_t.xsl	id	Töövõimetuslehed-block
+select	8.0/tsk_t.xsl	id	Uuringud-block
+select	8.0/tsk_t.xsl	id	analyse-table-body
+select	8.0/tsk_t.xsl	id	analyse-table-link
+select	8.0/tsk_t.xsl	id	analysis-container
+select	8.0/tsk_t.xsl	id	analysis-table
+select	8.0/tsk_t.xsl	id	analysis-table-container
+select	8.0/tsk_t.xsl	id	fff
+select	8.0/tsk_t.xsl	id	header
+select	8.0/tsk_t.xsl	id	header-table
+select	8.0/tsk_t.xsl	id	loading-icon
+select	8.0/tsk_t.xsl	id	main-container
+select	8.0/tsk_t.xsl	id	menu-list
+select	8.0/tsk_t.xsl	id	menu-list-container
+select	8.0/tsk_t.xsl	id	part-
+select	8.0/tsk_t.xsl	id	part-AmbulatoorsedEpikriisid
+select	8.0/tsk_t.xsl	id	part-AntropomeetrilisedNäitajad
+select	8.0/tsk_t.xsl	id	part-Arstid
+select	8.0/tsk_t.xsl	id	part-Diagnoosid
+select	8.0/tsk_t.xsl	id	part-Immuniseerimine
+select	8.0/tsk_t.xsl	id	part-LaboratoorsedUuringud
+select	8.0/tsk_t.xsl	id	part-MeditsiiniSeadmed
+select	8.0/tsk_t.xsl	id	part-Operatsioonid
+select	8.0/tsk_t.xsl	id	part-Ravimid
+select	8.0/tsk_t.xsl	id	part-StatsionaarsedEpikriisid
+select	8.0/tsk_t.xsl	id	part-Terviseriskid
+select	8.0/tsk_t.xsl	id	part-Töövõimetuslehed
+select	8.0/tsk_t.xsl	id	part-Uuringud
+select	8.0/tsk_t.xsl	id	part-diagnoos
+select	8.0/tsk_t.xsl	id	print-
+select	8.0/tsk_t.xsl	id	print-all
+select	8.0/tsk_t.xsl	id	print-select
+select	8.0/tsk_t.xsl	id	print-table
+select	8.0/tsk_t.xsl	id	print-table-body
+select	8.0/tsk_t.xsl	id	print-version-all
+select	8.0/tsk_t.xsl	id	print-version-part
+select	8.0/tsk_t.xsl	id	row_valispohjused
+select	8.0/tsk_t.xsl	id	show-all-hidden-link
+select	8.0/tsk_t.xsl	id	show-ref-link
+select	8.0/tsk_t.xsl	id	side-bar
+select	8.0/tsk_t.xsl	id	side-bar-footer
+select	8.0/tsk_t.xsl	id	table-death
+select	8.0/tsk_t.xsl	id	tele-med-block
+select	8.0/tsk_t.xsl	id	text
+select	8.0/tsk_t.xsl	id	top-small-table
+select	8.0/tsk_t.xsl	id	whole-Page-Wrapper
+select	8.0/tsk_t.xsl	id	xml
+select	8.0/tsk_t.xsl	id-prefix	part-
+select	8.0/tsk_t.xsl	id-prefix	print-
 entry	8.1/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
 resource	8.1/ambulatoorne.xsl	8.1/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54
 resource	8.1/ambulatoorne.xsl	8.1/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
@@ -3101,6 +3188,94 @@ select	8.1/tsk.xsl	id-prefix	div-
 select	8.1/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.1/tsk.xsl	id-prefix	div-visiidid-
 select	8.1/tsk.xsl	id-prefix	print-
+entry	8.1/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	8.1/tsk_t.xsl	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
+resource	8.1/tsk_t.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
+resource	8.1/tsk_t.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	0603ae4c0f016afaf3efbea313e8d5dbe37f0edebebf5075e8a94c7d9a71f348
+hide	8.1/tsk_t.xsl	id	print-select
+hide	8.1/tsk_t.xsl	class	show-in-print
+hide	8.1/tsk_t.xsl	class	show-text-in-print
+hide	8.1/tsk_t.xsl	class	show-cell-in-print
+hide	8.1/tsk_t.xsl	class	hide-in-browser
+hide	8.1/tsk_t.xsl	class	openable
+hide	8.1/tsk_t.xsl	id	print-version-part
+hide	8.1/tsk_t.xsl	class	show-cell-only-in-print
+preline	8.1/tsk_t.xsl	class	text-content
+module	8.1/tsk_t.xsl	strict/labs-tsk.xsl
+module	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl
+select	8.1/tsk_t.xsl	id	AmbulatoorsedEpikriisid-block
+select	8.1/tsk_t.xsl	id	AntropomeetrilisedNäitajad-block
+select	8.1/tsk_t.xsl	id	Arstid-block
+select	8.1/tsk_t.xsl	id	Broneeringudd-block
+select	8.1/tsk_t.xsl	id	Diagnoosid-block
+select	8.1/tsk_t.xsl	id	Immuniseerimine-block
+select	8.1/tsk_t.xsl	id	Kiirabikaardid-block
+select	8.1/tsk_t.xsl	id	LaboratoorsedUuringud-block
+select	8.1/tsk_t.xsl	id	MeditsiiniSeadmed-block
+select	8.1/tsk_t.xsl	id	Operatsioonid-block
+select	8.1/tsk_t.xsl	id	Ravimid-block
+select	8.1/tsk_t.xsl	id	StatsionaarsedEpikriisid-block
+select	8.1/tsk_t.xsl	id	Template-HaiglasLõplikKliinilineDiagnoos
+select	8.1/tsk_t.xsl	id	Template-HaiglasViibimisedAnamnees
+select	8.1/tsk_t.xsl	id	Template-HaiglasViibimisedKokkuvõtePatsiendiRavist
+select	8.1/tsk_t.xsl	id	Template-HaiglasViibimisedRežiimiJaRavialasedSoovitusedShTaastusraviks
+select	8.1/tsk_t.xsl	id	Template-HaiglasViibimisedSeisundVäljakirjutamisel
+select	8.1/tsk_t.xsl	id	Template-ObjektiivneLeid
+select	8.1/tsk_t.xsl	id	Template-VisiididLõplikKliinilineDiagnoos
+select	8.1/tsk_t.xsl	id	Template-patomorphologyTable
+select	8.1/tsk_t.xsl	id	Terviseriskid-block
+select	8.1/tsk_t.xsl	id	Töövõimetuslehed-block
+select	8.1/tsk_t.xsl	id	Uuringud-block
+select	8.1/tsk_t.xsl	id	analyse-table-body
+select	8.1/tsk_t.xsl	id	analyse-table-link
+select	8.1/tsk_t.xsl	id	analysis-container
+select	8.1/tsk_t.xsl	id	analysis-table
+select	8.1/tsk_t.xsl	id	analysis-table-container
+select	8.1/tsk_t.xsl	id	fff
+select	8.1/tsk_t.xsl	id	header
+select	8.1/tsk_t.xsl	id	header-table
+select	8.1/tsk_t.xsl	id	loading-icon
+select	8.1/tsk_t.xsl	id	main-container
+select	8.1/tsk_t.xsl	id	menu-list
+select	8.1/tsk_t.xsl	id	menu-list-container
+select	8.1/tsk_t.xsl	id	part-
+select	8.1/tsk_t.xsl	id	part-AmbulatoorsedEpikriisid
+select	8.1/tsk_t.xsl	id	part-AntropomeetrilisedNäitajad
+select	8.1/tsk_t.xsl	id	part-Arstid
+select	8.1/tsk_t.xsl	id	part-Broneeringudd
+select	8.1/tsk_t.xsl	id	part-Diagnoosid
+select	8.1/tsk_t.xsl	id	part-Immuniseerimine
+select	8.1/tsk_t.xsl	id	part-Kiirabikaardid
+select	8.1/tsk_t.xsl	id	part-LaboratoorsedUuringud
+select	8.1/tsk_t.xsl	id	part-MeditsiiniSeadmed
+select	8.1/tsk_t.xsl	id	part-Operatsioonid
+select	8.1/tsk_t.xsl	id	part-Ravimid
+select	8.1/tsk_t.xsl	id	part-StatsionaarsedEpikriisid
+select	8.1/tsk_t.xsl	id	part-Terviseriskid
+select	8.1/tsk_t.xsl	id	part-Töövõimetuslehed
+select	8.1/tsk_t.xsl	id	part-Uuringud
+select	8.1/tsk_t.xsl	id	part-diagnoos
+select	8.1/tsk_t.xsl	id	print-
+select	8.1/tsk_t.xsl	id	print-all
+select	8.1/tsk_t.xsl	id	print-select
+select	8.1/tsk_t.xsl	id	print-table
+select	8.1/tsk_t.xsl	id	print-table-body
+select	8.1/tsk_t.xsl	id	print-version-all
+select	8.1/tsk_t.xsl	id	print-version-part
+select	8.1/tsk_t.xsl	id	row_valispohjused
+select	8.1/tsk_t.xsl	id	show-all-hidden-link
+select	8.1/tsk_t.xsl	id	show-ref-link
+select	8.1/tsk_t.xsl	id	side-bar
+select	8.1/tsk_t.xsl	id	side-bar-footer
+select	8.1/tsk_t.xsl	id	table-death
+select	8.1/tsk_t.xsl	id	tele-med-block
+select	8.1/tsk_t.xsl	id	text
+select	8.1/tsk_t.xsl	id	top-small-table
+select	8.1/tsk_t.xsl	id	whole-Page-Wrapper
+select	8.1/tsk_t.xsl	id	xml
+select	8.1/tsk_t.xsl	id-prefix	part-
+select	8.1/tsk_t.xsl	id-prefix	print-
 entry	8.2/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
 resource	8.2/oendusepikriis.xsl	8.2/common/js/common.js.xsl	c00a3dfe6a3fd3df3a8808ca4487d0afb0206b5fb5f1c7fdcd727180a9e26649
 resource	8.2/oendusepikriis.xsl	8.2/common/js/jquery-3.3.1.min.js.xsl	c83b9d1157877771b1847d24cb8de213ec6d6bb0e135f7f68db6048cbabccbd7
@@ -3431,6 +3606,94 @@ select	8.2/tsk.xsl	id-prefix	div-
 select	8.2/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.2/tsk.xsl	id-prefix	div-visiidid-
 select	8.2/tsk.xsl	id-prefix	print-
+entry	8.2/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	8.2/tsk_t.xsl	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
+resource	8.2/tsk_t.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
+resource	8.2/tsk_t.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	0603ae4c0f016afaf3efbea313e8d5dbe37f0edebebf5075e8a94c7d9a71f348
+hide	8.2/tsk_t.xsl	id	print-select
+hide	8.2/tsk_t.xsl	class	show-in-print
+hide	8.2/tsk_t.xsl	class	show-text-in-print
+hide	8.2/tsk_t.xsl	class	show-cell-in-print
+hide	8.2/tsk_t.xsl	class	hide-in-browser
+hide	8.2/tsk_t.xsl	class	openable
+hide	8.2/tsk_t.xsl	id	print-version-part
+hide	8.2/tsk_t.xsl	class	show-cell-only-in-print
+preline	8.2/tsk_t.xsl	class	text-content
+module	8.2/tsk_t.xsl	strict/labs-tsk.xsl
+module	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl
+select	8.2/tsk_t.xsl	id	AmbulatoorsedEpikriisid-block
+select	8.2/tsk_t.xsl	id	AntropomeetrilisedNäitajad-block
+select	8.2/tsk_t.xsl	id	Arstid-block
+select	8.2/tsk_t.xsl	id	Broneeringudd-block
+select	8.2/tsk_t.xsl	id	Diagnoosid-block
+select	8.2/tsk_t.xsl	id	Immuniseerimine-block
+select	8.2/tsk_t.xsl	id	Kiirabikaardid-block
+select	8.2/tsk_t.xsl	id	LaboratoorsedUuringud-block
+select	8.2/tsk_t.xsl	id	MeditsiiniSeadmed-block
+select	8.2/tsk_t.xsl	id	Operatsioonid-block
+select	8.2/tsk_t.xsl	id	Ravimid-block
+select	8.2/tsk_t.xsl	id	StatsionaarsedEpikriisid-block
+select	8.2/tsk_t.xsl	id	Template-HaiglasLõplikKliinilineDiagnoos
+select	8.2/tsk_t.xsl	id	Template-HaiglasViibimisedAnamnees
+select	8.2/tsk_t.xsl	id	Template-HaiglasViibimisedKokkuvõtePatsiendiRavist
+select	8.2/tsk_t.xsl	id	Template-HaiglasViibimisedRežiimiJaRavialasedSoovitusedShTaastusraviks
+select	8.2/tsk_t.xsl	id	Template-HaiglasViibimisedSeisundVäljakirjutamisel
+select	8.2/tsk_t.xsl	id	Template-ObjektiivneLeid
+select	8.2/tsk_t.xsl	id	Template-VisiididLõplikKliinilineDiagnoos
+select	8.2/tsk_t.xsl	id	Template-patomorphologyTable
+select	8.2/tsk_t.xsl	id	Terviseriskid-block
+select	8.2/tsk_t.xsl	id	Töövõimetuslehed-block
+select	8.2/tsk_t.xsl	id	Uuringud-block
+select	8.2/tsk_t.xsl	id	analyse-table-body
+select	8.2/tsk_t.xsl	id	analyse-table-link
+select	8.2/tsk_t.xsl	id	analysis-container
+select	8.2/tsk_t.xsl	id	analysis-table
+select	8.2/tsk_t.xsl	id	analysis-table-container
+select	8.2/tsk_t.xsl	id	fff
+select	8.2/tsk_t.xsl	id	header
+select	8.2/tsk_t.xsl	id	header-table
+select	8.2/tsk_t.xsl	id	loading-icon
+select	8.2/tsk_t.xsl	id	main-container
+select	8.2/tsk_t.xsl	id	menu-list
+select	8.2/tsk_t.xsl	id	menu-list-container
+select	8.2/tsk_t.xsl	id	part-
+select	8.2/tsk_t.xsl	id	part-AmbulatoorsedEpikriisid
+select	8.2/tsk_t.xsl	id	part-AntropomeetrilisedNäitajad
+select	8.2/tsk_t.xsl	id	part-Arstid
+select	8.2/tsk_t.xsl	id	part-Broneeringudd
+select	8.2/tsk_t.xsl	id	part-Diagnoosid
+select	8.2/tsk_t.xsl	id	part-Immuniseerimine
+select	8.2/tsk_t.xsl	id	part-Kiirabikaardid
+select	8.2/tsk_t.xsl	id	part-LaboratoorsedUuringud
+select	8.2/tsk_t.xsl	id	part-MeditsiiniSeadmed
+select	8.2/tsk_t.xsl	id	part-Operatsioonid
+select	8.2/tsk_t.xsl	id	part-Ravimid
+select	8.2/tsk_t.xsl	id	part-StatsionaarsedEpikriisid
+select	8.2/tsk_t.xsl	id	part-Terviseriskid
+select	8.2/tsk_t.xsl	id	part-Töövõimetuslehed
+select	8.2/tsk_t.xsl	id	part-Uuringud
+select	8.2/tsk_t.xsl	id	part-diagnoos
+select	8.2/tsk_t.xsl	id	print-
+select	8.2/tsk_t.xsl	id	print-all
+select	8.2/tsk_t.xsl	id	print-select
+select	8.2/tsk_t.xsl	id	print-table
+select	8.2/tsk_t.xsl	id	print-table-body
+select	8.2/tsk_t.xsl	id	print-version-all
+select	8.2/tsk_t.xsl	id	print-version-part
+select	8.2/tsk_t.xsl	id	row_valispohjused
+select	8.2/tsk_t.xsl	id	show-all-hidden-link
+select	8.2/tsk_t.xsl	id	show-ref-link
+select	8.2/tsk_t.xsl	id	side-bar
+select	8.2/tsk_t.xsl	id	side-bar-footer
+select	8.2/tsk_t.xsl	id	table-death
+select	8.2/tsk_t.xsl	id	tele-med-block
+select	8.2/tsk_t.xsl	id	text
+select	8.2/tsk_t.xsl	id	top-small-table
+select	8.2/tsk_t.xsl	id	whole-Page-Wrapper
+select	8.2/tsk_t.xsl	id	xml
+select	8.2/tsk_t.xsl	id-prefix	part-
+select	8.2/tsk_t.xsl	id-prefix	print-
 entry	9.0/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version
 resource	9.0/ambulatoorne.xsl	9.0/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54
 resource	9.0/ambulatoorne.xsl	9.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
@@ -4196,6 +4459,94 @@ select	9.0/tsk.xsl	id-prefix	div-
 select	9.0/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	9.0/tsk.xsl	id-prefix	div-visiidid-
 select	9.0/tsk.xsl	id-prefix	print-
+entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	9.0/tsk_t.xsl	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
+resource	9.0/tsk_t.xsl	strict/labs-tsk.xsl	294116d6652ead73d6e094d48fb0e0d577a214e9cfd269dfa8b5efe6da714900
+resource	9.0/tsk_t.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
+resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	0603ae4c0f016afaf3efbea313e8d5dbe37f0edebebf5075e8a94c7d9a71f348
+hide	9.0/tsk_t.xsl	id	print-select
+hide	9.0/tsk_t.xsl	class	show-in-print
+hide	9.0/tsk_t.xsl	class	show-text-in-print
+hide	9.0/tsk_t.xsl	class	show-cell-in-print
+hide	9.0/tsk_t.xsl	class	hide-in-browser
+hide	9.0/tsk_t.xsl	class	openable
+hide	9.0/tsk_t.xsl	id	print-version-part
+hide	9.0/tsk_t.xsl	class	show-cell-only-in-print
+preline	9.0/tsk_t.xsl	class	text-content
+module	9.0/tsk_t.xsl	strict/labs-tsk.xsl
+module	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl
+select	9.0/tsk_t.xsl	id	AmbulatoorsedEpikriisid-block
+select	9.0/tsk_t.xsl	id	AntropomeetrilisedNäitajad-block
+select	9.0/tsk_t.xsl	id	Arstid-block
+select	9.0/tsk_t.xsl	id	Broneeringudd-block
+select	9.0/tsk_t.xsl	id	Diagnoosid-block
+select	9.0/tsk_t.xsl	id	Immuniseerimine-block
+select	9.0/tsk_t.xsl	id	Kiirabikaardid-block
+select	9.0/tsk_t.xsl	id	LaboratoorsedUuringud-block
+select	9.0/tsk_t.xsl	id	MeditsiiniSeadmed-block
+select	9.0/tsk_t.xsl	id	Operatsioonid-block
+select	9.0/tsk_t.xsl	id	Ravimid-block
+select	9.0/tsk_t.xsl	id	StatsionaarsedEpikriisid-block
+select	9.0/tsk_t.xsl	id	Template-HaiglasLõplikKliinilineDiagnoos
+select	9.0/tsk_t.xsl	id	Template-HaiglasViibimisedAnamnees
+select	9.0/tsk_t.xsl	id	Template-HaiglasViibimisedKokkuvõtePatsiendiRavist
+select	9.0/tsk_t.xsl	id	Template-HaiglasViibimisedRežiimiJaRavialasedSoovitusedShTaastusraviks
+select	9.0/tsk_t.xsl	id	Template-HaiglasViibimisedSeisundVäljakirjutamisel
+select	9.0/tsk_t.xsl	id	Template-ObjektiivneLeid
+select	9.0/tsk_t.xsl	id	Template-VisiididLõplikKliinilineDiagnoos
+select	9.0/tsk_t.xsl	id	Template-patomorphologyTable
+select	9.0/tsk_t.xsl	id	Terviseriskid-block
+select	9.0/tsk_t.xsl	id	Töövõimetuslehed-block
+select	9.0/tsk_t.xsl	id	Uuringud-block
+select	9.0/tsk_t.xsl	id	analyse-table-body
+select	9.0/tsk_t.xsl	id	analyse-table-link
+select	9.0/tsk_t.xsl	id	analysis-container
+select	9.0/tsk_t.xsl	id	analysis-table
+select	9.0/tsk_t.xsl	id	analysis-table-container
+select	9.0/tsk_t.xsl	id	fff
+select	9.0/tsk_t.xsl	id	header
+select	9.0/tsk_t.xsl	id	header-table
+select	9.0/tsk_t.xsl	id	loading-icon
+select	9.0/tsk_t.xsl	id	main-container
+select	9.0/tsk_t.xsl	id	menu-list
+select	9.0/tsk_t.xsl	id	menu-list-container
+select	9.0/tsk_t.xsl	id	part-
+select	9.0/tsk_t.xsl	id	part-AmbulatoorsedEpikriisid
+select	9.0/tsk_t.xsl	id	part-AntropomeetrilisedNäitajad
+select	9.0/tsk_t.xsl	id	part-Arstid
+select	9.0/tsk_t.xsl	id	part-Broneeringudd
+select	9.0/tsk_t.xsl	id	part-Diagnoosid
+select	9.0/tsk_t.xsl	id	part-Immuniseerimine
+select	9.0/tsk_t.xsl	id	part-Kiirabikaardid
+select	9.0/tsk_t.xsl	id	part-LaboratoorsedUuringud
+select	9.0/tsk_t.xsl	id	part-MeditsiiniSeadmed
+select	9.0/tsk_t.xsl	id	part-Operatsioonid
+select	9.0/tsk_t.xsl	id	part-Ravimid
+select	9.0/tsk_t.xsl	id	part-StatsionaarsedEpikriisid
+select	9.0/tsk_t.xsl	id	part-Terviseriskid
+select	9.0/tsk_t.xsl	id	part-Töövõimetuslehed
+select	9.0/tsk_t.xsl	id	part-Uuringud
+select	9.0/tsk_t.xsl	id	part-diagnoos
+select	9.0/tsk_t.xsl	id	print-
+select	9.0/tsk_t.xsl	id	print-all
+select	9.0/tsk_t.xsl	id	print-select
+select	9.0/tsk_t.xsl	id	print-table
+select	9.0/tsk_t.xsl	id	print-table-body
+select	9.0/tsk_t.xsl	id	print-version-all
+select	9.0/tsk_t.xsl	id	print-version-part
+select	9.0/tsk_t.xsl	id	row_valispohjused
+select	9.0/tsk_t.xsl	id	show-all-hidden-link
+select	9.0/tsk_t.xsl	id	show-ref-link
+select	9.0/tsk_t.xsl	id	side-bar
+select	9.0/tsk_t.xsl	id	side-bar-footer
+select	9.0/tsk_t.xsl	id	table-death
+select	9.0/tsk_t.xsl	id	tele-med-block
+select	9.0/tsk_t.xsl	id	text
+select	9.0/tsk_t.xsl	id	top-small-table
+select	9.0/tsk_t.xsl	id	whole-Page-Wrapper
+select	9.0/tsk_t.xsl	id	xml
+select	9.0/tsk_t.xsl	id-prefix	part-
+select	9.0/tsk_t.xsl	id-prefix	print-
 record	Re3cc6ff2e331	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	Rf108cfffa482	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
 record	Rfc50ecbb5ef4	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
@@ -6698,6 +7049,39 @@ record	R1f6318b0e444	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe
 record	Rd4b592a28fa0	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[44]/div[1]	div	DROP	header of a partial print; repeats the identifiers of the full header
 record	R8fa90d8b09ec	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[44]/div[2]	div	KEEP	print header with the document number, which the screen view shows only in print
 record	R29825d1e3816	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[45]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rd15e392388ad	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	Rdf78a07f1257	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	R7405df61e295	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	Rc9497899a332	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; the module writes no class of it
+record	R9375ed51ef4a	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	page stylesheet; the module writes no class of it
+record	R45e205d61391	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/body[1]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rbb7f5e3fed01	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	UNSUPPORTED	raw copy of the document for the script; never displayed. Reached only without the module that draws the page
+record	Rd8f9e5bb32f7	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R1beb8284e053	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R9d76c17d1555	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Ra6cc12124fe2	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Ra0206fc0235d	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rc96ce7ab4abd	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Reafe2ab57c91	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R12a8e61da9b5	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[14]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R5eda5d931ced	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rd6aa981f9879	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rb744a850397c	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R75be05af31da	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[18]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R8e833adcc9ce	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[19]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R54943804e5d7	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R24ae470f890e	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R736b820bcb9e	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[3]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R47486d81cf15	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[4]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R0c8c1ab2ff39	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[5]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R2219d871ef13	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[6]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R751014439ee1	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[7]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Raa0acc2cea38	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[8]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Re523bc3fa43f	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R22cac11a97c7	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R2e707a37bf6b	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Ra6ec8c2b89e8	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rbf65aef5e579	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
 record	Rcf59a237770c	8.1/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R76d099a5d1e7	8.1/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R38e86cf28679	8.1/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/html[1]/head[1]/style[1]	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
@@ -7188,6 +7572,41 @@ record	Ra17102f36a58	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42b
 record	Rd4784c714bdd	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[45]/div[1]	div	DROP	header of a partial print; repeats the identifiers of the full header
 record	Rc4c006cabbf8	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[45]/div[2]	div	KEEP	print header with the document number, which the screen view shows only in print
 record	R15917eabf41e	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[46]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R25a46797723d	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R1a786d6d639b	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	R2fa431e05f79	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	R0038aa4c49d3	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; the module writes no class of it
+record	R72cbd1ca3e72	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	page stylesheet; the module writes no class of it
+record	R7da5f153ca5c	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/body[1]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rac643583f900	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	UNSUPPORTED	raw copy of the document for the script; never displayed. Reached only without the module that draws the page
+record	Re179d5719cce	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R9c58c0ebf781	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R0071b4546358	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R383e00034833	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rb8dab9273e7f	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rcce359967a7b	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R27e30763efbc	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R9666d34b0de9	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[14]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rfa1e8c7e54cf	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Raf7786328069	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R4d058be88a1e	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R760478d950fb	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[18]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R3fff0a542307	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[19]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R775dd34cfdfb	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R540af090db15	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R2b7123bcc676	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R74fcd9c0032b	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rf3ca5df729b4	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[3]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Radbb3ae1d8be	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[4]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Reff981c4d4a4	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[5]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Ra9b4b4dfe539	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[6]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R72e8200d14bf	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[7]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R84846a905f88	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[8]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R37e89193fd61	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R069a3fa2fa44	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R99a3c385e7e1	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R2016248953c3	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R351a962c2850	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
 record	Rc96b9a167487	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R83b2dd5b19be	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R541e113c8bbe	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
@@ -7427,6 +7846,41 @@ record	Ra32a2fd67ad1	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42b
 record	Rf4f329548eb2	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[45]/div[1]	div	DROP	header of a partial print; repeats the identifiers of the full header
 record	Re12c270caa48	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[45]/div[2]	div	KEEP	print header with the document number, which the screen view shows only in print
 record	R1e1abdeefb39	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[46]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R8574c0a9aa03	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	Rc46857202786	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	R01f42064426f	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	Rc75df40f8587	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; the module writes no class of it
+record	R5b37608eb759	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	page stylesheet; the module writes no class of it
+record	R1d62871d118b	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/body[1]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R321711bbe4ed	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	UNSUPPORTED	raw copy of the document for the script; never displayed. Reached only without the module that draws the page
+record	R9c7271371035	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R79431b3116f6	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R4ffb5cb849d6	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R149e7b60c9ed	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R89ecf9a32282	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Recce43693fd4	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R7d1127fd51ed	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R2c17ab6022f5	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[14]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R5610d4675f74	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Ra2ba82940346	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R831452febbb5	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rf6fe61dfc541	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[18]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R5f446c64f68c	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[19]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R4181b1218d52	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R9597a553fb68	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R8252373ea0a0	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Raad8a45b9138	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rabfe8d5c7d71	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[3]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rc23bcaa642c6	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[4]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R81daa767eff3	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[5]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rc0c4cec8e41f	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[6]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R3e369a823a08	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[7]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R37b29d51bd79	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[8]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R6a310850ba63	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R443193e15656	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Re7031ef405d8	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R3af3ae21b024	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rc60dd799a887	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
 record	Rfc7d1c558204	9.0/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	Rdef797a5957d	9.0/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R8293354c4b86	9.0/ambulatoorne.xsl	4d390173387a26b86ceb83035cefd667ef21fc3c7c88380d62ec4a976f2ded54	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/html[1]/head[1]/style[1]	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
@@ -7981,6 +8435,41 @@ record	Rf58f652b54e6	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42b
 record	Reb82a4e4bc96	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[45]/div[1]	div	DROP	header of a partial print; repeats the identifiers of the full header
 record	R8e8602e051fc	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[45]/div[2]	div	KEEP	print header with the document number, which the screen view shows only in print
 record	Rbd2f9c2fe791	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[46]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R66a1fb69ba66	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R5a7b50aaaadf	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	R013c4c8aed29	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	Ra5cc68c5e4cb	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; the module writes no class of it
+record	Rba1b6d63f447	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	page stylesheet; the module writes no class of it
+record	Ra5d4b691a49d	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/body[1]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R331e5ca94273	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	UNSUPPORTED	raw copy of the document for the script; never displayed. Reached only without the module that draws the page
+record	R832fbfa61097	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Ra18d7f038a38	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R380043b11331	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R2c12104a7bba	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R552d10f9faa4	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R42ee00fd1f3f	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Ra1a57ba930e0	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rd9a4bee091c7	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[14]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R703a8c203c1e	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rc76493d5147e	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R162e03b7132d	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rdabc084434a5	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[18]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R40f60cf61a3c	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[19]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rb56ae94a5a7d	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[20]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R5e66c6b038f2	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R4010f07e0845	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R734f0cecea2f	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R09bd5ed407fb	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[3]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rdaa399d4cfcb	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[4]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R0bc09961e051	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[5]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R8e4e6411dcef	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[6]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R32ad96a5af6e	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[7]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R5014db410174	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/div[8]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Rbe0ef14c6a66	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R7be286fc1f03	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R69d651fa1baa	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	Re34f9ae3d71f	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/div[2]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+record	R0d03b5cf73d4	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/div[1]	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
 follows	R375a938e4558	R9ef3982b29ae	R0e53a6a50608
 follows	R3fa6ffa4ed93	R4c18209b3744	R598e6957cd0b
 follows	R49319b85ab4d	Re32ceefdbe33	Rc9481e8431fe

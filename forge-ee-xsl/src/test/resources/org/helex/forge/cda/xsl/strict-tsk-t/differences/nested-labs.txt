@@ -1,0 +1,29 @@
+# A result one level deeper is compared with its own reference. The page compares those of the first level with nothing
+# and those of the second with the first reference: 5 of 6 to 8 is unmarked there and 2 of 1 to 3 is marked.
+# Results with a reference or a unit of their own, or below another result, have a row each. At the third level the page leaves out a second one.
+== lab
+- 2 sees: 9 (!); 5; 2 (!), mmol/L, 3.5 - 7.5
++ 2 sees: 9 (!), mmol/L, 3.5 - 7.5
++ 2 sees: 5 (!), mmol/L, 6 - 8
++ 2 sees: 2, mmol/L, 1 - 3
+- 2 sub: 9 (!); 5, mmol/L, 3.5 - 7.5
++ 2 sub: 9 (!), mmol/L, 3.5 - 7.5
++ 2 sub: 5 (!), mmol/L, 6 - 8
+- 1 single: 9, mmol/L, 3.5 - 7.5
+- 1 own ranges: 9; 5; 2, mmol/L, 3.5 - 7.5
+- 1 one range: 9; 9, mmol/L, 3.5 - 7.5
+- 1 two units: 9; 9, mmol/L
++ 3 subsub: 5 (!), mmol/L, 6 - 8
++ 1 single: 9 (!), mmol/L, 3.5 - 7.5
++ 1 own ranges: 9 (!), mmol/L, 3.5 - 7.5
++ 1 own ranges: 5 (!), mmol/L, 6 - 8
++ 1 own ranges: 2, mmol/L, 1 - 3
++ 1 one range: 9 (!), mmol/L, 3.5 - 7.5
++ 1 one range: 9, mmol/L
++ 1 two units: 9, mmol/L
++ 1 two units: 9, g/L
+- 1 own and deeper: 4, mmol/L, 3.5 - 7.5
+- 1 reference deeper: 9, mmol/L, 3.5 - 7.5
++ 1 own and deeper: 4, mmol/L
++ 1 own and deeper: 9 (!), mmol/L, 3.5 - 7.5
++ 1 reference deeper: 9 (!), mmol/L, 3.5 - 7.5

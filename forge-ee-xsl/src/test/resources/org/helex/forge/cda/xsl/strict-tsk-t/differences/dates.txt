@@ -1,0 +1,12 @@
+# A date is shown as far as it goes. The page says NaN, and makes 14 February 2025 of the 45th day of a 13th month.
+# What is no date is marked, and a line at the top says so.
++ Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
+- Viide: NaN.NaN.NaN / Epikriis
++ Viide: 01.2024 / Epikriis
+- Viide: NaN.NaN.NaN / Epikriis
++ Viide: 2024 / Epikriis
+- Viide: 14.02.2025 / Epikriis
++ Viide: [ei saa töödelda] / Epikriis
+- Viide: NaN.NaN.NaN / Epikriis
++ Viide: [ei saa töödelda] / Epikriis
+== lab

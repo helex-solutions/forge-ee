@@ -293,6 +293,9 @@ class StrictPilotTest {
     /** 8.1, 8.2 and 9.0 are one file. */
     private static final String TSK_81 = "e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f";
 
+    private static final String TSK_T_80 = "75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0";
+    private static final String TSK_T_81 = "5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585";
+
     private static final java.util.List<LabPin> LAB_PINS = java.util.List.of(
             new LabPin(
                     "strict/labs.xsl",
@@ -309,7 +312,11 @@ class StrictPilotTest {
             // tsk.xsl holds its lab script and its lab template itself.
             new LabPin("strict/labs-tsk.xsl", "tsk.xsl", TSK_80, "tsk.xsl", TSK_80),
             new LabPin("strict/labs-tsk-8.0.xsl", "tsk.xsl", TSK_80, "tsk.xsl", TSK_80),
-            new LabPin("strict/labs-tsk.xsl", "tsk.xsl", TSK_81, "tsk.xsl", TSK_81));
+            new LabPin("strict/labs-tsk.xsl", "tsk.xsl", TSK_81, "tsk.xsl", TSK_81),
+            // So does tsk_t.xsl; StrictTskTTest compares its table with the one it draws.
+            new LabPin("strict/labs-tsk.xsl", "tsk_t.xsl", TSK_T_80, "tsk_t.xsl", TSK_T_80),
+            new LabPin("strict/labs-tsk-8.0.xsl", "tsk_t.xsl", TSK_T_80, "tsk_t.xsl", TSK_T_80),
+            new LabPin("strict/labs-tsk.xsl", "tsk_t.xsl", TSK_T_81, "tsk_t.xsl", TSK_T_81));
 
     /** A lab module stands for one lab script and template: an entry that uses it must pin exactly those bytes. */
     @Test

@@ -1,0 +1,30 @@
+# The texts, a second state and an unknown section are shown.
+# The page says that lymphovascular invasion is present although no diagnosis is recorded.
+- Põhidiagnoos: -
+- Põhihaigus
+- [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Esimene lõik.
++ Kaebused peavalu
++ Lahtine tekst
++ Ravimid
++ üks 10 000 ühikut
++ Teine
++ kaks
++ [Näitaja | 5]
++ H2O 109
++ uus rida aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
++ Ainult lahtine tekst
+- paranenud
++ Rahuldav.
++ Seisund: paranenud
++ Töövõime: säilinud
++ Statsionaarne leid.
++ ### Uus osa
++ Uue osa tekst.
+== lab

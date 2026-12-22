@@ -1,0 +1,400 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "panel",
+        "raw": "panel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "sees",
+        "raw": "sees"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": true,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "main",
+        "raw": "main"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "sub",
+        "raw": "sub"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": true,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "main",
+        "raw": "main"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "sub",
+        "raw": "sub"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "subsub",
+        "raw": "subsub"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "single",
+        "raw": "single"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "own ranges",
+        "raw": "own ranges"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "one range",
+        "raw": "one range"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "two units",
+        "raw": "two units"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "nothing own",
+        "raw": "nothing own"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1",
+          "raw": "1"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "own and deeper",
+        "raw": "own and deeper"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "reference deeper",
+        "raw": "reference deeper"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

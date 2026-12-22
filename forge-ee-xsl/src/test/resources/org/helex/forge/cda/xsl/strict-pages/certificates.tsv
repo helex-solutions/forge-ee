@@ -13,6 +13,10 @@ page	8.0/tsk.xsl	cases/8.0/CDA_TSK_KM_1.xml
 page	8.1/tsk.xsl	cases/8.2/CDA_TSK_KM_1.xml
 page	8.2/tsk.xsl	cases/8.2/CDA_TSK_KM_1.xml
 page	9.0/tsk.xsl	cases/8.2/CDA_TSK_KM_1.xml
+page	8.0/tsk_t.xsl	cases/8.0/CDA_TSK_Tervishoiutootajale.xml
+page	8.1/tsk_t.xsl	cases/8.2/CDA_TSK_Tervishoiutootajale.xml
+page	8.2/tsk_t.xsl	cases/8.2/CDA_TSK_Tervishoiutootajale.xml
+page	9.0/tsk_t.xsl	cases/8.2/CDA_TSK_Tervishoiutootajale.xml
 page	6.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-6.0.xml
 page	7.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-7.0.xml
 page	8.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-8.0.xml
@@ -84,3 +88,51 @@ unreached	9.0/surmateatis.xsl	R366ff4796663	the patient's OID when no Estonian c
 unreached	9.0/surmateatis.xsl	R3aa1c3118b72	contact of the institution, which the screen view shows only in print
 unreached	9.0/surmateatis.xsl	Ra2ee13c03a94	contact of the institution, which the screen view shows only in print
 unreached	6.1/tsk.xsl	R2555e867cdf1	objective psychiatric finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+missing	8.0/tsk_t.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/tsk_t.xsl	Näita andmeid	link that opens content the strict page shows
+missing	8.0/tsk_t.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.0/tsk_t.xsl	Peida andmed	link that hides content the strict page shows
+missing	8.0/tsk_t.xsl	Väljavõte: TSK *	heading of a partial print; the page and ours have the heading of the whole beside it
+missing	8.0/tsk_t.xsl	esineb lümfovaskulaarne invasioon	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	8.0/tsk_t.xsl	Lümfovaskulaarne invasioon	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	8.0/tsk_t.xsl	Kasvaja andmed	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	8.0/tsk_t.xsl	pT4b pN2b pM1b	each value has its own prefix: pT4b, cN2b, pM1b (product owner, 2026-12-22)
+missing	8.0/tsk_t.xsl	MIKROSKOOPILINE LEID: *	the page cuts the text after 250 characters; the strict page has the whole
+missing	8.0/tsk_t.xsl	A - positiivrõhuaparaat (CPAP) *	two aids the page writes without a space between them; each has a line
+missing	8.0/tsk_t.xsl	Kops ( parem)	the same without the space after the bracket
+missing	8.1/tsk_t.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/tsk_t.xsl	Näita andmeid	link that opens content the strict page shows
+missing	8.1/tsk_t.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.1/tsk_t.xsl	Peida andmed	link that hides content the strict page shows
+missing	8.1/tsk_t.xsl	Väljavõte: TSK *	heading of a partial print; the page and ours have the heading of the whole beside it
+missing	8.1/tsk_t.xsl	esineb lümfovaskulaarne invasioon	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	8.1/tsk_t.xsl	Lümfovaskulaarne invasioon	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	8.1/tsk_t.xsl	Kasvaja andmed	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	8.1/tsk_t.xsl	pT4b pN2b pM1b	each value has its own prefix: pT4b, cN2b, pM1b (product owner, 2026-12-22)
+missing	8.1/tsk_t.xsl	MIKROSKOOPILINE LEID: *	the page cuts the text after 250 characters; the strict page has the whole
+missing	8.1/tsk_t.xsl	A - positiivrõhuaparaat (CPAP) *	two aids the page writes without a space between them; each has a line
+missing	8.1/tsk_t.xsl	Kops ( parem)	the same without the space after the bracket
+missing	8.2/tsk_t.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.2/tsk_t.xsl	Näita andmeid	link that opens content the strict page shows
+missing	8.2/tsk_t.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.2/tsk_t.xsl	Peida andmed	link that hides content the strict page shows
+missing	8.2/tsk_t.xsl	Väljavõte: TSK *	heading of a partial print; the page and ours have the heading of the whole beside it
+missing	8.2/tsk_t.xsl	esineb lümfovaskulaarne invasioon	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	8.2/tsk_t.xsl	Lümfovaskulaarne invasioon	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	8.2/tsk_t.xsl	Kasvaja andmed	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	8.2/tsk_t.xsl	pT4b pN2b pM1b	each value has its own prefix: pT4b, cN2b, pM1b (product owner, 2026-12-22)
+missing	8.2/tsk_t.xsl	MIKROSKOOPILINE LEID: *	the page cuts the text after 250 characters; the strict page has the whole
+missing	8.2/tsk_t.xsl	A - positiivrõhuaparaat (CPAP) *	two aids the page writes without a space between them; each has a line
+missing	8.2/tsk_t.xsl	Kops ( parem)	the same without the space after the bracket
+missing	9.0/tsk_t.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/tsk_t.xsl	Näita andmeid	link that opens content the strict page shows
+missing	9.0/tsk_t.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/tsk_t.xsl	Peida andmed	link that hides content the strict page shows
+missing	9.0/tsk_t.xsl	Väljavõte: TSK *	heading of a partial print; the page and ours have the heading of the whole beside it
+missing	9.0/tsk_t.xsl	esineb lümfovaskulaarne invasioon	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	9.0/tsk_t.xsl	Lümfovaskulaarne invasioon	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	9.0/tsk_t.xsl	Kasvaja andmed	the page says so also where nothing is recorded; every place stands in strict-tsk-t/differences
+missing	9.0/tsk_t.xsl	pT4b pN2b pM1b	each value has its own prefix: pT4b, cN2b, pM1b (product owner, 2026-12-22)
+missing	9.0/tsk_t.xsl	MIKROSKOOPILINE LEID: *	the page cuts the text after 250 characters; the strict page has the whole
+missing	9.0/tsk_t.xsl	A - positiivrõhuaparaat (CPAP) *	two aids the page writes without a space between them; each has a line
+missing	9.0/tsk_t.xsl	Kops ( parem)	the same without the space after the bracket
