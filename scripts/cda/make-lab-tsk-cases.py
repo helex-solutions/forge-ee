@@ -195,9 +195,9 @@ cases = {
     # The 8.0 script alone.
     'coded-normal': lambda v: [proc('coded', ana(coded('NEG', 'negatiivne'), rng(coded('NEG', 'negatiivne'))))],
     'less-than-in-attribute': lambda v: [proc('coded', ana(coded('L', 'alla &lt;5')))],
+    'unit-first': lambda v: [proc('unit first', ana(UNIT + ED, RANGE))],
     # Refused.
     'refused-short-date': lambda v: [proc('month alone', ana(pq('1')), time='201405', sample='201405')],
-    'refused-unit-first': lambda v: [proc('unit first', ana(UNIT + ED, RANGE))],
     'refused-markup-in-result': lambda v: [proc('markup', ana('<value xsi:type="ED">5<br/>10</value>'))],
 }
 

@@ -2508,7 +2508,7 @@ ZXC60 - Kuumuse kasutamine
 											<!--tulemuse märkus [0..1] Versioon 9 lisatud-->
 											<hl7:text>Analüüsi tulemuse märkus</hl7:text>
 											<!--analüüsi tulemus [1] Versioon 9 kohustuslik-->
-											<hl7:value xsi:type="hl7:PQ" value="7.95" unit="10^9/L"/>
+											<hl7:value xsi:type="hl7:PQ" value="7.95" unit="10*9/L"/>
 											<!--tulemuse tõlgendus [0..1]
 											<hl7:interpretationCode>
 												<hl7:originalText>Tulemuse tõlgendus</hl7:originalText>

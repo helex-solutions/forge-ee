@@ -10,8 +10,7 @@
   - no confirmation time is shown, so one that cannot be read refuses nothing;
   - the group date needs only a day;
   - these documents give a result as text in one value and its unit in a second, empty one. The script reads the text of
-    the first and the unit of the second, and so does this module. Two values that both hold something have a row each
-    when their units differ, and are refused otherwise, as in labs.xsl.
+    the first and the unit of the second, as labs.xsl does.
 
   Where the published page shows something wrong or not all, and this module does not follow it:
   - Sample date (product owner, 2026-12-22). The script looks for the sample date under "specimen", which the document
@@ -63,20 +62,15 @@
     <xsl:sequence select="if ($day = $digits) then $value else $day"/>
   </xsl:function>
 
-  <!-- labs.xsl's rule, but for a first value followed by values that hold nothing to show: the first. -->
+  <!--
+    labs.xsl's rule, but a value that only gives the unit of a result written as text is no second result. labs.xsl knows
+    this everywhere but for the values an analysis of the second level has itself, as in the published samples.
+  -->
   <xsl:function name="fl:single" as="element()?">
     <xsl:param name="set" as="element()*"/>
     <xsl:param name="what" as="xs:string"/>
-    <xsl:sequence select="
-        if (count($set) le 1) then $set
-        else if ($what = 'lab results' and (every $v in tail($set) satisfies fl:holds-nothing($v))) then head($set)
-        else fl:refuse('several ' || $what || ' where the script reads one')"/>
-  </xsl:function>
-
-  <xsl:function name="fl:holds-nothing" as="xs:boolean">
-    <xsl:param name="v" as="element()"/>
-    <xsl:sequence select="empty($v/*) and normalize-space(string-join(
-        ($v, fl:attr($v, 'value'), fl:attr($v, 'displayName'), fl:attr($v, 'code')), '')) = ''"/>
+    <xsl:variable name="own" select="if ($what = 'lab results') then $set except $set/.. ! fl:unit-holders(.) else $set"/>
+    <xsl:sequence select="if (count($own) gt 1) then fl:refuse('several ' || $what || ' where the script reads one') else $own"/>
   </xsl:function>
 
   <xsl:template name="fl:groups" as="element(fl:group)*">
@@ -89,25 +83,25 @@
         <xsl:variable name="p" select="."/>
         <xsl:variable name="sampled" select="fl:path($p, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime')"/>
         <xsl:variable name="material" select="fl:path($p, 'ext:specimen/ext:specimenNatural/ext:code')"/>
-        <xsl:variable name="times" select="if (fl:first-has($sampled, 'value')) then fl:attr-list($sampled, 'value')
-            else (fl:attr-list(fl:kids($p, 'effectiveTime'), 'value'), fl:attr-list(fl:path($p, 'entryRelationship/*/effectiveTime'), 'value'),
-                  fl:attr-list(fl:path($p, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value'))"/>
+        <!-- getTime: the first sample, else the time of the analysis, else the last time below it. As in labs.xsl, the date in the
+             heading is part of what makes a group, and samples of different days have no one date. -->
+        <xsl:variable name="time" select="fl:bmp((
+            fl:first-attr($sampled, 'value'),
+            fl:first-attr(fl:kids($p, 'effectiveTime'), 'value'),
+            fl:attr-list(fl:path($p, 'entryRelationship/*/effectiveTime'), 'value')[last()],
+            fl:attr-list(fl:path($p, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value')[last()])[. != ''][1] || '')"/>
+        <xsl:if test="count(distinct-values(fl:attr-list($sampled, 'value')[. != ''] ! substring(., 1, 8))) gt 1">
+          <xsl:sequence select="fl:refuse('an analysis with samples of different days')"/>
+        </xsl:if>
         <fl:p index="{position()}" material="{upper-case((fl:first-attr($material, 'displayName'), '')[1])}"
-            code="{(fl:first-attr($material, 'code'), '')[1]}"
-            day="{if (exists($times)) then substring(fl:bmp($times[last()]), 1, 8) else ''}"
+            code="{(fl:first-attr($material, 'code'), '')[1]}" time="{$time}" day="{substring($time, 1, 8)}"
             report="{(fl:first-attr(fl:path($p, 'reference/externalDocument/id'), 'extension'), '')[1]}"/>
       </xsl:for-each>
     </xsl:variable>
     <xsl:variable name="groups" as="element(fl:group)*">
       <xsl:for-each-group select="$keyed" group-by="@day, @code, @material, @report" composite="yes"
           collation="http://www.w3.org/2005/xpath-functions/collation/codepoint">
-        <xsl:variable name="first" select="$procedures[xs:integer(current-group()[1]/@index)]"/>
-        <!-- getTime: the first analysis' sample, else its own time, else the last time below it. -->
-        <xsl:variable name="time" select="fl:bmp((
-            fl:first-attr(fl:path($first, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime'), 'value'),
-            fl:first-attr(fl:kids($first, 'effectiveTime'), 'value'),
-            fl:attr-list(fl:path($first, 'entryRelationship/*/effectiveTime'), 'value')[last()],
-            fl:attr-list(fl:path($first, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value')[last()])[. != ''][1] || '')"/>
+        <xsl:variable name="time" select="string(current-group()[1]/@time)"/>
         <fl:group time="{$time}" order="{position()}" date="{fl:day($time)}" material="{current-group()[1]/@material}">
           <xsl:for-each select="current-group()">
             <xsl:call-template name="fl:level1"><xsl:with-param name="p" select="$procedures[xs:integer(current()/@index)]"/></xsl:call-template>
@@ -200,6 +194,7 @@
       <xsl:when test="@bold = 'true'"><b><xsl:sequence select="$value"/></b></xsl:when>
       <xsl:otherwise><xsl:sequence select="$value"/></xsl:otherwise>
     </xsl:choose>
+    <xsl:if test="@other-unit = 'true'"><xsl:value-of select="' ' || $fl:other-unit"/></xsl:if>
   </xsl:template>
 
   <xsl:template name="fl:remark">

@@ -215,8 +215,8 @@
        "results": [
         {
          "value": {
-          "text": "4.0",
-          "raw": "4.0"
+          "text": "4.0 [võrdlemata: erinev ühik]",
+          "raw": "4.0 [võrdlemata: erinev ühik]"
          },
          "abnormal": false,
          "bold": false
@@ -227,8 +227,8 @@
         "raw": "g/L"
        },
        "reference": {
-        "text": "",
-        "raw": ""
+        "text": "136 - 145 mmol/L",
+        "raw": "136 - 145 mmol/L"
        },
        "time": {
         "text": "16.05.2014 10:30",

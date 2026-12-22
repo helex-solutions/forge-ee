@@ -98,6 +98,60 @@
        "level": 1,
        "shape": 1,
        "name": {
+        "text": "üks ühikuta",
+        "raw": "üks ühikuta"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "üks ühikuta",
+        "raw": "üks ühikuta"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "8",
+          "raw": "8"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
         "text": "ühes",
         "raw": "ühes"
        },

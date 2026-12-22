@@ -1,5 +1,5 @@
 # Results one level deeper, by the rule of the shared lab module: each is compared with its own reference, and has a row
-# of its own when units or references differ, when more than one has a remark, or beside a result of the analysis. The
+# of its own when units or references differ, when their remarks differ, or beside a result of the analysis. The
 # page compares with the first reference or with none, shows one remark, and leaves out a second result at level 3.
 == lab
 - 2 sees: 9 (!); 5; 2 (!), mmol/L, 3.5 - 7.5
@@ -29,8 +29,11 @@
 + 1 one without unit: Tulemus: 9, mmol/L
 + 1 one without unit: Tulemus: 8
 + 1 two remarks: Tulemus: 1, mmol/L
+- 1 one remark: 1; 2, mmol/L
 + 1 two remarks: Tulemus: 2, mmol/L
 + + Märkus: teine
++ 1 one remark: Tulemus: 1, mmol/L
++ 1 one remark: Tulemus: 2, mmol/L
 - 1 own and deeper: 4, mmol/L, 3.5 - 7.5
 - 1 reference deeper: 9, mmol/L, 3.5 - 7.5
 + 1 own and deeper: 4, mmol/L

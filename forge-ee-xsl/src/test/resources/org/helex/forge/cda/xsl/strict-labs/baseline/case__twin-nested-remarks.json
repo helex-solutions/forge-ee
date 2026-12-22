@@ -162,8 +162,8 @@
       {
        "level": 1,
        "remark": {
-        "text": "Tulemuse märkus: tulemuse",
-        "raw": "Tulemuse märkus: tulemuse"
+        "text": "Tulemuse märkus: tulemuse hiljem",
+        "raw": "Tulemuse märkus: tulemuse\n                                          hiljem"
        }
       },
       {
