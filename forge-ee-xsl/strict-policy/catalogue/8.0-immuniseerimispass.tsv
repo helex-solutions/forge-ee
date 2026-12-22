@@ -1,0 +1,37 @@
+# 8.0/immuniseerimispass.xsl strict classification: read site by site against the page CSS and script. Proposed 2026-12-22 for the owner's approval
+# with the pull request that adds it. The page has no clinical control, no laboratory table and no abnormal mark, so it needs no
+# lab module and no flag; its one module only checks the document. The product owner decided on 2026-12-22 to keep the two blocks that repeat the first table.
+entry	8.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; a disease with more than 50 vaccinations is refused; a vaccination whose next one is written first loses its vaccine, batch, dose and dose number, as on the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+hide	id	print-select
+hide	id	immunization-additional-table
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	id	print-version-part
+hide	class	openable
+hide	class	show-cell-only-in-print
+preline	class	text_content
+module	strict/controls-passport.xsl	forge-owned check: refuses a passport with a vaccination against no disease or against one that has no name, which no part of the published page would show; draws nothing itself
+site	8.0/immuniseerimispass.xsl	21	meta	DROP	page metadata
+site	8.0/immuniseerimispass.xsl	22	meta	DROP	page metadata
+site	8.0/immuniseerimispass.xsl	23	script	DROP	page script; strict output runs no script
+site	8.0/immuniseerimispass.xsl	143	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	8.0/immuniseerimispass.xsl	659	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	8.0/immuniseerimispass.xsl	789	div	DROP	side bar: section navigation menu, print icon and logo
+site	8.0/immuniseerimispass.xsl	809	div	DROP	print options panel: print language checkboxes and print button
+site	8.0/immuniseerimispass.xsl	834	a	DROP	toggle link text for content that is kept
+site	8.0/immuniseerimispass.xsl	839	a	DROP	link that switches between two tables, both of which are kept
+site	8.0/immuniseerimispass.xsl	854	a	DROP	toggle link text for content that is kept
+site	8.0/immuniseerimispass.xsl	906	input	DROP	opener checkbox or its styled label for an expandable source row; UI only
+site	8.0/immuniseerimispass.xsl	907	label	DROP	opener checkbox or its styled label for an expandable source row; UI only
+site	8.0/immuniseerimispass.xsl	912	div	KEEP	source of the vaccination record, which the screen view shows on click
+site	8.0/immuniseerimispass.xsl	955	table	KEEP	the vaccinations regrouped by disease, which the screen view shows in place of the first table on click; kept by the product owner's decision of 2026-12-22
+site	8.0/immuniseerimispass.xsl	966	a	DROP	toggle link text for content that is kept
+site	8.0/immuniseerimispass.xsl	1023	input	DROP	opener checkbox or its styled label for an expandable source row; UI only
+site	8.0/immuniseerimispass.xsl	1024	label	DROP	opener checkbox or its styled label for an expandable source row; UI only
+site	8.0/immuniseerimispass.xsl	1032	div	KEEP	source of the vaccination record, which the screen view shows on click
+site	8.0/immuniseerimispass.xsl	1078	div	KEEP	the passport in English, which the published page shows only in an English print; kept by the product owner's decision of 2026-12-22
+site	8.0/immuniseerimispass.xsl	1162	div	KEEP	date and author of the document, which the screen view shows only in print
+site	8.0/immuniseerimispass.xsl	1177	div	KEEP	date and author in English, which the published page shows only in an English print; kept by the product owner's decision of 2026-12-22
+heading	8.0/immuniseerimispass.xsl	955	Täiendvaade
