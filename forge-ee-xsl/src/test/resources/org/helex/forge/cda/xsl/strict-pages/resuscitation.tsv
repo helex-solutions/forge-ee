@@ -1,0 +1,233 @@
+# The ambulance card with the resuscitation card: elustamine.xsl, one stylesheet in 6.1 to 9.0.
+page	6.1/elustamine.xsl	cases/8.0/CDA_Kiirabikaart.xml
+page	7.0/elustamine.xsl	cases/8.0/CDA_Kiirabikaart.xml
+page	8.0/elustamine.xsl	cases/8.0/CDA_Kiirabikaart.xml
+page	9.0/elustamine.xsl	cases/8.0/CDA_Kiirabikaart.xml
+missing	6.1/elustamine.xsl	ProtseduuridDefibrilleerimine (Kordade arv: 3); Elektrokardiostimulatsioon; Veeni kanüleerimine; Pulssoksümeetria; Kapnograafia/kapnomeetria; EKG tegemine; Invasiivne arteriaalse rõhu monitooring; Veresuhkru määramine (Kordade arv: 2); Temperatuuri mõõtmine (Kordade arv: 2); Hapnikravi (Manustamise kogus: 12 l/min); Endotrahheaalne intubatsioon; Kõritoru paigaldamine; Intraossaalse nõela paigaldamine; S-toru paigaldamine; Kõrimaski paigaldamine; Krikotüreotoomia; Aspireerimine (Koht: suust; Mujalt kireldus); CPAP maski kasutamine; PEEP klapi kasutamine (12 mmHg); Kopsude kunstlik ventilatsioon (Meetod: hingamisaparaat; hingamiskott; Hingamisaparaadi töörežiim: Režiimi kirjeldus; Hingamismaht: 1500 ml; Hingamissagedus: 20 korda/min; FiO2: 20 %); Nebulisaatori kasutamine; Intrakardiaalse ravimi manustamine; Perikardiõõne punkteerimine; Pleuraõõne dreneerimine; Põie kateteriseerimine; Põieloputus; Maosondi paigaldamine; Maoloputus; Ninaverejooksu peatamine; Sünnituse vastuvõtmine (Aeg: 15.02.2007 23:59:59; Sünnituse kirjelduse vabatekst); Fikseerimine/lahastamine; Haava korrastus; Perfuusori kasutamine; Verejooksu peatamine (Meetod: arteriaalne žgutt; täpsustus; täpsustus; Piirkond: parem reis; vasak reis; Muu kirjeldus; Muu kirjeldus); Põletuspinna käsitlus (Põletuspinna suurus: Põletuspinna kirjelduse vabatekst); Võõrkeha eemaldamine; Muu protseduur; Terapeutiline hüpotermia; Lihasesse süstimine; Infusioon; Kardiomonitooring; Kardioversioon (Kordade arv: 3)	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	DiagnoosPõhihaiguse diagnoos: Muud esmased gonartroosid ( Muud esmased gonartroosid täpsustus ) Kaasuv haigus: Polveliigese muud sisemised kahjustused ( Põlveliigese kahjustused täpsustus ) Kaasuv haigus: Polveliigese krooniline ebastabiilsus ( Põlveliigese ebastabiilsuse täpsustus ) Välispõhjuse diagnoos: Tahtlik enesekahjustus tömbi esemega	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	HingamismeetmedMuu kirjeldus (hapniku manustamise kogus: 12 l/min); selgitav tekst (hapniku manustamise kogus: 12 l/min); kopsude kunstlik ventilatsioon (hingamisaparaat; hingamiskott; hingamisaparaadi töörežiim: Režiimi kirjeldus; hingamismaht: 1500 ml; hingamissagedus: 20 korda/min; fio2: 20 %)	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Anamnees ja brigaadi tegevuse kokkuvõteKaebused: Kaebused tekst Haiguse kulg: Haiguse kulg - tekst Igapäevased ravimid: Patsiendi igapäevaselt tarvitatavad ravimid - tekst Allergiad: Teadaolevad allergiad - tekst Elustamise kokkuvõte: Vabatekstiline kokkuvõte	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Visiidi tulemushospitaliseeriti. haigla: Lõuna-Eesti Haigla AS; osakond: täpsustus; haigla: SA Tartu Ülikooli Kliinikum; edasi suunamise põhjus: põhjuse kirjeldus; osakond: EMO16.02.2007 02:39:15 Patsient keeldub edasisest abist, Situatsiooni kirjeldav tekst	the page writes the department EMO and the time after it with nothing between them; strict puts a semicolon there
+missing	6.1/elustamine.xsl	Transpordi viisTransport sündmuskohalt autosse: kandetekk, muu: muu täpsustus; Transport autost haiglasse: kandetekk, muu: muu täpsustus; Täiendava kiirabi transpordivahendi kasutamine: lennuk, muu: muu täpsustus	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Elustamisel osalejadjuhuslik abistaja; tervishoiutöötajaElustamisel tehtitaskumaskiga ventilatsioon; Täpsustav tekst muu valikul	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Tüüpjuhtum Võõrkeha hingamisteedes - Hingamisraskus ja ei saa köhida ega rääkida; Tüüpjuhtumi kirjeldus/vabatekstC	the page writes the name of the case and the class C after it with nothing between them; strict puts a semicolon there
+missing	6.1/elustamine.xsl	KonsultatsioonMuu allika kirjeldus: Ralf Vesipruul, Tartu Ülikooli Kliinikum; Muu allika kirjeldus: Aita Aitaja	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Elustamise aeg100 minKliinilise surma kestvus100 minSüdametegevuse käivitajaprekordiaalne löök: täpsustus	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Jahutamise eelne temp41.1 Cel (23:59)Patsiendi temp38.1 Cel (01:00); 33.1 Cel (03:00)Vedeliku temp12 Cel	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Hüpotermia taaselustamiselTemp mõõtmise meetodrektaalneMeetodMuu korral kirjeldus; Muu korral kirjeldus	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	KNS seisund enne kl.surmahea KNS funktsioonPatsiendi asukohtmuu asukoht, tööstushoones	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Kl. surma eeldatav põhjusvõõrkeha: Täpsustus, kasutatakse muu väärtuse korral	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Naha värvuslööve: Naha värvuse täpsustus; punetav: Naha värvuse täpsustus	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	PuudusedVabatekstiline kokkuvõte puudustest/probleemidest elustamise ajal	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Hinnang kiirabieelsete ABC võtete rakendamiselepuudulik: Kommentaar	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	VäärtesemedPatsiendil kaasas olevad dokumendid, raha, väärtesemed	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Elustamise tulemus23:59taastusid spontaanne vereringe ja teadvus	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Motoorne vastustäidab käsklusi / liigutab spontaanselt (6p)	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	ElukohtHaiba küla, Kernu vald, Harju maakond, 50706, Eesti	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	KontaktisikudJanec Cuusk(tel +3725000002, muu pereliige)	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Ravi enne kiirabiKokkuvõte kiirabieelsest abistamisest	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Seisund enne kvalifitseeritud elustamisvõtteid23:59	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Südamemassaažprekordiaalne löök; selgitav tekst	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Kl. surma tunnistamineKl.surma tekke aeg23:22	strict also names the witness of the cardiac arrest here, which the page looks for under another code
+missing	6.1/elustamine.xsl	Esmane diagnoositud vereringeseiskuse vormASÜ	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Pupillide suuruslaiValgusreaktsioonreageerib	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Seisund vereringe taastumise järgselt23:59	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Sünniaeg (vanus)05.05.1989 (18 a ), täpne	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Kvalif. elustamisvõtetega alustati23:59	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Kl. surmast kvalif. eluastamiseni13 min	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Vererõhk130/80Südamesagedus80 korda/min	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Tüsistusroidemurrud; muu: täpsustus	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Südame rütmebaregulaarne: täpsustus	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	TeadvusteadvuselOmahingamineolemas	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Seisund haiglasse saabumisel23:59	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Esimese defibrileerimiseni17 min	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	PatsientLy Cuusk (48905059995)	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	TeadvusselgeOmahingamineolemas	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Kl. surmast ABC-ni20 min	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Palpeeritav pulssolemas	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Defibrilleerimine23:59	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Hingamist. reflolemas	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Energia150 JMax150 J	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Sagedus100 imp/min	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Voolutugevus100 mA	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Kõharefleksolemas	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Kutsutud abi?Jah	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Faasilisusbi	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Kordade arv2	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	Režiimdemand	the same text, with a space between a name and its value
+missing	6.1/elustamine.xsl	23.15.2002	the date of a time that cannot be read, 200215235959 in the sample: strict writes [ei saa töödelda] in its place
+missing	6.1/elustamine.xsl	Sugunaine	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	ProtseduuridDefibrilleerimine (Kordade arv: 3); Elektrokardiostimulatsioon; Veeni kanüleerimine; Pulssoksümeetria; Kapnograafia/kapnomeetria; EKG tegemine; Invasiivne arteriaalse rõhu monitooring; Veresuhkru määramine (Kordade arv: 2); Temperatuuri mõõtmine (Kordade arv: 2); Hapnikravi (Manustamise kogus: 12 l/min); Endotrahheaalne intubatsioon; Kõritoru paigaldamine; Intraossaalse nõela paigaldamine; S-toru paigaldamine; Kõrimaski paigaldamine; Krikotüreotoomia; Aspireerimine (Koht: suust; Mujalt kireldus); CPAP maski kasutamine; PEEP klapi kasutamine (12 mmHg); Kopsude kunstlik ventilatsioon (Meetod: hingamisaparaat; hingamiskott; Hingamisaparaadi töörežiim: Režiimi kirjeldus; Hingamismaht: 1500 ml; Hingamissagedus: 20 korda/min; FiO2: 20 %); Nebulisaatori kasutamine; Intrakardiaalse ravimi manustamine; Perikardiõõne punkteerimine; Pleuraõõne dreneerimine; Põie kateteriseerimine; Põieloputus; Maosondi paigaldamine; Maoloputus; Ninaverejooksu peatamine; Sünnituse vastuvõtmine (Aeg: 15.02.2007 23:59:59; Sünnituse kirjelduse vabatekst); Fikseerimine/lahastamine; Haava korrastus; Perfuusori kasutamine; Verejooksu peatamine (Meetod: arteriaalne žgutt; täpsustus; täpsustus; Piirkond: parem reis; vasak reis; Muu kirjeldus; Muu kirjeldus); Põletuspinna käsitlus (Põletuspinna suurus: Põletuspinna kirjelduse vabatekst); Võõrkeha eemaldamine; Muu protseduur; Terapeutiline hüpotermia; Lihasesse süstimine; Infusioon; Kardiomonitooring; Kardioversioon (Kordade arv: 3)	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	DiagnoosPõhihaiguse diagnoos: Muud esmased gonartroosid ( Muud esmased gonartroosid täpsustus ) Kaasuv haigus: Polveliigese muud sisemised kahjustused ( Põlveliigese kahjustused täpsustus ) Kaasuv haigus: Polveliigese krooniline ebastabiilsus ( Põlveliigese ebastabiilsuse täpsustus ) Välispõhjuse diagnoos: Tahtlik enesekahjustus tömbi esemega	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	HingamismeetmedMuu kirjeldus (hapniku manustamise kogus: 12 l/min); selgitav tekst (hapniku manustamise kogus: 12 l/min); kopsude kunstlik ventilatsioon (hingamisaparaat; hingamiskott; hingamisaparaadi töörežiim: Režiimi kirjeldus; hingamismaht: 1500 ml; hingamissagedus: 20 korda/min; fio2: 20 %)	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Anamnees ja brigaadi tegevuse kokkuvõteKaebused: Kaebused tekst Haiguse kulg: Haiguse kulg - tekst Igapäevased ravimid: Patsiendi igapäevaselt tarvitatavad ravimid - tekst Allergiad: Teadaolevad allergiad - tekst Elustamise kokkuvõte: Vabatekstiline kokkuvõte	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Visiidi tulemushospitaliseeriti. haigla: Lõuna-Eesti Haigla AS; osakond: täpsustus; haigla: SA Tartu Ülikooli Kliinikum; edasi suunamise põhjus: põhjuse kirjeldus; osakond: EMO16.02.2007 02:39:15 Patsient keeldub edasisest abist, Situatsiooni kirjeldav tekst	the page writes the department EMO and the time after it with nothing between them; strict puts a semicolon there
+missing	7.0/elustamine.xsl	Transpordi viisTransport sündmuskohalt autosse: kandetekk, muu: muu täpsustus; Transport autost haiglasse: kandetekk, muu: muu täpsustus; Täiendava kiirabi transpordivahendi kasutamine: lennuk, muu: muu täpsustus	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Elustamisel osalejadjuhuslik abistaja; tervishoiutöötajaElustamisel tehtitaskumaskiga ventilatsioon; Täpsustav tekst muu valikul	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Tüüpjuhtum Võõrkeha hingamisteedes - Hingamisraskus ja ei saa köhida ega rääkida; Tüüpjuhtumi kirjeldus/vabatekstC	the page writes the name of the case and the class C after it with nothing between them; strict puts a semicolon there
+missing	7.0/elustamine.xsl	KonsultatsioonMuu allika kirjeldus: Ralf Vesipruul, Tartu Ülikooli Kliinikum; Muu allika kirjeldus: Aita Aitaja	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Elustamise aeg100 minKliinilise surma kestvus100 minSüdametegevuse käivitajaprekordiaalne löök: täpsustus	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Jahutamise eelne temp41.1 Cel (23:59)Patsiendi temp38.1 Cel (01:00); 33.1 Cel (03:00)Vedeliku temp12 Cel	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Hüpotermia taaselustamiselTemp mõõtmise meetodrektaalneMeetodMuu korral kirjeldus; Muu korral kirjeldus	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	KNS seisund enne kl.surmahea KNS funktsioonPatsiendi asukohtmuu asukoht, tööstushoones	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Kl. surma eeldatav põhjusvõõrkeha: Täpsustus, kasutatakse muu väärtuse korral	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Naha värvuslööve: Naha värvuse täpsustus; punetav: Naha värvuse täpsustus	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	PuudusedVabatekstiline kokkuvõte puudustest/probleemidest elustamise ajal	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Hinnang kiirabieelsete ABC võtete rakendamiselepuudulik: Kommentaar	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	VäärtesemedPatsiendil kaasas olevad dokumendid, raha, väärtesemed	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Elustamise tulemus23:59taastusid spontaanne vereringe ja teadvus	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Motoorne vastustäidab käsklusi / liigutab spontaanselt (6p)	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	ElukohtHaiba küla, Kernu vald, Harju maakond, 50706, Eesti	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	KontaktisikudJanec Cuusk(tel +3725000002, muu pereliige)	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Ravi enne kiirabiKokkuvõte kiirabieelsest abistamisest	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Seisund enne kvalifitseeritud elustamisvõtteid23:59	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Südamemassaažprekordiaalne löök; selgitav tekst	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Kl. surma tunnistamineKl.surma tekke aeg23:22	strict also names the witness of the cardiac arrest here, which the page looks for under another code
+missing	7.0/elustamine.xsl	Esmane diagnoositud vereringeseiskuse vormASÜ	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Pupillide suuruslaiValgusreaktsioonreageerib	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Seisund vereringe taastumise järgselt23:59	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Sünniaeg (vanus)05.05.1989 (18 a ), täpne	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Kvalif. elustamisvõtetega alustati23:59	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Kl. surmast kvalif. eluastamiseni13 min	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Vererõhk130/80Südamesagedus80 korda/min	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Tüsistusroidemurrud; muu: täpsustus	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Südame rütmebaregulaarne: täpsustus	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	TeadvusteadvuselOmahingamineolemas	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Seisund haiglasse saabumisel23:59	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Esimese defibrileerimiseni17 min	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	PatsientLy Cuusk (48905059995)	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	TeadvusselgeOmahingamineolemas	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Kl. surmast ABC-ni20 min	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Palpeeritav pulssolemas	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Defibrilleerimine23:59	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Hingamist. reflolemas	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Energia150 JMax150 J	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Sagedus100 imp/min	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Voolutugevus100 mA	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Kõharefleksolemas	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Kutsutud abi?Jah	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Faasilisusbi	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Kordade arv2	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	Režiimdemand	the same text, with a space between a name and its value
+missing	7.0/elustamine.xsl	23.15.2002	the date of a time that cannot be read, 200215235959 in the sample: strict writes [ei saa töödelda] in its place
+missing	7.0/elustamine.xsl	Sugunaine	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	ProtseduuridDefibrilleerimine (Kordade arv: 3); Elektrokardiostimulatsioon; Veeni kanüleerimine; Pulssoksümeetria; Kapnograafia/kapnomeetria; EKG tegemine; Invasiivne arteriaalse rõhu monitooring; Veresuhkru määramine (Kordade arv: 2); Temperatuuri mõõtmine (Kordade arv: 2); Hapnikravi (Manustamise kogus: 12 l/min); Endotrahheaalne intubatsioon; Kõritoru paigaldamine; Intraossaalse nõela paigaldamine; S-toru paigaldamine; Kõrimaski paigaldamine; Krikotüreotoomia; Aspireerimine (Koht: suust; Mujalt kireldus); CPAP maski kasutamine; PEEP klapi kasutamine (12 mmHg); Kopsude kunstlik ventilatsioon (Meetod: hingamisaparaat; hingamiskott; Hingamisaparaadi töörežiim: Režiimi kirjeldus; Hingamismaht: 1500 ml; Hingamissagedus: 20 korda/min; FiO2: 20 %); Nebulisaatori kasutamine; Intrakardiaalse ravimi manustamine; Perikardiõõne punkteerimine; Pleuraõõne dreneerimine; Põie kateteriseerimine; Põieloputus; Maosondi paigaldamine; Maoloputus; Ninaverejooksu peatamine; Sünnituse vastuvõtmine (Aeg: 15.02.2007 23:59:59; Sünnituse kirjelduse vabatekst); Fikseerimine/lahastamine; Haava korrastus; Perfuusori kasutamine; Verejooksu peatamine (Meetod: arteriaalne žgutt; täpsustus; täpsustus; Piirkond: parem reis; vasak reis; Muu kirjeldus; Muu kirjeldus); Põletuspinna käsitlus (Põletuspinna suurus: Põletuspinna kirjelduse vabatekst); Võõrkeha eemaldamine; Muu protseduur; Terapeutiline hüpotermia; Lihasesse süstimine; Infusioon; Kardiomonitooring; Kardioversioon (Kordade arv: 3)	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	DiagnoosPõhihaiguse diagnoos: Muud esmased gonartroosid ( Muud esmased gonartroosid täpsustus ) Kaasuv haigus: Polveliigese muud sisemised kahjustused ( Põlveliigese kahjustused täpsustus ) Kaasuv haigus: Polveliigese krooniline ebastabiilsus ( Põlveliigese ebastabiilsuse täpsustus ) Välispõhjuse diagnoos: Tahtlik enesekahjustus tömbi esemega	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	HingamismeetmedMuu kirjeldus (hapniku manustamise kogus: 12 l/min); selgitav tekst (hapniku manustamise kogus: 12 l/min); kopsude kunstlik ventilatsioon (hingamisaparaat; hingamiskott; hingamisaparaadi töörežiim: Režiimi kirjeldus; hingamismaht: 1500 ml; hingamissagedus: 20 korda/min; fio2: 20 %)	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Anamnees ja brigaadi tegevuse kokkuvõteKaebused: Kaebused tekst Haiguse kulg: Haiguse kulg - tekst Igapäevased ravimid: Patsiendi igapäevaselt tarvitatavad ravimid - tekst Allergiad: Teadaolevad allergiad - tekst Elustamise kokkuvõte: Vabatekstiline kokkuvõte	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Visiidi tulemushospitaliseeriti. haigla: Lõuna-Eesti Haigla AS; osakond: täpsustus; haigla: SA Tartu Ülikooli Kliinikum; edasi suunamise põhjus: põhjuse kirjeldus; osakond: EMO16.02.2007 02:39:15 Patsient keeldub edasisest abist, Situatsiooni kirjeldav tekst	the page writes the department EMO and the time after it with nothing between them; strict puts a semicolon there
+missing	8.0/elustamine.xsl	Transpordi viisTransport sündmuskohalt autosse: kandetekk, muu: muu täpsustus; Transport autost haiglasse: kandetekk, muu: muu täpsustus; Täiendava kiirabi transpordivahendi kasutamine: lennuk, muu: muu täpsustus	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Elustamisel osalejadjuhuslik abistaja; tervishoiutöötajaElustamisel tehtitaskumaskiga ventilatsioon; Täpsustav tekst muu valikul	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Tüüpjuhtum Võõrkeha hingamisteedes - Hingamisraskus ja ei saa köhida ega rääkida; Tüüpjuhtumi kirjeldus/vabatekstC	the page writes the name of the case and the class C after it with nothing between them; strict puts a semicolon there
+missing	8.0/elustamine.xsl	KonsultatsioonMuu allika kirjeldus: Ralf Vesipruul, Tartu Ülikooli Kliinikum; Muu allika kirjeldus: Aita Aitaja	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Elustamise aeg100 minKliinilise surma kestvus100 minSüdametegevuse käivitajaprekordiaalne löök: täpsustus	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Jahutamise eelne temp41.1 Cel (23:59)Patsiendi temp38.1 Cel (01:00); 33.1 Cel (03:00)Vedeliku temp12 Cel	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Hüpotermia taaselustamiselTemp mõõtmise meetodrektaalneMeetodMuu korral kirjeldus; Muu korral kirjeldus	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	KNS seisund enne kl.surmahea KNS funktsioonPatsiendi asukohtmuu asukoht, tööstushoones	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Kl. surma eeldatav põhjusvõõrkeha: Täpsustus, kasutatakse muu väärtuse korral	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Naha värvuslööve: Naha värvuse täpsustus; punetav: Naha värvuse täpsustus	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	PuudusedVabatekstiline kokkuvõte puudustest/probleemidest elustamise ajal	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Hinnang kiirabieelsete ABC võtete rakendamiselepuudulik: Kommentaar	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	VäärtesemedPatsiendil kaasas olevad dokumendid, raha, väärtesemed	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Elustamise tulemus23:59taastusid spontaanne vereringe ja teadvus	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Motoorne vastustäidab käsklusi / liigutab spontaanselt (6p)	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	ElukohtHaiba küla, Kernu vald, Harju maakond, 50706, Eesti	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	KontaktisikudJanec Cuusk(tel +3725000002, muu pereliige)	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Ravi enne kiirabiKokkuvõte kiirabieelsest abistamisest	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Seisund enne kvalifitseeritud elustamisvõtteid23:59	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Südamemassaažprekordiaalne löök; selgitav tekst	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Kl. surma tunnistamineKl.surma tekke aeg23:22	strict also names the witness of the cardiac arrest here, which the page looks for under another code
+missing	8.0/elustamine.xsl	Esmane diagnoositud vereringeseiskuse vormASÜ	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Pupillide suuruslaiValgusreaktsioonreageerib	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Seisund vereringe taastumise järgselt23:59	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Sünniaeg (vanus)05.05.1989 (18 a ), täpne	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Kvalif. elustamisvõtetega alustati23:59	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Kl. surmast kvalif. eluastamiseni13 min	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Vererõhk130/80Südamesagedus80 korda/min	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Tüsistusroidemurrud; muu: täpsustus	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Südame rütmebaregulaarne: täpsustus	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	TeadvusteadvuselOmahingamineolemas	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Seisund haiglasse saabumisel23:59	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Esimese defibrileerimiseni17 min	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	PatsientLy Cuusk (48905059995)	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	TeadvusselgeOmahingamineolemas	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Kl. surmast ABC-ni20 min	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Palpeeritav pulssolemas	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Defibrilleerimine23:59	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Hingamist. reflolemas	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Energia150 JMax150 J	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Sagedus100 imp/min	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Voolutugevus100 mA	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Kõharefleksolemas	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Kutsutud abi?Jah	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Faasilisusbi	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Kordade arv2	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	Režiimdemand	the same text, with a space between a name and its value
+missing	8.0/elustamine.xsl	23.15.2002	the date of a time that cannot be read, 200215235959 in the sample: strict writes [ei saa töödelda] in its place
+missing	8.0/elustamine.xsl	Sugunaine	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	ProtseduuridDefibrilleerimine (Kordade arv: 3); Elektrokardiostimulatsioon; Veeni kanüleerimine; Pulssoksümeetria; Kapnograafia/kapnomeetria; EKG tegemine; Invasiivne arteriaalse rõhu monitooring; Veresuhkru määramine (Kordade arv: 2); Temperatuuri mõõtmine (Kordade arv: 2); Hapnikravi (Manustamise kogus: 12 l/min); Endotrahheaalne intubatsioon; Kõritoru paigaldamine; Intraossaalse nõela paigaldamine; S-toru paigaldamine; Kõrimaski paigaldamine; Krikotüreotoomia; Aspireerimine (Koht: suust; Mujalt kireldus); CPAP maski kasutamine; PEEP klapi kasutamine (12 mmHg); Kopsude kunstlik ventilatsioon (Meetod: hingamisaparaat; hingamiskott; Hingamisaparaadi töörežiim: Režiimi kirjeldus; Hingamismaht: 1500 ml; Hingamissagedus: 20 korda/min; FiO2: 20 %); Nebulisaatori kasutamine; Intrakardiaalse ravimi manustamine; Perikardiõõne punkteerimine; Pleuraõõne dreneerimine; Põie kateteriseerimine; Põieloputus; Maosondi paigaldamine; Maoloputus; Ninaverejooksu peatamine; Sünnituse vastuvõtmine (Aeg: 15.02.2007 23:59:59; Sünnituse kirjelduse vabatekst); Fikseerimine/lahastamine; Haava korrastus; Perfuusori kasutamine; Verejooksu peatamine (Meetod: arteriaalne žgutt; täpsustus; täpsustus; Piirkond: parem reis; vasak reis; Muu kirjeldus; Muu kirjeldus); Põletuspinna käsitlus (Põletuspinna suurus: Põletuspinna kirjelduse vabatekst); Võõrkeha eemaldamine; Muu protseduur; Terapeutiline hüpotermia; Lihasesse süstimine; Infusioon; Kardiomonitooring; Kardioversioon (Kordade arv: 3)	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	DiagnoosPõhihaiguse diagnoos: Muud esmased gonartroosid ( Muud esmased gonartroosid täpsustus ) Kaasuv haigus: Polveliigese muud sisemised kahjustused ( Põlveliigese kahjustused täpsustus ) Kaasuv haigus: Polveliigese krooniline ebastabiilsus ( Põlveliigese ebastabiilsuse täpsustus ) Välispõhjuse diagnoos: Tahtlik enesekahjustus tömbi esemega	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	HingamismeetmedMuu kirjeldus (hapniku manustamise kogus: 12 l/min); selgitav tekst (hapniku manustamise kogus: 12 l/min); kopsude kunstlik ventilatsioon (hingamisaparaat; hingamiskott; hingamisaparaadi töörežiim: Režiimi kirjeldus; hingamismaht: 1500 ml; hingamissagedus: 20 korda/min; fio2: 20 %)	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Anamnees ja brigaadi tegevuse kokkuvõteKaebused: Kaebused tekst Haiguse kulg: Haiguse kulg - tekst Igapäevased ravimid: Patsiendi igapäevaselt tarvitatavad ravimid - tekst Allergiad: Teadaolevad allergiad - tekst Elustamise kokkuvõte: Vabatekstiline kokkuvõte	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Visiidi tulemushospitaliseeriti. haigla: Lõuna-Eesti Haigla AS; osakond: täpsustus; haigla: SA Tartu Ülikooli Kliinikum; edasi suunamise põhjus: põhjuse kirjeldus; osakond: EMO16.02.2007 02:39:15 Patsient keeldub edasisest abist, Situatsiooni kirjeldav tekst	the page writes the department EMO and the time after it with nothing between them; strict puts a semicolon there
+missing	9.0/elustamine.xsl	Transpordi viisTransport sündmuskohalt autosse: kandetekk, muu: muu täpsustus; Transport autost haiglasse: kandetekk, muu: muu täpsustus; Täiendava kiirabi transpordivahendi kasutamine: lennuk, muu: muu täpsustus	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Elustamisel osalejadjuhuslik abistaja; tervishoiutöötajaElustamisel tehtitaskumaskiga ventilatsioon; Täpsustav tekst muu valikul	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Tüüpjuhtum Võõrkeha hingamisteedes - Hingamisraskus ja ei saa köhida ega rääkida; Tüüpjuhtumi kirjeldus/vabatekstC	the page writes the name of the case and the class C after it with nothing between them; strict puts a semicolon there
+missing	9.0/elustamine.xsl	KonsultatsioonMuu allika kirjeldus: Ralf Vesipruul, Tartu Ülikooli Kliinikum; Muu allika kirjeldus: Aita Aitaja	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Elustamise aeg100 minKliinilise surma kestvus100 minSüdametegevuse käivitajaprekordiaalne löök: täpsustus	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Jahutamise eelne temp41.1 Cel (23:59)Patsiendi temp38.1 Cel (01:00); 33.1 Cel (03:00)Vedeliku temp12 Cel	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Hüpotermia taaselustamiselTemp mõõtmise meetodrektaalneMeetodMuu korral kirjeldus; Muu korral kirjeldus	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	KNS seisund enne kl.surmahea KNS funktsioonPatsiendi asukohtmuu asukoht, tööstushoones	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Kl. surma eeldatav põhjusvõõrkeha: Täpsustus, kasutatakse muu väärtuse korral	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Naha värvuslööve: Naha värvuse täpsustus; punetav: Naha värvuse täpsustus	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	PuudusedVabatekstiline kokkuvõte puudustest/probleemidest elustamise ajal	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Hinnang kiirabieelsete ABC võtete rakendamiselepuudulik: Kommentaar	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	VäärtesemedPatsiendil kaasas olevad dokumendid, raha, väärtesemed	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Elustamise tulemus23:59taastusid spontaanne vereringe ja teadvus	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Motoorne vastustäidab käsklusi / liigutab spontaanselt (6p)	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	ElukohtHaiba küla, Kernu vald, Harju maakond, 50706, Eesti	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	KontaktisikudJanec Cuusk(tel +3725000002, muu pereliige)	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Ravi enne kiirabiKokkuvõte kiirabieelsest abistamisest	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Seisund enne kvalifitseeritud elustamisvõtteid23:59	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Südamemassaažprekordiaalne löök; selgitav tekst	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Kl. surma tunnistamineKl.surma tekke aeg23:22	strict also names the witness of the cardiac arrest here, which the page looks for under another code
+missing	9.0/elustamine.xsl	Esmane diagnoositud vereringeseiskuse vormASÜ	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Pupillide suuruslaiValgusreaktsioonreageerib	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Seisund vereringe taastumise järgselt23:59	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Sünniaeg (vanus)05.05.1989 (18 a ), täpne	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Kvalif. elustamisvõtetega alustati23:59	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Kl. surmast kvalif. eluastamiseni13 min	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Vererõhk130/80Südamesagedus80 korda/min	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Tüsistusroidemurrud; muu: täpsustus	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Südame rütmebaregulaarne: täpsustus	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	TeadvusteadvuselOmahingamineolemas	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Seisund haiglasse saabumisel23:59	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Esimese defibrileerimiseni17 min	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	PatsientLy Cuusk (48905059995)	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	TeadvusselgeOmahingamineolemas	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Kl. surmast ABC-ni20 min	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Palpeeritav pulssolemas	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Defibrilleerimine23:59	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Hingamist. reflolemas	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Energia150 JMax150 J	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Sagedus100 imp/min	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Voolutugevus100 mA	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Kõharefleksolemas	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Kutsutud abi?Jah	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Faasilisusbi	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Kordade arv2	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	Režiimdemand	the same text, with a space between a name and its value
+missing	9.0/elustamine.xsl	23.15.2002	the date of a time that cannot be read, 200215235959 in the sample: strict writes [ei saa töödelda] in its place
+missing	9.0/elustamine.xsl	Sugunaine	the same text, with a space between a name and its value
+unreached	6.1/elustamine.xsl	R69547b73a6af	label or value; layout width
+unreached	6.1/elustamine.xsl	Rb8a84829db8b	line between two parts of the page
+unreached	6.1/elustamine.xsl	Rfde8cfb45b22	an element of the copy of the document, which is no part of the page
+unreached	7.0/elustamine.xsl	R489a6dd41fe8	label or value; layout width
+unreached	7.0/elustamine.xsl	Re9ed8a26de6d	line between two parts of the page
+unreached	7.0/elustamine.xsl	Rfde8cfb45b22	an element of the copy of the document, which is no part of the page
+unreached	8.0/elustamine.xsl	R376f46258195	line between two parts of the page
+unreached	8.0/elustamine.xsl	Ra2984030710a	label or value; layout width
+unreached	8.0/elustamine.xsl	Rfde8cfb45b22	an element of the copy of the document, which is no part of the page
+unreached	9.0/elustamine.xsl	R502189252e59	label or value; layout width
+unreached	9.0/elustamine.xsl	Rfb0508d0b00c	line between two parts of the page
+unreached	9.0/elustamine.xsl	Rfde8cfb45b22	an element of the copy of the document, which is no part of the page

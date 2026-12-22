@@ -283,6 +283,10 @@ class StrictColumnsTest {
         Path root = Path.of(StrictColumnsTest.class
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());
-        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root).pages;
+        // The module of elustamine.xsl adds cells the published page lacks: StrictResuscitationTest compares its rows.
+        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root)
+                .pages.stream()
+                        .filter(page -> !page.entry().endsWith("/elustamine.xsl"))
+                        .toList();
     }
 }
