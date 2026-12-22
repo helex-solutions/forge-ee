@@ -218,44 +218,154 @@ class StrictVisitsAndAnswersTest {
         }
     }
 
+    private static final String LAB_NOTE =
+            "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.";
+
     /**
-     * These versions mark no abnormal lab result, and say so where there is one to look at. Each draws an older
-     * document's results by another template, chosen by the last digit of the document's own version.
+     * Which lab table a page draws depends on the version of the document, and not all of them mark an abnormal result.
+     * Every entry with lab results is drawn for every version, each result far above its reference: a table marks them
+     * or stands under the note, never neither and never both.
      */
     @Test
-    void aPageThatMarksNoLabResultSaysSo() throws Exception {
-        String note = StrictCatalogue.NOTES.iterator().next();
-        String before = "p:containsOwn(" + note + ") + table";
-        var shown = new java.util.TreeSet<String>();
+    void aLabTableMarksItsAbnormalResultsOrSaysThatItDoesNot() throws Exception {
+        var noted = new java.util.TreeMap<String, java.util.TreeSet<Integer>>();
+        var marked = new java.util.TreeMap<String, java.util.TreeSet<Integer>>();
         for (StrictPages.Page page : allPages()) {
-            if (!page.entry()
-                    .matches("([67]\\.0/(ambulatoorne|epikriis|saatekiri|vastusSaatekirjale)|6\\.1/saatekiri)\\.xsl")) {
-                assertFalse(strict(page.cda()).text().contains(note), page.name());
-                continue;
-            }
-            String sample = new String(page.cda(), StandardCharsets.UTF_8);
-            for (String version : List.of("2", "9")) {
-                String cda =
-                        sample.replaceFirst("(<templateId [^>]*extension=\"[0-9.]*)[0-9]\"", "$1" + version + "\"");
-                int start = cda.indexOf("<code code=\"ANA\"");
-                int notes = strict(cda.getBytes(StandardCharsets.UTF_8))
-                        .select(before)
-                        .size();
-                assertEquals(start < 0 ? 0 : 1, notes, page.name() + ", version " + version);
-                if (start < 0) continue;
-                shown.add(page.entry() + " " + version);
-                int end = cda.indexOf("</section>", start);
-                String none = cda.substring(0, start)
-                        + cda.substring(start, end)
-                                .replaceAll("(?s)<entry[ >].*</entry>", "")
-                                .replaceAll("(?s)<tbody[ >].*</tbody>", "")
-                        + cda.substring(end);
-                String text = strict(none.getBytes(StandardCharsets.UTF_8)).text();
-                assertTrue(text.contains("Analüüsid") || text.contains("Laboratoorsed uuringud"), page.name());
-                assertFalse(text.contains(note), page.name() + ", version " + version + ", without a result");
+            var document = Jsoup.parse(
+                    new String(page.cda(), StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser());
+            if (!prepareLabResults(document, true)) continue;
+            for (String type : types(page.entry(), document)) {
+                if (!type.isEmpty())
+                    document.selectFirst("ClinicalDocument > code").attr("code", type);
+                for (int version = 1; version <= 10; version++) {
+                    String where = page.name() + " " + type + ", version " + version;
+                    var html = strict(versioned(document, page.entry(), version));
+                    for (var table : new java.util.LinkedHashSet<>(html.select("td:contains(99999)").stream()
+                            .map(cell -> cell.closest("table"))
+                            .toList())) {
+                        var before = table.previousElementSibling();
+                        boolean note = before != null
+                                && before.normalName().equals("p")
+                                && before.text().equals(LAB_NOTE);
+                        assertEquals(!note, table.text().contains("(!)"), where);
+                        (note ? noted : marked)
+                                .computeIfAbsent(
+                                        page.entry().replace(".xsl", "") + (type.isEmpty() ? "" : " " + type),
+                                        k -> new java.util.TreeSet<>())
+                                .add(version);
+                    }
+                    assertEquals(
+                            html.select("p:containsOwn(" + LAB_NOTE + ") + table")
+                                    .size(),
+                            html.select("p:containsOwn(" + LAB_NOTE + ")").size(),
+                            where);
+                }
             }
         }
-        assertEquals(18, shown.size(), shown.toString());
+        assertEquals(
+                """
+                4.0/epikriis [1, 2, 3]
+                5.0/epikriis [1, 2, 3]
+                5.0/vastusSaatekirjale [1, 2]
+                5.1/ambulatoorne [1, 2, 3, 4]
+                5.1/epikriis [1, 2, 3]
+                5.1/vastusSaatekirjale [1, 2]
+                5.2/ambulatoorne [1, 2, 3, 4]
+                5.2/epikriis [1, 2, 3]
+                5.2/vastusSaatekirjale [1, 2]
+                6.0/ambulatoorne [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                6.0/epikriis [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                6.0/saatekiri [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                6.0/vastusSaatekirjale [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                6.1/saatekiri [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                7.0/ambulatoorne [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                7.0/epikriis [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                7.0/saatekiri [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                7.0/vastusSaatekirjale [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                8.0/saatekiri [1, 2, 10]
+                8.1/paevaravi [1, 2, 3, 10]
+                8.1/saatekiri [1, 2, 10]
+                8.2/saatekiri [1, 2, 10]
+                9.0/paevaravi [1, 2, 3, 10]
+                9.0/saatekiri 63.5 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                9.0/saatekiri 63.6 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                9.0/saatekiri 63.7 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                """,
+                noted.entrySet().stream()
+                        .map(e -> e.getKey() + " " + e.getValue() + "\n")
+                        .collect(java.util.stream.Collectors.joining()));
+        assertTrue(marked.containsKey("9.0/saatekiri 63.1"), marked.toString());
+    }
+
+    /** Analyses may be listed without a result; then no mark is missing, and the page has no note. */
+    @Test
+    void aLabTableWithoutAResultHasNoNote() throws Exception {
+        int listed = 0;
+        for (StrictPages.Page page : allPages()) {
+            if (!page.entry().matches("[4-7].*")) continue;
+            var document = Jsoup.parse(
+                    new String(page.cda(), StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser());
+            if (!prepareLabResults(document, false)) continue;
+            for (int version : List.of(1, 2, 9)) {
+                var html = strict(versioned(document, page.entry(), version));
+                String heading = "h2:matchesOwn(^(Analüüsid|Laboratoorsed uuringud)$)";
+                assertEquals(1, html.select(heading).size(), page.name());
+                if (html.select(heading + " ~ * td").stream()
+                        .anyMatch(cell -> !cell.text().isBlank())) listed++;
+                assertFalse(html.text().contains(LAB_NOTE), page.name() + ", version " + version);
+            }
+        }
+        assertTrue(listed > 20, "pages that list analyses: " + listed);
+    }
+
+    /** From 9.0 the referral chooses its lab table by the type of the document as well. */
+    private static List<String> types(String entry, org.jsoup.nodes.Document document) {
+        return entry.equals("9.0/saatekiri.xsl") ? List.of("63.1", "63.5", "63.6", "63.7") : List.of("");
+    }
+
+    /** The document as one of this version of its type; the 5.x answers know their first versions as 1.1 and 1.2. */
+    static byte[] versioned(org.jsoup.nodes.Document document, String entry, int version) {
+        var copy = document.clone();
+        copy.outputSettings().prettyPrint(false);
+        var template = copy.selectFirst("ClinicalDocument > templateId");
+        String id = template.attr("extension");
+        String type =
+                entry.endsWith("/epikriis.xsl") ? "1.3.6.1.4.1.28284.6.1.1.1" : id.substring(0, id.lastIndexOf('.'));
+        template.attr("extension", type + (entry.matches("5.*/vastus.*") && version < 3 ? ".1." : ".") + version);
+        return copy.outerHtml().getBytes(StandardCharsets.UTF_8);
+    }
+
+    /**
+     * Gives the lab section results where any version of the page looks for them, as the entries and as the text of the
+     * section, all 99999 against a reference of 4 to 6; or takes every result out. Whether the document has such a
+     * section.
+     */
+    private static boolean prepareLabResults(org.jsoup.nodes.Document document, boolean results) {
+        boolean found = false;
+        for (var section : document.select("section:has(> code[code=ANA])")) {
+            found = true;
+            for (var observation : section.select("observation")) {
+                observation.select("> value").remove();
+                if (!results) continue;
+                if (observation.selectFirst("> effectiveTime") == null)
+                    observation.selectFirst("> code").after("<effectiveTime value=\"201401010101\"/>");
+                observation
+                        .selectFirst("> effectiveTime")
+                        .after("<value xsi:type=\"PQ\" value=\"99999\" unit=\"g/L\">99999</value>");
+            }
+            if (results)
+                for (var range : section.select("observationRange"))
+                    range.html("<value xsi:type=\"IVL_PQ\" unit=\"g/L\"><low value=\"4\" inclusive=\"true\"/>"
+                            + "<high value=\"6\" inclusive=\"true\"/></value>");
+            section.selectFirst("> text")
+                    .html("<table><thead><tr><th>Analüüs</th><th>Parameeter</th><th>Referents</th><th>01.01.14</th>"
+                            + "<th>ühik</th></tr></thead><tbody>"
+                            + (results
+                                    ? "<tr><td rowspan=\"1\">B-CBC</td><td>B-WBC</td><td>4 - 6</td><td>99999</td><td>g/L</td></tr>"
+                                    : "")
+                            + "</tbody></table>");
+        }
+        return found;
     }
 
     /** The oldest answers mark an abnormal lab result by a computed class alone. */
