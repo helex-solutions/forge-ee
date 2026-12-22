@@ -27,7 +27,8 @@ import org.xml.sax.SAXException;
  * never writes what reconstruction would remove, so a document cannot use a dropped container (the raw source copy in
  * a comment, for one) to carry markup out of it. An {@code ALWAYS} record marks nothing: it makes one condition on the
  * document's version always hold, so it can only add what the stylesheet itself draws for an older document. {@code NAME}
- * and {@code ADEQUACY} records mark nothing either: each puts one fixed instruction of ours after its site.
+ * and {@code ADEQUACY} records mark nothing either: each puts one fixed instruction of ours after its site. All three
+ * are refused outside the pathology table, and an {@code ALWAYS} record also where its condition guards more than cells.
  */
 final class StrictInstrumenter {
     static final String MARKER = "data-forge-strict";
@@ -49,6 +50,10 @@ final class StrictInstrumenter {
     /** The adequacy of a specimen, as {@code epikriis.xsl} 9.0 selects it. */
     private static final String ADEQUATE = "ext:specimen/ext:subjectOf1/ext:specimenObservationEvent"
             + "[ext:code/@code='SPECVALUE']/ext:value[starts-with(@codeSystem, '1.3.6.1.4.1.28284.6.2.1.271.')]";
+
+    private static final String PATHOLOGY = "PatoloogiaUuringud";
+    private static final java.util.Set<String> CHOOSES =
+            java.util.Set.of("if", "choose", "when", "otherwise", "for-each");
 
     private StrictInstrumenter() {}
 
@@ -78,10 +83,13 @@ final class StrictInstrumenter {
             if (site == null || !record.tag().equals(site.getLocalName())) {
                 throw new IllegalStateException("catalogue record " + record.id() + " names no such site");
             }
+            if (record.action().addsToThePage() && !inPathology(site))
+                throw new IllegalStateException("catalogue record " + record.id() + " is not in the pathology table");
             String value = "{$" + NONCE_PARAM + "}:" + record.id();
             if (record.action() == StrictCatalogue.Action.ALWAYS) {
                 if (!XSL.equals(site.getNamespaceURI())
-                        || !VERSION.matcher(site.getAttribute("test")).matches()) {
+                        || !VERSION.matcher(site.getAttribute("test")).matches()
+                        || !writesOnlyCells(site)) {
                     throw new IllegalStateException("catalogue record " + record.id() + " names another condition");
                 }
                 site.setAttribute("test", "true()");
@@ -115,6 +123,28 @@ final class StrictInstrumenter {
         named.forEach((record, site) -> addName(site, record));
         if (entryModule) declareNonce(doc, root);
         return doc;
+    }
+
+    /** Whether the site stands in the template that draws the pathology table. */
+    private static boolean inPathology(Element site) {
+        Node n = site;
+        while (n instanceof Element e && !(XSL.equals(e.getNamespaceURI()) && "template".equals(e.getLocalName())))
+            n = n.getParentNode();
+        return n instanceof Element template && PATHOLOGY.equals(template.getAttribute("name"));
+    }
+
+    /** Whether all that this instruction can write is headings and cells: no other element and no text beside them. */
+    private static boolean writesOnlyCells(Element instruction) {
+        for (Node n = instruction.getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (n instanceof org.w3c.dom.Text text && !text.getData().isBlank()) return false;
+            if (!(n instanceof Element e)) continue;
+            boolean fits = XSL.equals(e.getNamespaceURI())
+                    // A variable writes nothing.
+                    ? "variable".equals(e.getLocalName()) || CHOOSES.contains(e.getLocalName()) && writesOnlyCells(e)
+                    : "th".equals(e.getLocalName()) || "td".equals(e.getLocalName());
+            if (!fits) return false;
+        }
+        return true;
     }
 
     /**

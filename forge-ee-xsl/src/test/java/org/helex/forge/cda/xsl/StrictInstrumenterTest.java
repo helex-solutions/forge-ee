@@ -87,14 +87,58 @@ class StrictInstrumenterTest {
         assertFalse(out.contains("name=\"forge-strict-nonce\""));
     }
 
+    /** The module with its template named as the one that draws the pathology table, and this in it. */
+    private static byte[] pathology(String inserted) {
+        return new String(MODULE, StandardCharsets.UTF_8)
+                .replace("match=\"/\"", "name=\"PatoloogiaUuringud\"")
+                .replace("<xsl:value-of", inserted + "<xsl:value-of")
+                .getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The conditions of these records stand elsewhere too, where making them hold would show what the page leaves out. */
+    @Test
+    void nothingIsAddedOutsideThePathologyTableOrBesideItsCells() throws Exception {
+        String older = "<xsl:if test=\"number($documentVersion) &lt; 6\">";
+        String site = TEMPLATE + "/" + X + "if[1]";
+        for (var action : List.of(StrictCatalogue.Action.ALWAYS, StrictCatalogue.Action.NAME)) {
+            var record = record("R000000000001", site, "if", action);
+            byte[] inside = pathology(older + "<td>x</td></xsl:if>");
+            StrictInstrumenter.instrument(inside, List.of(record), false, true);
+            byte[] outside = new String(inside, StandardCharsets.UTF_8)
+                    .replace("PatoloogiaUuringud", "Suunaja")
+                    .getBytes(StandardCharsets.UTF_8);
+            assertThrows(
+                    IllegalStateException.class,
+                    () -> StrictInstrumenter.instrument(outside, List.of(record), false, true));
+        }
+        var always = record("R000000000001", site, "if", StrictCatalogue.Action.ALWAYS);
+        for (String more :
+                new String[] {"<p>x</p>", "x", "<xsl:value-of select=\"x\"/>", "<xsl:if test=\"x\"><tr/></xsl:if>"})
+            assertThrows(
+                    IllegalStateException.class,
+                    () -> StrictInstrumenter.instrument(
+                            pathology(older + "<td>x</td>" + more + "</xsl:if>"), List.of(always), false, true),
+                    more);
+        var adequacy = record("R000000000001", TEMPLATE + "/td[1]", "td", StrictCatalogue.Action.ADEQUACY);
+        StrictInstrumenter.instrument(pathology("<td>x</td>"), List.of(adequacy), false, true);
+        assertThrows(
+                IllegalStateException.class,
+                () -> StrictInstrumenter.instrument(
+                        new String(MODULE, StandardCharsets.UTF_8)
+                                .replace("<xsl:value-of", "<td>x</td><xsl:value-of")
+                                .getBytes(StandardCharsets.UTF_8),
+                        List.of(adequacy),
+                        false,
+                        true));
+    }
+
     /** An ALWAYS record makes a condition on the document's version hold, writes no marker, and names nothing else. */
     @Test
     void onlyAConditionOnTheVersionAlwaysHolds() throws Exception {
         String path = TEMPLATE + "/" + X + "if[1]";
         var record = record("R000000000001", path, "if", StrictCatalogue.Action.ALWAYS);
-        java.util.function.Function<String, byte[]> module = test -> new String(MODULE, StandardCharsets.UTF_8)
-                .replace("<xsl:value-of", "<xsl:if test=\"" + test + "\"><td>x</td></xsl:if><xsl:value-of")
-                .getBytes(StandardCharsets.UTF_8);
+        java.util.function.Function<String, byte[]> module =
+                test -> pathology("<xsl:if test=\"" + test + "\"><td>x</td></xsl:if>");
         String out = text(StrictInstrumenter.instrument(
                 module.apply("number($documentVersion) &lt; 6"), List.of(record), false, true));
         assertTrue(out.contains("<xsl:if test=\"true()\"><td>x</td></xsl:if>"), out);
@@ -116,9 +160,7 @@ class StrictInstrumenterTest {
     @Test
     void aPathologyColumnIsAddedOnlyAfterItsHeadingOrCell() throws Exception {
         String site = TEMPLATE + "/" + X + "if[1]";
-        java.util.function.Function<String, byte[]> module = inserted -> new String(MODULE, StandardCharsets.UTF_8)
-                .replace("<xsl:value-of", inserted + "<xsl:value-of")
-                .getBytes(StandardCharsets.UTF_8);
+        java.util.function.Function<String, byte[]> module = StrictInstrumenterTest::pathology;
         String older = "<xsl:if test=\"number($documentVersion) &lt; 6\">";
         var name = record("R000000000001", site, "if", StrictCatalogue.Action.NAME);
         String out = text(StrictInstrumenter.instrument(
@@ -138,7 +180,7 @@ class StrictInstrumenterTest {
         var adequacy = record("R000000000001", TEMPLATE + "/div[1]", "div", StrictCatalogue.Action.ADEQUACY);
         assertThrows(
                 IllegalStateException.class,
-                () -> StrictInstrumenter.instrument(MODULE, List.of(adequacy), true, true));
+                () -> StrictInstrumenter.instrument(pathology(""), List.of(adequacy), true, true));
     }
 
     @Test

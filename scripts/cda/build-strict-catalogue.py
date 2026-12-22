@@ -348,6 +348,20 @@ def selected_ids(files):
     return exact, prefixes
 
 
+def in_pathology(element):
+    """Whether the element stands in the template that draws the pathology table (StrictInstrumenter.inPathology)."""
+    while element is not None and not (element.is_xsl and element.local == 'template'):
+        element = element.parent
+    return element is not None and element.attrs.get('name') == 'PatoloogiaUuringud'
+
+
+def writes_only_cells(instruction):
+    """Whether all it can write is headings and cells (StrictInstrumenter.writesOnlyCells)."""
+    return not instruction.text.strip() and all(
+        (e.local == 'variable' or e.local in ('if', 'choose', 'when', 'otherwise', 'for-each') and writes_only_cells(e))
+        if e.is_xsl else e.local in ('th', 'td') for e in instruction.children)
+
+
 class Element:
     def __init__(self, clark, attrs, line, parent):
         self.clark, self.attrs, self.line, self.parent = clark, attrs, line, parent
@@ -581,6 +595,12 @@ def build():
             if (action in ON_A_CONDITION) != (element.is_xsl and element.local == 'if') or action in ON_A_CONDITION and (
                     len(reason) > 1 or not VERSION.fullmatch(element.attrs.get('test', ''))):
                 errors.append(f'{where}: ALWAYS and NAME are for an xsl:if on the version of the document alone (rules 17 and 18)')
+                continue
+            if action in ON_A_CONDITION | {'ADEQUACY'} and not in_pathology(element):
+                errors.append(f'{where}: {action} is for the pathology table alone (rules 17 to 19)')
+                continue
+            if action == 'ALWAYS' and not writes_only_cells(element):
+                errors.append(f'{where}: ALWAYS is for a condition round headings and cells alone (rule 17)')
                 continue
             if element.is_xsl and element.local not in ('element', 'if'):
                 errors.append(f'{where}: an xsl:{element.local} cannot be marked; classify its element')
