@@ -154,6 +154,6 @@ site	6.0/saatekiri.xsl	4537	if	NAME	pathology: the name of the examination, whic
 site	6.0/saatekiri.xsl	4587	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 site	6.0/saatekiri.xsl	4592	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 site	6.0/saatekiri.xsl	4599	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
-site	6.0/saatekiri.xsl	4506	th	ADEQUACY	pathology: after it the adequacy of the specimen, a column TEHIK has switched off in the referrals; shown when a specimen has it (HTML policy rule 19)
-site	6.0/saatekiri.xsl	4571	td	ADEQUACY	pathology: after it the adequacy of the specimen, a column TEHIK has switched off in the referrals; shown when a specimen has it (HTML policy rule 19)
+site	6.0/saatekiri.xsl	4506	th	ADEQUACY	pathology: after it the adequacy of the specimen, a column the published referrals have switched off; shown when a specimen has it (HTML policy rule 19)
+site	6.0/saatekiri.xsl	4571	td	ADEQUACY	pathology: after it the adequacy of the specimen, a column the published referrals have switched off; shown when a specimen has it (HTML policy rule 19)
 follows	6.0/saatekiri.xsl	4599	4587	4592
