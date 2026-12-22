@@ -33,7 +33,8 @@
     result type is read by namespace (no table, or a lost reference, on the page);
   - a result in another unit than its reference is not compared with it, and says so (compared by its bare number on
     the page); the unit of the reference stands beside it;
-  - a result written as text is compared when it is a plain number (never on the page);
+  - a result written as text is compared when it is a number (never on the page), and says that it is not compared when
+    it is another text with a digit in it, such as "<5", beside a reference in numbers;
   - each analysis stands under its own date (under that of the first one of its group on the page);
   - a plain ratio result at an inclusive reference ratio bound compares its denominator as a number (as text on the
     page).
@@ -62,12 +63,16 @@
   <xsl:variable name="fl:abnormal-marker" as="xs:string" select="' (!)'"/>
   <!--
     What stands after a result that is not compared with its reference, because their units differ (decided by the
-    owner, 2026-12-22; the wording is proposed): without it, a result without a mark reads as normal. Estonian, unless
-    the document is Russian or English.
+    owner, 2026-12-22): without it, a result without a mark reads as normal. Estonian, unless the document is Russian or
+    English.
   -->
+  <xsl:variable name="fl:language" as="xs:string" select="upper-case(normalize-space((/*/urn:languageCode/@code)[1]))"/>
   <xsl:variable name="fl:other-unit" as="xs:string"
-      select="(map{'RUS': '[не сравнивалось: другая единица]', 'ENG': '[not compared: different unit]'}
-               (upper-case(normalize-space((/*/urn:languageCode/@code)[1]))), '[võrdlemata: erinev ühik]')[1]"/>
+      select="(map{'RUS': '[не сравнивалось: другая единица]', 'ENG': '[not compared: different unit]'}($fl:language),
+               '[võrdlemata: erinev ühik]')[1]"/>
+  <!-- The same after a text such as "<5", which is no number; these words are proposed. -->
+  <xsl:variable name="fl:uncompared" as="xs:string"
+      select="(map{'RUS': '[не сравнивалось]', 'ENG': '[not compared]'}($fl:language), '[võrdlemata]')[1]"/>
   <!-- The indentation of one level below the first. -->
   <xsl:variable name="fl:indent" as="xs:string" select="'&#xA0;&#xA0;&#xA0;&#xA0;'"/>
 
@@ -491,14 +496,14 @@
       <xsl:otherwise>
         <!-- Correction row 17: a plain number written as text is compared like any other result. -->
         <xsl:variable name="plain" select="fl:plain($v) and fl:measured($ref)"/>
-        <xsl:variable name="value" select="if ($plain) then fl:trim(fl:text($v)) else fl:result-value($v)"/>
+        <xsl:variable name="value" select="if ($plain) then translate(fl:trim(fl:text($v)), ',', '.') else fl:result-value($v)"/>
         <xsl:variable name="candidates" select="if ($plain) then $value else (if (fl:first-has($v, 'value')) then fl:first-attr($v, 'value') else (),
             if (fl:first-has(fl:kids($v, 'low'), 'value')) then fl:first-attr(fl:kids($v, 'low'), 'value') else (),
             if (fl:first-has(fl:kids($v, 'high'), 'value')) then fl:first-attr(fl:kids($v, 'high'), 'value') else ())"/>
         <xsl:choose>
           <xsl:when test="fl:type-is($v, 'ED') and not($plain)"><xsl:sequence select="true()"/></xsl:when>
           <!-- Correction row 15: the page compares the bare numbers of two units. -->
-          <xsl:when test="fl:other-units($ref, $v)"><xsl:sequence select="true()"/></xsl:when>
+          <xsl:when test="fl:beside($ref, $v) != ''"><xsl:sequence select="true()"/></xsl:when>
           <xsl:when test="exists($low) and exists($high)">
             <xsl:variable name="lo" select="(fl:first-attr($low, 'value'), '')[1]"/>
             <xsl:variable name="hi" select="(fl:first-attr($high, 'value'), '')[1]"/>
@@ -666,10 +671,29 @@
         or descendant-or-self::*/(@value, @code, @displayName) ! normalize-space(.) != '']"/>
   </xsl:function>
 
-  <!-- Whether a result is a number written as text. A comma, or a sign such as "<", makes it none (still open). -->
+  <!--
+    Whether a result is a number written as text. A comma is read as a point, but not in "1,234", which can mean a
+    thousand: three digits after it, and before it anything but 0.
+  -->
   <xsl:function name="fl:plain" as="xs:boolean">
     <xsl:param name="v" as="element()?"/>
-    <xsl:sequence select="fl:written($v) and matches(fl:trim(fl:text($v)), '^[+\-]?[0-9]+(\.[0-9]+)?$')"/>
+    <xsl:variable name="text" select="if (fl:written($v)) then fl:trim(fl:text($v)) else ''"/>
+    <xsl:sequence select="matches($text, '^[+\-]?[0-9]+([.,][0-9]+)?$')
+        and not(matches($text, ',[0-9]{3}$') and not(matches($text, '^[+\-]?0,')))"/>
+  </xsl:function>
+
+  <!-- Whether it is another text with a digit in it, such as "<5" or "1 000", which cannot be compared with a number. -->
+  <xsl:function name="fl:inexact" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="fl:written($v) and matches(fl:text($v), '[0-9]') and not(fl:plain($v))"/>
+  </xsl:function>
+
+  <!-- What stands after a result that is not compared with this reference, or '' for one that is. -->
+  <xsl:function name="fl:beside" as="xs:string">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="if (fl:other-units($ref, $v)) then $fl:other-unit
+        else if (fl:inexact($v) and exists($ref) and fl:measured($ref)) then $fl:uncompared else ''"/>
   </xsl:function>
 
   <!-- Whether a result is given as text. -->
@@ -797,7 +821,7 @@
     <xsl:variable name="parts" select="function($e as element()) as element()* {
         if (fl:ratio($e)) then (fl:kids($e, 'numerator')[1], fl:kids($e, 'denominator')[1]) else $e}"/>
     <xsl:choose>
-      <xsl:when test="empty($ref) or empty($v) or not(fl:measured($ref)) or not(fl:measured($v) or fl:plain($v))">
+      <xsl:when test="empty($ref) or empty($v) or not(fl:measured($ref)) or not(fl:measured($v) or fl:plain($v) or fl:inexact($v))">
         <xsl:sequence select="false()"/>
       </xsl:when>
       <xsl:when test="some $part in ($parts($ref), $parts($v)) satisfies count(distinct-values(fl:ends($part) ! fl:spelled(.))) gt 1">
@@ -1122,7 +1146,7 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:for-each select="if (empty($part) and exists($values)) then fl:single($results, 'lab results') else $results">
-              <fl:result value="{fl:result-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="false" other-unit="{fl:other-units($refs, .)}"/>
+              <fl:result value="{fl:result-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="false" beside="{fl:beside($refs, .)}"/>
             </xsl:for-each>
           </xsl:otherwise>
         </xsl:choose>
@@ -1221,7 +1245,7 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:for-each select="$results">
-              <fl:result value="{fl:result-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="{fl:bold(.)}" other-unit="{fl:other-units($refs, .)}"/>
+              <fl:result value="{fl:result-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="{fl:bold(.)}" beside="{fl:beside($refs, .)}"/>
             </xsl:for-each>
           </xsl:otherwise>
         </xsl:choose>
@@ -1322,7 +1346,7 @@
             <!-- Without a result there is none to compare. The page flags the empty cell beside a reference; nobody sees it. -->
             <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:result-value($v)}"
                 normal="{$status != 'nullified' and (if (empty($v) and not(map:contains($fl:STATUS, $status))) then empty($refs) else fl:normal($refs, $v))}" bold="false"
-                other-unit="{not(map:contains($fl:STATUS, $status)) and fl:other-units($refs, $v)}"/>
+                beside="{if (map:contains($fl:STATUS, $status)) then '' else fl:beside($refs, $v)}"/>
           </xsl:otherwise>
         </xsl:choose>
         <xsl:catch errors="forge:UNSAFE_FIDELITY"><fl:result unshown="true"/></xsl:catch>
@@ -1490,7 +1514,7 @@
       <xsl:when test="@bold = 'true'"><b><xsl:value-of select="$value"/></b></xsl:when>
       <xsl:otherwise><xsl:value-of select="$value"/></xsl:otherwise>
     </xsl:choose>
-    <xsl:if test="@other-unit = 'true'"><xsl:value-of select="' ' || $fl:other-unit"/></xsl:if>
+    <xsl:if test="@beside != ''"><xsl:value-of select="' ' || @beside"/></xsl:if>
   </xsl:template>
 
   <xsl:template name="fl:remark">

@@ -186,6 +186,11 @@ def uncompared(v, unit, reference):
     return ana(text(v + ' [võrdlemata: erinev ühik]', unit), rng(text=reference))
 
 
+def unread(v, unit=''):
+    """Drawn with the words for a text that cannot be compared with its reference, 3.5 - 7.5."""
+    return ana(text(v + ' [võrdlemata]', unit), rng(text='3.5 - 7.5'))
+
+
 def bounds(low, high):
     """A reference from 136 to 145 with a unit on each bound."""
     return (f'<value xsi:type="IVL_PQ"><low value="136" unit="{low}"/><high value="145" unit="{high}"/></value>'
@@ -252,9 +257,19 @@ TEXTS = [
     ('ST', ana(text('5').replace('ED', 'ST'), rng(ivl(high='10'))), unmarked('5', '', '&lt;10')),
     ('ülemine piir', ana(text('12'), rng(ivl(high='10'))), marked('12', '', '&lt;10')),
     ('piiril', ana(text('7.50'), rng(ivl('3.5', '7.5', hi='true'))), unmarked('7.50', '', '3.5 - 7.5')),
-    # Open: a comma or a sign. As on the page, without a mark.
-    ('koma', ana(text('21,0'), FIO2), ana(text('21,0'), rng(text='3.5 - 7.5'))),
-    ('märk', ana(text('&gt;100'), FIO2), ana(text('&gt;100'), rng(text='3.5 - 7.5'))),
+    # A comma is a decimal sign, but not where it can mean a thousand.
+    ('koma', ana(text('9,5'), FIO2), marked('9,5', '', '3.5 - 7.5')),
+    ('koma normis', ana(apart('3,6', '%').replace('ED', 'ST'), FIO2), unmarked('3,6', '%', '3.5 - 7.5')),
+    ('koma nullist', ana(text('0,125'), FIO2), marked('0,125', '', '3.5 - 7.5')),
+    ('koma ja miinus', ana(text('-0,125'), FIO2), marked('-0,125', '', '3.5 - 7.5')),
+    ('tuhat', ana(text('1,234'), FIO2), unread('1,234')),
+    ('tuhat plussiga', ana(text('+1,234').replace('ED', 'ST'), FIO2), unread('+1,234')),
+    # Another text with a digit is not compared, and says so; two units come first.
+    ('alla', ana(apart('&lt;5', '%'), FIO2), unread('&lt;5', '%')),
+    ('üle piiri', ana(text('&gt;100').replace('ED', 'ST'), FIO2), unread('&gt;100')),
+    ('tühik', ana(text('1 000'), FIO2), unread('1 000')),
+    ('alla teises ühikus', ana(apart('&lt;5', 'g/L'), FIO2), uncompared('&lt;5', 'g/L', '3.5 - 7.5 %')),
+    ('alla tekstiga', ana(text('&lt;5'), rng(text='vt markust')), ana(text('&lt;5'), rng(text='vt markust'))),
     ('tekst viitena', ana(text('21.0'), rng(text='vt markust')), ana(text('21.0'), rng(text='vt markust'))),
 ]
 def own_alone(own):

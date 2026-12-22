@@ -420,6 +420,12 @@ class LabViewEquivalenceTest {
             assertTrue(html.contains("4.0 " + language.getValue()), language.getKey());
             for (String other : List.of("[võrdlemata", "[не сравнивалось", "[not compared"))
                 assertEquals(language.getValue().startsWith(other), html.contains(other), language + " " + other);
+            String less = Files.readString(documents().get("case__defect-text-results"));
+            int from = less.indexOf(code) + code.length();
+            html = run((less.substring(0, from) + language.getKey() + less.substring(less.indexOf('"', from)))
+                            .getBytes(StandardCharsets.UTF_8))
+                    .html();
+            assertTrue(html.contains("1 000 " + language.getValue().replaceFirst(":[^]]*", "")), language.getKey());
         }
     }
 
