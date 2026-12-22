@@ -1,0 +1,447 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014",
+      "raw": "16.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühikud",
+        "raw": "ühikud"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühikud",
+        "raw": "ühikud"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "90",
+          "raw": "90"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/dL",
+        "raw": "mg/dL"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "ühikud",
+        "raw": "ühikud"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "7",
+          "raw": "7"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühes",
+        "raw": "ühes"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühes",
+        "raw": "ühes"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "90",
+          "raw": "90"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/dL",
+        "raw": "mg/dL"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühikuta",
+        "raw": "ühikuta"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: hiljem",
+        "raw": "Tulemuse märkus: hiljem"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühikuta",
+        "raw": "ühikuta"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "90",
+          "raw": "90"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/dL",
+        "raw": "mg/dL"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: hiljem",
+        "raw": "Tulemuse märkus: hiljem"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "kaks",
+        "raw": "kaks"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3",
+          "raw": "3"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "g/L",
+        "raw": "g/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse tõlgendus: oma tõlgendus",
+        "raw": "Tulemuse tõlgendus: oma tõlgendus"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "kaks",
+        "raw": "kaks"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "kaks",
+        "raw": "kaks"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "90",
+          "raw": "90"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/dL",
+        "raw": "mg/dL"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "kolm",
+        "raw": "kolm"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "kolm",
+        "raw": "kolm"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "90",
+          "raw": "90"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/dL",
+        "raw": "mg/dL"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

@@ -138,6 +138,10 @@ NA, K = rng(ivl('136', '145')), rng(ivl('3.5', '5.1'))
 # References with nothing to compare a result with, and what is shown when that of the analysis is NA.
 NO_REFERENCE = [('tühi', rng()), ('väärtuseta', rng('<value xsi:type="IVL_PQ"/>')),
                 ('muu', rng('<value xsi:type="CD" nullFlavor="OTH" displayName="muu"/>')), ('teadmata', rng('<value xsi:type="IVL_PQ" nullFlavor="UNK"/>')), ('tekst', rng(text='vt markust'))]
+# A text or a name as the value of a reference, and what is shown when that of the analysis is NA.
+TEXT_REFERENCE = [('ED', rng('<value xsi:type="ED">vt markust</value>'), rng(ivl('136', '145'), 'vt markust')),
+                  ('ST', rng('<value xsi:type="ST">vt markust</value>'), rng(ivl('136', '145'), 'vt markust')),
+                  ('CD', rng('<value xsi:type="CD" code="N" displayName="norm"/>'), rng(ivl('136', '145'), 'norm'))]
 SAID = [('tühi', NA), ('väärtuseta', NA), ('muu', rng(ivl('136', '145'), 'muu')), ('teadmata', NA), ('tekst', rng(ivl('136', '145'), 'vt markust'))]
 
 VALUES = [
@@ -463,10 +467,53 @@ DEFECTS = {
         [proc(name, ana(pq('147'), ref)) for name, ref in SAID]
         + [proc('paneel', ''.join(param(name, ana(pq('147'), ref)) for name, ref in SAID))]
         + [culture(*(antibiotic(name, ana(pq('147'), ref)) for name, ref in SAID))]),
-    # The analysis has a result of its own, which the page shows: nothing of the other result stands beside it.
+    # A number is compared with a number: a text or a name written as the value of a reference is none.
+    'defect-nested-text-reference': (
+        [proc(f'{name} {v}', ana(ref=NA, inner=deeper(pq(v), ref))) for name, ref, _ in TEXT_REFERENCE for v in ('140', '147')]
+        + [proc('paneel', ''.join(param(f'{name} {v}', ana(pq(v), ref) + NA) for name, ref, _ in TEXT_REFERENCE for v in ('140', '147')))]
+        + [culture(*(antibiotic(f'{name} {v}', ana(pq(v), ref) + NA) for name, ref, _ in TEXT_REFERENCE for v in ('140', '147')))]
+        + [proc('kood', ana(ref=NA, inner=deeper('<value xsi:type="CD" code="NEG" displayName="neg"/>',
+                                                 rng('<value xsi:type="CD" code="NEG" displayName="neg"/>'))))],
+        [proc(f'{name} {v}', ana(pq(v), ref)) for name, _, ref in TEXT_REFERENCE for v in ('140', '147')]
+        + [proc('paneel', ''.join(param(f'{name} {v}', ana(pq(v), ref)) for name, _, ref in TEXT_REFERENCE for v in ('140', '147')))]
+        + [culture(*(antibiotic(f'{name} {v}', ana(pq(v), ref)) for name, _, ref in TEXT_REFERENCE for v in ('140', '147')))]
+        + [proc('kood', ana('<value xsi:type="CD" code="NEG" displayName="neg"/>',
+                            rng('<value xsi:type="CD" code="NEG" displayName="neg"/>')))]),
+    # The analysis has a result of its own, the only one the page shows: the others follow it, a row each.
     'defect-nested-own-result': (
-        [proc('oma', ana('<value xsi:type="INT" value="147"/>', inner=deeper(pq('4.0'), K, 'teise märkus')))],
-        [proc('oma', ana('<value xsi:type="INT" value="147"/>'))]),
+        [proc('oma', ana('<value xsi:type="INT" value="147"/>', inner=named('Kaalium', deeper(pq('6.0'), K, 'teise märkus').replace(
+                  '<referenceRange', '<interpretationCode><originalText>teise tõlgendus</originalText></interpretationCode><referenceRange', 1))
+                  + deeper(pq('4.0'), K)) + param('all', ana(pq('3')))),
+         proc('sama', ana(pq('140'), NA, 'oma märkus', inner=deeper(pq('149')) + deeper(pq('4.0', 'g/L')))),
+         proc('teadmata', ana('<value xsi:type="PQ" nullFlavor="NI"/>', NA, 'ühine', inner=deeper(pq('148'))))],
+        [proc('oma', ana('<value xsi:type="INT" value="147"/>')),
+         proc('oma: Kaalium', ana(pq('6.0'), K, 'teise märkus', 'teise tõlgendus')),
+         proc('oma', ana(pq('4.0'), K) + param('all', ana(pq('3')))),
+         proc('sama', ana(pq('140'), NA, 'oma märkus')), proc('sama', ana(pq('149'), NA)), proc('sama', ana(pq('4.0', 'g/L'))),
+         proc('teadmata', ana(pq('148'), NA, 'ühine'))]),
+    # Results in different units, or in none: a row each. In one unit they share a row, as published.
+    'defect-nested-units': (
+        [proc('ühikud', ana(inner=deeper(pq('5')) + deeper(pq('90', 'mg/dL')) + deeper('<value xsi:type="INT" value="7"/>'))),
+         proc('ühes', ana(inner=deeper(pq('5') + pq('6') + pq('90', 'mg/dL')))),
+         proc('ühikuta', ana(inner=deeper(pq('5')) + deeper('<value xsi:type="PQ" nullFlavor="NI"/>', text='hiljem') + deeper(pq('90', 'mg/dL')))),
+         proc('paneel', param('kaks', ana(pq('5')) + ana(pq('90', 'mg/dL')) + pq('3', 'g/L') + '<interpretationCode><originalText>oma tõlgendus</originalText></interpretationCode>')),
+         culture(antibiotic('kolm', ana(pq('5')) + ana(pq('90', 'mg/dL'))))],
+        [proc('ühikud', ana(pq('5'))), proc('ühikud', ana(pq('90', 'mg/dL'))), proc('ühikud', ana('<value xsi:type="INT" value="7"/>')),
+         proc('ühes', ana(inner=deeper(pq('5')) + deeper(pq('6')))), proc('ühes', ana(pq('90', 'mg/dL'))),
+         proc('ühikuta', ana(pq('5'), text='hiljem')), proc('ühikuta', ana(pq('90', 'mg/dL'), text='hiljem')),
+         proc('paneel', param('kaks', ana(pq('3', 'g/L'), interp='oma tõlgendus')) + param('kaks', ana(pq('5'))) + param('kaks', ana(pq('90', 'mg/dL')))),
+         culture(antibiotic('kolm', ana(pq('5'))), antibiotic('kolm', ana(pq('90', 'mg/dL'))))]),
+    # More than one of several results has a remark: a row each. One on the whole analysis stands in every row.
+    'defect-nested-remarks': (
+        [proc('märkused', ana(text='kõigi kohta', inner=deeper(pq('5'), text='esimese') + deeper(pq('6'), text='teise') + deeper(pq('7')))),
+         proc('üks tulemus', ana(inner=deeper(pq('5'), text='tulemuse') + deeper('<value xsi:type="PQ" nullFlavor="NI"/>', text='hiljem'))),
+         proc('paneel', param('kaks', ana(pq('5'), text='esimese') + ana(pq('6'), interp='teise'))),
+         culture(antibiotic('kolm', ana(pq('5'), text='esimese') + ana(pq('6'), text='teise')))],
+        [proc('märkused', ana(pq('5'), text='kõigi kohta\nesimese')), proc('märkused', ana(pq('6'), text='kõigi kohta\nteise')),
+         proc('märkused', ana(pq('7'), text='kõigi kohta')),
+         proc('üks tulemus', ana(text='tulemuse', inner=deeper(pq('5')) + deeper('<value xsi:type="PQ" nullFlavor="NI"/>'))),
+         proc('paneel', param('kaks', ana(pq('5'), text='esimese')) + param('kaks', ana(pq('6'), interp='teise'))),
+         culture(antibiotic('kolm', ana(pq('5'), text='esimese')), antibiotic('kolm', ana(pq('6'), text='teise')))]),
     # Level 3 is compared with the reference of the procedure: that one is shown, not none or another.
     'defect-nested-level3-reference': (
         [culture(antibiotic('ülal', ana(pq('9')) + rng(ivl(high='8'))),
@@ -490,18 +537,23 @@ DEFECTS = {
         [proc('kõrge', ana(ref=K, inner=deeper(pq('147'), NA)), status='active'),
          proc('normis', ana(ref=K, inner=deeper(pq('140'), NA)), status='active')],
         [proc('kõrge', ana(pq('147'), NA)), proc('normis', ana(pq('140'), NA))]),
-    # A result one level deeper still: the page loses it without a sign.
-    'defect-nested-too-deep': (
-        [proc('üks', ana(inner=deeper(ref=deeper(pq('147'), NA)))),
-         proc('paneel', param('kaks', ana(inner=deeper(pq('147'), NA)))),
-         culture(antibiotic('kolm', ana(inner=deeper(pq('147'), NA))))],
-        [proc('üks', ana(pq('147'), NA)), proc('paneel', param('kaks', ana(pq('147'), NA))),
-         culture(antibiotic('kolm', ana(pq('147'), NA)))]),
+    # A result deeper still, one step and two: the page loses it without a sign. A document for each level.
+    'defect-nested-too-deep': ([proc('üks', ana(inner=deeper(ref=deeper(pq('147'), NA))))], [proc('üks', ana(pq('147'), NA))]),
+    'defect-nested-too-deep-2': ([proc('paneel', param('kaks', ana(inner=deeper(pq('147'), NA))))],
+                                 [proc('paneel', param('kaks', ana(pq('147'), NA)))]),
+    'defect-nested-too-deep-3': ([culture(antibiotic('kolm', ana(inner=deeper(pq('147'), NA))))],
+                                 [culture(antibiotic('kolm', ana(pq('147'), NA)))]),
+    'defect-nested-two-steps': ([proc('üks', ana(inner=deeper(ref=deeper(ref=deeper(pq('147'), NA)))))],
+                                [proc('üks', ana(pq('147'), NA))]),
+    # A null value there is no result: nothing is lost.
+    'defect-nested-deep-null': (
+        [proc('üks', ana(inner=deeper(pq('147'), NA + deeper('<value xsi:type="PQ" nullFlavor="NI"/>'))))],
+        [proc('üks', ana(pq('147'), NA))]),
     'defect-nested-level2': ([proc('paneel', param('kaks', ana(pq('147'), NA) + ana(pq('4.0'), K))
                                    + param('oma', ana(pq('6.2'), K) + pq('7'))
                                    + param('üks', ana(pq('5.9'), K)) + param('omad', ana(ref=NA) + pq('4.2') + K))],
                              [proc('paneel', param('kaks', ana(pq('147'), NA)) + param('kaks', ana(pq('4.0'), K))
-                                   + param('oma', ana(pq('6.2'), K)) + param('oma', pq('7'))
+                                   + param('oma', pq('7')) + param('oma', ana(pq('6.2'), K))
                                    + param('üks', ana(pq('5.9'), K)) + param('omad', pq('4.2') + K))]),
     'defect-nested-level3': ([culture(antibiotic('kaks', ana(pq('1', 'mg/L'), rng(ivl(low='2')))
                                                  + ana(pq('3', 'mg/L'), rng(ivl(low='2')))),

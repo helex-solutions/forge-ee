@@ -95,10 +95,10 @@
        "results": [
         {
          "value": {
-          "text": "6.2",
-          "raw": "6.2"
+          "text": "7",
+          "raw": "7"
          },
-         "abnormal": true,
+         "abnormal": false,
          "bold": false
         }
        ],
@@ -107,8 +107,8 @@
         "raw": "mmol/L"
        },
        "reference": {
-        "text": "3.5 - 5.1",
-        "raw": "3.5 - 5.1\n"
+        "text": "",
+        "raw": ""
        },
        "time": {
         "text": "",
@@ -125,10 +125,10 @@
        "results": [
         {
          "value": {
-          "text": "7",
-          "raw": "7"
+          "text": "6.2",
+          "raw": "6.2"
          },
-         "abnormal": false,
+         "abnormal": true,
          "bold": false
         }
        ],
@@ -137,8 +137,8 @@
         "raw": "mmol/L"
        },
        "reference": {
-        "text": "",
-        "raw": ""
+        "text": "3.5 - 5.1",
+        "raw": "3.5 - 5.1\n"
        },
        "time": {
         "text": "",

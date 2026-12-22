@@ -97,4 +97,11 @@ case__defect-nested-named	correct	base: case__twin-nested-named
 case__defect-nested-once	correct	base: case__twin-nested-once
 case__defect-nested-status	correct	base: case__twin-nested-status; result: 147 => tellitud; result: 140 => tellitud
 case__defect-nested-too-deep	refuse	a result deeper than the script reads
+case__defect-nested-too-deep-2	refuse	a result deeper than the script reads
+case__defect-nested-too-deep-3	refuse	a result deeper than the script reads
+case__defect-nested-two-steps	refuse	a result deeper than the script reads
+case__defect-nested-deep-null	correct	base: case__twin-nested-deep-null
+case__defect-nested-text-reference	correct	base: case__twin-nested-text-reference
+case__defect-nested-units	correct	base: case__twin-nested-units
+case__defect-nested-remarks	correct	base: case__twin-nested-remarks
 case__defect-8.0-nested	correct	flag: 147 => abnormal
