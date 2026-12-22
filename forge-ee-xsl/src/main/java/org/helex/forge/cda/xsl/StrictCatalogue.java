@@ -60,7 +60,12 @@ final class StrictCatalogue {
         /** A stylesheet image: kept only as a validated PNG/JPEG data URI. */
         IMAGE,
         /** A section the published view fills with JavaScript: the whole document is unsupported. */
-        UNSUPPORTED
+        UNSUPPORTED,
+        /**
+         * Not an element of the page but an {@code xsl:if} on the document's version ({@link StrictInstrumenter#VERSION}):
+         * what the stylesheet draws in it for older documents is drawn for every document (HTML policy rule 17).
+         */
+        ALWAYS
     }
 
     /**
@@ -315,6 +320,7 @@ final class StrictCatalogue {
                     } catch (IllegalArgumentException ex) {
                         throw new IllegalStateException("strict catalogue line " + lineNo + " is malformed");
                     }
+                    require((action == Action.ALWAYS) == "if".equals(f[5]), lineNo);
                     String style = f.length > 8 ? f[8] : null;
                     require(
                             style == null

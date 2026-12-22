@@ -1,6 +1,6 @@
 # 6.0/ambulatoorne.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	6.0/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0
+entry	6.0/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 8 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): TEHIK's sample says that it repeats the pathology diagnosis, which TEHIK is asked to confirm
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -150,3 +150,11 @@ note	6.0/ambulatoorne.xsl	4538	Selles dokumendi versioonis ei ole normist kõrva
 note	6.0/ambulatoorne.xsl	4694	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 follows	6.0/ambulatoorne.xsl	4351	4336	4343
 own-row	6.0/ambulatoorne.xsl	4314
+site	6.0/ambulatoorne.xsl	4293	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	6.0/ambulatoorne.xsl	4366	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	6.0/ambulatoorne.xsl	4414	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	6.0/ambulatoorne.xsl	4433	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	6.0/ambulatoorne.xsl	4370	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+site	6.0/ambulatoorne.xsl	4375	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+site	6.0/ambulatoorne.xsl	4382	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+follows	6.0/ambulatoorne.xsl	4382	4370	4375

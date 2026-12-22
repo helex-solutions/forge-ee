@@ -25,12 +25,16 @@ import org.xml.sax.SAXException;
  * secret passed as a stylesheet parameter, so a document cannot forge a marker by copying the attribute into its
  * narrative, and the compiled stylesheet stays reusable. A {@code DROP} site also loses its content: the stylesheet
  * never writes what reconstruction would remove, so a document cannot use a dropped container (the raw source copy in
- * a comment, for one) to carry markup out of it.
+ * a comment, for one) to carry markup out of it. An {@code ALWAYS} record marks nothing: it makes one condition on the
+ * document's version always hold, so it can only add what the stylesheet itself draws for an older document.
  */
 final class StrictInstrumenter {
     static final String MARKER = "data-forge-strict";
     static final String NONCE_PARAM = "forge-strict-nonce";
     static final String XSL = "http://www.w3.org/1999/XSL/Transform";
+    /** The one condition an {@code ALWAYS} record may name: that the document is of an older version. */
+    static final java.util.regex.Pattern VERSION =
+            java.util.regex.Pattern.compile("number\\(\\$documentVersion\\) < [1-9]");
 
     private StrictInstrumenter() {}
 
@@ -60,7 +64,13 @@ final class StrictInstrumenter {
                 throw new IllegalStateException("catalogue record " + record.id() + " names no such site");
             }
             String value = "{$" + NONCE_PARAM + "}:" + record.id();
-            if (XSL.equals(site.getNamespaceURI())) {
+            if (record.action() == StrictCatalogue.Action.ALWAYS) {
+                if (!XSL.equals(site.getNamespaceURI())
+                        || !VERSION.matcher(site.getAttribute("test")).matches()) {
+                    throw new IllegalStateException("catalogue record " + record.id() + " names another condition");
+                }
+                site.setAttribute("test", "true()");
+            } else if (XSL.equals(site.getNamespaceURI())) {
                 if (!"element".equals(site.getLocalName())) {
                     throw new IllegalStateException("catalogue record " + record.id() + " names an instruction");
                 }
