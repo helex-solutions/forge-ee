@@ -62,7 +62,7 @@ final class StrictEvidence {
             if (m.group().startsWith("<!--")) return Matcher.quoteReplacement(m.group());
             seen[0]++;
             return Matcher.quoteReplacement("<?xml-stylesheet type=\"text/xsl\" href=\"http://pub.e-tervis.ee/"
-                    + "standards2/Standards/" + entry.replace("/", "/XSL/") + "\"?>");
+                    + "standards2/Standards/" + entry.replaceFirst("/", "/XSL/") + "\"?>");
         });
         assertEquals(1, seen[0], "live stylesheet instructions");
         return (prolog + xml.substring(root)).getBytes(StandardCharsets.UTF_8);

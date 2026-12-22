@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  The pages of main.xsl 2.0 to 9.0, with what they leave out or show wrongly.
+  The pages of main.xsl 1.0 to 9.0, with what they leave out or show wrongly.
 
   main.xsl draws some fifty types of document with templates that take the first of several values, that know some codes and not
   others, and that hardly ever look at a denied or cancelled entry. The published templates still draw the page, from a copy of the

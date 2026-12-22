@@ -88,8 +88,21 @@ public final class StrictPages {
     }
 
     static String published(byte[] cda) {
+        // The renderer of the published pages does not select 1.0; the comparison needs that page all the same.
+        String declared = CdaStylesheets.declaredStylesheet(cda).orElse("");
+        int old = declared.indexOf(FIRST_VERSION);
+        if (old >= 0)
+            return CdaStylesheets.render(
+                            cda,
+                            CdaStylesheets.Scripts.KEEP,
+                            "1.0",
+                            declared.substring(old + FIRST_VERSION.length()),
+                            declared)
+                    .html();
         return CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html();
     }
+
+    private static final String FIRST_VERSION = "/standards2/Standards/1.0/XSL/";
 
     /** Identifies the page a baseline was captured from, by its text and not by how a serializer writes it. */
     static String digest(String page) {

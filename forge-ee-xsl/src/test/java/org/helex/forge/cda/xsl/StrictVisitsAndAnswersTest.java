@@ -249,7 +249,7 @@ class StrictVisitsAndAnswersTest {
                     var html = strict(versioned(document, page.entry(), version));
                     for (var table :
                             new java.util.LinkedHashSet<>(html.select("td:contains(99999):not(:has(table))").stream()
-                                    .map(cell -> cell.closest("table"))
+                                    .map(cell -> labTable(page.entry(), cell))
                                     .toList())) {
                         var before = table.previousElementSibling();
                         boolean note = before != null
@@ -272,6 +272,9 @@ class StrictVisitsAndAnswersTest {
         }
         assertEquals(
                 """
+                1.0/0.9/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                1.0/0.91/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                1.0/1.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 2.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 3.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 4.0/epikriis [1, 2, 3]
@@ -336,6 +339,13 @@ class StrictVisitsAndAnswersTest {
             }
         }
         assertTrue(listed > 20, "pages that list analyses: " + listed);
+    }
+
+    /** The table of a result. The first collection has a table of dates and results of its own in a cell of the lab table. */
+    private static org.jsoup.nodes.Element labTable(String entry, org.jsoup.nodes.Element cell) {
+        var table = cell.closest("table");
+        if (!entry.startsWith("1.0/") || !table.select("td").first().text().equals("Kuupäev")) return table;
+        return table.parent().closest("table");
     }
 
     /** From 9.0 the referral chooses its lab table by the type of the document as well. */
@@ -405,8 +415,13 @@ class StrictVisitsAndAnswersTest {
             }
             if (results)
                 for (var range : section.select("observationRange"))
-                    range.html("<value xsi:type=\"IVL_PQ\" unit=\"g/L\"><low value=\"4\" inclusive=\"true\"/>"
+                    // The first collection draws the reference from its text, all others from its value.
+                    range.html((range.selectFirst("> text") == null ? "" : "<text>4 - 6</text>")
+                            + "<value xsi:type=\"IVL_PQ\" unit=\"g/L\"><low value=\"4\" inclusive=\"true\"/>"
                             + "<high value=\"6\" inclusive=\"true\"/></value>");
+            // The first collection leaves the text out.
+            if (section.selectFirst("> text") == null)
+                section.selectFirst("> code").after("<text/>");
             section.selectFirst("> text")
                     .html("<table><thead><tr><th>Analüüs</th><th>Parameeter</th><th>Referents</th><th>01.01.14</th>"
                             + "<th>ühik</th></tr></thead><tbody>"
