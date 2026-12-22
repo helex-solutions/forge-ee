@@ -6,6 +6,7 @@
   - Every measurement of the objective state has a column of its own, in the order of time; one without a time stands after
     them. The page shows the earliest and the latest.
   - Blood in vomit stands in its own row, also under the code of blood in stool, which the published document gives it.
+    Where the name and the code of such a finding differ, the rows of both say so.
   - Paralysis stands under the limb that the document names, and the witness of the cardiac arrest in its place. The page looks
     for other codes than the documents have, and then shows a heading with nothing after it.
   - A handover to another crew or person has its own date, each of several, or [ei ole märgitud]. The page shows the first date of the document.
@@ -320,8 +321,33 @@
 
   <!--
     Blood in stool is 13.6.4 and blood in vomit 13.6.7, and the page has a row for each. The published document gives 13.6.4 to
-    both, so the name decides. Under another name a finding has no row and stands after the page.
+    both, so the name decides. Under another name a finding has no row and stands after the page. Either of the two may be the
+    wrong one, so both rows say that they differ: that of the name beside the value, and that of the code in any case.
   -->
+  <xsl:variable name="fr:blood" as="map(xs:string, xs:string)" select="map{'13.6.4': 'Veriroe', '13.6.7': 'Veriokse'}"/>
+  <xsl:variable name="fr:DIFFER" as="xs:string" select="'nimi ja kood erinevad, vt '"/>
+
+  <!-- The name of the row that the code belongs to, when the document gives the finding another name. -->
+  <xsl:function name="fr:other-row" as="xs:string?">
+    <xsl:param name="o" as="element()"/>
+    <xsl:variable name="code" select="$o/self::ns:observation/ns:interpretationCode[fr:plain(@displayName) != ''][1]"/>
+    <xsl:sequence select="$fr:blood(string($code/@code))[lower-case(.) != fr:plain($code/@displayName)]"/>
+  </xsl:function>
+
+  <xsl:template match="ns:observation[exists(fr:other-row(.))]" mode="fr:page">
+    <xsl:next-match/>
+    <xsl:copy>
+      <xsl:for-each select="ns:interpretationCode[1]"><xsl:copy><xsl:copy-of select="@code"/></xsl:copy></xsl:for-each>
+      <xsl:for-each select="ns:value[1]"><xsl:copy><xsl:value-of select="$fr:DIFFER || fr:untagged(../ns:interpretationCode[1]/@displayName)"/></xsl:copy></xsl:for-each>
+    </xsl:copy>
+  </xsl:template>
+  <xsl:template match="ns:observation[exists(fr:other-row(.))]/ns:value" mode="fr:page">
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:attribute name="fr-sign" select="$fr:DIFFER || fr:other-row(..)"/>
+      <xsl:apply-templates mode="#current"/>
+    </xsl:copy>
+  </xsl:template>
   <xsl:template match="ns:observation/ns:interpretationCode[@code = ('13.6.4', '13.6.7')][fr:plain(@displayName) != '']/@code" mode="fr:page">
     <xsl:attribute name="code" select="(map{'veriroe': '13.6.4', 'veriokse': '13.6.7'}(fr:plain(../@displayName)), 'other')[1]"/>
   </xsl:template>
@@ -518,7 +544,7 @@
         </xsl:when>
         <xsl:when test="not(self::element())"><xsl:value-of select="."/></xsl:when>
         <xsl:when test="self::ns:value">
-          <xsl:value-of select="fr:value(.) || fr:tag-of(.)"/>
+          <xsl:value-of select="fr:value(.) || @fr-sign ! (' (' || . || ')') || fr:tag-of(.)"/>
         </xsl:when>
         <xsl:when test="self::ns:doseQuantity">
           <xsl:value-of select="fr:value(.) || fr:tag-of(.)"/>
@@ -811,6 +837,14 @@
         or $s/ns:interpretationCode/@code = '13.2.7' and $s/ns:targetSiteCode/@code = ('361967000', '361982005')"/>
   </xsl:function>
 
+  <!-- What an observation asks, and of which limb. Its code is often only the kind of the observation; the name is beside it then. -->
+  <xsl:function name="fr:asked" as="xs:string?">
+    <xsl:param name="s" as="element()"/>
+    <xsl:variable name="code" select="$s/self::ns:observation/ns:code[1]/@displayName/normalize-space(fr:untagged(.))[not(lower-case(.) = ('', 'hinnang', 'ajaline hinnang', 'ajaline hinnanguplokk', 'diagnoos', 'otsus'))]"/>
+    <xsl:variable name="name" select="($code, $s/self::ns:observation/ns:interpretationCode/@displayName/normalize-space(fr:untagged(.))[. != ''])[1]"/>
+    <xsl:sequence select="$name ! string-join((., $s/ns:targetSiteCode/@displayName/normalize-space(fr:untagged(.))[. != '']), ', ')"/>
+  </xsl:function>
+
   <xsl:template name="fr:rest">
     <xsl:param name="sections" as="element()*"/>
     <xsl:param name="shown" as="map(*)" tunnel="yes"/>
@@ -850,7 +884,7 @@
       <xsl:choose>
         <xsl:when test="ancestor-or-self::*[. >> $here][fr:denied(.)]">
           <!-- What an observation asks is no claim; the name of a procedure or a medicine is. -->
-          <li><xsl:if test="self::ns:observation and ns:value and normalize-space($name)"><b><xsl:value-of select="$name"/></b>: </xsl:if><xsl:value-of select="$fr:UNREADABLE"/></li>
+          <li><xsl:if test="fr:asked(.)"><b><xsl:value-of select="fr:asked(.)"/></b>: </xsl:if><xsl:value-of select="$fr:UNREADABLE"/></li>
         </xsl:when>
         <xsl:otherwise>
           <xsl:variable name="said-facts" select="fr:facts(.)"/>
@@ -873,7 +907,7 @@
               <xsl:if test="normalize-space($name)"><b><xsl:value-of select="$name"/></b></xsl:if>
               <!-- Over what is listed below it a name has its value, also one that the page shows. -->
               <xsl:variable name="medicine" select="self::ns:substanceAdministration/fr:medicine(.)/normalize-space(fr:untagged(.))"/>
-              <xsl:variable name="said" as="xs:string*" select="($medicine[not(some $text in $lost?text satisfies contains(fr:untagged($text), .))], (if ($below and empty($lost)) then $facts else $lost) ! (?label ! (. || ': ') || ?text), $failure[contains(., 'katkestatud')] ! 'katkestatud', $other ! ('Olek: ' || .))"/>
+              <xsl:variable name="said" as="xs:string*" select="($medicine[not(some $text in $lost?text satisfies contains(fr:untagged($text), .))], (if ($below and empty($lost)) then $facts else $lost) ! (?label ! (. || ': ') || ?text), $failure[contains(., 'katkestatud')] ! 'katkestatud', $other ! ('Olek: ' || .), $lost[1] ! fr:other-row($s) ! ($fr:DIFFER || .))"/>
               <xsl:if test="exists($said)"><xsl:value-of select="(if (normalize-space($name)) then ': ' else '') || string-join($said, '; ')"/></xsl:if>
               <xsl:if test="$below"><ul><xsl:copy-of select="$below"/></ul></xsl:if>
             </li>

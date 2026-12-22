@@ -388,16 +388,72 @@ class StrictResuscitationTest {
     @ParameterizedTest
     @CsvSource({"true,true", "true,false", "false,true"})
     void bloodInVomitIsNotBloodInStool(String stool, String vomit) throws Exception {
-        String type = "<value xsi:type=\"BL\" value=\"";
+        String type = "<value xsi:type=\"BL\" value=\"", differ = "nimi ja kood erinevad, vt ";
+        String inStool = stool.equals("true") ? "Jah" : "Ei", inVomit = vomit.equals("true") ? "Jah" : "Ei";
         String cda = answered(answered(sample(), "Veriroe", type + stool + "\"/>"), "Veriokse", type + vomit + "\"/>");
+        // The published document has the code of blood in stool at both. Either may be the wrong one, so both rows say
+        // it.
         Document page = draw(cda);
-        assertEquals(List.of(stool.equals("true") ? "Jah" : "Ei"), filled(row(page, "Kõhu", "Veriroe")));
-        assertEquals(List.of(vomit.equals("true") ? "Jah" : "Ei"), filled(row(page, "Kõhu", "Veriokse")));
+        assertEquals(List.of(inStool + "; " + differ + "Veriokse"), filled(row(page, "Kõhu", "Veriroe")));
+        assertEquals(List.of(inVomit + " (" + differ + "Veriroe)"), filled(row(page, "Kõhu", "Veriokse")));
         page = draw(replaced(cda, "displayName=\"Veriokse\"", "displayName=\"Veri mujal\""));
-        assertEquals(List.of(stool.equals("true") ? "Jah" : "Ei"), filled(row(page, "Kõhu", "Veriroe")));
+        assertEquals(List.of(inStool + "; " + differ + "Veri mujal"), filled(row(page, "Kõhu", "Veriroe")));
         assertTrue(
-                items(page).contains("Veri mujal: " + (vomit.equals("true") ? "Jah" : "Ei")),
+                items(page).contains("Veri mujal: " + inVomit + "; " + differ + "Veriroe"),
                 items(page).toString());
+        // The finding with the other name may stand first.
+        page = changed(document -> named(document, "Veriroe")
+                .parent()
+                .before(named(document, "Veriokse").parent()));
+        assertEquals(List.of(differ + "Veriokse; Jah"), filled(row(page, "Kõhu", "Veriroe")));
+        // Without a finding of its own the row of the code is there all the same.
+        page = changed(document -> named(document, "Veriroe").parent().remove());
+        assertEquals(List.of(differ + "Veriokse"), filled(row(page, "Kõhu", "Veriroe")));
+        // With the right codes nothing is said, and crossed ones say it at both.
+        page = changed(document ->
+                named(document, "Veriokse").selectFirst("> interpretationCode").attr("code", "13.6.7"));
+        assertEquals(List.of("Jah"), filled(row(page, "Kõhu", "Veriroe")));
+        assertEquals(List.of("Jah"), filled(row(page, "Kõhu", "Veriokse")));
+        page = changed(document -> {
+            named(document, "Veriokse").parent().remove();
+            named(document, "Veriroe").selectFirst("> interpretationCode").attr("code", "13.6.7");
+        });
+        assertEquals(List.of("Jah (" + differ + "Veriokse)"), filled(row(page, "Kõhu", "Veriroe")));
+        assertEquals(List.of(differ + "Veriroe"), filled(row(page, "Kõhu", "Veriokse")));
+    }
+
+    private static Element named(Document cda, String name) {
+        return one(cda, "observation:has(> interpretationCode[displayName=" + name + "])");
+    }
+
+    /** What an observation asks is no claim, so its name stays, with the limb; that of a medicine would be one. */
+    @Test
+    void aDeniedFindingKeepsItsName() throws Exception {
+        for (String how : List.of("negationInd", "cancelled")) {
+            Document page = changed(cda -> {
+                List<Element> denied = new ArrayList<>(List.of(
+                        one(cda, "section:has(> code[code=ALL]) > entry:nth-of-type(1) > observation"),
+                        one(cda, "observation:has(> code[code=AGE])"),
+                        cda.select("observation:has(> interpretationCode[code=13.1.9]):has(> targetSiteCode)")
+                                .getFirst(),
+                        cda.selectFirst("section:has(> code[code=AMBULANCEDRUG]) substanceAdministration")));
+                for (Element entry : denied) {
+                    if (how.equals("negationInd")) entry.attr("negationInd", "true");
+                    else {
+                        entry.select("> statusCode").remove();
+                        entry.prependElement("statusCode").attr("code", how);
+                    }
+                }
+            });
+            List<String> said = items(page);
+            for (String line : List.of(
+                    "Allergia: " + UNREADABLE,
+                    "Vanus: " + UNREADABLE,
+                    "Motoorne defitsiit, parem käsi: " + UNREADABLE,
+                    UNREADABLE)) assertTrue(said.contains(line), line + " in " + said);
+            for (String kind : List.of("Diagnoos: ", "hinnang: ", "Hinnang: "))
+                assertFalse(said.contains(kind + UNREADABLE), said.toString());
+        }
     }
 
     /** The number of people in need is an attribute of the code that names it. */
@@ -490,6 +546,13 @@ class StrictResuscitationTest {
             Element shock = procedure(cda, "AMBULANCEPROC", "12.14");
             shock.attr("negationInd", "true");
             value(shock, "12.14.1").attr("displayName", "ainulaadne");
+        });
+        assertFalse(page.body().text().contains("ainulaadne"));
+        // The link to a part can deny it as well.
+        page = changed(cda -> {
+            Element phase =
+                    value(procedure(cda, "AMBULANCEPROC", "12.14"), "12.14.1").attr("displayName", "ainulaadne");
+            phase.closest("entryRelationship").attr("negationInd", "true");
         });
         assertFalse(page.body().text().contains("ainulaadne"));
     }
@@ -863,6 +926,8 @@ class StrictResuscitationTest {
             boolean known = !four[3].equals("saba");
             assertEquals(known ? 0 : 4, parts(page)[1].split("puudub", -1).length - 1, parts(page)[1]);
             assertEquals(!known, parts(page)[1].contains("saba"));
+            // The page says "none" of all four, so not when one of them is no limb that it knows.
+            assertEquals(known, parts(page)[0].contains("Motoorne defitsiit Puudub"), parts(page)[0]);
         }
     }
 
@@ -918,7 +983,8 @@ class StrictResuscitationTest {
             Element second = again(one(cda, "ClinicalDocument > author"));
             second.select("assignedPerson > name").first().empty().text("Ants Teinearst");
         }))[0];
-        assertTrue(shown.contains("); ") && shown.contains(", Ants Teinearst ("), shown);
+        assertTrue(shown.contains("(D90014); SA Tartu Kiirabi"), shown);
+        assertTrue(shown.contains(", Ants Teinearst ("), shown);
     }
 
     /** The text of the page with each name, bold or in the first cell of a row, between ‹ and ›. */
