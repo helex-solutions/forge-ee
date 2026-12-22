@@ -6,8 +6,7 @@
   The published stylesheet writes hidden templates with {placeholders}; its script reads a copy of the document and fills
   in everything, the name of the patient included. This module replaces the template TSK and draws the same page from
   the document itself: the same sections in the same order, under the same headings. The laboratory table is that of
-  labs-tsk.xsl, with its corrections and refusals; the entry names that module before this one, whose rule for nested
-  results replaces the one there.
+  labs-tsk.xsl, with its corrections and refusals.
 
   As the page: a diagnosis without a priority of the call shows "-", a doctor's contacts are the telephones alone.
 
@@ -1033,90 +1032,6 @@
       </div>
     </xsl:if>
   </xsl:template>
-
-  <!-- ===== The laboratory table: each result against the reference of its own observation ===== -->
-
-  <!--
-    A result may stand one level deeper than the observation of its analysis, with a reference of its own. labs.xsl shows
-    that reference but compares the result only with one a level up, so an abnormal result has no mark; below the first
-    level it does not find the result. The rows are therefore drawn from a copy of the analysis in which each such result
-    stands in an observation of the analysis itself, with its own reference, and in which a sub-analysis with several
-    results that need rows of their own (ft:apart) is one sub-analysis for each. Results that share everything stay in
-    one row, as on the page. Product owner, 2026-12-22.
-  -->
-  <xsl:template name="fl:level1">
-    <xsl:param name="p" as="element()"/>
-    <xsl:variable name="copy" as="element()"><xsl:apply-templates select="$p" mode="ft:own-reference"/></xsl:variable>
-    <xsl:variable name="analyses" select="fl:ana($copy)"/>
-    <xsl:for-each select="if ($analyses) then 1 to count($analyses) else 1">
-      <xsl:call-template name="fl:level1-row">
-        <xsl:with-param name="p" select="$copy"/>
-        <xsl:with-param name="ana" select="$analyses[current()]"/>
-        <xsl:with-param name="children" select="position() = last()"/>
-      </xsl:call-template>
-    </xsl:for-each>
-  </xsl:template>
-
-  <xsl:mode name="ft:own-reference" on-no-match="shallow-copy"/>
-
-  <xsl:template match="observation[not(value)][count(entryRelationship/observation[value]) = 1 or ft:apart(entryRelationship/observation[value])]"
-                mode="ft:own-reference">
-    <xsl:variable name="outer" select="."/>
-    <xsl:for-each select="entryRelationship/observation[value]">
-      <observation xmlns="urn:hl7-org:v3">
-        <xsl:copy-of select="$outer/(@*, code), (text, $outer/text)[1], value, (interpretationCode, $outer/interpretationCode)[1],
-                             if (referenceRange) then referenceRange else $outer/referenceRange"/>
-      </observation>
-    </xsl:for-each>
-  </xsl:template>
-
-  <!-- A result with further results below it: a row for each. -->
-  <xsl:template match="observation[value][entryRelationship/observation/value]" mode="ft:own-reference">
-    <xsl:variable name="outer" select="."/>
-    <xsl:copy><xsl:copy-of select="@*, * except entryRelationship[observation/value]"/></xsl:copy>
-    <xsl:for-each select="entryRelationship/observation[value]">
-      <observation xmlns="urn:hl7-org:v3">
-        <xsl:copy-of select="$outer/(@*, code), text, value, interpretationCode,
-                             if (referenceRange) then referenceRange else $outer/referenceRange"/>
-      </observation>
-    </xsl:for-each>
-  </xsl:template>
-
-  <!-- A result whose reference stands below it, in an observation without a result: the page shows it and compares nothing. -->
-  <xsl:template match="observation[value][not(referenceRange)][entryRelationship/observation[not(value)]/referenceRange][not(entryRelationship/observation/value)]"
-                mode="ft:own-reference">
-    <xsl:copy>
-      <xsl:copy-of select="@*, *, (entryRelationship/observation[referenceRange])[1]/referenceRange"/>
-    </xsl:copy>
-  </xsl:template>
-
-  <xsl:template match="entryRelationship/procedure" mode="ft:own-reference">
-    <xsl:variable name="copy" as="element()"><xsl:next-match/></xsl:variable>
-    <xsl:variable name="results" select="$copy/entryRelationship/observation[value]"/>
-    <xsl:choose>
-      <xsl:when test="ft:apart($results) or (count($results) gt 1 and count(ancestor::procedure) gt 1)">
-        <xsl:for-each select="$results">
-          <xsl:variable name="result" select="."/>
-          <xsl:variable name="last" select="position() = last()"/>
-          <xsl:for-each select="$copy">
-            <xsl:copy>
-              <xsl:copy-of select="@*, * except entryRelationship"/>
-              <entryRelationship xmlns="urn:hl7-org:v3"><xsl:copy-of select="$result"/></entryRelationship>
-              <xsl:if test="$last"><xsl:copy-of select="entryRelationship[not(observation/value)]"/></xsl:if>
-            </xsl:copy>
-          </xsl:for-each>
-        </xsl:for-each>
-      </xsl:when>
-      <xsl:otherwise><xsl:sequence select="$copy"/></xsl:otherwise>
-    </xsl:choose>
-  </xsl:template>
-
-  <!-- Whether results of one analysis need a row each: one row has one reference, one unit and one note. -->
-  <xsl:function name="ft:apart" as="xs:boolean">
-    <xsl:param name="results" as="element()*"/>
-    <xsl:sequence select="count($results) gt 1 and (exists($results/(referenceRange, text, interpretationCode))
-                          or count(distinct-values($results/value/string(@unit))) gt 1)"/>
-  </xsl:function>
 
   <!-- ===== Values ===== -->
 

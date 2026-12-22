@@ -306,6 +306,125 @@
        "level": 1,
        "shape": 1,
        "name": {
+        "text": "one without unit",
+        "raw": "one without unit"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "8",
+          "raw": "8"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "two remarks",
+        "raw": "two remarks"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1",
+          "raw": "1"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: esimene",
+        "raw": "Tulemuse märkus: esimene"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "one remark",
+        "raw": "one remark"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1",
+          "raw": "1"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: ainus",
+        "raw": "Tulemuse märkus: ainus"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
         "text": "nothing own",
         "raw": "nothing own"
        },

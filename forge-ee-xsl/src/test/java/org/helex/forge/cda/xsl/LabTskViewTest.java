@@ -27,8 +27,7 @@ import tools.jackson.databind.ObjectMapper;
 class LabTskViewTest {
     private static final List<String> VERSIONS = List.of("8.0", "9.0");
     /** The cases that read as the page in both versions. */
-    private static final List<String> SAME =
-            List.of("values", "text", "levels", "groups", "bounds", "unit-apart", "length-250");
+    private static final List<String> SAME = List.of("values", "text", "groups", "bounds", "unit-apart", "length-250");
 
     /** The cases a test below reads. */
     private static final List<String> OTHER = List.of(
@@ -44,10 +43,12 @@ class LabTskViewTest {
             "long-lines",
             "material-names",
             "number-at-bound",
+            "levels",
+            "nested",
+            "two-values",
             "coded-normal",
             "less-than-in-attribute",
             "refused-short-date",
-            "refused-two-values",
             "refused-unit-first",
             "refused-markup-in-result");
 
@@ -314,8 +315,94 @@ class LabTskViewTest {
     }
 
     /**
-     * The page shows "NaN.NaN.NaN" for the date, joins the two numbers of "5, line break, 10" to 510, and leaves out the
-     * second of two values. A text result whose unit stands first it compares with the range; one with the unit second
+     * Product owner, 2026-12-22: results of one analysis have a row each when their units or references differ, when
+     * more than one has a remark, or beside a result of the analysis itself. A result without a unit takes no other's.
+     * Each is compared with its own reference. The page compares with the first one, or with none, and shows one remark.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aResultOneLevelDeeperHasTheRowItNeeds(String version) throws Exception {
+        String label = version.equals("8.0") ? "+ Märkus: " : "+ Tulemuse märkus: ";
+        assertEquals(
+                List.of(
+                        "# 16.05.2014 | VERI",
+                        "1 panel",
+                        "2 sees: 9 (!); 5; 2 (!), mmol/L, 3.5 - 7.5",
+                        "1 main",
+                        "2 sub: 9 (!); 5, mmol/L, 3.5 - 7.5",
+                        "1 main",
+                        "2 sub",
+                        "3 subsub: 9 (!), mmol/L, 3.5 - 7.5",
+                        "1 single: 9, mmol/L, 3.5 - 7.5",
+                        "1 own ranges: 9; 5; 2, mmol/L, 3.5 - 7.5",
+                        "1 one range: 9; 9, mmol/L, 3.5 - 7.5",
+                        "1 two units: 9; 9, mmol/L",
+                        "1 one without unit: 9; 8, mmol/L",
+                        "1 two remarks: 1; 2, mmol/L",
+                        label + "esimene",
+                        "1 one remark: 1; 2, mmol/L",
+                        label + "ainus",
+                        "1 nothing own: 1; 2, mmol/L",
+                        "1 own and deeper: 4, mmol/L, 3.5 - 7.5",
+                        "1 reference deeper: 9, mmol/L, 3.5 - 7.5"),
+                published(version, "nested"));
+        assertEquals(
+                List.of(
+                        "# 16.05.2014 | VERI",
+                        "1 panel",
+                        "2 sees: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
+                        "2 sees: Tulemus: 5 (!), mmol/L, 6 - 8",
+                        "2 sees: Tulemus: 2, mmol/L, 1 - 3",
+                        "1 main",
+                        "2 sub: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
+                        "2 sub: Tulemus: 5 (!), mmol/L, 6 - 8",
+                        "1 main",
+                        "2 sub",
+                        "3 subsub: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
+                        "3 subsub: Tulemus: 5 (!), mmol/L, 6 - 8",
+                        "1 single: 9 (!), mmol/L, 3.5 - 7.5",
+                        "1 own ranges: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
+                        "1 own ranges: Tulemus: 5 (!), mmol/L, 6 - 8",
+                        "1 own ranges: Tulemus: 2, mmol/L, 1 - 3",
+                        "1 one range: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
+                        "1 one range: Tulemus: 9, mmol/L",
+                        "1 two units: Tulemus: 9, mmol/L",
+                        "1 two units: Tulemus: 9, g/L",
+                        "1 one without unit: Tulemus: 9, mmol/L",
+                        "1 one without unit: Tulemus: 8",
+                        "1 two remarks: Tulemus: 1, mmol/L",
+                        label + "esimene",
+                        "1 two remarks: Tulemus: 2, mmol/L",
+                        label + "teine",
+                        "1 one remark: 1; 2, mmol/L",
+                        label + "ainus",
+                        "1 nothing own: 1; 2, mmol/L",
+                        "1 own and deeper: 4, mmol/L",
+                        "1 own and deeper: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
+                        "1 reference deeper: 9 (!), mmol/L, 3.5 - 7.5"),
+                strict(version, "nested"));
+        assertEquals(
+                List.of("1 two values: 21.0, %"),
+                published(version, "two-values").subList(1, 2));
+        assertEquals(
+                List.of("1 two values: 21.0", "1 two values: 7, %"),
+                strict(version, "two-values").subList(1, 3));
+    }
+
+    /** The page compares a result of the third level with the reference of its analysis and does not show that one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void theReferenceComparedWithIsShownAtTheThirdLevel(String version) throws Exception {
+        assertEquals(
+                published(version, "levels").stream()
+                        .map(line -> line.equals("3 antibiotic one: resistentne (!)") ? line + ", tundlik" : line)
+                        .toList(),
+                strict(version, "levels"));
+        assertTrue(published(version, "levels").contains("3 antibiotic one: resistentne (!)"));
+    }
+
+    /**
+     * The page shows "NaN.NaN.NaN" for the date, joins the two numbers of "5, line break, 10" to 510. A text result whose unit stands first it compares with the range; one with the unit second
      * it does not, and strict reads only that order.
      */
     @ParameterizedTest
@@ -326,13 +413,9 @@ class LabTskViewTest {
         assertEquals(
                 "1 markup: 510", published(version, "refused-markup-in-result").get(1));
         assertEquals(
-                "1 two values: 21.0, %",
-                published(version, "refused-two-values").get(1));
-        assertEquals(
                 "1 unit first: 21.0 (!), %, 3.5 - 7.5",
                 published(version, "refused-unit-first").get(1));
-        for (String name :
-                List.of("refused-short-date", "refused-markup-in-result", "refused-two-values", "refused-unit-first")) {
+        for (String name : List.of("refused-short-date", "refused-markup-in-result", "refused-unit-first")) {
             byte[] cda = document(version, name);
             var refusal = assertThrows(
                     CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS), name);

@@ -10,8 +10,8 @@
   - no confirmation time is shown, so one that cannot be read refuses nothing;
   - the group date needs only a day;
   - these documents give a result as text in one value and its unit in a second, empty one. The script reads the text of
-    the first and the unit of the second, and so does this module. Two values that both hold something are refused, as in
-    labs.xsl.
+    the first and the unit of the second, and so does this module. Two values that both hold something have a row each
+    when their units differ, and are refused otherwise, as in labs.xsl.
 
   Where the published page shows something wrong or not all, and this module does not follow it:
   - Sample date (product owner, 2026-12-22). The script looks for the sample date under "specimen", which the document
@@ -23,6 +23,7 @@
     they are whole; a run without a break may go on to the next line (wbr), which adds no character.
   - Material. The page names the material of a group's first analysis for all of them, though it groups by the
     material's code alone. Here two names are two groups. Product owner, 2026-12-22.
+  - Results one level deeper than their analysis: as in labs.xsl (its correction row 14), which has the whole rule.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"

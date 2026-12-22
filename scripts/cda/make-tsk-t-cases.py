@@ -355,27 +355,7 @@ def dates():
 
 
 def nested():
-    def inner(value, low=None, high=None, unit='mmol/L'):
-        return rel(obs(code('R', 'Tulemus', EE + '2.5.1'), pq(value, unit), e('referenceRange', e(
-            'observationRange', e('value', when(low, 'low'), when(high, 'high'), xsi__type='IVL_PQ'))) if low else ''))
-
-    def answers(name, *results):
-        return labs.proc(name, rel(obs(code('ANA', 'Analüüs', EE + '2.5.1'), *results)))
-    one = labs.proc('panel', rel(obs(code('X', 'sees', EE + '2.5.1'), inner('9', '3.5', '7.5'),
-                                     inner('5', '6', '8'), inner('2', '1', '3'))))
-    two = labs.proc('main', labs.below('sub', inner('9', '3.5', '7.5') + inner('5', '6', '8')))
-    three = labs.proc('main', labs.below('sub', labs.below('subsub', inner('9', '3.5', '7.5') + inner('5', '6', '8'))))
-    return lab.section([
-        one, two, three,
-        answers('single', inner('9', '3.5', '7.5')),
-        answers('own ranges', inner('9', '3.5', '7.5'), inner('5', '6', '8'), inner('2', '1', '3')),
-        answers('one range', inner('9', '3.5', '7.5'), inner('9')),
-        answers('two units', inner('9'), inner('9', unit='g/L')),
-        answers('nothing own', inner('1'), inner('2')),
-        answers('own and deeper', pq('4', 'mmol/L'), inner('9', '3.5', '7.5')),
-        answers('reference deeper', pq('9', 'mmol/L'), rel(obs(code('R', 'Tulemus', EE + '2.5.1'), e(
-            'referenceRange', e('observationRange', e('value', when('3.5', 'low'), when('7.5', 'high'),
-                                                      xsi__type='IVL_PQ'))))))])
+    return lab.section(labs.nested())
 
 
 def header(head):
