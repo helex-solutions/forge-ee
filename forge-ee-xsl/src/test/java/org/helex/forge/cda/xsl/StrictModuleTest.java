@@ -28,7 +28,13 @@ class StrictModuleTest {
             "controls-tsk-t-8.0.xsl",
             "controls-tsk-colonoscopy.xsl",
             "controls-tsk-operations.xsl",
-            "controls-tsk-units.xsl");
+            "controls-tsk-units.xsl",
+            "controls-causes.xsl",
+            "controls-declaration.xsl",
+            "controls-declaration-4.0.xsl",
+            "controls-declaration-6.1.xsl",
+            "controls-health-certificate.xsl",
+            "controls-passport.xsl");
 
     /** Modules that replace a faulty published template by its corrected later version, listed there too. */
     private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");

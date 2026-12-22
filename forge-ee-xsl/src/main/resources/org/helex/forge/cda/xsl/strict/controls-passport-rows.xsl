@@ -6,8 +6,8 @@
   strict page has no CSS, so a reader cannot see where a disease begins and may read a row under the disease beside it.
   The product owner decided on 2026-12-22 that the name stands in every row.
 
-  The published stylesheet draws the page, after strict/controls-passport.xsl has checked the document. This module
-  copies that page and changes only this cell: each vaccination has its own, which spans its row and the row of its source.
+  The published stylesheet draws the page, and strict/controls-passport.xsl puts the unprocessable words where it leaves a
+  part out. This module copies that page and changes only this cell: each vaccination has its own, which spans its row and the row of its source.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
