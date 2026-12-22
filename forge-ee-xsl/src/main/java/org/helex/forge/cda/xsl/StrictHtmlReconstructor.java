@@ -251,6 +251,13 @@ final class StrictHtmlReconstructor {
             "footnoteref",
             "linkhtml",
             "rendermultimedia");
+    /**
+     * The one CDA narrative name also unwrapped with a namespace prefix, as a document written under a prefix holds it
+     * ({@code ns:content}). A browser draws every prefixed name in the line and nothing else: right for {@code content},
+     * but the page itself joins the lines or the exponent of {@code ns:br}, {@code ns:paragraph} and {@code ns:sup}, so
+     * those still fail.
+     */
+    private static final java.util.regex.Pattern PREFIXED_CONTENT = java.util.regex.Pattern.compile("[^:]+:content");
     /** Kept elements that draw their text smaller than their parent's (rule 8). */
     private static final Set<String> SHRINKING = Set.of("small", "sub", "sup");
 
@@ -436,7 +443,10 @@ final class StrictHtmlReconstructor {
                 }
             }
             // Rule 1: an element that is neither listed nor known to draw inline with its content fails.
-            if (!(ALLOWED.contains(tag) || BLOCKS.contains(tag) || UNWRAPPED.contains(tag))) {
+            if (!(ALLOWED.contains(tag)
+                    || BLOCKS.contains(tag)
+                    || UNWRAPPED.contains(tag)
+                    || PREFIXED_CONTENT.matcher(tag).matches())) {
                 throw new CdaXmlException("UNSAFE_FIDELITY");
             }
             boolean flagged = element.classNames().stream().anyMatch(entry.flagClasses()::contains);
@@ -546,7 +556,6 @@ final class StrictHtmlReconstructor {
             return false;
         }
 
-        /** The record a marker on this element names; a marker that is not this render's fails the render. */
         /** Whether the page's own row holds this cell, and the catalogue says that its rowspan of 0 is one row. */
         private boolean inOwnRow(Element cell) {
             StrictCatalogue.Record row = cell.parent() == null ? null : record(cell.parent());
@@ -559,6 +568,7 @@ final class StrictHtmlReconstructor {
             return record != null && ids.contains(record.id());
         }
 
+        /** The record a marker on this element names; a marker that is not this render's fails the render. */
         private StrictCatalogue.Record record(Element element) {
             if (!element.hasAttr(StrictInstrumenter.MARKER)) return null;
             String value = element.attr(StrictInstrumenter.MARKER);

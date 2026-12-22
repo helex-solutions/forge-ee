@@ -9,11 +9,13 @@ import static org.helex.forge.cda.xsl.StrictEvidence.read;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
+import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
 
@@ -307,6 +309,27 @@ class StrictVisitsAndAnswersTest {
             shown.add(page.entry());
         }
         assertEquals(4, shown.size());
+    }
+
+    /** A document written under a prefix has it in its narrative too, which this page copies as it is. */
+    @Test
+    void boldTextUnderAPrefixIsShownAndALineBreakUnderOneIsRefused() throws Exception {
+        String sample = null;
+        for (StrictPages.Page page : pages())
+            if (page.entry().equals("5.1/ambulatoorne.xsl")) sample = new String(page.cda(), StandardCharsets.UTF_8);
+        String prefixed = sample.replace("<ClinicalDocument ", "<ClinicalDocument xmlns:ns=\"urn:hl7-org:v3\" ");
+        String bold = prefixed.replace(
+                "<content>Anamneesi tekst </content>",
+                "<content>Anamneesi <ns:content styleCode=\"Bold\">oluline</ns:content> tekst</content>");
+        assertNotEquals(prefixed, bold);
+        assertTrue(strict(bold.getBytes(StandardCharsets.UTF_8))
+                .select("p")
+                .eachText()
+                .contains("Anamneesi oluline tekst"));
+        byte[] broken = prefixed.replace("Anamneesi tekst ", "1<ns:br/>0").getBytes(StandardCharsets.UTF_8);
+        assertEquals(
+                "UNSAFE_FIDELITY",
+                assertThrows(CdaXmlException.class, () -> strict(broken)).getMessage());
     }
 
     private static org.jsoup.nodes.Document strict(byte[] cda) {
