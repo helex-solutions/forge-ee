@@ -67,17 +67,6 @@
     <xsl:sequence select="if ($day = $digits) then $value else $day"/>
   </xsl:function>
 
-  <!--
-    labs.xsl's rule, but a value that only gives the unit of a result written as text is no second result. labs.xsl knows
-    this everywhere but for the values an analysis of the second level has itself, as in the published samples.
-  -->
-  <xsl:function name="fl:single" as="element()?">
-    <xsl:param name="set" as="element()*"/>
-    <xsl:param name="what" as="xs:string"/>
-    <xsl:variable name="own" select="if ($what = 'lab results') then $set except $set/.. ! fl:unit-holders(.) else $set"/>
-    <xsl:sequence select="if (count($own) gt 1) then fl:refuse('several ' || $what || ' where the script reads one') else $own"/>
-  </xsl:function>
-
   <xsl:template name="fl:groups" as="element(fl:group)*">
     <xsl:param name="root" as="element()"/>
     <xsl:variable name="sections" select="$root/descendant::*[fl:is(., 'section')][not(ancestor::*[fl:is(., 'text')])]
@@ -218,7 +207,7 @@
       <xsl:when test="@bold = 'true'"><b><xsl:sequence select="$value"/></b></xsl:when>
       <xsl:otherwise><xsl:sequence select="$value"/></xsl:otherwise>
     </xsl:choose>
-    <xsl:if test="@other-unit = 'true'"><xsl:value-of select="' ' || $fl:other-unit"/></xsl:if>
+    <xsl:if test="@beside != ''"><xsl:value-of select="' ' || @beside"/></xsl:if>
   </xsl:template>
 
   <xsl:template name="fl:remark">

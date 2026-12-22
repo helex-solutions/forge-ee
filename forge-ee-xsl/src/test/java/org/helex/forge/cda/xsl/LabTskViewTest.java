@@ -497,7 +497,12 @@ class LabTskViewTest {
                 "5.0,mmol/L,5.0",
                 "7.50,mmol/L,7.50",
                 "7.51,mmol/L,7.51 (!)",
-                "<5,mmol/L,<5",
+                "'9,5',mmol/L,'9,5 (!)'",
+                "'5,0',mmol/L,'5,0'",
+                "<5,mmol/L,<5 [võrdlemata]",
+                "1 000,mmol/L,1 000 [võrdlemata]",
+                "<5,g/L,<5 [võrdlemata: erinev ühik]",
+                "neg,mmol/L,neg",
                 "21.0,g/L,21.0 [võrdlemata: erinev ühik]"
             })
     void aNumberWrittenAsTextIsCompared(String text, String unit, String shown) throws Exception {
@@ -513,6 +518,25 @@ class LabTskViewTest {
                                     "unit=\"%\"",
                                     "unit=\"" + unit + "\""))))
                             .get(1),
+                    version);
+        }
+    }
+
+    /** The unit 1 is no unit, as in the other lab tables drawn by script (lab correction 15), so its number is compared. */
+    @Test
+    void aResultWithTheUnitOneIsCompared() throws Exception {
+        for (String version : VERSIONS) {
+            // The published samples give the unit beside a text; here the result is one number with its unit.
+            byte[] number = changed(
+                    version,
+                    "unit-first",
+                    "<value xsi:type=\"ED\">21.0</value>",
+                    "",
+                    "unit=\"%\"",
+                    "value=\"21.0\" unit=\"1\"");
+            assertEquals(
+                    "1 unit first: 21.0 (!), 1, 3.5 - 7.5",
+                    LabTskTable.lines(LabTskTable.strict(page(number))).get(1),
                     version);
         }
     }
