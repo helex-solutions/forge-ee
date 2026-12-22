@@ -76,7 +76,7 @@ class StrictColumnsTest {
      * For some versions of the document these pages leave out the coded result of a pathology examination and its name.
      * The product owner decided that strict shows the result for every version, and the name where the row would not say
      * it (HTML policy rules 17 and 18). The examinations have 0 to 3 alternative codes and 1 to 4 results; the first and
-     * the last have neither.
+     * the last have neither, and are named all the same.
      */
     @Test
     void theCodedPathologyResultAndItsExaminationAreShownForEveryVersionOfTheDocument() throws Exception {
@@ -107,7 +107,7 @@ class StrictColumnsTest {
                 assertEquals(results, texts(strict, StrictEvidence.RESULT), where);
                 if (lost)
                     assertEquals(
-                            List.of("Günekotsütoloogiline uuring", "Günekotsütoloogiline uuring"),
+                            java.util.Collections.nCopies(4, "Günekotsütoloogiline uuring"),
                             texts(strict, StrictEvidence.EXAMINATION),
                             where);
                 var table = strict.selectFirst(StrictEvidence.PATHOLOGY);

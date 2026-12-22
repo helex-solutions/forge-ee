@@ -43,9 +43,8 @@ final class StrictInstrumenter {
     static final java.util.regex.Pattern VERSION = java.util.regex.Pattern.compile(
             "number\\(\\$documentVersion\\) < [1-9]|" + java.util.regex.Pattern.quote(REFERRAL_TYPE));
 
-    /** The pathology examinations with a result whose row does not name them by an alternative code. */
-    private static final String UNNAMED =
-            "urn:observation[urn:value][not(urn:code/urn:translation[normalize-space(@displayName)])]";
+    /** Whether the row of a pathology examination does not name it by an alternative code. */
+    private static final String UNNAMED = "[not(urn:code/urn:translation[normalize-space(@displayName)])]";
 
     /** The adequacy of a specimen, as {@code epikriis.xsl} 9.0 selects it. */
     private static final String ADEQUATE = "ext:specimen/ext:subjectOf1/ext:specimenObservationEvent"
@@ -148,8 +147,9 @@ final class StrictInstrumenter {
     }
 
     /**
-     * After the condition round the heading or cell with an examination's name, the same for a table that needs it: the
-     * heading as the stylesheet writes it, and a cell with the name where a result would stand without one.
+     * After the condition round the heading or cell with an examination's name, the same for a table in which a result
+     * would stand without one: the heading as the stylesheet writes it, and a cell with the name in every row that does
+     * not say it, with or without a result.
      */
     private static void addName(Element site, StrictCatalogue.Record record) {
         Element drawn = onlyChild(site);
@@ -162,9 +162,11 @@ final class StrictInstrumenter {
             throw new IllegalStateException("catalogue record " + record.id() + " names no heading or cell");
         }
         Element added = condition(
-                site, "not(" + test + ") and " + (heading ? "" : "ancestor::urn:section[1]/") + "urn:entry/" + UNNAMED);
+                site,
+                "not(" + test + ") and " + (heading ? "" : "ancestor::urn:section[1]/")
+                        + "urn:entry/urn:observation[urn:value]" + UNNAMED);
         if (heading) added.appendChild(drawn.cloneNode(true));
-        else added.appendChild(cell(site, "self::" + UNNAMED + "/urn:code"));
+        else added.appendChild(cell(site, "self::urn:observation" + UNNAMED + "/urn:code"));
         site.getParentNode().insertBefore(added, site.getNextSibling());
     }
 
