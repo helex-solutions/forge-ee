@@ -1,0 +1,155 @@
+# The documents whose published page, as Chrome draws it, is compared with the strict page (StrictPages): the first
+# 16 entries. A version no sample names is shown a neighbour's, which says nothing about real documents of it.
+page	4.0/epikriis.xsl	samples/readable/EPICRISIS_INPATIENT_V8.xml
+page	5.0/epikriis.xsl	samples/readable/EPICRISIS_INPATIENT_V8.xml
+page	5.1/epikriis.xsl	samples/readable/EPICRISIS_INPATIENT_V8.xml
+page	5.2/epikriis.xsl	samples/readable/EPICRISIS_INPATIENT_V8.xml
+page	6.0/epikriis.xsl	samples/readable/EPICRISIS_INPATIENT_V8.xml
+page	6.0/saatekiri.xsl	samples/readable/REFERRAL_INPATIENT_V2.xml
+page	6.0/saatekiri.xsl	samples/readable/REFERRAL_NURSING_V2.xml
+page	6.0/saatekiri.xsl	samples/readable/REFERRAL_OUTPATIENT_V3.xml
+page	6.1/saatekiri.xsl	samples/readable/REFERRAL_INPATIENT_V2.xml
+page	6.1/saatekiri.xsl	samples/readable/REFERRAL_NURSING_V2.xml
+page	6.1/saatekiri.xsl	samples/readable/REFERRAL_OUTPATIENT_V3.xml
+page	7.0/epikriis.xsl	samples/readable/EPICRISIS_INPATIENT_V8.xml
+page	7.0/saatekiri.xsl	samples/readable/REFERRAL_INPATIENT_V2.xml
+page	7.0/saatekiri.xsl	samples/readable/REFERRAL_NURSING_V2.xml
+page	7.0/saatekiri.xsl	samples/readable/REFERRAL_OUTPATIENT_V3.xml
+page	8.0/epikriis.xsl	samples/readable/EPICRISIS_INPATIENT_V9.xml
+page	8.0/saatekiri.xsl	samples/readable/REFERRAL_ANALYSIS_V2.xml
+page	8.0/saatekiri.xsl	samples/readable/REFERRAL_EXAMINATION_V2.xml
+page	8.0/saatekiri.xsl	samples/readable/REFERRAL_E_CONSULTATION_V4.xml
+page	8.0/saatekiri.xsl	samples/readable/REFERRAL_INPATIENT_V3.xml
+page	8.0/saatekiri.xsl	samples/readable/REFERRAL_NURSING_V3.xml
+page	8.0/saatekiri.xsl	samples/readable/REFERRAL_OUTPATIENT_V4.xml
+page	8.0/saatekiri.xsl	samples/readable/REFERRAL_PROCEDURE_V2.xml
+page	8.1/epikriis.xsl	samples/CDA_Epikriis.xml
+page	8.1/saatekiri.xsl	samples/readable/REFERRAL_E_CONSULTATION_V5.xml
+page	8.1/saatekiri.xsl	samples/referral/Saatekiri_ambulatoorsele_vastuvotule.xml
+page	8.1/saatekiri.xsl	samples/referral/Saatekiri_haiglaravile.xml
+page	8.2/saatekiri.xsl	samples/referral/Saatekiri_e-konsultatsioonile.xml
+page	8.2/saatekiri.xsl	samples/referral/Saatekiri_oendusabiteenusele.xml
+page	9.0/epikriis.xsl	samples/CDA_Epikriis.xml
+page	9.0/saatekiri.xsl	samples/referral/saatekiri_analuusile.xml
+page	9.0/saatekiri.xsl	samples/referral/saatekiri_protseduurile.xml
+page	9.0/saatekiri.xsl	samples/referral/saatekiri_uuringule.xml
+#
+missing	4.0/epikriis.xsl	Digiloo haigusjuhtumi nr 31 100. Väljavõte statsionaarsest epikriisist*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	4.0/epikriis.xsl	E-TERVIS	side bar: the caption of its print button and logo
+missing	4.0/epikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	4.0/epikriis.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	4.0/epikriis.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	4.0/epikriis.xsl	Print	side bar: the caption of its print button and logo
+missing	4.0/epikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	4.0/epikriis.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	4.0/epikriis.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	5.0/epikriis.xsl	Digiloo haigusjuhtumi nr 31 100. Väljavõte statsionaarsest epikriisist*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	5.0/epikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	5.0/epikriis.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	5.0/epikriis.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	5.0/epikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	5.0/epikriis.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	5.0/epikriis.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	5.1/epikriis.xsl	Digiloo haigusjuhtumi nr 31 100. Väljavõte statsionaarsest epikriisist*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	5.1/epikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	5.1/epikriis.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	5.1/epikriis.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	5.1/epikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	5.1/epikriis.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	5.1/epikriis.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	5.2/epikriis.xsl	Digiloo haigusjuhtumi nr 31 100. Väljavõte statsionaarsest epikriisist*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	5.2/epikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	5.2/epikriis.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	5.2/epikriis.xsl	Näita kõiki andmed	link that opens content the strict page shows
+missing	5.2/epikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	5.2/epikriis.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	5.2/epikriis.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	6.0/epikriis.xsl	Digiloo haigusjuhtumi nr 31 100. Väljavõte statsionaarsest epikriisist*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	6.0/epikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	6.0/epikriis.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	6.0/epikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.0/epikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.0/epikriis.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	6.0/epikriis.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	6.0/epikriis.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	6.0/saatekiri.xsl	Haigusjuhtumi nr HaigusjuhtumiNumber. Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	6.0/saatekiri.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	6.0/saatekiri.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.0/saatekiri.xsl	Vaata annustamise infot	link that opens content the strict page shows
+missing	6.0/saatekiri.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.0/saatekiri.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	6.0/saatekiri.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	6.0/saatekiri.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	6.0/saatekiri.xsl	Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	6.1/saatekiri.xsl	Haigusjuhtumi nr HaigusjuhtumiNumber. Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	6.1/saatekiri.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	6.1/saatekiri.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.1/saatekiri.xsl	Vaata annustamise infot	link that opens content the strict page shows
+missing	6.1/saatekiri.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.1/saatekiri.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	6.1/saatekiri.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	6.1/saatekiri.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	6.1/saatekiri.xsl	Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	7.0/epikriis.xsl	Digiloo haigusjuhtumi nr 31 100. Väljavõte statsionaarsest epikriisist*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	7.0/epikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	7.0/epikriis.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	7.0/epikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/epikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	7.0/epikriis.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	7.0/epikriis.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	7.0/epikriis.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	7.0/saatekiri.xsl	Haigusjuhtumi nr HaigusjuhtumiNumber. Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	7.0/saatekiri.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	7.0/saatekiri.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/saatekiri.xsl	Vaata annustamise infot	link that opens content the strict page shows
+missing	7.0/saatekiri.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	7.0/saatekiri.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	7.0/saatekiri.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	7.0/saatekiri.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	7.0/saatekiri.xsl	Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.0/epikriis.xsl	Digiloo haigusjuhtumi nr 31 100. Väljavõte statsionaarsest epikriisist*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.0/epikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	8.0/epikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/epikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.0/epikriis.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.0/epikriis.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.0/epikriis.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.0/saatekiri.xsl	Haigusjuhtumi nr HaigusjuhtumiNumber. Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.0/saatekiri.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/saatekiri.xsl	Vaata annustamist	link that opens content the strict page shows
+missing	8.0/saatekiri.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.0/saatekiri.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.0/saatekiri.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.0/saatekiri.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.0/saatekiri.xsl	Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/epikriis.xsl	Digiloo haigusjuhtumi nr 31 100. Väljavõte statsionaarsest epikriisist*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/epikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	8.1/epikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/epikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.1/epikriis.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.1/epikriis.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.1/epikriis.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.1/saatekiri.xsl	Haigusjuhtumi nr HaigusjuhtumiNumber. Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.1/saatekiri.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.1/saatekiri.xsl	Vaata annustamist	link that opens content the strict page shows
+missing	8.1/saatekiri.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.1/saatekiri.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.1/saatekiri.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.1/saatekiri.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.2/saatekiri.xsl	Haigusjuhtumi nr HaigusjuhtumiNumber. Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	8.2/saatekiri.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.2/saatekiri.xsl	Vaata annustamist	link that opens content the strict page shows
+missing	8.2/saatekiri.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	8.2/saatekiri.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	8.2/saatekiri.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	8.2/saatekiri.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	9.0/epikriis.xsl	Digiloo haigusjuhtumi nr 31 100. Väljavõte statsionaarsest epikriisist*	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	9.0/epikriis.xsl	Kuva osakondades viibimine	link that opens content the strict page shows
+missing	9.0/epikriis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/epikriis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/epikriis.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
+missing	9.0/epikriis.xsl	Vaata täpsustust	link that opens content the strict page shows
+missing	9.0/epikriis.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	9.0/saatekiri.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/saatekiri.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	9.0/saatekiri.xsl	Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept

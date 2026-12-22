@@ -85,7 +85,8 @@ NEUTRAL_STYLES = {'text-align:left', 'word-wrap:break-word', 'border:0px', 'line
 CARRIED_STYLES = {'display:block'}
 STYLE_FORBIDDEN = ('{', '}', '(', ')', '[', ']', '"', "'", '\\', '!', '@', '<', '/*')
 HTML_SPACE = ' \t\n\f\r'
-IDENT = r'-?[_a-zA-Z][\w-]*'
+# A name may use letters outside ASCII, as 'part-Töövõimetuslehed' does; one that starts with such a letter counts too.
+IDENT = r'-?[^\W\d][\w-]*'
 # HTML and CSS fold ASCII letters only; str.lower() would also turn U+212A KELVIN SIGN into 'k' (as Java's does), so
 # 'display:bloc\u212a' would read as display:block, which a browser ignores. StrictHtmlReconstructor.asciiLower.
 ASCII_LOWER = str.maketrans('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')
@@ -388,12 +389,12 @@ def build():
             errors.append(f'{source.name}: {ex}')
             exact, prefixes = set(), set()
         for token in sorted(exact):
-            if re.fullmatch(r'[A-Za-z0-9_\[\]-]+', token):
+            if re.fullmatch(r'[\w\[\]-]+', token):
                 out.append('\t'.join(['select', name, 'id', token]))
             else:
                 errors.append(f'{source.name}: selected id {token!r} is not a plain token')
         for token in sorted(prefixes):
-            if re.fullmatch('[A-Za-z0-9_-]+', token):
+            if re.fullmatch(r'[\w-]+', token):
                 out.append('\t'.join(['select', name, 'id-prefix', token]))
             else:
                 errors.append(f'{source.name}: selected id prefix {token!r} is not a plain token')

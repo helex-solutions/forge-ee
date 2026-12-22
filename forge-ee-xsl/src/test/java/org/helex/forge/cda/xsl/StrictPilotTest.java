@@ -1,5 +1,9 @@
 package org.helex.forge.cda.xsl;
 
+import static org.helex.forge.cda.xsl.StrictEvidence.OPTIONS;
+import static org.helex.forge.cda.xsl.StrictEvidence.compare;
+import static org.helex.forge.cda.xsl.StrictEvidence.read;
+import static org.helex.forge.cda.xsl.StrictEvidence.renamed;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -9,21 +13,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.transform.OutputKeys;
-import javax.xml.transform.Templates;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
-import javax.xml.transform.stream.StreamSource;
 import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
 import org.junit.jupiter.api.Test;
 import org.w3c.dom.Element;
 
@@ -38,8 +38,6 @@ class StrictPilotTest {
     private static final String[] REFERRALS = {
         "saatekiri_analuusile.xml", "saatekiri_protseduurile.xml", "saatekiri_uuringule.xml"
     };
-    private static final CdaStylesheets.StrictOptions OPTIONS =
-            new CdaStylesheets.StrictOptions(10_485_760, 25_165_824, 25_165_824);
 
     private static byte[] sample() throws Exception {
         return Files.readAllBytes(Path.of(System.getProperty("forge.cda.samples"), "CDA_Epikriis.xml"));
@@ -84,31 +82,6 @@ class StrictPilotTest {
         identity.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
         identity.transform(new DOMSource(doc), new StreamResult(out));
         return out.toByteArray();
-    }
-
-    /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
-    private static Document audit(String name, byte[] cda, String nonce) throws Exception {
-        StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
-        var resolver = new StrictResourceResolver(
-                entry.resources(),
-                path -> CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + path),
-                (path, bytes, systemId) -> {
-                    var records = entry.recordsFor(path);
-                    boolean entryModule = path.equals(name);
-                    if (records.isEmpty() && !entryModule) return null;
-                    return new DOMSource(StrictInstrumenter.instrument(bytes, records, entryModule, false), systemId);
-                },
-                () -> {});
-        var factory = StrictSaxonFactory.create(resolver);
-        Templates templates = factory.newTemplates(
-                resolver.resolve(name.substring(name.lastIndexOf('/') + 1), "forge-strict:/" + name));
-        var transformer = templates.newTransformer();
-        transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
-        transformer.setOutputProperty(OutputKeys.METHOD, "html");
-        transformer.setOutputProperty(OutputKeys.VERSION, "5.0");
-        StringWriter out = new StringWriter();
-        transformer.transform(new StreamSource(new ByteArrayInputStream(cda)), new StreamResult(out));
-        return Jsoup.parse(out.toString());
     }
 
     @Test
@@ -289,84 +262,55 @@ class StrictPilotTest {
         return marked;
     }
 
+    /**
+     * The published lab script and template a lab module stands for, by their path under the version's folder. A new
+     * module, or a module that serves another script, adds a line; an inline script is pinned with its entry's file.
+     */
+    private record LabPin(String module, String script, String scriptSha256, String template, String templateSha256) {
+        boolean isPinnedBy(StrictCatalogue.Entry entry) {
+            String version = entry.name().substring(0, entry.name().indexOf('/') + 1);
+            return entry.modules().contains(module)
+                    && scriptSha256.equals(entry.resources().get(version + script))
+                    && templateSha256.equals(entry.resources().get(version + template));
+        }
+    }
+
+    private static final java.util.List<LabPin> LAB_PINS = java.util.List.of(
+            new LabPin(
+                    "strict/labs.xsl",
+                    "common/js/analysis.js.xsl",
+                    "5901bfd47828e1d5a74ac2dba12708ed22fcb3a640a10498d6d44b0ab5c112dd",
+                    "common/templates/analysis-template.xsl",
+                    "0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a"),
+            new LabPin(
+                    "strict/labs-8.0.xsl",
+                    "common/js/analysis.js.xsl",
+                    "5fb618dec35ed4728ca387193046830e8482ed90449e282ab8a3e84cf9b81dfd",
+                    "common/templates/analysis-template.xsl",
+                    "ad9b219e8892d41d1631ab2a39e8e52f675559cfee05c557f3c9f9a7d3d4da53"));
+
     /** A lab module stands for one lab script and template: an entry that uses it must pin exactly those bytes. */
     @Test
     void everyEntryPinsTheLabScriptAndTemplateItsModulePorts() {
-        int checked = 0;
+        var used = new java.util.HashSet<LabPin>();
         for (var entry : StrictCatalogue.pinned().entries().values()) {
-            String version = entry.name().substring(0, entry.name().indexOf('/'));
-            String script = entry.resources().get(version + "/common/js/analysis.js.xsl");
-            String template = entry.resources().get(version + "/common/templates/analysis-template.xsl");
-            if (entry.modules().isEmpty()) {
-                assertEquals(null, script, entry.name() + " has the lab script and no module");
-                continue;
+            for (String module : entry.modules()) {
+                if (!module.startsWith("strict/labs")) continue;
+                var pins = LAB_PINS.stream()
+                        .filter(pin -> pin.module().equals(module) && pin.isPinnedBy(entry))
+                        .toList();
+                assertEquals(1, pins.size(), entry.name() + " uses " + module + " for a script it does not port");
+                used.addAll(pins);
             }
-            boolean old = entry.modules().equals(java.util.List.of("strict/labs-8.0.xsl"));
-            assertTrue(old || entry.modules().equals(java.util.List.of("strict/labs.xsl")), entry.name());
-            assertTrue(script.startsWith(old ? "5fb618dec3" : "5901bfd478"), entry.name());
-            assertTrue(template.startsWith(old ? "ad9b219e88" : "0ec10fd1da"), entry.name());
-            checked++;
-        }
-        assertEquals(7, checked);
-    }
-
-    private static byte[] read(String sample) throws Exception {
-        return Files.readAllBytes(
-                Path.of(System.getProperty("forge.cda.samples")).resolve(sample));
-    }
-
-    /** The document, naming the same stylesheet of another version. */
-    private static byte[] renamed(byte[] cda, String from, String to) {
-        String xml = new String(cda, StandardCharsets.UTF_8);
-        String old = "Standards/" + from.replace("/", "/XSL/");
-        assertTrue(xml.contains(old), from);
-        return xml.replace(old, "Standards/" + to.replace("/", "/XSL/")).getBytes(StandardCharsets.UTF_8);
-    }
-
-    private static void compare(String name, byte[] cda) throws Exception {
-        String nonce = StrictRender.nonce();
-        Document audit = audit(name, cda, nonce);
-        String published = Jsoup.parse(
-                        CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
-                .body()
-                .text();
-        assertEquals(published, audit.body().text(), name);
-
-        StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
-        int dropped = 0;
-        for (var marked : audit.select("[" + StrictInstrumenter.MARKER + "]")) {
-            String value = marked.attr(StrictInstrumenter.MARKER);
-            assertTrue(value.startsWith(nonce + ":"), value);
-            var record = entry.records().get(value.substring(nonce.length() + 1));
-            assertNotNull(record, value);
-            if (record.action() == StrictCatalogue.Action.DROP) {
-                marked.remove();
-                dropped++;
-            } else if (record.action() == StrictCatalogue.Action.UNSUPPORTED && isLabView(record)) {
-                // The published lab block, its placeholders unfilled: the lab module draws it instead, and
-                // LabViewEquivalenceTest compares the two tables.
-                marked.remove();
-            } else if (entry.flagClasses().stream().anyMatch(marked::hasClass)) {
-                // HTML policy rule 12: the one thing strict adds to the page's text.
-                marked.appendText(StrictHtmlReconstructor.ABNORMAL_MARKER);
+            // The published lab scripts, whatever their digest: without a module the page's table would be missing.
+            for (String file : entry.resources().keySet()) {
+                if (!file.endsWith("/analysis.js.xsl") && !file.endsWith("/generic-analysis.js.xsl")) continue;
+                assertTrue(
+                        entry.modules().stream().anyMatch(m -> m.startsWith("strict/labs")),
+                        entry.name() + " has the lab script " + file + " and no lab module");
             }
         }
-        assertTrue(dropped > 0, name);
-        var result = CdaStylesheets.renderStrict(cda, OPTIONS);
-        assertEquals(name, result.entry());
-        var strict = Jsoup.parse(result.html());
-        for (var table : strict.select("table")) {
-            var head = table.selectFirst("> thead > tr");
-            if (head != null && head.children().eachText().equals(LabTable.HEADER))
-                table.parent().parent().remove();
-        }
-        assertEquals(audit.body().text(), strict.body().text(), name);
-    }
-
-    /** The record of the vendored template the lab module overrides: the script-filled lab block. */
-    private static boolean isLabView(StrictCatalogue.Record record) {
-        return record.file().endsWith("/common/templates/analysis-template.xsl")
-                && record.path().contains("template[5]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]");
+        assertEquals(new java.util.HashSet<>(LAB_PINS), used, "a line no entry uses is stale");
     }
 
     /**

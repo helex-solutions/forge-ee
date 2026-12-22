@@ -1,0 +1,181 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.ByteArrayInputStream;
+import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Templates;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import javax.xml.transform.stream.StreamSource;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+
+/** What the tests of the strict entries share: the sample documents, and the strict page against its published one. */
+final class StrictEvidence {
+    private StrictEvidence() {}
+
+    static final CdaStylesheets.StrictOptions OPTIONS =
+            new CdaStylesheets.StrictOptions(10_485_760, 25_165_824, 25_165_824);
+
+    static byte[] read(String sample) throws Exception {
+        return Files.readAllBytes(
+                Path.of(System.getProperty("forge.cda.samples")).resolve(sample));
+    }
+
+    /** The document, naming the same stylesheet of another version. */
+    static byte[] renamed(byte[] cda, String from, String to) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        String old = "Standards/" + from.replace("/", "/XSL/");
+        assertTrue(xml.contains(old), from);
+        return xml.replace(old, "Standards/" + to.replace("/", "/XSL/")).getBytes(StandardCharsets.UTF_8);
+    }
+
+    private static final Pattern STYLESHEET_OR_COMMENT =
+            Pattern.compile("<!--.*?-->|<\\?xml-stylesheet[^>]*\\?>", Pattern.DOTALL);
+
+    /** The document, naming this entry's published address in its one live stylesheet instruction. */
+    static byte[] naming(byte[] cda, String entry) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        int root = xml.indexOf("<ClinicalDocument");
+        assertTrue(root > 0, "a ClinicalDocument");
+        int[] seen = {0};
+        String prolog = STYLESHEET_OR_COMMENT.matcher(xml.substring(0, root)).replaceAll(m -> {
+            if (m.group().startsWith("<!--")) return Matcher.quoteReplacement(m.group());
+            seen[0]++;
+            return Matcher.quoteReplacement("<?xml-stylesheet type=\"text/xsl\" href=\"http://pub.e-tervis.ee/"
+                    + "standards2/Standards/" + entry.replace("/", "/XSL/") + "\"?>");
+        });
+        assertEquals(1, seen[0], "live stylesheet instructions");
+        return (prolog + xml.substring(root)).getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
+    static Document audit(String name, byte[] cda, String nonce) throws Exception {
+        StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
+        var resolver = new StrictResourceResolver(
+                entry.resources(),
+                path -> CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + path),
+                (path, bytes, systemId) -> {
+                    var records = entry.recordsFor(path);
+                    boolean entryModule = path.equals(name);
+                    if (records.isEmpty() && !entryModule) return null;
+                    return new DOMSource(StrictInstrumenter.instrument(bytes, records, entryModule, false), systemId);
+                },
+                () -> {});
+        var factory = StrictSaxonFactory.create(resolver);
+        Templates templates = factory.newTemplates(
+                resolver.resolve(name.substring(name.lastIndexOf('/') + 1), "forge-strict:/" + name));
+        var transformer = templates.newTransformer();
+        transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
+        transformer.setOutputProperty(OutputKeys.METHOD, "html");
+        transformer.setOutputProperty(OutputKeys.VERSION, "5.0");
+        StringWriter out = new StringWriter();
+        transformer.transform(new StreamSource(new ByteArrayInputStream(cda)), new StreamResult(out));
+        return Jsoup.parse(out.toString());
+    }
+
+    /** How {@link #compare} brings the published page's text to the strict page's at one marked site. */
+    @FunctionalInterface
+    interface SiteText {
+        void apply(Element site, StrictCatalogue.Record record);
+    }
+
+    /** What each action does to the text; an action absent here changes nothing. */
+    private static final Map<StrictCatalogue.Action, SiteText> SITE_TEXT = Map.of(
+            StrictCatalogue.Action.DROP,
+            (site, record) -> site.remove(),
+            StrictCatalogue.Action.UNSUPPORTED,
+            (site, record) -> {
+                // The published lab block, its placeholders unfilled: the lab module draws it instead, and
+                // LabViewEquivalenceTest compares the two tables.
+                if (isLabView(record)) site.remove();
+            });
+
+    static void compare(String name, byte[] cda) throws Exception {
+        compare(name, cda, Map.of());
+    }
+
+    /**
+     * Asserts that instrumentation changes nothing a reader sees, and that the strict text is the published text with
+     * each site's action applied. It cannot see a site that should not have been dropped: {@link StrictPageTextTest}
+     * compares the strict text with the page as a browser draws it.
+     *
+     * @param siteText what an action does to the text, in place of or beside the defaults ({@code CONTROL})
+     */
+    static void compare(String name, byte[] cda, Map<StrictCatalogue.Action, SiteText> siteText) throws Exception {
+        String nonce = StrictRender.nonce();
+        Document audit = audit(name, cda, nonce);
+        String published = Jsoup.parse(
+                        CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
+                .body()
+                .text();
+        assertEquals(published, audit.body().text(), name);
+
+        StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
+        int dropped = 0;
+        for (var marked : audit.select("[" + StrictInstrumenter.MARKER + "]")) {
+            String value = marked.attr(StrictInstrumenter.MARKER);
+            assertTrue(value.startsWith(nonce + ":"), value);
+            var record = entry.records().get(value.substring(nonce.length() + 1));
+            assertNotNull(record, value);
+            if (record.action() == StrictCatalogue.Action.DROP) dropped++;
+            SiteText text = siteText.getOrDefault(record.action(), SITE_TEXT.get(record.action()));
+            if (text != null) text.apply(marked, record);
+            if (entry.flagClasses().stream().anyMatch(marked::hasClass)) {
+                // HTML policy rule 12: the one thing strict adds to the page's text.
+                marked.appendText(StrictHtmlReconstructor.ABNORMAL_MARKER);
+            }
+        }
+        assertTrue(dropped > 0, name);
+        var result = CdaStylesheets.renderStrict(cda, OPTIONS);
+        assertEquals(name, result.entry());
+        var strict = Jsoup.parse(result.html());
+        for (var table : strict.select("table")) {
+            var head = table.selectFirst("> thead > tr");
+            if (head != null && head.children().eachText().equals(LabTable.HEADER))
+                table.parent().parent().remove();
+        }
+        assertEquals(audit.body().text(), strict.body().text(), name);
+    }
+
+    /** The record of the vendored template the lab module overrides: the script-filled lab block. */
+    static boolean isLabView(StrictCatalogue.Record record) {
+        return record.file().endsWith("/common/templates/analysis-template.xsl")
+                && record.path().contains("template[5]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]");
+    }
+
+    /**
+     * The KEEP and CONTROL sites of an entry that none of these documents reaches, as {@code file path}: what its
+     * tests say nothing about.
+     */
+    static TreeSet<String> unreached(String name, Iterable<byte[]> documents) throws Exception {
+        StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
+        var open = new TreeSet<String>();
+        for (var record : entry.records().values()) {
+            if (record.action() == StrictCatalogue.Action.KEEP || record.action() == StrictCatalogue.Action.CONTROL)
+                open.add(record.id());
+        }
+        for (byte[] cda : documents) {
+            String nonce = StrictRender.nonce();
+            for (var marked : audit(name, cda, nonce).select("[" + StrictInstrumenter.MARKER + "]"))
+                open.remove(marked.attr(StrictInstrumenter.MARKER).substring(nonce.length() + 1));
+        }
+        var out = new TreeSet<String>();
+        for (String id : open)
+            out.add(entry.records().get(id).file() + " "
+                    + entry.records().get(id).path());
+        return out;
+    }
+}

@@ -80,6 +80,9 @@ class StrictCatalogueTest {
             {entry, self, "select\tv/one.xsl\tclass\tx"},
             {entry, self, "select\tv/other.xsl\tid\tx"},
             {entry, self, "select\tv/one.xsl\tid\ta b"},
+            {entry, self, "select\tv/one.xsl\tid\tosa-t\u00f6\u00f6."},
+            {entry, self, "hide\tv/one.xsl\tid\tosa t\u00f6\u00f6"},
+            {entry, self, "hide\tv/one.xsl\tclass\tt\u00f6\u00f6"},
             {entry, self, "select\tv/one.xsl\tid-prefix\t"},
             {entry, self, "select\tv/one.xsl\tid"},
             // A module must be a forge stylesheet under strict/, pinned for its entry, named once.
@@ -126,5 +129,22 @@ class StrictCatalogueTest {
                 new String[] {"REFCAUSE", "analysis-table2", "xanalysis-table", "div-uuring", "div-ravim-1", ""}) {
             assertFalse(entry.selectsId(id), id);
         }
+    }
+
+    @Test
+    void anIdMayHoldLettersOutsideAscii() {
+        // 8.0 to 9.0 tsk.xsl name a block part-Töövõimetuslehed; a document id equal to it must still be caught.
+        StrictCatalogue.Entry entry = parse(
+                        "entry\tv/one.xsl\tpilot\tn",
+                        "resource\tv/one.xsl\tv/one.xsl\t" + A,
+                        "hide\tv/one.xsl\tid\tperioodi-päis",
+                        "select\tv/one.xsl\tid\tpart-Töövõimetuslehed",
+                        "select\tv/one.xsl\tid-prefix\tüksus-")
+                .entry("v/one.xsl");
+        for (String id : new String[] {"part-Töövõimetuslehed", "PART-Töövõimetuslehed", "perioodi-päis", "üksus-3"})
+            assertTrue(entry.selectsId(id), id);
+        // Ids fold ASCII letters only, in HTML as here.
+        for (String id : new String[] {"part-TÖÖVÕIMETUSLEHED", "part-Toovoimetuslehed"})
+            assertFalse(entry.selectsId(id), id);
     }
 }

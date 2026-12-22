@@ -103,8 +103,11 @@ final class StrictCatalogue {
     private static final Pattern SHA = Pattern.compile("[0-9a-f]{64}");
     private static final Pattern ID = Pattern.compile("R[0-9a-f]{12}");
     private static final Pattern TOKEN = Pattern.compile("[A-Za-z0-9_-]+");
-    /** An id as the published markup writes it: 4.0 numbers its blocks {@code div[1]}. */
-    private static final Pattern SELECTED = Pattern.compile("[A-Za-z0-9_\\[\\]-]+");
+    /**
+     * An id as the published markup writes it: 4.0 numbers its blocks {@code div[1]}, and the health certificates
+     * name theirs in Estonian ({@code part-Töövõimetuslehed}).
+     */
+    private static final Pattern SELECTED = Pattern.compile("[\\p{L}\\p{N}_\\[\\]-]+");
 
     private final String sha256;
     private final Map<String, Entry> entries;
@@ -197,7 +200,9 @@ final class StrictCatalogue {
                     require(
                             f.length == 4
                                     && status.containsKey(f[1])
-                                    && TOKEN.matcher(f[3]).matches(),
+                                    && ("id".equals(f[2]) ? SELECTED : TOKEN)
+                                            .matcher(f[3])
+                                            .matches(),
                             lineNo);
                     switch (f[2]) {
                         case "class" ->
