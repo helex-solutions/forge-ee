@@ -410,6 +410,7 @@ select	6.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	6.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
 entry	6.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	6.0/immuniseerimispass.xsl	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132
+resource	6.0/immuniseerimispass.xsl	strict/controls-passport.xsl	4aeee5cc073a1e41def8ceb4ce108b97d21142981c519f848bda83bd25c4b835
 hide	6.0/immuniseerimispass.xsl	id	print-select
 hide	6.0/immuniseerimispass.xsl	id	immunization-additional-table
 hide	6.0/immuniseerimispass.xsl	class	show-in-print
@@ -420,6 +421,7 @@ hide	6.0/immuniseerimispass.xsl	id	print-version-part
 hide	6.0/immuniseerimispass.xsl	class	openable
 hide	6.0/immuniseerimispass.xsl	class	show-cell-only-in-print
 preline	6.0/immuniseerimispass.xsl	class	text_content
+module	6.0/immuniseerimispass.xsl	strict/controls-passport.xsl
 select	6.0/immuniseerimispass.xsl	id	english-immunization-general-table
 select	6.0/immuniseerimispass.xsl	id	header-table
 select	6.0/immuniseerimispass.xsl	id	immunization-additional-table
@@ -853,6 +855,7 @@ select	7.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	7.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
 entry	7.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	7.0/immuniseerimispass.xsl	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2
+resource	7.0/immuniseerimispass.xsl	strict/controls-passport.xsl	4aeee5cc073a1e41def8ceb4ce108b97d21142981c519f848bda83bd25c4b835
 hide	7.0/immuniseerimispass.xsl	id	print-select
 hide	7.0/immuniseerimispass.xsl	id	immunization-additional-table
 hide	7.0/immuniseerimispass.xsl	class	show-in-print
@@ -863,6 +866,7 @@ hide	7.0/immuniseerimispass.xsl	id	print-version-part
 hide	7.0/immuniseerimispass.xsl	class	openable
 hide	7.0/immuniseerimispass.xsl	class	show-cell-only-in-print
 preline	7.0/immuniseerimispass.xsl	class	text_content
+module	7.0/immuniseerimispass.xsl	strict/controls-passport.xsl
 select	7.0/immuniseerimispass.xsl	id	english-immunization-general-table
 select	7.0/immuniseerimispass.xsl	id	header-table
 select	7.0/immuniseerimispass.xsl	id	immunization-additional-table
@@ -1214,6 +1218,7 @@ select	8.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	8.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
 entry	8.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/immuniseerimispass.xsl	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8
+resource	8.0/immuniseerimispass.xsl	strict/controls-passport.xsl	4aeee5cc073a1e41def8ceb4ce108b97d21142981c519f848bda83bd25c4b835
 hide	8.0/immuniseerimispass.xsl	id	print-select
 hide	8.0/immuniseerimispass.xsl	id	immunization-additional-table
 hide	8.0/immuniseerimispass.xsl	class	show-in-print
@@ -1224,6 +1229,7 @@ hide	8.0/immuniseerimispass.xsl	id	print-version-part
 hide	8.0/immuniseerimispass.xsl	class	openable
 hide	8.0/immuniseerimispass.xsl	class	show-cell-only-in-print
 preline	8.0/immuniseerimispass.xsl	class	text_content
+module	8.0/immuniseerimispass.xsl	strict/controls-passport.xsl
 select	8.0/immuniseerimispass.xsl	id	english-immunization-general-table
 select	8.0/immuniseerimispass.xsl	id	header-table
 select	8.0/immuniseerimispass.xsl	id	immunization-additional-table
@@ -1915,6 +1921,7 @@ select	9.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	9.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
 entry	9.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/immuniseerimispass.xsl	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972
+resource	9.0/immuniseerimispass.xsl	strict/controls-passport.xsl	4aeee5cc073a1e41def8ceb4ce108b97d21142981c519f848bda83bd25c4b835
 hide	9.0/immuniseerimispass.xsl	id	print-select
 hide	9.0/immuniseerimispass.xsl	id	immunization-additional-table
 hide	9.0/immuniseerimispass.xsl	class	show-in-print
@@ -1925,6 +1932,7 @@ hide	9.0/immuniseerimispass.xsl	id	print-version-part
 hide	9.0/immuniseerimispass.xsl	class	openable
 hide	9.0/immuniseerimispass.xsl	class	show-cell-only-in-print
 preline	9.0/immuniseerimispass.xsl	class	text_content
+module	9.0/immuniseerimispass.xsl	strict/controls-passport.xsl
 select	9.0/immuniseerimispass.xsl	id	english-immunization-general-table
 select	9.0/immuniseerimispass.xsl	id	header-table
 select	9.0/immuniseerimispass.xsl	id	immunization-additional-table

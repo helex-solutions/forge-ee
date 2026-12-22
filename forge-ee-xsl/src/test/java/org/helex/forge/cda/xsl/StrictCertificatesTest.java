@@ -200,6 +200,53 @@ class StrictCertificatesTest {
         }
     }
 
+    private static final String TUBERCULOSIS = "displayName=\"Tuberkuloos\"";
+
+    /** The passport with its tuberculosis vaccination given for this disease code and name attribute. */
+    private static byte[] passportFor(String version, String code, String displayName) throws Exception {
+        String cda = new String(passport(version), StandardCharsets.UTF_8);
+        String changed = cda.replaceAll(
+                "<methodCode code=\"110\"([^>]*) " + TUBERCULOSIS + "/>",
+                "<methodCode code=\"" + code + "\"$1 " + displayName + "/>");
+        assertFalse(changed.equals(cda), "the sample's tuberculosis vaccination");
+        return changed.getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The English table has names for the known codes only; both Estonian tables show the document's own name. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
+    void aDiseaseWithoutAnEnglishNameIsStillNamedInEstonian(String version) throws Exception {
+        byte[] cda = passportFor(version, "999", "displayName=\"Uus haigus\"");
+        StrictEvidence.compare(version + "/immuniseerimispass.xsl", cda);
+        var tables = strict(cda).select("table");
+        assertEquals(1, tables.get(0).select("td:matchesOwn(^Uus haigus$)").size());
+        assertEquals(1, tables.get(1).select("td:matchesOwn(^Uus haigus$)").size());
+        var english = tables.get(2).select("tr:contains(BCG VACCINE SSI)").first();
+        assertEquals("", english.child(0).text(), "no English name, as on the published page");
+        assertEquals("05.06.2015", english.child(1).text());
+    }
+
+    /** A disease given without a name is on no part of the published page: the vaccination would show against nothing. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
+    void aDiseaseWithoutANameIsRefused(String version) throws Exception {
+        for (String name : List.of("", "displayName=\" \"")) {
+            byte[] cda = passportFor(version, "999", name);
+            var refusal =
+                    assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
+            assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+        }
+    }
+
+    /** The regrouped table has no heading on the published page either, only the link that opens it. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
+    void thePassportKeepsItsPublishedHeadings(String version) throws Exception {
+        assertEquals(
+                List.of("Immuniseerimispass", "Passport of Immunization"),
+                strict(passport(version)).select("h1").eachText());
+    }
+
     /** As StrictPilotTest.outputsMatchTheirDraftReferences, for these entries. */
     @Test
     void outputsMatchTheirDraftReferences() throws Exception {
