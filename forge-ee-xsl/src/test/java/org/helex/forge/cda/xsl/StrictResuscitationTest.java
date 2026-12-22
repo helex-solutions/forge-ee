@@ -678,9 +678,9 @@ class StrictResuscitationTest {
         String shown = parts(changed(cda -> {
             one(cda, "encompassingEncounter > effectiveTime").remove();
             one(cda, "section:has(> code[code=EMCALL_ENTER]) act:has(> code[code=EMCALL]) > effectiveTime")
-                    .attr("value", "20070216000100");
+                    .attr("value", "20070214000100");
         }))[0];
-        assertTrue(shown.contains("16.02.2007 Teatatud Korraldus 00:01 Väljasõit 01:36"), shown);
+        assertTrue(shown.contains("14.02.2007 Teatatud Korraldus 00:01 Väljasõit 16.02.2007 01:36"), shown);
         assertTrue(shown.contains("Defibrilleerimine 15.02.2007 23:59"), shown);
         shown = parts(changed(cda -> {
             one(cda, "encompassingEncounter > effectiveTime").remove();
