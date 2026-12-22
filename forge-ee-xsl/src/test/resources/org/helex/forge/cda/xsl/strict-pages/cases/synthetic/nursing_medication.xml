@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.2/XSL/oendusepikriis.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns:epsos="urn:epsos-org:ep:medication" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.312.2"/>
+	<id root="DokumendiNumbriOID" extension="DokumendiNumber"/>
+	<code code="94" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.9" codeSystemName="Dokumendi tüüp" displayName="Kodu- ja iseseisva statsionaarse õenduse epikriis"/>
+	<title>Kodu- ja iseseisva statsionaarse õenduse epikriis</title>
+	<ext:statusCode ext:code="active"/>
+	<effectiveTime value="20180710124015"/>
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<languageCode code="EST"/>
+	<setId root="OenduslooNumbriOID" extension="OenduslooNumber"/>
+	<versionNumber value="1"/>
+	<recordTarget typeCode="RCT">
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<addr use="PHYS">
+				<country>EST</country>
+				<county>Harju maakond</county>
+				<city>Tallinn</city>
+				<streetName>Toompuiestee</streetName>
+				<houseNumber>30</houseNumber>
+				<additionalLocator>25</additionalLocator>
+				<unitID>0614</unitID>
+				<postalCode>10149</postalCode>
+			</addr>
+			<addr use="H">
+				<country>EST</country>
+				<county>Harju maakond</county>
+				<city>Tallinn</city>
+				<streetName>E.Vilde tee</streetName>
+			</addr>
+			<telecom value="tel:+37250000005"/>
+			<telecom value="mailto:patsient.test@example.org"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Ly</given>
+					<family>Cuusk</family>
+				</name>
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<birthTime value="19890505"/>
+				<guardian classCode="GUARD">
+					<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+					<code code="PARENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.7.1" codeSystemName="Osaluse tüüp" displayName="Lapsevanem"/>
+					<guardianPerson>
+						<name>
+							<given>Kati</given>
+							<family>Cuusk</family>
+						</name>
+					</guardianPerson>
+				</guardian>
+				<languageCommunication>
+					<languageCode code="EST"/>
+				</languageCommunication>
+			<birthplace><place><addr><streetAddressLine>Näidise tn 1</streetAddressLine><county>Harju maakond</county><country>Eesti</country></addr></place></birthplace>
+</patient>
+		</patientRole>
+	</recordTarget>
+	<author typeCode="AUT">
+		<time value="20180710124015"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="N12345"/>
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="N500" assigningAuthorityName="õde"/>
+			</ext:asLicencedEntity>
+			<code code="NURSE" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="õde"/>
+			<telecom value="tel:+372500009"/>
+			<telecom value="mailto:ode.test@example.org"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Mari</given>
+					<family>Mänd</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<telecom value="tel:+3725000001"/>
+<telecom value="fax:+3725000011"/>
+				<telecom value="mailto:info.haigla@example.org"/>
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harju maakond</county>
+					<city>Tallinn</city>
+					<streetName>J.Sütiste</streetName>
+					<houseNumber>19</houseNumber>
+					<unitID>0784</unitID>
+					<postalCode>13419</postalCode>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<telecom value="tel:+3725000010"/>
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harjumaa</county>
+					<city>Tallinn</city>
+					<precinct>Mustamäe linnaosa</precinct>
+					<streetName>Sütiste tee</streetName>
+					<houseNumber>19</houseNumber>
+					<unitID>0784</unitID>
+					<postalCode>13419</postalCode>
+				</addr>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<participant typeCode="NOT">
+		<associatedEntity classCode="PRS">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="39107077773"/>
+			<code code="11" codeSystem="1.3.6.1.4.1.28284.6.2.3.5.2" codeSystemName="Patsiendi kontaktisikud" displayName="muu sugulane"/>
+			<telecom value="tel:+37250000004"/>
+			<associatedPerson>
+				<name>
+					<family>Cuusk</family>
+					<given>Janec</given>
+				</name>
+			</associatedPerson>
+		</associatedEntity>
+	</participant>
+	<inFulfillmentOf typeCode="FLFS">
+		<order classCode="ACT" moodCode="RQO">
+			<id root="SaatekirjaNumbriOID" extension="SaatekirjaNumber"/>
+			<code code="63.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.9" codeSystemName="Dokumendindi tüüp" displayName="Saatekiri õendusabiteenusele"/>
+		</order>
+	</inFulfillmentOf>
+	<componentOf>
+		<encompassingEncounter>
+			<id root="OenduslooNumbriOID" extension="OenduslooNumber"/>
+			<code code="HH" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.3" codeSystemName="Haigusjuhu tüüp" displayName="Koduõendus"/>
+			<effectiveTime>
+				<low value="20180611123500"/>
+				<high value="20180710124000"/>
+			</effectiveTime>
+		</encompassingEncounter>
+	</componentOf>
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="ANAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Anamnees, diagnoosi põhjendus ja haiguse kulg"/>
+					<title>Anamnees, diagnoosi põhjendus ja haiguse kulg</title>
+					<text/>
+					<component>
+						<section classCode="DOCSECT" moodCode="EVN">
+							<code code="DRUGSCH" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Raviskeem"/>
+							<title>Raviskeem</title>
+							<text/>
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<code code="PRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.4" codeSystemName="Ravimi andmete tüüp" displayName="Retsept"/>
+									<text>selgituse tekst</text>
+									<effectiveTime value="20180710"/>
+									<routeCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="muu">
+										<originalText>okulaarne</originalText>
+									</routeCode>
+									<administrationUnitCode code="1193" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.18" codeSystemName="Ravimvormid" displayName="silmatilgad, suspensioon"/>
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<code code="S01ED83" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC kood" displayName="timolol + brinsolamiid"/>
+												<epsos:ingredient classCode="ACTI">
+													<epsos:quantity>
+														<epsos:numerator unit="MG" value="5" xsi:type="epsos:PQ"/>
+														<epsos:denominator unit="1" value="1" xsi:type="epsos:PQ"/>
+													</epsos:quantity>
+													<epsos:ingredient classCode="MMAT" determinerCode="KIND">
+														<epsos:code code="10533" codeSystem="1.3.6.1.4.1.28284.6.2.4.46" codeSystemName="Toimeaine kood" displayName="timolool"/>
+													</epsos:ingredient>
+												</epsos:ingredient>
+												<epsos:ingredient classCode="ACTI">
+													<epsos:quantity>
+														<epsos:numerator unit="MG" value="10" xsi:type="epsos:PQ"/>
+														<epsos:denominator unit="ML" value="1" xsi:type="epsos:PQ"/>
+													</epsos:quantity>
+													<epsos:ingredient classCode="MMAT" determinerCode="KIND">
+														<epsos:code code="10905" codeSystem="1.3.6.1.4.1.28284.6.2.4.46" codeSystemName="Toimeaine kood" displayName="brinsolamiid"/>
+													</epsos:ingredient>
+												</epsos:ingredient>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<name>AZARGA</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<encounter classCode="SBADM" moodCode="RQO">
+											<code code="F" codeSystem="1.3.6.1.4.1.28284.6.2.1.280.2" codeSystemName="ER_Ravikuuritüüp" displayName="Fikseeritud"/>
+											<effectiveTime xsi:type="IVL_TS">
+												<width value="7" unit="d"/>
+											</effectiveTime>
+											<entryRelationship typeCode="COMP">
+												<substanceAdministration classCode="SBADM" moodCode="EVN">
+													<doseQuantity value="3" unit="TI"/>
+													<rateQuantity value="1" unit="PV"/>
+													<consumable>
+														<manufacturedProduct>
+															<manufacturedMaterial nullFlavor="NA"/>
+														</manufacturedProduct>
+													</consumable>
+													<entryRelationship typeCode="SUBJ">
+														<act classCode="PCPR" moodCode="EVN" negationInd="false">
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<qualifier>
+																	<value code="73775008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hommik"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+												</substanceAdministration>
+											</entryRelationship>
+										</encounter>
+									</entryRelationship>
+								</substanceAdministration>
+							</entry>
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<code code="CURE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.4" codeSystemName="Ravimi andmete tüüp" displayName="Väljastatud ravim"/>
+									<text>Nädalavahetustel ravimit ei võta</text>
+									<effectiveTime xsi:type="IVL_TS">
+										<low value="20180611"/>
+										<high value="20180710"/>
+									</effectiveTime>
+									<routeCode code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="suukaudu">
+									</routeCode>
+									<administrationUnitCode code="738" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.18" codeSystemName="Ravimvormid" displayName="tablett"/>
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<code code="C01BD01" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC kood" displayName="amiodaroon"/>
+												<epsos:ingredient classCode="ACTI">
+													<epsos:quantity>
+														<epsos:numerator unit="MG" value="200" xsi:type="epsos:PQ"/>
+														<epsos:denominator unit="1" value="1" xsi:type="epsos:PQ"/>
+													</epsos:quantity>
+													<epsos:ingredient classCode="MMAT" determinerCode="KIND">
+														<epsos:code code="11381" codeSystem="1.3.6.1.4.1.28284.6.2.4.46" codeSystemName="Toimeaine kood" displayName="amiodaroon"/>
+													</epsos:ingredient>
+												</epsos:ingredient>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<name>AMIOKORDIN</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+									<entryRelationship typeCode="SUBJ">
+										<encounter classCode="SBADM" moodCode="RQO">
+											<code code="P" codeSystem="1.3.6.1.4.1.28284.6.2.1.280.2" codeSystemName="ER_Ravikuuritüüp" displayName="Pidev"/>
+											<entryRelationship typeCode="COMP">
+												<substanceAdministration classCode="SBADM" moodCode="EVN">
+													<effectiveTime xsi:type="PIVL_TS">
+														<period value="5" unit="d"/>
+													</effectiveTime>
+													<doseQuantity value="1" unit="TA"/>
+													<rateQuantity value="1" unit="PV"/>
+													<consumable>
+														<manufacturedProduct>
+															<manufacturedMaterial nullFlavor="NA"/>
+														</manufacturedProduct>
+													</consumable>
+													<entryRelationship typeCode="SUBJ">
+														<act classCode="PCPR" moodCode="EVN" negationInd="false">
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<qualifier>
+																	<value code="73775008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hommik"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+												</substanceAdministration>
+											</entryRelationship>
+											<entryRelationship typeCode="COMP">
+												<substanceAdministration classCode="SBADM" moodCode="EVN">
+													<effectiveTime xsi:type="PIVL_TS">
+														<period value="2" unit="d"/>
+													</effectiveTime>
+													<doseQuantity value="0" unit="TA"/>
+													<rateQuantity value="0" unit="PV"/>
+													<consumable>
+														<manufacturedProduct>
+															<manufacturedMaterial nullFlavor="NA"/>
+														</manufacturedProduct>
+													</consumable>
+												</substanceAdministration>
+											</entryRelationship>
+										</encounter>
+									</entryRelationship>
+								</substanceAdministration>
+							</entry>
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<code code="ASK" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.4" codeSystemName="Ravimi andmete tüüp" displayName="Ütluspõhine ravim"/>
+									<administrationUnitCode code="1448" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.18" codeSystemName="Ravimvormid" displayName="süstelahus süstlis"/>
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<code code="B01AB05" codeSystem="2.16.840.1.113883.6.73" codeSystemName="Anatomical Therapeutic Chemical" displayName="naatriumenoksapariin "/>
+												<epsos:ingredient classCode="ACTI">
+													<epsos:quantity>
+														<epsos:numerator unit="RÜ" value="8000" xsi:type="epsos:PQ"/>
+														<epsos:denominator unit="ML" value="0.8" xsi:type="epsos:PQ"/>
+													</epsos:quantity>
+													<epsos:ingredient classCode="MMAT" determinerCode="KIND">
+														<epsos:code code="12116" codeSystem="1.3.6.1.4.1.28284.6.2.4.46" codeSystemName="Toimeaine kood" displayName="naatriumenoksapariin "/>
+													</epsos:ingredient>
+												</epsos:ingredient>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<name>CLEXANE</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+									<entryRelationship typeCode="SUBJ">
+										<encounter classCode="SBADM" moodCode="RQO">
+											<code code="F" codeSystem="1.3.6.1.4.1.28284.6.2.1.280.2" codeSystemName="ER_Ravikuuritüüp" displayName="Fikseeritud"/>
+											<effectiveTime xsi:type="IVL_TS">
+												<width value="1" unit="d"/>
+											</effectiveTime>
+											<entryRelationship typeCode="COMP">
+												<substanceAdministration classCode="SBADM" moodCode="EVN">
+													<effectiveTime xsi:type="IVL_TS" value="20160315"/>
+													<effectiveTime xsi:type="PIVL_TS">
+														<period value="1" unit="d"/>
+													</effectiveTime>
+													<routeCode code="H" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="nahaaluselt">
+													</routeCode>
+													<doseQuantity value="8000" unit="RÜ"/>
+													<rateQuantity value="1" unit="PV"/>
+													<consumable>
+														<manufacturedProduct>
+															<manufacturedMaterial nullFlavor="NA"/>
+														</manufacturedProduct>
+													</consumable>
+													<entryRelationship typeCode="SUBJ">
+														<act classCode="PCPR" moodCode="EVN" negationInd="false">
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<qualifier>
+																	<value code="73775008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hommik"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+													<entryRelationship typeCode="SUBJ">
+														<act classCode="PCPR" moodCode="EVN" negationInd="true">
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<qualifier>
+																	<value code="71997007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lõuna"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+													<entryRelationship typeCode="SUBJ">
+														<act classCode="PCPR" moodCode="EVN" negationInd="true">
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<qualifier>
+																	<value code="3157002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Õhtu"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+													<entryRelationship typeCode="SUBJ">
+														<act classCode="PCPR" moodCode="EVN" negationInd="true">
+															<code code="18629005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ravimi kasutamine">
+																<qualifier>
+																	<value code="2546009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Öö"/>
+																</qualifier>
+															</code>
+														</act>
+													</entryRelationship>
+												</substanceAdministration>
+											</entryRelationship>
+										</encounter>
+									</entryRelationship>
+								</substanceAdministration>
+							</entry>
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<code code="NEED" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.4" codeSystemName="Ravimi andmete tüüp" displayName="Manustamist vajav ravim"/>
+									<text>koostaja poolt sisestatud täiendavad selgitused</text>
+									<routeCode code="L" codeSystem="1.3.6.1.4.1.28284.6.2.1.237.1" codeSystemName="Ravimi manustamisviis" displayName="välispidiselt">
+									</routeCode>
+									<administrationUnitCode code="10004" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.18" codeSystemName="Ravimvormid" displayName="geel"/>
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND" nullFlavor="NI"/>
+										</manufacturedProduct>
+									</consumable>
+									<entryRelationship typeCode="COMP">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedLabeledDrug>
+														<name>FASTUM</name>
+													</manufacturedLabeledDrug>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+								</substanceAdministration>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>

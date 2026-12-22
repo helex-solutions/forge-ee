@@ -143,8 +143,10 @@ final class StrictEvidence {
                 // HTML policy rule 12.
                 marked.appendText(StrictHtmlReconstructor.ABNORMAL_MARKER);
             }
-            // HTML policy rule 13.
-            if (record.heading() != null) marked.before(new Element("h2").text(record.heading()));
+            // HTML policy rules 13 and 14.
+            if (record.before() != null
+                    && (!record.isNote() || !marked.select("td").text().isBlank()))
+                marked.before(new Element(record.isNote() ? "p" : "h2").text(record.before()));
         }
         assertTrue(dropped > 0, name);
         var result = CdaStylesheets.renderStrict(cda, OPTIONS);
@@ -152,6 +154,87 @@ final class StrictEvidence {
         var strict = Jsoup.parse(result.html());
         removeLabTables(strict);
         assertEquals(audit.body().text(), strict.body().text(), name);
+    }
+
+    /**
+     * Asserts that each table cell the published screen view shows stands under the same heading on the strict page.
+     * Strict also shows the columns the screen hides, and a row that lacks a cell of such a column would move its later
+     * values under a wrong heading; no comparison of text sees that.
+     */
+    static void compareColumns(String name, byte[] cda) throws Exception {
+        String nonce = StrictRender.nonce();
+        Document page = audit(name, cda, nonce);
+        StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
+        for (var marked : page.select("[" + StrictInstrumenter.MARKER + "]")) {
+            var record =
+                    entry.records().get(marked.attr(StrictInstrumenter.MARKER).substring(nonce.length() + 1));
+            if (record.action() == StrictCatalogue.Action.DROP || isLabView(record)) marked.remove();
+        }
+        var strict = Jsoup.parse(CdaStylesheets.renderStrict(cda, OPTIONS).html());
+        removeLabTables(strict);
+        number(page);
+        number(strict);
+        assertEquals(
+                page.select("[data-cell]").size(), strict.select("[data-cell]").size(), name + ": cells");
+        for (String hidden : entry.hiddenClasses()) page.select("." + hidden).remove();
+        for (String hidden : entry.hiddenIds())
+            page.select("[id=" + hidden + "]").remove();
+        var onScreen = headings(page);
+        var inStrict = headings(strict);
+        for (var cell : onScreen.entrySet()) {
+            Element heading = inStrict.get(cell.getKey());
+            assertEquals(
+                    cell.getValue() == null ? "" : cell.getValue().attr("data-cell"),
+                    heading == null ? "" : heading.attr("data-cell"),
+                    () -> name + ": \""
+                            + strict.selectFirst("[data-cell=" + cell.getKey() + "]")
+                                    .text()
+                            + "\" stands under \"" + (heading == null ? "" : heading.text())
+                            + "\", on the screen under \""
+                            + (cell.getValue() == null ? "" : cell.getValue().text()) + "\"");
+        }
+    }
+
+    /** Numbers the cells that hold text, which are the same ones, in the same order, on both pages. */
+    private static void number(Document html) {
+        int n = 0;
+        for (var cell : html.select("td, th"))
+            if (!cell.text().replace('\u00a0', ' ').isBlank()) cell.attr("data-cell", String.valueOf(n++));
+    }
+
+    /** Each numbered value cell with the nearest heading above it in its column, or null. */
+    private static Map<String, Element> headings(Document html) {
+        var out = new java.util.LinkedHashMap<String, Element>();
+        for (var table : html.select("table")) {
+            var taken = new java.util.HashMap<Integer, Integer>();
+            var above = new java.util.HashMap<Integer, Element>();
+            for (var row : table.select("> tr, > thead > tr, > tbody > tr, > tfoot > tr")) {
+                int column = 0;
+                var next = new java.util.HashMap<Integer, Integer>();
+                taken.forEach((c, left) -> {
+                    if (left > 1) next.put(c, left - 1);
+                });
+                for (var cell : row.children()) {
+                    while (taken.getOrDefault(column, 0) > 0) column++;
+                    if (cell.hasAttr("data-cell") && cell.normalName().equals("td"))
+                        out.put(cell.attr("data-cell"), above.get(column));
+                    int across = span(cell, "colspan");
+                    for (int c = column; c < column + across; c++) {
+                        if (cell.normalName().equals("th")) above.put(c, cell);
+                        if (span(cell, "rowspan") > 1) next.put(c, span(cell, "rowspan") - 1);
+                    }
+                    column += across;
+                }
+                taken.clear();
+                taken.putAll(next);
+            }
+        }
+        return out;
+    }
+
+    private static int span(Element cell, String attribute) {
+        String value = cell.attr(attribute).strip();
+        return value.matches("[1-9][0-9]{0,3}") ? Integer.parseInt(value) : 1;
     }
 
     /**

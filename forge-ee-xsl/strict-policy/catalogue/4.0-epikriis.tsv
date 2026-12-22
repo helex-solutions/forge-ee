@@ -1,6 +1,6 @@
 # 4.0/epikriis.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	4.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
+entry	4.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0
 hide	class	regular-checkbox
 hide	class	div_show_only_in_print
 hide	class	show_table_row_in_print
@@ -81,6 +81,7 @@ site	4.0/epikriis.xsl	444	p	KEEP	content the screen view shows only in print or 
 site	4.0/epikriis.xsl	482	div	KEEP	content the screen view shows only in print or on click
 site	4.0/epikriis.xsl	630	p	KEEP	content the screen view shows only in print or on click
 site	4.0/epikriis.xsl	633	p	KEEP	content the screen view shows only in print or on click
+site	4.0/epikriis.xsl	1168	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	4.0/epikriis.xsl	1727	tr	KEEP	content the screen view shows only in print or on click
 site	4.0/epikriis.xsl	1899	div	KEEP	content the screen view shows only in print or on click
 site	4.0/epikriis.xsl	1976	tr	KEEP	content the screen view shows only in print or on click
@@ -90,3 +91,4 @@ site	4.0/epikriis.xsl	2002	tr	KEEP	content the screen view shows only in print o
 site	4.0/epikriis.xsl	2123	tr	KEEP	content the screen view shows only in print or on click
 site	4.0/epikriis.xsl	2162	tr	KEEP	content the screen view shows only in print or on click
 site	4.0/epikriis.xsl	2250	div	KEEP	content the screen view shows only in print or on click
+own-row	4.0/epikriis.xsl	1168

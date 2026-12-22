@@ -16,6 +16,10 @@ missing	7.0/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens con
 page	5.0/vastusSaatekirjale.xsl	cases/5.0/Vastus_saatekirjale.xml
 page	5.1/vastusSaatekirjale.xsl	cases/5.1/Vastus_saatekirjale.xml
 page	5.2/vastusSaatekirjale.xsl	cases/5.2/Vastus_saatekirjale.xml
+# Synthetic: pathology with 0 to 3 alternative codes and 1 to 4 results, in a document of an older version.
+page	5.2/vastusSaatekirjale.xsl	cases/synthetic/answer_pathology.xml
+page	6.0/vastusSaatekirjale.xsl	cases/synthetic/answer_pathology.xml
+page	7.0/vastusSaatekirjale.xsl	cases/synthetic/answer_pathology.xml
 missing	5.0/vastusSaatekirjale.xsl	Kuva proovimaterjalid	link that opens content the strict page shows
 missing	5.0/vastusSaatekirjale.xsl	Näita kõiki andmed	link that opens content the strict page shows
 missing	5.0/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
@@ -28,17 +32,5 @@ missing	5.2/vastusSaatekirjale.xsl	Kuva proovimaterjalid	link that opens content
 missing	5.2/vastusSaatekirjale.xsl	Näita kõiki andmed	link that opens content the strict page shows
 missing	5.2/vastusSaatekirjale.xsl	Vaata kirjeldust	link that opens content the strict page shows
 missing	5.2/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
-unreached	6.0/vastusSaatekirjale.xsl	R2290c713dbdb	content the screen view shows only in print or on click
-unreached	6.0/vastusSaatekirjale.xsl	R3ba5d0322cb0	content the screen view shows only in print or on click
-unreached	6.0/vastusSaatekirjale.xsl	R3cd61e983bf3	content the screen view shows only in print or on click
-unreached	6.0/vastusSaatekirjale.xsl	R3f75dfb97d5a	content the screen view shows only in print or on click
-unreached	6.0/vastusSaatekirjale.xsl	Rb5001463a415	content the screen view shows only in print or on click
-unreached	7.0/vastusSaatekirjale.xsl	R014f2ccdf8de	content the screen view shows only in print or on click
-unreached	7.0/vastusSaatekirjale.xsl	R020af301e5a0	content the screen view shows only in print or on click
-unreached	7.0/vastusSaatekirjale.xsl	R5d992ad70a2f	content the screen view shows only in print or on click
-unreached	7.0/vastusSaatekirjale.xsl	R9df895287a14	content the screen view shows only in print or on click
-unreached	7.0/vastusSaatekirjale.xsl	Rbbd4d22d1061	content the screen view shows only in print or on click
-unreached	7.0/vastusSaatekirjale.xsl	Re416dd5df003	content the screen view shows only in print or on click
-unreached	5.2/vastusSaatekirjale.xsl	R3ab765ff5ebf	content the screen view shows only in print or on click
-unreached	5.2/vastusSaatekirjale.xsl	R88f01d984338	content the screen view shows only in print or on click
-unreached	5.2/vastusSaatekirjale.xsl	Re32ceefdbe33	content the screen view shows only in print or on click
+missing	6.0/vastusSaatekirjale.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	7.0/vastusSaatekirjale.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows

@@ -42,6 +42,7 @@ class StrictRuleSyncTest {
         assertEquals(StrictHtmlReconstructor.ALLOWED, new HashSet<>(literal(source, "ALLOWED")));
         assertEquals(StrictHtmlReconstructor.BLOCKS, new HashSet<>(literal(source, "BLOCKS")));
         assertEquals(StrictCatalogue.HEADINGS, new HashSet<>(literal(source, "HEADINGS")));
+        assertEquals(StrictCatalogue.NOTES, new HashSet<>(literal(source, "NOTES")));
         assertEquals(StrictHtmlReconstructor.UNWRAPPED, new HashSet<>(literal(source, "UNWRAPPED")));
         assertTrue(
                 source.contains("\nRISKY = UNSAFE | CONTAINER_TAGS | VOID_DROPPED | REVIEWED_TOO\n"),

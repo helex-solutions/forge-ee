@@ -407,6 +407,22 @@ class StrictHtmlReconstructorTest {
         return Jsoup.parse(reconstruct(input)).body().text();
     }
 
+    /** What Chrome draws: "10" for the first; the refused ones read as 10, 10 and 109 on the page itself. */
+    @Test
+    void onlyContentIsUnwrappedUnderAPrefix() {
+        assertEquals("a 10 b", reconstructText("<p>a <ns:content styleCode='Bold'>1</ns:content>0 b</p>"));
+        assertEquals("a b", reconstructText("<p>a <x:content/>b</p>"));
+        for (String joined : new String[] {
+            "1<ns:br></ns:br>0",
+            "<ns:paragraph>1</ns:paragraph><ns:paragraph>0</ns:paragraph>",
+            "10<ns:sup>9</ns:sup>",
+            "H<ns:sub>2</ns:sub>O",
+            "<ns:table>1</ns:table>",
+            "<a:b:content>1</a:b:content>"
+        }) assertEquals("UNSAFE_FIDELITY", failure("<p>" + joined + "</p>"), joined);
+        assertEquals("UNSAFE_FIDELITY", failure("<p><ns:content style='display:none'>1</ns:content></p>"));
+    }
+
     @Test
     void theOldAnswersTextSizePassesAndNoOtherDoes() {
         var doc = Jsoup.parse(reconstruct("<table style='font-size: 12px;line-height: 17px;'><tr><td><b>Sugu: </b>"

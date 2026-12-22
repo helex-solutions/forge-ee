@@ -319,3 +319,5 @@ unreached	9.0/saatekiri.xsl	Rf5e84c5623c6	objective finding: the cell a red bord
 unreached	9.0/saatekiri.xsl	Rf9223bce0ebf	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	Rfe68d989f74a	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	Rffca83e46a2f	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	6.0/epikriis.xsl	Re67e113293f2	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+unreached	7.0/epikriis.xsl	R37d69565269c	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)

@@ -251,6 +251,13 @@ final class StrictHtmlReconstructor {
             "footnoteref",
             "linkhtml",
             "rendermultimedia");
+    /**
+     * The one CDA narrative name also unwrapped with a namespace prefix, as a document written under a prefix holds it
+     * ({@code ns:content}). A browser draws every prefixed name in the line and nothing else: right for {@code content},
+     * but the page itself joins the lines or the exponent of {@code ns:br}, {@code ns:paragraph} and {@code ns:sup}, so
+     * those still fail.
+     */
+    private static final java.util.regex.Pattern PREFIXED_CONTENT = java.util.regex.Pattern.compile("[^:]+:content");
     /** Kept elements that draw their text smaller than their parent's (rule 8). */
     private static final Set<String> SHRINKING = Set.of("small", "sub", "sup");
 
@@ -436,7 +443,10 @@ final class StrictHtmlReconstructor {
                 }
             }
             // Rule 1: an element that is neither listed nor known to draw inline with its content fails.
-            if (!(ALLOWED.contains(tag) || BLOCKS.contains(tag) || UNWRAPPED.contains(tag))) {
+            if (!(ALLOWED.contains(tag)
+                    || BLOCKS.contains(tag)
+                    || UNWRAPPED.contains(tag)
+                    || PREFIXED_CONTENT.matcher(tag).matches())) {
                 throw new CdaXmlException("UNSAFE_FIDELITY");
             }
             boolean flagged = element.classNames().stream().anyMatch(entry.flagClasses()::contains);
@@ -462,10 +472,13 @@ final class StrictHtmlReconstructor {
                 // that on the page, are unwrapped, so strict would draw the text smaller than the page, down to 6px.
                 throw new CdaXmlException("UNSAFE_FIDELITY");
             }
-            if (record != null && record.heading() != null) {
-                // Rule 13. A heading would close an open paragraph when a browser parses the output.
+            if (record != null
+                    && record.before() != null
+                    && (!record.isNote() || element.select("td").stream().anyMatch(cell -> hasVisibleText(cell)))) {
+                // Rules 13 and 14. A heading or paragraph would close an open paragraph when a browser parses the
+                // output.
                 if (inParagraph(target)) throw new CdaXmlException("UNSAFE_FIDELITY");
-                target.appendElement("h2").text(record.heading());
+                target.appendElement(record.isNote() ? "p" : "h2").text(record.before());
             }
             Element next;
             boolean lineAfter = false;
@@ -495,6 +508,13 @@ final class StrictHtmlReconstructor {
                 next = allowed(element, "span", target);
             } else {
                 next = target;
+            }
+            if (record != null && !record.follows().isEmpty() && !followsOneOf(element, record.follows())) {
+                // Rule 15: the page leaves this cell out of a row without a value for it, in a column its screen hides.
+                // Strict shows the column, so every later value of the row would stand under a wrong heading.
+                Element empty = new Element("td");
+                if (next.hasAttr("rowspan")) empty.attr("rowspan", next.attr("rowspan"));
+                next.before(empty);
             }
             for (Node child : element.childNodes()) copy(child, next, depth + 1, childPreline, inHead);
             // Rule 12: a colour on an element without text shows nothing on the page, so strict says nothing either; a
@@ -536,6 +556,18 @@ final class StrictHtmlReconstructor {
             return false;
         }
 
+        /** Whether the page's own row holds this cell, and the catalogue says that its rowspan of 0 is one row. */
+        private boolean inOwnRow(Element cell) {
+            StrictCatalogue.Record row = cell.parent() == null ? null : record(cell.parent());
+            return row != null && row.ownRow();
+        }
+
+        private boolean followsOneOf(Element cell, Set<String> ids) {
+            Element previous = cell.previousElementSibling();
+            StrictCatalogue.Record record = previous == null ? null : record(previous);
+            return record != null && ids.contains(record.id());
+        }
+
         /** The record a marker on this element names; a marker that is not this render's fails the render. */
         private StrictCatalogue.Record record(Element element) {
             if (!element.hasAttr(StrictInstrumenter.MARKER)) return null;
@@ -571,7 +603,7 @@ final class StrictHtmlReconstructor {
             return Set.of("ltr", "rtl", "auto").contains(dir) ? dir : null;
         }
 
-        private static Element allowed(Element element, String tag, Element target) {
+        private Element allowed(Element element, String tag, Element target) {
             Element next = target.appendElement(tag);
             for (String name : new String[] {"title", "lang"}) {
                 if (element.hasAttr(name)) next.attr(name, element.attr(name));
@@ -588,6 +620,7 @@ final class StrictHtmlReconstructor {
                     if (!element.hasAttr(name)) continue;
                     // HTML's own integer parsing skips ASCII white space only; leading zeros are normalized.
                     String value = element.attr(name).replaceAll("^[ \\t\\n\\f\\r]+|[ \\t\\n\\f\\r]+$", "");
+                    if (name.equals("rowspan") && value.equals("0") && inOwnRow(element)) continue; // Rule 16.
                     if (!value.matches("0*[1-9][0-9]{0,2}")) throw new CdaXmlException("UNSAFE_FIDELITY");
                     int span = Integer.parseInt(value.replaceFirst("^0+", ""));
                     if (span > 100) throw new CdaXmlException("UNSAFE_FIDELITY");
