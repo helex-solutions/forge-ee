@@ -11,10 +11,12 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -260,6 +262,103 @@ class StrictCertificatesTest {
         var english = tables.get(2).select("tr:contains(BCG VACCINE SSI)").first();
         assertEquals("", english.child(0).text(), "no English name, as on the published page");
         assertEquals("05.06.2015", english.child(1).text());
+    }
+
+    /** The passport with the first vaccination given twice and the second, against three diseases, this many times. */
+    private static byte[] repeatedVaccinations(String version, int times) throws Exception {
+        String cda = new String(passport(version), StandardCharsets.UTF_8);
+        var entries = java.util.regex.Pattern.compile("(?s)<entry typeCode=\"COMP\">.*?</entry>")
+                .matcher(cda)
+                .results()
+                .map(java.util.regex.MatchResult::group)
+                .toList();
+        String first = entries.get(0), second = entries.get(1);
+        assertTrue(first.contains(TUBERCULOSIS) && second.contains("Difteeria"));
+        String again = first.replace("\"20150605\"", "\"20160606\"")
+                .replace("sequenceNumber value=\"1\"", "sequenceNumber value=\"2\"")
+                .replace("ABS32413", "ABS2");
+        var more = new StringBuilder(second);
+        for (int i = 2; i <= times; i++)
+            more.append(second.replace("\"20151010\"", "\"%d1010\"".formatted(2014 + i))
+                    .replace("sequenceNumber value=\"2\"", "sequenceNumber value=\"%d\"".formatted(i + 1))
+                    .replace("DIF00028", "DIF" + i));
+        return cda.replace(first, first + again).replace(second, more).getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** Each vaccination of the table by disease, as a browser lays it out: disease, date, number and batch. */
+    private static List<String> byDisease(Element table) {
+        var out = new ArrayList<String>();
+        String disease = null;
+        int left = 0;
+        for (var row : table.select("tr:has(> td)")) {
+            var cells = new ArrayList<>(row.select("> td").eachText());
+            if (left == 0) {
+                disease = cells.removeFirst();
+                left = Integer.parseInt(row.child(0).attr("rowspan"));
+            }
+            left--;
+            if (cells.size() == 1) continue;
+            out.add(String.join(" ", disease, cells.get(0), cells.get(2), cells.getLast()));
+        }
+        assertEquals(0, left);
+        return out;
+    }
+
+    /** What strict does to the table by disease: the spanned name stands in each vaccination's own cell. */
+    private static final Map<StrictCatalogue.Action, StrictEvidence.SiteText> DISEASE_IN_EVERY_ROW =
+            Map.of(StrictCatalogue.Action.KEEP, (site, record) -> {
+                if (!site.id().equals("immunization-additional-table")) return;
+                String disease = null;
+                for (var row : site.select("tr.info-row")) {
+                    var name = row.selectFirst("> td[rowspan]");
+                    if (name != null) disease = name.text();
+                    else row.prependElement("td").text(disease);
+                }
+            });
+
+    /**
+     * The published page names a disease once, in a cell over all its rows. The product owner decided on 2026-12-22 that
+     * strict names it in every vaccination row; nothing else in the table changes.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
+    void theDiseaseStandsInEveryRowOfTheTableByDisease(String version) throws Exception {
+        String name = version + "/immuniseerimispass.xsl";
+        byte[] cda = repeatedVaccinations(version, 3);
+        var expected = new ArrayList<String>();
+        for (String disease : List.of("Difteeria", "Läkaköha", "Teetanus"))
+            expected.addAll(List.of(
+                    disease + " 10.10.2015 2 DIF00028",
+                    disease + " 10.10.2016 3 DIF2",
+                    disease + " 10.10.2017 4 DIF3"));
+        expected.addAll(List.of("Tuberkuloos 05.06.2015 1 ABS32413", "Tuberkuloos 06.06.2016 2 ABS2"));
+
+        var published = org.jsoup.Jsoup.parse(
+                        CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
+                .getElementById("immunization-additional-table");
+        assertEquals(expected, byDisease(published));
+        assertEquals(4, published.select("td[rowspan]").size(), "the page names each disease once");
+
+        var table = strict(cda).select("table").get(1);
+        assertEquals(expected, byDisease(table));
+        var rows = table.select("tr:has(> td)");
+        assertEquals(2 * expected.size(), rows.size());
+        for (int i = 0; i < expected.size(); i++) {
+            var cell = rows.get(2 * i).child(0);
+            assertEquals(expected.get(i).split(" ")[0], cell.text());
+            assertEquals("2", cell.attr("rowspan"), "its row and the row of its source");
+        }
+        StrictEvidence.compare(name, cda, DISEASE_IN_EVERY_ROW);
+        // One row for each disease, as in the published sample, is as it was.
+        StrictEvidence.compare(name, passport(version));
+
+        // The published cell of 51 vaccinations spans 102 rows, more than strict takes; none of ours does.
+        assertEquals(
+                3 * 51 + 2,
+                byDisease(strict(repeatedVaccinations(version, 51))
+                                .select("table")
+                                .get(1))
+                        .size());
     }
 
     /** A disease given without a name is on no part of the published page: the vaccination would show against nothing. */
