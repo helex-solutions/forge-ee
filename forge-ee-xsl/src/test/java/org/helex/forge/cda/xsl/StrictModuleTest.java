@@ -22,7 +22,8 @@ class StrictModuleTest {
      * Modules beside the lab ones that draw, each by a decision of the product owner (PROVENANCE-AND-FIDELITY.md §
      * Forge-owned modules). By name, so that another one needs a decision of its own.
      */
-    private static final java.util.Set<String> DRAWS = java.util.Set.of("controls-tsk-units.xsl");
+    private static final java.util.Set<String> DRAWS =
+            java.util.Set.of("controls-tsk-colonoscopy.xsl", "controls-tsk-units.xsl");
 
     /** Modules that replace a faulty published template by its corrected later version, listed there too. */
     private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");

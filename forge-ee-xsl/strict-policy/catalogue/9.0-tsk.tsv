@@ -2,7 +2,7 @@
 # which has nothing to classify, the stylesheet is 7.0/tsk.xsl line for line.
 # Proposed 2026-12-22 for the owner's approval with the pull request that adds it. As in 7.0, a free text with marks under a
 # prefix ("ns:br", "ns:sup") is refused.
-entry	9.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; several findings of a colonoscopy have a row each, where the page joins them; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -14,6 +14,7 @@ hide	class	show-cell-only-in-print
 preline	class	text-content
 flag	class	red-left-border
 module	strict/labs-tsk.xsl	forge-owned lab view: replaces the template LaboratoorsedUuringud, which the published page fills with its script, with the same table drawn on the server (strict-labs-tsk/baseline holds the reference tables)
+module	strict/controls-tsk-colonoscopy.xsl	forge-owned: the published colonoscopy table with a row for each finding; the page writes the names of several as one word and their sites and details in lists apart
 module	strict/controls-tsk-findings.xsl	forge-owned check: refuses an objective finding with several values or a value that is no number; the page writes the first number beside the first unit, leaves out a text, a range or a code, and computes the body mass index from any two parts
 module	strict/repair-tsk-pulse.xsl	forge-owned: the published template of blood pressure and pulse with the publisher's later space between number and unit; without it 65 1/min reads 651/min
 site	9.0/tsk.xsl	35	meta	DROP	page metadata

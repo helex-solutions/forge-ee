@@ -584,10 +584,12 @@ class StrictCertificatesTest {
 
     /** Each source document of an analysis or a colonoscopy has a line of its own, with its own number. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void severalSourceDocumentsHaveALineEach(String version) throws Exception {
+        // From 8.0 on a lab module draws the analyses.
+        var names = version.compareTo("8") < 0 ? List.of("keskmine", "skoopia2") : List.of("skoopia2");
         String cda = new String(units(version), StandardCharsets.UTF_8);
-        for (String name : List.of("keskmine", "skoopia2")) {
+        for (String name : names) {
             int at = cda.indexOf("extension=\"" + name + "-allikas\"");
             int start = cda.lastIndexOf("<reference", at);
             int end = cda.indexOf("</reference>", at) + "</reference>".length();
@@ -597,7 +599,7 @@ class StrictCertificatesTest {
             cda = cda.substring(0, end) + other + cda.substring(end);
         }
         Document doc = strict(cda.getBytes(StandardCharsets.UTF_8));
-        for (String name : List.of("keskmine", "skoopia2")) {
+        for (String name : names) {
             var cell = doc.selectFirst("td:contains(nr " + name + "-allikas)");
             assertEquals("Ambulatoorne epikriis nr " + name + "-allikas Statsionaarne epikriis nr teine", cell.text());
             assertEquals(1, cell.select("br").size(), name);
@@ -865,7 +867,7 @@ class StrictCertificatesTest {
 
     /** Each finding of a colonoscopy has a row, beside its own site and detail; the page writes the names as one word. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void eachFindingOfAColonoscopyHasARow(String version) throws Exception {
         byte[] cda = units(version);
         String heading = "h2:containsOwn(Koloskoopia uuringud) + table";

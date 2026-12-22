@@ -70,6 +70,9 @@ final class StrictEvidence {
     /** Writes a table that is the published one unless a unit or a second result differs, so it is read as the page. */
     private static final String UNITS = "strict/controls-tsk-units.xsl";
 
+    /** Likewise, unless a colonoscopy has several findings. */
+    private static final String COLONOSCOPY = "strict/controls-tsk-colonoscopy.xsl";
+
     /** The published blood pressure and pulse but for a space before the unit, which strict adds to the page. */
     private static final String PULSE = "strict/repair-tsk-pulse.xsl";
 
@@ -101,7 +104,7 @@ final class StrictEvidence {
                                 new java.io.StringReader("<xsl:stylesheet version=\"3.0\""
                                         + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
                                         + file
-                                        + "\"/>"
+                                        + "\"/><xsl:include href=\"../" + COLONOSCOPY + "\"/>"
                                         + (entry.modules().contains(UNITS)
                                                 ? "<xsl:include href=\"../" + UNITS + "\"/>"
                                                 : "")
