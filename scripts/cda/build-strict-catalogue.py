@@ -119,8 +119,8 @@ PLACE_STYLES = {
     'display': r'inline-block|inline-table',
     'float': r'right',
     'font-size': r'[89]px|[1-9][0-9]px',
-    'color': r'(?!transparent|white|#fff)(?:#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]+)',
-    'background-color': r'(?!black|#000)(?:#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]+)',
+    'color': r'red',
+    'background-color': r'#ebf1de|#f3f3f3',
 }
 PLACE_EXPLAINED = {'color', 'background-color', 'height', 'font-size', 'float'}
 PLACE_COMPUTED = {'width', 'min-width', 'max-width'}
