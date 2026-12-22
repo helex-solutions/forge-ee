@@ -125,7 +125,7 @@
 
   <xsl:function name="fr:denied" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="exists($e/@negationInd[not(normalize-space(.) = ('false', '0'))]) or $e/ns:statusCode/@code = ('cancelled', 'nullified')"/>
+    <xsl:sequence select="exists($e/@negationInd[not(normalize-space(.) = ('false', '0'))]) or $e/ns:statusCode/@code/normalize-space(.) = ('cancelled', 'nullified')"/>
   </xsl:function>
 
   <xsl:template match="ns:structuredBody//*[fr:denied(.)]" mode="fr:page" priority="3"/>
@@ -134,7 +134,7 @@
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="results" select="$e/*/ns:observation[not(fr:denied(.))][fr:plain(ns:interpretationCode[1]/@displayName) = 'protseduuri õnnestumine']"/>
     <xsl:sequence select="string-join((if ($results/ns:value/@value = ('false', '0')) then 'Protseduuri õnnestumine: Ei' else (),
-                                       if ($e/ns:statusCode/@code = 'aborted') then 'katkestatud' else ()), ', ')[. != '']"/>
+                                       if ($e/ns:statusCode/@code/normalize-space(.) = 'aborted') then 'katkestatud' else ()), ', ')[. != '']"/>
   </xsl:function>
 
   <xsl:template match="ns:structuredBody//*[self::ns:procedure or self::ns:substanceAdministration][fr:failure(.)]/ns:code[1]/@displayName" mode="fr:page">
@@ -676,7 +676,7 @@
               and not($names/@code = ('12.14', '12.16') and $s/ancestor::ns:section[1]/ns:code/@code = 'CPR')
               and (self::ns:procedure or empty(($facts, .//*[fr:is-statement(.)])))
               or exists(($names, ns:code)/ns:originalText[normalize-space(.)][not($shown(@fr-id || 't'))])"/>
-          <xsl:variable name="other" select="ns:statusCode/@code[not(. = ('', 'active', 'completed', 'new', 'normal', 'aborted'))]/string()"/>
+          <xsl:variable name="other" select="ns:statusCode/@code[not(normalize-space(.) = ('', 'active', 'completed', 'new', 'normal', 'aborted'))]/string()"/>
           <xsl:if test="exists(($lost, $below, $other)) or $unnamed or ($failure and not($shown($names/@fr-id || 'n')))">
             <li>
               <xsl:if test="normalize-space($name)"><b><xsl:value-of select="$name"/></b></xsl:if>

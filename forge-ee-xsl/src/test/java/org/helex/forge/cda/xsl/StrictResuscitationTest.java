@@ -223,7 +223,7 @@ class StrictResuscitationTest {
 
     /** The page would show each as a fact. */
     @ParameterizedTest
-    @CsvSource({"negationInd=\"true\",''", "negationInd=\"1\",''", "'',cancelled", "'',nullified"})
+    @CsvSource({"negationInd=\"true\",''", "negationInd=\"1\",''", "'',cancelled", "'',nullified", "'',' cancelled'"})
     void whatIsDeniedOrCancelledIsNoFact(String attribute, String status) throws Exception {
         String cda = sample();
         int at = cda.indexOf("displayName=\"Endotrahheaalne intubatsioon\"");
