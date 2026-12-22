@@ -1151,23 +1151,126 @@ class StrictCertificatesTest {
                         .size());
     }
 
+    private static final String WORDS = "[ei saa töödelda]";
+    private static final String TOP_LINE = "Osa sellest dokumendist ei saanud töödelda.";
+
+    /** The page of a document of which this many parts give way: the words as often, and the line at the top. */
+    private static Document marked(byte[] cda, int parts, String why) {
+        var rendered = CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS);
+        Document doc = Jsoup.parse(rendered.html());
+        String text = doc.body().text();
+        assertEquals(parts, rendered.unprocessedParts(), why + ": " + text);
+        assertTrue(text.startsWith(TOP_LINE), why + ": " + text);
+        assertEquals(parts + 1, text.split(java.util.regex.Pattern.quote(WORDS), -1).length - 1, why + ": " + text);
+        return doc;
+    }
+
+    /** The text of each cell of each row of each table, cells and tables apart. */
+    private static List<List<List<String>>> cells(Document doc) {
+        return doc.select("table").stream()
+                .map(table -> table.select("tr").stream()
+                        .map(tr -> tr.children().stream()
+                                .map(td -> td.text().strip())
+                                .toList())
+                        .toList())
+                .toList();
+    }
+
     /** A disease given without a name is on no part of the published page: the vaccination would show against nothing. */
     @ParameterizedTest
     @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
-    void aDiseaseWithoutANameIsRefused(String version) throws Exception {
+    void aDiseaseWithoutANameHasTheWordsInItsPlace(String version) throws Exception {
         for (String name : List.of("", "displayName=\" \"")) {
-            byte[] cda = passportFor(version, "999", name);
-            var refusal =
-                    assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
-            assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+            Document doc = marked(passportFor(version, "110", name), 2, version);
+            for (int table : List.of(0, 1)) {
+                var row = doc.select("table").get(table).select("tr:contains(BCG VACCINE SSI)");
+                assertEquals(WORDS, row.first().child(0).text(), version);
+                assertEquals("05.06.2015", row.first().child(1).text(), version);
+            }
+            assertEquals(
+                    "Tuberculosis",
+                    doc.select("table")
+                            .get(2)
+                            .select("tr:contains(BCG VACCINE SSI)")
+                            .first()
+                            .child(0)
+                            .text());
         }
         // The sample's second vaccination, against three diseases, with none of them given.
         byte[] none = replaced(passport(version), "<methodCode code=\"(?:102|105|109)\"[^>]*/>", "");
         String page = CdaStylesheets.render(none, CdaStylesheets.Scripts.KEEP).html();
         assertTrue(page.contains("10.10.2015") && !page.contains("Difteeria"), "the published page names no disease");
-        var refusal =
-                assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(none, StrictEvidence.OPTIONS));
-        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+        Document doc = marked(none, 2, version);
+        for (int table : List.of(0, 1))
+            assertEquals(
+                    WORDS,
+                    doc.select("table")
+                            .get(table)
+                            .select("tr:contains(10.10.2015)")
+                            .first()
+                            .child(0)
+                            .text());
+    }
+
+    /**
+     * The passport with the parts of its first vaccination, against tuberculosis, in this order: v its vaccine, n its next
+     * vaccination, o something else with a number of its own.
+     */
+    private static byte[] parts(String version, String order) throws Exception {
+        String xml = new String(passport(version), StandardCharsets.UTF_8).replaceAll("(?s)<!--.*?-->", "");
+        var part = java.util.regex.Pattern.compile("(?s)<entryRelationship\\b.*?</entryRelationship>\\s*")
+                .matcher(xml);
+        assertTrue(part.find());
+        String vaccine = part.group();
+        int start = part.start();
+        assertTrue(part.find());
+        String next = part.group();
+        assertTrue(vaccine.contains("<substanceAdministration") && next.contains("<procedure"));
+        var parts = new StringBuilder();
+        for (char c : order.toCharArray())
+            parts.append(
+                    c == 'v'
+                            ? vaccine
+                            : c == 'n'
+                                    ? next
+                                    : "<entryRelationship typeCode=\"REFR\"><sequenceNumber value=\"7\"/></entryRelationship>");
+        return (xml.substring(0, start) + parts + xml.substring(part.end())).getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** BT-57: the words in the cells of the part that the page does not find, and no value of the other part. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
+    void aPartOfAVaccinationThatStandsElsewhereGivesWay(String version) throws Exception {
+        var published = cells(strict(parts(version, "vn")));
+        assertEquals(cells(strict(passport(version))), published);
+        // The cells of the vaccine, and that of the next vaccination, in each table; the second has no dose.
+        var vaccine = List.of(List.of(2, 3, 4, 5), List.of(2, 3, 7), List.of(2, 3, 4, 5));
+        var next = List.of(6, 4, 6);
+        for (String order : List.of("nv", "n", "ov", "ovn", "on", "von", "v", "o", "", "vv", "nn", "vnn")) {
+            boolean lostVaccine = order.lastIndexOf('v') > 0;
+            boolean lostNext = order.startsWith("n") || order.lastIndexOf('n') > 1;
+            boolean noVaccine = !order.contains("v");
+            boolean noNext = !order.contains("n");
+            byte[] cda = parts(version, order);
+            String what = version + " " + order;
+            int words = (lostVaccine ? 11 : 0) + (lostNext ? 3 : 0);
+            Document doc = words == 0 ? strict(cda) : marked(cda, words, what);
+            var expected = new ArrayList<List<List<String>>>();
+            for (int table = 0; table < 3; table++) {
+                var rows = new ArrayList<List<String>>();
+                for (var row : published.get(table)) {
+                    var cells = new ArrayList<>(row);
+                    if (row.contains("BCG VACCINE SSI")) {
+                        for (int cell : vaccine.get(table))
+                            if (lostVaccine || noVaccine) cells.set(cell, lostVaccine ? WORDS : "");
+                        if (lostNext || noNext) cells.set(next.get(table), lostNext ? WORDS : "");
+                    }
+                    rows.add(cells);
+                }
+                expected.add(rows);
+            }
+            assertEquals(expected, cells(doc), what);
+        }
     }
 
     /** The heading of the regrouped table is ours and of a lower level, so the published ones still name the parts. */
@@ -1192,6 +1295,55 @@ class StrictCertificatesTest {
         String changed = xml.replaceAll(pattern, by);
         assertFalse(changed.equals(xml), pattern);
         return changed.getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** BT-58: the words once for each cause that the page leaves out, after its last table of causes. */
+    @ParameterizedTest
+    @ValueSource(strings = {"7.0", "8.0", "9.0"})
+    void aCauseOfDeathThatThePageLeavesOutHasTheWords(String version) throws Exception {
+        String cause = "<observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"x\"/>"
+                + "<value xsi:type=\"CD\" code=\"I99\" displayName=\"kadunud\"/>%s</observation>";
+        String kind = "<interpretationCode code=\"%s\"/>";
+        String organizer =
+                "<entry><organizer classCode=\"CLUSTER\" moodCode=\"EVN\"><component>%s</component></organizer></entry>";
+        for (String sample : DEATH_NOTICES) {
+            byte[] cda = deathNotice(version, sample);
+            assertFalse(strict(cda).body().text().contains(WORDS), sample);
+            if (sample.equals("CDA_Surmateatis")) continue;
+            String unknown = cause.formatted(kind.formatted("UUS"));
+            String lost = "<entry>" + unknown + "</entry><entry>" + cause.formatted("") + "</entry>"
+                    + organizer.formatted(unknown);
+            // Known, but in a place where the page does not look for that kind.
+            String misplaced = "<entry>" + cause.formatted(kind.formatted("DEATH_OTHER_COND")) + "</entry>"
+                    + organizer.formatted(cause.formatted(kind.formatted("DEATH_DIR_CAUSE")));
+            String known = "<entry>" + cause.formatted(kind.formatted("DEATH_DIR_CAUSE")) + "</entry>"
+                    + organizer.formatted(cause.formatted(kind.formatted("DEATH_OTHER_COND")));
+            String at = "(?s)(<code code=\"P?_?DEATH_CAUSE\".*?)(</section>)";
+            assertFalse(
+                    strict(replaced(cda, at, "$1" + known + "$2")).body().text().contains(WORDS), sample);
+            for (var added : List.of(java.util.Map.entry(lost, 3), java.util.Map.entry(misplaced, 2))) {
+                String what = version + " " + sample + " " + added.getValue();
+                byte[] with = replaced(cda, at, "$1" + added.getKey() + "$2");
+                Document doc = marked(with, added.getValue(), what);
+                assertFalse(doc.body().text().contains("kadunud"), what);
+                var block = doc.select("h2:containsOwn(Surma põhjuse andmed)")
+                        .first()
+                        .parent();
+                int parts = added.getValue();
+                var last = block.children().subList(block.childrenSize() - parts, block.childrenSize());
+                for (var paragraph : last) {
+                    assertEquals("p", paragraph.normalName(), what);
+                    assertEquals(WORDS, paragraph.text(), what);
+                }
+                last.forEach(org.jsoup.nodes.Node::remove);
+                String page = doc.body().text();
+                assertEquals(
+                        strict(cda).body().text(),
+                        page.substring(page.indexOf(WORDS + ".") + WORDS.length() + 1)
+                                .strip(),
+                        what);
+            }
+        }
     }
 
     /** The perinatal notice of a patient whose identifier is of no kind the page knows, so it shows the OID too. */

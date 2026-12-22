@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/certificatemain.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- dokumendi tüüp (tehniline) -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Standardi versiooni number: Nõusolek terviseandmete kasutamiseks, versioon nr 1-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.298.1"/>
+	<!-- dokumendi number -->
+	<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="30347b5d-fe66-4448-8bf6-1a61df216897"/>
+	<!-- dokumendi tüüp -->
+	<code code="88" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.7" codeSystemName="Dokumendi tüüp" displayName="Nõusolek terviseandmete avamiseks"/>
+	<!-- dokumendi nimetus -->
+	<title>Nõusolek terviseandmete avamiseks</title>
+	<!-- dokumendi koostamise kuupäev-->
+	<!-- Kuupäeva vahemiku puhul näitab low koostamise aega ja high value tahteavalduse vaikimisi kehtimise kuupäeva. -->
+	<effectiveTime value="201609221755"/>	
+	<!-- konfidentsiaalsuse tunnus -->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud"/>
+	<!-- dokumendi keel -->
+	<languageCode code="EST"/>
+	<!-- -dokumendi versiooni number -->
+	<versionNumber value="1"/>
+	<!-- PATSIENDI ANDMED ALGUS-->
+	<recordTarget typeCode="RCT">
+		<!-- dokumendiga seotud patsiendi roll -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi isikukood -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<addr>
+				<country>EST</country>
+				<county>Harju</county>
+				<city>Tallinn</city>
+				<!--aadress struktureerimata kujul
+							<ns:streetAddressLine>J.Sütiste 19</ns:streetAddressLine>-->
+				<streetName>J.Sütiste</streetName>
+				<houseNumber>19</houseNumber>
+				<!--EHAKi kood-->
+				<unitID>0784</unitID>
+				<postalCode>50700</postalCode>
+			</addr>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- patsiendi nimi algus -->
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+				</name>
+				<!-- patsiendi nimi lõpp-->
+				<birthTime value="19890505"/>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- PATSIENDI JA USALDUSISIKU ANDMED LÕPP-->
+	<!-- DOKUMENDI AUTOR ALGUS -->
+	<author typeCode="AUT">
+		<!-- dokumendi koostamise aeg-->
+		<time value="200705051755"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- dokumendi vastutav autor (patsient, patsiendi esindaja) isikukood-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+			<!--  nime algus-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Katy</given>
+					<!--  perekonnanimi-->
+					<family>Cuusk</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+         	<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+			<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+		</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- DOKUMENDI AUTOR LÕPP-->
+	<!--DOKUMENDI SISESTAJA ALGUS-->
+	<dataEnterer>
+		<!-- dokumendi koostamise aeg-->
+		<time value="200705051755"/>
+		<assignedEntity>
+			<!-- dokumendi sisestaja (patsient, patsiendi esindaja või volitatud töötaja) isikukood-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48512159978"/>
+			<assignedPerson>
+			<name>
+					<!-- eesnimi -->
+					<given>Mirjam</given>
+					<!--  perekonnanimi-->
+					<family>Võsaülane</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+				<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+				<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+				</representedOrganization>
+		</assignedEntity>
+	</dataEnterer>
+	<!--DOKUMENDI SISESTAJA LÕPP-->
+	<!-- VASTUTAJA ANDMED - vastutav autor-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja isikukood-->
+				<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+				<!-- vastutaja nimi-->
+				<name>Katy Cuusk</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- VASTUTAJA ANDMED LÕPP-->
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component typeCode="COMP">
+				<!-- Mall: Tervishoiuteenuse tahte sektsioon -->
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kodeering -->
+					<!-- mis tüüpi sektsiooniga on tegu, tervishoiuteenuse tahteavaldus "WILL"-->
+					<code code="WILL" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.9" codeSystemName="Sektsiooni kodeering" displayName="Tahteavaldus tervishoiuteenuse osutamiseks"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Terviseandmete avamise otsus</title>
+					<!-- nõusoleku tekst (sektsiooni sisu inimloetaval kujul) -->
+					<text>
+						<list>
+							<item>
+								<caption>Keeldumine terviseandmete avamisest Kaitseministeeriumi asutustele</caption>
+								<content>Keeldun nõusoleku andmisest minu terviseandmete kasutamiseks kaitseväekohustuse või Kaitseliidu liikmesusega seotud toiminguteks seaduses sätestatud viisil ja korras. Õigus andmetele juurdepääsuks puudub Kaitseressursside Ameti arstlikku komisjoni, Kaitseväe arstlikku komisjoni ja Kaitseministeeriumi arstlikku vaidekomisjoni kuuluvatel arstidel.</content>							
+							</item>
+						</list>
+					</text>
+					<!-- Mall: Nõusolek terviseandmete avamiseks [1..*] -->
+					<entry typeCode="COMP">
+						<!-- negationInd="true" näitab nõusoleku puudumist  -->
+						<act classCode="CONS" moodCode="EVN" negationInd="true">
+							<!-- tervishoiuteenuse tahteavalduse liik -->
+							<code code="425691002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Consent given for electronic record sharing "/>
+							<!-- staatus (tehniline kood), alati "completed" -->
+							<statusCode code="completed"/>
+							<effectiveTime>
+								<!-- kehtivuse alguskuupäev : dokumendi koostamise kuupäev-->
+								<low value="20160922"/>
+								<!-- kehtivuse lõppkuupäev puudub
+								<high value="20160923"/>
+								 -->
+							</effectiveTime>
+							<participant typeCode="PRCP">
+								<!-- SDLOC - service delivery location -->
+								<participantRole classCode="SDLOC">
+									<!-- asutuse kood -->
+									<!-- Kaitseressursside Amet : 70007647  -->
+									<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70007647"/>
+								</participantRole>
+							</participant>
+						</act>
+					</entry>
+					<entry typeCode="COMP">
+						<!-- negationInd="true" näitab nõusoleku puudumist  -->
+						<act classCode="CONS" moodCode="EVN" negationInd="true">
+							<code code="425691002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Consent given for electronic record sharing "/>
+							<!-- alati "completed" -->
+							<statusCode code="completed"/>
+							<effectiveTime>
+								<!-- kehtivuse alguskuupäev : dokumendi koostamise kuupäev-->
+								<low value="20160922"/>
+								<!-- kehtivuse lõppkuupäev puudub
+								<high value="20160923"/>
+								 -->
+							</effectiveTime>
+							<!-- asutus -->
+							<participant typeCode="PRCP">
+								<participantRole classCode="SDLOC">
+									<!-- 	Kaitsevägi : 70008641 -->
+									<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70008641"/>
+								</participantRole>
+							</participant>
+						</act>
+					</entry>
+					<entry typeCode="COMP">
+						<!-- negationInd="true" näitab nõusoleku puudumist  -->
+						<act classCode="CONS" moodCode="EVN" negationInd="true">
+							<code code="425691002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Consent given for electronic record sharing "/>
+							<!-- alati "completed" -->
+							<statusCode code="completed"/>
+							<effectiveTime>
+								<!-- kehtivuse alguskuupäev : dokumendi koostamise kuupäev-->
+								<low value="20160922"/>
+								<!-- kehtivuse lõppkuupäev puudub
+								<high value="20160923"/>
+								 -->
+							</effectiveTime>
+							<!-- asutus -->
+							<participant typeCode="PRCP">
+								<participantRole classCode="SDLOC">
+									<!-- 		Kaitseministeerium  : 70004502 -->
+									<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70004502"/>
+								</participantRole>
+							</participant>
+						</act>
+					</entry>
+				</section>
+			</component>
+			<!--tervishoiuteenuse tahteavaldus "WILL" lõpp-->
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>
