@@ -48,10 +48,13 @@ class StrictColumnsTest {
             StrictEvidence.compare(page.entry(), bare);
             if (StrictPages.published(bare).contains("rowspan=\"0\"")) withZero.add(page.entry());
         }
+        // The tsk pages have such a row in their lab table alone, which no document here reaches. If their pathology
+        // table wrote a 0 too, they would be in the other set and this test would fail.
         var listed = new TreeSet<String>();
         for (String entry : StrictCatalogue.pinned().entries().keySet())
-            if (StrictCatalogue.pinned().entry(entry).records().values().stream()
-                    .anyMatch(StrictCatalogue.Record::ownRow)) listed.add(entry);
+            if (!entry.endsWith("/tsk.xsl")
+                    && StrictCatalogue.pinned().entry(entry).records().values().stream()
+                            .anyMatch(StrictCatalogue.Record::ownRow)) listed.add(entry);
         assertEquals(listed, withZero);
     }
 
