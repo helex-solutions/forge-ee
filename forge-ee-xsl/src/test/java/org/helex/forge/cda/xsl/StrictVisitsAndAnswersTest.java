@@ -224,7 +224,7 @@ class StrictVisitsAndAnswersTest {
      */
     @Test
     void aPageThatMarksNoLabResultSaysSo() throws Exception {
-        String note = StrictCatalogue.NOTES.iterator().next();
+        String note = "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.";
         String before = "p:containsOwn(" + note + ") + table";
         var shown = new java.util.TreeSet<String>();
         for (StrictPages.Page page : allPages()) {
