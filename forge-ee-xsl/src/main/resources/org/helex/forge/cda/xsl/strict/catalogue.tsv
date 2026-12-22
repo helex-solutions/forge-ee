@@ -375,6 +375,39 @@ select	6.0/epikriis.xsl	id-prefix	div-radioloogiaulesvote-
 select	6.0/epikriis.xsl	id-prefix	div-radioloogiauuring-
 select	6.0/epikriis.xsl	id-prefix	div-uuring-
 select	6.0/epikriis.xsl	id-prefix	print-
+entry	6.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	6.0/immuniseerimiseTeatis.xsl	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d
+hide	6.0/immuniseerimiseTeatis.xsl	id	print-select
+hide	6.0/immuniseerimiseTeatis.xsl	class	show-in-print
+hide	6.0/immuniseerimiseTeatis.xsl	class	show-text-in-print
+hide	6.0/immuniseerimiseTeatis.xsl	class	show-cell-in-print
+hide	6.0/immuniseerimiseTeatis.xsl	class	hide-in-browser
+hide	6.0/immuniseerimiseTeatis.xsl	id	print-version-part
+hide	6.0/immuniseerimiseTeatis.xsl	class	openable
+hide	6.0/immuniseerimiseTeatis.xsl	class	show-cell-only-in-print
+preline	6.0/immuniseerimiseTeatis.xsl	class	text_content
+select	6.0/immuniseerimiseTeatis.xsl	id	header-table
+select	6.0/immuniseerimiseTeatis.xsl	id	main-container
+select	6.0/immuniseerimiseTeatis.xsl	id	menu-list
+select	6.0/immuniseerimiseTeatis.xsl	id	menu-list-container
+select	6.0/immuniseerimiseTeatis.xsl	id	part-anamnees
+select	6.0/immuniseerimiseTeatis.xsl	id	part-imm
+select	6.0/immuniseerimiseTeatis.xsl	id	part-mantoux
+select	6.0/immuniseerimiseTeatis.xsl	id	part-remarks
+select	6.0/immuniseerimiseTeatis.xsl	id	part-side
+select	6.0/immuniseerimiseTeatis.xsl	id	print-select
+select	6.0/immuniseerimiseTeatis.xsl	id	print-table
+select	6.0/immuniseerimiseTeatis.xsl	id	print-version-all
+select	6.0/immuniseerimiseTeatis.xsl	id	print-version-part
+select	6.0/immuniseerimiseTeatis.xsl	id	show-all-hidden-link
+select	6.0/immuniseerimiseTeatis.xsl	id	side-bar
+select	6.0/immuniseerimiseTeatis.xsl	id	side-bar-footer
+select	6.0/immuniseerimiseTeatis.xsl	id	tele-med-block
+select	6.0/immuniseerimiseTeatis.xsl	id	top-small-table
+select	6.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
+select	6.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
+select	6.0/immuniseerimiseTeatis.xsl	id-prefix	div-
+select	6.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
 entry	6.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
 resource	6.0/saatekiri.xsl	6.0/saatekiri.xsl	37cda497a4f5fd87d5369a0dddc667c8922868c085146e9941677577cdfda4e1
 hide	6.0/saatekiri.xsl	id	print-select
@@ -665,6 +698,39 @@ select	7.0/epikriis.xsl	id-prefix	div-radioloogiaulesvote-
 select	7.0/epikriis.xsl	id-prefix	div-radioloogiauuring-
 select	7.0/epikriis.xsl	id-prefix	div-uuring-
 select	7.0/epikriis.xsl	id-prefix	print-
+entry	7.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	7.0/immuniseerimiseTeatis.xsl	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06
+hide	7.0/immuniseerimiseTeatis.xsl	id	print-select
+hide	7.0/immuniseerimiseTeatis.xsl	class	show-in-print
+hide	7.0/immuniseerimiseTeatis.xsl	class	show-text-in-print
+hide	7.0/immuniseerimiseTeatis.xsl	class	show-cell-in-print
+hide	7.0/immuniseerimiseTeatis.xsl	class	hide-in-browser
+hide	7.0/immuniseerimiseTeatis.xsl	id	print-version-part
+hide	7.0/immuniseerimiseTeatis.xsl	class	openable
+hide	7.0/immuniseerimiseTeatis.xsl	class	show-cell-only-in-print
+preline	7.0/immuniseerimiseTeatis.xsl	class	text_content
+select	7.0/immuniseerimiseTeatis.xsl	id	header-table
+select	7.0/immuniseerimiseTeatis.xsl	id	main-container
+select	7.0/immuniseerimiseTeatis.xsl	id	menu-list
+select	7.0/immuniseerimiseTeatis.xsl	id	menu-list-container
+select	7.0/immuniseerimiseTeatis.xsl	id	part-anamnees
+select	7.0/immuniseerimiseTeatis.xsl	id	part-imm
+select	7.0/immuniseerimiseTeatis.xsl	id	part-mantoux
+select	7.0/immuniseerimiseTeatis.xsl	id	part-remarks
+select	7.0/immuniseerimiseTeatis.xsl	id	part-side
+select	7.0/immuniseerimiseTeatis.xsl	id	print-select
+select	7.0/immuniseerimiseTeatis.xsl	id	print-table
+select	7.0/immuniseerimiseTeatis.xsl	id	print-version-all
+select	7.0/immuniseerimiseTeatis.xsl	id	print-version-part
+select	7.0/immuniseerimiseTeatis.xsl	id	show-all-hidden-link
+select	7.0/immuniseerimiseTeatis.xsl	id	side-bar
+select	7.0/immuniseerimiseTeatis.xsl	id	side-bar-footer
+select	7.0/immuniseerimiseTeatis.xsl	id	tele-med-block
+select	7.0/immuniseerimiseTeatis.xsl	id	top-small-table
+select	7.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
+select	7.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
+select	7.0/immuniseerimiseTeatis.xsl	id-prefix	div-
+select	7.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
 entry	7.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
 resource	7.0/saatekiri.xsl	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55
 hide	7.0/saatekiri.xsl	id	print-select
@@ -873,6 +939,39 @@ select	8.0/epikriis.xsl	id-prefix	div-radioloogiaulesvote-
 select	8.0/epikriis.xsl	id-prefix	div-radioloogiauuring-
 select	8.0/epikriis.xsl	id-prefix	div-uuring-
 select	8.0/epikriis.xsl	id-prefix	print-
+entry	8.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	8.0/immuniseerimiseTeatis.xsl	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d
+hide	8.0/immuniseerimiseTeatis.xsl	id	print-select
+hide	8.0/immuniseerimiseTeatis.xsl	class	show-in-print
+hide	8.0/immuniseerimiseTeatis.xsl	class	show-text-in-print
+hide	8.0/immuniseerimiseTeatis.xsl	class	show-cell-in-print
+hide	8.0/immuniseerimiseTeatis.xsl	class	hide-in-browser
+hide	8.0/immuniseerimiseTeatis.xsl	id	print-version-part
+hide	8.0/immuniseerimiseTeatis.xsl	class	openable
+hide	8.0/immuniseerimiseTeatis.xsl	class	show-cell-only-in-print
+preline	8.0/immuniseerimiseTeatis.xsl	class	text_content
+select	8.0/immuniseerimiseTeatis.xsl	id	header-table
+select	8.0/immuniseerimiseTeatis.xsl	id	main-container
+select	8.0/immuniseerimiseTeatis.xsl	id	menu-list
+select	8.0/immuniseerimiseTeatis.xsl	id	menu-list-container
+select	8.0/immuniseerimiseTeatis.xsl	id	part-anamnees
+select	8.0/immuniseerimiseTeatis.xsl	id	part-imm
+select	8.0/immuniseerimiseTeatis.xsl	id	part-mantoux
+select	8.0/immuniseerimiseTeatis.xsl	id	part-remarks
+select	8.0/immuniseerimiseTeatis.xsl	id	part-side
+select	8.0/immuniseerimiseTeatis.xsl	id	print-select
+select	8.0/immuniseerimiseTeatis.xsl	id	print-table
+select	8.0/immuniseerimiseTeatis.xsl	id	print-version-all
+select	8.0/immuniseerimiseTeatis.xsl	id	print-version-part
+select	8.0/immuniseerimiseTeatis.xsl	id	show-all-hidden-link
+select	8.0/immuniseerimiseTeatis.xsl	id	side-bar
+select	8.0/immuniseerimiseTeatis.xsl	id	side-bar-footer
+select	8.0/immuniseerimiseTeatis.xsl	id	tele-med-block
+select	8.0/immuniseerimiseTeatis.xsl	id	top-small-table
+select	8.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
+select	8.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
+select	8.0/immuniseerimiseTeatis.xsl	id-prefix	div-
+select	8.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
 entry	8.0/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it
 resource	8.0/saatekiri.xsl	8.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.0/saatekiri.xsl	8.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -1503,6 +1602,39 @@ select	9.0/epikriis.xsl	id-prefix	div-radioloogiaulesvote-
 select	9.0/epikriis.xsl	id-prefix	div-radioloogiauuring-
 select	9.0/epikriis.xsl	id-prefix	div-uuring-
 select	9.0/epikriis.xsl	id-prefix	print-
+entry	9.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	9.0/immuniseerimiseTeatis.xsl	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d
+hide	9.0/immuniseerimiseTeatis.xsl	id	print-select
+hide	9.0/immuniseerimiseTeatis.xsl	class	show-in-print
+hide	9.0/immuniseerimiseTeatis.xsl	class	show-text-in-print
+hide	9.0/immuniseerimiseTeatis.xsl	class	show-cell-in-print
+hide	9.0/immuniseerimiseTeatis.xsl	class	hide-in-browser
+hide	9.0/immuniseerimiseTeatis.xsl	id	print-version-part
+hide	9.0/immuniseerimiseTeatis.xsl	class	openable
+hide	9.0/immuniseerimiseTeatis.xsl	class	show-cell-only-in-print
+preline	9.0/immuniseerimiseTeatis.xsl	class	text_content
+select	9.0/immuniseerimiseTeatis.xsl	id	header-table
+select	9.0/immuniseerimiseTeatis.xsl	id	main-container
+select	9.0/immuniseerimiseTeatis.xsl	id	menu-list
+select	9.0/immuniseerimiseTeatis.xsl	id	menu-list-container
+select	9.0/immuniseerimiseTeatis.xsl	id	part-anamnees
+select	9.0/immuniseerimiseTeatis.xsl	id	part-imm
+select	9.0/immuniseerimiseTeatis.xsl	id	part-mantoux
+select	9.0/immuniseerimiseTeatis.xsl	id	part-remarks
+select	9.0/immuniseerimiseTeatis.xsl	id	part-side
+select	9.0/immuniseerimiseTeatis.xsl	id	print-select
+select	9.0/immuniseerimiseTeatis.xsl	id	print-table
+select	9.0/immuniseerimiseTeatis.xsl	id	print-version-all
+select	9.0/immuniseerimiseTeatis.xsl	id	print-version-part
+select	9.0/immuniseerimiseTeatis.xsl	id	show-all-hidden-link
+select	9.0/immuniseerimiseTeatis.xsl	id	side-bar
+select	9.0/immuniseerimiseTeatis.xsl	id	side-bar-footer
+select	9.0/immuniseerimiseTeatis.xsl	id	tele-med-block
+select	9.0/immuniseerimiseTeatis.xsl	id	top-small-table
+select	9.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
+select	9.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
+select	9.0/immuniseerimiseTeatis.xsl	id-prefix	div-
+select	9.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
 entry	9.0/saatekiri.xsl	pilot	second pilot entry: real referral samples without lab sections; classification approved by the owner 2026-12-16
 resource	9.0/saatekiri.xsl	9.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	9.0/saatekiri.xsl	9.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -2066,6 +2198,28 @@ record	R87e285ebaabf	6.0/epikriis.xsl	cceea85e1a391f8c0dbbcf4c465dbf62c56c955f6d
 record	Rf88ef7506d0a	6.0/epikriis.xsl	cceea85e1a391f8c0dbbcf4c465dbf62c56c955f6d423eca66714afba22919e2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[33]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
 record	R746fbb9c7e14	6.0/epikriis.xsl	cceea85e1a391f8c0dbbcf4c465dbf62c56c955f6d423eca66714afba22919e2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[33]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
 record	R5ad260379514	6.0/epikriis.xsl	cceea85e1a391f8c0dbbcf4c465dbf62c56c955f6d423eca66714afba22919e2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[34]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Ra8c1d02f7b9e	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	Rff52ef6e14a3	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	Rec7d785bf37e	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; it only opens and closes content that is kept
+record	R3c7cb73b749e	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	Ra812aafb5884	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	print stylesheet; print layout is not rendered
+record	Rb81e20ef3a52	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu, print button and logo
+record	R0d6daf7b556c	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	KEEP	document number and version shown only in print; not repeated on screen
+record	R8efb2f79dbb6	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/a[1]	a	DROP	show-all toggle link; the content it reveals is kept
+record	R12dd5a67f523	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/thead[1]/tr[1]/th[8]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rde26cfbca3c0	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/input[1]	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	Rcbfd0a70c559	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/label[1]	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	R3d9b95a4e176	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	vaccine code, vaccinator and specialty, hidden until opened on screen
+record	R05acc8a30b38	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[6]/tr[1]	tr	KEEP	age group of a former child health check notice, shown only in print
+record	R12dc69d6d3d2	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	address of the author's institution, shown only in print
+record	R37bf64a4e907	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	phone of the author's institution, shown only in print
+record	R684ace47e9bf	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/tr[1]/td[1]	td	KEEP	e-mail of the author's institution, shown only in print
+record	R37cdc0668606	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	fax of the author's institution, shown only in print
+record	R0041674d6b16	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	patient's sex, shown only in print
+record	Ra88369f95cb1	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/tr[1]/td[1]	td	KEEP	patient's age in a former child health check notice, shown only in print
+record	Rf541dd89d20f	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	patient's place of birth, shown only in print
+record	Rfa2f183f2afd	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	fax of the attending clinician, shown only in print
+record	R493f5d2edcb6	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	KEEP	document date, language, confidentiality and custodian, shown only in print
 record	R19d408ff772b	6.0/saatekiri.xsl	37cda497a4f5fd87d5369a0dddc667c8922868c085146e9941677577cdfda4e1	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R778b62c83a17	6.0/saatekiri.xsl	37cda497a4f5fd87d5369a0dddc667c8922868c085146e9941677577cdfda4e1	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R562d2e79825b	6.0/saatekiri.xsl	37cda497a4f5fd87d5369a0dddc667c8922868c085146e9941677577cdfda4e1	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
@@ -2417,6 +2571,28 @@ record	R431b1afed2ed	7.0/epikriis.xsl	414de2765dfa04178304240c98300e99fcdc88c9a9
 record	R1326403c6849	7.0/epikriis.xsl	414de2765dfa04178304240c98300e99fcdc88c9a979ac00e2f6bc238e3f345b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[33]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
 record	R8ae1e920af30	7.0/epikriis.xsl	414de2765dfa04178304240c98300e99fcdc88c9a979ac00e2f6bc238e3f345b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[33]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
 record	Rb30ca6ebde9d	7.0/epikriis.xsl	414de2765dfa04178304240c98300e99fcdc88c9a979ac00e2f6bc238e3f345b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[34]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R5fd04955529d	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	Rd65354b2b867	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	R79475a6514e9	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; it only opens and closes content that is kept
+record	R218410d4fc6d	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	R7e1c37df3208	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	print stylesheet; print layout is not rendered
+record	R60c3f9786826	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu, print button and logo
+record	Rd515ca73c0c4	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	KEEP	document number and version shown only in print; not repeated on screen
+record	R0643026feca2	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/a[1]	a	DROP	show-all toggle link; the content it reveals is kept
+record	R5373d971e456	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/thead[1]/tr[1]/th[8]/a[1]	a	DROP	toggle link text for content that is kept
+record	R27fe89d92b03	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/input[1]	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	R0765d8c2c85a	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/label[1]	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	R149513af051a	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	vaccine code, vaccinator and specialty, hidden until opened on screen
+record	R3516129f87e4	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[6]/tr[1]	tr	KEEP	age group of a former child health check notice, shown only in print
+record	Redcd176fa984	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	address of the author's institution, shown only in print
+record	R6f344b6e1261	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	phone of the author's institution, shown only in print
+record	Rc3d58784a3ce	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/tr[1]/td[1]	td	KEEP	e-mail of the author's institution, shown only in print
+record	Re5baf799c61a	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	fax of the author's institution, shown only in print
+record	Ra6ae43b41d7e	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	patient's sex, shown only in print
+record	R5f3b353537e7	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/tr[1]/td[1]	td	KEEP	patient's age in a former child health check notice, shown only in print
+record	R339a64614d09	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	patient's place of birth, shown only in print
+record	Rfa15784f5aa7	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	fax of the attending clinician, shown only in print
+record	R5cea9674e56f	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	KEEP	document date, language, confidentiality and custodian, shown only in print
 record	Rc8ecb223597e	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R19b2b23ee071	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R7103bb0d4ed9	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
@@ -2637,6 +2813,31 @@ record	Rfc99282621b9	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694fe
 record	R8513b25db592	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 record	R8621c5569378	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 record	R0199db0f2595	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/div[1]	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+record	R393b3bedf7c8	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	Rb313d4a66a3b	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	Ra87e95f0137b	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; it only opens and closes content that is kept
+record	Rf8b80cdc811b	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	R32bc527ae69b	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	print stylesheet; print layout is not rendered
+record	R4b7d6216b9a8	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu, print button and logo
+record	R04662aa296dd	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	KEEP	document number and version shown only in print; not repeated on screen
+record	R90ee0528ff01	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/a[1]	a	DROP	show-all toggle link; the content it reveals is kept
+record	R8c343eed258e	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/thead[1]/tr[1]/th[8]/a[1]	a	DROP	toggle link text for content that is kept
+record	R0ff44ec1f71e	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/input[1]	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	R533b31c68413	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/label[1]	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	R0227fb446bb2	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	vaccine code, vaccinator and specialty, hidden until opened on screen
+record	R0970e01d8acc	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]/table[1]/thead[1]/tr[1]/th[6]/a[1]	a	DROP	toggle link text for content that is kept
+record	R524da022ab1c	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/input[1]	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	R8332829c30c5	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/label[1]	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	Raccd23d83f4b	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	age group, vaccinator and specialty of a former child health check notice, hidden until opened on screen
+record	R6d3a47161489	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	address of the author's institution, shown only in print
+record	R24122ec3f2f0	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	phone of the author's institution, shown only in print
+record	Red578d77dcc5	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/tr[1]/td[1]	td	KEEP	e-mail of the author's institution, shown only in print
+record	Rf8bf23586de9	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	fax of the author's institution, shown only in print
+record	Rb2d4eaca7020	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	patient's sex, shown only in print
+record	R75d826ec58ed	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/tr[1]/td[1]	td	KEEP	patient's age in a former child health check notice, shown only in print
+record	Rfa8682e41ae1	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	patient's place of birth, shown only in print
+record	Reeb5b1432c1e	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	fax of the attending clinician, shown only in print
+record	R0a05691d7875	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	KEEP	document date, language, confidentiality and custodian, shown only in print
 record	R951952523f7d	8.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/thead[1]/tr[1]/th[4]/{http://www.w3.org/1999/XSL/Transform}if[1]/a[1]	a	DROP	toggle link text for content that is kept
 record	R9f641d47669a	8.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	Ref584c173470	8.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
@@ -3225,6 +3426,31 @@ record	R9d14e14fff37	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694fe
 record	R06f783d74731	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 record	R131aed14177d	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 record	Rc640fdb1be82	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/div[1]	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+record	R0a5a56c911dd	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R783a814e4d7b	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	Rf5739f485d9f	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; it only opens and closes content that is kept
+record	R5f21553ec7b5	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	R5b9338c50fb7	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	print stylesheet; print layout is not rendered
+record	R1bdb86813a76	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu, print button and logo
+record	R70db68584a90	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	KEEP	document number and version shown only in print; not repeated on screen
+record	Raa3ba7aef088	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/a[1]	a	DROP	show-all toggle link; the content it reveals is kept
+record	R7012b43c65b0	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/thead[1]/tr[1]/th[8]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rc20883b8fd48	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/input[1]	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	R03d9e37e391d	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/label[1]	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	R98702107985d	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	vaccine code, vaccinator and specialty, hidden until opened on screen
+record	Rffa056c872be	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]/table[1]/thead[1]/tr[1]/th[6]/a[1]	a	DROP	toggle link text for content that is kept
+record	R841774cec6ab	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/input[1]	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	Rb8d9be6e0142	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/label[1]	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+record	R12829cc73d2b	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	age group, vaccinator and specialty of a former child health check notice, hidden until opened on screen
+record	R53a4a2c229bc	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	address of the author's institution, shown only in print
+record	R7a13eb2065f1	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	phone of the author's institution, shown only in print
+record	R1e6fe5bad7c2	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/tr[1]/td[1]	td	KEEP	e-mail of the author's institution, shown only in print
+record	R14a34e43fcfd	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	fax of the author's institution, shown only in print
+record	R73d515d296f9	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	patient's sex, shown only in print
+record	Rb64775dca431	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/tr[1]/td[1]	td	KEEP	patient's age in a former child health check notice, shown only in print
+record	Rfc8e6c0f446f	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	patient's place of birth, shown only in print
+record	Ra4cae9365b47	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	fax of the attending clinician, shown only in print
+record	R3eccbb8c7b9e	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	KEEP	document date, language, confidentiality and custodian, shown only in print
 record	R238ae1c49c2b	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/thead[1]/tr[1]/th[4]/{http://www.w3.org/1999/XSL/Transform}if[1]/a[1]	a	DROP	toggle link text for content that is kept
 record	R43241fae90b5	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	R038f1a9ea5df	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
