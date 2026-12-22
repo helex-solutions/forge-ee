@@ -404,11 +404,13 @@
     </xsl:choose>
   </xsl:function>
 
-  <!-- referenceValue2: the reference cell for the observation ranges the level reads. -->
+  <!-- referenceValue2: the reference cell for the observation ranges the level reads, beside this result. -->
   <xsl:function name="fl:reference" as="xs:string">
     <xsl:param name="ranges" as="element()*"/>
+    <xsl:param name="result" as="element()?"/>
     <xsl:variable name="range" select="fl:single($ranges, 'reference ranges')"/>
-    <xsl:variable name="value" select="fl:reference-value(fl:single(fl:kids($range, 'value'), 'reference values'))"/>
+    <xsl:variable name="v" select="fl:single(fl:kids($range, 'value'), 'reference values')"/>
+    <xsl:variable name="value" select="fl:reference-value($v) || fl:other-unit($v, $result)"/>
     <xsl:sequence select="$value || (if ($value != '') then '&#10;' else '') || (fl:first-text(fl:kids($range, 'text')), '')[1]"/>
   </xsl:function>
 
@@ -427,6 +429,8 @@
     <xsl:variable name="vden" select="fl:kids($v, 'denominator')"/>
     <xsl:choose>
       <xsl:when test="empty($ref)"><xsl:sequence select="true()"/></xsl:when>
+      <!-- Correction row 15: the page compares the bare numbers of two units. -->
+      <xsl:when test="not(fl:one-unit($ref, $v))"><xsl:sequence select="true()"/></xsl:when>
       <xsl:otherwise>
         <xsl:variable name="value" select="fl:result-value($v)"/>
         <xsl:variable name="candidates" select="(if (fl:first-has($v, 'value')) then fl:first-attr($v, 'value') else (),
@@ -603,6 +607,43 @@
     <xsl:sequence select="(fl:attr($v, 'unit'), '')[1]"/>
   </xsl:function>
 
+  <!-- The units of a value and its bounds, as written. A bound without one has that of the other; "1" means no unit. -->
+  <xsl:function name="fl:units" as="xs:string*">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="($v, fl:kids($v, 'low'), fl:kids($v, 'high')) ! normalize-space(fl:attr(., 'unit'))[not(. = ('', '1'))]"/>
+  </xsl:function>
+
+  <!--
+    A unit as it is compared: upper case, which also makes the two characters for "micro" one, and "10^9" written
+    "10*9", as the published samples do for a result and its reference. Two units may still be different ones ("G/L"
+    and "g/L"): this only decides that their numbers are compared, as on the page, so that no mark is lost.
+  -->
+  <xsl:function name="fl:folded" as="xs:string">
+    <xsl:param name="unit" as="xs:string"/>
+    <xsl:sequence select="translate(upper-case($unit), '^', '*')"/>
+  </xsl:function>
+
+  <!-- Whether a result may be compared with a reference: neither has a unit that the other has not. -->
+  <xsl:function name="fl:one-unit" as="xs:boolean">
+    <xsl:param name="ref" as="element()"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="reference" select="distinct-values(fl:units($ref) ! fl:folded(.))"/>
+    <xsl:variable name="result" select="distinct-values(fl:units($v) ! fl:folded(.))"/>
+    <xsl:sequence select="if (count($reference) gt 1 or count($result) gt 1)
+        then (if ($v ! fl:has-number(.)) then fl:refuse('bounds in two units') else true())
+        else empty($reference) or empty($result) or $reference = $result"/>
+  </xsl:function>
+
+  <!-- The unit of a reference, where the result has another one; "10^9" and "10*9" are one. The page never shows it. -->
+  <xsl:function name="fl:other-unit" as="xs:string">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="unit" select="fl:units($ref)[1]"/>
+    <xsl:variable name="result" select="fl:units($v)[1]"/>
+    <xsl:sequence select="if (empty($unit) or empty($result) or not(fl:has-number($ref))
+            or translate($unit, '^', '*') = translate($result, '^', '*')) then '' else ' ' || $unit"/>
+  </xsl:function>
+
   <!-- Whether a value gives a number: by itself, as a bound or in a ratio. -->
   <xsl:function name="fl:has-number" as="xs:boolean">
     <xsl:param name="v" as="element()"/>
@@ -627,27 +668,39 @@
     one level deeper unmarked beside its reference, or compares a result with the reference of another one.
 
     The reference a row compares with, and shows: of the first of these sets of observations that has one to compare
-    with, else of the first that has any.
+    with, else of the first that says something, else of the first with a value, else of the first that has any. For a number the second step finds a
+    coded reference of the analysis ("negatiivne") round an empty one of the result.
   -->
   <xsl:function name="fl:compared" as="element()*">
     <xsl:param name="first" as="element()*"/>
     <xsl:param name="second" as="element()*"/>
     <xsl:param name="third" as="element()*"/>
     <xsl:param name="results" as="element()*"/>
-    <xsl:variable name="with" select="for $set in 1 to 3 return
-        exists(fl:ranges(if ($set = 1) then $first else if ($set = 2) then $second else $third)[fl:compares(., $results)])"/>
-    <xsl:sequence select="
-        if ($with[1]) then fl:ranges($first[fl:ranges(.)[fl:compares(., $results)]])
-        else if ($with[2]) then fl:ranges($second[fl:ranges(.)[fl:compares(., $results)]])
-        else if ($with[3]) then fl:ranges($third[fl:ranges(.)[fl:compares(., $results)]])
+    <xsl:variable name="number" select="fl:comparing($first, $second, $third, $results)"/>
+    <xsl:variable name="any" select="if (exists($number)) then $number else fl:comparing($first, $second, $third, ())"/>
+    <!-- A null value has nothing to show, but the page marks a result beside it; one without a value it does not. -->
+    <xsl:variable name="null" select="(($first, $second, $third)[fl:kids(fl:ranges(.), 'value')])[1]"/>
+    <xsl:sequence select="if (exists($any)) then $any else if (exists($null)) then fl:ranges($null)
         else fl:either(fl:ranges($first), fl:either(fl:ranges($second), fl:ranges($third)))"/>
+  </xsl:function>
+
+  <!-- The references of the first set that has one to compare these results with, or none. -->
+  <xsl:function name="fl:comparing" as="element()*">
+    <xsl:param name="first" as="element()*"/>
+    <xsl:param name="second" as="element()*"/>
+    <xsl:param name="third" as="element()*"/>
+    <xsl:param name="results" as="element()*"/>
+    <xsl:variable name="in" select="function($set as element()*) as element()* {
+        fl:ranges($set[fl:ranges(.)[fl:compares(., $results)]])}"/>
+    <xsl:sequence select="fl:either($in($first), fl:either($in($second), $in($third)))"/>
   </xsl:function>
 
   <!-- The reference cell: the reference compared with, and any name or text the results' own observations give for theirs. -->
   <xsl:function name="fl:reference-cell" as="xs:string">
     <xsl:param name="ranges" as="element()*"/>
-    <xsl:param name="holders" as="element()*"/>
-    <xsl:variable name="shown" select="fl:reference($ranges)"/>
+    <xsl:param name="results" as="element()*"/>
+    <xsl:variable name="holders" select="$results/.."/>
+    <xsl:variable name="shown" select="fl:reference($ranges, ($results[fl:has-number(.)], $results)[1])"/>
     <xsl:variable name="texts" select="fl:notes((fl:ranges($holders) except $ranges) ! (fl:kids(., 'value')[1] ! (fl:attr(., 'displayName'), if (normalize-space(.) = '') then () else fl:text(.))[1],
          fl:first-text(fl:kids(., 'text'))))"/>
     <xsl:sequence select="$shown || (if ($texts = '' or $shown = '' or ends-with($shown, '&#10;')) then '' else '&#10;') || $texts"/>
@@ -665,8 +718,8 @@
     The results that get a row each, or none when one row is enough. $a holds the results or the observations that do;
     $holders are those with a result to show, in the order of the rows. One cell cannot say which of several units,
     references or remarks belongs to which result. So several results have a row each when their units differ, when an
-    observation deeper than $a has a reference of its own, or when more than one has a remark. Results of one
-    observation in one unit share a row, and the first of them stands for it.
+    observation deeper than $a has a reference of its own, or when their remarks differ, as they do when only one has
+    any. Results of one observation in one unit share a row, and the first of them stands for it.
   -->
   <xsl:function name="fl:parts" as="element()*">
     <xsl:param name="holders" as="element()*"/>
@@ -675,7 +728,7 @@
     <xsl:variable name="own" select="fl:ranges($with[not(. is $a)])[fl:compares(., ()) or normalize-space((fl:first-text(fl:kids(., 'text')), '')[1]) != '']"/>
     <xsl:sequence select="
         if (count(distinct-values(fl:said($with) ! fl:unit(.))) gt 1
-            or count($with) gt 1 and (exists($own) or count($with[fl:remarks(., $a) != '']) gt 1))
+            or count($with) gt 1 and (exists($own) or count(distinct-values($with ! fl:remarks(., $a))) gt 1))
         then fl:rows($with) else ()"/>
   </xsl:function>
 
@@ -704,16 +757,6 @@
     <xsl:sequence select="if (empty($part)) then $inner else $inner[. is $part/.. or empty(fl:said(.))]"/>
   </xsl:function>
 
-  <!--
-    The analysis round a result, whose reference holds for a result without one. Not when that analysis has a result of
-    its own in another unit: then the reference belongs to that one.
-  -->
-  <xsl:function name="fl:round" as="element()?">
-    <xsl:param name="a" as="element()?"/>
-    <xsl:param name="part" as="element()?"/>
-    <xsl:sequence select="$a[empty($part) or empty(fl:said(.)) or fl:said(.)/fl:unit(.) = fl:unit($part)]"/>
-  </xsl:function>
-
   <!-- Every observation below these. -->
   <xsl:function name="fl:below" as="element()*">
     <xsl:param name="set" as="element()*"/>
@@ -737,10 +780,17 @@
     <xsl:sequence select="$name || (if (normalize-space($own) = ('', normalize-space($name))) then '' else ': ' || $own)"/>
   </xsl:function>
 
-  <!-- The texts of a row of its own: every one, since the page draws no such row whose choice could be followed. -->
+  <!-- The texts of a row of its own: every one, once. The page draws no such row whose choice could be followed. -->
   <xsl:function name="fl:notes" as="xs:string">
     <xsl:param name="notes" as="xs:string*"/>
-    <xsl:sequence select="string-join($notes[normalize-space(.) != ''], '&#10;')"/>
+    <xsl:sequence select="string-join(distinct-values($notes[normalize-space(.) != '']), '&#10;')"/>
+  </xsl:function>
+
+  <!-- The texts of a shared row: as the page chooses; or all of them, when it would leave one out without a word. -->
+  <xsl:function name="fl:shared-notes" as="xs:string">
+    <xsl:param name="published" as="xs:string"/>
+    <xsl:param name="notes" as="xs:string*"/>
+    <xsl:sequence select="if (count(distinct-values($notes[normalize-space(.) != ''])) gt 1) then fl:notes($notes) else $published"/>
   </xsl:function>
 
   <!-- The fields every level shares. -->
@@ -825,7 +875,7 @@
     <xsl:variable name="results" select="if (exists($part)) then fl:results($part) else fl:either($values, fl:kids($inner, 'value'))"/>
     <xsl:variable name="holders" select="$results/.."/>
     <!-- Its own reference, else that of the analysis it belongs to, else one that no result has. -->
-    <xsl:variable name="ranges" select="fl:compared($holders, fl:round($ana, $part), $inner, $results)"/>
+    <xsl:variable name="ranges" select="fl:compared($holders, $ana, $inner, $results)"/>
     <!-- Whose remarks stand in a row of its own: a remark of an analysis without a result is one on all of them. -->
     <xsl:variable name="told" select="($ana, $inner)[. is $part/.. or empty(fl:said(.))]"/>
     <xsl:variable name="refs" select="fl:kids($ranges, 'value')"/>
@@ -836,13 +886,14 @@
         <xsl:with-param name="part" select="$part"/>
         <xsl:with-param name="unit" select="if (exists($part)) then fl:unit($part)
             else (fl:first-attr($values, 'unit'), fl:first-attr(fl:kids($inner, 'value'), 'unit'), '')[1]"/>
-        <xsl:with-param name="reference" select="fl:reference-cell($ranges, $holders)"/>
+        <xsl:with-param name="reference" select="fl:reference-cell($ranges, $results)"/>
         <xsl:with-param name="text" select="if (exists($part))
             then fl:notes($told ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
-            else (fl:note-text(fl:path($ana, 'interpretationCode/originalText')), fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1]"/>
+            else fl:shared-notes((fl:note-text(fl:path($ana, 'interpretationCode/originalText')), fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1],
+                ($ana, $inner) ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
         <xsl:with-param name="remark" select="if (exists($part))
             then fl:notes($told ! fl:first-text(fl:kids(., 'text')))
-            else (fl:first-text(fl:kids($ana, 'text')), fl:first-text(fl:kids($inner, 'text')), '')[1]"/>
+            else fl:shared-notes((fl:first-text(fl:kids($ana, 'text')), fl:first-text(fl:kids($inner, 'text')), '')[1], ($ana, $inner) ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
       <xsl:sequence select="fl:nothing-below($inner)"/>
       <xsl:choose>
@@ -889,10 +940,11 @@
     <xsl:variable name="status" select="fl:status($a)"/>
     <xsl:variable name="own" select="fl:kids($a, 'value')"/>
     <xsl:variable name="inner" select="fl:deeper($a, $part)"/>
-    <xsl:variable name="results" select="if (exists($part)) then fl:results($part) else (fl:kids($inner, 'value'), fl:single($own, 'lab results'))"/>
+    <xsl:variable name="results" select="if (exists($part)) then fl:results($part)
+        else fl:either(fl:said(($inner, $a)), (fl:kids($inner, 'value'), fl:single($own, 'lab results')))"/>
     <!-- The reference of the observations that hold the results, else as the page reads them. -->
     <xsl:variable name="holders" select="$results/.."/>
-    <xsl:variable name="ranges" select="fl:compared($holders, $inner, fl:round($a, $part), $results)"/>
+    <xsl:variable name="ranges" select="fl:compared($holders, $inner, $a, $results)"/>
     <xsl:variable name="told" select="($a[. is $part/..], $inner)"/>
     <xsl:variable name="refs" select="fl:kids($ranges, 'value')"/>
     <fl:row>
@@ -902,11 +954,11 @@
         <xsl:with-param name="part" select="$part"/>
         <xsl:with-param name="unit" select="if (exists($part)) then fl:unit($part)
             else (fl:first-attr(fl:kids($inner, 'value'), 'unit'), fl:first-attr($own, 'unit'), '')[1]"/>
-        <xsl:with-param name="reference" select="fl:reference-cell($ranges, $holders)"/>
+        <xsl:with-param name="reference" select="fl:reference-cell($ranges, $results)"/>
         <xsl:with-param name="text" select="if (exists($part)) then fl:notes($told ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
-            else (fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1]"/>
+            else fl:shared-notes((fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1], $inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
         <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
-            else (fl:first-text(fl:kids($inner, 'text')), '')[1]"/>
+            else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], $inner ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
       <xsl:sequence select="fl:nothing-below($inner)"/>
       <xsl:choose>
@@ -945,7 +997,10 @@
 
   <xsl:template name="fl:level3">
     <xsl:param name="a" as="element()"/>
-    <xsl:variable name="parts" select="fl:parts(fl:inner($a), $a)"/>
+    <!-- A row of this level holds one result: several with one remark have a row each, or it could not be shown. -->
+    <xsl:variable name="inner" select="fl:inner($a)"/>
+    <xsl:variable name="parts" select="if (count(fl:said($inner)) gt 1 and (some $o in $inner satisfies fl:remarks($o, $a) != ''))
+        then fl:rows($inner) else fl:parts($inner, $a)"/>
     <xsl:if test="empty($parts)">
       <xsl:call-template name="fl:level3-row"><xsl:with-param name="a" select="$a"/></xsl:call-template>
     </xsl:if>
@@ -973,11 +1028,11 @@
         <xsl:with-param name="level" select="3"/>
         <xsl:with-param name="part" select="$part"/>
         <xsl:with-param name="unit" select="(fl:first-attr($values, 'unit'), '')[1]"/>
-        <xsl:with-param name="reference" select="fl:reference-cell($ranges, $values/..)"/>
+        <xsl:with-param name="reference" select="fl:reference-cell($ranges, $values)"/>
         <xsl:with-param name="text" select="if (exists($part)) then fl:notes($inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))
-            else (fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1]"/>
+            else fl:shared-notes((fl:note-text(fl:path($inner, 'interpretationCode/originalText')), '')[1], $inner ! fl:note-text(fl:path(., 'interpretationCode/originalText')))"/>
         <xsl:with-param name="remark" select="if (exists($part)) then fl:notes($inner ! fl:first-text(fl:kids(., 'text')))
-            else (fl:first-text(fl:kids($inner, 'text')), '')[1]"/>
+            else fl:shared-notes((fl:first-text(fl:kids($inner, 'text')), '')[1], $inner ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
       <xsl:sequence select="fl:nothing-below($inner)"/>
       <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:result-value($v)}"

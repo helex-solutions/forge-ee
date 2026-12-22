@@ -104,4 +104,13 @@ case__defect-nested-deep-null	correct	base: case__twin-nested-deep-null
 case__defect-nested-text-reference	correct	base: case__twin-nested-text-reference
 case__defect-nested-units	correct	base: case__twin-nested-units
 case__defect-nested-remarks	correct	base: case__twin-nested-remarks
+case__defect-nested-coded-reference	correct	base: case__twin-nested-coded-reference
+case__defect-nested-own-text	correct	base: case__twin-nested-own-text
+case__defect-units	correct	base: case__twin-units
+case__defect-nested-one-remark	correct	base: case__twin-nested-one-remark
+case__defect-nested-own-null	correct	base: case__twin-nested-own-null
+case__defect-units-two-bounds	refuse	bounds in two units
+case__matrix-1	skip	read entry by entry in LabViewMatrixTest
+case__matrix-2	skip	read entry by entry in LabViewMatrixTest
+case__matrix-3	skip	read entry by entry in LabViewMatrixTest
 case__defect-8.0-nested	correct	flag: 147 => abnormal

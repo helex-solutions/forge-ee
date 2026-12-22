@@ -243,6 +243,7 @@ class LabViewEquivalenceTest {
             String name = file.getFileName().toString().replaceFirst("\\.json$", "");
             byte[] cda = Files.readAllBytes(documents.get(name));
             String[] expectation = expected.getOrDefault(name, new String[] {name, "match"});
+            if (expectation[1].equals("skip")) continue;
             String outcome;
             try {
                 var result = CdaStylesheets.renderStrict(cda, options);
@@ -350,7 +351,7 @@ class LabViewEquivalenceTest {
             assertTrue(what.matches("'[^']+'"), "fl:single's second argument is a literal: " + what);
             module.add("several " + what.substring(1, what.length() - 1) + " where the script reads one");
         }
-        assertEquals(16, module.size(), "the module's reasons: " + module);
+        assertEquals(17, module.size(), "the module's reasons: " + module);
 
         java.util.Set<String> cased = new java.util.TreeSet<>();
         for (String[] line : expected.values()) if (line[1].equals("refuse")) cased.add(line[2]);
