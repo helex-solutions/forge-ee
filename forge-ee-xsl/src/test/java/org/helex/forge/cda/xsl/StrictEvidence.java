@@ -46,11 +46,16 @@ final class StrictEvidence {
     private static final Pattern STYLESHEET_OR_COMMENT =
             Pattern.compile("<!--.*?-->|<\\?xml-stylesheet[^>]*\\?>", Pattern.DOTALL);
 
+    /** The root element itself: a comment or instruction before it may hold its name too. */
+    private static final Pattern ROOT = Pattern.compile(
+            "\\A\uFEFF?(?:\\s++|<!--.*?-->|<\\?.*?\\?>)*+(<(?:[\\w.-]+:)?ClinicalDocument\\b)", Pattern.DOTALL);
+
     /** The document, naming this entry's published address in its one live stylesheet instruction. */
     static byte[] naming(byte[] cda, String entry) {
         String xml = new String(cda, StandardCharsets.UTF_8);
-        int root = xml.indexOf("<ClinicalDocument");
-        assertTrue(root > 0, "a ClinicalDocument");
+        Matcher start = ROOT.matcher(xml);
+        assertTrue(start.find(), "a ClinicalDocument");
+        int root = start.start(1);
         int[] seen = {0};
         String prolog = STYLESHEET_OR_COMMENT.matcher(xml.substring(0, root)).replaceAll(m -> {
             if (m.group().startsWith("<!--")) return Matcher.quoteReplacement(m.group());
