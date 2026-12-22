@@ -1,7 +1,7 @@
 # 9.0/surmateatis.xsl strict classification: read site by site against the page CSS. Proposed 2026-12-22 for the owner's approval with the pull
 # request that adds it. The page has no script, no clinical control, no laboratory table and no abnormal mark, so it needs no module
 # and no flag. Its inline styles set widths and text sizes only and are left out, each at its own reviewed place.
-entry	9.0/surmateatis.xsl	pilot	death notice, cause of death notice and perinatal cause of death notice, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/surmateatis.xsl	pilot	death notice, cause of death notice and perinatal cause of death notice, single-file version; known limits: infant details without any value are refused; a cause of death without a kind, or of a kind the page does not know, is left out, as on the published page; PROPOSED 2026-12-22 for the clinical owner's approval
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print

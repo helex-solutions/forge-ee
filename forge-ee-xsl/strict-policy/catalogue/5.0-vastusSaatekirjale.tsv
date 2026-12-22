@@ -1,6 +1,6 @@
 # 5.0/vastusSaatekirjale.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	5.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+entry	5.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1.1 and 1.2 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
 hide	class	div_show_only_in_print
 hide	class	hidden
 hide	class	regular-checkbox
@@ -10,6 +10,7 @@ hide	class	show_table_row_in_print
 hide	class	show_text_in_print
 preline	class	text_content
 flag	class	abnormal_analysis_value
+flag	class	abnormal_analysis_valueabnormal_analysis_value
 site	5.0/vastusSaatekirjale.xsl	16	meta	DROP	page metadata
 site	5.0/vastusSaatekirjale.xsl	17	meta	DROP	page metadata
 site	5.0/vastusSaatekirjale.xsl	18	script	DROP	page script; strict output runs no script
@@ -43,6 +44,7 @@ site	5.0/vastusSaatekirjale.xsl	952	div	KEEP	content the screen view shows only 
 site	5.0/vastusSaatekirjale.xsl	1040	span	KEEP	content the screen view shows only in print or on click
 site	5.0/vastusSaatekirjale.xsl	1042	th	KEEP	content the screen view shows only in print or on click
 site	5.0/vastusSaatekirjale.xsl	1049	a	DROP	toggle link text for content that is kept
+site	5.0/vastusSaatekirjale.xsl	1056	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	5.0/vastusSaatekirjale.xsl	1066	span	KEEP	content the screen view shows only in print or on click
 site	5.0/vastusSaatekirjale.xsl	1073	td	KEEP	content the screen view shows only in print or on click
 site	5.0/vastusSaatekirjale.xsl	1103	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
@@ -75,3 +77,7 @@ site	5.0/vastusSaatekirjale.xsl	1863	tr	KEEP	content the screen view shows only 
 site	5.0/vastusSaatekirjale.xsl	1873	tr	KEEP	content the screen view shows only in print or on click
 site	5.0/vastusSaatekirjale.xsl	1888	div	KEEP	content the screen view shows only in print or on click
 site	5.0/vastusSaatekirjale.xsl	1351	a	DROP	screen-only toggle link in the lab table heading; the specimens it opens are kept
+own-row	5.0/vastusSaatekirjale.xsl	1056
+site	5.0/vastusSaatekirjale.xsl	1318	td	KEEP	a result of the lab table; the note before the table is about it
+site	5.0/vastusSaatekirjale.xsl	1199	table	KEEP	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+note	5.0/vastusSaatekirjale.xsl	1199	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	1318

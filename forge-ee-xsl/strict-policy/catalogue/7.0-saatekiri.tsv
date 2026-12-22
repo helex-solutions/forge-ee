@@ -1,6 +1,6 @@
 # 7.0/saatekiri.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	7.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
+entry	7.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -105,6 +105,7 @@ site	7.0/saatekiri.xsl	4341	div	KEEP	content the screen view shows only in print
 site	7.0/saatekiri.xsl	4436	span	KEEP	content the screen view shows only in print or on click
 site	7.0/saatekiri.xsl	4439	th	KEEP	content the screen view shows only in print or on click
 site	7.0/saatekiri.xsl	4447	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	4464	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	7.0/saatekiri.xsl	4475	span	KEEP	content the screen view shows only in print or on click
 site	7.0/saatekiri.xsl	4486	td	KEEP	content the screen view shows only in print or on click
 site	7.0/saatekiri.xsl	4493	td	KEEP	content the screen view shows only in print or on click
@@ -115,7 +116,9 @@ site	7.0/saatekiri.xsl	4552	td	KEEP	content the screen view shows only in print 
 site	7.0/saatekiri.xsl	4562	td	KEEP	content the screen view shows only in print or on click
 site	7.0/saatekiri.xsl	4585	td	KEEP	content the screen view shows only in print or on click
 site	7.0/saatekiri.xsl	4616	div	KEEP	content the screen view shows only in print or on click
+site	7.0/saatekiri.xsl	4704	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	7.0/saatekiri.xsl	4762	a	DROP	toggle link text for content that is kept
+site	7.0/saatekiri.xsl	4770	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	7.0/saatekiri.xsl	4774	input	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/saatekiri.xsl	4775	label	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/saatekiri.xsl	4783	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -137,3 +140,20 @@ site	7.0/saatekiri.xsl	5285	td	KEEP	content the screen view shows only in print 
 site	7.0/saatekiri.xsl	5321	td	KEEP	content the screen view shows only in print or on click
 site	7.0/saatekiri.xsl	5364	td	KEEP	content the screen view shows only in print or on click
 site	7.0/saatekiri.xsl	5470	div	KEEP	content the screen view shows only in print or on click
+note	7.0/saatekiri.xsl	4704	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	7.0/saatekiri.xsl	4770	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	4832	4885
+own-row	7.0/saatekiri.xsl	4464
+site	7.0/saatekiri.xsl	4832	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/saatekiri.xsl	4885	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/saatekiri.xsl	4443	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	7.0/saatekiri.xsl	4523	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	7.0/saatekiri.xsl	4571	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	7.0/saatekiri.xsl	4590	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	7.0/saatekiri.xsl	4433	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	7.0/saatekiri.xsl	4472	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	7.0/saatekiri.xsl	4527	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	7.0/saatekiri.xsl	4532	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	7.0/saatekiri.xsl	4539	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	7.0/saatekiri.xsl	4441	th	ADEQUACY	pathology: after it the adequacy of the specimen, a column the published referrals have switched off; shown when a specimen has it (HTML policy rule 19)
+site	7.0/saatekiri.xsl	4511	td	ADEQUACY	pathology: after it the adequacy of the specimen, a column the published referrals have switched off; shown when a specimen has it (HTML policy rule 19)
+follows	7.0/saatekiri.xsl	4539	4527	4532

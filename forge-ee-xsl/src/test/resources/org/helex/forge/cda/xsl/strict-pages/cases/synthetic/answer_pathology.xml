@@ -1,0 +1,1845 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic test document, no real patient or document: cut from the published TEHIK sample Vastus_saatekirjale.xml of 6.0 (Versioon_6.0/DR/XML), made a document of version 2 with invented pathology examinations. See forge-ee/README.md. -->
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/6.0/XSL/vastusSaatekirjale.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.64.2"/>
+	<id root="1.3.6.1.4.1.28284.1.3.2.2.8" extension="130315000001"/>
+	<code code="64" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="saatekirja vastus"/>
+	<title>Vastus saatekirjale</title>
+	<effectiveTime value="20141118124500"/>
+	<confidentialityCode code="V" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="suletud">
+		<translation code="R" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.2" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="suletud"/>
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<languageCode code="EST"/>
+	<setId root="1.3.6.1.4.1.28284.1.195.2.1" extension="1234567"/>
+	<versionNumber value="1"/>
+	<recordTarget typeCode="RCT">
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Ly</given>
+					<family>Cuusk</family>
+				</name>
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<birthTime value="19890505"/>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<author typeCode="AUT">
+		<time value="20130318124500"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E280" assigningAuthorityName="patoloog"/>
+			</ext:asLicencedEntity>
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+			<telecom value="tel:+372 5 000 001"/>
+			<telecom value="fax:+372 5 000 015"/>
+			<telecom value="mailto: tsutoloog.test@example.org"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Mari</given>
+					<family>Tsütoloog</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<id root="1.3.6.1.4.1.28284.1" extension="L12345"/>
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<telecom value="tel:+372 5 000 001"/>
+				<telecom value="fax:+372 5 000 015"/>
+				<telecom value="mailto:info.haigla@example.org"/>
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harjumaa</county>
+					<city>Tallinn</city>
+					<precinct>Mustamäe linnaosa</precinct>
+					<streetName>Sütiste tee</streetName>
+					<houseNumber>19</houseNumber>
+					<unitID>0482</unitID>
+					<unitType>ADR-ID</unitType>
+					<postalCode>13419</postalCode>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<inFulfillmentOf>
+		<order classCode="DOC" moodCode="RQO">
+			<id root="1.3.6.1.4.1.28284.1.195.2.2.6" extension="130315000001"/>
+			<code code="63.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Saatekiri ambulatoorsele vastuvõtule"/>
+		</order>
+	</inFulfillmentOf>
+	<componentOf>
+		<encompassingEncounter>
+			<id root="1.3.6.1.4.1.28284.1.195.2.1" extension="1234567"/>
+			<effectiveTime nullFlavor="NI"/>
+		</encompassingEncounter>
+	</componentOf>
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.4" codeSystemName="Sektsiooni kodeering" displayName="Laboratoorsed uuringud"/>
+					<title>"Laboratoorsed uuringud</title>
+					<text/>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="58410-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Hemogramm">
+								<translation code="66201" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Hemogramm (vere automaatuuring leukogrammita või kolmeosalise  leukogrammiga)"/>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="201311281005"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-1" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="B" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.3" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Veri"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201311240930"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201311281005"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Kalle</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="6690-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="WBC"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="7.95" unit="10^9/L"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="10*9/L">
+												<low value="4.0" inclusive="true"/>
+												<high value="10.0" inclusive="false"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="789-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="RBC"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="4.69" unit="10*12/L"/>
+											<interpretationCode>
+												<originalText>Tulemuse tõlgendus</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="10*12/L">
+												<low value="4.5" inclusive="true"/>
+												<high value="6.0" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="718-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Hb"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="75" unit="g/L"/>
+											<interpretationCode>
+												<originalText>Aneemia</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="g/L">
+												<low value="130" inclusive="true"/>
+												<high value="180" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="4544-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Hct"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="0.41" unit="L/L"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="L/L">
+												<low value="0.40" inclusive="true"/>
+												<high value="0.52" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="787-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="MCV"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="87.4" unit="fL"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="fL">
+												<low value="80.0" inclusive="true"/>
+												<high value="98.0" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="785-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="MCH"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="31.6" unit="pg"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="pg">
+												<low value="28.0" inclusive="true"/>
+												<high value="34.0" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="786-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="MCHC"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="361" unit="g/L"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="g/L">
+												<low value="320" inclusive="true"/>
+												<high value="360" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="777-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Plt"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="265" unit="10*9/L"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="10*9/L">
+												<low value="150" inclusive="true"/>
+												<high value="400" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="51637-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Pct"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="0.32" unit="%"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="%">
+												<low value="0.17" inclusive="true"/>
+												<high value="0.35" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="2823-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Kaalium">
+								<translation code="66107" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Naatrium, kaalium, kaltsium"/>
+							</code>
+							<statusCode code="nullified"/>
+							<effectiveTime value="201311251300"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-3" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="S" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Seerum"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:subjectOf1>
+									<ext:specimenObservationEvent>
+										<ext:code code="SPECVALUE" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.4" codeSystemName="Sündmuse liik" displayName="Proovimaterjali nõuetele vastavuse hindamine"/>
+										<ext:value xsi:type="ext:CD" code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.271.3" codeSystemName="Proovimaterjali adekvaatsus" displayName="hemolüüs"/>
+									</ext:specimenObservationEvent>
+								</ext:subjectOf1>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201311240822"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201311251300"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="mmol/L">
+												<low value="3.5" inclusive="true"/>
+												<high value="5.1" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="2951-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Naatrium">
+								<translation code="66107" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Naatrium, kaalium, kaltsium"/>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="201311271145"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-2" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="S" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Seerum"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201311250930"/>
+										<ext:targetSiteCode code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.1" codeSystemName="Proovimaterjali uuringu paige" displayName="uuringu paikme nimetus"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201311271145"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="140" unit="mmol/L"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="mmol/L">
+												<low value="136" inclusive="true"/>
+												<high value="145" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="14771-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Glükoos paastuseerumis/-plasmas">
+								<translation code="66101" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Glükoos"/>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="201311261200"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-2" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="S" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Seerum"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201311250930"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="20130316101500"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="7.68" unit="mmol/L"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<text>diabeedile diagnostiline</text>
+											<value xsi:type="IVL_PQ" unit="mmol/L">
+												<low value="7.0" inclusive="true"/>
+											</value>
+											<interpretationCode code="A"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="634-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Aeroobne külv">
+								<translation code="66510" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Bioloogilise materjali aeroobne külv põhisöötme(te)le"/>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="20141212143000"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="L140908000234" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="CSF" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Liikvor"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="20140908115700"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="20140912120500"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="CD" code="113961008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Staphylococcus aureus ss. Aureus">
+												<translation xsi:type="CD" code="113961008" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.1" codeSystemName="Mikrobioloogilise uuringu vastus" displayName="Staphylococcus aureus ss. Aureus"/>
+											</value>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="29576-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Antibiootikumtundlikkuse paneel">
+								<translation code="66530" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Ravimitundlikkuse määramine diskdifusiooni meetodil kuni kuue preparaadi suhtes"/>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="20141212143000"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="L140908000234" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="CSF" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Liikvor"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="20140908115700"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="20140913101800"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="29258-1" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Linesoliid Disk"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<interpretationCode>
+												<originalText>2 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="19000-9" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Vankomütsiin"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<interpretationCode>
+												<originalText>1 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="18908-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Klindamütsiin"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<interpretationCode>
+												<originalText>0.25 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="268-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Gentamütsiin Disk"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<interpretationCode>
+												<originalText>0.5 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="517-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Trimetoprim+sulfametoksasool Disk"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<interpretationCode>
+												<originalText>1 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="234-5" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Erütromütsiin Disk"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<interpretationCode>
+												<originalText>0.25 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="384-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Oksatsilliin Disk"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="CD" code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.268.1" codeSystemName="Antibiootikumtundlikkuse vastus" displayName="Tundlik"/>
+											<interpretationCode>
+												<originalText>0.25 μg/ml</originalText>
+											</interpretationCode>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<reference typeCode="SUBJ">
+								<externalObservation classCode="OBS" moodCode="EVN">
+									<code xsi:type="CD" code="113961008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Staphylococcus aureus ss. Aureus">
+										<translation xsi:type="CD" code="113961008" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.1" codeSystemName="Mikrobioloogilise uuringu vastus" displayName="Staphylococcus aureus ss. Aureus"/>
+									</code>
+								</externalObservation>
+							</reference>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="2829-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Kaalium ööpäevases uriinis">
+								<translation code="66207" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Uriinianalüüs testribaga"/>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="201311251500"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-4" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="dU" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Uriin (ööpäevane)"/>
+									<ext:desc>2500 ml</ext:desc>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201311261115"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201311251500"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="76" unit="mmol/d"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<text>&lt;=150 ng/mL</text>
+											<value xsi:type="IVL_PQ" unit="mmol/d">
+												<low value="25" inclusive="true"/>
+												<high value="125" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="50556-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Uriini ribaanalüüs">
+								<translation code="66207" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Uriinianalüüs testribaga"/>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="201311271430"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-5" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="fmU" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Uriin (esmane hommikune)"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201311251025"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201311271430"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X12345" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Toomas</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="50562-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Uriini erikaal (refr)"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="1.02"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ">
+												<low value="1.015" inclusive="true"/>
+												<high value="1.025" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="50560-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="pH"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="7"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ">
+												<low value="4.5" inclusive="true"/>
+												<high value="8.0" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="58805-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Leukotsüüdid"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="ED">1+</value>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="CD" code="N" codeSystem="1.3.6.1.4.1.28284.6.2.1.266.2" codeSystemName="Kvalitatiivse uuringu vastus" displayName="negatiivne"/>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="57747-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Erütrotsüüdid"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="CD" code="P" codeSystem="1.3.6.1.4.1.28284.6.2.1.266.2" codeSystemName="Kvalitatiivse uuringu vastus" displayName="positiivne"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="CD" code="N" codeSystem="1.3.6.1.4.1.28284.6.2.1.266.2" codeSystemName="Kvalitatiivse uuringu vastus" displayName="negatiivne"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="59156-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Glükoos"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="CD" code="N" codeSystem="1.3.6.1.4.1.28284.6.2.1.266.2" codeSystemName="Kvalitatiivse uuringu vastus" displayName="negatiivne"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="ED">negatiivne</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="2888-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Valk uriinis"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="ED">1+</value>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="ED">negatiivne</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="1744-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="ALAT"/>
+							<statusCode code="completed"/>
+							<effectiveTime value="201405111030"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-3" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="S" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Seerum"/>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201303160905"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201311261500"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="IVL_PQ" unit="U/L">
+												<high value="20" inclusive="false"/>
+											</value>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="U/L">
+												<high value="41" inclusive="false"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="1744-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="ALAT"/>
+							<statusCode code="completed"/>
+							<effectiveTime value="201405211030"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-3" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="S" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Seerum"/>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201403160905"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201312261500"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="IVL_PQ" unit="U/L">
+												<low value="500" inclusive="false"/>
+											</value>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ" unit="U/L">
+												<high value="41" inclusive="false"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="3520-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Tsüklosporiin A"/>
+							<statusCode code="completed"/>
+							<effectiveTime value="201405211030"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-3" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="B" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Veri"/>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201403160905"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201311261500"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="450"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ">
+												<low value="400" inclusive="false"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="34235-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Amülaas/kreatiniin uriinis"/>
+							<statusCode code="completed"/>
+							<effectiveTime value="201405211030"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-3" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="U" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Uriin"/>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201403160905"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201311261500"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="412"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ">
+												<high value="310" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="20572-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="HbA"/>
+							<statusCode code="completed"/>
+							<effectiveTime value="201405211030"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-3" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="B" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Veri"/>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201403160905"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201311261500"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="PQ" value="100" unit="%"/>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="IVL_PQ">
+												<low value="96.5" inclusive="true"/>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="32131-5" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Hantaviiruste IgM"/>
+							<statusCode code="completed"/>
+							<effectiveTime value="201405211030"/>
+							<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-3" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="S" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.1" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Seerum"/>
+								</ext:specimenNatural>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201403160905"/>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<performer>
+								<time value="201311261500"/>
+								<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+								<assignedEntity classCode="ASSIGNED">
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="X1234" assigningAuthorityName="bioanalüütik"/>
+									</ext:asLicencedEntity>
+									<assignedPerson>
+										<name>
+											<given>Mari</given>
+											<family>Bioanalüütik</family>
+										</name>
+									</assignedPerson>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Analüüs"/>
+											<value xsi:type="RTO_PQ_PQ">
+												<numerator value="1"/>
+												<denominator value="1000"/>
+											</value>
+										</observation>
+									</entryRelationship>
+									<referenceRange typeCode="REFV">
+										<observationRange>
+											<value xsi:type="RTO_PQ_PQ">
+												<numerator xsi:type="IVL_PQ">
+													<high value="1" inclusive="false"/>
+												</numerator>
+												<denominator xsi:type="IVL_PQ">
+													<high value="100" inclusive="false"/>
+												</denominator>
+											</value>
+											<interpretationCode code="N"/>
+										</observationRange>
+									</referenceRange>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="PAT_PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.4" codeSystemName="Sektsiooni kodeering" displayName="Patoloogia uuringud"/>
+					<title>"Patoloogia uuringud</title>
+					<text/>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="19765-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Günekotsütoloogiline uuring">
+								</code>
+							<statusCode code="completed"/>
+							<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 1.1"/>
+<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 1.2"/>
+<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 1.3"/>
+<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-1" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="Cx" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.3" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Emakakaelakanalikaabe"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:subjectOf1>
+									<ext:specimenObservationEvent>
+										<ext:code code="SPECVALUE" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.4" codeSystemName="Sündmuse liik" displayName="Proovimaterjali nõuetele vastavuse hindamine"/>
+										<ext:value xsi:type="ext:CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.271.2" codeSystemName="Proovimaterjali adekvaatsus" displayName="adekvaatne"/>
+									</ext:specimenObservationEvent>
+								</ext:subjectOf1>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201303160905"/>
+										<ext:targetSiteCode code="181453009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="paige 1">
+											<ext:translation code="181453009" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.3" codeSystemName="Proovimaterjali uuringu paige" displayName="paige 1"/>
+										</ext:targetSiteCode>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 1</text>
+									<performer>
+										<time value="201311251300"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+											<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+												<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E280" assigningAuthorityName="patoloog"/>
+											</ext:asLicencedEntity>
+											<assignedPerson>
+												<name>
+													<given>Mari</given>
+													<family>Patoloog</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 2</text>
+									<performer>
+										<time value="201311251435"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="37501010123"/>
+											<assignedPerson>
+												<name>
+													<given>Mihkel</given>
+													<family>Laborant</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="19765-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Günekotsütoloogiline uuring">
+								</code>
+							<statusCode code="completed"/>
+							<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 2.1"/>
+<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-2" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="Cx" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.3" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Emakakaelakanalikaabe"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:subjectOf1>
+									<ext:specimenObservationEvent>
+										<ext:code code="SPECVALUE" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.4" codeSystemName="Sündmuse liik" displayName="Proovimaterjali nõuetele vastavuse hindamine"/>
+										<ext:value xsi:type="ext:CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.271.2" codeSystemName="Proovimaterjali adekvaatsus" displayName="adekvaatne"/>
+									</ext:specimenObservationEvent>
+								</ext:subjectOf1>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201303160905"/>
+										<ext:targetSiteCode code="181453009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="paige 2">
+											<ext:translation code="181453009" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.3" codeSystemName="Proovimaterjali uuringu paige" displayName="paige 2"/>
+										</ext:targetSiteCode>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 1</text>
+									<performer>
+										<time value="201311251300"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+											<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+												<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E280" assigningAuthorityName="patoloog"/>
+											</ext:asLicencedEntity>
+											<assignedPerson>
+												<name>
+													<given>Mari</given>
+													<family>Patoloog</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 2</text>
+									<performer>
+										<time value="201311251435"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="37501010123"/>
+											<assignedPerson>
+												<name>
+													<given>Mihkel</given>
+													<family>Laborant</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="19765-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Günekotsütoloogiline uuring">
+								<translation code="66801" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.7" codeSystemName="Haigekassa hinnakirjakoodid" displayName="3.1 Papanicolaou meetodil tehtud ja skriinija hinnatud günekotsütoloogiline uuring"/>
+</code>
+							<statusCode code="completed"/>
+							<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 3.1"/>
+<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-3" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="Cx" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.3" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Emakakaelakanalikaabe"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:subjectOf1>
+									<ext:specimenObservationEvent>
+										<ext:code code="SPECVALUE" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.4" codeSystemName="Sündmuse liik" displayName="Proovimaterjali nõuetele vastavuse hindamine"/>
+										<ext:value xsi:type="ext:CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.271.2" codeSystemName="Proovimaterjali adekvaatsus" displayName="adekvaatne"/>
+									</ext:specimenObservationEvent>
+								</ext:subjectOf1>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201303160905"/>
+										<ext:targetSiteCode code="181453009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="paige 3">
+											<ext:translation code="181453009" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.3" codeSystemName="Proovimaterjali uuringu paige" displayName="paige 3"/>
+										</ext:targetSiteCode>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 1</text>
+									<performer>
+										<time value="201311251300"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+											<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+												<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E280" assigningAuthorityName="patoloog"/>
+											</ext:asLicencedEntity>
+											<assignedPerson>
+												<name>
+													<given>Mari</given>
+													<family>Patoloog</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 2</text>
+									<performer>
+										<time value="201311251435"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="37501010123"/>
+											<assignedPerson>
+												<name>
+													<given>Mihkel</given>
+													<family>Laborant</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="19765-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Günekotsütoloogiline uuring">
+								<translation code="66801" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.7" codeSystemName="Haigekassa hinnakirjakoodid" displayName="4.1 Papanicolaou meetodil tehtud ja skriinija hinnatud günekotsütoloogiline uuring"/>
+</code>
+							<statusCode code="completed"/>
+							<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 4.1"/>
+<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 4.2"/>
+<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-4" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="Cx" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.3" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Emakakaelakanalikaabe"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:subjectOf1>
+									<ext:specimenObservationEvent>
+										<ext:code code="SPECVALUE" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.4" codeSystemName="Sündmuse liik" displayName="Proovimaterjali nõuetele vastavuse hindamine"/>
+										<ext:value xsi:type="ext:CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.271.2" codeSystemName="Proovimaterjali adekvaatsus" displayName="adekvaatne"/>
+									</ext:specimenObservationEvent>
+								</ext:subjectOf1>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201303160905"/>
+										<ext:targetSiteCode code="181453009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="paige 4">
+											<ext:translation code="181453009" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.3" codeSystemName="Proovimaterjali uuringu paige" displayName="paige 4"/>
+										</ext:targetSiteCode>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 1</text>
+									<performer>
+										<time value="201311251300"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+											<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+												<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E280" assigningAuthorityName="patoloog"/>
+											</ext:asLicencedEntity>
+											<assignedPerson>
+												<name>
+													<given>Mari</given>
+													<family>Patoloog</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 2</text>
+									<performer>
+										<time value="201311251435"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="37501010123"/>
+											<assignedPerson>
+												<name>
+													<given>Mihkel</given>
+													<family>Laborant</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="19765-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Günekotsütoloogiline uuring">
+								<translation code="66801" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.7" codeSystemName="Haigekassa hinnakirjakoodid" displayName="5.1 Papanicolaou meetodil tehtud ja skriinija hinnatud günekotsütoloogiline uuring"/>
+<translation code="66802" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.7" codeSystemName="Haigekassa hinnakirjakoodid" displayName="5.2 Papanicolaou meetodil tehtud ja skriinija hinnatud günekotsütoloogiline uuring"/>
+</code>
+							<statusCode code="completed"/>
+							<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 5.1"/>
+<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-5" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="Cx" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.3" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Emakakaelakanalikaabe"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:subjectOf1>
+									<ext:specimenObservationEvent>
+										<ext:code code="SPECVALUE" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.4" codeSystemName="Sündmuse liik" displayName="Proovimaterjali nõuetele vastavuse hindamine"/>
+										<ext:value xsi:type="ext:CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.271.2" codeSystemName="Proovimaterjali adekvaatsus" displayName="adekvaatne"/>
+									</ext:specimenObservationEvent>
+								</ext:subjectOf1>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201303160905"/>
+										<ext:targetSiteCode code="181453009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="paige 5">
+											<ext:translation code="181453009" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.3" codeSystemName="Proovimaterjali uuringu paige" displayName="paige 5"/>
+										</ext:targetSiteCode>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 1</text>
+									<performer>
+										<time value="201311251300"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+											<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+												<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E280" assigningAuthorityName="patoloog"/>
+											</ext:asLicencedEntity>
+											<assignedPerson>
+												<name>
+													<given>Mari</given>
+													<family>Patoloog</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 2</text>
+									<performer>
+										<time value="201311251435"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="37501010123"/>
+											<assignedPerson>
+												<name>
+													<given>Mihkel</given>
+													<family>Laborant</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="19765-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Günekotsütoloogiline uuring">
+								<translation code="66801" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.7" codeSystemName="Haigekassa hinnakirjakoodid" displayName="6.1 Papanicolaou meetodil tehtud ja skriinija hinnatud günekotsütoloogiline uuring"/>
+<translation code="66802" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.7" codeSystemName="Haigekassa hinnakirjakoodid" displayName="6.2 Papanicolaou meetodil tehtud ja skriinija hinnatud günekotsütoloogiline uuring"/>
+</code>
+							<statusCode code="completed"/>
+							<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 6.1"/>
+<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 6.2"/>
+<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-6" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="Cx" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.3" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Emakakaelakanalikaabe"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:subjectOf1>
+									<ext:specimenObservationEvent>
+										<ext:code code="SPECVALUE" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.4" codeSystemName="Sündmuse liik" displayName="Proovimaterjali nõuetele vastavuse hindamine"/>
+										<ext:value xsi:type="ext:CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.271.2" codeSystemName="Proovimaterjali adekvaatsus" displayName="adekvaatne"/>
+									</ext:specimenObservationEvent>
+								</ext:subjectOf1>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201303160905"/>
+										<ext:targetSiteCode code="181453009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="paige 6">
+											<ext:translation code="181453009" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.3" codeSystemName="Proovimaterjali uuringu paige" displayName="paige 6"/>
+										</ext:targetSiteCode>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 1</text>
+									<performer>
+										<time value="201311251300"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+											<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+												<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E280" assigningAuthorityName="patoloog"/>
+											</ext:asLicencedEntity>
+											<assignedPerson>
+												<name>
+													<given>Mari</given>
+													<family>Patoloog</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 2</text>
+									<performer>
+										<time value="201311251435"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="37501010123"/>
+											<assignedPerson>
+												<name>
+													<given>Mihkel</given>
+													<family>Laborant</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="19765-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Günekotsütoloogiline uuring">
+								<translation code="66801" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.7" codeSystemName="Haigekassa hinnakirjakoodid" displayName="7.1 Papanicolaou meetodil tehtud ja skriinija hinnatud günekotsütoloogiline uuring"/>
+<translation code="66802" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.7" codeSystemName="Haigekassa hinnakirjakoodid" displayName="7.2 Papanicolaou meetodil tehtud ja skriinija hinnatud günekotsütoloogiline uuring"/>
+<translation code="66803" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.7" codeSystemName="Haigekassa hinnakirjakoodid" displayName="7.3 Papanicolaou meetodil tehtud ja skriinija hinnatud günekotsütoloogiline uuring"/>
+</code>
+							<statusCode code="completed"/>
+							<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 7.1"/>
+<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 7.2"/>
+<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 7.3"/>
+<value xsi:type="CD" code="B1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.265.1" codeSystemName="Günekotsütoloogilise uuringu tulemus" displayName="tulemus 7.4"/>
+<ext:specimen ext:HL7-ClassName="SPEC" ext:HL7-Domain="COCT_RM080100" ext:realmCode="EE">
+								<ext:id extension="130315000001-7" root="ProovinouIdOID"/>
+								<ext:specimenNatural>
+									<ext:code code="Cx" codeSystem="1.3.6.1.4.1.28284.6.2.1.244.3" codeSystemName="Proovimaterjali tüüp meditsiinilaborites" displayName="Emakakaelakanalikaabe"/>
+									<ext:desc>märkused</ext:desc>
+								</ext:specimenNatural>
+								<ext:subjectOf1>
+									<ext:specimenObservationEvent>
+										<ext:code code="SPECVALUE" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.4" codeSystemName="Sündmuse liik" displayName="Proovimaterjali nõuetele vastavuse hindamine"/>
+										<ext:value xsi:type="ext:CD" code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.271.2" codeSystemName="Proovimaterjali adekvaatsus" displayName="adekvaatne"/>
+									</ext:specimenObservationEvent>
+								</ext:subjectOf1>
+								<ext:productOf>
+									<ext:process moodCode="EVN">
+										<ext:effectiveTime value="201303160905"/>
+										<ext:targetSiteCode code="181453009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="paige 7">
+											<ext:translation code="181453009" codeSystem="1.3.6.1.4.1.28284.6.2.1.274.3" codeSystemName="Proovimaterjali uuringu paige" displayName="paige 7"/>
+										</ext:targetSiteCode>
+									</ext:process>
+								</ext:productOf>
+							</ext:specimen>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 1</text>
+									<performer>
+										<time value="201311251300"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+											<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+												<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E280" assigningAuthorityName="patoloog"/>
+											</ext:asLicencedEntity>
+											<assignedPerson>
+												<name>
+													<given>Mari</given>
+													<family>Patoloog</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="GEVL">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.3" codeSystemName="Observation liik" displayName="Uuring"/>
+									<text>Kirjeldus 2</text>
+									<performer>
+										<time value="201311251435"/>
+										<modeCode code="VAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.3" codeSystemName="Tervishoiutöötaja roll" displayName="hindaja"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="37501010123"/>
+											<assignedPerson>
+												<name>
+													<given>Mihkel</given>
+													<family>Laborant</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>

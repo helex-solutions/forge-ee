@@ -25,12 +25,37 @@ import org.xml.sax.SAXException;
  * secret passed as a stylesheet parameter, so a document cannot forge a marker by copying the attribute into its
  * narrative, and the compiled stylesheet stays reusable. A {@code DROP} site also loses its content: the stylesheet
  * never writes what reconstruction would remove, so a document cannot use a dropped container (the raw source copy in
- * a comment, for one) to carry markup out of it.
+ * a comment, for one) to carry markup out of it. An {@code ALWAYS} record marks nothing: it makes one condition on the
+ * document's version always hold, so it can only add what the stylesheet itself draws for an older document. {@code NAME}
+ * and {@code ADEQUACY} records mark nothing either: each puts one fixed instruction of ours after its site. All three
+ * are refused outside the pathology table, and an {@code ALWAYS} record also where its condition guards more than cells.
  */
 final class StrictInstrumenter {
     static final String MARKER = "data-forge-strict";
     static final String NONCE_PARAM = "forge-strict-nonce";
     static final String XSL = "http://www.w3.org/1999/XSL/Transform";
+    static final String REFERRAL_TYPE =
+            "(urn:code/@code ='63.5') or (urn:code/@code ='63.6') or (urn:code/@code ='63.7')";
+    /**
+     * The conditions an {@code ALWAYS} or {@code NAME} record may name: that the document is of an older version, or the
+     * one {@code saatekiri.xsl} 9.0 has in its place, which compares the wrong code and never holds.
+     */
+    static final java.util.regex.Pattern VERSION = java.util.regex.Pattern.compile(
+            "number\\(\\$documentVersion\\) < [1-9]|" + java.util.regex.Pattern.quote(REFERRAL_TYPE));
+
+    /** Whether the row of a pathology examination does not name it by an alternative code. */
+    private static final String UNNAMED = "[not(urn:code/urn:translation[normalize-space(@displayName)])]";
+
+    /**
+     * The adequacy of a specimen. {@code epikriis.xsl} 9.0 also asks for the published code list. Its column is there in
+     * any case, but here a value of another list would leave the reader without the column and without a sign of it.
+     */
+    private static final String ADEQUATE =
+            "ext:specimen/ext:subjectOf1/ext:specimenObservationEvent" + "[ext:code/@code='SPECVALUE']/ext:value";
+
+    private static final String PATHOLOGY = "PatoloogiaUuringud";
+    private static final java.util.Set<String> CHOOSES =
+            java.util.Set.of("if", "choose", "when", "otherwise", "for-each");
 
     private StrictInstrumenter() {}
 
@@ -54,13 +79,27 @@ final class StrictInstrumenter {
         if (records.isEmpty() && !entryModule) return doc;
         Map<String, Element> byPath = new HashMap<>();
         index(root, "/" + clark(root) + "[1]", byPath);
+        Map<StrictCatalogue.Record, Element> named = new java.util.LinkedHashMap<>();
         for (StrictCatalogue.Record record : records) {
             Element site = byPath.get(record.path());
             if (site == null || !record.tag().equals(site.getLocalName())) {
                 throw new IllegalStateException("catalogue record " + record.id() + " names no such site");
             }
+            if (record.action().addsToThePage() && !inPathology(site))
+                throw new IllegalStateException("catalogue record " + record.id() + " is not in the pathology table");
             String value = "{$" + NONCE_PARAM + "}:" + record.id();
-            if (XSL.equals(site.getNamespaceURI())) {
+            if (record.action() == StrictCatalogue.Action.ALWAYS) {
+                if (!XSL.equals(site.getNamespaceURI())
+                        || !VERSION.matcher(site.getAttribute("test")).matches()
+                        || !writesOnlyCells(site)) {
+                    throw new IllegalStateException("catalogue record " + record.id() + " names another condition");
+                }
+                site.setAttribute("test", "true()");
+            } else if (record.action() == StrictCatalogue.Action.NAME) {
+                named.put(record, site);
+            } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
+                addAdequacy(site, record);
+            } else if (XSL.equals(site.getNamespaceURI())) {
                 if (!"element".equals(site.getLocalName())) {
                     throw new IllegalStateException("catalogue record " + record.id() + " names an instruction");
                 }
@@ -82,8 +121,102 @@ final class StrictInstrumenter {
                 site.setAttributeNS(null, MARKER, value);
             }
         }
+        // Last: the heading it copies has its own markers by now.
+        named.forEach((record, site) -> addName(site, record));
         if (entryModule) declareNonce(doc, root);
         return doc;
+    }
+
+    /** Whether the site stands in the template that draws the pathology table. */
+    private static boolean inPathology(Element site) {
+        Node n = site;
+        while (n instanceof Element e && !(XSL.equals(e.getNamespaceURI()) && "template".equals(e.getLocalName())))
+            n = n.getParentNode();
+        return n instanceof Element template && PATHOLOGY.equals(template.getAttribute("name"));
+    }
+
+    /** Whether all that this instruction can write is headings and cells: no other element and no text beside them. */
+    private static boolean writesOnlyCells(Element instruction) {
+        for (Node n = instruction.getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (n instanceof org.w3c.dom.Text text && !text.getData().isBlank()) return false;
+            if (!(n instanceof Element e)) continue;
+            boolean fits = XSL.equals(e.getNamespaceURI())
+                    // A variable writes nothing.
+                    ? "variable".equals(e.getLocalName()) || CHOOSES.contains(e.getLocalName()) && writesOnlyCells(e)
+                    : "th".equals(e.getLocalName()) || "td".equals(e.getLocalName());
+            if (!fits) return false;
+        }
+        return true;
+    }
+
+    /**
+     * After the condition round the heading or cell with an examination's name, the same for a table in which a result
+     * would stand without one: the heading as the stylesheet writes it, and a cell with the name in every row that does
+     * not say it, with or without a result.
+     */
+    private static void addName(Element site, StrictCatalogue.Record record) {
+        Element drawn = onlyChild(site);
+        String test = site.getAttribute("test");
+        if (!XSL.equals(site.getNamespaceURI()) || !VERSION.matcher(test).matches() || drawn == null) {
+            throw new IllegalStateException("catalogue record " + record.id() + " names another condition");
+        }
+        boolean heading = "th".equals(drawn.getLocalName());
+        if (!heading && !"td".equals(drawn.getLocalName())) {
+            throw new IllegalStateException("catalogue record " + record.id() + " names no heading or cell");
+        }
+        Element added = condition(
+                site,
+                "not(" + test + ") and " + (heading ? "" : "ancestor::urn:section[1]/")
+                        + "urn:entry/urn:observation[urn:value]" + UNNAMED);
+        if (heading) added.appendChild(drawn.cloneNode(true));
+        else added.appendChild(cell(site, "self::urn:observation" + UNNAMED + "/urn:code"));
+        site.getParentNode().insertBefore(added, site.getNextSibling());
+    }
+
+    /** After the heading or cell of a specimen, one with its adequacy, for a table in which a specimen has it. */
+    private static void addAdequacy(Element site, StrictCatalogue.Record record) {
+        boolean heading = "th".equals(site.getLocalName());
+        if (site.getNamespaceURI() != null || !heading && !"td".equals(site.getLocalName())) {
+            throw new IllegalStateException("catalogue record " + record.id() + " names no heading or cell");
+        }
+        Element added =
+                condition(site, (heading ? "" : "ancestor::urn:section[1]/") + "urn:entry/urn:observation/" + ADEQUATE);
+        if (heading) {
+            Element th = site.getOwnerDocument().createElementNS(null, "th");
+            th.setTextContent("Proovimaterjali adekvaatsus");
+            added.appendChild(th);
+        } else added.appendChild(cell(site, ADEQUATE));
+        site.getParentNode().insertBefore(added, site.getNextSibling());
+    }
+
+    private static Element condition(Element site, String test) {
+        Element added = site.getOwnerDocument().createElementNS(XSL, "xsl:if");
+        added.setAttribute("test", test);
+        return added;
+    }
+
+    /** A cell over all rows of its examination, with the {@code displayName} of what {@code select} finds. */
+    private static Element cell(Element site, String select) {
+        Document doc = site.getOwnerDocument();
+        Element td = doc.createElementNS(null, "td");
+        td.setAttribute("rowspan", "{$rows}");
+        Element each = doc.createElementNS(XSL, "xsl:for-each");
+        each.setAttribute("select", select);
+        Element value = doc.createElementNS(XSL, "xsl:value-of");
+        value.setAttribute("select", "@displayName");
+        each.appendChild(value);
+        td.appendChild(each);
+        return td;
+    }
+
+    private static Element onlyChild(Element site) {
+        Element only = null;
+        for (Node n = site.getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (!(n instanceof Element e)) continue;
+            if (only != null) return null;
+            only = e;
+        }
+        return only;
     }
 
     /** {@code <xsl:param name="forge-strict-nonce"/>} after the module's last top-level import. */

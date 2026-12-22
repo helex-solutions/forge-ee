@@ -1,6 +1,6 @@
 # 5.2/ambulatoorne.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	5.2/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+entry	5.2/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 4 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -12,6 +12,7 @@ hide	id	print-version-part
 preline	class	text_content
 flag	class	red-left-border
 flag	class	abnormal-analysis-value
+flag	class	abnormal-analysis-valueabnormal-analysis-value
 site	5.2/ambulatoorne.xsl	21	meta	DROP	page metadata
 site	5.2/ambulatoorne.xsl	22	meta	DROP	page metadata
 site	5.2/ambulatoorne.xsl	23	script	DROP	page script; strict output runs no script
@@ -82,9 +83,11 @@ site	5.2/ambulatoorne.xsl	2975	div	KEEP	content the screen view shows only in pr
 site	5.2/ambulatoorne.xsl	3072	span	KEEP	content the screen view shows only in print or on click
 site	5.2/ambulatoorne.xsl	3074	th	KEEP	content the screen view shows only in print or on click
 site	5.2/ambulatoorne.xsl	3080	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	3097	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	5.2/ambulatoorne.xsl	3107	span	KEEP	content the screen view shows only in print or on click
 site	5.2/ambulatoorne.xsl	3117	td	KEEP	content the screen view shows only in print or on click
 site	5.2/ambulatoorne.xsl	3124	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3132	td	KEEP	pathology: the first cell after the alternative code, which the page leaves out where there is none (HTML policy rule 15)
 site	5.2/ambulatoorne.xsl	3163	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	5.2/ambulatoorne.xsl	3164	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	5.2/ambulatoorne.xsl	3176	td	KEEP	content the screen view shows only in print or on click
@@ -124,3 +127,8 @@ site	5.2/ambulatoorne.xsl	4289	td	KEEP	content the screen view shows only in pri
 site	5.2/ambulatoorne.xsl	4430	td	KEEP	content the screen view shows only in print or on click
 site	5.2/ambulatoorne.xsl	4473	td	KEEP	content the screen view shows only in print or on click
 site	5.2/ambulatoorne.xsl	4582	div	KEEP	content the screen view shows only in print or on click
+follows	5.2/ambulatoorne.xsl	3132	3117	3124
+own-row	5.2/ambulatoorne.xsl	3097
+site	5.2/ambulatoorne.xsl	3443	td	KEEP	a result of the lab table; the note before the table is about it
+site	5.2/ambulatoorne.xsl	3314	table	KEEP	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+note	5.2/ambulatoorne.xsl	3314	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3443

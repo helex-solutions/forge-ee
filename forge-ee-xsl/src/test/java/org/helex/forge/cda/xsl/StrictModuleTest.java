@@ -14,7 +14,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
 /**
- * A forge module that is neither a lab module nor decided by name may refuse a document and do nothing else, so the page stays the published
+ * A forge module that is neither a lab module nor listed by name may refuse a document and do nothing else, so the page stays the published
  * one. Its shape is held here, since a comparison of pages would show a change only in the documents it has.
  */
 class StrictModuleTest {
@@ -23,6 +23,9 @@ class StrictModuleTest {
      * Forge-owned modules). By name, so that another one needs a decision of its own.
      */
     private static final java.util.Set<String> DRAWS = java.util.Set.of("controls-declaration.xsl");
+
+    /** Modules that replace a published template that cannot run by its corrected later version, listed there too. */
+    private static final java.util.Set<String> REPAIRS = java.util.Set.of();
 
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
     private static final Pattern REFUSAL =
@@ -50,7 +53,7 @@ class StrictModuleTest {
             for (Path file : files.filter(f -> f.toString().endsWith(".xsl")).toList()) {
                 seen++;
                 String name = file.getFileName().toString();
-                if (name.startsWith("labs") || DRAWS.contains(name)) continue;
+                if (name.startsWith("labs") || DRAWS.contains(name) || REPAIRS.contains(name)) continue;
                 assertEquals(
                         List.of(),
                         problems(Files.readAllBytes(file)),
@@ -58,6 +61,25 @@ class StrictModuleTest {
             }
         }
         assertTrue(seen >= 2, "the lab modules at least");
+    }
+
+    /**
+     * A name above is not enough: the module must be described, with its decision, where a reviewer looks for it. Nor is
+     * a description: name, description and module come together, so that the policy tells of nothing that is not here.
+     */
+    @Test
+    void theModulesExemptedByNameAreTheOnesDescribed() throws Exception {
+        String described = Files.readString(
+                Path.of(System.getProperty("forge.cda.reference")).resolveSibling("PROVENANCE-AND-FIDELITY.md"));
+        var modules = new java.util.TreeSet<String>();
+        var match = Pattern.compile("(?m)^ +- `strict/([^`]+)` \\(decided \\d{4}-\\d\\d-\\d\\d\\)")
+                .matcher(described);
+        while (match.find()) modules.add(match.group(1));
+        var exempted = new java.util.TreeSet<>(DRAWS);
+        exempted.addAll(REPAIRS);
+        assertEquals(exempted, modules);
+        for (String name : modules)
+            assertTrue(CdaStylesheets.class.getResource("/org/helex/forge/cda/xsl/strict/" + name) != null, name);
     }
 
     @Test

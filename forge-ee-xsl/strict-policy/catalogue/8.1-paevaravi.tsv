@@ -1,6 +1,6 @@
 # 8.1/paevaravi.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it, after 8.1/epikriis.xsl,
 # from which the page differs in a few lines.
-entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -72,6 +72,7 @@ site	8.1/paevaravi.xsl	2081	div	KEEP	expandable details, hidden until opened on 
 site	8.1/paevaravi.xsl	2176	span	KEEP	code prefix shown only in print
 site	8.1/paevaravi.xsl	2179	th	KEEP	print-only cell or row: codes, translations or details not shown on screen
 site	8.1/paevaravi.xsl	2187	a	DROP	toggle link text for content that is kept
+site	8.1/paevaravi.xsl	2204	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	8.1/paevaravi.xsl	2215	span	KEEP	code prefix shown only in print
 site	8.1/paevaravi.xsl	2226	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 site	8.1/paevaravi.xsl	2233	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
@@ -98,7 +99,8 @@ site	8.1/paevaravi.xsl	3131	td	KEEP	print-only cell or row: codes, translations 
 site	8.1/paevaravi.xsl	3174	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 site	8.1/paevaravi.xsl	3280	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
 site	8.1/common/templates/analysis-template.xsl	33	div	UNSUPPORTED	lab table the published page fills with its script; strict/labs.xsl overrides this template, so the site is reached only without that module
-site	8.1/common/templates/analysis-template.xsl	187	div	UNSUPPORTED	older lab table: column visibility depends on nth-child screen rules and a script toggle; not classified
+site	8.1/common/templates/analysis-template.xsl	190	a	DROP	toggle link text for content that is kept
+site	8.1/common/templates/analysis-template.xsl	197	table	KEEP	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
 site	8.1/common/templates/analysis-template.xsl	17	div	DROP	raw source copy inside a comment for the lab-results script; never displayed
 site	8.1/common/templates/analysis-template.xsl	246	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	8.1/common/templates/analysis-template.xsl	247	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
@@ -108,3 +110,16 @@ site	8.1/common/templates/analysis-template.xsl	267	input	DROP	lab-table selecti
 site	8.1/common/templates/analysis-template.xsl	268	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	8.1/common/templates/analysis-template.xsl	300	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	8.1/common/templates/analysis-template.xsl	301	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.1/common/templates/analysis-template.xsl	329	td	KEEP	a result of the lab table; the note before the table is about it
+note	8.1/common/templates/analysis-template.xsl	197	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	329
+own-row	8.1/paevaravi.xsl	2204
+site	8.1/paevaravi.xsl	2183	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.1/paevaravi.xsl	2261	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.1/paevaravi.xsl	2309	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.1/paevaravi.xsl	2328	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.1/paevaravi.xsl	2173	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	8.1/paevaravi.xsl	2212	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	8.1/paevaravi.xsl	2265	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	8.1/paevaravi.xsl	2270	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	8.1/paevaravi.xsl	2277	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+follows	8.1/paevaravi.xsl	2277	2265	2270

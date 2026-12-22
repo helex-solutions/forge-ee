@@ -1,6 +1,6 @@
 # 7.0/ambulatoorne.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	7.0/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+entry	7.0/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 8 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -99,6 +99,7 @@ site	7.0/ambulatoorne.xsl	4226	div	KEEP	content the screen view shows only in pr
 site	7.0/ambulatoorne.xsl	4321	span	KEEP	content the screen view shows only in print or on click
 site	7.0/ambulatoorne.xsl	4324	th	KEEP	content the screen view shows only in print or on click
 site	7.0/ambulatoorne.xsl	4332	a	DROP	toggle link text for content that is kept
+site	7.0/ambulatoorne.xsl	4349	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	7.0/ambulatoorne.xsl	4360	span	KEEP	content the screen view shows only in print or on click
 site	7.0/ambulatoorne.xsl	4371	td	KEEP	content the screen view shows only in print or on click
 site	7.0/ambulatoorne.xsl	4378	td	KEEP	content the screen view shows only in print or on click
@@ -110,6 +111,7 @@ site	7.0/ambulatoorne.xsl	4445	td	KEEP	content the screen view shows only in pri
 site	7.0/ambulatoorne.xsl	4468	td	KEEP	content the screen view shows only in print or on click
 site	7.0/ambulatoorne.xsl	4499	div	KEEP	content the screen view shows only in print or on click
 site	7.0/ambulatoorne.xsl	4570	a	DROP	toggle link text for content that is kept
+site	7.0/ambulatoorne.xsl	4578	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	7.0/ambulatoorne.xsl	4627	input	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/ambulatoorne.xsl	4628	label	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/ambulatoorne.xsl	4639	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -119,6 +121,7 @@ site	7.0/ambulatoorne.xsl	4649	label	DROP	lab-table print selection checkbox or 
 site	7.0/ambulatoorne.xsl	4681	input	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/ambulatoorne.xsl	4682	label	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/ambulatoorne.xsl	4726	a	DROP	toggle link text for content that is kept
+site	7.0/ambulatoorne.xsl	4734	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	7.0/ambulatoorne.xsl	4738	input	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/ambulatoorne.xsl	4739	label	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/ambulatoorne.xsl	4747	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -144,3 +147,19 @@ site	7.0/ambulatoorne.xsl	5583	td	KEEP	content the screen view shows only in pri
 site	7.0/ambulatoorne.xsl	5721	td	KEEP	content the screen view shows only in print or on click
 site	7.0/ambulatoorne.xsl	5764	td	KEEP	content the screen view shows only in print or on click
 site	7.0/ambulatoorne.xsl	5870	div	KEEP	content the screen view shows only in print or on click
+note	7.0/ambulatoorne.xsl	4578	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	4710
+note	7.0/ambulatoorne.xsl	4734	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	4796	4849
+own-row	7.0/ambulatoorne.xsl	4349
+site	7.0/ambulatoorne.xsl	4328	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	7.0/ambulatoorne.xsl	4406	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	7.0/ambulatoorne.xsl	4454	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	7.0/ambulatoorne.xsl	4473	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	7.0/ambulatoorne.xsl	4410	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+site	7.0/ambulatoorne.xsl	4415	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+site	7.0/ambulatoorne.xsl	4422	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+follows	7.0/ambulatoorne.xsl	4422	4410	4415
+site	7.0/ambulatoorne.xsl	4710	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/ambulatoorne.xsl	4796	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/ambulatoorne.xsl	4849	td	KEEP	a result of the lab table; the note before the table is about it
+site	7.0/ambulatoorne.xsl	4318	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	7.0/ambulatoorne.xsl	4357	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)

@@ -276,14 +276,12 @@ unreached	9.0/epikriis.xsl	Raf014c7dfdcb	print-only cell or row: codes, translat
 unreached	9.0/epikriis.xsl	Rd0c71c57b472	print-only clinical text or block, shown on screen only by the show-all link
 unreached	9.0/epikriis.xsl	Re90a8f595490	code prefix shown only in print
 unreached	9.0/saatekiri.xsl	R038f1a9ea5df	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
-unreached	9.0/saatekiri.xsl	R109feb059246	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	R176b6697e133	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	R17e8d8394f04	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	R18c84dd1c486	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	R2090d5a94faf	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	R25231c4972f7	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	R3082759a990b	content the screen view shows only in print or on click
-unreached	9.0/saatekiri.xsl	R328a1d69b0f4	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	R3539304cd9f6	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	R43241fae90b5	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	R43a13badefcf	content the screen view shows only in print or on click
@@ -301,9 +299,7 @@ unreached	9.0/saatekiri.xsl	R82f3e9ecdd3f	content the screen view shows only in 
 unreached	9.0/saatekiri.xsl	R854c4f62269c	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	R8d54c5814328	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	R92d4b63b16af	content the screen view shows only in print or on click
-unreached	9.0/saatekiri.xsl	R9501b282cc25	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	R9f810f64a3bd	content the screen view shows only in print or on click
-unreached	9.0/saatekiri.xsl	Ra828fbbf784c	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	Rac0748a04eec	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	Rb6c147bac7f3	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	Rb81453953c94	content the screen view shows only in print or on click
@@ -313,9 +309,45 @@ unreached	9.0/saatekiri.xsl	Rdaa7fe158c8f	objective finding: the cell a red bord
 unreached	9.0/saatekiri.xsl	Rdc8f04d20fe0	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	Re32a7e581502	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	Re456bfd0f0a6	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
-unreached	9.0/saatekiri.xsl	Re5747bbc64c6	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	Rec48645265cb	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	Rf5e84c5623c6	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	Rf9223bce0ebf	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 unreached	9.0/saatekiri.xsl	Rfe68d989f74a	content the screen view shows only in print or on click
 unreached	9.0/saatekiri.xsl	Rffca83e46a2f	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	6.0/epikriis.xsl	Re67e113293f2	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+unreached	7.0/epikriis.xsl	R37d69565269c	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+unreached	4.0/epikriis.xsl	R284c0e073468	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	4.0/epikriis.xsl	R64fe9748606a	a result of the lab table; the note before the table is about it
+unreached	5.0/epikriis.xsl	R71c2ede385a3	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	5.0/epikriis.xsl	Re22806b44b0e	a result of the lab table; the note before the table is about it
+unreached	5.1/epikriis.xsl	Rb1372075240a	a result of the lab table; the note before the table is about it
+unreached	5.1/epikriis.xsl	Rbfb9d13e7986	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	5.2/epikriis.xsl	R2842381762a9	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
+unreached	5.2/epikriis.xsl	Rd7adc313d2b2	a result of the lab table; the note before the table is about it
+unreached	6.0/epikriis.xsl	Rcdec302fb959	a result of the lab table; the note before the table is about it
+unreached	7.0/epikriis.xsl	R1e5241aced6f	a result of the lab table; the note before the table is about it
+unreached	8.0/epikriis.xsl	R4a8e46f5594e	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.1/epikriis.xsl	Rba3104e337f7	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.1/saatekiri.xsl	Rba3104e337f7	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	8.2/saatekiri.xsl	Rd5cdb73bffce	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	9.0/epikriis.xsl	R51efe82f1be9	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	6.0/saatekiri.xsl	Rc28230b22645	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	6.1/saatekiri.xsl	Re5cc4c70fa78	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	7.0/saatekiri.xsl	Rb32af6cfb914	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.0/epikriis.xsl	Ra2dce15452eb	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.0/saatekiri.xsl	R8a2b1c69fbca	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.1/epikriis.xsl	R7adca703c2af	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.1/saatekiri.xsl	Rff246632383b	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.2/saatekiri.xsl	R1b4450cdfd3b	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	9.0/epikriis.xsl	R11e444b0d49d	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	9.0/saatekiri.xsl	R23866b41d81c	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.1/epikriis.xsl	R707c16e20914	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	8.1/epikriis.xsl	R873c33cc7a52	a result of the lab table; the note before the table is about it
+unreached	8.1/saatekiri.xsl	R707c16e20914	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	8.1/saatekiri.xsl	R873c33cc7a52	a result of the lab table; the note before the table is about it
+unreached	9.0/epikriis.xsl	Ra891a024240a	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	9.0/epikriis.xsl	Re3e3a15e0de5	a result of the lab table; the note before the table is about it
+unreached	9.0/saatekiri.xsl	Ra891a024240a	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	9.0/saatekiri.xsl	Re3e3a15e0de5	a result of the lab table; the note before the table is about it
+# Synthetic: no published 9.0 referral has a pathology section.
+page	9.0/saatekiri.xsl	cases/synthetic/referral_pathology.xml

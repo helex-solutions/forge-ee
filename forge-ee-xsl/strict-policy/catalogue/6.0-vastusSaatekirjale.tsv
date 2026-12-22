@@ -1,6 +1,6 @@
 # 6.0/vastusSaatekirjale.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	6.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+entry	6.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 6 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -61,9 +61,11 @@ site	6.0/vastusSaatekirjale.xsl	2667	div	KEEP	content the screen view shows only
 site	6.0/vastusSaatekirjale.xsl	2761	span	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	2764	th	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	2777	a	DROP	toggle link text for content that is kept
+site	6.0/vastusSaatekirjale.xsl	2794	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	6.0/vastusSaatekirjale.xsl	2805	span	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	2816	td	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	2823	td	KEEP	content the screen view shows only in print or on click
+site	6.0/vastusSaatekirjale.xsl	2831	td	KEEP	pathology: the first cell after the alternative code, which the page leaves out where there is none (HTML policy rule 15)
 site	6.0/vastusSaatekirjale.xsl	2873	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	6.0/vastusSaatekirjale.xsl	2874	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	6.0/vastusSaatekirjale.xsl	2886	td	KEEP	content the screen view shows only in print or on click
@@ -71,6 +73,7 @@ site	6.0/vastusSaatekirjale.xsl	2896	td	KEEP	content the screen view shows only 
 site	6.0/vastusSaatekirjale.xsl	2920	td	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	2949	div	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	3020	a	DROP	toggle link text for content that is kept
+site	6.0/vastusSaatekirjale.xsl	3028	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	6.0/vastusSaatekirjale.xsl	3032	input	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/vastusSaatekirjale.xsl	3033	label	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/vastusSaatekirjale.xsl	3041	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -81,6 +84,7 @@ site	6.0/vastusSaatekirjale.xsl	3072	input	DROP	lab-table print selection checkb
 site	6.0/vastusSaatekirjale.xsl	3073	label	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/vastusSaatekirjale.xsl	3122	input	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/vastusSaatekirjale.xsl	3123	label	DROP	lab-table print selection checkbox or its label; UI only
+site	6.0/vastusSaatekirjale.xsl	3199	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	6.0/vastusSaatekirjale.xsl	3203	span	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	3205	th	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	3208	span	KEEP	content the screen view shows only in print or on click
@@ -97,3 +101,23 @@ site	6.0/vastusSaatekirjale.xsl	3579	td	KEEP	content the screen view shows only 
 site	6.0/vastusSaatekirjale.xsl	3589	td	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	3599	td	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	3614	div	KEEP	content the screen view shows only in print or on click
+note	6.0/vastusSaatekirjale.xsl	3028	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3090	3143
+note	6.0/vastusSaatekirjale.xsl	3199	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3246	3294
+follows	6.0/vastusSaatekirjale.xsl	2831	2816	2823
+own-row	6.0/vastusSaatekirjale.xsl	2794
+site	6.0/vastusSaatekirjale.xsl	2768	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	6.0/vastusSaatekirjale.xsl	2849	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	6.0/vastusSaatekirjale.xsl	2906	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	6.0/vastusSaatekirjale.xsl	2925	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	6.0/vastusSaatekirjale.xsl	2853	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+site	6.0/vastusSaatekirjale.xsl	2858	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+site	6.0/vastusSaatekirjale.xsl	2866	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+site	6.0/vastusSaatekirjale.xsl	2872	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+follows	6.0/vastusSaatekirjale.xsl	2866	2853	2858
+follows	6.0/vastusSaatekirjale.xsl	2872	2853	2858	2866
+site	6.0/vastusSaatekirjale.xsl	3090	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/vastusSaatekirjale.xsl	3143	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/vastusSaatekirjale.xsl	3246	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/vastusSaatekirjale.xsl	3294	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.0/vastusSaatekirjale.xsl	2758	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	6.0/vastusSaatekirjale.xsl	2802	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
