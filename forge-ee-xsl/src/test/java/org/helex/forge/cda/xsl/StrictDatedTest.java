@@ -190,6 +190,49 @@ class StrictDatedTest {
                         "without the time of the " + other);
     }
 
+    /** The rows go by the codes of the analysis and of its parameter; "ANA" stands for no parameter. */
+    @ParameterizedTest
+    @MethodSource("tables")
+    void aResultThatNoRowShowsIsRefused(Table table) throws Exception {
+        boolean answer = table.entry().contains("vastusSaatekirjale"),
+                oldest = table.time().equals(RESULT);
+        String analysis = "procedure > code", parameter = "procedure > entryRelationship > observation > code";
+        for (Consumer<Element> none : List.<Consumer<Element>>of(
+                Element::remove, code -> code.removeAttr("code").attr("nullFlavor", "OTH"))) {
+            assertEquals(
+                    oldest ? "777 888" : "UNSAFE_FIDELITY",
+                    outcome(table, second -> none.accept(second.selectFirst(analysis))));
+            // Without a result nothing is lost.
+            assertEquals("777", outcome(table, second -> {
+                none.accept(second.selectFirst(analysis));
+                result(second).remove();
+            }));
+            // The first analysis has the parameter "ANA", then one with a name.
+            assertEquals(
+                    table.entry().startsWith("4.") && !oldest ? "UNSAFE_FIDELITY" : "777 888",
+                    outcome(table, second -> none.accept(second.selectFirst(parameter))));
+            assertEquals(oldest || answer ? "777 888" : "UNSAFE_FIDELITY", outcome(table, second -> {
+                second.previousElementSibling().selectFirst(parameter).attr("code", "P1");
+                none.accept(second.selectFirst(parameter));
+            }));
+        }
+        assertEquals(
+                oldest || answer || table.entry().startsWith("4.") ? "777 888" : "UNSAFE_FIDELITY",
+                outcome(
+                        table,
+                        second -> second.previousElementSibling()
+                                .selectFirst(parameter)
+                                .attr("code", "P1")));
+        for (String[] codes : new String[][] {{"P1", "P1"}, {"P1", "P2"}, {"ANA", "P1"}})
+            assertEquals(
+                    "777 888",
+                    outcome(table, second -> {
+                        second.previousElementSibling().selectFirst(parameter).attr("code", codes[0]);
+                        second.selectFirst(parameter).attr("code", codes[1]);
+                    }),
+                    String.join(" ", codes));
+    }
+
     /** With two times a result stands in the column of each, or under the date of a sample it is not of. */
     @ParameterizedTest
     @MethodSource("tables")

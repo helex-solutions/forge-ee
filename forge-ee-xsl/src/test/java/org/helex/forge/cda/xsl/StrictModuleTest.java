@@ -32,6 +32,9 @@ class StrictModuleTest {
     /** Modules that replace a faulty published template by its corrected later version, listed there too. */
     private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");
 
+    /** Modules of functions alone: they replace no template, and nothing calls them but the renderer's own places. */
+    private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl");
+
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
     private static final Pattern REFUSAL =
             Pattern.compile("error\\(QName\\('urn:forge-strict', 'forge:UNSAFE_FIDELITY'\\), '[^']+'\\)");
@@ -61,6 +64,10 @@ class StrictModuleTest {
                 seen++;
                 String name = file.getFileName().toString();
                 if (name.startsWith("labs") || DRAWS.contains(name) || REPAIRS.contains(name)) continue;
+                if (FUNCTIONS.contains(name)) {
+                    onlyFunctions(file);
+                    continue;
+                }
                 assertEquals(
                         List.of(),
                         problems(Files.readAllBytes(file)),
@@ -68,6 +75,17 @@ class StrictModuleTest {
             }
         }
         assertTrue(seen >= 2, "the lab modules at least");
+    }
+
+    private static void onlyFunctions(Path file) throws Exception {
+        var module = org.jsoup.Jsoup.parse(Files.readString(file), "", org.jsoup.parser.Parser.xmlParser());
+        for (var e : module.firstElementChild().children())
+            assertTrue(e.normalName().matches("xsl:(function|variable)"), file + " " + e.normalName());
+        for (var e : module.getAllElements())
+            if (e != module && !e.normalName().startsWith("xsl:"))
+                throw new AssertionError(file + " writes " + e.normalName());
+        for (var e : module.select("xsl|element, xsl|attribute, xsl|copy, xsl|copy-of, xsl|result-document"))
+            throw new AssertionError(file + " writes with " + e.normalName());
     }
 
     /**

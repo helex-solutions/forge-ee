@@ -111,7 +111,11 @@ final class StrictEvidence {
                                         + (always ? "<xsl:include href=\"../" + PULSE + "\"/>" : "")
                                         + "</xsl:stylesheet>"),
                                 "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
-                        : resolver.resolve(file, "forge-strict:/" + name));
+                        // The functions for units replace nothing of the page, and the instrumented stylesheet calls
+                        // them.
+                        : entry.modules().equals(java.util.List.of("strict/units.xsl"))
+                                ? StrictRender.wrapper(entry)
+                                : resolver.resolve(file, "forge-strict:/" + name));
         var transformer = templates.newTransformer();
         transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
         transformer.setOutputProperty(OutputKeys.METHOD, "html");
