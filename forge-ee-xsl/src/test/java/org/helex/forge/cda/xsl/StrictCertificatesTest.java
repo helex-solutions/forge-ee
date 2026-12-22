@@ -918,6 +918,65 @@ class StrictCertificatesTest {
                         .toList());
     }
 
+    /** An operation has its side and its other further codes on lines below its name; the page writes the name alone. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
+    void anOperationHasItsSide(String version) throws Exception {
+        String heading = "h2:containsOwn(Operatsioonid) + table";
+        byte[] cda = operation(version, "");
+        assertFalse(Jsoup.parse(StrictPages.published(cda)).body().text().contains("Parem pool"));
+        List<String> row = cells(strict(cda).selectFirst(heading)).get(1);
+        assertEquals("Konhoplastika Parem pool Kuumuse kasutamine", row.get(1));
+        assertEquals("Operatsiooni kirjeldus", row.get(2));
+        assertEquals("Statsionaarne epikriis nr 1110", row.get(3));
+        assertEquals(
+                2,
+                strict(cda)
+                        .selectFirst(heading)
+                        .select("tr")
+                        .get(1)
+                        .select("br")
+                        .size());
+
+        // Everything but the further codes is as on the published page.
+        List<String> published = cells(Jsoup.parse(StrictPages.published(cda)).selectFirst(heading))
+                .get(1);
+        assertEquals("Konhoplastika", published.get(1));
+        assertEquals(published.get(0), row.get(0));
+        assertEquals(published.subList(2, 4), row.subList(2, 4));
+
+        // The site of the body, with a side of its own; a code without a name; a side that is not known.
+        for (var one : java.util.Map.of(
+                        "<ns:targetSiteCode code=\"K1\" displayName=\"põlv\"><ns:qualifier><ns:value code=\"V\""
+                                + " displayName=\"vasak\"/></ns:qualifier></ns:targetSiteCode>",
+                        "põlv vasak",
+                        "<ns:approachSiteCode code=\"K2\"/>",
+                        "K2",
+                        "<ns:targetSiteCode><ns:originalText>parem silm</ns:originalText></ns:targetSiteCode>",
+                        "parem silm",
+                        "<ns:targetSiteCode nullFlavor=\"UNK\"/>",
+                        "[ei ole märgitud]",
+                        "<ns:targetSiteCode/>",
+                        "")
+                .entrySet())
+            assertEquals(
+                    ("Konhoplastika Parem pool Kuumuse kasutamine " + one.getValue()).strip(),
+                    cells(strict(operation(version, one.getKey())).selectFirst(heading))
+                            .get(1)
+                            .get(1),
+                    one.getKey());
+    }
+
+    /** The published sample as this version, with a site beside the first operation. */
+    private static byte[] operation(String version, String site) throws Exception {
+        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        int operation = sample.indexOf("displayName=\"Konhoplastika\"");
+        int end = sample.indexOf("</ns:procedure>", operation);
+        int before = sample.indexOf("<ns:author>", operation);
+        assertTrue(operation > 0 && before < end, "the operation of the sample");
+        return (sample.substring(0, before) + site + sample.substring(before)).getBytes(StandardCharsets.UTF_8);
+    }
+
     /** Two references of one result stand on a line each, every text beside its own values. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})

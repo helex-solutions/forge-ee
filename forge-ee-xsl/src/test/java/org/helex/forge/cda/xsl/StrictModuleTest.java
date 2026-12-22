@@ -27,6 +27,7 @@ class StrictModuleTest {
             "controls-tsk-t.xsl",
             "controls-tsk-t-8.0.xsl",
             "controls-tsk-colonoscopy.xsl",
+            "controls-tsk-operations.xsl",
             "controls-tsk-units.xsl");
 
     /** Modules that replace a faulty published template by its corrected later version, listed there too. */
