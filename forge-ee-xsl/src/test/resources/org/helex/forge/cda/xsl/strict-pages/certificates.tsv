@@ -31,6 +31,7 @@ missing	8.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content t
 missing	9.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	9.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content the strict page shows
 missing	6.1/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	6.1/tsk.xsl	Diagn *	stray word before a psychiatric finding, which TEHIK removed in 7.0 and strict/repair-tsk-6.1.xsl with it; the name of the finding follows it
 missing	6.1/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
 missing	6.1/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	6.1/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
@@ -58,3 +59,4 @@ unreached	9.0/surmateatis.xsl	R2b4decc2df69	contact of the institution, which th
 unreached	9.0/surmateatis.xsl	R366ff4796663	the patient's OID when no Estonian code is known
 unreached	9.0/surmateatis.xsl	R3aa1c3118b72	contact of the institution, which the screen view shows only in print
 unreached	9.0/surmateatis.xsl	Ra2ee13c03a94	contact of the institution, which the screen view shows only in print
+unreached	6.1/tsk.xsl	R2555e867cdf1	objective psychiatric finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)

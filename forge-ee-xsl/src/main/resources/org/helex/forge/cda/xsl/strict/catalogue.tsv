@@ -1164,8 +1164,9 @@ select	6.1/saatekiri.xsl	id-prefix	div-ravim2-
 select	6.1/saatekiri.xsl	id-prefix	div-ravim3-
 select	6.1/saatekiri.xsl	id-prefix	div-uuring-
 select	6.1/saatekiri.xsl	id-prefix	print-
-entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; compared on the published sample with two abnormal marks removed, a document with an abnormal psychiatric finding is refused; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; an abnormal psychiatric finding, which stops the published page, is drawn with the corrected template of the published 7.0 and compared with the 7.0 page; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	6.1/tsk.xsl	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36
+resource	6.1/tsk.xsl	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0
 hide	6.1/tsk.xsl	id	print-select
 hide	6.1/tsk.xsl	class	show-in-print
 hide	6.1/tsk.xsl	class	show-text-in-print
@@ -1176,6 +1177,7 @@ hide	6.1/tsk.xsl	class	openable
 hide	6.1/tsk.xsl	class	show-cell-only-in-print
 preline	6.1/tsk.xsl	class	text-content
 flag	6.1/tsk.xsl	class	red-left-border	box
+module	6.1/tsk.xsl	strict/repair-tsk-6.1.xsl
 select	6.1/tsk.xsl	id	Arstid-block
 select	6.1/tsk.xsl	id	Diagnoosid-block
 select	6.1/tsk.xsl	id	HaiglasViibimised-block
@@ -5221,7 +5223,7 @@ record	R55dbe03cc4f4	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824c
 record	R7808e5196677	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	Rafde29e54fab	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R3bc096f2275f	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
-record	Rdabc8d17e484	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective psychiatric finding; the abnormal case stops the stylesheet and is refused
+record	Rdabc8d17e484	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	UNSUPPORTED	objective psychiatric finding, which strict/repair-tsk-6.1.xsl draws instead; reached only if the module is missing
 record	R3699ef6f41d3	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R7b937ac4814b	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	Rd851ab22e66e	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[39]/div[1]	div	DROP	side bar: section navigation menu, print menu, print choices and the logo
@@ -5229,6 +5231,9 @@ record	R2ed69c42d156	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824c
 record	Rc7b4f1fef964	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[40]/div[1]	div	DROP	header of a partial print; repeats the identifiers of the full header
 record	Rb89c031381ef	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[40]/div[2]	div	KEEP	print header with the document number, which the screen view shows only in print
 record	R21358bb3432a	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[41]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R2555e867cdf1	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective psychiatric finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R42b43fddb7ff	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R76a06f4dd5c4	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
 record	R2683761158c9	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R5b7003bc19c5	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R6a87a442062d	7.0/ambulatoorne.xsl	1d2db359d1f16957d255eb4f640382dcefe49e74c2365ecc901b6a6a4165bcaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
