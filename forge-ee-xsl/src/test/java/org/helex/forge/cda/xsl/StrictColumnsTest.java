@@ -191,6 +191,9 @@ class StrictColumnsTest {
                 assertEquals(14, texts(strict, StrictEvidence.RESULT).size(), where);
                 StrictEvidence.compareColumns(entry, cda);
                 StrictEvidence.compare(entry, cda);
+                var other = strict(with(
+                        sample.getValue(), mixed.replaceAll("6\\.2\\.1\\.271\\.[0-9]+", "6.2.9.9.1"), entry, version));
+                assertEquals(6, texts(other, StrictEvidence.ADEQUACY).size(), where + ", another code list");
                 var none = strict(with(sample.getValue(), examinations.replaceAll(event, ""), entry, version));
                 assertEquals(List.of(), StrictEvidence.pathologyHeading(none, StrictEvidence.ADEQUACY), where);
             }
