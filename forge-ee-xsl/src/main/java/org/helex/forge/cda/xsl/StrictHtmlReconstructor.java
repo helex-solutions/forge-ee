@@ -438,7 +438,7 @@ final class StrictHtmlReconstructor {
             }
             boolean flagged = element.classNames().stream().anyMatch(entry.flagClasses()::contains);
             // Rule 12: only a reviewed site may say that a finding is abnormal.
-            if (flagged && (record == null || !(tag.equals("td") || tag.equals("th")))) {
+            if (flagged && (record == null || !(tag.equals("td") || tag.equals("th") || tag.equals("span")))) {
                 throw new CdaXmlException("UNSAFE_FIDELITY");
             }
             boolean childPreline = preline || element.classNames().stream().anyMatch(entry.prelineClasses()::contains);

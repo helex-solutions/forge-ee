@@ -73,8 +73,8 @@ This is deliberately conservative; it may remove presentation or semantics and m
     - This is stricter than v1 and closes marker forgery through raw output. A `DROP` site and a forge-owned module do not execute the instructions they replace, so raw output inside them never occurs.
     - Cost: the vendored stylesheets carry 284 `disable-output-escaping="yes"` occurrences, 12 in the closure of `8.1/epikriis.xsl` and 15 in that of `9.0/saatekiri.xsl`. A document whose rendering reaches one fails. None of the pilot samples and cases that render reaches one; whether other real documents do is part of AC3.
 
-12. **Findings marked only by colour** (proposed 2026-12-20).
+12. **Findings marked only by colour** (proposed 2026-12-20; extended to a `span` and to lab results by the product owner, 2026-12-22).
     - The referral pages mark an abnormal objective finding (`interpretationCode` `FINDING`) only by a red left border on its cell, the class `red-left-border`. The strict output carries no such class, so the mark would be lost without a word.
-    - The catalogue lists such a class as a `flag` record. A cell (`td` or `th`) at a catalogued `KEEP` site that carries it gets the text ` (!)` after its content, the marker the product owner approved for an abnormal lab result (`PROVENANCE-AND-FIDELITY.md` § Script-filled lab results). A flag class on any other element, or on an unmarked one, fails `UNSAFE_FIDELITY`.
+    - The catalogue lists such a class as a `flag` record. A cell (`td` or `th`) or a `span` at a catalogued `KEEP` site that carries it gets the text ` (!)` after its content, the marker the product owner approved for an abnormal lab result (`PROVENANCE-AND-FIDELITY.md` § Script-filled lab results). A flag class on any other element, or on an unmarked one, fails `UNSAFE_FIDELITY`.
     - It is the only text the strict output adds to what a stylesheet wrote.
     - The page also covers a long finding with a fade until its box is ticked. The text is in the page, so strict shows all of it.
