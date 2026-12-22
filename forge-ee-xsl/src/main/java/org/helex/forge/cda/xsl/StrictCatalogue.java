@@ -66,7 +66,22 @@ final class StrictCatalogue {
          * Not an element of the page but an {@code xsl:if} on the document's version ({@link StrictInstrumenter#VERSION}):
          * what the stylesheet draws in it for older documents is drawn for every document (HTML policy rule 17).
          */
-        ALWAYS
+        ALWAYS,
+        /**
+         * Such an {@code xsl:if} too, round the heading or the cell with the name of a pathology examination: where the
+         * stylesheet leaves it out and a result would not say of what, one of ours stands there (rule 18).
+         */
+        NAME,
+        /**
+         * The heading or the cell of a pathology specimen: one with its adequacy stands after it, when a specimen of the
+         * table has it (rule 19).
+         */
+        ADEQUACY;
+
+        /** Whether the record names a place in the stylesheet and marks no element of the page. */
+        boolean addsToThePage() {
+            return this == ALWAYS || this == NAME || this == ADEQUACY;
+        }
     }
 
     /**
@@ -323,7 +338,8 @@ final class StrictCatalogue {
                     } catch (IllegalArgumentException ex) {
                         throw new IllegalStateException("strict catalogue line " + lineNo + " is malformed");
                     }
-                    require((action == Action.ALWAYS) == "if".equals(f[5]), lineNo);
+                    require((action == Action.ALWAYS || action == Action.NAME) == "if".equals(f[5]), lineNo);
+                    require(action != Action.ADEQUACY || "th".equals(f[5]) || "td".equals(f[5]), lineNo);
                     String style = f.length > 8 ? f[8] : null;
                     require(
                             style == null

@@ -323,7 +323,7 @@ class StrictVisitsAndAnswersTest {
     }
 
     /** The document as one of this version of its type; the 5.x answers know their first versions as 1.1 and 1.2. */
-    private static byte[] versioned(org.jsoup.nodes.Document document, String entry, int version) {
+    static byte[] versioned(org.jsoup.nodes.Document document, String entry, int version) {
         var copy = document.clone();
         copy.outputSettings().prettyPrint(false);
         var template = copy.selectFirst("ClinicalDocument > templateId");

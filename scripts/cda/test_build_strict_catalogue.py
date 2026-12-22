@@ -242,9 +242,11 @@ class AlwaysDrawn(unittest.TestCase):
         errors, out = errors_at(self.ENTRY, 2791, 'if\tALWAYS\tx')
         self.assertEqual([], errors)
         self.assertRegex(out, r'\tif\tALWAYS\tx\n')
+        self.assertEqual([], errors_at(self.ENTRY, 2774, 'if\tNAME\tx')[0])
         # A newer version, another condition, a condition that is dropped, and an element.
         for line, site in ((2794, 'if\tALWAYS\tx'), (2855, 'td\tALWAYS\tx'), (2791, 'if\tKEEP\tx'), (2791, 'if\tDROP\tx')):
-            self.assertIn('ALWAYS is for', errors_at(self.ENTRY, line, site)[0][0], (line, site))
+            self.assertIn('ALWAYS and NAME are for', errors_at(self.ENTRY, line, site)[0][0], (line, site))
+        self.assertIn('ADEQUACY is for', errors_at(self.ENTRY, 2791, 'if\tADEQUACY\tx')[0][0])
 
 
 class DoubledClass(unittest.TestCase):

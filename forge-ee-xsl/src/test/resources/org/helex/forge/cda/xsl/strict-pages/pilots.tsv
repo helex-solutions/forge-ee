@@ -336,3 +336,15 @@ unreached	8.1/epikriis.xsl	Rba3104e337f7	lab table copied from the text of the d
 unreached	8.1/saatekiri.xsl	Rba3104e337f7	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
 unreached	8.2/saatekiri.xsl	Rd5cdb73bffce	lab table copied from the text of the document for early versions of it; it marks no abnormal result, though the page does in its other table; a note says so
 unreached	9.0/epikriis.xsl	R51efe82f1be9	lab table copied from the text of the document for early versions of it, and for referrals to an analysis, examination or procedure in every version; it marks no abnormal result, though the page does in its other table; a note says so
+unreached	6.0/saatekiri.xsl	Rc28230b22645	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	6.1/saatekiri.xsl	Re5cc4c70fa78	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	7.0/saatekiri.xsl	Rb32af6cfb914	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.0/epikriis.xsl	Ra2dce15452eb	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.0/saatekiri.xsl	R8a2b1c69fbca	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.1/epikriis.xsl	R7adca703c2af	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.1/saatekiri.xsl	Rff246632383b	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.2/saatekiri.xsl	R1b4450cdfd3b	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	9.0/epikriis.xsl	R11e444b0d49d	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	9.0/saatekiri.xsl	R23866b41d81c	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	9.0/saatekiri.xsl	R75b9d61a8708	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	9.0/saatekiri.xsl	Re84952ea3d76	pathology: a cell the empty result cell is placed by (HTML policy rule 15)

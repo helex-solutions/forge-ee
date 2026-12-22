@@ -1,6 +1,6 @@
 # 9.0/paevaravi.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it, after 8.1/epikriis.xsl,
 # from which the page differs in a few lines.
-entry	9.0/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version
+entry	9.0/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -110,3 +110,13 @@ site	9.0/common/templates/analysis-template.xsl	267	input	DROP	lab-table selecti
 site	9.0/common/templates/analysis-template.xsl	268	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/common/templates/analysis-template.xsl	300	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/common/templates/analysis-template.xsl	301	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/paevaravi.xsl	2183	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/paevaravi.xsl	2264	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/paevaravi.xsl	2312	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/paevaravi.xsl	2331	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	9.0/paevaravi.xsl	2173	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	9.0/paevaravi.xsl	2215	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	9.0/paevaravi.xsl	2268	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/paevaravi.xsl	2273	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/paevaravi.xsl	2280	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+follows	9.0/paevaravi.xsl	2280	2268	2273
