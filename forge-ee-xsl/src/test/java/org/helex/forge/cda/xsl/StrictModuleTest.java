@@ -22,7 +22,8 @@ class StrictModuleTest {
      * Modules beside the lab ones that draw, each by a decision of the product owner (PROVENANCE-AND-FIDELITY.md §
      * Forge-owned modules). By name, so that another one needs a decision of its own.
      */
-    private static final java.util.Set<String> DRAWS = java.util.Set.of("controls-declaration.xsl");
+    private static final java.util.Set<String> DRAWS =
+            java.util.Set.of("controls-declaration.xsl", "controls-passport-rows.xsl");
 
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
     private static final Pattern REFUSAL =
