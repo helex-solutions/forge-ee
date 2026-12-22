@@ -1,6 +1,6 @@
 {
  "chrome": "Google Chrome 159.0.8154.113",
- "pageTextSha256": "2f72290be1d59a747946a22bd0dd0aec0bb08de4a55813d338a4b033d2cfcb72",
+ "pageTextSha256": "9ff56af59a5759544ddcc4bcb7f087adeb351d7fe7c822544defb44c6937087f",
  "text": [
   "Nõusolek terviseandmete avamiseks nr 30347b5d-fe66-4448-8bf6-1a61df216897",
   "Koostamise kuupäev",
@@ -27,8 +27,8 @@
   "Asutus:",
   "Tervise ja Heaolu Infosüsteemide Keskus",
   "Terviseandmete avamise otsus",
-  "Keeldumine terviseandmete avamisest Kaitseministeeriumi asutustele",
-  "Keeldun nõusoleku andmisest minu terviseandmete kasutamiseks kaitseväekohustuse või Kaitseliidu liikmesusega seotud toiminguteks seaduses sätestatud viisil ja korras. Õigus andmetele juurdepääsuks puudub Kaitseressursside Ameti arstlikku komisjoni, Kaitseväe arstlikku komisjoni ja Kaitseministeeriumi arstlikku vaidekomisjoni kuuluvatel arstidel."
+  "Nõusolek terviseandmete avamiseks Kaitseministeeriumi asutustele",
+  "Annan nõusoleku minu terviseandmete kasutamiseks kaitseväekohustuse või Kaitseliidu liikmesusega seotud toiminguteks seaduses sätestatud viisil ja korras. Õigus andmetele juurdepääsuks on Kaitseressursside Ameti arstlikku komisjoni, Kaitseväe arstlikku komisjoni ja Kaitseministeeriumi arstlikku vaidekomisjoni kuuluvatel arstidel. Tean, et soovi korral on mul õigus antud nõusolek igal ajal tagasi võtta."
  ],
  "hidden": []
 }

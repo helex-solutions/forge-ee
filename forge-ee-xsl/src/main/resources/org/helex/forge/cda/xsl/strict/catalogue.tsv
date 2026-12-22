@@ -931,7 +931,7 @@ select	6.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
 select	6.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
 select	6.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	6.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
-entry	6.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; a disease with more than 50 vaccinations is refused; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	6.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; with more than 50 vaccinations against one disease the unprocessable words stand in place of the table by disease; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	6.0/immuniseerimispass.xsl	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132
 resource	6.0/immuniseerimispass.xsl	strict/controls-passport.xsl	73cbb68943edcf69cfaf2e8dd8660138d3d46df4f10c7dfb236691e2b9ddd73c
 hide	6.0/immuniseerimispass.xsl	id	print-select
@@ -1564,7 +1564,7 @@ select	7.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
 select	7.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
 select	7.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	7.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
-entry	7.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; a disease with more than 50 vaccinations is refused; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	7.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; with more than 50 vaccinations against one disease the unprocessable words stand in place of the table by disease; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	7.0/immuniseerimispass.xsl	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2
 resource	7.0/immuniseerimispass.xsl	strict/controls-passport.xsl	73cbb68943edcf69cfaf2e8dd8660138d3d46df4f10c7dfb236691e2b9ddd73c
 hide	7.0/immuniseerimispass.xsl	id	print-select
@@ -1706,7 +1706,7 @@ select	7.0/saatekiri.xsl	id-prefix	div-ravim2-
 select	7.0/saatekiri.xsl	id-prefix	div-ravim3-
 select	7.0/saatekiri.xsl	id-prefix	div-uuring-
 select	7.0/saatekiri.xsl	id-prefix	print-
-entry	7.0/surmateatis.xsl	pilot	death notice, cause of death notice and perinatal cause of death notice, single-file version; known limits: infant details without any value are refused; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	7.0/surmateatis.xsl	pilot	death notice, cause of death notice and perinatal cause of death notice, single-file version; known limits: infant details without any value have the unprocessable words in their place; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	7.0/surmateatis.xsl	7.0/surmateatis.xsl	2781a54edbe39b0d980e48957c3380d49428c774442fd59c6d2f7e0c7fc23955
 resource	7.0/surmateatis.xsl	strict/controls-causes.xsl	7dc829292d5ea701449afca1f0ce865aa024b80f4b310a5c09cc586a6a7c8184
 hide	7.0/surmateatis.xsl	id	print-select
@@ -2152,7 +2152,7 @@ select	8.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
 select	8.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
 select	8.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	8.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
-entry	8.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; a disease with more than 50 vaccinations is refused; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; with more than 50 vaccinations against one disease the unprocessable words stand in place of the table by disease; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/immuniseerimispass.xsl	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8
 resource	8.0/immuniseerimispass.xsl	strict/controls-passport.xsl	73cbb68943edcf69cfaf2e8dd8660138d3d46df4f10c7dfb236691e2b9ddd73c
 hide	8.0/immuniseerimispass.xsl	id	print-select
@@ -2432,7 +2432,7 @@ select	8.0/saatekiri.xsl	id-prefix	div-ravim5-
 select	8.0/saatekiri.xsl	id-prefix	div-uuring-
 select	8.0/saatekiri.xsl	id-prefix	div-vahend-
 select	8.0/saatekiri.xsl	id-prefix	print-
-entry	8.0/surmateatis.xsl	pilot	death notice, cause of death notice and perinatal cause of death notice, single-file version; known limits: infant details without any value are refused; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.0/surmateatis.xsl	pilot	death notice, cause of death notice and perinatal cause of death notice, single-file version; known limits: infant details without any value have the unprocessable words in their place; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/surmateatis.xsl	8.0/surmateatis.xsl	dc6deddbaee884be4a2ce8d84ff2b20f5708667dd96aa6ef2fec0d045ca41d81
 resource	8.0/surmateatis.xsl	strict/controls-causes.xsl	7dc829292d5ea701449afca1f0ce865aa024b80f4b310a5c09cc586a6a7c8184
 hide	8.0/surmateatis.xsl	id	print-select
@@ -3552,7 +3552,7 @@ select	9.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
 select	9.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
 select	9.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	9.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
-entry	9.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; a disease with more than 50 vaccinations is refused; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; with more than 50 vaccinations against one disease the unprocessable words stand in place of the table by disease; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/immuniseerimispass.xsl	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972
 resource	9.0/immuniseerimispass.xsl	strict/controls-passport.xsl	73cbb68943edcf69cfaf2e8dd8660138d3d46df4f10c7dfb236691e2b9ddd73c
 hide	9.0/immuniseerimispass.xsl	id	print-select
@@ -3940,7 +3940,7 @@ select	9.0/saatekiri.xsl	id-prefix	div-ravim5-
 select	9.0/saatekiri.xsl	id-prefix	div-uuring-
 select	9.0/saatekiri.xsl	id-prefix	div-vahend-
 select	9.0/saatekiri.xsl	id-prefix	print-
-entry	9.0/surmateatis.xsl	pilot	death notice, cause of death notice and perinatal cause of death notice, single-file version; known limits: infant details without any value are refused; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/surmateatis.xsl	pilot	death notice, cause of death notice and perinatal cause of death notice, single-file version; known limits: infant details without any value have the unprocessable words in their place; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/surmateatis.xsl	9.0/surmateatis.xsl	f7604c3bf43cba44e29b26253f609a529dcc1ea8837cec52b7a4fcc9922e6318
 resource	9.0/surmateatis.xsl	strict/controls-causes.xsl	7dc829292d5ea701449afca1f0ce865aa024b80f4b310a5c09cc586a6a7c8184
 hide	9.0/surmateatis.xsl	id	print-select
