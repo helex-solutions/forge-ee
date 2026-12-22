@@ -1,11 +1,14 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -13,7 +16,13 @@ import org.junit.jupiter.api.Test;
  * more than one: strict shows that column, which the screen hides (HTML policy rule 15).
  */
 class StrictColumnsTest {
-    private static final String TRANSLATION = "(?s)<translation\\b[^>]*?(/>|>.*?</translation>)";
+    /** The start of an element name; some documents write a prefix before every name. */
+    private static final String PREFIX = "(?:[\\w.-]+:)?";
+
+    private static final String TRANSLATION =
+            "(?s)<" + PREFIX + "translation\\b[^>]*?(/>|>.*?</" + PREFIX + "translation>)";
+    private static final Pattern EXAMINATIONS =
+            Pattern.compile("(?s)\"PAT_PROC\".*?(<" + PREFIX + "entry\\b.*?)</" + PREFIX + "section>");
 
     @Test
     void everyValueStandsUnderTheHeadingItHasOnTheScreen() throws Exception {
@@ -36,12 +45,14 @@ class StrictColumnsTest {
         for (StrictPages.Page page : pages()) {
             String cda = new String(page.cda(), StandardCharsets.UTF_8);
             if (!cda.contains("\"PAT_PROC\"")) continue;
-            int start = cda.indexOf("<entry", cda.indexOf("\"PAT_PROC\""));
-            int end = cda.indexOf("</section>", start);
+            Matcher section = EXAMINATIONS.matcher(cda);
+            assertTrue(section.find(), page.name());
+            int start = section.start(1);
+            int end = section.end(1);
             byte[] bare = (cda.substring(0, start)
                             + cda.substring(start, end)
                                     .replaceAll(TRANSLATION, "")
-                                    .replaceAll("<value xsi:type=\"CD\"[^>]*/>", "")
+                                    .replaceAll("<" + PREFIX + "value xsi:type=\"CD\"[^>]*/>", "")
                             + cda.substring(end))
                     .getBytes(StandardCharsets.UTF_8);
             StrictEvidence.compareColumns(page.entry(), bare);
