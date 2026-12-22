@@ -651,24 +651,25 @@ class StrictRunTogetherTest {
     void noUnitThatBeginsWithADigitRunsIntoItsNumber() throws Exception {
         var found = new java.util.TreeSet<String>();
         int units = 0;
+        // No sample has these digits; one has a document number with 4321.
         for (var page : pages().pages) {
             Document doc = Jsoup.parse(new String(page.cda(), StandardCharsets.UTF_8), "", Parser.xmlParser());
             doc.outputSettings().prettyPrint(false);
-            for (Element e : doc.select("[unit]"))
+            // The certificate computes the body mass index from a height in m2, refuses another unit and shows none.
+            boolean certificate = page.entry().endsWith("/tsk.xsl");
+            for (Element e : doc.select(certificate ? "[unit]:not(*|denominator[unit=m2])" : "[unit]"))
                 if (!e.attr("unit").equals("1") && !e.attr("unit").isBlank()) {
-                    e.attr("unit", "4321" + e.attr("unit"));
+                    e.attr("unit", "8642" + e.attr("unit"));
                     units++;
                 }
             String text = Jsoup.parse(CdaStylesheets.renderStrict(
                                     doc.outerHtml().getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS)
                             .html())
                     .text();
-            var run = java.util.regex.Pattern.compile(".{0,30}[0-9]4321\\S*").matcher(text);
+            var run = java.util.regex.Pattern.compile(".{0,30}[0-9]8642\\S*").matcher(text);
             while (run.find()) found.add(page.entry() + ": " + run.group());
         }
         assertTrue(units > 1000, "units: " + units);
-        // The health certificate has a repair of its own.
-        found.removeIf(place -> place.matches("[67]\\.[01]/tsk\\.xsl: .*"));
         assertEquals(java.util.Set.of(), found);
     }
 
