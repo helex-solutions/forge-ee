@@ -45,11 +45,14 @@ final class StrictEvidence {
     private static final Pattern STYLESHEET_OR_COMMENT =
             Pattern.compile("<!--.*?-->|<\\?xml-stylesheet[^>]*\\?>", Pattern.DOTALL);
 
+    private static final Pattern ROOT = Pattern.compile("<(?:\\w+:)?ClinicalDocument\\b");
+
     /** The document, naming this entry's published address in its one live stylesheet instruction. */
     static byte[] naming(byte[] cda, String entry) {
         String xml = new String(cda, StandardCharsets.UTF_8);
-        int root = xml.indexOf("<ClinicalDocument");
-        assertTrue(root > 0, "a ClinicalDocument");
+        Matcher start = ROOT.matcher(xml);
+        assertTrue(start.find(), "a ClinicalDocument");
+        int root = start.start();
         int[] seen = {0};
         String prolog = STYLESHEET_OR_COMMENT.matcher(xml.substring(0, root)).replaceAll(m -> {
             if (m.group().startsWith("<!--")) return Matcher.quoteReplacement(m.group());
