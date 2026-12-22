@@ -228,6 +228,8 @@ class StrictVisitsAndAnswersTest {
         String before = "p:containsOwn(" + note + ") + table";
         var shown = new java.util.TreeSet<String>();
         for (StrictPages.Page page : allPages()) {
+            // A birth summary has the mother's results and the newborn's; its test is below.
+            if (page.entry().endsWith("/synniepikriis.xsl")) continue;
             if (!page.entry()
                     .matches("([67]\\.0/(ambulatoorne|epikriis|saatekiri|vastusSaatekirjale)|6\\.1/saatekiri"
                             + "|(8\\.[01]|9\\.0)/vastusSaatekirjale)\\.xsl")) {
@@ -259,6 +261,29 @@ class StrictVisitsAndAnswersTest {
             }
         }
         assertEquals(21, shown.size(), shown.toString());
+    }
+
+    /** Below template version 4 a birth summary marks no abnormal result, neither the mother's nor the newborn's. */
+    @Test
+    void anOldBirthSummarySaysThatItMarksNoLabResult() throws Exception {
+        String note = StrictCatalogue.NOTES.iterator().next();
+        int old = 0;
+        for (StrictPages.Page page : pages()) {
+            if (!page.entry().endsWith("/synniepikriis.xsl")) continue;
+            String cda = new String(page.cda(), StandardCharsets.UTF_8);
+            if (!page.name().contains("birth_old")) {
+                assertFalse(strict(page.cda()).text().contains(note), page.name());
+                continue;
+            }
+            var tables = strict(page.cda()).select("p:containsOwn(" + note + ") + table");
+            assertEquals(2, tables.size(), page.name());
+            assertTrue(
+                    tables.get(0).text().contains("75") && tables.get(1).text().contains("260"), page.name());
+            String none = cda.replaceAll("(?s)(<code code=\"[MB]ANA\".*?)<entry[ >].*?(</section>)", "$1$2");
+            assertFalse(strict(none.getBytes(StandardCharsets.UTF_8)).text().contains(note), page.name());
+            old++;
+        }
+        assertEquals(2, old);
     }
 
     /** The oldest answers mark an abnormal lab result by a computed class alone. */

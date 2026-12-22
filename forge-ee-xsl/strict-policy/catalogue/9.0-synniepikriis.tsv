@@ -46,7 +46,6 @@ site	9.0/synniepikriis.xsl	2117	td	KEEP	content the screen view shows only in pr
 site	9.0/synniepikriis.xsl	2162	td	KEEP	content the screen view shows only in print or on click
 site	9.0/synniepikriis.xsl	2271	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
 site	9.0/common/templates/generic-analysis-template.xsl	36	div	UNSUPPORTED	lab table the published page fills with its script; strict/labs-birth.xsl overrides this template, so the site is reached only without that module
-site	9.0/common/templates/generic-analysis-template.xsl	193	div	UNSUPPORTED	older lab table: column visibility depends on nth-child screen rules and a script toggle; not classified
 site	9.0/common/templates/generic-analysis-template.xsl	17	div	DROP	raw source copy inside a comment for the lab-results script; never displayed
 site	9.0/common/templates/generic-analysis-template.xsl	252	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/common/templates/generic-analysis-template.xsl	253	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
@@ -56,3 +55,6 @@ site	9.0/common/templates/generic-analysis-template.xsl	273	input	DROP	lab-table
 site	9.0/common/templates/generic-analysis-template.xsl	274	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/common/templates/generic-analysis-template.xsl	306	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/common/templates/generic-analysis-template.xsl	307	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/generic-analysis-template.xsl	196	a	DROP	toggle link text for content that is kept
+site	9.0/common/templates/generic-analysis-template.xsl	203	table	KEEP	older lab table, for template versions below 4; it marks no abnormal result, though the page does in its other table; a note says so
+note	9.0/common/templates/generic-analysis-template.xsl	203	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
