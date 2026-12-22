@@ -1,6 +1,6 @@
 # 6.0/vastusSaatekirjale.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	6.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+entry	6.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result is refused, as the page gives its cells rowspan 0; from document version 6 the page does not show the coded result of a pathology examination, and neither does strict
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -64,6 +64,7 @@ site	6.0/vastusSaatekirjale.xsl	2777	a	DROP	toggle link text for content that is
 site	6.0/vastusSaatekirjale.xsl	2805	span	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	2816	td	KEEP	content the screen view shows only in print or on click
 site	6.0/vastusSaatekirjale.xsl	2823	td	KEEP	content the screen view shows only in print or on click
+site	6.0/vastusSaatekirjale.xsl	2831	td	KEEP	pathology: the first cell after the alternative code, which the page leaves out where there is none (HTML policy rule 15)
 site	6.0/vastusSaatekirjale.xsl	2873	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	6.0/vastusSaatekirjale.xsl	2874	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	6.0/vastusSaatekirjale.xsl	2886	td	KEEP	content the screen view shows only in print or on click
@@ -101,3 +102,4 @@ site	6.0/vastusSaatekirjale.xsl	3599	td	KEEP	content the screen view shows only 
 site	6.0/vastusSaatekirjale.xsl	3614	div	KEEP	content the screen view shows only in print or on click
 note	6.0/vastusSaatekirjale.xsl	3028	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 note	6.0/vastusSaatekirjale.xsl	3199	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+follows	6.0/vastusSaatekirjale.xsl	2831	2816	2823

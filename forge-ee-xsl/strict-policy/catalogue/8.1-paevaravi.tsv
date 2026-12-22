@@ -1,6 +1,6 @@
 # 8.1/paevaravi.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it, after 8.1/epikriis.xsl,
 # from which the page differs in a few lines.
-entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result is refused, as the page gives its cells rowspan 0
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print

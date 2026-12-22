@@ -499,6 +499,13 @@ final class StrictHtmlReconstructor {
             } else {
                 next = target;
             }
+            if (record != null && !record.follows().isEmpty() && !followsOneOf(element, record.follows())) {
+                // Rule 15: the page leaves this cell out of a row without a value for it, in a column its screen hides.
+                // Strict shows the column, so every later value of the row would stand under a wrong heading.
+                Element empty = new Element("td");
+                if (next.hasAttr("rowspan")) empty.attr("rowspan", next.attr("rowspan"));
+                next.before(empty);
+            }
             for (Node child : element.childNodes()) copy(child, next, depth + 1, childPreline, inHead);
             // Rule 12: a colour on an element without text shows nothing on the page, so strict says nothing either; a
             // border shows without text too.
@@ -540,6 +547,12 @@ final class StrictHtmlReconstructor {
         }
 
         /** The record a marker on this element names; a marker that is not this render's fails the render. */
+        private boolean followsOneOf(Element cell, Set<String> ids) {
+            Element previous = cell.previousElementSibling();
+            StrictCatalogue.Record record = previous == null ? null : record(previous);
+            return record != null && ids.contains(record.id());
+        }
+
         private StrictCatalogue.Record record(Element element) {
             if (!element.hasAttr(StrictInstrumenter.MARKER)) return null;
             String value = element.attr(StrictInstrumenter.MARKER);

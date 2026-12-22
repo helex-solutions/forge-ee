@@ -1,6 +1,6 @@
 # 6.1/saatekiri.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	6.1/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
+entry	6.1/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result is refused, as the page gives its cells rowspan 0
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -107,6 +107,7 @@ site	6.1/saatekiri.xsl	4442	a	DROP	toggle link text for content that is kept
 site	6.1/saatekiri.xsl	4470	span	KEEP	content the screen view shows only in print or on click
 site	6.1/saatekiri.xsl	4481	td	KEEP	content the screen view shows only in print or on click
 site	6.1/saatekiri.xsl	4488	td	KEEP	content the screen view shows only in print or on click
+site	6.1/saatekiri.xsl	4496	td	KEEP	pathology: the first cell after the alternative code, which the page leaves out where there is none (HTML policy rule 15)
 site	6.1/saatekiri.xsl	4530	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	6.1/saatekiri.xsl	4531	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	6.1/saatekiri.xsl	4542	td	KEEP	content the screen view shows only in print or on click
@@ -139,3 +140,4 @@ site	6.1/saatekiri.xsl	5354	td	KEEP	content the screen view shows only in print 
 site	6.1/saatekiri.xsl	5460	div	KEEP	content the screen view shows only in print or on click
 note	6.1/saatekiri.xsl	4694	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 note	6.1/saatekiri.xsl	4760	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+follows	6.1/saatekiri.xsl	4496	4481	4488

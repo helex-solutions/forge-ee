@@ -65,7 +65,8 @@ final class StrictCatalogue {
 
     /**
      * {@code style} is the inline style accepted at this site, as the stylesheet writes it, or null; {@code before} the
-     * decided heading or note put before it, or null.
+     * decided heading or note put before it, or null; {@code follows} the ids of the cells one of which must stand
+     * directly before this one, or empty (HTML policy rule 15).
      */
     record Record(
             String id,
@@ -76,7 +77,8 @@ final class StrictCatalogue {
             Action action,
             String reason,
             String style,
-            String before) {
+            String before,
+            Set<String> follows) {
         /** What a table with this text before it needs: a note is about its values, so an empty one gets none. */
         boolean isNote() {
             return before != null && NOTES.contains(before);
@@ -322,7 +324,9 @@ final class StrictCatalogue {
                             lineNo);
                     require(
                             records.putIfAbsent(
-                                            f[1], new Record(f[1], f[2], f[3], f[4], f[5], action, f[7], style, null))
+                                            f[1],
+                                            new Record(
+                                                    f[1], f[2], f[3], f[4], f[5], action, f[7], style, null, Set.of()))
                                     == null,
                             lineNo);
                     require(sites.add(f[2] + "\t" + f[3] + "\t" + f[4]), lineNo);
@@ -344,7 +348,37 @@ final class StrictCatalogue {
                                     r.action(),
                                     r.reason(),
                                     r.style(),
-                                    f[2]));
+                                    f[2],
+                                    r.follows()));
+                }
+                case "follows" -> {
+                    require(f.length >= 3, lineNo);
+                    Set<String> others = new LinkedHashSet<>(List.of(f).subList(2, f.length));
+                    Record r = records.get(f[1]);
+                    require(
+                            isKeptCell(r)
+                                    && r.follows().isEmpty()
+                                    && others.size() == f.length - 2
+                                    && !others.contains(r.id()),
+                            lineNo);
+                    for (String other : others)
+                        require(
+                                isKeptCell(records.get(other))
+                                        && records.get(other).file().equals(r.file()),
+                                lineNo);
+                    records.put(
+                            f[1],
+                            new Record(
+                                    r.id(),
+                                    r.file(),
+                                    r.fileSha256(),
+                                    r.path(),
+                                    r.tag(),
+                                    r.action(),
+                                    r.reason(),
+                                    r.style(),
+                                    r.before(),
+                                    Collections.unmodifiableSet(others)));
                 }
                 default -> require(false, lineNo);
             }
@@ -400,6 +434,10 @@ final class StrictCatalogue {
                 || path.contains("//")) return false;
         for (String part : path.split("/")) if (part.equals(".") || part.equals("..")) return false;
         return true;
+    }
+
+    private static boolean isKeptCell(Record r) {
+        return r != null && r.action() == Action.KEEP && "td".equals(r.tag());
     }
 
     private static void require(boolean condition, int lineNo) {

@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class StrictCatalogueTest {
@@ -130,6 +131,34 @@ class StrictCatalogueTest {
         for (String id :
                 new String[] {"REFCAUSE", "analysis-table2", "xanalysis-table", "div-uuring", "div-ravim-1", ""}) {
             assertFalse(entry.selectsId(id), id);
+        }
+    }
+
+    @Test
+    void aCellFollowsOnlyKeptCellsOfItsStylesheet() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String cell = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\ttd\tKEEP\tx";
+        String hidden = "record\tR000000000002\tv/one.xsl\t" + A + "\t/x[2]\ttd\tKEEP\tx";
+        String follows = "follows\tR000000000001\tR000000000002";
+        var kept = parse(entry, self, cell, hidden, follows).entry("v/one.xsl").records();
+        assertEquals(Set.of("R000000000002"), kept.get("R000000000001").follows());
+        assertEquals(Set.of(), kept.get("R000000000002").follows());
+        for (String[] bad : new String[][] {
+            {cell, hidden, "follows\tR000000000001"},
+            {cell, hidden, "follows\tR000000000001\tR000000000001"},
+            {cell, hidden, follows + "\tR000000000002"},
+            {cell, hidden, follows, follows},
+            {cell, follows, hidden},
+            {cell.replace("td\tKEEP", "td\tDROP"), hidden, follows},
+            {cell, hidden.replace("td\tKEEP", "td\tDROP"), follows},
+            {cell, hidden.replace("td\tKEEP", "th\tKEEP"), follows},
+            {cell, hidden.replace("v/one.xsl", "v/two.xsl"), follows}
+        }) {
+            var lines = new java.util.ArrayList<>(java.util.List.of(entry, self));
+            lines.addAll(java.util.List.of(bad));
+            assertThrows(
+                    IllegalStateException.class, () -> parse(lines.toArray(String[]::new)), String.join(" | ", bad));
         }
     }
 

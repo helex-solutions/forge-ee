@@ -1,6 +1,6 @@
 # 5.2/ambulatoorne.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	5.2/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+entry	5.2/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result is refused, as the page gives its cells rowspan 0
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -86,6 +86,7 @@ site	5.2/ambulatoorne.xsl	3080	a	DROP	toggle link text for content that is kept
 site	5.2/ambulatoorne.xsl	3107	span	KEEP	content the screen view shows only in print or on click
 site	5.2/ambulatoorne.xsl	3117	td	KEEP	content the screen view shows only in print or on click
 site	5.2/ambulatoorne.xsl	3124	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3132	td	KEEP	pathology: the first cell after the alternative code, which the page leaves out where there is none (HTML policy rule 15)
 site	5.2/ambulatoorne.xsl	3163	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	5.2/ambulatoorne.xsl	3164	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	5.2/ambulatoorne.xsl	3176	td	KEEP	content the screen view shows only in print or on click
@@ -125,3 +126,4 @@ site	5.2/ambulatoorne.xsl	4289	td	KEEP	content the screen view shows only in pri
 site	5.2/ambulatoorne.xsl	4430	td	KEEP	content the screen view shows only in print or on click
 site	5.2/ambulatoorne.xsl	4473	td	KEEP	content the screen view shows only in print or on click
 site	5.2/ambulatoorne.xsl	4582	div	KEEP	content the screen view shows only in print or on click
+follows	5.2/ambulatoorne.xsl	3132	3117	3124

@@ -258,13 +258,13 @@ class StrictVisitsAndAnswersTest {
     /** The oldest answers mark an abnormal lab result by a computed class alone. */
     @Test
     void anAbnormalResultOfAnOldAnswerIsMarkedInText() throws Exception {
-        int entries = 0;
+        var entries = new java.util.TreeSet<String>();
         for (StrictPages.Page page : pages()) {
             if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")) continue;
             assertTrue(compareMarks(page.entry(), page.cda(), ".abnormal_analysis_value") > 0, page.name());
-            entries++;
+            entries.add(page.entry());
         }
-        assertEquals(3, entries);
+        assertEquals(3, entries.size());
     }
 
     /** An open case says so on the page, in brown; a finished one does not. */
@@ -295,7 +295,7 @@ class StrictVisitsAndAnswersTest {
      */
     @Test
     void theNursingPageNamesItsReferral() throws Exception {
-        int shown = 0;
+        var shown = new java.util.TreeSet<String>();
         for (StrictPages.Page page : pages()) {
             if (!page.entry().endsWith("/oendusepikriis.xsl")) continue;
             String text = strict(page.cda()).body().text().replaceAll("[\\s\\p{Z}]+", " ");
@@ -303,9 +303,9 @@ class StrictVisitsAndAnswersTest {
                     2,
                     text.split("Saatekiri: Saatekiri õendusabiteenusele nr SaatekirjaNumber", -1).length,
                     page.name());
-            shown++;
+            shown.add(page.entry());
         }
-        assertEquals(4, shown);
+        assertEquals(4, shown.size());
     }
 
     private static org.jsoup.nodes.Document strict(byte[] cda) {

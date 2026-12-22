@@ -197,6 +197,21 @@ class Notes(unittest.TestCase):
             self.assertIn('did not decide', errors_at(entry, 4734, site, line)[0][0])
 
 
+class Follows(unittest.TestCase):
+    def test_a_cell_follows_kept_cells_before_it_in_the_same_row(self):
+        entry = '6.0/vastusSaatekirjale.xsl'
+        cells = ''.join(f'site\t{entry}\t{line}\ttd\tKEEP\tx\n' for line in (2816, 2823, 2836, 3227))
+        def said(line):
+            return errors_at(entry, 2831, 'td\tKEEP\tx', cells + f'follows\t{entry}\t{line}\n')
+        errors, out = said('2831\t2816\t2823')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nfollows\tR[0-9a-f]{12}\tR[0-9a-f]{12}\tR[0-9a-f]{12}\n')
+        # A later cell, one of another row, one written only under a condition, one that is not kept, and none.
+        for line, problem in (('2831\t2836', 'every row'), ('3227\t2816', 'every row'), ('2823\t2816', 'every row'),
+                              ('2831\t2801', 'one kept td'), ('2831', 'malformed')):
+            self.assertIn(problem, said(line)[0][0], line)
+
+
 class DoubledClass(unittest.TestCase):
     def test_a_class_written_twice_is_known_by_the_rule_for_it_once(self):
         rules = [('.ab', {'color': 'red'}), ('.x', {'border-left': '1px'})]

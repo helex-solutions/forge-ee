@@ -1,6 +1,6 @@
 # 6.0/epikriis.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	6.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
+entry	6.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result is refused, as the page gives its cells rowspan 0
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -71,6 +71,7 @@ site	6.0/epikriis.xsl	3196	a	DROP	toggle link text for content that is kept
 site	6.0/epikriis.xsl	3224	span	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	3235	td	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	3242	td	KEEP	content the screen view shows only in print or on click
+site	6.0/epikriis.xsl	3250	td	KEEP	pathology: the first cell after the alternative code, which the page leaves out where there is none (HTML policy rule 15)
 site	6.0/epikriis.xsl	3283	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	6.0/epikriis.xsl	3284	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	6.0/epikriis.xsl	3296	td	KEEP	content the screen view shows only in print or on click
@@ -116,3 +117,4 @@ site	6.0/epikriis.xsl	4606	td	KEEP	content the screen view shows only in print o
 site	6.0/epikriis.xsl	4711	div	KEEP	content the screen view shows only in print or on click
 note	6.0/epikriis.xsl	3437	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 note	6.0/epikriis.xsl	3593	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+follows	6.0/epikriis.xsl	3250	3235	3242
