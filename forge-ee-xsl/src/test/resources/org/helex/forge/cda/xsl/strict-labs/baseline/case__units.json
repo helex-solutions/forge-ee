@@ -23,7 +23,7 @@
           "text": "4.0",
           "raw": "4.0"
          },
-         "abnormal": false,
+         "abnormal": true,
          "bold": false
         }
        ],
@@ -32,8 +32,8 @@
         "raw": "g/L"
        },
        "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "16.05.2014 10:30",
@@ -68,7 +68,7 @@
           "text": "4.0",
           "raw": "4.0"
          },
-         "abnormal": false,
+         "abnormal": true,
          "bold": false
         }
        ],
@@ -77,8 +77,8 @@
         "raw": "g/L"
        },
        "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "",
@@ -128,7 +128,7 @@
           "text": "4.0",
           "raw": "4.0"
          },
-         "abnormal": false,
+         "abnormal": true,
          "bold": false
         }
        ],
@@ -137,8 +137,8 @@
         "raw": "g/L"
        },
        "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "",
@@ -302,8 +302,8 @@
         "raw": "mmol/l"
        },
        "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L\n"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "16.05.2014 10:30",
@@ -347,8 +347,8 @@
         "raw": "mmol/l"
        },
        "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L\n"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "",
@@ -407,8 +407,8 @@
         "raw": "mmol/l"
        },
        "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L\n"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "",
@@ -437,8 +437,8 @@
         "raw": "G/L"
        },
        "reference": {
-        "text": "136 - 145 g/L",
-        "raw": "136 - 145 g/L\n"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "16.05.2014 10:30",
@@ -482,8 +482,8 @@
         "raw": "G/L"
        },
        "reference": {
-        "text": "136 - 145 g/L",
-        "raw": "136 - 145 g/L\n"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "",
@@ -542,8 +542,8 @@
         "raw": "G/L"
        },
        "reference": {
-        "text": "136 - 145 g/L",
-        "raw": "136 - 145 g/L\n"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "",
@@ -1373,8 +1373,8 @@
         "raw": "µmol/L"
        },
        "reference": {
-        "text": "136 - 145 μmol/L",
-        "raw": "136 - 145 μmol/L\n"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "16.05.2014 10:30",
@@ -1418,8 +1418,8 @@
         "raw": "µmol/L"
        },
        "reference": {
-        "text": "136 - 145 μmol/L",
-        "raw": "136 - 145 μmol/L\n"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "",
@@ -1478,143 +1478,8 @@
         "raw": "µmol/L"
        },
        "reference": {
-        "text": "136 - 145 μmol/L",
-        "raw": "136 - 145 μmol/L\n"
-       },
-       "time": {
-        "text": "",
-        "raw": ""
-       }
-      },
-      {
-       "level": 1,
-       "shape": 1,
-       "name": {
-        "text": "ümber",
-        "raw": "ümber"
-       },
-       "results": [
-        {
-         "value": {
-          "text": "4.0",
-          "raw": "4.0"
-         },
-         "abnormal": false,
-         "bold": false
-        }
-       ],
-       "unit": {
-        "text": "g/L",
-        "raw": "g/L"
-       },
-       "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L"
-       },
-       "time": {
-        "text": "16.05.2014 10:30",
-        "raw": "16.05.2014 10:30"
-       }
-      },
-      {
-       "level": 1,
-       "shape": 3,
-       "name": {
-        "text": "paneel",
-        "raw": "paneel"
-       },
-       "results": [],
-       "unit": null,
-       "reference": null,
-       "time": {
-        "text": "16.05.2014 10:30",
-        "raw": "16.05.2014 10:30"
-       }
-      },
-      {
-       "level": 2,
-       "shape": 1,
-       "name": {
-        "text": "ümber",
-        "raw": "ümber"
-       },
-       "results": [
-        {
-         "value": {
-          "text": "4.0",
-          "raw": "4.0"
-         },
-         "abnormal": false,
-         "bold": false
-        }
-       ],
-       "unit": {
-        "text": "g/L",
-        "raw": "g/L"
-       },
-       "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L"
-       },
-       "time": {
-        "text": "",
-        "raw": ""
-       }
-      },
-      {
-       "level": 1,
-       "shape": 3,
-       "name": {
-        "text": "culture",
-        "raw": "culture"
-       },
-       "results": [],
-       "unit": null,
-       "reference": null,
-       "time": {
-        "text": "16.05.2014 10:30",
-        "raw": "16.05.2014 10:30"
-       }
-      },
-      {
-       "level": 2,
-       "shape": 3,
-       "name": {
-        "text": "samastamine",
-        "raw": "samastamine"
-       },
-       "results": [],
-       "unit": null,
-       "reference": null,
-       "time": {
-        "text": "",
-        "raw": ""
-       }
-      },
-      {
-       "level": 3,
-       "shape": 1,
-       "name": {
-        "text": "ümber",
-        "raw": "ümber"
-       },
-       "results": [
-        {
-         "value": {
-          "text": "4.0",
-          "raw": "4.0"
-         },
-         "abnormal": false,
-         "bold": false
-        }
-       ],
-       "unit": {
-        "text": "g/L",
-        "raw": "g/L"
-       },
-       "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "",
@@ -1760,26 +1625,26 @@
        "level": 1,
        "shape": 1,
        "name": {
-        "text": "vahemik",
-        "raw": "vahemik"
+        "text": "piirid eri ühikutes",
+        "raw": "piirid eri ühikutes"
        },
        "results": [
         {
          "value": {
-          "text": "<149 >146",
-          "raw": " <149 >146"
+          "text": "150",
+          "raw": "150"
          },
-         "abnormal": false,
+         "abnormal": true,
          "bold": false
         }
        ],
        "unit": {
-        "text": "g/L",
-        "raw": "g/L"
+        "text": "mmol/L",
+        "raw": "mmol/L"
        },
        "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "16.05.2014 10:30",
@@ -1805,26 +1670,26 @@
        "level": 2,
        "shape": 1,
        "name": {
-        "text": "vahemik",
-        "raw": "vahemik"
+        "text": "piirid eri ühikutes",
+        "raw": "piirid eri ühikutes"
        },
        "results": [
         {
          "value": {
-          "text": "<149 >146",
-          "raw": " <149 >146"
+          "text": "150",
+          "raw": "150"
          },
-         "abnormal": false,
+         "abnormal": true,
          "bold": false
         }
        ],
        "unit": {
-        "text": "g/L",
-        "raw": "g/L"
+        "text": "mmol/L",
+        "raw": "mmol/L"
        },
        "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "",
@@ -1865,26 +1730,26 @@
        "level": 3,
        "shape": 1,
        "name": {
-        "text": "vahemik",
-        "raw": "vahemik"
+        "text": "piirid eri ühikutes",
+        "raw": "piirid eri ühikutes"
        },
        "results": [
         {
          "value": {
-          "text": "<149 >146",
-          "raw": " <149 >146"
+          "text": "150",
+          "raw": "150"
          },
-         "abnormal": false,
+         "abnormal": true,
          "bold": false
         }
        ],
        "unit": {
-        "text": "g/L",
-        "raw": "g/L"
+        "text": "mmol/L",
+        "raw": "mmol/L"
        },
        "reference": {
-        "text": "136 - 145 mmol/L",
-        "raw": "136 - 145 mmol/L"
+        "text": "136 - 145",
+        "raw": "136 - 145\n"
        },
        "time": {
         "text": "",

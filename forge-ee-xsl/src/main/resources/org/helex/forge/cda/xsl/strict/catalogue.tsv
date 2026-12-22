@@ -1804,7 +1804,7 @@ resource	8.0/ambulatoorne.xsl	8.0/common/templates/analysis-template.xsl	ad9b219
 resource	8.0/ambulatoorne.xsl	8.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.0/ambulatoorne.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/ambulatoorne.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/ambulatoorne.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	8.0/ambulatoorne.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	8.0/ambulatoorne.xsl	class	show-in-print
 hide	8.0/ambulatoorne.xsl	class	show-text-in-print
 hide	8.0/ambulatoorne.xsl	class	show-cell-in-print
@@ -1919,7 +1919,7 @@ resource	8.0/epikriis.xsl	8.0/common/templates/analysis-template.xsl	ad9b219e889
 resource	8.0/epikriis.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/epikriis.xsl	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
 resource	8.0/epikriis.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/epikriis.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	8.0/epikriis.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	8.0/epikriis.xsl	class	show-in-print
 hide	8.0/epikriis.xsl	class	show-text-in-print
 hide	8.0/epikriis.xsl	class	show-cell-in-print
@@ -2202,7 +2202,7 @@ resource	8.0/saatekiri.xsl	8.0/common/templates/obj_leid-template.xsl	ef8bf9653a
 resource	8.0/saatekiri.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/saatekiri.xsl	8.0/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
 resource	8.0/saatekiri.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/saatekiri.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	8.0/saatekiri.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	8.0/saatekiri.xsl	class	show-in-print
 hide	8.0/saatekiri.xsl	class	show-text-in-print
 hide	8.0/saatekiri.xsl	class	show-cell-in-print
@@ -2367,7 +2367,7 @@ resource	8.1/ambulatoorne.xsl	8.1/common/js/obj_leid.js.xsl	2a25918ddf098cb8cdc7
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
-resource	8.1/ambulatoorne.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	8.1/ambulatoorne.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	8.1/ambulatoorne.xsl	class	show-in-print
 hide	8.1/ambulatoorne.xsl	class	show-text-in-print
 hide	8.1/ambulatoorne.xsl	class	show-cell-in-print
@@ -2481,7 +2481,7 @@ resource	8.1/epikriis.xsl	8.1/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f
 resource	8.1/epikriis.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/epikriis.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/epikriis.xsl	8.1/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
-resource	8.1/epikriis.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	8.1/epikriis.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	8.1/epikriis.xsl	class	show-in-print
 hide	8.1/epikriis.xsl	class	show-text-in-print
 hide	8.1/epikriis.xsl	class	show-cell-in-print
@@ -2686,7 +2686,7 @@ resource	8.1/paevaravi.xsl	8.1/common/js/jquery.ba-floatingscrollbar.min.js.xsl	
 resource	8.1/paevaravi.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/paevaravi.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/paevaravi.xsl	8.1/paevaravi.xsl	6310959b9e2d3be2fe5f121557bc72db6081b38065e187562b3b215eb7810345
-resource	8.1/paevaravi.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	8.1/paevaravi.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	8.1/paevaravi.xsl	class	show-in-print
 hide	8.1/paevaravi.xsl	class	show-text-in-print
 hide	8.1/paevaravi.xsl	class	show-cell-in-print
@@ -2795,7 +2795,7 @@ resource	8.1/saatekiri.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da
 resource	8.1/saatekiri.xsl	8.1/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.1/saatekiri.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/saatekiri.xsl	8.1/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
-resource	8.1/saatekiri.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	8.1/saatekiri.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	8.1/saatekiri.xsl	class	show-in-print
 hide	8.1/saatekiri.xsl	class	show-text-in-print
 hide	8.1/saatekiri.xsl	class	show-cell-in-print
@@ -3034,7 +3034,7 @@ resource	8.2/saatekiri.xsl	8.2/common/templates/analysis-template.xsl	0ec10fd1da
 resource	8.2/saatekiri.xsl	8.2/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.2/saatekiri.xsl	8.2/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.2/saatekiri.xsl	8.2/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
-resource	8.2/saatekiri.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	8.2/saatekiri.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	8.2/saatekiri.xsl	class	show-in-print
 hide	8.2/saatekiri.xsl	class	show-text-in-print
 hide	8.2/saatekiri.xsl	class	show-cell-in-print
@@ -3173,7 +3173,7 @@ resource	9.0/ambulatoorne.xsl	9.0/common/js/obj_leid.js.xsl	2a25918ddf098cb8cdc7
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
-resource	9.0/ambulatoorne.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	9.0/ambulatoorne.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	9.0/ambulatoorne.xsl	class	show-in-print
 hide	9.0/ambulatoorne.xsl	class	show-text-in-print
 hide	9.0/ambulatoorne.xsl	class	show-cell-in-print
@@ -3289,7 +3289,7 @@ resource	9.0/epikriis.xsl	9.0/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f
 resource	9.0/epikriis.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/epikriis.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/epikriis.xsl	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
-resource	9.0/epikriis.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	9.0/epikriis.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	9.0/epikriis.xsl	class	show-in-print
 hide	9.0/epikriis.xsl	class	show-text-in-print
 hide	9.0/epikriis.xsl	class	show-cell-in-print
@@ -3569,7 +3569,7 @@ resource	9.0/paevaravi.xsl	9.0/common/js/jquery.ba-floatingscrollbar.min.js.xsl	
 resource	9.0/paevaravi.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/paevaravi.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/paevaravi.xsl	9.0/paevaravi.xsl	fef29ced0e96ec53f6681f6c1f153d490cea640fb2acd7bda0cccfbe1736fe4a
-resource	9.0/paevaravi.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	9.0/paevaravi.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	9.0/paevaravi.xsl	class	show-in-print
 hide	9.0/paevaravi.xsl	class	show-text-in-print
 hide	9.0/paevaravi.xsl	class	show-cell-in-print
@@ -3680,7 +3680,7 @@ resource	9.0/saatekiri.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da
 resource	9.0/saatekiri.xsl	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	9.0/saatekiri.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/saatekiri.xsl	9.0/saatekiri.xsl	56bdc9e792b088141a166d2a710a48cfca74780772e8fcba9129b81d0a89d1eb
-resource	9.0/saatekiri.xsl	strict/labs.xsl	8871991fd6bc3051a387387553bcaf1d260f81d49cd89c7d76cbdf703e4e43a2
+resource	9.0/saatekiri.xsl	strict/labs.xsl	fe48ac72afdc12e434a3897aa4b3367748b191bcfeec1cb2a7d83d865e5e0c12
 hide	9.0/saatekiri.xsl	class	show-in-print
 hide	9.0/saatekiri.xsl	class	show-text-in-print
 hide	9.0/saatekiri.xsl	class	show-cell-in-print

@@ -404,13 +404,11 @@
     </xsl:choose>
   </xsl:function>
 
-  <!-- referenceValue2: the reference cell for the observation ranges the level reads, beside this result. -->
+  <!-- referenceValue2: the reference cell for the observation ranges the level reads. -->
   <xsl:function name="fl:reference" as="xs:string">
     <xsl:param name="ranges" as="element()*"/>
-    <xsl:param name="result" as="element()?"/>
     <xsl:variable name="range" select="fl:single($ranges, 'reference ranges')"/>
-    <xsl:variable name="v" select="fl:single(fl:kids($range, 'value'), 'reference values')"/>
-    <xsl:variable name="value" select="fl:reference-value($v) || fl:other-unit($v, $result)"/>
+    <xsl:variable name="value" select="fl:reference-value(fl:single(fl:kids($range, 'value'), 'reference values'))"/>
     <xsl:sequence select="$value || (if ($value != '') then '&#10;' else '') || (fl:first-text(fl:kids($range, 'text')), '')[1]"/>
   </xsl:function>
 
@@ -429,8 +427,6 @@
     <xsl:variable name="vden" select="fl:kids($v, 'denominator')"/>
     <xsl:choose>
       <xsl:when test="empty($ref)"><xsl:sequence select="true()"/></xsl:when>
-      <!-- Correction row 15: the page compares the bare numbers of two units. -->
-      <xsl:when test="not(fl:one-unit($ref, $v))"><xsl:sequence select="true()"/></xsl:when>
       <xsl:otherwise>
         <xsl:variable name="value" select="fl:result-value($v)"/>
         <xsl:variable name="candidates" select="(if (fl:first-has($v, 'value')) then fl:first-attr($v, 'value') else (),
@@ -607,43 +603,6 @@
     <xsl:sequence select="(fl:attr($v, 'unit'), '')[1]"/>
   </xsl:function>
 
-  <!-- The units of a value and its bounds, as written. A bound without one has that of the other; "1" means no unit. -->
-  <xsl:function name="fl:units" as="xs:string*">
-    <xsl:param name="v" as="element()?"/>
-    <xsl:sequence select="($v, fl:kids($v, 'low'), fl:kids($v, 'high')) ! normalize-space(fl:attr(., 'unit'))[not(. = ('', '1'))]"/>
-  </xsl:function>
-
-  <!--
-    A unit as it is compared: upper case, which also makes the two characters for "micro" one, and "10^9" written
-    "10*9", as the published samples do for a result and its reference. Two units may still be different ones ("G/L"
-    and "g/L"): this only decides that their numbers are compared, as on the page, so that no mark is lost.
-  -->
-  <xsl:function name="fl:folded" as="xs:string">
-    <xsl:param name="unit" as="xs:string"/>
-    <xsl:sequence select="translate(upper-case($unit), '^', '*')"/>
-  </xsl:function>
-
-  <!-- Whether a result may be compared with a reference: neither has a unit that the other has not. -->
-  <xsl:function name="fl:one-unit" as="xs:boolean">
-    <xsl:param name="ref" as="element()"/>
-    <xsl:param name="v" as="element()?"/>
-    <xsl:variable name="reference" select="distinct-values(fl:units($ref) ! fl:folded(.))"/>
-    <xsl:variable name="result" select="distinct-values(fl:units($v) ! fl:folded(.))"/>
-    <xsl:sequence select="if (count($reference) gt 1 or count($result) gt 1)
-        then (if ($v ! fl:has-number(.)) then fl:refuse('bounds in two units') else true())
-        else empty($reference) or empty($result) or $reference = $result"/>
-  </xsl:function>
-
-  <!-- The unit of a reference, where the result has another one; "10^9" and "10*9" are one. The page never shows it. -->
-  <xsl:function name="fl:other-unit" as="xs:string">
-    <xsl:param name="ref" as="element()?"/>
-    <xsl:param name="v" as="element()?"/>
-    <xsl:variable name="unit" select="fl:units($ref)[1]"/>
-    <xsl:variable name="result" select="fl:units($v)[1]"/>
-    <xsl:sequence select="if (empty($unit) or empty($result) or not(fl:has-number($ref))
-            or translate($unit, '^', '*') = translate($result, '^', '*')) then '' else ' ' || $unit"/>
-  </xsl:function>
-
   <!-- Whether a value gives a number: by itself, as a bound or in a ratio. -->
   <xsl:function name="fl:has-number" as="xs:boolean">
     <xsl:param name="v" as="element()"/>
@@ -700,7 +659,7 @@
     <xsl:param name="ranges" as="element()*"/>
     <xsl:param name="results" as="element()*"/>
     <xsl:variable name="holders" select="$results/.."/>
-    <xsl:variable name="shown" select="fl:reference($ranges, ($results[fl:has-number(.)], $results)[1])"/>
+    <xsl:variable name="shown" select="fl:reference($ranges)"/>
     <xsl:variable name="texts" select="fl:notes((fl:ranges($holders) except $ranges) ! (fl:kids(., 'value')[1] ! (fl:attr(., 'displayName'), if (normalize-space(.) = '') then () else fl:text(.))[1],
          fl:first-text(fl:kids(., 'text'))))"/>
     <xsl:sequence select="$shown || (if ($texts = '' or $shown = '' or ends-with($shown, '&#10;')) then '' else '&#10;') || $texts"/>

@@ -159,14 +159,10 @@ SAID = [('tühi', NA), ('väärtuseta', NA), ('muu', rng(ivl('136', '145'), 'muu
 
 OWN = [('tekst', '<value xsi:type="ST">vt allpool</value>'), ('ühikuta', '<value xsi:type="INT" value="140"/>'),
        ('kood', '<value xsi:type="CD" code="Q" displayName="kvalitatiivne"/>')]
-# A result, its unit, the unit of its reference (136 to 145), and the reference shown where it is another unit's.
-UNITS = [('4.0', 'g/L', 'mmol/L', 'text'), ('150', 'mmol/L', 'mmol/L', ''), ('150', 'mmol/l', 'mmol/L', 'range'),
-         ('150', 'G/L', 'g/L', 'range g/L'), ('150', ' mmol/L ', 'mmol/L', ''), ('150', '', 'mmol/L', ''), ('150', 'mmol/L', '', ''),
-         ('150', '1', 'mmol/L', ''), ('150', 'mmol/L', '1', ''), ('150', '10^9/L', '10*9/L', ''),
-         ('150', '\u00b5mol/L', '\u03bcmol/L', 'range micro')]
-UNITED = {'text': rng(text='136 - 145 mmol/L'), 'range': rng('<value xsi:type="ED">136 - 145 mmol/L</value>'),
-          'range g/L': rng('<value xsi:type="ED">136 - 145 g/L</value>'),
-          'range micro': rng('<value xsi:type="ED">136 - 145 \u03bcmol/L</value>')}
+# A result, its unit and the unit of its reference (136 to 145).
+UNITS = [('4.0', 'g/L', 'mmol/L'), ('150', 'mmol/L', 'mmol/L'), ('150', 'mmol/l', 'mmol/L'), ('150', 'G/L', 'g/L'),
+         ('150', ' mmol/L ', 'mmol/L'), ('150', '', 'mmol/L'), ('150', 'mmol/L', ''), ('150', '1', 'mmol/L'),
+         ('150', 'mmol/L', '1'), ('150', '10^9/L', '10*9/L'), ('150', '\u00b5mol/L', '\u03bcmol/L')]
 
 VALUES = [
     proc('within', ana(pq('5.5'), rng(ivl('3.5', '7.5')))),
@@ -272,6 +268,11 @@ JQUERY = [
 
 cases = {
     'values': doc(VALUES, 'values, references and abnormal flags'),
+    # The page compares the bare numbers, whatever the units are, and so does the port until a rule is decided.
+    'units': doc(sum((flat(f'{v} {u} vs {ru}', ana(pq(v, u), rng(ivl('136', '145', unit=ru)))) for v, u, ru in UNITS), [])
+                 + flat('ühe piiri ühik', ana(pq('150'), rng(HALF)))
+                 + flat('piirid eri ühikutes', ana(pq('150'), rng(HALF.replace('<high ', '<high unit="g/L" ')))),
+                 'units of a result and its reference'),
     'levels': doc(LEVELS, 'levels 1-3, bold coded results, first-path rule'),
     'groups': doc(GROUPS, 'grouping by sample day and report, ordering, ties'),
     'text': doc(TEXT, 'escaping, non-breaking spaces, narrative markup'),
@@ -513,7 +514,7 @@ DEFECTS = {
         [proc('oma', ana('<value xsi:type="INT" value="147"/>')),
          proc('oma: Kaalium', ana(pq('6.0'), K, 'teise märkus', 'teise tõlgendus')),
          proc('oma', ana(pq('4.0'), K) + param('all', ana(pq('3')))),
-         proc('sama', ana(pq('140'), NA, 'oma märkus')), proc('sama', ana(pq('149'), NA)), proc('sama', ana(pq('4.0', 'g/L'), rng(text='136 - 145 mmol/L'))),
+         proc('sama', ana(pq('140'), NA, 'oma märkus')), proc('sama', ana(pq('149'), NA)), proc('sama', ana(pq('4.0', 'g/L'), NA)),
          proc('teadmata', ana(pq('148'), NA, 'ühine'))]),
     # Results in different units, or in none: a row each. In one unit they share a row, as published.
     'defect-nested-units': (
@@ -538,21 +539,6 @@ DEFECTS = {
     'defect-nested-own-text': (
         [proc(name, ana(own, NA, inner=deeper(pq('150')))) for name, own in OWN],
         sum(([proc(name, ana(own, NA)), proc(name, ana(pq('150'), NA))] for name, own in OWN), [])),
-    # Numbers of two units are not compared (row 15), and the unit of the reference stands beside it. The page marks
-    # the result; a reference of text alone marks nothing.
-    'defect-units': (
-        sum((flat(f'{v} {u} vs {ru}', ana(pq(v, u), rng(ivl('136', '145', unit=ru)))) for v, u, ru, _ in UNITS), [])
-        + nested('ümber', ana(pq('4.0', 'g/L')), NA)
-        + flat('ühe piiri ühik', ana(pq('150'), rng(HALF)))
-        + flat('vahemik', ana(ivl('146', '149', unit='g/L'), NA)),
-        sum((flat(f'{v} {u} vs {ru}', ana(pq(v, u), UNITED[shown] if shown else rng(ivl('136', '145', unit=ru))))
-             for v, u, ru, shown in UNITS), [])
-        + flat('ümber', ana(pq('4.0', 'g/L'), rng(text='136 - 145 mmol/L')))
-        + flat('ühe piiri ühik', ana(pq('150'), NA))
-        + flat('vahemik', ana(ivl('146', '149', unit='g/L'), rng(text='136 - 145 mmol/L')))),
-    'defect-units-two-bounds': (
-        [proc('kaks', ana(pq('150'), rng(HALF.replace('<high ', '<high unit="g/L" '))))],
-        [proc('kaks', ana(pq('150'), rng(HALF.replace('<high ', '<high unit="mmol/L" '))))]),
     # A remark on one of two results is a difference; the same one on both is not, and stands once.
     'defect-nested-one-remark': (
         [proc('ühel', ana(inner=deeper(pq('147'), text='hemolüüs') + deeper(pq('140')))),
