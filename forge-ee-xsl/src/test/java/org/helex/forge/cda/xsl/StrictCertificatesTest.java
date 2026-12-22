@@ -182,6 +182,9 @@ class StrictCertificatesTest {
                         .map(t -> t.selectFirst("th").text())
                         .toList());
         var tables = doc.select("table");
+        var headings = doc.select("h2:containsOwn(Täiendvaade)");
+        assertEquals(List.of("Täiendvaade"), headings.eachText());
+        assertEquals(tables.get(1), headings.first().nextElementSibling(), "it stands before the regrouped table");
         assertTrue(tables.get(0).text().contains("Difteeria, Teetanus, Läkaköha 10.10.2015"), "one row a vaccination");
         assertTrue(tables.get(0).text().contains("Dokumendi nr: 2943"), "the source of a vaccination");
         for (String disease : List.of("Difteeria", "Läkaköha", "Teetanus", "Tuberkuloos")) {
@@ -196,7 +199,7 @@ class StrictCertificatesTest {
         }
         assertTrue(doc.select("script,style,input,label,img,a,form,[id],[style],[onclick],[href]")
                 .isEmpty());
-        for (String control : List.of("Näita kõiki andmeid", "Täiendvaade", "Vaata allikat", "Milliseid andmeid")) {
+        for (String control : List.of("Näita kõiki andmeid", "Vaata allikat", "Milliseid andmeid")) {
             assertFalse(text.contains(control), control);
         }
     }
@@ -239,7 +242,7 @@ class StrictCertificatesTest {
         }
     }
 
-    /** The regrouped table has no heading on the published page either, only the link that opens it. */
+    /** The heading of the regrouped table is ours and of a lower level, so the published ones still name the parts. */
     @ParameterizedTest
     @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
     void thePassportKeepsItsPublishedHeadings(String version) throws Exception {
