@@ -34,8 +34,8 @@ final class StrictPlaceStyle {
             Map.entry("display", "inline-block|inline-table"),
             Map.entry("float", "right"),
             Map.entry("font-size", "[89]px|[1-9][0-9]px"),
-            Map.entry("color", "(?!transparent|white|#fff)(?:#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]+)"),
-            Map.entry("background-color", "(?!black|#000)(?:#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]+)"));
+            Map.entry("color", "red"),
+            Map.entry("background-color", "#ebf1de|#f3f3f3"));
 
     /** Properties whose acceptance needs a stated reason: the colour has no meaning, no text is cut off or misread. */
     static final Set<String> EXPLAINED = Set.of("color", "background-color", "height", "font-size", "float");
