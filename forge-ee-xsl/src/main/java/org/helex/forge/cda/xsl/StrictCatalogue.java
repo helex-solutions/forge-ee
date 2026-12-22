@@ -140,8 +140,9 @@ final class StrictCatalogue {
     static final Set<String> HEADINGS = Set.of("Täiendvaade");
 
     /** The notes the product owner decided (rule 14), held the same way. */
-    static final Set<String> NOTES =
-            Set.of("Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.");
+    static final Set<String> NOTES = Set.of(
+            "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.",
+            "Selles dokumendis ei ole normist erinevad tulemused märgistatud.");
 
     private static final Pattern SHA = Pattern.compile("[0-9a-f]{64}");
     private static final Pattern ID = Pattern.compile("R[0-9a-f]{12}");
