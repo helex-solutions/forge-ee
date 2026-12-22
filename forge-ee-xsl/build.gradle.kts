@@ -1,4 +1,5 @@
 import java.security.MessageDigest
+import java.util.Base64
 
 // forge-ee-xsl (was forge-cda-xsl) — the national health IT centre's published stylesheets for national CDA documents, every version (2.0 to 9.0) as served
 // at pub.e-tervis.ee/standards2/Standards/{version}/XSL/, and CdaStylesheets, which renders a document with the
@@ -95,3 +96,93 @@ val strictBuildInfo by tasks.registering {
     }
 }
 sourceSets.main { resources.srcDir(strictBuildInfo) }
+
+// strict/teeth.xsl, the pictures of the teeth on the dental pages (HTML policy rule 7). The published stylesheets keep
+// them as base64 in a script. They are read as text and are not kept in the repository a second time; every one must be
+// in strict-policy/teeth.tsv with its SHA-256. The catalogue pins the bytes written here, so the text must stay the one
+// that module() in scripts/cda/make-teeth.py gives.
+val strictTeeth by tasks.registering {
+    val sheets =
+        listOf("hambakaart", "hambastaatus").flatMap { page ->
+            listOf(
+                "5.1",
+                "6.0",
+                "7.0",
+                "8.0",
+                "9.0",
+            ).map { file("src/main/resources/org/helex/forge/cda/xsl/$it/$page.xsl") }
+        }
+    val manifest = file("strict-policy/teeth.tsv")
+    val output = layout.buildDirectory.dir("generated/strict-teeth")
+    inputs.files(sheets, manifest).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(output)
+    doLast {
+        // The class of the place, then the kind and the SHA-256 of its picture, in the order of the list.
+        val pinned =
+            manifest
+                .readLines()
+                .filter { it.isNotBlank() && !it.startsWith("#") }
+                .map { it.split("\t") }
+                .associate { (name, kind, digest) -> name to (kind to digest) }
+        val line =
+            Regex(
+                """\$\('\.((?:active-)?tooth-image-(?:l?[1-8][1-8]|full))'\)\.attr\('src'\s*,\s*""" +
+                    """'data:image/(jpg|jpeg|png);base64,([A-Za-z0-9+/=\s]+)'\)""",
+            )
+        val pictures = mutableMapOf<String, String>()
+        for (sheet in sheets) {
+            val text = sheet.readText()
+            val found = line.findAll(text).toList()
+            check(found.size == Regex("""\.attr\('src'""").findAll(text).count()) { "$sheet: a picture is not read" }
+            // An additional tooth (l before its number) has the picture of the tooth itself.
+            val places = found.map { it.groupValues[1].replace("image-l", "image-") }.toSet()
+            check(places == pinned.keys) { "$sheet: other places than in $manifest" }
+            for (match in found) {
+                val (written, type, base64) = match.destructured
+                val name = written.replace("image-l", "image-")
+                val data = base64.replace(Regex("\\s"), "")
+                val bytes = Base64.getDecoder().decode(data)
+                val digest =
+                    MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { byte -> "%02x".format(byte) }
+                val kind = if (type == "jpg") "jpeg" else type
+                check(pinned[name] == kind to digest) { "$sheet: $written is not the picture in $manifest" }
+                pictures[digest] = "data:image/$kind;base64,$data"
+            }
+        }
+        val digests = pinned.values.map { it.second }.distinct()
+        val module =
+            buildString {
+                append(
+                    """
+                    |<?xml version="1.0" encoding="UTF-8"?>
+                    |<!--
+                    |  Written by the build (task strictTeeth). The pictures of the teeth, as the ten published dental stylesheets have
+                    |  them in their script, by the class of the place: active is a tooth with something recorded (blue), the others are
+                    |  grey. Before each picture stands the SHA-256 of its bytes (HTML policy rule 7).
+                    |-->
+                    |<xsl:stylesheet version="3.0"
+                    |    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+                    |    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                    |    xmlns:fd="urn:forge-strict:dental"
+                    |    exclude-result-prefixes="#all">
+                    |
+                    """.trimMargin(),
+                )
+                digests.forEachIndexed { i, digest ->
+                    append("  <!-- $digest -->\n  <xsl:variable name=\"fd:p${i + 1}\" as=\"xs:string\" ")
+                    append("select=\"'${pictures[digest]}'\"/>\n")
+                }
+                append("  <xsl:variable name=\"fd:pictures\" as=\"map(xs:string, xs:string)\" select=\"map{\n")
+                append(
+                    pinned.entries.joinToString(
+                        ",\n",
+                    ) { "      '${it.key}': \$fd:p${digests.indexOf(it.value.second) + 1}" },
+                )
+                append("}\"/>\n</xsl:stylesheet>\n")
+            }
+        val file = output.get().file("org/helex/forge/cda/xsl/strict/teeth.xsl").asFile
+        file.parentFile.mkdirs()
+        file.writeText(module)
+    }
+}
+sourceSets.main { resources.srcDir(strictTeeth) }
