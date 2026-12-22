@@ -10,8 +10,8 @@ resource	4.0/certificatemain.xsl	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	4.0/certificatemain.xsl	4.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	4.0/certificatemain.xsl	4.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	4.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	4.0/certificatemain.xsl	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c
-resource	4.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf
+resource	4.0/certificatemain.xsl	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127
+resource	4.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1
 module	4.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 module	4.0/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	4.0/certificatemain.xsl	id	mainTable
@@ -107,8 +107,8 @@ resource	5.0/certificatemain.xsl	5.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.0/certificatemain.xsl	5.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.0/certificatemain.xsl	5.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.0/certificatemain.xsl	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c
-resource	5.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf
+resource	5.0/certificatemain.xsl	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127
+resource	5.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1
 module	5.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 module	5.0/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	5.0/certificatemain.xsl	id	mainTable
@@ -338,8 +338,8 @@ resource	5.1/certificatemain.xsl	5.1/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.1/certificatemain.xsl	5.1/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.1/certificatemain.xsl	5.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.1/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.1/certificatemain.xsl	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c
-resource	5.1/certificatemain.xsl	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf
+resource	5.1/certificatemain.xsl	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127
+resource	5.1/certificatemain.xsl	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1
 module	5.1/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 module	5.1/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	5.1/certificatemain.xsl	id	mainTable
@@ -569,8 +569,8 @@ resource	5.2/certificatemain.xsl	5.2/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.2/certificatemain.xsl	5.2/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.2/certificatemain.xsl	5.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.2/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.2/certificatemain.xsl	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c
-resource	5.2/certificatemain.xsl	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf
+resource	5.2/certificatemain.xsl	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127
+resource	5.2/certificatemain.xsl	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1
 module	5.2/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 module	5.2/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	5.2/certificatemain.xsl	id	mainTable
@@ -816,8 +816,8 @@ resource	6.0/certificatemain.xsl	6.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	6.0/certificatemain.xsl	6.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	6.0/certificatemain.xsl	6.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	6.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	6.0/certificatemain.xsl	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c
-resource	6.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf
+resource	6.0/certificatemain.xsl	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127
+resource	6.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1
 module	6.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 module	6.0/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	6.0/certificatemain.xsl	id	mainTable
@@ -1157,8 +1157,8 @@ resource	6.1/certificatemain.xsl	6.1/willhealthcare.xsl	9d560234d0e43cec93eabde3
 resource	6.1/certificatemain.xsl	6.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	6.1/certificatemain.xsl	6.1/willhealthcare_record_sharing.xsl	a2e9c9174eee7fa60c859710235feb42741a6e2701f1b8832b1235d117e8cb87
 resource	6.1/certificatemain.xsl	strict/controls-declaration-6.1.xsl	a5ef826cee32af33b3fc2a2ecf0fbc7c903878fbdda9738766b0fccdf2fcc47e
-resource	6.1/certificatemain.xsl	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c
-resource	6.1/certificatemain.xsl	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf
+resource	6.1/certificatemain.xsl	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127
+resource	6.1/certificatemain.xsl	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1
 module	6.1/certificatemain.xsl	strict/controls-declaration-6.1.xsl
 module	6.1/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	6.1/certificatemain.xsl	id	mainTable
@@ -1452,8 +1452,8 @@ resource	7.0/certificatemain.xsl	7.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	7.0/certificatemain.xsl	7.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	7.0/certificatemain.xsl	7.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	7.0/certificatemain.xsl	7.0/willhealthcare_record_sharing.xsl	a2e9c9174eee7fa60c859710235feb42741a6e2701f1b8832b1235d117e8cb87
-resource	7.0/certificatemain.xsl	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c
-resource	7.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf
+resource	7.0/certificatemain.xsl	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127
+resource	7.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1
 module	7.0/certificatemain.xsl	strict/controls-declaration.xsl
 module	7.0/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	7.0/certificatemain.xsl	id	mainTable
@@ -2024,8 +2024,8 @@ resource	8.0/certificatemain.xsl	8.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	8.0/certificatemain.xsl	8.0/willhealthcare.xsl	85ca07ddd31a0385c434b50d13020e8a3773bb01594eb3cea426b46c64000cc9
 resource	8.0/certificatemain.xsl	8.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.0/certificatemain.xsl	8.0/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	8.0/certificatemain.xsl	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c
-resource	8.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf
+resource	8.0/certificatemain.xsl	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127
+resource	8.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1
 module	8.0/certificatemain.xsl	strict/controls-declaration.xsl
 module	8.0/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	8.0/certificatemain.xsl	id	mainTable
@@ -3053,8 +3053,8 @@ resource	8.2/certificatemain.xsl	8.2/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	8.2/certificatemain.xsl	8.2/willhealthcare.xsl	85ca07ddd31a0385c434b50d13020e8a3773bb01594eb3cea426b46c64000cc9
 resource	8.2/certificatemain.xsl	8.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.2/certificatemain.xsl	8.2/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	8.2/certificatemain.xsl	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c
-resource	8.2/certificatemain.xsl	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf
+resource	8.2/certificatemain.xsl	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127
+resource	8.2/certificatemain.xsl	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1
 module	8.2/certificatemain.xsl	strict/controls-declaration.xsl
 module	8.2/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	8.2/certificatemain.xsl	id	mainTable
@@ -3427,8 +3427,8 @@ resource	9.0/certificatemain.xsl	9.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	9.0/certificatemain.xsl	9.0/willhealthcare.xsl	b4dea38f920f29d5f3192ae7f259872feb6057c323408bbe5694ef40ca373a8b
 resource	9.0/certificatemain.xsl	9.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	9.0/certificatemain.xsl	9.0/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	9.0/certificatemain.xsl	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c
-resource	9.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf
+resource	9.0/certificatemain.xsl	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127
+resource	9.0/certificatemain.xsl	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1
 module	9.0/certificatemain.xsl	strict/controls-declaration.xsl
 module	9.0/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	9.0/certificatemain.xsl	id	mainTable
@@ -4019,17 +4019,17 @@ record	R9431a7504741	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4
 record	R0f4fc0830900	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/th[1]	th	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
 record	Rf6a5e378d861	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/thead[1]	thead	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
 record	R859274d1cda5	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/tr[1]	tr	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
-record	R67367a97bb18	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
-record	Re5f84023aab4	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[2]	input	CONTROL	answer of the health declaration
-record	R2d03041d8c67	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
-record	R16d1e11a3fea	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[2]	input	CONTROL	answer of the health declaration
-record	R7d4fc618f08a	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/input[1]	input	CONTROL	answer of the health declaration
-record	R13d0f0808118	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/input[2]	input	CONTROL	answer of the health declaration
-record	Ra4beca4cb6b7	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
-record	Rc63fddc88723	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
-record	R532957ba3857	strict/controls-declaration.xsl	680e073cad69e0353253a49d6d3253898f947570ed13af6ff74e2f8016f94b1c	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/input[1]	input	CONTROL	answer of the health declaration
-record	R8d0c3c470182	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/table[1]	table	KEEP	clinical blood count of a health certificate; the page marks no abnormal result, which a note before the table says (HTML policy rule 14)
-record	R57e277d9c64f	strict/controls-health-certificate.xsl	e1162fdbf2618d77dfd628240cadbba64ca6ea060289686e36522be9372b5ddf	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[2]	td	KEEP	a result of the clinical blood count; the note before the table is about it
+record	R67367a97bb18	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
+record	Re5f84023aab4	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[2]	input	CONTROL	answer of the health declaration
+record	R2d03041d8c67	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
+record	R16d1e11a3fea	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[2]	input	CONTROL	answer of the health declaration
+record	R7d4fc618f08a	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/input[1]	input	CONTROL	answer of the health declaration
+record	R13d0f0808118	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/input[2]	input	CONTROL	answer of the health declaration
+record	Ra4beca4cb6b7	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
+record	Rc63fddc88723	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
+record	R532957ba3857	strict/controls-declaration.xsl	b397ddf2270d24e9175979babc504ed2b5beec08d0c7002c1a172f8e94b7c127	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[9]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/input[1]	input	CONTROL	answer of the health declaration
+record	R6e44935cc314	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/table[1]	table	KEEP	clinical blood count of a health certificate; the page marks no abnormal result, which a note before the table says (HTML policy rule 14)
+record	R04fa11a2695d	strict/controls-health-certificate.xsl	e9980dfc7a324bfc0e0d85022691160054311fc0f35c3c1957619383e75501d1	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[2]	td	KEEP	a result of the clinical blood count; the note before the table is about it
 record	Re3cc6ff2e331	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	Rf108cfffa482	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
 record	Rfc50ecbb5ef4	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
@@ -8150,7 +8150,7 @@ record	R3aa1c3118b72	9.0/surmateatis.xsl	f7604c3bf43cba44e29b26253f609a529dcc1ea
 record	R2b4decc2df69	9.0/surmateatis.xsl	f7604c3bf43cba44e29b26253f609a529dcc1ea8837cec52b7a4fcc9922e6318	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[7]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	contact of the institution, which the screen view shows only in print
 record	R68fad2d16e16	9.0/surmateatis.xsl	f7604c3bf43cba44e29b26253f609a529dcc1ea8837cec52b7a4fcc9922e6318	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]	div	DROP	side bar: print icon and logo
 record	R0e5ccddb8c06	9.0/surmateatis.xsl	f7604c3bf43cba44e29b26253f609a529dcc1ea8837cec52b7a4fcc9922e6318	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[2]	div	DROP	print panel: its close button only
-note	R8d0c3c470182	Selles dokumendis ei ole normist erinevad tulemused märgistatud.	R57e277d9c64f
+note	R6e44935cc314	Selles dokumendis ei ole normist erinevad tulemused märgistatud.	R04fa11a2695d
 note	R284c0e073468	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	R64fe9748606a
 note	R71c2ede385a3	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	Re22806b44b0e
 note	R3fedae8c568d	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	R27841dd4f6f6

@@ -349,6 +349,36 @@
   </xsl:template>
 
   <!--
+    Whether the decision of an entry cannot be told from its act: there is none or more than one, it is said to be unknown
+    (nullFlavor), or it was withdrawn or stopped. The published page shows such a consent as a valid one.
+  -->
+  <xsl:function name="forge:doubtful" as="xs:boolean">
+    <xsl:param name="entry" as="element()"/>
+    <xsl:sequence select="count($entry/urn:act) != 1 or count($entry//urn:act) != 1
+        or exists($entry/urn:act[@nullFlavor or urn:statusCode/lower-case(normalize-space(@code)) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended')])"/>
+  </xsl:function>
+
+  <!--
+    A declaration with a decision and such an entry, or with a section inside a section, of which the page shows nothing: the
+    words for each, and the whole text of the others. So "Otsus: nõusolek" never stands over a decision that says something
+    else. Where a refusal has the words alone, that rule comes first.
+  -->
+  <xsl:template match="urn:structuredBody[.//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')]]
+        [urn:component/urn:section[urn:component/urn:section or urn:entry/forge:doubtful(.) = true()]]"
+      mode="willhealthcare willhealthcare_epSOS" priority="6">
+    <xsl:call-template name="forge-will">
+      <xsl:with-param name="unclear" select="true()"/>
+    </xsl:call-template>
+  </xsl:template>
+  <xsl:template match="urn:structuredBody[.//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')]]
+        [urn:component/urn:section[urn:component/urn:section or urn:entry/forge:doubtful(.) = true()]]"
+      mode="willhealthcare_record_sharing" priority="3.5">
+    <xsl:call-template name="forge-will">
+      <xsl:with-param name="unclear" select="true()"/>
+    </xsl:call-template>
+  </xsl:template>
+
+  <!--
     A declaration of will with its decision. Each version of the published page leaves out other parts of the text: a
     paragraph, a footnote, a word in bold, whatever stands beside the list. The product owner decided on 2026-12-22 that
     the full text is shown then. The published page is drawn to see whether it is complete (forge:holds). If nothing is
@@ -558,14 +588,15 @@
                 </td>
               </tr>
             </xsl:if>
-            <!-- What the words stand for: each decision that is not clear, else the section. -->
+            <!-- What the words stand for: each decision that is not clear, else the section; and each section inside it. -->
             <xsl:variable name="marked" select="
-                if ($undecided) then ()
-                else if ($cross-border) then (urn:entry[not(urn:act[urn:code/@code = '64292-6']/@negationInd = 'false') or .//@negationInd != 'false'], .[not(urn:entry)][$unclear])
-                else if ($unclear) then (urn:entry/urn:act[not(@negationInd = ('true', 'false'))], .[not(urn:entry/urn:act)])
-                else ()"/>
+                (if ($undecided) then ()
+                 else if ($cross-border) then (urn:entry[not(urn:act[urn:code/@code = '64292-6']/@negationInd = 'false') or .//@negationInd != 'false' or forge:doubtful(.)], .[not(urn:entry)][$unclear])
+                 else if ($unclear) then (urn:entry/urn:act[not(@negationInd = ('true', 'false'))], .[not(urn:entry/urn:act)],
+                     .[urn:entry/urn:act]/urn:entry[not(urn:act[not(@negationInd = ('true', 'false'))])][forge:doubtful(.)])
+                 else ()), urn:component//urn:section"/>
             <xsl:for-each select="$marked, .[empty($marked) and $unclear and forge:astray(.)]">
-              <xsl:variable name="country" select="if ($cross-border) then forge:country(.) else ''"/>
+              <xsl:variable name="country" select="if (ends-with(forge:type(.), '.270')) then forge:country(.) else ''"/>
               <tr>
                 <td>
                   <xsl:value-of select="if ($country) then concat('Riik: ', $country, ' ') else ''"/>
@@ -589,7 +620,7 @@
             <!-- A cross-border declaration has its countries and dates in the entries as well. An entry is added unless
               the text has a table that says the same, so a reader sees both where they differ. -->
             <xsl:variable name="tables" select="urn:text//urn:table/replace(string(.), $forge-spaces, '')"/>
-            <xsl:for-each select="urn:entry/urn:act[$entries and ($undecided or @negationInd = 'false' and not(.//@negationInd != 'false')) and (not($cross-border) or $undecided or urn:code/@code = '64292-6') and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
+            <xsl:for-each select="urn:entry[$undecided or not(forge:doubtful(.))]/urn:act[$entries and ($undecided or @negationInd = 'false' and not(.//@negationInd != 'false')) and (not($cross-border) or $undecided or urn:code/@code = '64292-6') and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
               <xsl:variable name="country" select="forge:country(.)"/>
               <xsl:variable name="from">
                 <xsl:if test="urn:effectiveTime/urn:low/@value">

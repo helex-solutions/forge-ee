@@ -64,13 +64,24 @@
     <xsl:variable name="readings" select=".[urn:code/@code != '66202'], .//urn:observation[not(urn:code/@code = ('271649006', '271650006'))]"/>
     <xsl:variable name="lost" select="$readings[count(urn:value[exists(fc:pieces(.))]) gt 1
         or (some $value in urn:value[exists(fc:pieces(.))] satisfies not(fc:drawn($value, if (urn:code/@code = '364075005') then $pulse else $words)))]"/>
+    <!-- The cells of the sight of each eye and of the pulse, which the page writes in this order, one for each code: a limit
+         that one of them exceeds has the words in its cell. -->
+    <xsl:variable name="own" select="urn:entryRelationship/urn:observation"/>
+    <xsl:variable name="codes" select="('386709002', '386708005', '420050001', '397535006', '397534005', '397536007', '364075005')[. = $own/urn:code/@code]"/>
+    <xsl:variable name="cells" select="$drawn//td[normalize-space(preceding-sibling::td[1]) = ('parem silm', 'vasak silm',
+        'korrigeerimata binokulaarselt', 'korrigeeritult binokulaarselt', 'Pulss ehk löögisagedus')]"/>
+    <xsl:variable name="celled" select="$own[count($cells) = count($codes)][urn:code/@code = $codes][fc:limits(.)]"/>
+    <xsl:variable name="limited" select="for $n in 1 to count($codes) return $cells[$n][$celled/urn:code/@code = $codes[$n]]"/>
     <xsl:choose>
       <xsl:when test="$lost[not(urn:code/@code = '364075005')] or $lost and not($drawn//td[fc:is-pulse(.)])">
         <xsl:call-template name="forge-words"/>
       </xsl:when>
-      <xsl:when test="$lost">
-        <xsl:apply-templates select="$drawn" mode="fc:pulse"/>
-        <xsl:if test="$readings[fc:limits(.)]"><xsl:call-template name="fc:limit"/></xsl:if>
+      <xsl:when test="$lost or $limited">
+        <xsl:apply-templates select="$drawn" mode="fc:cells">
+          <xsl:with-param name="lost" select="$drawn//td[fc:is-pulse(.)][$lost]" tunnel="yes"/>
+          <xsl:with-param name="limited" select="$limited" tunnel="yes"/>
+        </xsl:apply-templates>
+        <xsl:if test="($readings except $celled)[fc:limits(.)]"><xsl:call-template name="fc:limit"/></xsl:if>
       </xsl:when>
       <xsl:otherwise>
         <xsl:next-match/>
@@ -89,16 +100,16 @@
     <xsl:param name="cell" as="element()"/>
     <xsl:sequence select="$cell/preceding-sibling::td[1]/normalize-space(.) = 'Pulss ehk löögisagedus'"/>
   </xsl:function>
-  <xsl:template match="node()" mode="fc:pulse">
+  <xsl:template match="node()" mode="fc:cells">
+    <xsl:param name="lost" as="element()*" tunnel="yes"/>
+    <xsl:param name="limited" as="element()*" tunnel="yes"/>
     <xsl:copy>
       <xsl:copy-of select="@*"/>
-      <xsl:apply-templates mode="#current"/>
-    </xsl:copy>
-  </xsl:template>
-  <xsl:template match="td[fc:is-pulse(.)]" mode="fc:pulse" priority="1">
-    <xsl:copy>
-      <xsl:copy-of select="@*"/>
-      <xsl:call-template name="forge-words"/>
+      <xsl:choose>
+        <xsl:when test="exists(. intersect $lost)"><xsl:call-template name="forge-words"/></xsl:when>
+        <xsl:otherwise><xsl:apply-templates mode="#current"/></xsl:otherwise>
+      </xsl:choose>
+      <xsl:if test="exists(. intersect $limited)"><xsl:call-template name="fc:limit"/></xsl:if>
     </xsl:copy>
   </xsl:template>
 

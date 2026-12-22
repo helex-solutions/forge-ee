@@ -214,6 +214,23 @@ class StrictCertificatemainTest {
                 "<code code=\"392570002\" displayName=\"Vererõhk\"/><effectiveTime value=\"20140504\"/>"
                         + within("<code code=\"364075005\"/>", quantity("65", "Hz") + limit));
         marked(pulse, 2, version + " a lost pulse with a limit");
+        // Beside the sight of the eye that it is about, and none beside the others.
+        List<String> codes = List.of("386709002", "386708005", "420050001", "397535006", "397534005", "397536007");
+        for (String limited : codes) {
+            StringBuilder sight = new StringBuilder();
+            for (String code : codes)
+                sight.append(within(
+                        "<code code=\"" + code + "\"/>",
+                        quantity("0." + (codes.indexOf(code) + 1), "") + (code.equals(limited) ? limit : "")));
+            String seen = marked(
+                    examined(
+                            version,
+                            "<code code=\"363983007\" displayName=\"Nägemine\"/><effectiveTime value=\"20140504\"/>"
+                                    + sight + "<value xsi:type=\"ST\">vaba tekst</value>"),
+                    1,
+                    version + " " + limited);
+            assertTrue(seen.contains("0." + (codes.indexOf(limited) + 1) + " " + WORDS), seen);
+        }
         // A result that the document says is not recorded, alone and beside another one.
         String unknown = "<value xsi:type=\"PQ\" nullFlavor=\"NI\" unit=\"g/L\"/>";
         String second = parameter("RBC", quantity("7", ""));
@@ -317,12 +334,14 @@ class StrictCertificatemainTest {
                         "radiobutton",
                         "subdata",
                         will + " willhealthcare_epSOS priority 5",
+                        will + " willhealthcare_epSOS priority 6",
                         will + " willhealthcare_epSOS willhealthcare_record_sharing priority 2",
                         will + " willhealthcare_epSOS willhealthcare_record_sharing priority 3",
                         will + " priority 1",
                         will + "_record_sharing priority 1",
                         will + "_epSOS priority 1",
                         will + "_epSOS priority 4",
+                        will + "_record_sharing priority 3.5",
                         will + "_record_sharing priority 4")),
                 templates);
     }
@@ -882,6 +901,71 @@ class StrictCertificatemainTest {
                 "$1<entry><act negationInd=\"true\"><code code=\"x\"/></act></entry>");
         String shown = marked(both, 1, version);
         assertFalse(shown.contains("Otsus: "), shown);
+    }
+
+    /** No line stands above a consent when another decision, or something about this one, says that it is none. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aConsentThatIsInDoubtHasTheWordsAndNoLine(String version) throws Exception {
+        var consents = new ArrayList<>(List.of(ORGANS, WILL + "vere_ylekandmine_JAH_kehtuvusajaga-7.0"));
+        if (before(version, "7.0")) consents.add(SHARING + "valisriigis-4.0");
+        if (!before(version, "6.1")) consents.add(SHARING + "KM_jah-7.0");
+        if (!before(version, "7.0")) consents.add(SHARING + "valisriigis_jah-7.0");
+        String act = "(?s)(<act\\b[^>]*?negationInd=\"false\"[^>]*>)";
+        for (String name : consents) {
+            byte[] consent = sample(version, name);
+            // Not every sample has a status.
+            byte[] bare = new String(consent, StandardCharsets.UTF_8)
+                    .replace("<statusCode code=\"completed\"/>", "")
+                    .getBytes(StandardCharsets.UTF_8);
+            var shapes = new java.util.LinkedHashMap<String, byte[]>();
+            // A refusal in a section inside the section, of which the published page shows nothing.
+            shapes.put(
+                    "nested refusal",
+                    replaced(
+                            consent,
+                            "(?s)</section>(?!.*</section>)",
+                            "<component><section><title>Teine</title><text>keeldun</text><entry><act classCode=\"CONS\""
+                                    + " moodCode=\"EVN\" negationInd=\"true\"><code code=\"64292-6\"/></act></entry>"
+                                    + "</section></component></section>"));
+            shapes.put("nullFlavor", replaced(consent, act, "<act nullFlavor=\"UNK\" negationInd=\"false\">"));
+            for (String status : List.of("cancelled", "nullified", "aborted", "held", "suspended", " CANCELLED "))
+                shapes.put(status, replaced(bare, act, "$1<statusCode code=\"" + status + "\"/>"));
+            // Two acts in one entry, the refusal second.
+            shapes.put(
+                    "two acts",
+                    replaced(
+                            consent,
+                            "(?s)</act>\\s*</entry>",
+                            "</act><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"true\"><code code=\"64292-6\"/></act>"
+                                    + "</entry>"));
+            shapes.put(
+                    "no act", replaced(consent, "(?s)</entry>(?!.*</entry>)", "</entry><entry nullFlavor=\"UNK\"/>"));
+            for (var shape : shapes.entrySet()) {
+                String what = version + " " + name + " " + shape.getKey();
+                var rendered = CdaStylesheets.renderStrict(shape.getValue(), StrictEvidence.OPTIONS);
+                String page = squeezed(Jsoup.parse(rendered.html()).body().text());
+                assertTrue(rendered.unprocessedParts() > 0, what + ": " + page);
+                assertFalse(page.contains("Otsus: "), what + ": " + page);
+            }
+        }
+    }
+
+    /** From 7.0 on too, a decision that is not clear has its country beside the words. */
+    @ParameterizedTest
+    @ValueSource(strings = {"7.0", "8.0", "8.2", "9.0"})
+    void aDecisionThatIsNotClearNamesItsCountry(String version) throws Exception {
+        // The sample names no country itself.
+        byte[] consent = replaced(
+                sample(version, SHARING + "valisriigis_jah-7.0"),
+                "(?s)(<act [^>]*?) negationInd=\"false\"([^>]*>.*?)</act>",
+                "$1$2<participant typeCode=\"PRCP\"><participantRole classCode=\"SDLOC\"><code code=\"FI\""
+                        + " displayName=\"Soome\"/></participantRole></participant></act>");
+        // Beside an entry with a decision: without any, the page says that none is recorded.
+        String second = "</entry><entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\">"
+                + "<code code=\"64292-6\"/></act></entry>";
+        String page = marked(replaced(consent, "(?s)</entry>", second), 1, version);
+        assertTrue(page.contains("Riik: Soome " + WORDS), page);
     }
 
     /** Up to 6.1 the published page of a cross-border refusal has its whole text, which can read as a consent. */
