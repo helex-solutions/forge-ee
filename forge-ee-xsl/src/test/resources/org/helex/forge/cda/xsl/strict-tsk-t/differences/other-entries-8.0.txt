@@ -6,30 +6,30 @@
 - [Kuupäev | Nimetus | Paige | Uuringu kirjeldus | Uuringu tulemus | Viide]
 - Nimetus: Rühm
 + ### Osa 64572001
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + ### Osa PROC
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + ### Osa SUR
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 - Toimeaine: tekstiga
 + Toimeaine: tekstiga / võtta koos toiduga
 + Annustamine: Periood: 8 h
 + ### Osa DRUG
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + ### Osa ANA
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + ### Osa IMM
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + [ei saa töödelda]
@@ -49,34 +49,34 @@
 + ### Sees
 + Sees olev tekst.
 + ### Osa EC
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + ### Osa BKG
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + ### Osa REF
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + ### Osa METRICS
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + ## Terviseriskid
 + Tervisedeklaratsiooni kuupäev: 10.01.2024
 + riske ei ole
 + ### Osa 228272008
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + ### Osa DOC
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 + ### Osa PRF
-+ [ei saa töödelda]
++ Rühm: [ei saa töödelda]
 + ### Sees
 + Sees olev tekst.
 == lab

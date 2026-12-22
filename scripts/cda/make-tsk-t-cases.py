@@ -476,6 +476,81 @@ def tumour_words():
         of('5', obs(e('code', nullFlavor='UNK'))), diagnosis('Vähk 6', 'C16', tnm(unknown))))
 
 
+
+def denied_parts():
+    """What stands within an entry and is denied or cancelled there: each under a word of its own, beside one that stands."""
+    no, odd, off = {'negationInd': 'true'}, {'negationInd': 'vahel'}, e('statusCode', code=' cancelled')
+    dgn = code('DGN', 'Diagnoos', EE + '2.5.1')
+    residual = rel(obs(code('17964000', 'residuaaltuumor'), coded('R1 jääk', '1')))
+
+    def aid(name, *inside, **more):
+        return rel(e('supply', *inside, e('text', name), **more))
+
+    def next_hospital(name, *inside, **more):
+        return rel(e('encounter', *inside, e('performer', e('assignedEntity', e('representedOrganization', e('name', name)))), **more))
+
+    def booking(name, *inside):
+        return obs(code('AAA', name, EE + '1.293.4'), *inside, when('202403121000'), author())
+    stay = e('effectiveTime', when('20240110', 'low'), when('20240115', 'high'))
+    vaccine = given('Vaktsiin keelatud', 'L1').replace('<substanceAdministration>', '<substanceAdministration negationInd="true">')
+    taken = dose(when('20240110'), rel(e('act', off, code('1', 'Hommik', inner=e('qualifier', code('73775008', 'Hommik', tag='value'))))),
+                 moment('71997007', 'Lõuna'))
+    final = section('DGN', diagnosis('Vähk', 'C18', tnm(stage('T4', 'p'), inner=residual + rel(invasion('false'))).replace(
+        '<observation>', '<observation negationInd="true">', 1)), diagnosis('Vähk B', 'C50', tnm(inner=residual).replace(
+            '<observation>', '<observation negationInd="true">', 1)), diagnosis('Vähk C', 'C61', tnm(stage('T1', 'p'), inner=residual)))
+    return (
+        section('64572001', found('Gripp', 'J10'), found('Astma', 'J45', **odd))
+        + section('DRUG', medicine('kuuriga', course('7', 'd', taken)), medicine('kuur keelatud', course('9', 'd', dose('')).replace(
+            '<encounter>', '<encounter negationInd="true">')), medicine('lõpetatud ravim', extra=e('statusCode', code='aborted')))
+        + section('IMM', vaccination('20200101', vaccine, given('Vaktsiin antud', 'L2')))
+        + epicrisis(final, section('STATE', obs(code('S', 'Seisund', EE + '2.5.1'), coded('halvenenud', '1'), **no)),
+                    section('OBJFIND', obs(code('363809009', 'Kehakaal'), when('20240110'), e('text', 'umbes sada'), **no),
+                            obs(code('364644000', 'Funktsioonid'), when('20240110'), finding(
+                                '1', 'kuulmine', e('text', 'nõrk'), aid('kuuldeaparaat', off), aid('kepp')))),
+                    stay=stay + next_hospital('Keelatud haigla', **no) + next_hospital('Järgmine haigla'))
+        + epicrisis(title_section(), stay=stay).replace('<encounter>', '<encounter negationInd="true">')
+        + section('EC', obs(dgn, when('20240110'), coded('Infarkt', 'I21'), rel(obs(
+            code('A', 'Hinnang', EE + '2.5.1'), coded('hospitaliseeriti', '1', EE + '1.215.1'), rel(e('act', e('performer', e(
+                'assignedEntity', e('representedOrganization', e('name', 'Loobunud haigla')))), **no)))), source('Kiirabikaart', '9')))
+        + section('BKG', booking('silmaarst', off), booking('kirurg', e('statusCode', code='aborted')), booking('hambaarst'))
+        + section('REF', booking('günekoloog', e('statusCode', code='aborted')), booking('naistearst', e('statusCode', code=' completed')))
+        + section('METRICS', obs(code('363809009', 'Kehakaal'), when('20240110'), e('text', 'umbes sada'), **no),
+                  obs(code('50373000', 'Pikkus'), when('20240110'), pq('180', 'cm')))
+        + section('SUR', e('procedure', code('7001', 'lõikus', EE + '1.6'), when('20240110'), source(), e('entryRelationship', obs(
+            code('8', 'tüsistus'), coded('verejooks', '1')), **no))))
+
+
+def other_parts():
+    """What stands below an entry where the page looks for nothing, each under a word of its own."""
+    aid = rel(e('supply', code('7', 'vahend'), e('text', 'vahendi tekst')))
+    def more(word):
+        return finding('9', 'lisa ' + word, coded('väärtus ' + word, '9'), finding('8', 'sügav ' + word, e('text', 'tekst ' + word)), aid)
+    dgn = code('DGN', 'Diagnoos', EE + '2.5.1')
+    named = rel(obs(code('X', 'Muu diagnoos', EE + '2.5.1'), coded('Nohu', 'J00')))
+    status = obs(code('STAATUS', 'Tundmatu staatus'), when('20240110'), finding('364066008', 'Süda', finding(
+        '271649006', 'Süstoolne', pq('140', 'mm[Hg]')), e('text', 'südame tekst')))
+    known = obs(code('64049009', 'Staatus'), when('20240110'), finding('364066008', 'Veresoonkond', e('text', 'korras'), aid))
+    within = e('component', e('section', code('IN', 'Sees', EE + '2.5.1'), e('text', '<paragraph>Sees olev tekst.</paragraph>')))
+    sheet = e('act', code('CIW', 'TVL', EE + '2.12.8'), author(), rel(e('act', code('CIWPER', 'Periood', EE + '2.12.8'), e(
+        'effectiveTime', when('20240101', 'low'), when('20240110', 'high')))), named)
+    noted = rel(e('act', code('1', 'Hommik', inner=e('qualifier', code('73775008', 'Hommik', tag='value'))), e('text', 'enne kohvi')))
+    group = e('organizer', code('G', 'Rühm', EE + '2.5.1'))
+    return (
+        section('64572001', found('Gripp', 'J10', more('diagnoosil')))
+        + section('PROC', e('observation', code('7000', 'uuring', EE + '1.6'), when('20240110'), rel(obs(
+            code('PROC', 'Uuring', EE + '2.5.3'), e('text', 'kirjeldus'), more('uuringul'))), source()), group, text='<paragraph>Uuringute tekst.</paragraph>')
+        + section('SUR', e('procedure', code('7001', 'lõikus', EE + '1.6'), when('20240110'), more('operatsioonil'), aid, source()))
+        + section('DRUG', medicine('Paratsetamool', course('7', 'd', dose(when('20240110'), noted)), extra=named))
+        + epicrisis(section('DGN', diagnosis('Vähk', 'C18', rel(obs(code('MUU', 'muu kasvaja'), coded('muu väärtus', '1'), more('kasvajal'))))),
+                    section('STATE', obs(code('S', 'Seisund', EE + '2.5.1'), coded('paranenud', '1'), more('seisundil'))),
+                    section('OBJFIND', status, known, obs(code('364644000', 'Funktsioonid'), when('20240110'), finding(
+                        '1', 'kuulmine', e('text', 'hea'), more('funktsioonil')))))
+        + section('EC', obs(dgn, when('20240110'), coded('Infarkt', 'I21'), rel(obs(
+            code('A', 'Hinnang', EE + '2.5.1'), e('text', 'hinnang sõnades'), more('kiirabil'))), source('Kiirabikaart', '9')))
+        + section('METRICS', obs(code('363809009', 'Kehakaal'), when('20240110'), pq('80', 'kg'), more('mõõtmisel')),
+                  obs(code('8867-4', 'Pulss'), when('20240110'), pq('72', '/min'), more('pulsil')), raw=within)
+        + section('DOC', sheet))
+
 def in_language(name):
     return lambda head: re.sub(r'(<ns:languageCode code=")[^"]*"', rf'\1{name}"', head)
 
@@ -525,6 +600,8 @@ CASES = {
     'other-entries': ('Known sections with entries of other kinds and sections within', other_entries, None),
     'repeated': ('Two authors, stays, values and times; codes without a code', repeated, None),
     'tumour-words': ('Invasion in words, answers that disagree, an unknown TNM value', tumour_words, None),
+    'denied-parts': ('Parts of an entry that the document denies or has cancelled', denied_parts, None),
+    'other-parts': ('Observations below an entry where the page looks for none', other_parts, None),
     'english': ('Our words in a document in English', words, in_language('ENG')),
     'russian': ('Our words in a document in Russian', words, in_language('rus')),
     'nested-labs': ('Results one level deeper, each with a reference of its own', nested, None),

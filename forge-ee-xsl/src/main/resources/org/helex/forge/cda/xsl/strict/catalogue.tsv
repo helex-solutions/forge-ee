@@ -2443,13 +2443,13 @@ select	8.0/tsk.xsl	id-prefix	div-
 select	8.0/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.0/tsk.xsl	id-prefix	div-visiidid-
 select	8.0/tsk.xsl	id-prefix	print-
-entry	8.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limits: the laboratory table shows an analysis that the document denies as a fact, and one lab result a level too deep refuses the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/tsk_t.xsl	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0
 resource	8.0/tsk_t.xsl	strict/labs-tsk.xsl	44e7adb8f4e7ecb59cb5f9f253c639392607761038c70c622c0c30b46470ac9e
 resource	8.0/tsk_t.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
 resource	8.0/tsk_t.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
 resource	8.0/tsk_t.xsl	strict/controls-tsk-t-8.0.xsl	cb5e557e8dffb11cab5d045c6129e4e0c9325b9bd0837d1fd0e948aaf27dad01
-resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	6563f89c157201464b483007daf359490bb7b2dda1a5c8fed768ac46942ea4ae
+resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	b98d92e2c71fe1bbd76f30beb9e2c2aa4c0cd09cab1c4e24999a286e56b2db0b
 hide	8.0/tsk_t.xsl	id	print-select
 hide	8.0/tsk_t.xsl	class	show-in-print
 hide	8.0/tsk_t.xsl	class	show-text-in-print
@@ -3188,11 +3188,11 @@ select	8.1/tsk.xsl	id-prefix	div-
 select	8.1/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.1/tsk.xsl	id-prefix	div-visiidid-
 select	8.1/tsk.xsl	id-prefix	print-
-entry	8.1/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.1/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limits: the laboratory table shows an analysis that the document denies as a fact, and one lab result a level too deep refuses the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.1/tsk_t.xsl	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	8.1/tsk_t.xsl	strict/labs-tsk.xsl	44e7adb8f4e7ecb59cb5f9f253c639392607761038c70c622c0c30b46470ac9e
 resource	8.1/tsk_t.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
-resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	6563f89c157201464b483007daf359490bb7b2dda1a5c8fed768ac46942ea4ae
+resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	b98d92e2c71fe1bbd76f30beb9e2c2aa4c0cd09cab1c4e24999a286e56b2db0b
 hide	8.1/tsk_t.xsl	id	print-select
 hide	8.1/tsk_t.xsl	class	show-in-print
 hide	8.1/tsk_t.xsl	class	show-text-in-print
@@ -3606,11 +3606,11 @@ select	8.2/tsk.xsl	id-prefix	div-
 select	8.2/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.2/tsk.xsl	id-prefix	div-visiidid-
 select	8.2/tsk.xsl	id-prefix	print-
-entry	8.2/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.2/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limits: the laboratory table shows an analysis that the document denies as a fact, and one lab result a level too deep refuses the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.2/tsk_t.xsl	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	8.2/tsk_t.xsl	strict/labs-tsk.xsl	44e7adb8f4e7ecb59cb5f9f253c639392607761038c70c622c0c30b46470ac9e
 resource	8.2/tsk_t.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
-resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	6563f89c157201464b483007daf359490bb7b2dda1a5c8fed768ac46942ea4ae
+resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	b98d92e2c71fe1bbd76f30beb9e2c2aa4c0cd09cab1c4e24999a286e56b2db0b
 hide	8.2/tsk_t.xsl	id	print-select
 hide	8.2/tsk_t.xsl	class	show-in-print
 hide	8.2/tsk_t.xsl	class	show-text-in-print
@@ -4459,11 +4459,11 @@ select	9.0/tsk.xsl	id-prefix	div-
 select	9.0/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	9.0/tsk.xsl	id-prefix	div-visiidid-
 select	9.0/tsk.xsl	id-prefix	print-
-entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limits: the laboratory table shows an analysis that the document denies as a fact, and one lab result a level too deep refuses the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/tsk_t.xsl	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	9.0/tsk_t.xsl	strict/labs-tsk.xsl	44e7adb8f4e7ecb59cb5f9f253c639392607761038c70c622c0c30b46470ac9e
 resource	9.0/tsk_t.xsl	strict/labs.xsl	a89c29a2437238b08acb80d9b5682f6f5d7d4ff0a410c39ce23e55074738c6bf
-resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	6563f89c157201464b483007daf359490bb7b2dda1a5c8fed768ac46942ea4ae
+resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	b98d92e2c71fe1bbd76f30beb9e2c2aa4c0cd09cab1c4e24999a286e56b2db0b
 hide	9.0/tsk_t.xsl	id	print-select
 hide	9.0/tsk_t.xsl	class	show-in-print
 hide	9.0/tsk_t.xsl	class	show-text-in-print
