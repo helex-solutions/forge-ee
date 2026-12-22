@@ -444,13 +444,23 @@ class StrictPilotTest {
         return (xml.substring(0, m.start()) + content + xml.substring(m.end())).getBytes(StandardCharsets.UTF_8);
     }
 
+    /** How many parts gave way. Nothing of them is on the page, and the page says so at the top. */
+    private static int givesWay(byte[] cda) {
+        var page = CdaStylesheets.renderStrict(cda, OPTIONS);
+        String text = Jsoup.parse(page.html()).body().text();
+        for (String gone : new String[] {"MITTE", "kiireloomuline", "1 mmol"})
+            assertFalse(page.html().contains(gone), gone);
+        assertTrue(text.startsWith(StrictParts.Words.EST.topLine), text);
+        return page.unprocessedParts();
+    }
+
     private static String strictFailure(byte[] cda) {
         return assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, OPTIONS))
                 .getMessage();
     }
 
     @Test
-    void aDocumentStyleOutsideTheAllowlistFailsAndABareStyleCodeRenders() throws Exception {
+    void aPartWithAStyleOutsideTheAllowlistGivesWayAndABareStyleCodeRenders() throws Exception {
         // 9.0 saatekiri.xsl writes the list's styleCode into each item's style; copy-of keeps a content's own style.
         for (String hostile : new String[] {
             "font-size:0",
@@ -461,13 +471,13 @@ class StrictPilotTest {
             "display:block!important"
         }) {
             assertEquals(
-                    "UNSAFE_FIDELITY",
-                    strictFailure(referralReason("<content ID=\"REFCAUSE\"><footnote>" + "<list styleCode=\"" + hostile
+                    1,
+                    givesWay(referralReason("<content ID=\"REFCAUSE\"><footnote>" + "<list styleCode=\"" + hostile
                             + "\"><item>MITTE kiireloomuline</item></list></footnote></content>")),
                     hostile);
             assertEquals(
-                    "UNSAFE_FIDELITY",
-                    strictFailure(referralReason("<content ID=\"REFCAUSE\"><footnote><list>"
+                    1,
+                    givesWay(referralReason("<content ID=\"REFCAUSE\"><footnote><list>"
                             + "<item><content style=\"" + hostile
                             + "\">MITTE</content> kiireloomuline</item></list></footnote>"
                             + "</content>")),
@@ -497,7 +507,7 @@ class StrictPilotTest {
     }
 
     @Test
-    void aDocumentClassOrAnIdThePageActsOnFails() throws Exception {
+    void aPartWithAClassOrAnIdThePageActsOnGivesWay() throws Exception {
         // The page's CSS shows, hides or floats by class and by id (#analysis-table hides its fourth column), and its
         // scripts toggle div-uuring-N: carried, either would change what the page shows from what strict shows.
         for (String content : new String[] {
@@ -508,8 +518,49 @@ class StrictPilotTest {
             "<content ID=\"REFCAUSE\"><content id=\"div-uuring-1\">x</content></content>",
             "<content ID=\"REFCAUSE\"><content ID=\"print-select\">x</content></content>"
         }) {
-            assertEquals("UNSAFE_FIDELITY", strictFailure(referralReason(content)), content);
+            assertEquals(1, givesWay(referralReason(content)), content);
         }
+        // The page finds the reason by its ID at one place of the text. An element round it hides it there, with an
+        // attribute or without: strict shows no more and no less than the page.
+        for (String around : new String[] {"<content>", "<content class=\"right\">", "<content ID=\"print-select\">"}) {
+            byte[] wrapped =
+                    referralReason(around + "<content ID=\"REFCAUSE\">MITTE <content>x</content></content></content>");
+            assertFalse(CdaStylesheets.render(wrapped).html().contains("MITTE"), around);
+            var page = CdaStylesheets.renderStrict(wrapped, OPTIONS);
+            assertFalse(page.html().contains("MITTE"), around);
+            assertEquals(0, page.unprocessedParts(), around);
+        }
+        // On the paragraph round it, the attribute takes the reason with a sign: the page still finds it by its ID.
+        String paragraph = new String(
+                        referralReason("<content ID=\"REFCAUSE\">MITTE <content>kiireloomuline</content></content>"),
+                        StandardCharsets.UTF_8)
+                .replaceFirst("<paragraph([^>]*>\\s*<content ID=\"REFCAUSE\")", "<paragraph class=\"right\"$1");
+        assertTrue(paragraph.contains("<paragraph class=\"right\""));
+        assertEquals(1, givesWay(paragraph.getBytes(StandardCharsets.UTF_8)));
+        // On a table or a list it is the whole table or list, however many cells the page draws of it.
+        for (String group : new String[] {
+            "<table class=\"right\"><tbody><tr><td>MITTE</td><td>1</td></tr><tr><td>2</td><td/></tr></tbody></table>",
+            "<table><tbody><tr class=\"right\"><td>MITTE</td><td>1</td></tr><tr><td>2</td><td/></tr></tbody></table>",
+            "<table><colgroup><col class=\"right\"/></colgroup><tbody><tr><td>MITTE</td></tr></tbody></table>",
+        }) {
+            assertEquals(
+                    1,
+                    givesWay(
+                            referralReason("<content ID=\"REFCAUSE\"><footnote><list><item>a</item><item><table><tbody>"
+                                    + "<tr><td><paragraph>b</paragraph>" + group
+                                    + "</td></tr></tbody></table></item></list>"
+                                    + "</footnote></content>")),
+                    group);
+        }
+        // In a coded entry or the header no place on the page is known: no page.
+        String header = new String(referral(REFERRALS[0]), StandardCharsets.UTF_8)
+                .replaceFirst("<recordTarget", "<recordTarget class=\"right\"");
+        assertEquals(
+                "UNSAFE_FIDELITY",
+                assertThrows(
+                                CdaXmlException.class,
+                                () -> CdaStylesheets.renderStrict(header.getBytes(StandardCharsets.UTF_8), OPTIONS))
+                        .getMessage());
         // An ID the page does not act on, as every real document carries, renders; so does a namespaced class.
         String text = Jsoup.parse(CdaStylesheets.renderStrict(
                                 referralReason(
@@ -523,7 +574,7 @@ class StrictPilotTest {
     }
 
     @Test
-    void aDocumentPresentationalAttributeFails() throws Exception {
+    void aPartWithAPresentationalAttributeGivesWay() throws Exception {
         // Copied into the page, white text on white, a black cell under black text or a symbol font hides the value
         // (probed in Chrome); the strict page would show it plainly.
         for (String item : new String[] {
@@ -534,8 +585,8 @@ class StrictPilotTest {
             "<table xmlns=\"\" background=\"x.png\"><tr><td>MITTE</td></tr></table>"
         }) {
             assertEquals(
-                    "UNSAFE_FIDELITY",
-                    strictFailure(referralReason("<content ID=\"REFCAUSE\"><footnote><list>" + "<item>" + item
+                    1,
+                    givesWay(referralReason("<content ID=\"REFCAUSE\"><footnote><list>" + "<item>" + item
                             + "</item></list></footnote></content>")),
                     item);
         }
@@ -552,7 +603,7 @@ class StrictPilotTest {
     }
 
     @Test
-    void aDocumentLinkOrEmbedFails() throws Exception {
+    void aPartWithALinkOrEmbedGivesWay() throws Exception {
         // Copied into the page, a link loads the document's own CSS (hiding what strict shows) and an embed draws.
         for (String item : new String[] {
             "<link xmlns=\"\" rel=\"stylesheet\" href=\"data:text/css,li{display:none}\"/>MITTE kiireloomuline",
@@ -560,27 +611,27 @@ class StrictPilotTest {
             "<embed xmlns=\"\" src=\"data:text/plain,x\"/>MITTE kiireloomuline"
         }) {
             assertEquals(
-                    "UNSAFE_FIDELITY",
-                    strictFailure(referralReason("<content ID=\"REFCAUSE\"><footnote><list><item>" + item
+                    1,
+                    givesWay(referralReason("<content ID=\"REFCAUSE\"><footnote><list><item>" + item
                             + "</item></list></footnote></content>")),
                     item);
         }
     }
 
     @Test
-    void anElementABrowserDrawsWithoutItsContentFails() throws Exception {
+    void aPartABrowserDrawsWithoutItsContentGivesWay() throws Exception {
         // On the page "Kaalium MITTE usaldusväärne" would read "Kaalium usaldusväärne" (Chrome 159).
         for (String tag : new String[] {"fencedframe", "geolocation", "usermedia", "install"}) {
             assertEquals(
-                    "UNSAFE_FIDELITY",
-                    strictFailure(referralReason("<content ID=\"REFCAUSE\">x<footnote><list><item>Kaalium <" + tag
+                    1,
+                    givesWay(referralReason("<content ID=\"REFCAUSE\">x<footnote><list><item>Kaalium <" + tag
                             + ">MITTE </" + tag + ">usaldusväärne</item></list></footnote></content>")),
                     tag);
         }
     }
 
     @Test
-    void aDocumentFormNameOrATableOrCaptionAlignFails() throws Exception {
+    void aPartWithAFormNameOrATableOrCaptionAlignGivesWay() throws Exception {
         // A form's name replaces the document method the page's scripts call; align floats a table or moves its
         // caption below it.
         for (String item : new String[] {
@@ -591,8 +642,8 @@ class StrictPilotTest {
             "<table><caption align=\"bottom\">MITTE</caption><tr><td>1</td></tr></table>"
         }) {
             assertEquals(
-                    "UNSAFE_FIDELITY",
-                    strictFailure(referralReason("<content ID=\"REFCAUSE\"><footnote><list><item>" + item
+                    1,
+                    givesWay(referralReason("<content ID=\"REFCAUSE\"><footnote><list><item>" + item
                             + "</item></list></footnote></content>")),
                     item);
         }
@@ -604,7 +655,7 @@ class StrictPilotTest {
     }
 
     @Test
-    void aCopiedBlockInsideABdoReadsAsThePageOrFails() throws Exception {
+    void aCopiedBlockInsideABdoReadsAsThePageOrItsParagraphGivesWay() throws Exception {
         var html = CdaStylesheets.renderStrict(
                         referralReason("<content ID=\"REFCAUSE\">Kaalium <bdo xmlns=\"\" dir=\"rtl\">1Qx2<span "
                                 + "style=\"display:block\">0</span>Zy4"
@@ -615,7 +666,7 @@ class StrictPilotTest {
         var bdo = Jsoup.parse(html).selectFirst("bdo:contains(Qx2)");
         assertTrue(bdo != null && bdo.text().contains("Zy4") && bdo.selectFirst("div") != null, html);
         // The 8.1 epicrisis copies this narrative into its own p. On the page the line is a block, which the bdo does
-        // not reverse (56); drawn between breaks inside the bdo it would read 65, so the render fails.
+        // not reverse (56); drawn between breaks inside the bdo it would read 65, so the paragraph gives way.
         String xml = new String(sample(), StandardCharsets.UTF_8);
         String site = "koos koormus- ja rahuoleku";
         int at = xml.indexOf(site, xml.indexOf(site) + 1);
@@ -623,7 +674,7 @@ class StrictPilotTest {
         for (String line : new String[] {"<span style=\"display:block\">56</span>", "<legend>56</legend>"}) {
             String changed = xml.substring(0, at) + "Kaalium <bdo xmlns=\"\" dir=\"rtl\">12" + line + "34</bdo> 1 mmol"
                     + xml.substring(at + site.length());
-            assertEquals("UNSAFE_FIDELITY", strictFailure(changed.getBytes(StandardCharsets.UTF_8)), line);
+            assertEquals(1, givesWay(changed.getBytes(StandardCharsets.UTF_8)), line);
         }
     }
 

@@ -66,10 +66,21 @@ A forge-owned module is a stylesheet under `strict/` in `forge-ee-xsl`, written 
   - *It draws*: it replaces vendored templates whose published output depends on script. These are the lab modules, `strict/labs*.xsl`.
   - *It draws a decided answer*: it replaces vendored templates whose published output leaves a clinical answer blank or loses part of a decision's text, where the product owner decided what to show instead. Each such module is listed here by name, with every text of ours it writes. There is none yet.
   - *It repairs*: it replaces a published template that cannot run, so that no page is drawn at all, with the publisher's own corrected template of a later version. Each such module is listed here by name, with its decision and how the two templates differ. There is none yet.
-  - *It only checks*: it refuses a document the published page would show wrongly or in part, and draws nothing. Each of its templates matches the document or its `ClinicalDocument`, raises the refusal below under its conditions, and otherwise ends in `xsl:apply-imports`, which hands the document to the published template unchanged. It holds nothing else: no text, element, variable, mode, output setting or import. Every module under `strict/` that is neither a lab module nor listed above must be of this kind (`StrictModuleTest`).
+  - *It only checks*: where the published page would show a document wrongly or in part, it puts the unprocessable words there, or refuses the document, and draws nothing else. A template that refuses matches the document or its `ClinicalDocument`, raises the refusal below under its conditions, and otherwise ends in `xsl:apply-imports`, which hands the document to the published template unchanged. A template that puts the words matches any node and holds the element for the words, or an `xsl:choose` whose `xsl:when` hold it (or the refusal) and whose `xsl:otherwise` is `xsl:apply-imports`. The module holds nothing else: no text, other element, variable, output setting or import. Every module under `strict/` that is neither a lab module nor listed above must be of this kind (`StrictModuleTest`).
 - A `module` line in the entry's catalogue names it, and the builder pins its SHA-256 as one of the entry's resources. A module outside `strict/`, an unpinned module and a duplicate are rejected.
 - The renderer compiles a wrapper that imports the entry and includes each module, so a module's templates take precedence over the vendored ones. The vendored site a drawing module replaces stays classified, normally `UNSUPPORTED`, and is reached only if the module is missing.
 - The builder runs the same unclassified-output check over a module as over the entry's closure.
+- **How a module names a part that cannot be shown** (HTML policy rule 20):
+  1. The module declares `<xsl:param name="forge-strict-nonce"/>` at its top. The renderer sets it for each render.
+  2. Where the words should stand it writes `<span data-forge-strict="{$forge-strict-nonce}:part"/>`, empty and with no other attribute.
+  3. The renderer puts the unprocessable words exactly there, in the language of the document. The module writes no words of its own.
+  4. It writes that element **instead of** what cannot be shown. What it writes beside it stays on the page, a label for one.
+  5. In a table the element stands inside a `td` or `th`, which keeps its spans. Beside the cells it takes the whole table.
+  6. For a whole row, table or list the module leaves that out and writes the element in its place, outside the table.
+  7. No abnormal mark goes with the words: the module writes none for that value.
+  8. Each such element is counted in `unprocessedParts`, and the line at the top follows by itself.
+  9. No document can write one: it cannot know the nonce, and a marker it guesses is an unknown attribute that gives way itself.
+  10. `error()` still refuses the whole document. It is for a problem that has no place on the page.
 - A module refuses a document by raising `forge:UNSAFE_FIDELITY` in the namespace `urn:forge-strict`. The renderer maps that to `UNSAFE_FIDELITY` and discards the module's reason, which only tests read.
 - A drawing module's output is forge-authored. It is not national stylesheet output, and its fidelity is measured against what the published page shows (§ Script-filled lab results).
 
