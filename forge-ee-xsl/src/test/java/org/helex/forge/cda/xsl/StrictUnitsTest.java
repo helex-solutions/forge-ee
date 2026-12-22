@@ -355,14 +355,36 @@ class StrictUnitsTest {
         byte[] cda = twoDays(entry, new String[] {
             number("150", "mmol/L"), number("4.0", "g/L"), range("136", "145", "mmol/L"), range("3", "5", "g/L")
         });
-        var doc = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser());
-        doc.outputSettings().prettyPrint(false);
-        doc.selectFirst("[forge-test] > entryRelationship").remove();
-        var refusal = org.junit.jupiter.api.Assertions.assertThrows(
-                CdaXmlException.class,
-                () -> CdaStylesheets.renderStrict(
-                        doc.outerHtml().getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS),
-                entry);
-        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+        // A named parameter has a row of its own; "ANA" stands for none, and the row is that of the analysis.
+        for (boolean named : new boolean[] {true, false}) {
+            var doc = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser());
+            doc.outputSettings().prettyPrint(false);
+            if (!named)
+                for (Element analysis : doc.select("[forge-test]")) {
+                    analysis.selectFirst("> code").attr("code", "ANA");
+                    for (Element other : List.copyOf(analysis.parent().siblingElements()))
+                        if (other.normalName().equals("entryrelationship")) other.remove();
+                }
+            assertTrue(
+                    doc.selectFirst("[forge-test] > code").attr("code").equals("ANA") != named, "the code of the row");
+            doc.selectFirst("[forge-test] > entryRelationship").remove();
+            var refusal = org.junit.jupiter.api.Assertions.assertThrows(
+                    CdaXmlException.class,
+                    () -> CdaStylesheets.renderStrict(
+                            doc.outerHtml().getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS),
+                    entry + " " + named);
+            assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+        }
+    }
+
+    /** The unit of the reference stands on its bounds, and only the result of the second day writes it otherwise. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void theReferenceHasItsUnitForAnyResultOfItsRow(String entry) throws Exception {
+        String reference = bounds("136", "mmol/L", "145", "mmol/L");
+        List<String> cells = cells(
+                twoDays(entry, new String[] {number("150", "mmol/L"), number("151", "mmol/l"), reference, reference}));
+        assertTrue(cells.containsAll(List.of("150 (!)", "151 mmol/l (!)", "136 - 145 mmol/L")), entry + cells);
+        assertTrue(!cells.contains("136 - 145"), "a reference without its unit " + entry);
     }
 }

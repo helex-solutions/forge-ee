@@ -234,7 +234,8 @@ class StrictRunTogetherTest {
                 {"g/L", "mg/L", "refused"},
                 {"g/L", "G/L", "refused"},
                 {"", "mg/L", reference ? "refused" : "shown"},
-                {"mg/L", "mg/L", reference ? "refused" : "shown"}
+                {"mg/L", "mg/L", reference ? "refused" : "shown"},
+                {"u[iU]/mL", "\u00B5IU/mL", reference ? "refused" : "shown"}
             }) {
                 Consumer<Element> two = value -> {
                     Element first = value.closest("entry");
