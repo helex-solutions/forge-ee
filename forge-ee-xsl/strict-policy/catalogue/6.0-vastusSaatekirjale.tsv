@@ -126,3 +126,8 @@ site	6.0/vastusSaatekirjale.xsl	3256	for-each	SINGLE	only one value is expected 
 site	6.0/vastusSaatekirjale.xsl	3295	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
 site	6.0/vastusSaatekirjale.xsl	3303	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
 site	6.0/vastusSaatekirjale.xsl	3016	variable	DATED	its table has a column for each sample time or time of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
+site	6.0/vastusSaatekirjale.xsl	3065	variable	REFERENCE	the row shows several results beside one reference, which must be that of each (HTML policy rule 22)
+site	6.0/vastusSaatekirjale.xsl	3114	variable	REFERENCE	the row shows several results beside one reference, which must be that of each (HTML policy rule 22)
+site	6.0/vastusSaatekirjale.xsl	3276	for-each	APART	several remarks would follow each other with nothing between them; refused when their numbers would touch (HTML policy rule 22)
+site	6.0/vastusSaatekirjale.xsl	3310	for-each	APART	several remarks would follow each other with nothing between them; refused when their numbers would touch (HTML policy rule 22)
+site	6.0/vastusSaatekirjale.xsl	3432	param	REFERENCE	text, bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)

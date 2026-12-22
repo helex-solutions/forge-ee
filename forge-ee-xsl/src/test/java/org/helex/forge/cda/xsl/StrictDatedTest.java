@@ -43,7 +43,7 @@ class StrictDatedTest {
     }
 
     /** Two results of one analysis, 777 of 3 April and 888 of 5 April, with the second entry changed. */
-    private static String outcome(Table table, Consumer<Element> change) throws Exception {
+    static String outcome(Table table, Consumer<Element> change) throws Exception {
         Consumer<Element> two = value -> {
             Element first = value.closest("entry");
             first.siblingElements()
@@ -118,7 +118,7 @@ class StrictDatedTest {
     }
 
     /** The one result of the entry. */
-    private static Element result(Element entry) {
+    static Element result(Element entry) {
         return entry.selectFirst("observation > value");
     }
 
@@ -164,6 +164,31 @@ class StrictDatedTest {
                         "777 888",
                         outcome(table, second -> time(second, other).remove()),
                         "without the time of the " + other);
+    }
+
+    /** With two times a result stands in the column of each, or under the date of a sample it is not of. */
+    @ParameterizedTest
+    @MethodSource("tables")
+    void aResultWithTwoTimesOfItsTableIsRefused(Table table) throws Exception {
+        if (table.time().equals(RESULT)) return; // One observation has one time.
+        for (String again : List.of("20200405", "20200406")) {
+            assertEquals(
+                    again.equals("20200405") ? "777 888" : "UNSAFE_FIDELITY",
+                    outcome(table, second -> {
+                        Element one = time(second, table.time());
+                        if (table.time().equals(SAMPLE))
+                            one = one.parent().parent().parent();
+                        Element two = one.clone();
+                        one.after(two);
+                        times(two).forEach(time -> time.attr("value", again));
+                    }),
+                    again);
+        }
+        // Without a result there is nothing to misplace.
+        assertEquals("777", outcome(table, second -> {
+            time(second, table.time()).after("<effectiveTime value=\"20200406\"/>");
+            result(second).remove();
+        }));
     }
 
     @ParameterizedTest
