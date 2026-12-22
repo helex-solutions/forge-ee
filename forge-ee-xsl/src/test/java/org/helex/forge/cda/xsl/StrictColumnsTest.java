@@ -94,7 +94,6 @@ class StrictColumnsTest {
         for (var sample : samples.entrySet()) {
             String entry = sample.getKey();
             for (int version = 1; version <= 10; version++) {
-                if (entry.endsWith("/paevaravi.xsl") && (version < 4 || version == 10)) continue;
                 String where = entry + ", version " + version;
                 byte[] cda = with(sample.getValue(), bare + examinations + bare, entry, version);
                 boolean lost = lost(entry).contains(version);

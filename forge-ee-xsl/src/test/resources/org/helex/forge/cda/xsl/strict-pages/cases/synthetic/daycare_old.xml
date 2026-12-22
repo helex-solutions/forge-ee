@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.1/XSL/paevaravi.xsl"?>
+<!-- Synthetic: the published 8.1 day care sample as a document of template version 3, cut to lab results in that version's shape. -->
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Mall: Tehniline dokumendi tüüp  [1] -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Mall: Standardi versiooni number [1]: Päevaravi, versioon nr 6-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.6.3"/>
+	<!-- Mall: Dokumendi number [1]-->
+	<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="112"/>
+	<!-- Mall: Dokumendi tüüp: päevaravi epikriis  -->
+	<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.9" codeSystemName="Dokumendi tüüp" displayName="Päevaravi epikriis"/>
+	<!-- Mall: Pealkiri [1]-->
+	<title>Päevaravi epikriis</title>
+	<!-- Mall: Koostamise aeg [1]-->
+	<effectiveTime value="20141116114723"/>
+	<!--Mall: Konfidentsiaalsus [1]-->
+	<!-- konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="V" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="suletud">
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule-->
+		<translation code="R" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="piiratud"/>
+		<!--konfidentsiaalsuse tunnus arstile-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!-- Mall: Keel  [1]-->
+	<languageCode code="EST"/>
+	<!--Mall: Haigusjuhtumi number [1]-->
+	<!-- Haigusjuhtumi OID ja number peavad moodustama unikaalse kombinatsiooni üle kõikide DL haigusjuhtude-->
+	<setId root="HaigusjuhtumiOID" extension="31 200"/>
+	<!--Mall: Versiooni number [1]-->
+	<versionNumber value="1"/>
+	<!--Mall: Patsient_epikriis [1]-->
+	<recordTarget typeCode="RCT">
+		<!-- isiku roll dokumendis (tehniline).  "PAT" - patsient -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi kood ja OID  [1]-->
+			<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!--tegelik elukoht  [0..1]-->
+			<addr use="PHYS">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<!--maakond-->
+				<county>Harju maakond</county>
+				<!--vald/linn-->
+				<city>Tallinn</city>
+				<!-- streetAddressLine kasutatakse mitte-struktureeritud aadressi korral-->
+				<!--<streetAddressLine>Eesti, Harju maakond, Tallinn, Toompuiestee 30-25, 50706</streetAddressLine>-->
+				<!--Tänav-->
+				<streetName>Toompuiestee</streetName>
+				<!--maja nr-->
+				<houseNumber>30</houseNumber>
+				<!--korter-->
+				<additionalLocator>25</additionalLocator>
+				<!-- EHAK klassifikaatori kood-->
+				<unitID>0614</unitID>
+				<!--postiindeks-->
+				<postalCode>10149</postalCode>
+			</addr>
+			<telecom value="tel:+37250000005"/>
+			<telecom value="mailto:patsient.test@example.org"/>
+			<!-- patsiendi tegelik elukoht lõpp-->
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- ees- ja perekonnanimi  [0..1]-->
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+				</name>
+				<!-- sugu  [1]-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg  [0..1]-->
+				<birthTime value="19890505"/>
+				<!--Mall: Muud osalejad [0..mitu]-->
+				<!--Muu osaleja haigusjuhtumis 1 (eestkostja / lapsevanem) -->
+				<guardian classCode="GUARD">
+					<!-- muu osaleja kood ja OID [1]-->
+					<!-- OID sõltub, kas tegu on Eesti isikukoodi omava isiku või välisriigi isikuga. Näites on kasutatud Eesti isikukoodi OIDi-->
+					<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+					<!-- osaluse tüüp [1]-->
+					<code code="PARENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.7.1" codeSystemName="Osaluse tüüp" displayName="Lapsevanem"/>
+					<!-- muu osaleja ees-ja parekonnanimi [1]-->
+					<guardianPerson>
+						<name>
+							<!--eesnimi-->
+							<given>Kati</given>
+							<!--perekonnanimi-->
+							<family>Cuusk</family>
+						</name>
+					</guardianPerson>
+					<!-- kontaktisiku nimi lõpp-->
+				</guardian>
+				<!-- sünnikoht [0..1]-->
+				<birthplace classCode="BIRTHPL">
+					<place>
+						<addr use="PHYS">
+							<!-- riigi kood -->
+							<country>EST</country>
+							<!--maakond-->
+							<county>Tartumaa</county>
+							<!--vald/linn-->
+							<city>Tartu</city>
+							<!-- EHAK kood-->
+							<unitID>0795</unitID>
+						</addr>
+					</place>
+				</birthplace>
+				<!-- NB! CDA skeemi laiendus!!!  COCT_MT030200UV04.Person -->
+				<!-- Mall: Patsiendi töökoht [0..1]-->
+				<ext:patientPerson ext:HL7-ClassName="PSN" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:asEmployment>
+						<!--Mall: Patsiendi amet [0..1]-->
+						<!-- ameti kood ja nimetus-->
+						<ext:jobCode code="712" codeSystem="1.3.6.1.4.1.28284.6.2.3.1.3" codeSystemName="Amet" displayName="üldehitustöölised"/>
+						<ext:employerOrganization classCode="ORG" determinerCode="INSTANCE">
+							<!-- töökoha registrikood [1] (kui ei ole teada, edastatakse tühi element-->
+							<ext:id nullFlavor="NI"/>
+							<!-- töökoha nimetus [1]-->
+							<ext:name>OÜ Minu tööandja</ext:name>
+						</ext:employerOrganization>
+					</ext:asEmployment>
+				</ext:patientPerson>
+				<!-- NB! CDA skeemi laiendus!!! PRPA_MT201102UV01.PatientOfOtherProvider-->
+				<!-- Mall: Patsiendi perearst [0..1]-->
+				<ext:asPatientOfOtherProvider ext:HL7-ClassName="PAT" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:providerOrganization>
+						<!-- praksise registrikood [1]. Kui ei ole teada, siis edastatakse tühi element-->
+						<ext:id nullFlavor="NI"/>
+						<!-- praksise nimi [1]-->
+						<ext:name>OÜ Järveotsa Perearstikeskus</ext:name>
+						<ext:contactParty classCode="CON">
+							<!-- perearsti tervishoiutöötaja kood [1]-->
+							<ext:id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D22222"/>
+							<!-- praksise tegevuskoha aadress [1..mitu] -->
+							<!-- praksise tegevuskoha aadress 1-->
+							<ext:addr use="PHYS">
+								<!-- riigi kood-->
+								<ext:country>EST</ext:country>
+								<!-- maakond-->
+								<ext:county>Harjumaa</ext:county>
+								<!-- vald/linn-->
+								<ext:city>Tallinn</ext:city>
+								<!-- kasutatakse struktureerimata aadressi korral-->
+								<!--<ext:streetAddressLine>
+									Nõlvaku 13, Tartu, Tartumaa, Eesti
+								</ext:streetAddressLine>-->
+								<!-- tänav-->
+								<ext:streetName>Ehitajate tee</ext:streetName>
+								<!-- maja number-->
+								<ext:houseNumber>137</ext:houseNumber>
+								<!-- EHAK kood-->
+								<ext:unitID>37784</ext:unitID>
+								<!-- postiindeks-->
+								<ext:postalCode>13517</ext:postalCode>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 1 lõpp-->
+							<!-- praksise tegevuskoha aadress 2 -->
+							<ext:addr use="PHYS">
+								<!-- struktureerimata aadress-->
+								<ext:streetAddressLine>
+									Narva mnt 7, Tartu, Tartumaa, Eesti, 51009
+								</ext:streetAddressLine>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 2 lõpp-->
+							<!-- praksise kontaktandmed algus [0..mitu]-->
+							<ext:telecom value="tel:+3725000002"/>
+							<ext:telecom value="fax:+3725000003"/>
+							<ext:telecom value="mailto:asutus@example.org"/>
+							<!-- praksise kontaktandmed lõpp -->
+							<!-- perearsti ees-ja perekonnanimi [1]-->
+							<ext:contactPerson>
+								<ext:name>
+									<!-- eesnimi-->
+									<ext:given>Pille</ext:given>
+									<!-- perenimi-->
+									<ext:family>Pipar</ext:family>
+								</ext:name>
+							</ext:contactPerson>
+						</ext:contactParty>
+					</ext:providerOrganization>
+				</ext:asPatientOfOtherProvider>
+				<!-- Patsiendi perearst lõpp-->
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- Mall: Tervishoiutöötaja_autor [1]-->
+	<author typeCode="AUT">
+		<!-- seotud objekti loomise kuupäev ja kellaaeg (dokumendi koostamise aeg) [1]-->
+		<time value="20140516114723"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- tervishoiutöötaja (arsti) kood  [1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+			<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+			<!--Mall: Eriala [0..1]-->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!-- eriala kood ja nimetus-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.2" extension="E260" assigningAuthorityName="ortopeedia"/>
+			</ext:asLicencedEntity>
+			<!-- laienduse lõpp-->
+			<!-- tervishoiutöötaja tüüp (tehniline)  [1]-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.1.4.5" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!-- ees-ja perekonnanimi  [1]-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- tervishoiutöötaja eesnimi -->
+					<given>Mari</given>
+					<!-- tervishoiutöötaja perekonnanimi-->
+					<family>Mänd</family>
+				</name>
+			</assignedPerson>
+			<!-- MALL: Tervishoiuasutus_autor [1]-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--asutuse kood. OID näitab, et asutus on THA-s registreeritud  [1] -->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- asutuse nimi  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<!-- asutuse kontaktandmed algus  [1..mitu] -->
+				<telecom value="tel:+3725000001"/>
+				<telecom value="mailto:info.haigla@example.org"/>
+				<telecom value="fax:+3725000001"/>
+				<!-- asutuse kontaktandmed lõpp -->
+				<!-- asutuse aadress või konkreetse korpuse (praksise) tegevuskoha aadress  [1]-->
+				<addr use="PHYS">
+					<!-- riigi kood -->
+					<country>EST</country>
+					<!-- maakond-->
+					<county>Harju</county>
+					<!-- linn/vald-->
+					<city>Tallinn</city>
+					<!-- kasutatakse struktureerimata aadressi korral-->
+					<!--<streetAddressLine>Eesti, Harju maakond, J.Sütiste 19, 50700</streetAddressLine>-->
+					<!-- tänav/küla-->
+					<streetName>J.Sütiste</streetName>
+					<!--maja nr-->
+					<houseNumber>19</houseNumber>
+					<!--EHAKi kood-->
+					<unitID>0784</unitID>
+					<!-- postiindeks-->
+					<postalCode>50700</postalCode>
+				</addr>
+				<!-- asutuse aadress lõpp-->
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!--Mall: Vastutaja [1]-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse (TTO) registrikood  [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- vastutaja asutuse nimetus  [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!--Mall: Kontaktisik [0..mitu]-->
+	<participant typeCode="NOT">
+		<associatedEntity classCode="PRS">
+			<!-- kontaktisiku isikukood ja OID  [0..1]-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="39107077773"/>
+			<!-- kontaktisiku liik (seos patsiendiga)  [1]-->
+			<code code="11" codeSystem="1.3.6.1.4.1.28284.6.2.3.5.3" codeSystemName="Patsiendi kontaktisikud" displayName="muu sugulane"/>
+			<!-- kontaktid  [1..mitu]-->
+			<telecom value="tel:+37250000004"/>
+			<!-- kontaktisiku ees-ja perekonnanimi [1]-->
+			<associatedPerson>
+				<name>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+					<!-- eesnimi -->
+					<given>Janec</given>
+				</name>
+			</associatedPerson>
+		</associatedEntity>
+	</participant>
+	<!-- Mall: Seotud dokument [0..1]
+		Mall: Seotud dokument
+		  RPLC - asendatakse dokument uue versiooniga
+		  <relatedDocument typeCode="RPLC">
+			  <parentDocument>
+				  dokumendi number ja OID [1]
+				  <id root="DokumendiNumbriOID" extension="113"/>
+				  versiooni number [1]
+				  <versionNumber value="1"/>
+			  </parentDocument>
+		  </relatedDocument> -->
+	<!--Mall: Saatekirja number [0..1]-->
+	<inFulfillmentOf typeCode="FLFS">
+		<order classCode="ACT" moodCode="RQO">
+			<!-- saatekirja number [1]-->
+			<id root="SaatekirjaOID" extension="101"/>
+			<!-- dokumendi tüüp [1]-->
+			<code code="63" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.9" codeSystemName="Dokumendindi tüüp" displayName="Saatekirja tüübi nimi"/>
+		</order>
+	</inFulfillmentOf>
+	<!--Mall: Koondhaigusjuht [1]-->
+	<componentOf>
+		<encompassingEncounter>
+			<!-- haigusjuhtumi number ja OID [1] -->
+			<!-- Haigusjuhtumi OID ja haigusjuhtumi number peavad moodustama unikaalse kombinatsiooni üle kõikide DL haigusjuhtude-->
+			<id root="HaigusjuhtumiOID" extension="31 200"/>
+			<!-- haigusjuhtumi liik [1] -->
+			<code code="SS" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.3" codeSystemName="Haigusjuhtumi tüüp" displayName="Päevaravi haigusjuhtum"/>
+			<!-- haigusjuhtumi algus- ja lõppaeg [1] -->
+			<effectiveTime>
+				<!-- haigusjuhtumi alguskuupäev-->
+				<low value="20140512110000"/>
+				<!-- haigusjuhtumi lõppkuupäev-->
+				<high value="20140514173000"/>
+			</effectiveTime>
+			<!--Mall: Koondhaigusjuht_STAT_DAY, Mall: Haigusjuhtumi laiendus-->
+			<!-- NB! CDA skeemi laiendus! COCT_MT010000UV01 -->
+			<ext:encounter ext:HL7-ClassName="ENC" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+				<!-- haigusjuhtumi number ja OID [1] -->
+				<ext:id root="HaigusjuhtumiOID" extension="31 200"/>
+				<!--haigusjuhtumi liik [1] -->
+				<ext:code code="SS" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.3" codeSystemName="Haigusjuhtumi tüüp" displayName="Päevaravi haigusjuhtum"/>
+				<!-- haigusjuhtumi staatus [1] -->
+				<ext:statusCode code="completed"/>
+				<!-- pöördumise erakorralisus [1]-->
+				<ext:priorityCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.65.1" codeSystemName="Pöördumise erakorralsisus" displayName="plaaniline"/>
+				<!-- saabumise viis [1] -->
+				<ext:admissionReferralSourceCode code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.10.2" codeSystemName="Patsiendi pöördumise viis" displayName="tuli ise"/>
+				<!-- voodipäevade arv kokku [1]-->
+				<ext:lengthOfStayQuantity value="3"/>
+				<!--patsient algus (sama, mis <recordTarget><patientRole> -->
+				<ext:subject>
+					<ext:patient>
+						<!--patsiendi isikukood või tundmatu isiku kood [1] -->
+						<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+						<ext:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+						<!-- patsiendi staatus, alati "active" [1] -->
+						<ext:statusCode code="active"/>
+						<ext:patientPerson>
+							<!-- patsiendi nimi [1] . Kui ei ole teada, siis edastatakse tühi element sõnumis-->
+							<ext:name>
+								<!-- eesnimi-->
+								<ext:given>Ly</ext:given>
+								<!-- perenimi-->
+								<ext:family>Cuusk</ext:family>
+							</ext:name>
+						</ext:patientPerson>
+					</ext:patient>
+				</ext:subject>
+				<!--patsient lõpp-->
+			</ext:encounter>
+			<!-- laienduse lõpp-->
+			<!-- haiglast lahkumise viis [1]-->
+			<dischargeDispositionCode code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.33.1" codeSystemName="Haiglast lahkumine" displayName="suunatud teise haiglasse"/>
+			<!--Mall: Suunaja [0..1] -->
+			<encounterParticipant typeCode="REF">
+				<assignedEntity>
+					<!--tervishoiutöötaja kood [1]-->
+					<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D11111"/>
+					<!-- tervishoiutöötaja tüüp (tehniline) [1] -->
+					<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.1.4.5" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+					<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+					<!-- suunaja eriala kood ja nimetus-->
+					<!--Mall: Eriala [1] -->
+					<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+						<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E03" assigningAuthorityName="ortopeedia"/>
+					</ext:asLicencedEntity>
+					<!-- laienduse lõpp-->
+					<!-- suunaja ees-ja perekonnanimi [1] -->
+					<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+						<name>
+							<!--suunaja eesnimi-->
+							<given>Mati</given>
+							<!-- suunaja perekonnanimi-->
+							<family>Tamm</family>
+						</name>
+					</assignedPerson>
+					<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+						<!--atervishoiuasutuse (TTO) registrikood [1] -->
+						<id root="1.3.6.1.4.1.28284.4" extension="1234567"/>
+						<!--tervishoiuasutuse nimetus [1] -->
+						<name>AS Tamme Erakliinik</name>
+						<!--tervishoiuasutuse kontaktid [0..mitu]-->
+						<telecom value="tel:+3725000002"/>
+						<telecom value="mailto:mari.maasikas@example.org"/>
+						<!-- organisatsiooni liik  (tehniline) [1] -->
+						<standardIndustryClassCode code="HEA" codeSystem="1.3.6.1.4.1.28284.6.2.2.6.1" codeSystemName="Organisatsiooni tüüp" displayName="Tervishoiuasutus"/>
+					</representedOrganization>
+				</assignedEntity>
+			</encounterParticipant>
+			<!-- SUUNAJA LÕPP-->
+		</encompassingEncounter>
+	</componentOf>
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component>
+				<section>
+					<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.11" codeSystemName="Sektsiooni kodeering" displayName="Analüüsid"/>
+					<title>Analüüsid</title>
+					<text/>
+					<entry>
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="66201" displayName="Hemoglobiin"/>
+							<entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><code code="66201" displayName="Hemoglobiin"/><specimen><specimenRole><specimenPlayingEntity><code code="B-Hb" displayName="Hb veres"/></specimenPlayingEntity></specimenRole></specimen><entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><code nullFlavor="NA"/><effectiveTime value="201405101030"/><value xsi:type="ST">75</value></observation></entryRelationship><entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><code nullFlavor="NA"/><effectiveTime value="201405121030"/><value xsi:type="ST">118</value></observation></entryRelationship><referenceRange><observationRange><text>120 - 160 g/L</text></observationRange></referenceRange></observation></entryRelationship>
+						</procedure>
+					</entry>
+					<entry>
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="66202" displayName="Kaalium"/>
+							<entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><code code="66202" displayName="Kaalium"/><specimen><specimenRole><specimenPlayingEntity><code code="S-K" displayName="K seerumis"/></specimenPlayingEntity></specimenRole></specimen><entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><code nullFlavor="NA"/><effectiveTime value="201405101030"/><value xsi:type="ST">4.2</value></observation></entryRelationship><referenceRange><observationRange><text>3.5 - 5.1 mmol/L</text></observationRange></referenceRange></observation></entryRelationship>
+						</procedure>
+					</entry>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>

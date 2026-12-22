@@ -98,8 +98,9 @@ This is deliberately conservative; it may remove presentation or semantics and m
     - Some lab tables mark no abnormal result, while others do. A reader used to the mark could take its absence for a normal result, so the product owner decided that every such page says so:
       - every lab table of `ambulatoorne.xsl`, `epikriis.xsl` and `vastusSaatekirjale.xsl` 6.0 and 7.0, and of `saatekiri.xsl` 6.0, 6.1 and 7.0;
       - the older table that `epikriis.xsl` 4.0 to 5.2, `ambulatoorne.xsl` 5.1 and 5.2 and `vastusSaatekirjale.xsl` 5.0 to 5.2 draw for documents of an early structure. The stylesheet has its mark commented out;
+      - the older table that `paevaravi.xsl` 8.1 and 9.0 draw when the last digit of the document's version is 0 to 3, so for version 10 too;
       - the table that `saatekiri.xsl` 8.0 to 9.0 copies from the text of the document: up to 8.2 when the last digit of the document's version is 0, 1 or 2, so for version 10 too; in 9.0 for every referral to an analysis, an examination or a procedure (`63.5`, `63.6`, `63.7`).
-    - The newer table of the last two groups marks, so it has no note.
+    - The newer table of the last three groups marks, so it has no note.
     - A `note` line in the catalogue puts a `p` with a fixed text before a table kept at a catalogued `KEEP` site, when it shows a result. The line names the cells that hold results, and one of them must have a visible character: analyses listed without a result get no note. In the tables copied from the text of the document nothing tells a result from another cell, so there any `td` with a visible character counts, and the line names none. Inside an open paragraph it fails `UNSAFE_FIDELITY`, as a heading does.
     - The text must be one of this list, which the builder and the renderer hold. No stylesheet writes it:
       - `Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.`, before these lab tables.
