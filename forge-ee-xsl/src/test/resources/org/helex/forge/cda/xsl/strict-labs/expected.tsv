@@ -87,4 +87,14 @@ case__defect-nested-both	correct	base: case__twin-nested-both
 case__defect-nested-several	correct	base: case__twin-nested-several
 case__defect-nested-level2	correct	base: case__twin-nested-level2
 case__defect-nested-level3	correct	base: case__twin-nested-level3
+# A reference with nothing to compare with does not hide the one of the analysis, and the one compared with is shown.
+case__defect-nested-empty-reference	correct	base: case__twin-nested-empty-reference
+case__defect-nested-level3-reference	correct	base: case__twin-nested-level3-reference
+# Nothing of one result stands beside another; what is said of the whole analysis stands with each of its results.
+case__defect-nested-own-result	correct	base: case__twin-nested-own-result
+case__defect-nested-whole	correct	base: case__twin-nested-whole
+case__defect-nested-named	correct	base: case__twin-nested-named
+case__defect-nested-once	correct	base: case__twin-nested-once
+case__defect-nested-status	correct	base: case__twin-nested-status; result: 147 => tellitud; result: 140 => tellitud
+case__defect-nested-too-deep	refuse	a result deeper than the script reads
 case__defect-8.0-nested	correct	flag: 147 => abnormal
