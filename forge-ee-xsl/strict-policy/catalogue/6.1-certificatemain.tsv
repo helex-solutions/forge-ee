@@ -1,0 +1,47 @@
+# 6.1/certificatemain.xsl strict classification: read site by site against the page CSS. Proposed 2026-12-22 for the owner's approval with
+# the pull request that adds it. The page has no script, no image, no hidden class or id, no laboratory table and no abnormal mark. Its only
+# clinical controls are the answers of the health declaration, which strict/controls-declaration.xsl draws in place of the published templates.
+entry	6.1/certificatemain.xsl	pilot	health declaration, health certificates and declarations of will; PROPOSED 2026-12-22 for the clinical owner's approval
+module	strict/controls-declaration.xsl	forge-owned: draws the answers of the health declaration; an unknown one says that it is not recorded, by the product owner's decision of 2026-12-22, where the published page shows no box
+module	strict/controls-certificate.xsl	forge-owned check: refuses a document whose published page shows its header alone, an answer without a box or a declaration of will without its decision; draws nothing itself
+module	strict/controls-certificate-6.1.xsl	forge-owned check: refuses a declaration of will that the published page of this version shows wrongly or in part; draws nothing itself
+site	6.1/certificatemain.xsl	30	meta	DROP	page metadata
+site	6.1/certificatemain.xsl	36	style	DROP	page stylesheet; it hides nothing
+site	6.1/certificatemain.xsl	150	style	DROP	page stylesheet; it hides nothing
+site	6.1/healthdeclaration.xsl	333	input	UNSUPPORTED	box of an answer, which strict/controls-declaration.xsl draws instead; reached only if the module is missing
+site	6.1/healthdeclaration.xsl	337	input	UNSUPPORTED	box of an answer, which strict/controls-declaration.xsl draws instead; reached only if the module is missing
+site	6.1/healthdeclaration.xsl	345	input	UNSUPPORTED	box of an answer, which strict/controls-declaration.xsl draws instead; reached only if the module is missing
+site	6.1/healthdeclaration.xsl	496	input	UNSUPPORTED	box of an answer, which strict/controls-declaration.xsl draws instead; reached only if the module is missing
+site	6.1/healthdeclaration.xsl	499	input	UNSUPPORTED	box of an answer, which strict/controls-declaration.xsl draws instead; reached only if the module is missing
+site	6.1/healthdeclaration.xsl	504	input	UNSUPPORTED	box of an answer, which strict/controls-declaration.xsl draws instead; reached only if the module is missing
+site	6.1/healthdeclaration.xsl	507	input	UNSUPPORTED	box of an answer, which strict/controls-declaration.xsl draws instead; reached only if the module is missing
+site	6.1/healthdeclaration.xsl	514	input	UNSUPPORTED	box of an answer, which strict/controls-declaration.xsl draws instead; reached only if the module is missing
+site	6.1/healthdeclaration.xsl	517	input	UNSUPPORTED	box of an answer, which strict/controls-declaration.xsl draws instead; reached only if the module is missing
+site	6.1/narrativeBlocks.xsl	36	span	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	49	col	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	78	colgroup	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	108	span	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	127	span	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	153	li	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	165	a	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	205	p	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	224	span	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	236	span	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	251	table	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	289	tbody	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	310	td	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	349	tfoot	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	370	th	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	409	thead	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	430	tr	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	6.1/narrativeBlocks.xsl	196	element	KEEP	list of the document, ul or ol
+site	6.1/formatting.xsl	557	td	KEEP	empty cell that indents a line	width: 15px;
+site	strict/controls-declaration.xsl	25	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	29	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	34	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	38	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	51	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	55	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	71	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	74	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	84	input	CONTROL	answer of the health declaration

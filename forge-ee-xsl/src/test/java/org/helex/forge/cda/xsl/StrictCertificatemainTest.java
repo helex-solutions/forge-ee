@@ -1,0 +1,316 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.helex.forge.cda.CdaXmlException;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.TextNode;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
+
+/**
+ * The strict page of {@code certificatemain}: health declarations, health certificates and declarations of will. The
+ * samples are TEHIK's; a version without a sample of its own draws a neighbour's.
+ */
+class StrictCertificatemainTest {
+    private static final List<String> VERSIONS =
+            List.of("4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0");
+    private static final String WILL = "CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_";
+    private static final String SHARING = "CDA_Tahteavaldus_isikuandmete_tootlemiseks_";
+    private static final String DECLARATION = "CDA_Tervisedeklaratsioon-7.0";
+    private static final String ORGANS = WILL + "kudede_ja_elundi_siirdamine_JAH-7.0";
+
+    private static byte[] sample(String version, String name) throws Exception {
+        return StrictEvidence.naming(
+                StrictEvidence.read("certificatemain/" + name + ".xml"), version + "/certificatemain.xsl");
+    }
+
+    private static boolean before(String version, String other) {
+        return version.compareTo(other) < 0;
+    }
+
+    /** The samples whose published page of this version shows them whole. */
+    private static List<String> shown(String version) {
+        List<String> names = new ArrayList<>(List.of(
+                before(version, "6.0") ? "CDA_Tervisedeklaratsioon-5.1" : DECLARATION,
+                "CDA_Tervisedeklaratsioon_eeltaidetud-7.0",
+                "CDA_Tervisedeklaratsioon_inglise_keeles-7.0",
+                "CDA_Tervisedeklaratsioon_vene_keeles-7.0",
+                version.equals("4.0")
+                        ? "CDA_Tervisetoend_otsus_koos_terviseandmetega_A-4.0"
+                        : before(version, "6.0")
+                                ? "CDA_Tervisetoend_koos_terviseandmetega-5.1"
+                                : "CDA_Tervisetoend_koos_terviseandmetega-7.0",
+                "CDA_Tervisetoend_otsus-7.0",
+                "CDA_Tervisetoend_otsus2-7.0",
+                ORGANS,
+                WILL + "keha_yleandmine_oppetooks_EI-7.0",
+                WILL + "vere_ylekandmine_JAH_kehtuvusajaga-7.0"));
+        if (before(version, "7.0"))
+            names.addAll(List.of(SHARING + "valisriigis-4.0", SHARING + "valisriigis_tyhistamine-4.0"));
+        if (!before(version, "6.1")) names.addAll(List.of(SHARING + "KM_ei-7.0", SHARING + "KM_jah-7.0"));
+        if (!before(version, "8.0"))
+            names.addAll(List.of(SHARING + "valisriigis_jah-7.0", SHARING + "valisriigis_jah_eP-8.2"));
+        return names;
+    }
+
+    private static Document strict(byte[] cda) {
+        return Jsoup.parse(
+                CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html());
+    }
+
+    private static void assertRefused(byte[] cda, String why) {
+        var refusal = assertThrows(
+                CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS), why);
+        assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), why);
+    }
+
+    private static byte[] replaced(byte[] cda, String pattern, String by) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        String changed = xml.replaceFirst(pattern, by);
+        assertFalse(changed.equals(xml), pattern);
+        return changed.getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The document with the value of the first question of this code replaced; "" leaves none. */
+    private static byte[] answer(byte[] cda, String question, String value) {
+        return replaced(
+                cda,
+                "(?s)(<code\\b[^>]*\\bcode=\"" + question.replace(".", "\\.")
+                        + "\"[^>]*/>(?:\\s|<!--.*?-->)*)<value\\b[^>]*/>",
+                "$1" + value);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void theStrictPageShowsWhatThePublishedPageShows(String version) throws Exception {
+        String name = version + "/certificatemain.xsl";
+        // The module draws the boxes, so the published ones stand for them, state included.
+        Map<StrictCatalogue.Action, StrictEvidence.SiteText> boxes = Map.of(
+                StrictCatalogue.Action.UNSUPPORTED,
+                (site, record) -> site.replaceWith(new TextNode(site.hasAttr("checked") ? " [x] " : " [ ] ")));
+        for (String sample : shown(version)) {
+            byte[] cda = sample(version, sample);
+            StrictEvidence.compare(name, cda, boxes);
+            Document doc = strict(cda);
+            assertTrue(
+                    doc.select("script,style,input,img,form,[id],[style],[onclick],[href]")
+                            .isEmpty(),
+                    sample);
+            assertTrue(doc.body().text().length() > 300, sample);
+        }
+    }
+
+    /** From 8.0 on a declaration of will may show its text as marked up; no sample has more than a list. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "8.2", "9.0"})
+    void theMarkedUpTextOfADeclarationIsShown(String version) throws Exception {
+        String name = version + "/certificatemain.xsl";
+        String text =
+                "<text><list ID=\"a\"><item><caption>Pealkiri</caption><paragraph><content>Sisu<sub>1</sub><sup>2</sup></content> lisa<br/>rida"
+                        + "</paragraph><footnote>Joonealune</footnote></item></list>"
+                        + "<list listType=\"ordered\"><item>Punkt</item></list>"
+                        + "<paragraph><linkHtml href=\"http://example.org\">Viide</linkHtml></paragraph>"
+                        + "<table><colgroup><col/></colgroup><thead><tr><th>P1</th><th>P2</th></tr></thead>"
+                        + "<tfoot><tr><td>J1</td><td>J2</td></tr></tfoot>"
+                        + "<tbody><tr><td>12</td><td>34</td></tr></tbody></table></text>";
+        byte[] cda = replaced(sample(version, ORGANS), "(?s)(<structuredBody.*?)<text>.*?</text>", "$1" + text);
+        StrictEvidence.compare(name, cda);
+        Document doc = strict(cda);
+        String shown = doc.body().text();
+        for (String part : List.of("Pealkiri", "lisa rida", "Joonealune", "Punkt", "Viide", "P1 P2 12 34 J1 J2"))
+            assertTrue(shown.contains(part), part + ": " + shown);
+        assertEquals(1, doc.select("ol").size());
+        var documents = new ArrayList<byte[]>(List.of(cda));
+        for (String sample : shown(version)) documents.add(sample(version, sample));
+        // The boxes are the module's, which the audited page does not have. The rest this page never draws: an
+        // indenting
+        // cell of other documents, and the columns, which the published table leaves out.
+        var open = StrictEvidence.unreached(name, documents);
+        open.removeIf(site -> site.startsWith("strict/"));
+        assertEquals(3, open.size(), open.toString());
+        assertTrue(open.first().contains("/formatting.xsl ") && open.last().endsWith("/colgroup[1]"), open.toString());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "9.0"})
+    void everyAnswerOfAFilledDeclarationHasItsState(String version) throws Exception {
+        String text = strict(sample(version, DECLARATION)).body().text();
+        assertTrue(text.contains("[x] jah [ ] ei"), "a yes");
+        assertTrue(text.contains("[ ] jah [x] ei"), "a no");
+        assertFalse(text.contains("[ ] jah [ ] ei"), "every question of the sample is answered");
+        String empty = strict(sample(version, "CDA_Tervisedeklaratsioon_eeltaidetud-7.0"))
+                .body()
+                .text();
+        assertTrue(empty.contains("[ ] jah [ ] ei"));
+        assertFalse(empty.contains("[x]"));
+    }
+
+    /** An unknown answer, which the published page shows as a question alone (product owner, 2026-12-22). */
+    @ParameterizedTest
+    @CsvSource({
+        "4.0, '', [ei ole märgitud]",
+        "5.2, '', [ei ole märgitud]",
+        "9.0, '', [ei ole märgitud]",
+        "4.0, _inglise_keeles, [not recorded]",
+        "9.0, _inglise_keeles, [not recorded]",
+        "4.0, _vene_keeles, [не указано]",
+        "9.0, _vene_keeles, [не указано]"
+    })
+    void anUnknownAnswerSaysThatItIsNotRecorded(String version, String language, String words) throws Exception {
+        byte[] cda = sample(version, "CDA_Tervisedeklaratsioon" + (language == null ? "" : language) + "-7.0");
+        String before = strict(cda).body().text();
+        assertFalse(before.contains(words));
+        for (String question : List.of("1.1", "3.1", "19.2.1")) {
+            String label = label(cda, question);
+            byte[] unknown = answer(cda, question, "<value xsi:type=\"BL\" nullFlavor=\"UNK\"/>");
+            Document doc = strict(unknown);
+            String row = doc.select("tr").stream()
+                    .filter(tr -> tr.select("tr").size() == 1 && tr.text().contains(words))
+                    .map(tr -> tr.text())
+                    .reduce((a, b) -> a + " // " + b)
+                    .orElseThrow();
+            assertTrue(row.contains(label), question + ": " + row);
+            assertFalse(row.contains("[x]") || row.contains("[ ]"), row);
+            assertEquals(1, count(doc.body().text(), words), question);
+        }
+    }
+
+    private static int count(String text, String part) {
+        return text.split(java.util.regex.Pattern.quote(part), -1).length - 1;
+    }
+
+    private static String label(byte[] cda, String question) {
+        var code = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser())
+                .select("observation > code[code=" + question + "]")
+                .first();
+        return code.attr("displayName").strip().replaceAll("\\s+", " ");
+    }
+
+    @Test
+    void anAnswerThatIsNotYesNoOrUnknownIsRefused() throws Exception {
+        for (String version : VERSIONS) {
+            byte[] cda = sample(version, DECLARATION);
+            strict(cda);
+            for (String question : List.of("1.1", "3.1", "19.2.1")) {
+                for (String value : new String[] {
+                    "<value xsi:type=\"BL\" value=\"1\"/>",
+                    "<value xsi:type=\"BL\" value=\"TRUE\"/>",
+                    "<value xsi:type=\"BL\" value=\"\"/>",
+                    "<value xsi:type=\"BL\"/>",
+                    "<value xsi:type=\"BL\" value=\"true\" nullFlavor=\"UNK\"/>",
+                    "<value xsi:type=\"BL\" value=\"true\"/><value xsi:type=\"BL\" value=\"false\"/>",
+                    "<value xsi:type=\"ED\">vahel</value>",
+                    "<value xsi:type=\"ED\" nullFlavor=\"UNK\"/>",
+                    "<value xsi:type=\"CD\" code=\"1\" displayName=\"jah\"/>"
+                }) assertRefused(answer(cda, question, value), version + " " + question + " " + value);
+            }
+            // No value at all is an empty answer: the page shows its boxes empty.
+            strict(answer(cda, "1.1", ""));
+        }
+    }
+
+    @Test
+    void aTypeWithoutALayoutIsRefused() throws Exception {
+        for (String version : VERSIONS) {
+            byte[] cda = sample(version, ORGANS);
+            strict(cda);
+            String type = "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.265";
+            for (String other : List.of("248", "26"))
+                assertRefused(replaced(cda, type, "1.3.6.1.4.1.28284.6.1.1." + other), version + " " + other);
+            assertRefused(
+                    replaced(
+                            sample(version, "CDA_Tervisetoend_otsus-7.0"),
+                            "(?s)<structuredBody.*</structuredBody>",
+                            ""),
+                    version + " no structured body");
+            if (before(version, "6.1"))
+                for (String sample : List.of("KM_ei-7.0", "KM_jah-7.0"))
+                    assertRefused(sample(version, SHARING + sample), version + " " + sample);
+        }
+    }
+
+    /** From 7.0 on the page never says that the declaration is a refusal; before, it shows the words of the refusal. */
+    @Test
+    void aCrossBorderRefusalThatReadsAsAConsentIsRefused() throws Exception {
+        for (String version : VERSIONS) {
+            byte[] refusal = sample(version, SHARING + "valisriigis_tyhistamine-4.0");
+            if (before(version, "7.0")) {
+                assertTrue(strict(refusal).body().text().contains("Keelan juurdepääsu"), version);
+                assertRefused(
+                        replaced(refusal, "(<act [^>]*negationInd=)\"true\"", "$1\"1\""),
+                        version + " without its dates");
+                continue;
+            }
+            assertRefused(refusal, version);
+            assertRefused(sample(version, SHARING + "valisriigis_ei-7.0"), version);
+            // A text the page of 7.0 shows too, so that only the decision is left to refuse it for.
+            byte[] listed = replaced(
+                    sample(version, SHARING + "KM_jah-7.0"),
+                    "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.298",
+                    "1.3.6.1.4.1.28284.6.1.1.270");
+            strict(listed);
+            assertRefused(
+                    replaced(listed, "(<(?:act|observation) [^>]*negationInd=)\"false\"", "$1\"true\""),
+                    version + " in a list");
+            if (before(version, "8.0")) continue;
+            byte[] consent = sample(version, SHARING + "valisriigis_jah-7.0");
+            strict(consent);
+            for (String negation : List.of("true", "1"))
+                assertRefused(
+                        replaced(consent, "(<act [^>]*negationInd=)\"false\"", "$1\"" + negation + "\""),
+                        version + " " + negation);
+        }
+    }
+
+    @Test
+    void aDeclarationOfWillWhoseTextOrDecisionThePageLosesIsRefused() throws Exception {
+        for (String version : VERSIONS) {
+            byte[] will = sample(version, ORGANS);
+            assertRefused(
+                    replaced(will, "(<act [^>]*) negationInd=\"false\"", "$1"),
+                    version + " neither consent nor refusal");
+            assertRefused(replaced(will, "(?s)<entry\\b.*?</entry>", ""), version + " no decision");
+            assertRefused(replaced(will, "<list\\b", "<paragraph>lisatingimus</paragraph><list"), version + " text");
+
+            byte[] inParagraph = replaced(
+                    will, "(?s)(<item>.*?)<content>(.*?)</content>", "$1<paragraph><content>$2</content></paragraph>");
+            if (before(version, "8.0")) assertRefused(inParagraph, version + " paragraph in an item");
+            else assertTrue(strict(inParagraph).body().text().contains("nõusoleku"), version);
+
+            byte[] footnote = replaced(will, "</item>", "<footnote>joonealune</footnote></item>");
+            if (version.startsWith("8."))
+                assertTrue(strict(footnote).body().text().contains("joonealune"), version);
+            else assertRefused(footnote, version + " footnote");
+
+            if (version.equals("7.0"))
+                assertRefused(sample(version, SHARING + "valisriigis_jah-7.0"), "7.0 loses the text of the consent");
+            if (!before(version, "6.1"))
+                assertRefused(
+                        replaced(sample(version, SHARING + "KM_jah-7.0"), "<list\\b", "<br/>lisatingimus<list"),
+                        version + " text beside the list");
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void outputsMatchTheirDraftReferences(String version) throws Exception {
+        for (String sample : shown(version)) {
+            if (!Set.of("4.0", "9.0").contains(version)
+                    && !sample.contains("Tervisetoend_koos")
+                    && !sample.contains(SHARING)) continue;
+            StrictEvidence.compareReference(version + "-certificatemain/" + sample + ".html", sample(version, sample));
+        }
+    }
+}

@@ -22,6 +22,61 @@ page	8.0/surmateatis.xsl	samples/notice/CDA_Perinataalsurma_pohjuse_teatis.xml
 page	9.0/surmateatis.xsl	samples/notice/CDA_Surmateatis.xml
 page	9.0/surmateatis.xsl	samples/notice/CDA_Surma_pohjuse_teatis.xml
 page	9.0/surmateatis.xsl	samples/notice/CDA_Perinataalsurma_pohjuse_teatis.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon-5.1.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_otsus_koos_terviseandmetega_A-4.0.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis-4.0.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon_eeltaidetud-7.0.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon_inglise_keeles-7.0.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon_vene_keeles-7.0.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_otsus-7.0.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_otsus2-7.0.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_kudede_ja_elundi_siirdamine_JAH-7.0.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_keha_yleandmine_oppetooks_EI-7.0.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_vere_ylekandmine_JAH_kehtuvusajaga-7.0.xml
+page	4.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis_tyhistamine-4.0.xml
+page	5.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon-5.1.xml
+page	5.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_koos_terviseandmetega-5.1.xml
+page	5.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis-4.0.xml
+page	5.1/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon-5.1.xml
+page	5.1/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_koos_terviseandmetega-5.1.xml
+page	5.1/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis-4.0.xml
+page	5.2/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon-5.1.xml
+page	5.2/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_koos_terviseandmetega-5.1.xml
+page	5.2/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis-4.0.xml
+page	6.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon-7.0.xml
+page	6.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_koos_terviseandmetega-7.0.xml
+page	6.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis-4.0.xml
+page	6.1/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon-7.0.xml
+page	6.1/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_koos_terviseandmetega-7.0.xml
+page	6.1/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis-4.0.xml
+page	6.1/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis_tyhistamine-4.0.xml
+page	6.1/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_KM_ei-7.0.xml
+page	7.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon-7.0.xml
+page	7.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_koos_terviseandmetega-7.0.xml
+page	7.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_KM_jah-7.0.xml
+page	8.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon-7.0.xml
+page	8.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_koos_terviseandmetega-7.0.xml
+page	8.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_KM_jah-7.0.xml
+page	8.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis_jah-7.0.xml
+page	8.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis_jah_eP-8.2.xml
+page	8.2/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon-7.0.xml
+page	8.2/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_koos_terviseandmetega-7.0.xml
+page	8.2/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_KM_jah-7.0.xml
+page	8.2/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis_jah-7.0.xml
+page	8.2/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis_jah_eP-8.2.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_koos_terviseandmetega-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_KM_jah-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon_eeltaidetud-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon_inglise_keeles-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisedeklaratsioon_vene_keeles-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_otsus-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tervisetoend_otsus2-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_kudede_ja_elundi_siirdamine_JAH-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_keha_yleandmine_oppetooks_EI-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_vere_ylekandmine_JAH_kehtuvusajaga-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis_jah-7.0.xml
+page	9.0/certificatemain.xsl	samples/certificatemain/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis_jah_eP-8.2.xml
 missing	6.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	6.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content the strict page shows
 missing	7.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
@@ -50,3 +105,31 @@ missing	8.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the str
 missing	9.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	9.0/immuniseerimispass.xsl	Täiendvaade	link that switches between two tables, both of which the strict page shows
 missing	9.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
+missing	4.0/certificatemain.xsl	jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	4.0/certificatemain.xsl	16. Kas olete praegu rase?jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	4.0/certificatemain.xsl	yesno	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	4.0/certificatemain.xsl	16. Are you pregnant?yesno	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	4.0/certificatemain.xsl	данет	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	4.0/certificatemain.xsl	16. В данный момент беременна (вопрос предназначен только женщине)?данет	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	5.0/certificatemain.xsl	jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	5.0/certificatemain.xsl	16. Kas olete praegu rase?jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	5.1/certificatemain.xsl	jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	5.1/certificatemain.xsl	16. Kas olete praegu rase?jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	5.2/certificatemain.xsl	jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	5.2/certificatemain.xsl	16. Kas olete praegu rase?jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	6.0/certificatemain.xsl	jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	6.0/certificatemain.xsl	16. Kas olete praegu rase?jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	6.1/certificatemain.xsl	jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	6.1/certificatemain.xsl	16. Kas olete praegu rase?jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	7.0/certificatemain.xsl	jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	7.0/certificatemain.xsl	16. Kas olete praegu rase?jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	8.0/certificatemain.xsl	jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	8.0/certificatemain.xsl	16. Kas olete praegu rase?jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	8.2/certificatemain.xsl	jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	8.2/certificatemain.xsl	16. Kas olete praegu rase?jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	9.0/certificatemain.xsl	jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	9.0/certificatemain.xsl	16. Kas olete praegu rase?jahei	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	9.0/certificatemain.xsl	yesno	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	9.0/certificatemain.xsl	16. Are you pregnant?yesno	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	9.0/certificatemain.xsl	данет	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
+missing	9.0/certificatemain.xsl	16. В данный момент беременна (вопрос предназначен только женщине)?данет	the two labels of an answer, which the strict page sets apart with their boxes; StrictCertificatemainTest compares each box with its state
