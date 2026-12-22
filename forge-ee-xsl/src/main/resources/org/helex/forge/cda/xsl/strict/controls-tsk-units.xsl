@@ -7,7 +7,8 @@
   The published page writes the first unit it finds anywhere in the analysis into its first row, so a first result 5
   without a unit, before 72 mmol/L, reads 5 mmol/L. It writes several results of one parameter without a space, so 5 and
   72 read 572. Product owner, 2026-12-22: a result without a unit has an empty cell and none takes over the unit of
-  another; several results of one parameter always have a row each, also when all else is the same.
+  another; several results of one parameter always have a row each, also when all else is the same. In an analysis without
+  a date of its own, each result stands beside its own date; the page writes that of the first beside them all.
 
   What cannot be given a right row refuses the document: see the calls of ft:refuse.
 
@@ -67,6 +68,14 @@
         else string($apart)"/>
   </xsl:function>
 
+  <!-- The time of a row: that of the result, else of its parameter; of a parameter without a result, any it has. -->
+  <xsl:function name="ft:time" as="xs:string">
+    <xsl:param name="row" as="element()"/>
+    <xsl:variable name="times" select="if ($row/self::urn:value) then reverse($row/ancestor::urn:observation/urn:effectiveTime[1]/@value)
+        else ($row/urn:observation/urn:effectiveTime/@value, $row/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/@value)"/>
+    <xsl:sequence select="string($times[normalize-space(.)][1])"/>
+  </xsl:function>
+
   <xsl:function name="ft:ranges" as="element()*">
     <xsl:param name="observation" as="element()?"/>
     <xsl:sequence select="$observation/urn:referenceRange[urn:observationRange/(urn:text | urn:value)[ft:says(.)]]"/>
@@ -91,7 +100,7 @@
         else string-join($units, ' / ')"/>
   </xsl:function>
 
-  <!-- A parameter whose results, references, names or times would be lost, or stand beside the wrong one. -->
+  <!-- A parameter whose results, references or names would be lost, or stand beside the wrong one. -->
   <xsl:template name="ft:check">
     <xsl:param name="parameter" as="element()"/>
     <xsl:variable name="results" select="ft:results($parameter)"/>
@@ -113,11 +122,6 @@
       </xsl:when>
       <xsl:when test="exists($results) and exists(($parameter, $deeper)[not(urn:value[ft:says(.)])]/urn:value/@unit[. != ''])">
         <xsl:sequence select="ft:refuse('a unit apart from its result')"/>
-      </xsl:when>
-      <!-- The date is that of the sample or of the analysis; only without both is it that of a result. -->
-      <xsl:when test="empty($parameter/ancestor::urn:procedure[1]/(ext:specimen/ext:productOf/ext:process/ext:effectiveTime, urn:effectiveTime)/@value)
-          and count(distinct-values($results/../urn:effectiveTime/@value[. != ''])) gt 1">
-        <xsl:sequence select="ft:refuse('results of different times, for which the table has one date')"/>
       </xsl:when>
     </xsl:choose>
   </xsl:template>
@@ -149,38 +153,25 @@
             <xsl:if test="exists(.//urn:value[not(ancestor::urn:observationRange)][ft:says(.)] except $rows)">
               <xsl:sequence select="ft:refuse('a result the table does not reach')"/>
             </xsl:if>
+            <!-- The date of each row: that of the sample or of the analysis; only without both is it that of the result. -->
+            <xsl:variable name="date" select="(ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value, urn:effectiveTime/@value)[normalize-space(.)][1]"/>
+            <xsl:variable name="dates" as="xs:string*" select="for $row in (if (exists($rows)) then $rows else $analysis)
+                return string(if ($date) then $date else ft:time($row))"/>
             <xsl:for-each select="if (exists($rows)) then $rows else $analysis">
               <xsl:variable name="result" select="self::urn:value"/>
               <xsl:variable name="parameter" select="$analysis/urn:entryRelationship[. intersect current()/ancestor-or-self::*]/urn:observation"/>
               <tr>
-                <xsl:if test="position() = 1">
-                  <td rowspan="{count($rows)}">
-                <xsl:choose>
-                  <xsl:when test="$analysis/ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value">
+                <!-- Kuupäev -->
+                <xsl:if test="position() = 1 or count(distinct-values($dates)) gt 1">
+                  <td>
+                    <xsl:if test="count(distinct-values($dates)) le 1"><xsl:attribute name="rowspan" select="count($rows)"/></xsl:if>
+                    <xsl:variable name="place" select="position()"/>
                     <xsl:call-template name="Kuupäev">
-                      <xsl:with-param name="kuupäev" select="($analysis/ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value)[1]"/>
+                      <xsl:with-param name="kuupäev" select="$dates[$place]"/>
                     </xsl:call-template>
-                  </xsl:when>
-                  <xsl:when test="$analysis/urn:effectiveTime/@value">
-                    <xsl:call-template name="Kuupäev">
-                      <xsl:with-param name="kuupäev" select="($analysis/urn:effectiveTime/@value)[1]"/>
-                    </xsl:call-template>
-                  </xsl:when>
-                  <xsl:when test="$analysis/urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/@value">
-                    <xsl:call-template name="Kuupäev">
-                      <xsl:with-param name="kuupäev" select="($analysis/urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/@value)[1]"/>
-                    </xsl:call-template>
-                  </xsl:when>
-                  <xsl:when test="$analysis/urn:entryRelationship/urn:observation/urn:effectiveTime/@value">
-                    <xsl:call-template name="Kuupäev">
-                      <xsl:with-param name="kuupäev" select="($analysis/urn:entryRelationship/urn:observation/urn:effectiveTime/@value)[1]"/>
-                    </xsl:call-template>
-                  </xsl:when>
-                  <xsl:otherwise>
-                    <xsl:text> </xsl:text>
-                  </xsl:otherwise>
-                </xsl:choose>
                   </td>
+                </xsl:if>
+                <xsl:if test="position() = 1">
                   <!-- Nimetus -->
                   <td rowspan="{count($rows)}">
                     <xsl:for-each select="$analysis/urn:code">

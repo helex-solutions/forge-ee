@@ -517,22 +517,53 @@ class StrictCertificatesTest {
         }
     }
 
-    /** The table has one date: that of the analysis or, where it has none, the one its results share. */
+    /** An analysis without a date of its own has that of each result beside it; the page has the first date for all. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})
-    void resultsOfDifferentTimesNeedTheDateOfTheAnalysis(String version) throws Exception {
+    void eachResultHasItsOwnDateWhereTheAnalysisHasNone(String version) throws Exception {
         String first = deeper("<effectiveTime value=\"20160701\"/>" + value("5", ""));
         String second = deeper("<effectiveTime value=\"20160702\"/>" + value("72", ""));
         for (String place : List.of("B1", "B3")) {
             byte[] dated = parameterWith(version, place, first + second);
             assertEquals("02.06.2016", cells(labTable(strict(dated))).get(4).get(0), place);
-            byte[] undated = new String(dated, StandardCharsets.UTF_8)
-                    .replace("<effectiveTime value=\"20160602\"/>", "")
-                    .getBytes(StandardCharsets.UTF_8);
-            var refusal = assertThrows(
-                    CdaXmlException.class, () -> CdaStylesheets.renderStrict(undated, StrictEvidence.OPTIONS), place);
-            assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), place);
+            var table = labTable(strict(without(dated)));
+            var rows = cells(table).subList(4, 8);
+            assertEquals(List.of(7, 5, 5, 5), rows.stream().map(List::size).toList(), place);
+            // B1, B2 and B3 are the parameters; the two others have no time at all.
+            assertEquals(
+                    place.equals("B1")
+                            ? List.of("01.07.2016", "02.07.2016", "", "")
+                            : List.of("", "", "01.07.2016", "02.07.2016"),
+                    rows.stream().map(row -> row.get(0)).toList(),
+                    place);
+            assertEquals(
+                    place.equals("B1") ? List.of("5", "72", "22", "23") : List.of("21", "22", "5", "72"),
+                    rows.stream().map(row -> row.get(row.size() == 7 ? 4 : 3)).toList(),
+                    place);
+            assertEquals("03.06.2016", cells(table).get(1).get(0), place);
+            assertEquals("04.06.2016", cells(table).get(8).get(0), place);
+            // Results of one date keep the one cell the page has.
+            var same = labTable(strict(without(parameterWith(version, place, first + first))));
+            assertEquals(7, cells(same).get(4).size(), place);
         }
+        // Between parameters: the time of the parameter where the result has none.
+        byte[] parameters =
+                parameterWith(version, "B1", "<effectiveTime value=\"20160301\"/>" + deeper(value("5", "")));
+        byte[] both = new String(without(parameters), StandardCharsets.UTF_8)
+                .replaceFirst("(<code code=\"B2\"[^>]*/>)", "$1<effectiveTime value=\"20160415\"/>")
+                .getBytes(StandardCharsets.UTF_8);
+        assertEquals(
+                List.of("01.03.2016", "15.04.2016", ""),
+                cells(labTable(strict(both))).subList(4, 7).stream()
+                        .map(row -> row.get(0))
+                        .toList());
+    }
+
+    /** The middle analysis without its own date. */
+    private static byte[] without(byte[] cda) {
+        return new String(cda, StandardCharsets.UTF_8)
+                .replace("<effectiveTime value=\"20160602\"/>", "")
+                .getBytes(StandardCharsets.UTF_8);
     }
 
     /** The page writes a pulse of 65 with the unit 1/min as 651/min, on the published sample itself. */
