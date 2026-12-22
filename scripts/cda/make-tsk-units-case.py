@@ -2,8 +2,9 @@
 """Write the synthetic description of the state of health for the units of the laboratory table of tsk.xsl 6.1 and 7.0.
 
 The published page writes the first unit it finds in an analysis into its first row. The document is the 7.0 sample with
-its laboratory section alone, whose analyses lack the unit of the first, a middle or the last result, or give it in
-another way, or have several results of one parameter, which the page writes as one number.
+its laboratory section and its colonoscopies alone. The analyses lack the unit of the first, a middle or the last result, or give it in
+another way, or have several results of one parameter, which the page writes as one number. A
+colonoscopy has several findings, which the page runs together too.
 
     python3 scripts/cda/make-tsk-units-case.py
 """
@@ -64,13 +65,34 @@ ANALYSES = [
 ]
 
 
+def finding(name='', site='', detail=''):
+    return ('<entryRelationship typeCode="GEVL"><observation classCode="OBS" moodCode="EVN">'
+            '<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.4"/>'
+            + (f'<text>{detail}</text>' if detail else '')
+            + f'<value xsi:type="CD" code="{name}" codeSystem="1.3.6.1.4.1.28284.6.2.1.286.1" displayName="{name}"/>'
+            + (f'<targetSiteCode code="{site}" displayName="{site}"/>' if site else '')
+            + '</observation></entryRelationship>')
+
+
+# Three findings of one colonoscopy, the middle one without a site or a detail, between examinations with one and none.
+COLONOSCOPIES = [
+    analysis('skoopia1', 11, finding('leid1', 'paik1', 'täpsustus1')),
+    analysis('skoopia2', 12, finding('leid2', 'paik2', 'täpsustus2'), finding('leid3'),
+             finding('leid4', 'paik4', 'täpsustus4')),
+    analysis('skoopia3', 13),
+]
+
+
 def document():
     sample = re.sub(r'<!--.*?-->', '', SAMPLE.read_text(encoding='utf-8'), flags=re.S)
     start = sample.index('>', sample.index('<ns:structuredBody')) + 1
     end = sample.index('</ns:structuredBody>')
     section = ('<component><section><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.8" '
                'displayName="Laboratoorsed uuringud"/><title>Laboratoorsed uuringud</title><text/>\n'
-               + '\n'.join(ANALYSES) + '\n</section></component>')
+               + '\n'.join(ANALYSES) + '\n</section></component>\n'
+               '<component><section><code code="KOLO" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.8" '
+               'displayName="Koloskoopia"/><title>Koloskoopia</title><text/>\n'
+               + '\n'.join(COLONOSCOPIES) + '\n</section></component>')
     return re.sub(r'\n\s*\n+', '\n', sample[:start] + '\n' + section + '\n' + sample[end:])
 
 

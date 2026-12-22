@@ -468,6 +468,49 @@ class StrictCertificatesTest {
         }
     }
 
+    /** Each finding of a colonoscopy has a row, beside its own site and detail; the page writes the names as one word. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void eachFindingOfAColonoscopyHasARow(String version) throws Exception {
+        byte[] cda = units(version);
+        String heading = "h2:containsOwn(Koloskoopia uuringud) + table";
+        assertTrue(Jsoup.parse(StrictPages.published(cda))
+                .selectFirst(heading)
+                .text()
+                .contains("leid2leid3leid4"));
+        var table = strict(cda).selectFirst(heading);
+        var rows = cells(table);
+        assertEquals(6, rows.size());
+        assertEquals(
+                List.of(
+                        "11.06.2016",
+                        "skoopia1 - skoopia1",
+                        "leid1",
+                        "paik1,",
+                        "täpsustus1",
+                        "Ambulatoorne epikriis nr skoopia1-allikas"),
+                rows.get(1));
+        assertEquals(
+                List.of(
+                        "12.06.2016",
+                        "skoopia2 - skoopia2",
+                        "leid2",
+                        "paik2,",
+                        "täpsustus2",
+                        "Ambulatoorne epikriis nr skoopia2-allikas"),
+                rows.get(2));
+        assertEquals(List.of("leid3", "", ""), rows.get(3));
+        assertEquals(List.of("leid4", "paik4,", "täpsustus4"), rows.get(4));
+        assertEquals(
+                List.of("13.06.2016", "skoopia3 - skoopia3", "", "", "", "Ambulatoorne epikriis nr skoopia3-allikas"),
+                rows.get(5));
+        assertEquals(
+                List.of("3", "3", "3"),
+                table.select("td[rowspan]").stream()
+                        .map(td -> td.attr("rowspan"))
+                        .toList());
+    }
+
     /** Two references of one result stand on a line each, every text beside its own values. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})

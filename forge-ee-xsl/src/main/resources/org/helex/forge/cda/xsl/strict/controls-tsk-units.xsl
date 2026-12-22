@@ -10,6 +10,10 @@
   another; several results of one parameter always have a row each, also when all else is the same.
 
   What cannot be given a right row refuses the document: see the calls of ft:refuse.
+
+  The template KoloskoopiaUuringud (7.0/tsk.xsl:2096 to 2156, the same in 6.1) is replaced for the same fault: a
+  colonoscopy may have any number of findings, and the page writes their names without a space and their sites and details
+  in lists of their own, so that a site cannot be told from that of another finding. Here each finding has a row.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -205,6 +209,66 @@
                         <xsl:value-of select="self::urn:reference/urn:externalDocument/urn:id/@extension"/>
                       </a>
                     </xsl:for-each>
+                  </td>
+                </xsl:if>
+              </tr>
+            </xsl:for-each>
+          </xsl:for-each>
+        </table>
+      </div>
+    </xsl:for-each>
+  </xsl:template>
+
+  <xsl:template name="KoloskoopiaUuringud">
+    <xsl:for-each select="urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code = 'KOLO']">
+      <div id="KoloskoopiaUuringud-block" class="data-block print-toggle">
+        <a id="part-KoloskoopiaUuringud" class="bookmarklink"/>
+        <hr/>
+        <h2 class="no-bottom-margin">Koloskoopia uuringud</h2>
+        <table class="white-table no-bottom-margin">
+          <tr>
+            <th>Kuupäev</th>
+            <th>Uuringu kood ja nimetus</th>
+            <th>Uuringu leid</th>
+            <th>Uuringu leiu paige</th>
+            <th>Uuringu leiu täpsustus</th>
+            <th>Viide (link tervikdokumendile)</th>
+          </tr>
+          <xsl:for-each select="urn:entry/urn:procedure">
+            <xsl:variable name="examination" select="."/>
+            <xsl:variable name="findings" select="urn:entryRelationship/urn:observation"/>
+            <xsl:for-each select="if (exists($findings)) then $findings else $examination">
+              <xsl:variable name="finding" select="self::urn:observation"/>
+              <xsl:variable name="span" select="count($findings)[. gt 1]"/>
+              <tr>
+                <xsl:if test="position() = 1">
+                  <td>
+                    <xsl:if test="exists($span)"><xsl:attribute name="rowspan" select="$span"/></xsl:if>
+                    <xsl:call-template name="Kuupäev">
+                      <xsl:with-param name="kuupäev" select="$examination/urn:effectiveTime/@value"/>
+                    </xsl:call-template>
+                  </td>
+                  <td>
+                    <xsl:if test="exists($span)"><xsl:attribute name="rowspan" select="$span"/></xsl:if>
+                    <xsl:value-of select="$examination/urn:code/@code"/> - <xsl:value-of select="$examination/urn:code/@displayName"/>
+                  </td>
+                </xsl:if>
+                <td><xsl:value-of select="$finding/urn:value/@displayName" separator=", "/></td>
+                <td>
+                  <xsl:for-each select="$finding/urn:targetSiteCode">
+                    <xsl:if test="position() gt 1"><br/></xsl:if>
+                    <xsl:value-of select="@displayName"/>, <xsl:value-of select="urn:originalText"/>
+                  </xsl:for-each>
+                </td>
+                <td><xsl:value-of select="$finding/urn:text"/></td>
+                <xsl:if test="position() = 1">
+                  <td>
+                    <xsl:if test="exists($span)"><xsl:attribute name="rowspan" select="$span"/></xsl:if>
+                    <a>
+                      <xsl:value-of select="$examination/urn:reference/urn:externalDocument/urn:code/@displayName"/>
+                      <xsl:text> nr </xsl:text>
+                      <xsl:value-of select="$examination/urn:reference/urn:externalDocument/urn:id/@extension"/>
+                    </a>
                   </td>
                 </xsl:if>
               </tr>
