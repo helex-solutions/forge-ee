@@ -212,6 +212,16 @@ class Follows(unittest.TestCase):
             self.assertIn(problem, said(line)[0][0], line)
 
 
+class OwnRow(unittest.TestCase):
+    def test_only_a_kept_row_is_a_row_of_its_own(self):
+        entry = '6.0/vastusSaatekirjale.xsl'
+        errors, out = errors_at(entry, 2794, 'tr\tKEEP\tx', f'own-row\t{entry}\t2794\n')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nown-row\tR[0-9a-f]{12}\n')
+        for site in ('tr\tDROP\tx', None):
+            self.assertIn('no row is kept', errors_at(entry, 2794, site, f'own-row\t{entry}\t2794\n')[0][0])
+
+
 class DoubledClass(unittest.TestCase):
     def test_a_class_written_twice_is_known_by_the_rule_for_it_once(self):
         rules = [('.ab', {'color': 'red'}), ('.x', {'border-left': '1px'})]

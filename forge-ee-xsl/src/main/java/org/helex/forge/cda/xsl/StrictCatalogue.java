@@ -66,7 +66,8 @@ final class StrictCatalogue {
     /**
      * {@code style} is the inline style accepted at this site, as the stylesheet writes it, or null; {@code before} the
      * decided heading or note put before it, or null; {@code follows} the ids of the cells one of which must stand
-     * directly before this one, or empty (HTML policy rule 15).
+     * directly before this one, or empty (HTML policy rule 15); {@code ownRow} that a {@code rowspan} of 0 in this row
+     * is one row (rule 16).
      */
     record Record(
             String id,
@@ -78,7 +79,8 @@ final class StrictCatalogue {
             String reason,
             String style,
             String before,
-            Set<String> follows) {
+            Set<String> follows,
+            boolean ownRow) {
         /** What a table with this text before it needs: a note is about its values, so an empty one gets none. */
         boolean isNote() {
             return before != null && NOTES.contains(before);
@@ -326,7 +328,8 @@ final class StrictCatalogue {
                             records.putIfAbsent(
                                             f[1],
                                             new Record(
-                                                    f[1], f[2], f[3], f[4], f[5], action, f[7], style, null, Set.of()))
+                                                    f[1], f[2], f[3], f[4], f[5], action, f[7], style, null, Set.of(),
+                                                    false))
                                     == null,
                             lineNo);
                     require(sites.add(f[2] + "\t" + f[3] + "\t" + f[4]), lineNo);
@@ -349,7 +352,8 @@ final class StrictCatalogue {
                                     r.reason(),
                                     r.style(),
                                     f[2],
-                                    r.follows()));
+                                    r.follows(),
+                                    r.ownRow()));
                 }
                 case "follows" -> {
                     require(f.length >= 3, lineNo);
@@ -378,7 +382,26 @@ final class StrictCatalogue {
                                     r.reason(),
                                     r.style(),
                                     r.before(),
-                                    Collections.unmodifiableSet(others)));
+                                    Collections.unmodifiableSet(others),
+                                    r.ownRow()));
+                }
+                case "own-row" -> {
+                    Record r = f.length == 2 ? records.get(f[1]) : null;
+                    require(r != null && r.action() == Action.KEEP && "tr".equals(r.tag()) && !r.ownRow(), lineNo);
+                    records.put(
+                            f[1],
+                            new Record(
+                                    r.id(),
+                                    r.file(),
+                                    r.fileSha256(),
+                                    r.path(),
+                                    r.tag(),
+                                    r.action(),
+                                    r.reason(),
+                                    r.style(),
+                                    r.before(),
+                                    r.follows(),
+                                    true));
                 }
                 default -> require(false, lineNo);
             }

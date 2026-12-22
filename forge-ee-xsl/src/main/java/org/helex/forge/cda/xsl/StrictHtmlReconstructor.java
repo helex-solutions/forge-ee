@@ -547,6 +547,12 @@ final class StrictHtmlReconstructor {
         }
 
         /** The record a marker on this element names; a marker that is not this render's fails the render. */
+        /** Whether the page's own row holds this cell, and the catalogue says that its rowspan of 0 is one row. */
+        private boolean inOwnRow(Element cell) {
+            StrictCatalogue.Record row = cell.parent() == null ? null : record(cell.parent());
+            return row != null && row.ownRow();
+        }
+
         private boolean followsOneOf(Element cell, Set<String> ids) {
             Element previous = cell.previousElementSibling();
             StrictCatalogue.Record record = previous == null ? null : record(previous);
@@ -587,7 +593,7 @@ final class StrictHtmlReconstructor {
             return Set.of("ltr", "rtl", "auto").contains(dir) ? dir : null;
         }
 
-        private static Element allowed(Element element, String tag, Element target) {
+        private Element allowed(Element element, String tag, Element target) {
             Element next = target.appendElement(tag);
             for (String name : new String[] {"title", "lang"}) {
                 if (element.hasAttr(name)) next.attr(name, element.attr(name));
@@ -604,6 +610,7 @@ final class StrictHtmlReconstructor {
                     if (!element.hasAttr(name)) continue;
                     // HTML's own integer parsing skips ASCII white space only; leading zeros are normalized.
                     String value = element.attr(name).replaceAll("^[ \\t\\n\\f\\r]+|[ \\t\\n\\f\\r]+$", "");
+                    if (name.equals("rowspan") && value.equals("0") && inOwnRow(element)) continue; // Rule 16.
                     if (!value.matches("0*[1-9][0-9]{0,2}")) throw new CdaXmlException("UNSAFE_FIDELITY");
                     int span = Integer.parseInt(value.replaceFirst("^0+", ""));
                     if (span > 100) throw new CdaXmlException("UNSAFE_FIDELITY");

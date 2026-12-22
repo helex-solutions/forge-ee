@@ -1,6 +1,6 @@
 # 6.0/ambulatoorne.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	6.0/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result is refused, as the page gives its cells rowspan 0
+entry	6.0/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -98,6 +98,7 @@ site	6.0/ambulatoorne.xsl	4191	div	KEEP	content the screen view shows only in pr
 site	6.0/ambulatoorne.xsl	4286	span	KEEP	content the screen view shows only in print or on click
 site	6.0/ambulatoorne.xsl	4289	th	KEEP	content the screen view shows only in print or on click
 site	6.0/ambulatoorne.xsl	4297	a	DROP	toggle link text for content that is kept
+site	6.0/ambulatoorne.xsl	4314	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	6.0/ambulatoorne.xsl	4325	span	KEEP	content the screen view shows only in print or on click
 site	6.0/ambulatoorne.xsl	4336	td	KEEP	content the screen view shows only in print or on click
 site	6.0/ambulatoorne.xsl	4343	td	KEEP	content the screen view shows only in print or on click
@@ -148,3 +149,4 @@ site	6.0/ambulatoorne.xsl	5830	div	KEEP	content the screen view shows only in pr
 note	6.0/ambulatoorne.xsl	4538	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 note	6.0/ambulatoorne.xsl	4694	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 follows	6.0/ambulatoorne.xsl	4351	4336	4343
+own-row	6.0/ambulatoorne.xsl	4314

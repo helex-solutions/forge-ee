@@ -9,13 +9,11 @@ import static org.helex.forge.cda.xsl.StrictEvidence.read;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
-import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
 
@@ -152,10 +150,10 @@ class StrictVisitsAndAnswersTest {
 
     /**
      * 8.1 gives a pathology row with neither a value nor a translated code a row span of 0, which a browser stretches
-     * over the rest of the table. Strict refuses the document; 9.0 writes 1.
+     * over the rest of the table; 9.0 writes 1. Strict draws the row of 8.1 as that of 9.0 (HTML policy rule 16).
      */
     @Test
-    void aPathologyRowWithoutValueOrTranslationIsRefusedWhereThePageStretchesIt() throws Exception {
+    void aPathologyRowWithoutValueOrTranslationIsNotStretchedOverTheTable() throws Exception {
         String sample = new String(read("CDA_Paevaravi.xml"), StandardCharsets.UTF_8);
         int start = sample.indexOf("<code code=\"PAT_PROC\"");
         int end = sample.indexOf("</section>", start);
@@ -166,10 +164,13 @@ class StrictVisitsAndAnswersTest {
                         .replaceAll("(?s)<value [^>]*(/>|>.*?</value>)", "")
                 + sample.substring(end);
         byte[] cda = bare.getBytes(StandardCharsets.UTF_8);
+        String table = "h2:containsOwn(Patoloogia uuringud) ~ table";
+        String corrected =
+                strict(naming(cda, "9.0/paevaravi.xsl")).select(table).outerHtml();
+        assertTrue(corrected.contains("<td"), corrected);
         assertEquals(
-                "UNSAFE_FIDELITY",
-                assertThrows(CdaXmlException.class, () -> strict(cda)).getMessage());
-        assertTrue(strict(naming(cda, "9.0/paevaravi.xsl")).text().contains("Patoloogia uuringud"));
+                corrected.replace(" rowspan=\"1\"", ""),
+                strict(cda).select(table).outerHtml());
     }
 
     /**

@@ -1,14 +1,11 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.TreeSet;
-import org.helex.forge.cda.CdaXmlException;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -29,40 +26,33 @@ class StrictColumnsTest {
     }
 
     /**
-     * The pages of these entries give the cells of a pathology examination with neither an alternative code nor a coded
-     * result a rowspan of 0, which HTML policy rule 2 refuses. Their catalogue notes say so.
+     * The pages of many versions give the cells of a pathology examination with neither an alternative code nor a coded
+     * result a rowspan of 0, which spans every later row and pushes the next examination out of the table. Strict gives
+     * the examination a row of its own (HTML policy rule 16), and its other values stand where the screen has them.
      */
     @Test
-    void aPathologyExaminationWithoutCodeAndResultIsRefusedWhereTheNoteSaysSo() throws Exception {
-        var refused = new TreeSet<String>();
-        var seen = new TreeSet<String>();
+    void aPathologyExaminationWithoutCodeAndResultHasARowOfItsOwn() throws Exception {
+        var withZero = new TreeSet<String>();
         for (StrictPages.Page page : pages()) {
             String cda = new String(page.cda(), StandardCharsets.UTF_8);
-            int start = cda.indexOf("<entry", Math.max(cda.indexOf("\"PAT_PROC\""), 0));
             if (!cda.contains("\"PAT_PROC\"")) continue;
+            int start = cda.indexOf("<entry", cda.indexOf("\"PAT_PROC\""));
             int end = cda.indexOf("</section>", start);
-            String bare = cda.substring(0, start)
-                    + cda.substring(start, end)
-                            .replaceAll(TRANSLATION, "")
-                            .replaceAll("<value xsi:type=\"CD\"[^>]*/>", "")
-                    + cda.substring(end);
-            seen.add(page.entry());
-            try {
-                CdaStylesheets.renderStrict(bare.getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS);
-            } catch (CdaXmlException e) {
-                assertEquals("UNSAFE_FIDELITY", e.getMessage(), page.name());
-                refused.add(page.entry());
-            }
+            byte[] bare = (cda.substring(0, start)
+                            + cda.substring(start, end)
+                                    .replaceAll(TRANSLATION, "")
+                                    .replaceAll("<value xsi:type=\"CD\"[^>]*/>", "")
+                            + cda.substring(end))
+                    .getBytes(StandardCharsets.UTF_8);
+            StrictEvidence.compareColumns(page.entry(), bare);
+            StrictEvidence.compare(page.entry(), bare);
+            if (StrictPages.published(bare).contains("rowspan=\"0\"")) withZero.add(page.entry());
         }
-        var noted = new TreeSet<String>();
-        Path sources = Path.of(System.getProperty("forge.cda.reference")).resolveSibling("catalogue");
-        try (var files = Files.list(sources)) {
-            for (Path file : files.toList())
-                for (String line : Files.readAllLines(file))
-                    if (line.startsWith("entry\t") && line.contains("rowspan 0")) noted.add(line.split("\t")[1]);
-        }
-        assertEquals(noted, refused);
-        assertTrue(seen.size() > refused.size(), "a version that renders it");
+        var listed = new TreeSet<String>();
+        for (String entry : StrictCatalogue.pinned().entries().keySet())
+            if (StrictCatalogue.pinned().entry(entry).records().values().stream()
+                    .anyMatch(StrictCatalogue.Record::ownRow)) listed.add(entry);
+        assertEquals(listed, withZero);
     }
 
     private static List<StrictPages.Page> pages() throws Exception {

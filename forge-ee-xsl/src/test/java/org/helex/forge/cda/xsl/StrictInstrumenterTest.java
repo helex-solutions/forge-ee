@@ -32,7 +32,7 @@ class StrictInstrumenterTest {
 
     private static StrictCatalogue.Record record(String id, String path, String tag, StrictCatalogue.Action action) {
         return new StrictCatalogue.Record(
-                id, "t/m.xsl", SHA, path, tag, action, "test", null, null, java.util.Set.of());
+                id, "t/m.xsl", SHA, path, tag, action, "test", null, null, java.util.Set.of(), false);
     }
 
     private static String text(Document doc) throws Exception {

@@ -1,6 +1,6 @@
 # 6.0/epikriis.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	6.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result is refused, as the page gives its cells rowspan 0
+entry	6.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -68,6 +68,7 @@ site	6.0/epikriis.xsl	3091	div	KEEP	content the screen view shows only in print 
 site	6.0/epikriis.xsl	3185	span	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	3188	th	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	3196	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	3213	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	6.0/epikriis.xsl	3224	span	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	3235	td	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	3242	td	KEEP	content the screen view shows only in print or on click
@@ -118,3 +119,4 @@ site	6.0/epikriis.xsl	4711	div	KEEP	content the screen view shows only in print 
 note	6.0/epikriis.xsl	3437	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 note	6.0/epikriis.xsl	3593	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 follows	6.0/epikriis.xsl	3250	3235	3242
+own-row	6.0/epikriis.xsl	3213

@@ -1,6 +1,6 @@
 # 5.2/vastusSaatekirjale.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	5.2/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result is refused, as the page gives its cells rowspan 0
+entry	5.2/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0
 hide	class	div_show_only_in_print
 hide	class	hidden
 hide	class	regular-checkbox
@@ -44,6 +44,7 @@ site	5.2/vastusSaatekirjale.xsl	997	div	KEEP	content the screen view shows only 
 site	5.2/vastusSaatekirjale.xsl	1096	span	KEEP	content the screen view shows only in print or on click
 site	5.2/vastusSaatekirjale.xsl	1098	th	KEEP	content the screen view shows only in print or on click
 site	5.2/vastusSaatekirjale.xsl	1105	a	DROP	toggle link text for content that is kept
+site	5.2/vastusSaatekirjale.xsl	1122	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	5.2/vastusSaatekirjale.xsl	1132	span	KEEP	content the screen view shows only in print or on click
 site	5.2/vastusSaatekirjale.xsl	1143	td	KEEP	content the screen view shows only in print or on click
 site	5.2/vastusSaatekirjale.xsl	1150	td	KEEP	content the screen view shows only in print or on click
@@ -82,3 +83,4 @@ site	5.2/vastusSaatekirjale.xsl	2016	tr	KEEP	content the screen view shows only 
 site	5.2/vastusSaatekirjale.xsl	2031	div	KEEP	content the screen view shows only in print or on click
 site	5.2/vastusSaatekirjale.xsl	1494	a	DROP	screen-only toggle link in the lab table heading; the specimens it opens are kept
 follows	5.2/vastusSaatekirjale.xsl	1158	1143	1150
+own-row	5.2/vastusSaatekirjale.xsl	1122

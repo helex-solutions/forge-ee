@@ -1,6 +1,6 @@
 # 8.1/paevaravi.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it, after 8.1/epikriis.xsl,
 # from which the page differs in a few lines.
-entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result is refused, as the page gives its cells rowspan 0
+entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -72,6 +72,7 @@ site	8.1/paevaravi.xsl	2081	div	KEEP	expandable details, hidden until opened on 
 site	8.1/paevaravi.xsl	2176	span	KEEP	code prefix shown only in print
 site	8.1/paevaravi.xsl	2179	th	KEEP	print-only cell or row: codes, translations or details not shown on screen
 site	8.1/paevaravi.xsl	2187	a	DROP	toggle link text for content that is kept
+site	8.1/paevaravi.xsl	2204	tr	KEEP	pathology: the row of an examination, whose cells the page may give rowspan 0 (HTML policy rule 16)
 site	8.1/paevaravi.xsl	2215	span	KEEP	code prefix shown only in print
 site	8.1/paevaravi.xsl	2226	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 site	8.1/paevaravi.xsl	2233	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
@@ -108,3 +109,4 @@ site	8.1/common/templates/analysis-template.xsl	267	input	DROP	lab-table selecti
 site	8.1/common/templates/analysis-template.xsl	268	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	8.1/common/templates/analysis-template.xsl	300	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	8.1/common/templates/analysis-template.xsl	301	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+own-row	8.1/paevaravi.xsl	2204

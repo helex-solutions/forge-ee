@@ -163,6 +163,31 @@ class StrictCatalogueTest {
     }
 
     @Test
+    void onlyAKeptRowIsARowOfItsOwn() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String row = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\ttr\tKEEP\tx";
+        String own = "own-row\tR000000000001";
+        assertTrue(parse(entry, self, row, own)
+                .entry("v/one.xsl")
+                .records()
+                .get("R000000000001")
+                .ownRow());
+        for (String[] bad : new String[][] {
+            {row, own, own},
+            {own, row},
+            {row, own + "\tmore"},
+            {row.replace("tr\tKEEP", "td\tKEEP"), own},
+            {row.replace("tr\tKEEP", "tr\tDROP"), own}
+        }) {
+            var lines = new java.util.ArrayList<>(java.util.List.of(entry, self));
+            lines.addAll(java.util.List.of(bad));
+            assertThrows(
+                    IllegalStateException.class, () -> parse(lines.toArray(String[]::new)), String.join(" | ", bad));
+        }
+    }
+
+    @Test
     void aHeadingIsADecidedTextBeforeAKeptTable() {
         String entry = "entry\tv/one.xsl\tpilot\tn";
         String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
