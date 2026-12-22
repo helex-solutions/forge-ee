@@ -129,9 +129,12 @@ class StrictPageTextTest {
         return -1;
     }
 
-    /** White space as the capture writes it: Python's split() takes a no-break space for a space, as here. */
+    /**
+     * White space as the capture writes it: Python's split() takes a no-break space for a space, as here. The parser
+     * that reads the strict page leaves out soft hyphens, which the page itself keeps.
+     */
     private static String spaced(String text) {
-        return text.replaceAll("[\\s\\p{Z}]+", " ").strip();
+        return text.replace("\u00ad", "").replaceAll("[\\s\\p{Z}]+", " ").strip();
     }
 
     @Test

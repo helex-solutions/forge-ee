@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -73,6 +74,9 @@ final class StrictEvidence {
     /** The published blood pressure and pulse but for a space before the unit, which strict adds to the page. */
     private static final String PULSE = "strict/repair-tsk-pulse.xsl";
 
+    /** The published page stops, or shows numbers for words, where a file it looks up was never published. */
+    private static final String VOCABULARIES = "strict/vocabularies";
+
     /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
     static Document audit(String name, byte[] cda, String nonce) throws Exception {
         return audit(name, cda, nonce, true);
@@ -80,6 +84,27 @@ final class StrictEvidence {
 
     /** Without what strict adds (HTML policy rules 17 to 19 and 24), this is the published page. */
     private static Document audit(String name, byte[] cda, String nonce, boolean always) throws Exception {
+        var transformer = auditTemplates(name, always).newTransformer();
+        transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
+        transformer.setOutputProperty(OutputKeys.METHOD, "html");
+        transformer.setOutputProperty(OutputKeys.VERSION, "5.0");
+        StringWriter out = new StringWriter();
+        transformer.transform(new StreamSource(new ByteArrayInputStream(cda)), new StreamResult(out));
+        // A text straight in a row, which a parser would move out of the table: strict gives it a cell (rule 30).
+        return Jsoup.parse(out.toString().replaceAll("(<tr\\b[^>]*>)([^<]*[^<\\s][^<]*)(</tr>)", "$1<td>$2</td>$3"));
+    }
+
+    /** The last few compiled audits: many tests draw one page after another with the same entry. */
+    private static final Map<String, Templates> AUDITS = new java.util.LinkedHashMap<>(8, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Templates> eldest) {
+            return size() > 4;
+        }
+    };
+
+    private static synchronized Templates auditTemplates(String name, boolean always) throws Exception {
+        Templates known = AUDITS.get(name + always);
+        if (known != null) return known;
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         var resolver = new StrictResourceResolver(
                 entry.resources(),
@@ -95,24 +120,23 @@ final class StrictEvidence {
                 () -> {});
         var factory = StrictSaxonFactory.create(resolver);
         String file = name.substring(name.lastIndexOf('/') + 1);
+        List<String> modules = entry.modules().stream()
+                .filter(module ->
+                        module.equals(UNITS) || always && module.equals(PULSE) || module.startsWith(VOCABULARIES))
+                .toList();
+        String includes = modules.stream()
+                .map(module -> "<xsl:include href=\"../" + module + "\"/>")
+                .collect(java.util.stream.Collectors.joining());
         Templates templates = factory.newTemplates(
-                entry.modules().contains(UNITS)
-                        ? new StreamSource(
+                modules.isEmpty()
+                        ? resolver.resolve(file, "forge-strict:/" + name)
+                        : new StreamSource(
                                 new java.io.StringReader("<xsl:stylesheet version=\"3.0\""
                                         + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
-                                        + file
-                                        + "\"/><xsl:include href=\"../" + UNITS + "\"/>"
-                                        + (always ? "<xsl:include href=\"../" + PULSE + "\"/>" : "")
-                                        + "</xsl:stylesheet>"),
-                                "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
-                        : resolver.resolve(file, "forge-strict:/" + name));
-        var transformer = templates.newTransformer();
-        transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
-        transformer.setOutputProperty(OutputKeys.METHOD, "html");
-        transformer.setOutputProperty(OutputKeys.VERSION, "5.0");
-        StringWriter out = new StringWriter();
-        transformer.transform(new StreamSource(new ByteArrayInputStream(cda)), new StreamResult(out));
-        return Jsoup.parse(out.toString());
+                                        + file + "\"/>" + includes + "</xsl:stylesheet>"),
+                                "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "modules.xsl"));
+        AUDITS.put(name + always, templates);
+        return templates;
     }
 
     /** How {@link #compare} brings the published page's text to the strict page's at one marked site. */

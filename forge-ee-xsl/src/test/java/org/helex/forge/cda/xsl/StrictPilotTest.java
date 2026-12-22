@@ -435,6 +435,8 @@ class StrictPilotTest {
                     bytes = in.readAllBytes();
                 }
                 assertEquals(resource.getValue(), StrictCatalogue.sha256(bytes), resource.getKey());
+                // A vocabulary that the page looks up is no stylesheet.
+                if (resource.getKey().endsWith(".xml")) continue;
                 var records = entry.recordsFor(resource.getKey());
                 StrictInstrumenter.instrument(
                         CdaStylesheets.dialect(bytes, resource.getKey()),

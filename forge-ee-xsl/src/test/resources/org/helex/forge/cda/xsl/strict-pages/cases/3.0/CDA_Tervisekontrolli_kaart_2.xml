@@ -1,0 +1,1749 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/3.0/XSL/main.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.56.2"/>
+	<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="9999"/>
+	<code code="17_2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Tervisekontrolli kaart"/>
+	<title>Tervisekontrolli kaart</title>
+	<effectiveTime value="20070326114723"/>
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="normaalne"/>
+	<languageCode code="EST"/>
+	<recordTarget typeCode="RCT">
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Ly</given>
+					<family>Cuusk</family>
+				</name>
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<birthTime value="19890505"/>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<author typeCode="AUT">
+		<time value="200705051755"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+				<name>DL</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component>
+				<section>
+				<code code="AGE" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Vanus"/>
+				<title>
+						Vanus
+					</title>
+					<text>1k 14p</text>
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="AGE" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Vanus"/>
+							<value xsi:type="PQ" unit="a" value="18"/>
+						</observation>
+					</entry>	
+			</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="ANAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Anamnees"/>
+					<title>
+						Anamnees
+					</title>
+					<text>
+						<paragraph ID="ANAMSUM1">
+							<content>anamneesi kirjeldus </content>
+						</paragraph>
+						<list ID="ANMALIST1">
+							<item ID="ANA1">
+								<caption>Anamnees</caption>
+								<content>Anamneesi tekst</content>
+							</item>
+							<item ID="PROB1">
+								<caption>Kaebused</caption>
+								<content>Kabuste kirjeldus</content>
+							</item>
+							<item ID="RISK1">
+								<caption>Terviseriskid</caption>
+								<content>Terviseriskide kirjeldus</content>
+							</item>
+						</list>
+					</text>
+					<entry>
+						<encounter classCode="ENC" moodCode="EVN">
+							<code code="CONTR" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Tervisekontroll">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.36.1" codeSystemName="Anamneesi vanusegrupp" displayName="1 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</encounter>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="ANAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Anamnees"/>
+					<title>
+						Anamnees
+					</title>
+					<text>
+						<paragraph ID="ANAMSUM2">
+							<content>anamneesi kirjeldus </content>
+						</paragraph>
+						<list ID="ANMALIST2">
+							<item ID="ANA2">
+								<caption>Anamnees</caption>
+								<content>Anamneesi tekst</content>
+							</item>
+							<item ID="PROB2">
+								<caption>Kaebused</caption>
+								<content>Kabuste kirjeldus</content>
+							</item>
+							<item ID="RISK2">
+								<caption>Terviseriskid</caption>
+								<content>Terviseriskide kirjeldus</content>
+							</item>
+						</list>
+					</text>
+					<entry>
+						<encounter classCode="ENC" moodCode="EVN">
+							<code code="CONTR" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Tervisekontroll">
+								<qualifier>
+									<value code="2K" codeSystem="1.3.6.1.4.1.28284.6.2.1.36.1" codeSystemName="Anamneesi vanusegrupp" displayName="2 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+						</encounter>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Uuringud ja protseduurid"/>
+					<title>Uuringud</title>
+					<text>
+						<paragraph>
+							<content>
+Kliinilise vere analüüs             
+Kuupäev:09.09.1997
+Vanusegrupp: 7 aastane
+Tulemus: 2 - patoloogiline
+täpsustus vabatekstina
+RHK10: M24.8 - Kõrge veresuhkur   
+  				</content>
+						</paragraph>  
+								<paragraph>
+							<content>
+Nägemisteravuse kontroll: Parem silm          
+Kuupäev: 09.09.1999
+Vanusegrupp: 7 aastane
+Tulemus: -1 dioprit       
+ 		</content>
+						</paragraph>  
+								<paragraph>
+							<content>
+Arteriaalse vererõhu mõõtmine: Vasak käsi
+Kuupäev: 09.09.1997
+Vanusegrupp: 7 aastane
+Süstoolne: 122 mm[Hg]
+Kuupäev: 09.09.1997
+Vanusegrupp: 7 aastane
+Diastoolne: 86 mm[Hg]        
+							</content>
+						</paragraph>
+					</text>
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="Z01.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.2" codeSystemName="RHK-10" displayName="Vererõhu mõõtmine">
+								<qualifier>
+									<value code="7A" codeSystem="1.3.6.1.4.1.28284.6.2.1.72.1" codeSystemName="Uuringute vanusegrupp" displayName="7 aastane"/>
+								</qualifier>
+								<translation code="251076008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Cuff blood pressure"/>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="19970909"/>
+							<targetSiteCode code="80768000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="left upper extremity structure"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="271649006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Systolic BP"/>
+									<statusCode code="completed"/>
+									<effectiveTime value="19970909"/>
+									<value xsi:type="PQ" value="122" unit="mm[Hg]"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="271650006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diastolic BP"/>
+									<statusCode code="completed"/>
+									<effectiveTime value="19970909"/>
+									<value xsi:type="PQ" value="86" unit="mm[Hg]"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="Z01.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.2" codeSystemName="RHK-10" displayName="Vererõhu mõõtmine">
+								<qualifier>
+									<value code="7A" codeSystem="1.3.6.1.4.1.28284.6.2.1.72.1" codeSystemName="Uuringute vanusegrupp" displayName="7 aastane"/>
+								</qualifier>
+								<translation code="251076008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Cuff blood pressure"/>
+							</code> 
+							<statusCode code="completed"/>
+							<effectiveTime value="19970909"/>
+							<targetSiteCode code="6921000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="right upper extremity structure"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="271649006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Systolic BP"/>
+									<statusCode code="completed"/>
+									<effectiveTime value="19970909"/>
+									<value xsi:type="PQ" value="112" unit="mm[Hg]"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="271650006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diastolic BP"/>
+									<statusCode code="completed"/>
+									<effectiveTime value="19970909"/>
+									<value xsi:type="PQ" value="76" unit="mm[Hg]"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="VISACUITY" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="nägemusteravuse kontroll">
+								<qualifier>
+									<value code="7A" codeSystem="1.3.6.1.4.1.28284.6.2.1.72.1" codeSystemName="Uuringute vanusegrupp" displayName="7 aastane"/>
+								</qualifier>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="19970909"/>
+							<value xsi:type="PQ" value="-1" unit="diop"/>
+							<targetSiteCode code="362502000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Entire right eye"/>
+						</observation>
+					</entry>
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="VISACUITY" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="nägemusteravuse kontroll">
+								<qualifier>
+									<value code="7A" codeSystem="1.3.6.1.4.1.28284.6.2.1.72.1" codeSystemName="Uuringute vanusegrupp" displayName="7 aastane"/>
+								</qualifier>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="19970909"/>
+							<value xsi:type="PQ" value="0" unit="diop"/>
+							<targetSiteCode code="362503005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Entire left eye"/>
+						</observation>
+					</entry>
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="122561005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kliinilise vere analüüs">
+								<qualifier>
+									<value code="7A" codeSystem="1.3.6.1.4.1.28284.6.2.1.72.1" codeSystemName="Uuringute vanusegrupp" displayName="7 aastane"/>
+								</qualifier>
+							</code>
+							<statusCode code="completed"/>
+							<effectiveTime value="19970909"/>
+							<value code="PATHOLOGICAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="patoloogiline" xsi:type="CD">
+								<originalText>täpsustus vabatekstina</originalText>
+								<qualifier>
+								<value code="M24.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.2" codeSystemName="RHK-10" displayName="Kõrge veresuhkur"/>
+								</qualifier>
+							</value>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="PROG" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Arengu hindamine"/>
+					<title>Arengu hindamine</title>
+					<text>
+						<paragraph ID="STATE">
+							<content>
+05.06.1989, vanus: 1 kuune,  Üldmotoorika A01 - kõhuliasendis uurija käel tekib momendiks sirutus Siia tuleb vabatekstina täpsustus 
+05.07.1989, vanus: 2 kuune, Üldmotoorika A08 - ei hoia pead Siia tuleb vabatekstina täpsustus 
+05.06.1989, vanus: 1 kuune, Lihastoonus C1 - sümmeetriline toonus, patoloogiata, normis Normis 
+05.06.1989, vanus: 1 kuune, Kongenitaalsed refleksid D01 - Refleksid vallanduvad sümmeetriliselt täpsustus 
+05.06.1989, vanus: 1 kuune,Söömis- ja toitumisharjumused G01 - imeb jõudsalt, neelamine vaba täpsustus 
+05.06.1989, vanus: 1 kuune, Artikulatsiooniharjumused I01 - koogab, kisab täpsustus 
+05.06.1989, vanus: 1 kuune, Kommunikatiivsus J03 - ei fikseeri pilku täpsustus 
+05.06.1989, vanus: 1 kuune, Kõne taju (sensoorne kuunelmine) K02 - reageerib väga tugevatele helidele täpsustus 
+05.06.1989, vanus: 1 kuune, Kraniaalnärvid E01 - Patoloogiata täpsustus 
+05.06.1989, vanus: 1 kuune, Stigmad H01 - stigmasid ei ole korras 
+05.06.1989, vanus: 1 kuune, Krambid F01 - ei ole krampe korras 
+05.06.1989, vanus: 1 kuune, silmakontakt -  jah  
+05.06.1989, vanus: 1 kuune, reageerib vanemate häälele -  ei  
+05.06.1989, vanus: 1 kuune, peahoid -  ei  
+05.06.1989, vanus: 1 kuune, reageerib helile -  jah 
+								</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="A01" codeSystem="1.3.6.1.4.1.28284.6.2.1.74.1" codeSystemName="Üldmotoorika" displayName="kõhuliasendis uurija käel tekib momendiks sirutus">
+								<originalText>Siia tuleb vabatekstina täpsustus</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="A08" codeSystem="1.3.6.1.4.1.28284.6.2.1.74.1" codeSystemName="Üldmotoorika" displayName="ei hoia pead">
+								<originalText>Siia tuleb vabatekstina täpsustus</originalText>
+								<qualifier>
+									<value code="2K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="2 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="C1" codeSystem="1.3.6.1.4.1.28284.6.2.1.53.1" codeSystemName="Lihastoonus" displayName="sümmeetriline toonus, patoloogiata, normis">
+								<originalText>Normis</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="D01" codeSystem="1.3.6.1.4.1.28284.6.2.1.47.1" codeSystemName="Kongenitaalsed refleksid" displayName="Refleksid vallanduvad sümmeetriliselt">
+								<originalText>täpsustus</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="G01" codeSystem="1.3.6.1.4.1.28284.6.2.1.68.1" codeSystemName="Söömisoskused ja toitumisharjumused" displayName="imeb jõudsalt, neelamine vaba">
+								<originalText>täpsustus</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="I01" codeSystem="1.3.6.1.4.1.28284.6.2.1.39.1" codeSystemName="Artikulatsiooniharjumused" displayName="koogab, kisab">
+								<originalText>täpsustus</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="J03" codeSystem="1.3.6.1.4.1.28284.6.2.1.46.1" codeSystemName="Kommunikatiivsus" displayName="ei fikseeri pilku">
+								<originalText>täpsustus</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="K02" codeSystem="1.3.6.1.4.1.28284.6.2.1.51.1" codeSystemName="Kõne taju (sensoorne kuulmine)" displayName="reageerib väga tugevatele helidele">
+								<originalText>täpsustus</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="E01" codeSystem="1.3.6.1.4.1.28284.6.2.1.49.1" codeSystemName="Kraniaalnärvid" displayName="Patoloogiata">
+								<originalText>täpsustus</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="H01" codeSystem="1.3.6.1.4.1.28284.6.2.1.67.1" codeSystemName="Stigmad" displayName="stigmasid ei ole">
+								<originalText>korras</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="F01" codeSystem="1.3.6.1.4.1.28284.6.2.1.48.1" codeSystemName="Krambid" displayName="ei ole krampe">
+								<originalText>korras</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.37.1" codeSystemName="Arengu hindamine" displayName="silmakontakt">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN" negationInd="true">
+							<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.37.1" codeSystemName="Arengu hindamine" displayName="reageerib vanemate häälele">
+							<originalText>Mitte mingisugust reaktsiooni</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN" negationInd="true">
+							<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.37.1" codeSystemName="Arengu hindamine" displayName="peahoid">
+								<originalText>Ei hoia veel pead</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.37.1" codeSystemName="Arengu hindamine" displayName="reageerib helile">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.38.1" codeSystemName="Arengu vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Immuniseerimine"/>
+					<title>Immuniseerimine</title>
+					<text>
+						<paragraph>
+							<content>
+Immuniseerimine 30.06.1989, vanus: 1 kuune - 110 Tuberkuloos 
+Vaktsiin J07AN01 - BCG VACCINE SSI 
+Partii ABS32413 
+Annus 400 mg 
+Immuniseerija 
+Nimi Karl Testija Registreerimiskood D90104 
+Eriala E10 - peremeditsiin
+Kõrvalnähud  
+Kuupäev Vastunäidustus Märkija 
+07.07.1989 M17.1 - Muud esmased gonartroosid
+103 - Rahutus
+ Nimi Karl Testija Registreerimiskood D90104 
+Eriala E10 - peremeditsiin 
+						</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.10.1" codeSystemName="Protseduuri tüüp" displayName="Immuniseerimine">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.43.1" codeSystemName="Immuniseerimise vanusegrupp" displayName="1 kuune"/>
+								</qualifier>
+							</code>
+							<statusCode code="active"/>
+							<effectiveTime value="19890630"/>
+							<methodCode code="110" codeSystem="1.3.6.1.4.1.28284.6.2.1.18.1" codeSystemName="Immuniseerimise kava ja programm" displayName="Tuberkuloos"/>
+							<performer typeCode="PRF">
+								<modeCode code="IMM" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="immuniseerija"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90104"/>
+									<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E10" assigningAuthorityName="peremeditsiin"/>
+									</ext:asLicencedEntity>
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<given>Karl</given>
+											<family>Testija</family>
+										</name>
+									</assignedPerson>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="REFR">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<doseQuantity value="400" unit="mg"/>
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<code code="J07AN01" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC kood" displayName="BCG VACCINE SSI"/>
+												<lotNumberText>
+													ABS32413
+												</lotNumberText>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+								</substanceAdministration>
+							</entryRelationship>
+							<entryRelationship typeCode="REFR">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<statusCode code="completed"/>
+									<effectiveTime value="19890707"/>
+									<value code="M17.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.2" codeSystemName="RHK-10" displayName="Muud esmased gonartroosid" xsi:type="CD"/>
+									<value code="103" codeSystem="1.3.6.1.4.1.28284.6.2.1.19.1" codeSystemName="Immuniseerimise kõrvalnähud" displayName="Rahutus" xsi:type="CD"/>
+									<interpretationCode code="IMMEFF" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Immuniseerimise kõrvalnäht"/>
+									<performer typeCode="PRF">
+										<modeCode code="EFF" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="kõrvalnähtude diagnoosija"/>
+										<assignedEntity>
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90104"/>
+											<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+											<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+												<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E10" assigningAuthorityName="peremeditsiin"/>
+											</ext:asLicencedEntity>
+											<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+												<name>
+													<given>Karl</given>
+													<family>Testija</family>
+												</name>
+											</assignedPerson>
+										</assignedEntity>
+									</performer>
+								</observation>
+							</entryRelationship>
+						</procedure>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="MANTOUX" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Tuberkuliin/Mantoux test"/>
+					<title>Tuberkuliin/Mantoux test</title>
+					<text>
+						<paragraph>
+							<content>
+Tuberkuliin/Mantoux test 05.06.1989, vanus: 1 kuune: positiivne 
+						</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN" >
+							<code code="268376005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Mantoux: positive">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.43.1" codeSystemName="Immuniseerimise vanusegrupp" displayName="1 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="CIND" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Immuniseerimise vastunäidustus"/>
+					<title>Vastunäidustus</title>
+					<text>
+						<paragraph>
+							<content>
+		Kuupäev Vastunäidustus Märkija 
+07.07.1989 1 - raske reaktsioon eelmisele sama vaktsiini doosile
+J07AN01 - BCG VACCINE SSI
+ABS32413  Nimi Karl Testija Registreerimiskood D90104 
+Eriala E10 - peremeditsiin 
+07.07.1989 2 - elusvaktsiin immuundefitsiitsuse korral
+ Nimi Karl Testija Registreerimiskood D90104 
+Eriala E10 - peremeditsiin 
+							</content>
+						</paragraph>
+					</text>
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<statusCode code="completed"/>
+							<effectiveTime value="19890707"/>
+							<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.20.1" codeSystemName="Immuniseerimise alalised vastunäidustused" displayName="raske reaktsioon eelmisele sama vaktsiini doosile" xsi:type="CD"/>
+							<interpretationCode code="IMMCTR" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Immuniseerimise alaline vastunäidustus"/>
+							<performer typeCode="PRF">
+								<modeCode code="CTR" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="vastunäidustuse märkija"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90104"/>
+									<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E10" assigningAuthorityName="peremeditsiin"/>
+									</ext:asLicencedEntity>
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<given>Karl</given>
+											<family>Testija</family>
+										</name>
+									</assignedPerson>
+								</assignedEntity>
+							</performer>
+							<performer typeCode="PRF">
+								<modeCode code="CTR" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="vastunäidustuse märkija"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90104"/>
+									<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E10" assigningAuthorityName="peremeditsiin"/>
+									</ext:asLicencedEntity>
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<given>Karl</given>
+											<family>Testija</family>
+										</name>
+									</assignedPerson>
+								</assignedEntity>
+							</performer>
+							<entryRelationship typeCode="CAUS">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<code code="J07AN01" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC kood" displayName="BCG VACCINE SSI"/>
+												<lotNumberText>ABS32413	</lotNumberText>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+								</substanceAdministration>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry>
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<statusCode code="completed"/>
+							<effectiveTime value="19890707"/>
+							<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.20.1" codeSystemName="Immuniseerimise alalised vastunäidustused" displayName="elusvaktsiin immuundefitsiitsuse korral" xsi:type="CD"/>
+							<interpretationCode code="IMMCTR" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Immuniseerimise alaline vastunäidustus"/>
+							<performer typeCode="PRF">
+								<modeCode code="CTR" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="vastunäidustuse märkija"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90104"/>
+									<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+									<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+										<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E10" assigningAuthorityName="peremeditsiin"/>
+									</ext:asLicencedEntity>
+									<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+										<name>
+											<given>Karl</given>
+											<family>Testija</family>
+										</name>
+									</assignedPerson>
+								</assignedEntity>
+							</performer>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="GROWTH" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Kasvamine"/>
+					<title>Kasvamine</title>
+					<text>
+						<paragraph>
+							<content>
+Pikkus: 51 cm, vanus: 1 kuune, 5.6.1989
+Kaal: 4500 g, vanus: 1 kuune, 5.6.1989
+Peaümbermõõt: 35 cm, vanus: 1 kuune, 5.6.1989 
+Suure lõgeme mõõdud: 4x3 cm, vanus: 1 kuune, 5.6.1989
+KMI: 0.45/0.2601, vanus: 1 kuune, 5.6.1989
+Pikkus: 55 cm, vanus: 2 kuune, 5.7.1989
+Kaal: 5300 g,  vanus: 2 kuune, 5.7.1989
+Peaümbermõõt: 36 cm, vanus: 2 kuune, 5.7.1989 
+Suure lõgeme mõõdud: 2x2 cm,  vanus: 2 kuune, 5.7.1989
+KMI: 0.53/0.3025, vanus:  vanus: 2 kuune, 5.7.1989
+						</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="363809009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kaal">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.45.1" codeSystemName="Kasvamise vanusegrupp" displayName="1 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							<value xsi:type="PQ" value="4500" unit="g"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="50373000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pikkus">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.45.1" codeSystemName="Kasvamise vanusegrupp" displayName="1 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							<value xsi:type="PQ" value="51" unit="cm"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="HPM" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Peaümbermõõt">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.45.1" codeSystemName="Kasvamise vanusegrupp" displayName="1 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							<value xsi:type="PQ" value="35" unit="cm"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="BLFONTANEL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Suur lõge">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.45.1" codeSystemName="Kasvamise vanusegrupp" displayName="1 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="BFONTANEL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Lõge laius"/>
+									<value xsi:type="PQ" value="4" unit="cm"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="LFONTANEL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Lõge pikkus"/>
+									<value xsi:type="PQ" value="3" unit="cm"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+								<code code="60621009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kehamassi indeks">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.45.1" codeSystemName="Kasvamise vanusegrupp" displayName="1 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+										<value xsi:type="RTO_PQ_PQ">
+								<numerator value="0.45" unit="kg"/>
+								<denominator value="0.2601" unit="m2"/>
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="363809009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kaal">
+								<qualifier>
+									<value code="2K" codeSystem="1.3.6.1.4.1.28284.6.2.1.45.1" codeSystemName="Kasvamise vanusegrupp" displayName="2 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="PQ" value="5300" unit="g"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="50373000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pikkus">
+								<qualifier>
+									<value code="2K" codeSystem="1.3.6.1.4.1.28284.6.2.1.45.1" codeSystemName="Kasvamise vanusegrupp" displayName="2 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="PQ" value="55" unit="cm"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="HPM" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Peaümbermõõt">
+								<qualifier>
+									<value code="2K" codeSystem="1.3.6.1.4.1.28284.6.2.1.45.1" codeSystemName="Kasvamise vanusegrupp" displayName="2 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="PQ" value="36" unit="cm"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="BLFONTANEL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Suur lõge">
+								<qualifier>
+									<value code="2K" codeSystem="1.3.6.1.4.1.28284.6.2.1.45.1" codeSystemName="Kasvamise vanusegrupp" displayName="2 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="BFONTANEL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Lõge laius"/>
+									<value xsi:type="PQ" value="2" unit="cm"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="LFONTANEL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Lõge pikkus"/>
+									<value xsi:type="PQ" value="2" unit="cm"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+								<code code="60621009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kehamassi indeks">
+								<qualifier>
+									<value code="2K" codeSystem="1.3.6.1.4.1.28284.6.2.1.45.1" codeSystemName="Kasvamise vanusegrupp" displayName="2 kuune"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+								<value xsi:type="RTO_PQ_PQ">
+								<numerator value="0.53" unit="kg"/>
+								<denominator value="0.3025" unit="m2"/>
+							</value>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="PHYS" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Läbivaatus"/>
+					<title>Läbivaatus</title>
+					<text>
+						<paragraph ID="PHYS">
+							<content>
+kuupäev Vanusegrupp Läbivaatus Tulemus ja täpsustus vabatekstina RHK-10 
+06.05.1989 1 päevane Seisund väljakirjutamisel 1 - rahuldav  
+05.07.1989 1 kuune Üldseisund rahuldav 
+05.07.1989 1 kuune Nabaväädi köndi seisund 2 - irdunud nabakönt  
+21 - nabahaav normis  
+05.07.1989 1 kuune Toitmine 1 - rinnapiim  
+9 - muu (vaba tekstina) Muu toidu kirjeldus 
+1 - rinnast  
+05.07.1989 1 kuune Lõge 2 - suur lõge ei ole sulgunud  
+05.07.1989 1 kuune Kraniotaabes 2 - patoloogiline koljuluud liiga nõrgad 
+ C41.0 - Kolju-ja näoluud 
+05.07.1989 1 kuune Nahk ja limaskestad 1 - normaalne roosa ja puhas 
+05.07.1989 1 kuune Lümfisõlmed 1 - normaalne ilma iseärasuseta 
+05.07.1989 1 kuune Süda 1 - normaalne töö regulaarne ja toonid puhtad 
+05.07.1989 1 kuune Kopsud 2 - patoloogiline kahin 
+ J98 - Hingamiselundite muud haigusseisundid 
+05.07.1989 1 kuune Kõht 1 - normaalne pehme 
+05.07.1989 1 kuune Urogenitaalsüsteem 1 - normaalne ilma iseärasuseta 
+05.07.1989 1 kuune Luu-, liiges-, lihaskond 1 - normaalne ilma iseärasuseta ja vastab vanusele 
+05.07.1989 1 kuune Rüht 1 - normaalne selgroog sirge 
+05.07.1989 1 kuune Puusaliigesed 2 - patoloogiline Abdukstiooniraskus; Abduktsioonil-adduktsioonil tekib plõksatus 
+ M24.8 - Ülitundlik puusaliiges 
+05.07.1989 1 kuune Suuõõne - ja hammaskonna kontroll 1 - normaalne terved hambad 
+05.07.1989 1 kuune Muud patoloogiad -  Siia tuleb vabatekstina muude patoloogiate kirjeldus 
+07.2003 14 aastane Menarche jah - jah  
+05.07.2001 12 aastane Rinnad M1 - nibu staadium  
+05.07.2001 12 aastane Pubitaalkarvastik P2 - üksikud pikad, vähepigmenteerunud, õrnad, sirged või veidi krussis karvad häbememokkadel või peenise tüvel  
+05.07.2003  14 aastane  Menstruatsioon ME2 - menstruatsioon on  regulaarne 
+Tsükli pikkus: 28 -30
+Vereerituse päevade arv: 2-3
+								</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="BSTATE" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Seisund väljakirjutamisel">
+								<qualifier>
+									<value code="1P" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 päevane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890506"/>
+							<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.28.1" codeSystemName="Vastsündinu/imiku üldseisund" displayName="rahuldav" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="STATE" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Üldseisund">
+							<originalText>Üldseisund rahuldav</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="UMBSTAT" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Nabaväädi köndi seisund">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.21.1" codeSystemName="Naba seisund lahkumisel" displayName="irdunud nabakönt" xsi:type="CD"/>
+							<value code="21" codeSystem="1.3.6.1.4.1.28284.6.2.1.21.1" codeSystemName="Naba seisund lahkumisel" displayName="nabahaav normis" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="FEED" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Toitmine">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.27.1" codeSystemName="Vastsündinu/imiku toit" displayName="rinnapiim" xsi:type="CD"/>
+							<value code="9" codeSystem="1.3.6.1.4.1.28284.6.2.1.27.1" codeSystemName="Vastsündinu/imiku toi" displayName="muu (vaba tekstina)" xsi:type="CD">
+								<originalText>Muu toidu kirjeldus</originalText>
+							</value>
+							<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.23.1" codeSystemName="Rinnapiima söömise viisid" displayName="rinnast" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="FONTANEL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Lõge">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.54.1" codeSystemName="Lõge" displayName="suur lõge ei ole sulgunud" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="CRA" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Kraniotaabes">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="PATHOLOGICAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="patoloogiline" xsi:type="CD">
+								<originalText>koljuluud liiga nõrgad</originalText>		
+								<qualifier>
+								<value code="C41.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.2" codeSystemName="RHK-10" displayName="Kolju-ja näoluud"/>
+								</qualifier>		
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="SKIN" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Nahk ja limaskestad">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="NORMAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="normaalne" xsi:type="CD">
+								<originalText>roosa ja puhas</originalText>		
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="LYMPH" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Lümfisõlmed">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="NORMAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="normaalne" xsi:type="CD">
+								<originalText>ilma iseärasuseta</originalText>		
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="HEART" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Süda">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="NORMAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="normaalne" xsi:type="CD">
+								<originalText>töö regulaarne ja toonid puhtad</originalText>		
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="PULM" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Kopsud">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="PATHOLOGICAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="patoloogiline" xsi:type="CD">
+								<originalText>kahin</originalText>		
+								<qualifier>
+								<value code="J98" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.2" codeSystemName="RHK-10" displayName="Hingamiselundite muud haigusseisundid"/>
+								</qualifier>	
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="STOM" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Kõht">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="NORMAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="normaalne" xsi:type="CD">
+								<originalText>pehme</originalText>		
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="UROL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Urogenitaalsüsteem">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="NORMAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="normaalne" xsi:type="CD">
+								<originalText>ilma iseärasuseta</originalText>		
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="MUSC" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Luu-, liiges-, lihaskond">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="NORMAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="normaalne" xsi:type="CD">
+								<originalText>ilma iseärasuseta ja vastab vanusele</originalText>		
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="POST" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Rüht">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="NORMAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="normaalne" xsi:type="CD">
+								<originalText>selgroog sirge</originalText>		
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="HIP" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Puusaliigesed">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="PATHOLOGICAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="patoloogiline" xsi:type="CD">
+								<originalText>Abdukstiooniraskus; Abduktsioonil-adduktsioonil tekib plõksatus</originalText>		
+								<qualifier>
+								<value code="M24.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.2" codeSystemName="RHK-10" displayName="Ülitundlik puusaliiges"/>
+								</qualifier>
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="MCAV" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Suuõõne - ja hammaskonna kontroll">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value code="NORMAL" codeSystem="1.3.6.1.4.1.28284.6.2.1.55.1" codeSystemName="Läbivaatuse valikvastused" displayName="normaalne" xsi:type="CD">
+								<originalText>terved hambad</originalText>		
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="OTHERPAT" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Muud patoloogiad">
+							<originalText>Siia tuleb vabatekstina muude patoloogiate kirjeldus</originalText>
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="MENARCHE" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Menarche">
+								<qualifier>
+									<value code="14A" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="14 aastane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="200307"/>
+							<value code="YES" codeSystem="1.3.6.1.4.1.28284.6.2.1.57.1" codeSystemName="Menarche" displayName="jah" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="BREA" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Rinnad">
+								<qualifier>
+									<value code="12A" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="12 aastane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="20010705"/>
+							<value code="M1" codeSystem="1.3.6.1.4.1.28284.6.2.1.66.1" codeSystemName="Rinnad" displayName="nibu staadium" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="PEL" codeSystem="1.3.6.1.4.1.28284.6.2.2.26.1" codeSystemName="Läbivaatuse liik" displayName="Pubitaalkarvastik">
+								<qualifier>
+									<value code="12A" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="12 aastane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="20010705"/>
+							<value code="P2" codeSystem="1.3.6.1.4.1.28284.6.2.1.64.1" codeSystemName="Pubitaalkarvastik" displayName="üksikud pikad, vähepigmenteerunud, õrnad, sirged või veidi krussis karvad häbememokkadel või peenise tüvel" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="248957007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Menstruatsioon">
+								<qualifier>
+									<value code="14A" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="14 aastane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="20030707"/>
+							<value code="ME2" codeSystem="1.3.6.1.4.1.28284.6.2.1.58.1" codeSystemName="Menstruatsioon" displayName="menstruatsioon on" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="364307006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Menstruatsiooni regulaarsus">
+								<qualifier>
+									<value code="14A" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="14 aastane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="20030707"/>
+							<value code="REGULAR" codeSystem="1.3.6.1.4.1.28284.6.2.1.59.1" codeSystemName="Menstruatsiooni regulaarsus" displayName="regulaarne" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="364310004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Tsükli pikkus">
+								<qualifier>
+									<value code="14A" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="14 aastane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="20030707"/>
+									<value xsi:type="IVL_PQ">
+										<low value="28" unit="d"/>
+										<high value="30" unit="d"/>
+									</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="161720007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vereerituse päevade arv">
+								<qualifier>
+									<value code="14A" codeSystem="1.3.6.1.4.1.28284.6.2.1.56.1" codeSystemName="läbivaatuse vanusegrupp" displayName="14 aastane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="20030707"/>
+									<value xsi:type="IVL_PQ">
+										<low value="2" unit="d"/>
+										<high value="3" unit="d"/>
+									</value>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="GUID" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Nõustamine"/>
+					<title>Nõustamine</title>
+					<text>
+						<paragraph ID="GUID">
+							<content>
+Nõustamine Toimumise kuunepäev Vanusegrupp
+hooldamine 05.06.1989 1 kuune
+rinnaga toitmine 05.06.1989 1 kuune
+õnnetuste vältimine 05.06.1989  1 kuune
+Rahhiidi prof. 05.06.1989  1 kuune
+Sõeltestide tulemused 05.06.1989  1 kuune
+Rahutu imikuga toimetulek 05.06.1989 1 kuune
+Soovitus silmaarsti konsultatsioonile pöördumiseks 05.06.1996 7 aastane
+Kuulmise sõeltestimine ehk OAE 05.06.1989 1 kuune
+Muu: Vabatekstina muu nõustamine 05.06.1989 1 kuune
+								</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<act classCode="INFRM" moodCode="EVN">
+							<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.60.1" codeSystemName="Nõustamise liik" displayName="hooldamine">
+							<qualifier>
+							<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+							</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="INFRM" moodCode="EVN">
+							<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.60.1" codeSystemName="Nõustamise liik" displayName="rinnaga toitmine">
+							<qualifier>
+							<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+							</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="INFRM" moodCode="EVN">
+							<code code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.60.1" codeSystemName="Nõustamise liik" displayName="õnnetuste vältimine">
+							<qualifier>
+							<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+							</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="INFRM" moodCode="EVN">
+							<code code="5" codeSystem="1.3.6.1.4.1.28284.6.2.1.60.1" codeSystemName="Nõustamise liik" displayName="Rahhiidi prof.">
+							<qualifier>
+							<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+							</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="INFRM" moodCode="EVN">
+							<code code="6" codeSystem="1.3.6.1.4.1.28284.6.2.1.60.1" codeSystemName="Nõustamise liik" displayName="Sõeltestide tulemused">
+							<qualifier>
+							<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+							</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="INFRM" moodCode="EVN">
+							<code code="7" codeSystem="1.3.6.1.4.1.28284.6.2.1.60.1" codeSystemName="Nõustamise liik" displayName="Rahutu imikuga toimetulek">
+							<qualifier>
+							<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+							</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="INFRM" moodCode="EVN">
+							<code code="0" codeSystem="1.3.6.1.4.1.28284.6.2.1.60.1" codeSystemName="Nõustamise liik" displayName="Muu">
+							<originalText>Vabatekstina muu Nõustamise kirjeldus</originalText>
+							<qualifier>
+							<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+							</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="INFRM" moodCode="EVN">
+							<code code="23" codeSystem="1.3.6.1.4.1.28284.6.2.1.60.1" codeSystemName="Nõustamise liik" displayName="soovitus silmaarsti konsultatsioonile pöördumiseks">
+							<originalText	>Märkus silmaarsti konsultatsiooni kohta</originalText>						
+							<qualifier>
+							<value code="7A" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="7 aastane"/>
+							</qualifier>
+							</code>
+							<effectiveTime value="19960605"/>
+							</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="INFRM" moodCode="EVN">
+							<code code="24" codeSystem="1.3.6.1.4.1.28284.6.2.1.60.1" codeSystemName="Nõustamise liik" displayName="kuulmise sõeltestimine ehk OAE">
+							<originalText	>Märkus OAE uuringu selgituse kohta</originalText>									
+							<qualifier>
+							<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+							</qualifier>
+							</code>
+							<effectiveTime value="19890605"/>
+							</act>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="FAMILY" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Pere olukord"/>
+					<title>	Pere olukord</title>
+					<text>
+						<list ID="FAMILY">
+							<item ID="FAMMEMB">
+								<caption>Pere koosseis</caption>
+								<content>Ema, isa, vend</content>
+							</item>
+							<item ID="SOCBCKGR">
+								<caption>Sotsiaalne taust</caption>
+								<content>Sotsiaalse tausta kirjeldus</content>
+							</item>
+							<item ID="MOV">
+								<caption>Kolimised</caption>
+								<content>Plaanis kolida järgmine aasta</content>
+							</item>
+							<item ID="WRK">
+								<caption>Töölerakendumine</caption>
+								<content>Ei ole plaanis rakendada tööle</content>
+							</item>
+							<item ID="PERSREL">
+								<caption>Inimsuhted</caption>
+								<content>Suhted väga head</content>
+							</item>
+							<item ID="CHRDISEASE">
+								<caption>Kroonilised haigused perekonnas</caption>
+								<content>Emal ja isal allergia</content>
+							</item>
+							<item ID="DAYCARE">
+								<caption>Lapse päevahoid</caption>
+								<content>Hooldaja kl 9-12 iga päev</content>
+							</item>
+						</list>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.77.1" codeSystemName="Pere olukord" displayName="Pere koosseis">
+								<qualifier>
+									<value code="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Ema, isa, vend</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.77.1" codeSystemName="Pere olukord" displayName="Sotsiaalne taust">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Sotsiaalse tausta kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.77.1" codeSystemName="Pere olukord" displayName="Kolimised">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Plaanis kolida järgmine aasta</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.77.1" codeSystemName="Pere olukord" displayName="Töölerakendumine">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Ei ole plaanis rakendada tööle</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="5" codeSystem="1.3.6.1.4.1.28284.6.2.1.77.1" codeSystemName="Pere olukord" displayName="Inimsuhted">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Suhted väga head</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="6" codeSystem="1.3.6.1.4.1.28284.6.2.1.77.1" codeSystemName="Pere olukord" displayName="Kroonilised haigused perekonnas">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Emal ja isal allergia</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="7" codeSystem="1.3.6.1.4.1.28284.6.2.1.77.1" codeSystemName="Pere olukord" displayName="Lapse päevahoid">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Hooldaja kl 9-12 iga päev</value>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="CUSTOM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Terviseharjumused"/>
+					<title>	Terviseharjumused</title>
+					<text>
+						<list ID="CUSTOM">
+							<item ID="NUTR">
+								<caption>Tervislik toitumine</caption>
+								<content>Toitutakse tervislikult</content>
+							</item>
+							<item ID="ALC">
+								<caption>Alkoholi tarvitamine</caption>
+								<content>mõõdukalt 1-2 x kuus</content>
+							</item>
+						</list>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.69.1" codeSystemName="Terviseharjumused" displayName="Tervislik toitumine">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Toitutakse tervislikult</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.69.1" codeSystemName="Terviseharjumused" displayName="Alkoholi tarvitamine">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">mõõdukalt 1-2 x kuus</value>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="PSYHSOC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Psühhosotsiaalne taust ja areng"/>
+					<title>Psühhosotsiaalne taust ja areng</title>
+					<text>
+						<list ID="PSYHSOC">
+							<item ID="PARTNER">
+								<caption>Kaaslased</caption>
+								<content>Kaaslaste kirjeldus</content>
+							</item>
+							<item ID="HOBBY">
+								<caption>Harrastused</caption>
+								<content>Harrastuste kirjeldus</content>
+							</item>
+							<item ID="SLEEP">
+								<caption>Uni</caption>
+								<content>Une kirjeldus</content>
+							</item>
+							<item ID="TV">
+								<caption>TV-vaatamine</caption>
+								<content>TV-vaatamine kirjeldus</content>
+							</item>
+							<item ID="COMP">
+								<caption>arvutiga tegevus</caption>
+								<content>arvutiga tegevus kirjeldus</content>
+							</item>
+							<item ID="EAT">
+								<caption>söömine</caption>
+								<content>söömise kirjeldus</content>
+							</item>
+							<item ID="DRESS">
+								<caption>Riietumine</caption>
+								<content>Riietumise kirjeldus</content>
+							</item>
+							<item ID="PRESCH">
+								<caption>Kohanemine eelkoolis (lasteaias esiõpetuse andmine 6-aastastele</caption>
+								<content>kohanemise kirjeldus</content>
+							</item>
+							<item ID="BEHAV">
+								<caption>Käitumine</caption>
+								<content>Käitumise kirjeldus</content>
+							</item>
+							<item ID="CONTACT">
+								<caption>Kontakteerumisvõime</caption>
+								<content>Kontakteerumisvõime kirjeldus</content>
+							</item>
+							<item ID="CONCENTRATE">
+								<caption>Keskendumisvõime</caption>
+								<content>Keskendumisvõime kirjeldus</content>
+							</item>
+							<item ID="SADNESS">
+								<caption>Kurvameelsus</caption>
+								<content>Kurvameelsus kirjeldus</content>
+							</item>
+							<item ID="UNEASE">
+								<caption>Rahutus</caption>
+								<content>Rahutus kirjeldus</content>
+							</item>
+							<item ID="BEHAVDISORD">
+								<caption>Tikid</caption>
+								<content>käitumis- ja tundeeluhäirete kirjeldus</content>
+							</item>
+							<item ID="COWARD">
+								<caption>Argus</caption>
+								<content>Arguse kirjeldus</content>
+							</item>
+						</list>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Kaaslased">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">kaaslaste kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Harrastused">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Harrastuste kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Uni">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Une kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="TV-vaatamine">
+								<qualifier>
+									<value code="1K" codeSystem="OIDnr" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">TV-vaatamise kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="5" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="arvutiga tegevus">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">arvutiga tegevuse kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="6" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="söömine">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">söömise kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="7" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Riietumine">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Riietumise kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="8" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Kohanemine eelkoolis (lasteaias esiõpetuse andmine 6-aastastele">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Kohanemine eelkoolis kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="9" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Käitumine">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Käitumise kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="10" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Kontakteerumisvõime">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Kontakteerumisvõime kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="11" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Keskendumisvõime">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Keskendumisvõime kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="12" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Kurvameelsus">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Kurvameelsuse kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="13" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Rahutus">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Rahutuse kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Tikid">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">käitumis- ja tundeeluhäirete kirjeldus</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="15" codeSystem="1.3.6.1.4.1.28284.6.2.1.63.1" codeSystemName="Psühhosotsiaalne taust ja areng" displayName="Argus">
+								<qualifier>
+									<value code="1K" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="1 kuu"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Arguse kirjeldus</value>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="MENTAL" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Vaimne taust ja areng"/>
+					<title>Vaimne taust ja areng</title>
+					<text>
+						<list ID="MENTAL">
+							<item ID="SUCCESS">
+								<caption>Edukus eelkoolis</caption>
+								<content>edukas</content>
+							</item>
+							<item ID="SCHMAT">
+								<caption>Kooliküpsus</caption>
+								<content>Küps</content>
+							</item>
+							<item ID="TESTRES">
+								<caption>Testide tulemused</caption>
+								<content>(värvuste tundmine, arvude mõistmine, juhiste järgi tegutsemine, tähtede tundmine, ülesandele keskendumine jne)	vabatekst</content>
+							</item>
+						</list>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.73.1" codeSystemName="Vaimne taust ja areng" displayName="Edukus eelkoolis">
+								<qualifier>
+									<value code="7A" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="7 aastane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">edukas</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.73.1" codeSystemName="Vaimne taust ja areng" displayName="Kooliküpsus">
+								<qualifier>
+									<value code="7A" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="7 aastane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">Küps</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.73.1" codeSystemName="Vaimne taust ja areng" displayName="Testide tulemused">
+								<qualifier>
+									<value code="7A" codeSystem="1.3.6.1.4.1.28284.6.2.1.61.1" codeSystemName="Nõustamise vanusegrupp" displayName="7 aastane"/>
+								</qualifier>
+							</code>
+							<effectiveTime value="19890705"/>
+							<value xsi:type="ED">(värvuste tundmine, arvude mõistmine, juhiste järgi tegutsemine, tähtede tundmine, ülesandele keskendumine jne)	vabatekst</value>
+						</observation>
+					</entry>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>

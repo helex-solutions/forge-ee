@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/2.0/XSL/main.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+        <typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/> 
+		<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.123.1"/>
+        <id root="1.3.6.1.4.1.3516.13.3.1.1.2.5.1" extension="AC-114-50" />
+        <code	code="IMG"	displayName="IMAGE REFERENCE (Seni puuduv LOINC kood!)"
+                codeSystem="2.16.840.1.113883.6.1" codeSystemName="Dokumenditüüp LOINC koodistikus" >
+        </code>
+        <title>Röntgenuuring</title>
+        <effectiveTime value="20070531101744"/>
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="normaalne">
+		<translation code="R" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="piiratud" />
+		</confidentialityCode>
+        <languageCode code="EST"/>
+        <versionNumber value="1"/>
+        <recordTarget typeCode="RCT">
+                <realmCode code="PAT"/>
+                <patientRole classCode="PAT">
+                        <id root="1.3.6.1.4.1.28284.6.2.2.1" extension="06105129992" />
+                        <addr use="PHYS"> 
+                                <country>EST</country>
+                                <county>Tartumaa</county>
+                                <city>Tartu</city>
+                                <streetName>Hobukaku tn</streetName>
+                                <houseNumber>17</houseNumber>
+                                <additionalLocator>2</additionalLocator>
+                                <unitID>x931</unitID>
+                                <postalCode>-postiindeks-</postalCode>
+                        </addr>
+                        <telecom use="H" value="tel:+372 5 000 031"/> 
+                        <telecom use="EC" value="tel:+372 5 000 032"/> 
+                        <patient classCode="PSN" determinerCode="INSTANCE">
+                                <name>
+                                        <given>Einar</given> 
+                                        <family>Näidis</family> 
+                                </name>
+                            <administrativeGenderCode code="M" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="mees"/>
+                                <birthTime value="19610512"/>
+                        </patient>
+                </patientRole>
+        </recordTarget>
+        <author typeCode="AUT"> 
+                <time value="20070531101744"/>
+                <assignedAuthor> 
+                        <id root="1.3.6.1.4.1.3516.13.3.2.3" extension="Demo-5" assigningAuthorityName="Tartu Diagnostikumi IS"/>
+                        <telecom use="WP" value="tel:+372 5 000 033"/>
+                        <assignedAuthoringDevice classCode="DEV" determinerCode="INSTANCE">
+                                <manufacturerModelName mediaType="text/plain"> 
+                                        Radioloogiasüsteem RP 2.0
+                                </manufacturerModelName>
+                        </assignedAuthoringDevice>
+                        <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                                <id root="1.3.6.1.4.1.28284.1" extension="TTO-Dia-1" />
+                                <id root="1.3.6.1.4.1.28284.4" extension="000130" />
+                                <name>Diagnostikakeskus Diagnostikum</name>
+                                <telecom use="WP" value="tel:+372 5 000 034"/> 
+                                <addr use="PHYS"> 
+                                        <country>EST</country>
+                                        <county>Tartumaa</county>
+                                        <city>Tartu</city>
+                                        <streetName>Teravsilma põik</streetName>
+                                        <houseNumber>1a</houseNumber>
+                                        <unitID>795</unitID>
+                                        <postalCode>-postiindeks-</postalCode>
+                                </addr>      
+                        </representedOrganization>
+                </assignedAuthor>
+        </author>
+        <custodian typeCode="CST">
+                <assignedCustodian>
+                        <representedCustodianOrganization>
+                                <id root="1.3.6.1.4.1.28284.1" extension="TTO-Dia-1" />
+                                <id root="1.3.6.1.4.1.28284.4" extension="000130" />
+                                <name>Diagnostikakeskus Diagnostikum</name>
+                                <telecom value="tel:+372 5 000 035"/>
+                                <addr use="PHYS"> 
+                                        <country>EST</country>
+                                        <county>Tartumaa</county>
+                                        <city>Tartu</city>
+                                        <streetName>Teravsilma põik</streetName>
+                                        <houseNumber>1a</houseNumber>
+                                        <unitID>795</unitID>
+                                        <postalCode>-postiindeks-</postalCode>
+                                </addr>
+                        </representedCustodianOrganization>
+                </assignedCustodian>
+        </custodian>
+        <participant typeCode="DEV">
+                <associatedEntity classCode="MNT">
+                        <telecom use="DIR" value="https://pilt-12.med.ee"/>
+                        <scopingOrganization classCode="ORG">
+                                <id root="1.3.6.1.4.1.28284.6.2.4.1" extension="301032" />
+                                <name>Delikaatsed Pildid</name>
+                                <telecom use="WP" value="http://www.pilt-12.med.ee"/>                            
+                        </scopingOrganization>
+                </associatedEntity>
+        </participant>
+        <inFulfillmentOf typeCode="FLFS">
+                <order classCode="DOCCLIN" moodCode="RQO">
+                        <id root="1.3.6.1.4.1.3516.13.3.1.2.0.7.1" extension="SK-14513" />
+                </order>
+        </inFulfillmentOf>
+        <component typeCode="COMP">
+                <structuredBody classCode="DOCBODY" moodCode="EVN">
+                        <component typeCode="COMP">
+                                <section classCode="DOCSECT" moodCode="EVN">
+                                        <code	code="RX"	displayName="Röntgenpilt"
+                                                codeSystem="1.3.6.1.4.1.28284.6.2.1.79.1" codeSystemName="Pildiviida alamtüüp" >
+                                                <translation code="PVIIT" displayName="Pildiviit"
+                                                             codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" >
+                                                </translation>
+                                        </code>
+                                        <title>Röntgenuuring nr AC-114-50</title>
+                                        <text>
+                                        <paragraph>
+                                        <content>
+                                          31.05.2007 on II Röntgeniosakond-s tehtud röntgen uuring
+                                        "Kopsupilt vasakult".
+                                        Uuringu käigus tehtud pilt on pildihoidlas 'Delikaatsed Pildid'
+                                        Pildile juurdepääsu elektrooniline kood on SUID-RX-15
+                                        ja pöördusurl on https://pilt-12.med.ee
+                                        ning dicom://dc.pilt-12.med.ee
+                                        </content>
+                                        </paragraph>
+                                         <paragraph>
+                                        <content>
+                                       31.05.2007 on II Röntgeniosakond-s tehtud röntgen uuring
+                                        "Kopsupilt otse".
+                                        Uuringu käigus tehtud pilt on pildihoidlas 'Delikaatsed Pildid'
+                                        Pildile juurdepääsu elektrooniline kood on SUID-RX-16
+                                        ja pöördusurl on https://pilt-12.med.ee
+                                        ning dicom://dc.pilt-12.med.ee
+                                        </content>
+                                        </paragraph>
+                                        <paragraph>
+                                        <content>
+										31.05.2007 on II Röntgeniosakond-s tehtud röntgen uuring
+                                        "Kopsupilt vasakult".
+                                        Uuringu käigus tehtud pilt on pildihoidlas 'Delikaatsed Pildid'
+                                        Pildile juurdepääsu elektrooniline kood on SUID-RX-17
+                                        ja pöördusurl on https://pilt-12.med.ee
+                                        ning dicom://dc.pilt-12.med.ee
+                                        </content>
+                                        </paragraph>
+                                        </text>
+                                        <entry typeCode="COMP">
+                                                <observation classCode="OBS" moodCode="EVN">
+                                                        <code	code="XKOPS-V"	displayName="Kopsupilt vasakult"
+                                                                codeSystem="1.3.6.1.4.1.3516.13.3.2.5" codeSystemName="Uuringukoodid" >
+                                                                <translation code="KOPS-RX" displayName="Kopsuröntgen"
+                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.82.1" codeSystemName="Uuringukoodid (tellimiseks)" >
+                                                                </translation>
+                                                                <translation code="6070" displayName="Kopsude röntgenoskoopia"
+                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakiri" codeSystemVersion="2005 detsember">
+                                                                </translation>
+                                                        </code>
+                                                        <text>
+                                        31.05.2007 on II Röntgeniosakond-s tehtud röntgen uuring
+                                        "Kopsupilt vasakult".
+                                        Uuringu käigus tehtud pilt on pildihoidlas 'Delikaatsed Pildid'
+                                        Pildile juurdepääsu elektrooniline kood on SUID-RX-15
+                                        ja pöördusurl on https://pilt-12.med.ee
+                                        ning dicom://dc.pilt-12.med.ee
+                                                        </text>
+                                                        <targetSiteCode	code="723/15"	displayName="Kopsud"
+                                                                codeSystem="1.3.6.1.4.1.28284.6.2.1.80.1" codeSystemName="Kehapaikme koodistik" >
+                                                                <qualifier>
+                                                                        <value code="VV" displayName="Vaade vasakult"
+                                                                            codeSystem="1.3.6.1.4.1.28284.6.2.1.81.1" codeSystemName="Kehapaikme suunatäpsustus"/>
+                                                                </qualifier>
+                                                        </targetSiteCode>
+                                                        <author> 
+                                                                <time value="20070531100811"/>
+                                                                <assignedAuthor> 
+                                                                        <id root="1.2.276.0.76.3.1.8" extension="10009316" />
+                                                                        <id root="1.3.6.1.4.1.3516.13.3.1.1.2.7.17" extension="98-10237" />
+                                                                        <telecom use="EC" value="tel:+372...33"/>
+                                                                        <assignedAuthoringDevice classCode="DEV" determinerCode="INSTANCE">
+                                                                                <manufacturerModelName mediaType="text/plain"> 
+                                                                                        Siemens RXD 17
+                                                                                </manufacturerModelName>
+                                                                        </assignedAuthoringDevice>
+                                                                        <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                                                                                <id root="1.3.6.1.4.1.28284.1" extension="TTO-Kops3" />
+                                                                                <id root="1.3.6.1.4.1.28284.4" extension="000149" />
+                                                                                <name>Kopsukliinik</name>
+                                                                                <telecom use="WP" value="tel:+372 5 000 036"/> 
+                                                                        </representedOrganization>
+                                                                </assignedAuthor>
+                                                        </author>
+                                                        <participant typeCode="PRF">  
+                                                                <participantRole classCode="ASSIGNED">
+                                                                        <id root="1.3.6.1.4.1.28284.6.2.4.9" extension="X09999" />
+                                                                        <code	code="NURSE"	displayName="Meditsiiniõde"
+                                                                                codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Meditsiinitöötaja tüübikood" >
+                                                                        </code>
+                                                                         <playingEntity classCode="PSN"><name >
+                                                                                <given>Aino</given>
+                                                                                <family>Proov</family>
+                                                                        </name></playingEntity>
+                                                                </participantRole>
+                                                        </participant>
+                                                        <entryRelationship typeCode="REFR">
+                                                                <act classCode="ACT" moodCode="EVN">
+                                                                        <code	code="SAVED"	displayName="Salvestasin"
+                                                                                codeSystem="1.3.6.1.4.1.28284.6.2.2.40.1" codeSystemName="PACS-i operatsioon" >
+                                                                        </code>
+                                                                        <effectiveTime value="20070531100811"/>
+                                                                        <performer>
+                                                                                <assignedEntity classCode="ASSIGNED">
+                                                                                        <id root="1.3.6.1.4.1.3516.13.3.3.1" extension="PACS-12/00342-XC-7" />
+                                                                                        <telecom use="EC" value="tel:+372 5 000 037"/> 
+                                                                                        <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                                                                                                <id root="1.3.6.1.4.1.28284.6.2.4.1" extension="301032" />
+                                                                                                <name>Delikaatsed Pildid</name>
+                                                                                                <telecom use="WP" value="http://www.pilt-12.med.ee"/>
+                                                                                        </representedOrganization>
+                                                                                </assignedEntity>
+                                                                        </performer>
+                                                                        <reference typeCode="SUBJ">
+                                                                                <externalObservation classCode="OBS" moodCode="EVN">
+                                                                                        <id root="1.3.6.1.4.1.3516.13.3.2.2" extension="SUID-RX-15" />
+                                                                                </externalObservation>
+                                                                        </reference>
+                                                                </act>
+                                                        </entryRelationship>
+                                                        <reference typeCode="SUBJ">
+                                                                <externalObservation classCode="OBS" moodCode="EVN">
+                                                                        <id root="1.3.6.1.4.1.3516.13.3.2.2" extension="SUID-RX-15" />
+                                                                        <code	code="XKOPS-V"	displayName="Kopsupilt vasakult"
+                                                                                codeSystem="1.3.6.1.4.1.3516.13.3.2.5" codeSystemName="Uuringukoodid" >
+                                                                                <translation code="KOPS-RX" displayName="Kopsuröntgen"
+                                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.82.1" codeSystemName="uringukoodid (tellimiseks)" >
+                                                                                </translation>
+                                                                                <translation code="6070" displayName="Kopsude röntgenoskoopia"
+                                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakiri" codeSystemVersion="2005 detsember">
+                                                                                </translation>
+                                                                        </code>
+                                                                        <text mediaType="text/plain">
+                                                                                URL=https://pilt-12.med.ee
+                                                                                SUID=SUID-RX-15
+                                                                        </text>
+                                                                </externalObservation>
+                                                        </reference>
+                                                </observation>
+                                        </entry>
+                                        <entry typeCode="COMP">
+                                                <observation classCode="OBS" moodCode="EVN">
+                                                        <code	code="XKOPS-O"	displayName="Kopsupilt otse"
+                                                                codeSystem="1.3.6.1.4.1.3516.13.3.2.5" codeSystemName="Uuringukoodid" >
+                                                                <translation code="KOPS-RX" displayName="Kopsuröntgen"
+                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.82.1" codeSystemName="uringukoodid (tellimiseks)" >
+                                                                </translation>
+                                                                <translation code="6070" displayName="Kopsude röntgenoskoopia"
+                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakiri" codeSystemVersion="2005 detsember">
+                                                                </translation>
+                                                        </code>
+                                                        <text>
+                                        31.05.2007 on II Röntgeniosakond-s tehtud röntgen uuring
+                                        "Kopsupilt otse".
+                                        Uuringu käigus tehtud pilt on pildihoidlas 'Delikaatsed Pildid'
+                                        Pildile juurdepääsu elektrooniline kood on SUID-RX-16
+                                        ja pöördusurl on https://pilt-12.med.ee
+                                        ning dicom://dc.pilt-12.med.ee
+                                                        </text>
+                                                        <targetSiteCode	code="723/15"	displayName="Kopsud"
+                                                                codeSystem="1.3.6.1.4.1.28284.6.2.1.80.1" codeSystemName="Kehapaikme koodistik" >
+                                                                <qualifier>
+                                                                        <value code="VE" displayName="Vaade eest"
+                                                                            codeSystem="1.3.6.1.4.1.28284.6.2.1.81.1" codeSystemName="Kehapaikme suunatäpsustus"/>
+                                                                </qualifier>
+                                                        </targetSiteCode>
+                                                        <author> 
+                                                                <time value="20070531100923"/>
+                                                                <assignedAuthor> 
+                                                                        <id root="1.2.276.0.76.3.1.8" extension="10009316" />
+                                                                        <id root="1.3.6.1.4.1.3516.13.3.1.1.2.7.17" extension="98-10237" />
+                                                                        <telecom use="EC" value="tel:+372...33"/>
+                                                                        <assignedAuthoringDevice classCode="DEV" determinerCode="INSTANCE">
+                                                                                <manufacturerModelName mediaType="text/plain"> 
+                                                                                        Siemens RXD 17
+                                                                                </manufacturerModelName>
+                                                                        </assignedAuthoringDevice>
+                                                                        <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                                                                                <id root="1.3.6.1.4.1.28284.1" extension="TTO-Kops3" />
+                                                                                <id root="1.3.6.1.4.1.28284.4" extension="000149" />
+                                                                                <name>Kopsukliinik</name>
+                                                                                <telecom use="WP" value="tel:+372 5 000 036"/> 
+                                                                        </representedOrganization>
+                                                                </assignedAuthor>
+                                                        </author>
+                                                        <participant typeCode="PRF">  
+                                                                <participantRole classCode="ASSIGNED">
+                                                                        <id root="1.3.6.1.4.1.28284.6.2.4.9" extension="X09999" />
+                                                                        <code	code="NURSE"	displayName="Meditsiiniõde"
+                                                                                codeSystem="1.3.6.1.4.1.28284.6.2.2.15" codeSystemName="Meditsiinitöötaja tüübikood" >
+                                                                        </code>
+                                                                         <playingEntity classCode="PSN"><name >
+                                                                                <given>Aino</given>
+                                                                                <family>Proov</family>
+                                                                        </name></playingEntity>
+                                                                </participantRole>
+                                                        </participant>
+                                                        <entryRelationship typeCode="REFR">
+                                                                <act classCode="ACT" moodCode="EVN">
+                                                                        <code	code="SAVED"	displayName="Salvestasin"
+                                                                                codeSystem="1.3.6.1.4.1.28284.6.2.2.40.1" codeSystemName="PACS-i operatsioon" >
+                                                                        </code>
+                                                                        <effectiveTime value="20070531100923"/>
+                                                                        <performer>
+                                                                                <assignedEntity classCode="ASSIGNED">
+                                                                                        <id root="1.3.6.1.4.1.3516.13.3.3.1" extension="PACS-12/00342-XC-7" />
+                                                                                        <telecom use="EC" value="tel:+372 5 000 037"/> 
+                                                                                        <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                                                                                                <id root="1.3.6.1.4.1.28284.6.2.4.1" extension="301032" />
+                                                                                                <name>Delikaatsed Pildid</name>
+                                                                                                <telecom use="WP" value="http://www.pilt-12.med.ee"/>
+                                                                                        </representedOrganization>
+                                                                                </assignedEntity>
+                                                                        </performer>
+                                                                        <reference typeCode="SUBJ">
+                                                                                <externalObservation classCode="OBS" moodCode="EVN">
+                                                                                        <id root="1.3.6.1.4.1.3516.13.3.2.2" extension="SUID-RX-16" />
+                                                                                </externalObservation>
+                                                                        </reference>
+                                                                </act>
+                                                        </entryRelationship>
+                                                        <reference typeCode="SUBJ">
+                                                                <externalObservation classCode="OBS" moodCode="EVN">
+                                                                        <id root="1.3.6.1.4.1.3516.13.3.2.2" extension="SUID-RX-16" />
+                                                                        <code	code="XKOPS-O"	displayName="Kopsupilt otse"
+                                                                                codeSystem="1.3.6.1.4.1.3516.13.3.2.5" codeSystemName="Uuringukoodid" >
+                                                                                <translation code="KOPS-RX" displayName="Kopsuröntgen"
+                                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.82.1" codeSystemName="uringukoodid (tellimiseks)" >
+                                                                                </translation>
+                                                                                <translation code="6070" displayName="Kopsude röntgenoskoopia"
+                                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakiri" codeSystemVersion="2005 detsember">
+                                                                                </translation>
+                                                                        </code>
+                                                                        <text mediaType="text/plain">
+                                                                                URL=https://pilt-12.med.ee
+                                                                                SUID=SUID-RX-16
+                                                                        </text>
+                                                                </externalObservation>
+                                                        </reference>
+                                                </observation>
+                                        </entry>
+                                        <entry typeCode="COMP">
+                                                <observation classCode="OBS" moodCode="EVN">
+                                                        <code	code="XKOPS-V"	displayName="Kopsupilt vasakult"
+                                                                codeSystem="1.3.6.1.4.1.3516.13.3.2.5" codeSystemName="Uuringukoodid" >
+                                                                <translation code="KOPS-RX" displayName="Kopsuröntgen"
+                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.82.1" codeSystemName="uringukoodid (tellimiseks)" >
+                                                                </translation>
+                                                                <translation code="6070" displayName="Kopsude röntgenoskoopia"
+                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakiri" codeSystemVersion="2005 detsember">
+                                                                </translation>
+                                                        </code>
+                                                        <text>
+                                        31.05.2007 on II Röntgeniosakond-s tehtud röntgen uuring
+                                        "Kopsupilt vasakult".
+                                        Uuringu käigus tehtud pilt on pildihoidlas 'Delikaatsed Pildid'
+                                        Pildile juurdepääsu elektrooniline kood on SUID-RX-17
+                                        ja pöördusurl on https://pilt-12.med.ee
+                                        ning dicom://dc.pilt-12.med.ee
+                                                        </text>
+                                                        <targetSiteCode	code="723/15"	displayName="Kopsud"
+                                                                codeSystem="1.3.6.1.4.1.28284.6.2.1.80.1" codeSystemName="Kehapaikme (pseudo)koodistik" >
+                                                                <qualifier>
+                                                                        <value code="VV" displayName="Vaade vasakult"
+                                                                            codeSystem="1.3.6.1.4.1.28284.6.2.1.81.1" codeSystemName="Kehapaikme suunatäpsustus"/>
+                                                                </qualifier>
+                                                        </targetSiteCode>
+                                                        <author> 
+                                                                <time value="20070531101241"/>
+                                                                <assignedAuthor> 
+                                                                        <id root="1.2.276.0.76.3.1.8" extension="10009316" />
+                                                                        <id root="1.3.6.1.4.1.3516.13.3.1.1.2.7.17" extension="98-10237" />
+                                                                        <telecom use="EC" value="tel:+372...33"/>
+                                                                        <assignedAuthoringDevice classCode="DEV" determinerCode="INSTANCE">
+                                                                                <manufacturerModelName mediaType="text/plain"> 
+                                                                                        Siemens RXD 17
+                                                                                </manufacturerModelName>
+                                                                        </assignedAuthoringDevice>
+                                                                        <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                                                                                <id root="1.3.6.1.4.1.28284.1" extension="TTO-Kops3" />
+                                                                                <id root="1.3.6.1.4.1.28284.4" extension="000149" />
+                                                                                <name>Kopsukliinik</name>
+                                                                                <telecom use="WP" value="tel:+372 5 000 036"/> 
+                                                                        </representedOrganization>
+                                                                </assignedAuthor>
+                                                        </author>
+                                                        <participant typeCode="PRF">  
+                                                                <participantRole classCode="ASSIGNED">
+                                                                        <id root="1.3.6.1.4.1.28284.6.2.4.9" extension="X09999" />
+                                                                        <code	code="NURSE"	displayName="Meditsiiniõde"
+                                                                                codeSystem="1.3.6.1.4.1.28284.6.2.2.15" codeSystemName="Meditsiinitöötaja tüübikood" >
+                                                                        </code>
+                                                                         <playingEntity classCode="PSN"><name >
+                                                                                <given>Aino</given>
+                                                                                <family>Proov</family>
+                                                                        </name></playingEntity>
+                                                                </participantRole>
+                                                        </participant>
+                                                        <entryRelationship typeCode="REFR">
+                                                                <act classCode="ACT" moodCode="EVN">
+                                                                        <code	code="SAVED"	displayName="Salvestasin"
+                                                                                codeSystem="1.3.6.1.4.1.28284.6.2.2.40.1" codeSystemName="PACS-i operatsioon" >
+                                                                        </code>
+                                                                        <effectiveTime value="20070531101241"/>
+                                                                        <performer>
+                                                                                <assignedEntity classCode="ASSIGNED">
+                                                                                        <id root="1.3.6.1.4.1.3516.13.3.3.1" extension="PACS-12/00342-XC-7" />
+                                                                                        <telecom use="EC" value="tel:+372 5 000 037"/> 
+                                                                                        <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                                                                                                <id root="1.3.6.1.4.1.28284.6.2.4.1" extension="301032" />
+                                                                                                <name>Delikaatsed Pildid</name>
+                                                                                                <telecom use="WP" value="http://www.pilt-12.med.ee"/>
+                                                                                        </representedOrganization>
+                                                                                </assignedEntity>
+                                                                        </performer>
+                                                                        <reference typeCode="SUBJ">
+                                                                                <externalObservation classCode="OBS" moodCode="EVN">
+                                                                                        <id root="1.3.6.1.4.1.3516.13.3.2.2" extension="SUID-RX-17" />
+                                                                                </externalObservation>
+                                                                        </reference>
+                                                                </act>
+                                                        </entryRelationship>
+                                                        <reference typeCode="SUBJ">
+                                                                <externalObservation classCode="OBS" moodCode="EVN">
+                                                                        <id root="1.3.6.1.4.1.3516.13.3.2.2" extension="SUID-RX-17" />
+                                                                        <code	code="XKOPS-V"	displayName="Kopsupilt vasakult"
+                                                                                codeSystem="1.3.6.1.4.1.3516.13.3.2.5" codeSystemName="Uuringukoodid" >
+                                                                                <translation code="KOPS-RX" displayName="Kopsuröntgen"
+                                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.82.1" codeSystemName="uringukoodid (tellimiseks)" >
+                                                                                </translation>
+                                                                                <translation code="6070" displayName="Kopsude röntgenoskoopia"
+                                                                                             codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakiri" codeSystemVersion="2005 detsember">
+                                                                                </translation>
+                                                                        </code>
+                                                                        <text mediaType="text/plain">
+                                                                                URL=https://pilt-12.med.ee
+                                                                                SUID=SUID-RX-17
+                                                                        </text>
+                                                                </externalObservation>
+                                                        </reference>
+                                                </observation>
+                                        </entry>
+                                </section>
+                        </component>
+                </structuredBody>
+        </component>
+</ClinicalDocument>

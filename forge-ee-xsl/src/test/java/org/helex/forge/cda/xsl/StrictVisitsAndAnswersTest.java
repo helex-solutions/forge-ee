@@ -247,9 +247,10 @@ class StrictVisitsAndAnswersTest {
                 for (int version = 1; version <= 10; version++) {
                     String where = page.name() + " " + type + ", version " + version;
                     var html = strict(versioned(document, page.entry(), version));
-                    for (var table : new java.util.LinkedHashSet<>(html.select("td:contains(99999)").stream()
-                            .map(cell -> cell.closest("table"))
-                            .toList())) {
+                    for (var table :
+                            new java.util.LinkedHashSet<>(html.select("td:contains(99999):not(:has(table))").stream()
+                                    .map(cell -> cell.closest("table"))
+                                    .toList())) {
                         var before = table.previousElementSibling();
                         boolean note = before != null
                                 && before.normalName().equals("p")
@@ -271,30 +272,40 @@ class StrictVisitsAndAnswersTest {
         }
         assertEquals(
                 """
+                2.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                3.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 4.0/epikriis [1, 2, 3]
+                4.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 5.0/epikriis [1, 2, 3]
+                5.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 5.0/vastusSaatekirjale [1, 2]
                 5.1/ambulatoorne [1, 2, 3, 4]
                 5.1/epikriis [1, 2, 3]
+                5.1/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 5.1/vastusSaatekirjale [1, 2]
                 5.2/ambulatoorne [1, 2, 3, 4]
                 5.2/epikriis [1, 2, 3]
+                5.2/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 5.2/vastusSaatekirjale [1, 2]
                 6.0/ambulatoorne [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 6.0/epikriis [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                6.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 6.0/saatekiri [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 6.0/vastusSaatekirjale [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 6.1/saatekiri [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 6.1/tsk [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 7.0/ambulatoorne [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 7.0/epikriis [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                7.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 7.0/saatekiri [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 7.0/tsk [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 7.0/vastusSaatekirjale [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                8.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 8.0/saatekiri [1, 2, 10]
                 8.1/paevaravi [1, 2, 3, 10]
                 8.1/saatekiri [1, 2, 10]
                 8.2/saatekiri [1, 2, 10]
+                9.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 9.0/paevaravi [1, 2, 3, 10]
                 9.0/saatekiri 63.5 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 9.0/saatekiri 63.6 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
@@ -316,7 +327,9 @@ class StrictVisitsAndAnswersTest {
             if (!hasLabResults(page, document, false)) continue;
             for (int version : List.of(1, 2, 9)) {
                 var html = strict(versioned(document, page.entry(), version));
-                assertEquals(1, html.select(LAB_HEADING).size(), page.name());
+                // The dispatchers write their headings in cells.
+                String heading = page.entry().endsWith("/main.xsl") ? LAB_HEADING.replace("h2:", "td:") : LAB_HEADING;
+                assertEquals(1, html.select(heading).size(), page.name());
                 if (html.select(LAB_HEADING + " ~ * td").stream()
                         .anyMatch(cell -> !cell.text().isBlank())) listed++;
                 assertFalse(html.text().contains(labNote(page.entry())), page.name() + ", version " + version);

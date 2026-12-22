@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/main.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.9.3"/>
+	<id root="DokumendiNumberOID" extension="113"/>
+	<code code="6" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Tervishoiustatistika koondandmed"/>
+	<title>Tervishoiustatistika koondandmed</title>
+	<effectiveTime value="20070326114723"/>
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<languageCode code="EST"/>
+	<setId root="HaigusjuhtumOID" extension="31 100"/>
+	<versionNumber value="1"/>
+	<recordTarget typeCode="RCT">
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="44610090100"/>
+			<addr use="PHYS">
+				<country>EST</country>
+				<county>Kernu vald</county>
+				<city>Haiba küla</city>
+				<additionalLocator>25</additionalLocator>
+				<unitID>1720</unitID>
+			</addr>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<birthTime value="19730220"/>
+				<ext:asPatientOfOtherProvider ext:HL7-ClassName="PAT" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:providerOrganization>
+						<ext:id/>
+						<ext:contactParty classCode="CON">
+							<ext:id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90101"/>
+						</ext:contactParty>
+					</ext:providerOrganization>
+				</ext:asPatientOfOtherProvider>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<author typeCode="AUT">
+		<time value="200705051755"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90102"/>
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E03" assigningAuthorityName="ortopeedia"/>
+			</ext:asLicencedEntity>
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Aino</given>
+					<family>Proov</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<telecom value="tel:+372 5 000 033"/>
+				<telecom value="mailto:kontakt2@example.org"/>
+				<telecom value="fax:+372 5 000 033"/>
+				<addr use="PHYS">
+					<county>Harju</county>
+					<city>Tallinn</city>
+					<streetAddressLine>J.Sütiste 19</streetAddressLine>
+					<streetName>J.Sütiste</streetName>
+					<houseNumber>19</houseNumber>
+					<unitID>0784</unitID>
+					<postalCode>50700</postalCode>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<inFulfillmentOf typeCode="FLFS">
+		<order classCode="ACT" moodCode="RQO">
+			<id root="SaatekirjaOID" extension="101"/>
+			<code code="63" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendindi tüüp" displayName="Saatekirja tüübi nimi"/>
+		</order>
+	</inFulfillmentOf>
+	<componentOf>
+		<encompassingEncounter>
+			<id root="HaigusjuhtumOID" extension="31 100"/>
+			<code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Ambulatoorne haigusjuht"/>
+			<effectiveTime>
+				<low value="20070131"/>
+				<high value="20070215"/>
+			</effectiveTime>
+			<ext:encounter ext:HL7-ClassName="ENC" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+				<ext:id root="1.3.6.1.4.1.28284.6.2.4.3" extension="31 300"/>
+				<ext:code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Ambulatoorne haigusjuht"/>
+				<ext:statusCode code="active"/>
+				<ext:admissionReferralSourceCode code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.10.2" codeSystemName="Patsiendi pöördumise viis" displayName="tuli ise"/>
+				<ext:subject>
+					<ext:patient>
+						<ext:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+						<ext:statusCode code="active"/>
+						<ext:patientPerson/>
+					</ext:patient>
+				</ext:subject>
+			</ext:encounter>
+			<encounterParticipant typeCode="REF">
+				<assignedEntity>
+					<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90103"/>
+					<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+					<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+						<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E03" assigningAuthorityName="ortopeedia"/>
+					</ext:asLicencedEntity>
+					<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+						<name>
+							<given>Helmi</given>
+							<family>Näidis</family>
+						</name>
+					</assignedPerson>
+					<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+						<id root="1.3.6.1.4.1.28284.4" extension="1234567"/>
+						<name>AS Tamme Erakliinik</name>
+						<standardIndustryClassCode code="HEA" codeSystem="1.3.6.1.4.1.28284.6.2.2.6.1" codeSystemName="Organisatsiooni tüüp" displayName="Tervishoiuasutus"/>
+					</representedOrganization>
+				</assignedEntity>
+			</encounterParticipant>
+			<encounterParticipant typeCode="ATND">
+				<assignedEntity>
+					<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90102"/>
+					<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+						<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E03" assigningAuthorityName="ortopeedia"/>
+					</ext:asLicencedEntity>
+				</assignedEntity>
+			</encounterParticipant>
+		</encompassingEncounter>
+	</componentOf>
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="AMBS" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Ambulatoorne haigusjuht"/>
+					<title>Ambulatoorne haigusjuhtum</title>
+					<text>
+						<paragraph>
+							<content>
+Külastused 
+Pöördumise erakorralisus Tüüp Liik Visiitide arv 
+1 - plaaniline 2 - koduvisiit 1 - esmane 1 
+1 - plaaniline 1 - visiit 2 - korduv 2 
+						</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<encounter classCode="ENC" moodCode="EVN">
+							<code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.1" codeSystemName="Haiglas viibimine" displayName="käesolev ambulatoorne haigusjuht">
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.30.2" codeSystemName="Visiidi liik" displayName="esmane" xsi:type="CD"/>
+								</qualifier>
+								<qualifier>
+									<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.32.1" codeSystemName="Visiidi tüüp" displayName="koduvisiit" xsi:type="CD"/>
+								</qualifier>
+							</code>
+							<ext:encounter ext:HL7-ClassName="ENC" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+								<ext:id root="HaigusjuhtumOID" extension="31 100"/>
+								<ext:code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Ambulatoorne haigusjuht"/>
+								<ext:statusCode code="active"/>
+								<ext:lengthOfStayQuantity value="1"/>
+								<ext:subject>
+									<ext:patient>
+										<ext:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+										<ext:statusCode code="active"/>
+										<ext:patientPerson/>
+									</ext:patient>
+								</ext:subject>
+							</ext:encounter>
+							<priorityCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.65.1" codeSystemName="Pöördumise erakorralsisus" displayName="plaaniline"/>
+						</encounter>
+					</entry>
+					<entry typeCode="COMP">
+						<encounter classCode="ENC" moodCode="EVN">
+							<code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.1" codeSystemName="Ravil viibimine" displayName="käesolev ambulatoorne haigusjuht">
+								<qualifier>
+									<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.30.2" codeSystemName="Visiidi liik" displayName="korduv" xsi:type="CD"/>
+								</qualifier>
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.32.1" codeSystemName="Visiidi tüüp" displayName="visiit" xsi:type="CD"/>
+								</qualifier>
+							</code>
+							<ext:encounter ext:HL7-ClassName="ENC" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+								<ext:id root="HaigusjuhtumOID" extension="31 100"/>
+								<ext:code code="AMB" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Ambulatoorne haigusjuht"/>
+								<ext:statusCode code="active"/>
+								<ext:lengthOfStayQuantity value="2"/>
+								<ext:subject>
+									<ext:patient>
+										<ext:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+										<ext:statusCode code="active"/>
+										<ext:patientPerson/>
+									</ext:patient>
+								</ext:subject>
+							</ext:encounter>
+							<priorityCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.65.1" codeSystemName="Pöördumise erakorralsisus" displayName="plaaniline"/>
+						</encounter>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Lõplik kliiniline diagnoos"/>
+					<title>Lõplik kliiniline diagnoos</title>
+					<text>
+						<paragraph>
+							<content>
+Põhihaigus  
+Diagnoos Arsti sõnaline diagnoos Statistiline liik
+M17.1 - Muud esmased gonartroosid Muud esmased gonartroosid esmajuht elus 
+Põhihaiguse tüsistused  
+Diagnoos Arsti sõnaline diagnoos 
+T81.5 - Kogemata operatsioonipiirkonda jäetud võõrkeha Käärid kõhukoopas 
+Kaasuvad haigused  
+Diagnoos Arsti sõnaline diagnoos Statistiline liik 
+M23.8 - Pōlveliigese muud sisemised kahjustused Põlveliigese kahjustused kordusjuht elus 
+Välispõhjused  
+Diagnoos 
+X79 - Tahtlik enesekahjustus tömbi esemega 
+						</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<statusCode code="completed"/>
+							<value code="M17.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Muud esmased gonartroosid" xsi:type="CD">
+								<originalText>Muud esmased gonartroosid</originalText>
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="esmashaigestumine"/>
+								</qualifier>
+							</value>
+							<interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Põhihaigus"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<statusCode code="completed"/>
+							<value code="T81.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Kogemata operatsioonipiirkonda jäetud võõrkeha" xsi:type="CD">
+								<originalText>Käärid kõhukoopas</originalText>
+							</value>
+							<interpretationCode code="MAIN_COMPL" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Põhihaiguse tüsistus"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<statusCode code="completed"/>
+							<value code="M23.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Pōlveliigese muud sisemised kahjustused" xsi:type="CD">
+								<originalText>Põlveliigese kahjustused</originalText>
+								<qualifier>
+									<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="korduvhaigestumine"/>
+								</qualifier>
+							</value>
+							<interpretationCode code="BY_ILLNESS" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Kaasuv haigus"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<statusCode code="completed"/>
+							<value code="X79" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Tahtlik enesekahjustus tömbi esemega" xsi:type="CD">
+						</value>
+							<interpretationCode code="OUTER" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Välispõhjus"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="STATPROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Teostatud toimingud"/>
+					<title>Teostatud toimingud</title>
+					<text>
+						<paragraph>
+							<content>
+Kuupäev Toimingu liik Toimingu kood ja nimetus Hulk Operatsiooni läbiviija 
+07.02.2007 Uuringud ja protseduurid 6065 - Röntgenuuring labakäest
+ 2 90006399SA Põhja-Eesti Regionaalhaigla 
+07.03.2007 Operatsioonid 2235 - Totaalne endoproteesimine põlveliigesel
+1129 - Põlveliigese esmane proteesimine totaalse proteesiga
+ 1 90006399SA Põhja-Eesti Regionaalhaigla 
+ Analüüsid L1065 - Hemostasiogramm
+ 1 90006399SA Põhja-Eesti Regionaalhaigla 
+						</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="6065" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" codeSystemVersion="2005 detsember" displayName="Röntgenuuring labakäest">
+								<qualifier>
+									<value code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.10.1" codeSystemName="Protseduuri tüüp" displayName="Protseduurid ja uuringud"/>
+								</qualifier>
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.2.34.1" codeSystemName="Multiplier"/>
+								</qualifier>
+							</code>
+							<statusCode code="active"/>
+							<effectiveTime value="20070207"/>
+							<performer typeCode="PRF">
+								<modeCode code="TRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="toimingu teostaja"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+									<representedOrganization>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="2235" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP 3" displayName="Totaalne endoproteesimine põlveliigesel">
+								<qualifier>
+									<value code="1129" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP 3" displayName="Põlveliigese esmane proteesimine totaalse proteesiga"/>
+								</qualifier>
+								<qualifier>
+									<value code="SUR" codeSystem="1.3.6.1.4.1.28284.6.2.2.10.1" codeSystemName="Protseduuri tüüp" displayName="Operatsioonid"/>
+								</qualifier>
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.2.34.1" codeSystemName="Multiplier"/>
+								</qualifier>
+							</code>
+							<statusCode code="active"/>
+							<effectiveTime value="20070307"/>
+							<performer typeCode="PRF">
+								<modeCode code="TRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="toimingu teostaja"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+									<representedOrganization>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+						</procedure>
+					</entry>
+					<entry typeCode="COMP">
+						<procedure classCode="PROC" moodCode="EVN">
+							<code code="L1065" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Hemostasiogramm">
+								<qualifier>
+									<value code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.10.1" codeSystemName="Protseduuri tüüp" displayName="Analüüsid"/>
+								</qualifier>
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.2.34.1" codeSystemName="Multiplier"/>
+								</qualifier>
+							</code>
+							<statusCode code="active"/>
+							<performer typeCode="PRF">
+								<modeCode code="TRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="toimingu teostaja"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+									<representedOrganization>
+										<name>SA Põhja-Eesti Regionaalhaigla</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+						</procedure>
+					</entry>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>
