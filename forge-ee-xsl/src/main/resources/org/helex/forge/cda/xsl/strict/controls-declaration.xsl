@@ -113,7 +113,8 @@
     A declaration of will with its decision. Each version of the published page leaves out other parts of the text: a
     paragraph, a footnote, whatever stands beside the list. The product owner decided on 2026-12-22 that the full text is
     shown then. The published page is drawn to see whether it is complete: it holds the heading and, once for each act or
-    once in all, the text. Both are measured without spaces. If nothing is missing, it stays as published.
+    once in all, the text. Both are measured without spaces. A caption may be drawn twice
+    and hide a loss within a superscript, so that is looked for by itself. If nothing is missing, the page stays.
   -->
   <xsl:template match="urn:structuredBody" mode="willhealthcare willhealthcare_record_sharing" priority="1">
     <xsl:variable name="published">
@@ -124,7 +125,8 @@
     <xsl:variable name="texts" select="for $section in urn:component/urn:section return
         (if ($sharing) then 1 else count($section/urn:entry/urn:act[@negationInd])) * string-length(replace(string-join($section/urn:text, ''), $forge-spaces, ''))"/>
     <xsl:choose>
-      <xsl:when test="string-length(replace(string($published), $forge-spaces, '')) lt string-length(replace($heading, $forge-spaces, '')) + sum($texts)">
+      <xsl:when test="urn:component/urn:section/urn:text//(urn:sub | urn:sup)/*[normalize-space()]
+          or string-length(replace(string($published), $forge-spaces, '')) lt string-length(replace($heading, $forge-spaces, '')) + sum($texts)">
         <xsl:call-template name="forge-will"/>
       </xsl:when>
       <xsl:otherwise>
@@ -135,16 +137,18 @@
 
   <!--
     The page of a cross-border declaration up to 6.1 shows the paragraphs of the text, and countries and dates from the
-    entries in place of its tables. So each piece of the text is looked for on the page; if one is not there, the full
-    text is shown, with what only the entries have.
+    entries in place of its tables. The full text is shown when it has anything else, or a table that is not on the page
+    as it stands; the page draws each country in a table with the same words. Words found elsewhere on the page do not count.
   -->
   <xsl:template match="urn:structuredBody" mode="willhealthcare_epSOS" priority="1">
     <xsl:variable name="published">
       <xsl:apply-imports/>
     </xsl:variable>
-    <xsl:variable name="page" select="replace(string($published), $forge-spaces, '')"/>
+    <xsl:variable name="tables" select="$published//table[not(.//table)]/replace(string(.), $forge-spaces, '')"/>
+    <xsl:variable name="text" select="urn:component/urn:section/urn:text"/>
     <xsl:choose>
-      <xsl:when test="some $piece in urn:component/urn:section/urn:text//text() satisfies not(contains($page, replace($piece, $forge-spaces, '')))">
+      <xsl:when test="$text//text()[normalize-space()] except $text/(urn:paragraph/urn:content/text() | urn:table//text() | urn:list/urn:item/urn:table//text())
+          or (some $table in $text//urn:table/replace(string(.), $forge-spaces, '') satisfies not($table = $tables))">
         <xsl:call-template name="forge-will">
           <xsl:with-param name="entries" select="true()"/>
         </xsl:call-template>
@@ -174,7 +178,8 @@
     <xsl:variable name="drawn">
       <xsl:apply-templates select="urn:component/urn:section/urn:text" mode="text"/>
     </xsl:variable>
-    <xsl:if test="string-length(replace(string($drawn), $forge-spaces, '')) lt string-length(replace(string-join(urn:component/urn:section/urn:text, ''), $forge-spaces, ''))">
+    <xsl:if test="urn:component/urn:section/urn:text//(urn:sub | urn:sup)/*[normalize-space()]
+        or string-length(replace(string($drawn), $forge-spaces, '')) lt string-length(replace(string-join(urn:component/urn:section/urn:text, ''), $forge-spaces, ''))">
       <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'will: a text that cannot be drawn')"/>
     </xsl:if>
     <tr>
@@ -202,39 +207,38 @@
                 <xsl:apply-templates select="urn:text" mode="text"/>
               </td>
             </tr>
-            <!-- A cross-border declaration has its countries and dates here as well. The published page takes them from
-              here; the text has them in a table each, so only a country that the text leaves out is added, and the dates of an entry without a country. -->
-            <xsl:for-each select="urn:entry/urn:act[$entries and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']
-                [not(urn:participant/urn:participantRole/urn:code/@displayName = current()/urn:text//urn:td)]">
-              <xsl:if test="urn:participant/urn:participantRole/urn:code/@displayName">
-                <tr>
-                  <td>
-                    <xsl:text>Riik: </xsl:text>
-                    <xsl:value-of select="urn:participant/urn:participantRole/urn:code/@displayName"/>
-                  </td>
-                </tr>
-              </xsl:if>
-              <xsl:if test="urn:effectiveTime/urn:low/@value">
-                <tr>
-                  <td>
-                    <xsl:text>Kehtivuse algus: </xsl:text>
-                    <xsl:call-template name="dateFormat">
-                      <xsl:with-param name="date" select="urn:effectiveTime/urn:low/@value"/>
-                      <xsl:with-param name="format" select="'time'"/>
-                    </xsl:call-template>
-                  </td>
-                </tr>
-              </xsl:if>
-              <xsl:if test="urn:effectiveTime/urn:high/@value">
-                <tr>
-                  <td>
-                    <xsl:text>Kehtiv kuni: </xsl:text>
-                    <xsl:call-template name="dateFormat">
-                      <xsl:with-param name="date" select="urn:effectiveTime/urn:high/@value"/>
-                      <xsl:with-param name="format" select="'time'"/>
-                    </xsl:call-template>
-                  </td>
-                </tr>
+            <!-- A cross-border declaration has its countries and dates in the entries as well. An entry is added unless
+              the text has a table that says the same, so a reader sees both where they differ. -->
+            <xsl:variable name="tables" select="urn:text//urn:table/replace(string(.), $forge-spaces, '')"/>
+            <xsl:for-each select="urn:entry/urn:act[$entries and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
+              <xsl:variable name="country" select="string-join(urn:participant/urn:participantRole/urn:code/@displayName, ' ')"/>
+              <xsl:variable name="from">
+                <xsl:if test="urn:effectiveTime/urn:low/@value">
+                  <xsl:call-template name="dateFormat">
+                    <xsl:with-param name="date" select="urn:effectiveTime/urn:low/@value"/>
+                    <xsl:with-param name="format" select="'time'"/>
+                  </xsl:call-template>
+                </xsl:if>
+              </xsl:variable>
+              <xsl:variable name="until">
+                <xsl:if test="urn:effectiveTime/urn:high/@value">
+                  <xsl:call-template name="dateFormat">
+                    <xsl:with-param name="date" select="urn:effectiveTime/urn:high/@value"/>
+                    <xsl:with-param name="format" select="'time'"/>
+                  </xsl:call-template>
+                </xsl:if>
+              </xsl:variable>
+              <xsl:variable name="same" select="replace(concat(if ($country) then concat('Riik:', $country) else '', if (string($from)) then concat('Kehtivuse algus:', $from) else '',
+                  'Kehtiv kuni:', $until), $forge-spaces, '')"/>
+              <xsl:if test="not(some $table in $tables satisfies (if (string($until)) then $table = $same else starts-with($table, $same)))">
+                <xsl:for-each select="('Riik: '[$country], 'Kehtivuse algus: '[string($from)], 'Kehtiv kuni: '[string($until)])">
+                  <tr>
+                    <td>
+                      <xsl:value-of select="."/>
+                      <xsl:value-of select="if (. = 'Riik: ') then $country else if (. = 'Kehtiv kuni: ') then $until else $from"/>
+                    </td>
+                  </tr>
+                </xsl:for-each>
               </xsl:if>
             </xsl:for-each>
           </table>

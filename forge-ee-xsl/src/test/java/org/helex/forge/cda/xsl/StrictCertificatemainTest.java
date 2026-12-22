@@ -328,6 +328,38 @@ class StrictCertificatemainTest {
             assertTrue(entry.contains(part), part + ": " + entry);
     }
 
+    /** A piece that the page leaves out counts as missing, also where the page has the same words elsewhere. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aPieceThatStandsElsewhereOnThePageIsStillMissed(String version) throws Exception {
+        byte[] consent = sample(version, SHARING + "valisriigis-4.0");
+        for (String lost : List.of("Austria", "Riik:", "22.03.2011", "Annan", "a")) {
+            String added = strict(replaced(consent, "</text>", "<paragraph>" + lost + "</paragraph></text>"))
+                    .body()
+                    .html();
+            assertTrue(added.contains("<p>" + lost + "</p>"), version + " " + lost + ": " + added);
+        }
+        // The dates of two countries change places in the text alone: the entries still have every one of them.
+        String swapped = strict(replaced(
+                        consent,
+                        "(?s)<td>23\\.03\\.2011</td>(.*)<td>23\\.03\\.2016</td>",
+                        "<td>23.03.2016</td>$1<td>23.03.2011</td>"))
+                .body()
+                .text();
+        assertTrue(swapped.contains("Riik: Austria Kehtivuse algus: 22.03.2011 Kehtiv kuni: 23.03.2016"), swapped);
+    }
+
+    /** The page draws the caption of a list twice, which must not make up for a piece it leaves out. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "8.0", "9.0"})
+    void aPieceIsMissedBesideACaptionDrawnTwice(String version) throws Exception {
+        byte[] will = replaced(
+                sample(version, ORGANS),
+                "(?s)<list>(.*?)<content>(.*?)</content>",
+                "<list><caption>Pikk pealkiri</caption>$1<paragraph><content>$2<sup><content>ei</content></sup></content></paragraph>");
+        assertRefused(will, version);
+    }
+
     private static void assertWholeText(byte[] cda, String what) {
         var text = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser())
                 .select("structuredBody section > text")
