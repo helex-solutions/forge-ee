@@ -1,0 +1,64 @@
+# 6.1/tsk.xsl strict classification: read site by site against the page CSS and script. Proposed 2026-12-22 for the owner's approval
+# with the pull request that adds it. The stylesheet writes its laboratory table row by row and its script finds no table to
+# work on, so it needs no lab module.
+# Line 3518 writes text into the cell of an abnormal psychiatric finding before the attribute that marks it, an XSLT error
+# that 7.0 repaired. A document with such a finding is refused (RENDER_FAILED), the published 6.1 samples 1 and 3 among
+# them. The comparison with the published page rests on sample 1 with the two abnormal marks of those findings removed.
+entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; compared on the published sample with two abnormal marks removed, a document with an abnormal psychiatric finding is refused; PROPOSED 2026-12-22 for the clinical owner's approval
+hide	id	print-select
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	id	print-version-part
+hide	class	openable
+hide	class	show-cell-only-in-print
+preline	class	text-content
+flag	class	red-left-border
+site	6.1/tsk.xsl	35	meta	DROP	page metadata
+site	6.1/tsk.xsl	36	meta	DROP	page metadata
+site	6.1/tsk.xsl	37	script	DROP	page script; strict output runs no script
+site	6.1/tsk.xsl	375	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	6.1/tsk.xsl	1113	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	6.1/tsk.xsl	1321	a	DROP	toggle link text for content that is kept
+site	6.1/tsk.xsl	1325	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+site	6.1/tsk.xsl	1363	a	DROP	toggle link text for content that is kept
+site	6.1/tsk.xsl	1367	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+site	6.1/tsk.xsl	2481	span	KEEP	laboratory analysis code, which the screen view shows only in print
+site	6.1/tsk.xsl	2490	span	KEEP	laboratory analysis code, which the screen view shows only in print
+site	6.1/tsk.xsl	2543	span	KEEP	laboratory analysis code, which the screen view shows only in print
+site	6.1/tsk.xsl	2663	a	DROP	toggle link text for content that is kept
+site	6.1/tsk.xsl	2696	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	2718	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	2740	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	2762	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	2784	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	2806	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	2872	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	2896	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	3218	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	3237	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3238	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3260	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	3289	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3290	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3313	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	3347	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3348	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3384	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	3413	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3414	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3436	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	3454	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3455	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3477	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	3495	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3496	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3518	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	6.1/tsk.xsl	3535	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3536	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	6.1/tsk.xsl	3812	div	DROP	side bar: section navigation menu, print menu, print choices and the logo
+site	6.1/tsk.xsl	3901	div	DROP	print options panel: print checkboxes and print button
+site	6.1/tsk.xsl	4021	div	DROP	header of a partial print; repeats the identifiers of the full header
+site	6.1/tsk.xsl	4030	div	KEEP	print header with the document number, which the screen view shows only in print
+site	6.1/tsk.xsl	4069	a	DROP	toggle link text for content that is kept

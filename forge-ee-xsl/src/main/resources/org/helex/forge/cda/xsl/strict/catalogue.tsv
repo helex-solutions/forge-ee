@@ -610,6 +610,88 @@ select	6.1/saatekiri.xsl	id-prefix	div-ravim2-
 select	6.1/saatekiri.xsl	id-prefix	div-ravim3-
 select	6.1/saatekiri.xsl	id-prefix	div-uuring-
 select	6.1/saatekiri.xsl	id-prefix	print-
+entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; compared on the published sample with two abnormal marks removed, a document with an abnormal psychiatric finding is refused; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	6.1/tsk.xsl	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36
+hide	6.1/tsk.xsl	id	print-select
+hide	6.1/tsk.xsl	class	show-in-print
+hide	6.1/tsk.xsl	class	show-text-in-print
+hide	6.1/tsk.xsl	class	show-cell-in-print
+hide	6.1/tsk.xsl	class	hide-in-browser
+hide	6.1/tsk.xsl	id	print-version-part
+hide	6.1/tsk.xsl	class	openable
+hide	6.1/tsk.xsl	class	show-cell-only-in-print
+preline	6.1/tsk.xsl	class	text-content
+flag	6.1/tsk.xsl	class	red-left-border
+select	6.1/tsk.xsl	id	Arstid-block
+select	6.1/tsk.xsl	id	Diagnoosid-block
+select	6.1/tsk.xsl	id	HaiglasViibimised-block
+select	6.1/tsk.xsl	id	KoloskoopiaUuringud-block
+select	6.1/tsk.xsl	id	LaboratoorsedUuringud-block
+select	6.1/tsk.xsl	id	Operatsioonid-block
+select	6.1/tsk.xsl	id	PatoloogiaUuringud-block
+select	6.1/tsk.xsl	id	RadioloogilisedUuringud-block
+select	6.1/tsk.xsl	id	Ravimid-block
+select	6.1/tsk.xsl	id	Töövõimetuslehed-block
+select	6.1/tsk.xsl	id	Uuringud-block
+select	6.1/tsk.xsl	id	Visiidid-block
+select	6.1/tsk.xsl	id	analysis-container
+select	6.1/tsk.xsl	id	analysis-table
+select	6.1/tsk.xsl	id	analysis-table-container
+select	6.1/tsk.xsl	id	check-analysis-all-col
+select	6.1/tsk.xsl	id	check-analysis-all-row
+select	6.1/tsk.xsl	id	fff
+select	6.1/tsk.xsl	id	header-table
+select	6.1/tsk.xsl	id	header-table-link
+select	6.1/tsk.xsl	id	main-container
+select	6.1/tsk.xsl	id	menu-list
+select	6.1/tsk.xsl	id	menu-list-container
+select	6.1/tsk.xsl	id	part-Arstid
+select	6.1/tsk.xsl	id	part-Diagnoosid
+select	6.1/tsk.xsl	id	part-HaiglasViibimised
+select	6.1/tsk.xsl	id	part-KoloskoopiaUuringud
+select	6.1/tsk.xsl	id	part-LaboratoorsedUuringud
+select	6.1/tsk.xsl	id	part-Operatsioonid
+select	6.1/tsk.xsl	id	part-PatoloogiaUuringud
+select	6.1/tsk.xsl	id	part-RadioloogilisedUuringud
+select	6.1/tsk.xsl	id	part-Ravimid
+select	6.1/tsk.xsl	id	part-Töövõimetuslehed
+select	6.1/tsk.xsl	id	part-Uuringud
+select	6.1/tsk.xsl	id	part-Visiidid
+select	6.1/tsk.xsl	id	part-diagnoos
+select	6.1/tsk.xsl	id	print-Arstid
+select	6.1/tsk.xsl	id	print-Diagnoosid
+select	6.1/tsk.xsl	id	print-HaiglasViibimised
+select	6.1/tsk.xsl	id	print-KoloskoopiaUuringud
+select	6.1/tsk.xsl	id	print-LaboratoorsedUuringud
+select	6.1/tsk.xsl	id	print-Operatsioonid
+select	6.1/tsk.xsl	id	print-PatoloogiaUuringud
+select	6.1/tsk.xsl	id	print-RadioloogilisedUuringud
+select	6.1/tsk.xsl	id	print-Ravimid
+select	6.1/tsk.xsl	id	print-Töövõimetuslehed
+select	6.1/tsk.xsl	id	print-Uuringud
+select	6.1/tsk.xsl	id	print-Visiidid
+select	6.1/tsk.xsl	id	print-all
+select	6.1/tsk.xsl	id	print-select
+select	6.1/tsk.xsl	id	print-table
+select	6.1/tsk.xsl	id	print-version-all
+select	6.1/tsk.xsl	id	print-version-part
+select	6.1/tsk.xsl	id	row_valispohjused
+select	6.1/tsk.xsl	id	show-all-hidden-link
+select	6.1/tsk.xsl	id	show-ref-link
+select	6.1/tsk.xsl	id	side-bar
+select	6.1/tsk.xsl	id	side-bar-footer
+select	6.1/tsk.xsl	id	table-death
+select	6.1/tsk.xsl	id	tele-med-block
+select	6.1/tsk.xsl	id	top-small-table
+select	6.1/tsk.xsl	id	whole-Page-Wrapper
+select	6.1/tsk.xsl	id-prefix	cell-
+select	6.1/tsk.xsl	id-prefix	cell-cover-
+select	6.1/tsk.xsl	id-prefix	cell-leid-
+select	6.1/tsk.xsl	id-prefix	check-leid-
+select	6.1/tsk.xsl	id-prefix	div-
+select	6.1/tsk.xsl	id-prefix	div-haiglasviibimised-
+select	6.1/tsk.xsl	id-prefix	div-visiidid-
+select	6.1/tsk.xsl	id-prefix	print-
 entry	7.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
 resource	7.0/epikriis.xsl	7.0/epikriis.xsl	414de2765dfa04178304240c98300e99fcdc88c9a979ac00e2f6bc238e3f345b
 hide	7.0/epikriis.xsl	id	print-select
@@ -833,6 +915,88 @@ select	7.0/saatekiri.xsl	id-prefix	div-ravim2-
 select	7.0/saatekiri.xsl	id-prefix	div-ravim3-
 select	7.0/saatekiri.xsl	id-prefix	div-uuring-
 select	7.0/saatekiri.xsl	id-prefix	print-
+entry	7.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	7.0/tsk.xsl	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527
+hide	7.0/tsk.xsl	id	print-select
+hide	7.0/tsk.xsl	class	show-in-print
+hide	7.0/tsk.xsl	class	show-text-in-print
+hide	7.0/tsk.xsl	class	show-cell-in-print
+hide	7.0/tsk.xsl	class	hide-in-browser
+hide	7.0/tsk.xsl	id	print-version-part
+hide	7.0/tsk.xsl	class	openable
+hide	7.0/tsk.xsl	class	show-cell-only-in-print
+preline	7.0/tsk.xsl	class	text-content
+flag	7.0/tsk.xsl	class	red-left-border
+select	7.0/tsk.xsl	id	Arstid-block
+select	7.0/tsk.xsl	id	Diagnoosid-block
+select	7.0/tsk.xsl	id	HaiglasViibimised-block
+select	7.0/tsk.xsl	id	KoloskoopiaUuringud-block
+select	7.0/tsk.xsl	id	LaboratoorsedUuringud-block
+select	7.0/tsk.xsl	id	Operatsioonid-block
+select	7.0/tsk.xsl	id	PatoloogiaUuringud-block
+select	7.0/tsk.xsl	id	RadioloogilisedUuringud-block
+select	7.0/tsk.xsl	id	Ravimid-block
+select	7.0/tsk.xsl	id	Töövõimetuslehed-block
+select	7.0/tsk.xsl	id	Uuringud-block
+select	7.0/tsk.xsl	id	Visiidid-block
+select	7.0/tsk.xsl	id	analysis-container
+select	7.0/tsk.xsl	id	analysis-table
+select	7.0/tsk.xsl	id	analysis-table-container
+select	7.0/tsk.xsl	id	check-analysis-all-col
+select	7.0/tsk.xsl	id	check-analysis-all-row
+select	7.0/tsk.xsl	id	fff
+select	7.0/tsk.xsl	id	header-table
+select	7.0/tsk.xsl	id	header-table-link
+select	7.0/tsk.xsl	id	main-container
+select	7.0/tsk.xsl	id	menu-list
+select	7.0/tsk.xsl	id	menu-list-container
+select	7.0/tsk.xsl	id	part-Arstid
+select	7.0/tsk.xsl	id	part-Diagnoosid
+select	7.0/tsk.xsl	id	part-HaiglasViibimised
+select	7.0/tsk.xsl	id	part-KoloskoopiaUuringud
+select	7.0/tsk.xsl	id	part-LaboratoorsedUuringud
+select	7.0/tsk.xsl	id	part-Operatsioonid
+select	7.0/tsk.xsl	id	part-PatoloogiaUuringud
+select	7.0/tsk.xsl	id	part-RadioloogilisedUuringud
+select	7.0/tsk.xsl	id	part-Ravimid
+select	7.0/tsk.xsl	id	part-Töövõimetuslehed
+select	7.0/tsk.xsl	id	part-Uuringud
+select	7.0/tsk.xsl	id	part-Visiidid
+select	7.0/tsk.xsl	id	part-diagnoos
+select	7.0/tsk.xsl	id	print-Arstid
+select	7.0/tsk.xsl	id	print-Diagnoosid
+select	7.0/tsk.xsl	id	print-HaiglasViibimised
+select	7.0/tsk.xsl	id	print-KoloskoopiaUuringud
+select	7.0/tsk.xsl	id	print-LaboratoorsedUuringud
+select	7.0/tsk.xsl	id	print-Operatsioonid
+select	7.0/tsk.xsl	id	print-PatoloogiaUuringud
+select	7.0/tsk.xsl	id	print-RadioloogilisedUuringud
+select	7.0/tsk.xsl	id	print-Ravimid
+select	7.0/tsk.xsl	id	print-Töövõimetuslehed
+select	7.0/tsk.xsl	id	print-Uuringud
+select	7.0/tsk.xsl	id	print-Visiidid
+select	7.0/tsk.xsl	id	print-all
+select	7.0/tsk.xsl	id	print-select
+select	7.0/tsk.xsl	id	print-table
+select	7.0/tsk.xsl	id	print-version-all
+select	7.0/tsk.xsl	id	print-version-part
+select	7.0/tsk.xsl	id	row_valispohjused
+select	7.0/tsk.xsl	id	show-all-hidden-link
+select	7.0/tsk.xsl	id	show-ref-link
+select	7.0/tsk.xsl	id	side-bar
+select	7.0/tsk.xsl	id	side-bar-footer
+select	7.0/tsk.xsl	id	table-death
+select	7.0/tsk.xsl	id	tele-med-block
+select	7.0/tsk.xsl	id	top-small-table
+select	7.0/tsk.xsl	id	whole-Page-Wrapper
+select	7.0/tsk.xsl	id-prefix	cell-
+select	7.0/tsk.xsl	id-prefix	cell-cover-
+select	7.0/tsk.xsl	id-prefix	cell-leid-
+select	7.0/tsk.xsl	id-prefix	check-leid-
+select	7.0/tsk.xsl	id-prefix	div-
+select	7.0/tsk.xsl	id-prefix	div-haiglasviibimised-
+select	7.0/tsk.xsl	id-prefix	div-visiidid-
+select	7.0/tsk.xsl	id-prefix	print-
 entry	8.0/epikriis.xsl	pilot	classification carried over from 8.1/epikriis.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it
 resource	8.0/epikriis.xsl	8.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.0/epikriis.xsl	8.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -2468,6 +2632,53 @@ record	Rc1780d9a1638	6.1/saatekiri.xsl	d216dd21929014a9148669c0b66a535a83a8239f9
 record	R4e81cfb5b7d4	6.1/saatekiri.xsl	d216dd21929014a9148669c0b66a535a83a8239f91350a318024c9bd132f1551	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[34]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
 record	R8591e17a93b9	6.1/saatekiri.xsl	d216dd21929014a9148669c0b66a535a83a8239f91350a318024c9bd132f1551	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[34]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
 record	Rc6f98876cf68	6.1/saatekiri.xsl	d216dd21929014a9148669c0b66a535a83a8239f91350a318024c9bd132f1551	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[35]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R251a573e8883	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R393499f528c3	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	R74fcae055e06	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	R846b31d1f58d	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	R08bafad9e7e6	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	R8f9af8b2db9d	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/tr[1]/td[2]/a[1]	a	DROP	toggle link text for content that is kept
+record	R3abc24f7de3a	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+record	R0afaa807329f	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/tr[1]/td[2]/a[1]	a	DROP	toggle link text for content that is kept
+record	R7f9c083efa9c	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+record	R7c72a8a7eaee	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/span[1]	span	KEEP	laboratory analysis code, which the screen view shows only in print
+record	R6927f4b31bdb	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/span[1]	span	KEEP	laboratory analysis code, which the screen view shows only in print
+record	R479cf7036980	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/span[1]	span	KEEP	laboratory analysis code, which the screen view shows only in print
+record	R7159efe88699	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/th[4]/a[1]	a	DROP	toggle link text for content that is kept
+record	R6c1e9ee3ff45	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	Red113fbaf85d	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	Rad2ff23e2b60	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R4ce1882973cf	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R97626c84777d	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R0b2f842d8857	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[6]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	Re9f568ee39f9	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[7]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R1b69cdf3f5fd	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[8]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R2fea83c9d990	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R5191abdb493e	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Ra6334a108e32	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Rffc7c5884cea	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R367d5e38cb66	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Rf39dfca6aad0	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R5678561a08f3	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[26]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R5ce9967c220e	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[26]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R1891d351d9ed	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[26]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R69e18c823198	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R8a7e97e606a1	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R404a27584df0	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Rc5cec73e1005	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R5ba6d93c47cb	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R55dbe03cc4f4	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R7808e5196677	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	Rafde29e54fab	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R3bc096f2275f	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Rdabc8d17e484	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R3699ef6f41d3	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R7b937ac4814b	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Rd851ab22e66e	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[39]/div[1]	div	DROP	side bar: section navigation menu, print menu, print choices and the logo
+record	R2ed69c42d156	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[39]/div[2]	div	DROP	print options panel: print checkboxes and print button
+record	Rc7b4f1fef964	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[40]/div[1]	div	DROP	header of a partial print; repeats the identifiers of the full header
+record	Rb89c031381ef	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[40]/div[2]	div	KEEP	print header with the document number, which the screen view shows only in print
+record	R21358bb3432a	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[41]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
 record	R3d3bb4be57e9	7.0/epikriis.xsl	414de2765dfa04178304240c98300e99fcdc88c9a979ac00e2f6bc238e3f345b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	Rc4cb4acac713	7.0/epikriis.xsl	414de2765dfa04178304240c98300e99fcdc88c9a979ac00e2f6bc238e3f345b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	Rc400d9a0774e	7.0/epikriis.xsl	414de2765dfa04178304240c98300e99fcdc88c9a979ac00e2f6bc238e3f345b	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
@@ -2718,6 +2929,53 @@ record	R930cb72a35d2	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cf
 record	R7c64f825593d	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[34]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
 record	R4a9dc4f6f9f5	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[34]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
 record	R7879ce0f6c48	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[35]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R84cf2632d1ba	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R3540eba5c62a	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	Re51f624746e3	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	R96fb10f3dc73	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	Reaabdf450107	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	Re329b020b6da	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/tr[1]/td[2]/a[1]	a	DROP	toggle link text for content that is kept
+record	R451fc71c8464	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+record	R4e9ca133c9d3	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/tr[1]/td[2]/a[1]	a	DROP	toggle link text for content that is kept
+record	Ra841dfba85cd	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+record	R8b5b18da5892	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/span[1]	span	KEEP	laboratory analysis code, which the screen view shows only in print
+record	Rfe7d57b1caaa	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/span[1]	span	KEEP	laboratory analysis code, which the screen view shows only in print
+record	R343324f8ee42	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/span[1]	span	KEEP	laboratory analysis code, which the screen view shows only in print
+record	R01c5aba9e970	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/th[4]/a[1]	a	DROP	toggle link text for content that is kept
+record	R01e85a62a71e	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R2fa3514d79a1	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	Rff03736fb2a6	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R3979b1f86f3f	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R7fd6707bf76c	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R93f0cee6131d	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[6]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	Rf7c260df77cf	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[7]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R7dd851f60aab	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[8]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	Re23e3c1642a5	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R4a6add3ac076	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R9e28373e19b5	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Rd41ad307a255	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	Rff9790fa85c4	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Rd40ecc5e320e	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R15ed7801e0b3	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[26]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R782e6c52c288	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[26]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R3fd9e66ced8c	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[26]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R10d697f43165	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	Rd350aae88f72	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Re8e098b460bb	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R56836d35a501	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R00653c145ab2	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Rb5b634683ad2	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[29]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R8b63a08c8fca	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	Rb4ca27f3cd97	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R2ca60aaf431c	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[30]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	Re1285581370c	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+record	R680c9763470a	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R2a5e9e0ee89c	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[31]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+record	R6804cfdf6321	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[39]/div[1]	div	DROP	side bar: section navigation menu, print menu, print choices and the logo
+record	R3e8f945054e7	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[39]/div[2]	div	DROP	print options panel: print checkboxes and print button
+record	R72fc0656ad9b	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[40]/div[1]	div	DROP	header of a partial print; repeats the identifiers of the full header
+record	R1d6a0a36415b	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[40]/div[2]	div	KEEP	print header with the document number, which the screen view shows only in print
+record	R0746f5ee9303	7.0/tsk.xsl	a700c2b48c83fcb0a557d481432ae111ef6fe73d5cb76ca226d2c40bafb79527	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[41]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
 record	R03fdcfed4cde	8.0/common/templates/analysis-template.xsl	ad9b219e8892d41d1631ab2a39e8e52f675559cfee05c557f3c9f9a7d3d4da53	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/div[1]	div	DROP	raw source copy inside a comment for the lab-results script; never displayed
 record	R355b5078f6c6	8.0/common/templates/analysis-template.xsl	ad9b219e8892d41d1631ab2a39e8e52f675559cfee05c557f3c9f9a7d3d4da53	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]	div	UNSUPPORTED	lab table the published page fills with its script; strict/labs.xsl overrides this template, so the site is reached only without that module
 record	R0711b424c6f4	8.0/common/templates/analysis-template.xsl	ad9b219e8892d41d1631ab2a39e8e52f675559cfee05c557f3c9f9a7d3d4da53	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]	div	UNSUPPORTED	older lab table: column visibility depends on nth-child screen rules and a script toggle; not classified

@@ -7,6 +7,8 @@ page	8.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Immuniseerimise_teatis.xml
 page	8.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Tervisekontroll_immuniseerimise_teatis.xml
 page	9.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Immuniseerimise_teatis.xml
 page	9.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Tervisekontroll_immuniseerimise_teatis.xml
+page	6.1/tsk.xsl	samples/certificate/CDA_TSK_KM_1-6.1.xml
+page	7.0/tsk.xsl	samples/certificate/CDA_TSK_KM_1-7.0.xml
 missing	6.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	6.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content the strict page shows
 missing	7.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
@@ -15,3 +17,11 @@ missing	8.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens cont
 missing	8.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content the strict page shows
 missing	9.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	9.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.1/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	6.1/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
+missing	6.1/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.1/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	7.0/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the identifiers of the full header, which is kept
+missing	7.0/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
+missing	7.0/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows

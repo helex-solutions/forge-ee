@@ -2,6 +2,7 @@ package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -10,6 +11,7 @@ import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Set;
+import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.junit.jupiter.api.Test;
@@ -104,6 +106,54 @@ class StrictCertificatesTest {
         }
     }
 
+    /**
+     * The published sample of each version; that of 6.1 without the abnormal mark of its two psychiatric findings, which
+     * its stylesheet cannot draw.
+     */
+    private static byte[] tsk(String version) throws Exception {
+        return StrictEvidence.read("certificate/CDA_TSK_KM_1-" + version + ".xml");
+    }
+
+    private static int findings(String cda) {
+        return cda.split("<ns:interpretationCode code=\"FINDING\"", -1).length - 1;
+    }
+
+    /**
+     * 6.1 writes the text "Diagn" into the cell of an abnormal psychiatric finding before the attribute that marks it,
+     * which is an error in XSLT; 7.0 repaired it. The document is refused, as the ordinary renderer refuses it.
+     */
+    @Test
+    void anAbnormalPsychiatricFindingIsRefusedIn61() throws Exception {
+        byte[] cda = StrictEvidence.naming(tsk("7.0"), "6.1/tsk.xsl");
+        assertThrows(CdaXmlException.class, () -> CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP));
+        var refusal =
+                assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
+        assertEquals("RENDER_FAILED", refusal.getMessage());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void theStateOfHealthShowsWhatItsPublishedPageShows(String version) throws Exception {
+        byte[] cda = tsk(version);
+        String name = version + "/tsk.xsl";
+        StrictEvidence.compare(name, cda);
+        assertEquals(Set.of(), StrictEvidence.unreached(name, List.of(cda)), name);
+
+        Document doc = strict(cda);
+        String text = doc.body().text();
+        assertEquals(
+                findings(new String(cda, StandardCharsets.UTF_8)),
+                text.split("\\(!\\)", -1).length - 1,
+                "every abnormal finding keeps its mark");
+        assertTrue(text.contains("Töövõimetuslehed"), "the last sections of the document");
+        assertTrue(doc.select("script,style,input,label,img,form,[id],[style],[onclick],[href]")
+                .isEmpty());
+        for (String control : List.of(
+                "Näita kõiki andmeid", "Kuva detailandmed", "Vaata kirjeldust", "Milliseid andmeid", "Väljavõte:")) {
+            assertFalse(text.contains(control), control);
+        }
+    }
+
     /** As StrictPilotTest.outputsMatchTheirDraftReferences, for these entries. */
     @Test
     void outputsMatchTheirDraftReferences() throws Exception {
@@ -115,6 +165,8 @@ class StrictCertificatesTest {
             cases.put(folder.resolve("CDA_Immuniseerimise_teatis.html"), notice(version));
             cases.put(folder.resolve("CDA_Tervisekontroll_immuniseerimise_teatis.html"), formerNotice(version));
         }
+        cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_1.html"), tsk("6.1"));
+        cases.put(root.resolve("7.0-tsk/CDA_TSK_KM_1.html"), tsk("7.0"));
         for (var c : cases.entrySet()) {
             String html = CdaStylesheets.renderStrict(c.getValue(), StrictEvidence.OPTIONS)
                     .html();
