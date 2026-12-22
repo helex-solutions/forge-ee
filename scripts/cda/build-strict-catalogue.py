@@ -223,6 +223,24 @@ KEEPS_LINES = {'pre', 'pre-line', 'pre-wrap', 'break-spaces'}
 DRAWS_BOX = re.compile(r'border|background|box-shadow|outline')
 
 
+# CSS that a page loads from an address, and the published copy of it, which must be this file. It is read like a style element.
+STYLES_1_0 = 'afa0f33dc49ea49c61c561f74ae0c4330252474f90f8d6c2eabab46551affb08'
+LINKED_CSS = {
+    'http://pub.e-tervis.ee/standards/CSS/0.9/styles.css': ('1.0/CSS/0.9/styles.css', STYLES_1_0),
+    'http://pub.e-tervis.ee/standards/CSS/1.0/styles.css': ('1.0/CSS/1.0/styles.css', STYLES_1_0),
+}
+
+
+def linked_css(place, address):
+    if address not in LINKED_CSS:
+        raise ValueError(f'{place}: the page loads CSS that is not published with it')
+    file, digest = LINKED_CSS[address]
+    css = (XSL_ROOT / file).read_bytes()
+    if hashlib.sha256(css).hexdigest() != digest:
+        raise ValueError(f'{file}: not the CSS that was read')
+    return css.decode('utf-8')
+
+
 def screen_rules(trees):
     """The (selector, {property: value}) rules of the CSS an entry's page has on screen, one per selector of a list."""
     named = {}
@@ -249,10 +267,12 @@ def screen_rules(trees):
             if attrs.get('media') == 'print':
                 continue
             if ascii_lower(e.local) == 'link' and 'stylesheet' in attrs.get('rel', ''):
-                raise ValueError(f'{file}:{e.line}: the page loads CSS that is not published with it')
-            if ascii_lower(e.local) != 'style':
+                css = linked_css(f'{file}:{e.line}', e.attrs.get('href'))
+            elif ascii_lower(e.local) == 'style':
+                css = text(e, frozenset())
+            else:
                 continue
-            css = re.sub(r'/\*.*?\*/', ' ', text(e, frozenset()), flags=re.S)
+            css = re.sub(r'/\*.*?\*/', ' ', css, flags=re.S)
             if css.count('{') != css.count('}'):
                 raise ValueError(f'{file}:{e.line}: the braces of this CSS do not match, so it cannot be read')
             around = []

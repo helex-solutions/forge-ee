@@ -8,6 +8,7 @@ StrictPlaceStyleTest covers the same rule in the renderer, StrictRuleSyncTest th
 import importlib.util
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 SPEC = importlib.util.spec_from_file_location('builder', Path(__file__).with_name('build-strict-catalogue.py'))
@@ -180,6 +181,16 @@ class ScreenCss(unittest.TestCase):
             self.rules('.a{display:none')
         with self.assertRaisesRegex(ValueError, 'not published'):
             builder.screen_rules({'t.xsl': builder.parse(b'<html><link rel="stylesheet" href="x.css"/></html>')})
+
+    def test_a_published_css_file_is_read_like_a_style_element(self):
+        address = 'http://pub.e-tervis.ee/standards/CSS/1.0/styles.css'
+        page = b'<html><link rel="stylesheet" href="%s"/></html>' % address.encode()
+        tokens = {token for rule in builder.screen_rules({'t.xsl': builder.parse(page)}) for token in str(rule).split("'")}
+        self.assertTrue(any('blockLabel' in token for token in tokens))
+        file, _ = builder.LINKED_CSS[address]
+        with unittest.mock.patch.dict(builder.LINKED_CSS, {address: (file, '0' * 64)}):
+            with self.assertRaisesRegex(ValueError, 'not the CSS that was read'):
+                builder.screen_rules({'t.xsl': builder.parse(page)})
 
     def test_a_mark_that_shows_without_text_is_told_from_a_colour(self):
         rules = self.rules('.a{box-shadow:inset 8px 0 0 red}.b{color:red;font-weight:bolder}.c{border-left:1px solid red}')
