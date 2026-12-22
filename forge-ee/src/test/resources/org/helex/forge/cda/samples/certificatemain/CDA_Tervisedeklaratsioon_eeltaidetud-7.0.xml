@@ -1,0 +1,4037 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/certificatemain.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns:epsos="urn:epsos-org:ep:medication" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!--Mall: Tervisedeklaratsioon (CDA) metaandmed -->
+	<!--Mall: Tehniline dokumendi tüüp [1]-->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!--Mall: Standardi versiooni number [1]-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.251.1"/>
+	<!--Mall: Dokumendi number [1] -->
+	<!-- Dokumendi numbri OID ja dokumendi number peavad moodustama unikaalse kombinatsiooni üle kõikide TIS dokumentide. Tervisedeklaratsiooni numbri OID on 1.3.6.1.4.1.28284.6.2.4.78-->
+	<id root="1.3.6.1.4.1.28284.6.2.4.78" extension="20130401195030863"/>
+	<!--Mall: Dokumendi tüüp [1]-->
+	<code code="81" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.2" codeSystemName="Dokumendi tüüp" displayName="Tervisedeklaratsioon"/>
+	<!--Mall: Pealkiri [1] -->
+	<title>Tervisedeklaratsioon</title>
+	<!-- tervisedeklaratsiooni kehtivuse algus (väljastamise kuupäev ja lõpp (kehtib 30 päeva)-->
+	<!-- Mall: Kehtivuse vahemik [1]-->
+	<effectiveTime nullFlavor="NI"/>
+	<!--Mall: Konfidentsiaalsus [1]-->
+	<!-- konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<!--konfidentsiaalsuse tunnus arstile-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!-- Mall: Keel [1]. Tervisedeklaratsioon võib olla koostatud eesti (EST), vene (RUS) või inglise (ENG) keeles.-->
+	<languageCode code="EST"/>
+	<!--Mall: versiooni number [1] -->
+	<versionNumber value="1"/>
+	<!-- Mall: Patsient [1]-->
+	<recordTarget typeCode="RCT">
+		<!-- isiku roll dokumendis (tehniline) -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi kood ja OID -->
+			<!-- OID sõltub, kas tegu on Eesti isikukoodi omava isiku või välisriigi isikuga. Eesti isikukood: "1.3.6.1.4.1.28284.6.2.2.1"-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+				</name>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!--Mall: Autor_isik [1]-->
+	<author typeCode="AUT">
+		<!-- tegevuse toimumise aeg (dokumendi koostamise aeg)-->
+		<time nullFlavor="NI"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- autori isikukood koos OID-ga (patsient või patsiendi esindaja)-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perekonnanimi-->
+					<family>Cuusk</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+				<!-- asutuse Äriregistri kood. Patsiendiportaalis täites "70009770"-->
+				<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+				<!--asutuse nimi-->
+				<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- Mall: Sisestaja (CDA) [0..1]-->
+	<!--Sisestaja on patsient, patsiendi esindaja või volitatud töötaja. Oluline volitatud töötaja korral-->
+	<dataEnterer>
+		<!-- tegevuse toimumise aeg (dokumendi koostamise aeg)-->
+		<time nullFlavor="NI"/>
+		<assignedEntity>
+			<!-- dokumendi sisestaja: Eesti isikukood-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<assignedPerson>
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perekonnanimi-->
+					<family>Cuusk</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+				<!-- asutuse Äriregistri kood-->
+				<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+				<!--Asutuse nimi-->
+				<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+			</representedOrganization>
+		</assignedEntity>
+	</dataEnterer>
+	<!-- Mall: Vastutaja [1]-->
+	<!--Vastutaja ehk autor: patsiendi või patsiendi esindaja isikukood ja nimi-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja isiku kood (dokumendi autori kood)-->
+				<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+				<!-- vastutaja nimi -->
+				<name>Ly Cuusk</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- VASTUTAJA ANDMED LÕPP-->
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!--1. ELUSTIIL-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood :1. Elustiil  -->
+					<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Elustiil"/>
+					<!-- sektsiooni pealkiri -->
+					<title>1. Elustiil</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kas te tarbite alkoholi?</caption>
+							</item>
+							<item>
+								<caption>Kas te suitsetate?</caption>
+							</item>
+							<item>
+								<caption>Kas tarvitate narkootilisi/psühhotroopseid aineid?</caption>
+							</item>
+							<item>
+								<caption>Kas kasutate ravimeid, mis võivad teie arvates mõjutada teie keskendumisvõimet ja koordinatsiooni?</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!--1.1 Kas Te tarbite alkoholi?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--1.1 Kas Te tarbite alkoholi?  -->
+							<code code="1.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas te tarbite alkoholi?"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--1.2 Kas Te suitsetate?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--1.2 Kas Te suitsetate? -->
+							<code code="1.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas te suitsetate?"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--1.3 Kas tarvitate narkootilisi/psühhotroopseid aineid?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--1.3 Kas tarvitate narkootilisi/psühhotroopseid aineid? -->
+							<code code="1.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas tarvitate narkootilisi/psühhotroopseid aineid?"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--1.4 Kas kasutate ravimeid, mis võivad teie arvates mõjutada teie keskendumisvõimet ja koordinatsiooni?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--1.4 Kas kasutate ravimeid, mis võivad teie arvates mõjutada teie keskendumisvõimet ja koordinatsiooni?-->
+							<code code="1.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas kasutate ravimeid, mis võivad teie arvates mõjutada teie keskendumisvõimet ja koordinatsiooni?"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!--2. TÖÖKESKKOND-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 2. Töökeskkond-->
+					<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Töökeskkond"/>
+					<!-- sektsiooni pealkiri -->
+					<title>2. Töökeskkond</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kas teile on tervisekontrolli põhjal varem seatud tööpiiranguid? Kui jah, mille tõttu?</caption>
+							</item>
+							<item>
+								<caption>"Kas teil esineb või on esinenud tervisehäireid, mida seostate oma tööülesannete täitmise või töökeskkonnaga?</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 2.1 Kas teile on tervisekontrolli põhjal varem seatud tööpiiranguid? Kui jah, mille tõttu?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 2.1 Kas teile on tervisekontrolli põhjal varem seatud tööpiiranguid? Kui jah, mille tõttu?-->
+							<code code="2.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas teile on tervisekontrolli põhjal varem seatud tööpiiranguid? Kui jah, mille tõttu?"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--2.2 Kas teil esineb või on esinenud tervisehäireid, mida seostate oma tööülesannete täitmise või töökeskkonnaga?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--2.2 Kas teil esineb või on esinenud tervisehäireid, mida seostate oma tööülesannete täitmise või töökeskkonnaga?-->
+							<code code="2.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas teil esineb või on esinenud tervisehäireid, mida seostate oma tööülesannete täitmise või töökeskkonnaga?"/>
+						</observation>
+					</entry>
+				</section>
+				<!--TÖÖKESKKOND LÕPP-->
+			</component>
+			<!--3. ALLERGIAD-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 3. Allergiad-->
+					<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Allergiad"/>
+					<!-- sektsiooni pealkiri -->
+					<title>3. Allergiad</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Puuduvad</caption>
+							</item>
+							<item>
+								<caption>Ravimitele (palun täpsustage)</caption>
+							</item>
+							<item>
+								<caption>Toiduainetele (palun täpsustage)</caption>
+							</item>
+							<item>
+								<caption>Õietolmule (palun täpsustage)</caption>
+							</item>
+							<item>
+								<caption>Koduloomadele või -lindudele (palun täpsustage)</caption>
+							</item>
+							<item>
+								<caption>Muudele ainetele (palun täpsustage)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 3.1 Puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--3.1 Puuduvad-->
+							<code code="3.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--3.2 Ravimitele (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--3.2 Ravimitele (palun täpsustage) -->
+							<code code="3.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Ravimitele (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--3.3 Toiduainetele (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--3.3 Toiduainetele (palun täpsustage)  -->
+							<code code="3.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Toiduainetele (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--3.4 Õietolmule (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--3.4 Õietolmule (palun täpsustage)  -->
+							<code code="3.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Õietolmule (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--3.5 Koduloomadele või -lindudele(palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 3.5 Koduloomadele või -lindudele(palun täpsustage) -->
+							<code code="3.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Koduloomadele või -lindudele (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--3.6 Muudele ainetele (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--3.6 Muudele ainetele (palun täpsustage) -->
+							<code code="3.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muudele ainetele (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (Allergiad)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>E73.8 - Muu laktoositalumatus</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>L27.0- Üldine nahalööve rohtudest ja ravimitest</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="E73.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Muu laktoositalumatus" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="L27.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Üldine nahalööve rohtudest ja ravimitest" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+				<!--Allergiad LÕPP-->
+			</component>
+			<!--4. PSÜÜHIKA-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood : 4. Psüühika  -->
+					<code code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Psüühika"/>
+					<!-- sektsiooni pealkiri -->
+					<title>4. Psüühika</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Depressioon</caption>
+							</item>
+							<item>
+								<caption>Skisofreenia</caption>
+							</item>
+							<item>
+								<caption>Kartus töötada üksinda</caption>
+							</item>
+							<item>
+								<caption>Hirm suletud ruumi ees</caption>
+							</item>
+							<item>
+								<caption>Kõrgusekartus</caption>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 4.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--4.1 Kaebused puuduvad -->
+							<code code="4.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--4.2 Depressioon-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--4.2 Depressioon -->
+							<code code="4.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Depressioon"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--4.3 Skisofreenia-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 4.3 Skisofreenia -->
+							<code code="4.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Skisofreenia"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--4.4 Kartus töötada üksinda -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--4.4 Kartus töötada üksinda-->
+							<code code="4.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kartus töötada üksinda"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--4.5 Hirm suletud ruumi ees -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--4.5 Hirm suletud ruumi ees-->
+							<code code="4.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Hirm suletud ruumi ees"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--4.6 Kõrgusekartus-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--4.6 Kõrgusekartus- -->
+							<code code="4.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kõrgusekartus"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--4.7 Muu haigus/seisund/sümptom (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--4.7 Muu haigus/seisund/sümptom (palun täpsustage) -->
+							<code code="4.7" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (psüühika)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>F40.1 - Sotsiaalfoobia</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Statsionaarne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>F32.0 - Kerge depressioon</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="F40.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Sotsiaalfoobia" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90002"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Kass</family>
+													<given>Ants</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="F32.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Kerge depressioon" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--5. NÄRVISÜSTEEM ALGUS-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 5. Närvisüsteem-->
+					<code code="5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Närvisüsteem"/>
+					<!-- sektsiooni pealkiri -->
+					<title>5. Närvisüsteem</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Teadvuse kaotuse hood</caption>
+							</item>
+							<item>
+								<caption>Krambihood (epilepsia ehk langetõbi)</caption>
+							</item>
+							<item>
+								<caption>Tasakaaluhäired (sh Meniere'i tõbi)</caption>
+							</item>
+							<item>
+								<caption>Ajuinfarkt või ajuinsult</caption>
+							</item>
+							<item>
+								<caption>Merehaigus</caption>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 5.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 5.1 Kaebused puuduvad-->
+							<code code="5.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--5.2 Teadvuse kaotuse hood-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--5.2 Teadvuse kaotuse hood-->
+							<code code="5.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Teadvuse kaotuse hood"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--5.3 Krambihood (epilepsia ehk langetõbi)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--5.3 Krambihood (epilepsia ehk langetõbi)-->
+							<code code="5.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Krambihood (epilepsia ehk langetõbi)"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--5.4 Tasakaaluhäired (sh Meniere'i tõbi) -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--5.4 Tasakaaluhäired (sh Meniere'i tõbi)  -->
+							<code code="5.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Tasakaaluhäired (sh Meniere'i tõbi)"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--5.5 Ajuinfarkt või ajuinsult -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--5.5 Ajuinfarkt või ajuinsult -->
+							<code code="5.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Ajuinfarkt või ajuinsult"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--5.6 Merehaigus-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--5.6 Merehaigus-->
+							<code code="5.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Merehaigus"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--5.7 Muu haigus/seisund/sümptom (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--5.7 Muu haigus/seisund/sümptom (palun täpsustage)-->
+							<code code="5.7" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (närvisüsteem)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>G03.9 - Täpsustamata meningiit</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Statsionaarne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>R42 - Vertiigo ehk peapööritus</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="G03.9" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Täpsustamata meningiit" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90003"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Ustav</family>
+													<given>Juhan</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="R42" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Vertiigo ehk peapööritus" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--6. SILMAD JA NÄGEMINE-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 6. Silmad ja nägemine-->
+					<code code="6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Silmad ja nägemine"/>
+					<!-- sektsiooni pealkiri -->
+					<title>6. Silmad ja nägemine</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Lühinägevus</caption>
+							</item>
+							<item>
+								<caption>Kas üles-alla või külgedele vaadates esineb vaatevälja piiratust?</caption>
+							</item>
+							<item>
+								<caption>Kahelinägemine</caption>
+							</item>
+							<item>
+								<caption>Värvusmeele häired</caption>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 6.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 6.1 Kaebused puuduvad-->
+							<code code="6.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--6.2 Lühinägevus-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--6.2 Lühinägevus-->
+							<code code="6.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Lühinägevus"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--6.3 Kas üles-alla või külgedele vaadates esineb vaatevälja piiratust?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--6.3 Kas üles-alla või külgedele vaadates esineb vaatevälja piiratust?-->
+							<code code="6.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas üles-alla või külgedele vaadates esineb vaatevälja piiratust?"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--6.4 Kahelinägemine -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--6.4 Kahelinägemine -->
+							<code code="6.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kahelinägemine"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--6.5 Värvusmeele häired -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--6.5 Värvusmeele häired -->
+							<code code="6.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Värvusmeele häired"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--6.6 Muu haigus/seisund/sümptom (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--6.6 Muu haigus/seisund/sümptom (palun täpsustage)-->
+							<code code="6.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (silmad ja nägemine)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>H52.1 - Müoopia e lühinägevus</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>H25.0 - Algav seniilkatarakt</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="H52.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Müoopia e lühinägevus" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="H25.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Algav seniilkatarakt" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--7. KÕRV, NINA, NEEL-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 7. Kõrv, nina, neel -->
+					<code code="7" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kõrv, nina, neel"/>
+					<!-- sektsiooni pealkiri -->
+					<title>7. Kõrv, nina, neel</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Kuulmislangus</caption>
+							</item>
+							<item>
+								<caption>Allergiline nohu</caption>
+							</item>
+							<item>
+								<caption>Otsmiku- või põskkoopa krooniline põletik</caption>
+							</item>
+							<item>
+								<caption>Ninahingamise takistus</caption>
+							</item>
+							<item>
+								<caption>Sagedane (rohkem kui 4x aastas) esinev kurguhaigus</caption>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 7.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--7.1 Kaebused puuduvad -->
+							<code code="7.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--7.2 Kuulmislangus-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--7.2 Kuulmislangus-->
+							<code code="7.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kuulmislangus"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--7.3 Allergiline nohu-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--7.3 Allergiline nohu-->
+							<code code="7.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Allergiline nohu"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--7.4 Otsmiku- või põskkoopa krooniline põletik-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--7.4 Otsmiku- või põskkoopa krooniline põletik-->
+							<code code="7.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Otsmiku- või põskkoopa krooniline põletik"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--7.5 Ninahingamise takistus -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--7.5 Ninahingamise takistus -->
+							<code code="7.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Ninahingamise takistus"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--7.6 Sagedane (rohkem kui 4x aastas) esinev kurguhaigus-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--7.6 Sagedane (rohkem kui 4x aastas) esinev kurguhaigus-->
+							<code code="7.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Sagedane (rohkem kui 4x aastas) esinev kurguhaigus"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--7.7 Muu haigus/seisund/sümptom (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--7.7 Muu haigus/seisund/sümptom (palun täpsustage)-->
+							<code code="7.7" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (kõrv, nina, neel)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>J30.1 - Õietolmu põhjustatud teisiti täpsustamata allergia</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>J31.2 - Krooniline neelupõletik</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="J30.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Õietolmu põhjustatud teisiti täpsustamata allergia" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="J31.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Krooniline neelupõletik" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--8.  HINGAMISSÜSTEEM-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 8. Hingamissüsteem -->
+					<code code="8" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Hingamissüsteem"/>
+					<!-- sektsiooni pealkiri -->
+					<title>8. Hingamissüsteem</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Astma</caption>
+							</item>
+							<item>
+								<caption>Krooniline obstruktiivne kopsuhaigus ehk KOK</caption>
+							</item>
+							<item>
+								<caption>Uneapnoe</caption>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 8.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 8.1 Kaebused puuduvad-->
+							<code code="8.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!-- 8.2 Astma-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 8.2 Astma-->
+							<code code="8.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Astma"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--8.3 Krooniline obstruktiivne kopsuhaigus ehk KOK-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--8.3 Krooniline obstruktiivne kopsuhaigus ehk KOK-->
+							<code code="8.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Krooniline obstruktiivne kopsuhaigus ehk KOK"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--8.5 Uneapnoe-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--8.5 Uneapnoe-->
+							<code code="8.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Uneapnoe"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--8.4 Muu haigus/seisund/sümptom (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--8.4 Muu haigus/seisund/sümptom (palun täpsustage)-->
+							<code code="8.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (Hingamissüsteem)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>J42 - Täpsustamata krooniline bronhiit</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>J96.1 - Krooniline hingamispuudulikkus</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="J42" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Täpsustamata krooniline bronhiit" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="J96.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Krooniline hingamispuudulikkus" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--9. AINEVAHETUSE HÄIRED (sh kilpnäärme haigused)-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 9. Ainevahetuse häired (sh kilpnäärme haigused) -->
+					<code code="9" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Ainevahetuse häired (sh kilpnäärme haigused)"/>
+					<!-- sektsiooni pealkiri -->
+					<title>9. Ainevahetuse häired (sh kilpnäärme haigused)</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Suhkruhaigus</caption>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 9.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 9.1 Kaebused puuduvad-->
+							<code code="9.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--9.2 Suhkruhaigus-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--9.2 Suhkruhaigus-->
+							<code code="9.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Suhkruhaigus"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--9.3 Muu haigus/seisund/sümptom (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--9.3 Muu haigus/seisund/sümptom (palun täpsustage)-->
+							<code code="9.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (ainevahetus)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>E78.6 - Lipoproteiinivaegus</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>E78.9 - Lipoproteiiniainevahetuse täpsustamata häire</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="E78.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Lipoproteiinivaegus" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="E78.9" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Lipoproteiiniainevahetuse täpsustamata häire" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--10. SÜDA JA VERESOONKOND-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 10. Süda ja veresoonkond  -->
+					<code code="10" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Süda ja veresoonkond"/>
+					<!-- sektsiooni pealkiri -->
+					<title>10. Süda ja veresoonkond</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Koormusega seonduv valu rinnus</caption>
+							</item>
+							<item>
+								<caption>Kõrge vererõhk</caption>
+							</item>
+							<item>
+								<caption>Läbipõetud südameinfarkt</caption>
+							</item>
+							<item>
+								<caption>Südame rütmihäired</caption>
+							</item>
+							<item>
+								<caption>On tehtud südamesondeerimine</caption>
+							</item>
+							<item>
+								<caption>On tehtud südameoperatsioon</caption>
+							</item>
+							<item>
+								<caption>On paigaldatud südamerütmur</caption>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 10.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 10.1 Kaebused puuduvad-->
+							<code code="10.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--10.2 Koormusega seonduv valu rinnus-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--10.2 Koormusega seonduv valu rinnus-->
+							<code code="10.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Koormusega seonduv valu rinnus"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--10.3 Kõrge vererõhk-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--10.3 Kõrge vererõhk-->
+							<code code="10.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kõrge vererõhk"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--10.4 Läbipõetud südameinfarkt -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--10.4 Läbipõetud südameinfarkt -->
+							<code code="10.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Läbipõetud südameinfarkt"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--10.5 Südame rütmihäired -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--10.5 Südame rütmihäired -->
+							<code code="10.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Südame rütmihäired"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--10.6 On tehtud südamesondeerimine-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--10.6 On tehtud südamesondeerimine-->
+							<code code="10.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="On tehtud südamesondeerimine"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--10.7 On paigaldatud südamerütmur-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--10.7 On paigaldatud südamerütmur-->
+							<code code="10.7" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="On paigaldatud südamerütmur"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--10.8 On tehtud südameoperatsioon-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--10.8 On tehtud südameoperatsioon-->
+							<code code="10.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="On tehtud südameoperatsioon"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--10.9 Muu haigus/seisund/sümptom (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--10.9 Muu haigus/seisund/sümptom (palun täpsustage)-->
+							<code code="10.9" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (Süda ja veresoonkond)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>I15.9 - Täpsustamata sekundaarne hüpertensioon</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>I50.1  - Vasaku vatsakese puudulikkus</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="I15.9" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Täpsustamata sekundaarne hüpertensioon" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="I50.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Vasaku vatsakese puudulikkus" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--11. LUUD, LIIGESED JA LIHASED-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 11. Luud, liigesed ja lihased -->
+					<code code="11" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Luud, liigesed ja lihased"/>
+					<!-- sektsiooni pealkiri -->
+					<title>11. Luud, liigesed ja lihased</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Liigesejäikus</caption>
+							</item>
+							<item>
+								<caption>Jäseme osaline või täielik halvatus (palun täpsustage)</caption>
+							</item>
+							<item>
+								<caption>Jäseme või selle osa puudumine (palun täpsustage)</caption>
+							</item>
+							<item>
+								<caption>Käte värisemine</caption>
+							</item>
+							<item>
+								<caption>Liigesevalu</caption>
+							</item>
+							<item>
+								<caption>Kaelavalu</caption>
+							</item>
+							<item>
+								<caption>Õlavöötmevalu</caption>
+							</item>
+							<item>
+								<caption>Alaseljavalu</caption>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 11.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 11.1 Kaebused puuduvad-->
+							<code code="11.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--11.2 Liigesejäikus-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--11.2 Liigesejäikus-->
+							<code code="11.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Liigesejäikus"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--11.3 Jäseme osaline või täielik halvatus (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--11.3 Jäseme osaline või täielik halvatus (palun täpsustage)-->
+							<code code="11.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Jäseme osaline või täielik halvatus (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--11.4 Jäseme või selle osa puudumine (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--11.4 Jäseme või selle osa puudumine (palun täpsustage)-->
+							<code code="11.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Jäseme või selle osa puudumine (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--11.5 Käte värisemine -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--11.5 Käte värisemine -->
+							<code code="11.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Käte värisemine"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--11.6 Liigesevalu-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--11.6 Liigesevalu-->
+							<code code="11.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Liigesevalu"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--11.7 Kaelavalu-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--11.7 Kaelavalu-->
+							<code code="11.7" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaelavalu"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--11.8 Õlavöötmevalu-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--11.8 Õlavöötmevalu-->
+							<code code="11.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Õlavöötmevalu"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--11.9 Alaseljavalu-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--11.9 Alaseljavalu-->
+							<code code="11.9" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Alaseljavalu"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--11.10 Muu haigus/seisund/sümptom (palun täpsustage)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--11.10 Muu haigus/seisund/sümptom (palun täpsustage)-->
+							<code code="11.10" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (Tugi- ja liikumisaparaat)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>M81.2  - Tegevusetuse osteoporoos</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>M75.0 - Õlaliigese periartriit e liigeseümbruse põletik</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="M81.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Tegevusetuse osteoporoos" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="M75.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Õlaliigese periartriit e liigeseümbruse põletik" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--12. NAKKUSHAIGUSED ALGUS-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 12. Nakkushaigused  -->
+					<code code="12" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Nakkushaigused"/>
+					<!-- sektsiooni pealkiri -->
+					<title>12. Nakkushaigused</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Teadaolevalt ei ole põdenud</caption>
+							</item>
+							<item>
+								<caption>Tuberkuloos</caption>
+							</item>
+							<item>
+								<caption>Viirushepatiit ehk nakkuslik kollatõbi</caption>
+							</item>
+							<item>
+								<caption>HIV kandja</caption>
+							</item>
+							<item>
+								<caption>AIDS</caption>
+							</item>
+							<item>
+								<caption>Muu haigus (palun täpsustage, millised ja millal)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!--12.1 Teadaolevalt ei ole põdenud  -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--12.1 Teadaolevalt ei ole põdenud  -->
+							<code code="12.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Teadaolevalt ei ole põdenud"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--12.2 Tuberkuloos-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--12.2 Tuberkuloos-->
+							<code code="12.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Tuberkuloos"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--12.3 Viirushepatiit-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--12.3 Viirushepatiit-->
+							<code code="12.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Viirushepatiit"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--12.4 HIV kandja-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--12.4 HIV kandja-->
+							<code code="12.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="HIV kandja"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--12.5 AIDS -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--12.5 AIDS -->
+							<code code="12.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="AIDS"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--12.6 Muu haigus (palun täpsustage, millised ja millal)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--12.6 Muu haigus (palun täpsustage, millised ja millal)-->
+							<code code="12.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus (palun täpsustage, millised ja millal)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (Nakkushaigused)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>A63.8  - Peamiselt suguliselt levivad muud täpsustatud haigused</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>A64 - Suguliselt leviv täpsustamata haigus</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="A63.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Peamiselt suguliselt levivad muud täpsustatud haigused" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="A64" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Suguliselt leviv täpsustamata haigus" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--13. MUUD KROONILISED HAIGUSED-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 13.Muud kroonilised haigused, seisundid või sümptomid, mida eespool ei kirjeldatud -->
+					<code code="13" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muud kroonilised haigused, seisundid või sümptomid, mida eespool ei kirjeldatud"/>
+					<!-- sektsiooni pealkiri -->
+					<title>13. Muud kroonilised haigused, seisundid või sümptomid, mida eespool ei kirjeldatud</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Puuduvad</caption>
+							</item>
+							<item>
+								<caption>Haigus/seisund/sümptom (palun täpsustage, millised ja millal)</caption>
+							</item>
+						</list>
+					</text>
+					<!-- tekstilise kirjelduse lõpp-->
+					<!--Mall: Küsimus-->
+					<!--13.1 Puuduvad -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--13.1 Puuduvad -->
+							<code code="13.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--13.2 Haigus/seisund/sümptom (palun täpsustage, millised ja millal)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--13.2 Haigus/seisund/sümptom (palun täpsustage, millised ja millal)-->
+							<code code="13.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Haigus/seisund/sümptom (palun täpsustage, millised ja millal)"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!--14. SENINE RAVI-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 14.Senine ravi -->
+					<code code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Senine ravi"/>
+					<!-- sektsiooni pealkiri -->
+					<title>14. Senine ravi</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kas olete välismaal saanud  haiglaravi või käinud arsti vastuvõtul? Palun täpsustage millal, kus, ja millega seoses</caption>
+							</item>
+							<item>
+								<!--Naistelt-->
+								<caption>Kas tarvitate regulaarselt mingeid ravimeid (sh rasestumisvastaseid vahendeid)? Palun loetlege, milliseid</caption>
+								<!-- Meestelt: <caption>Kas tarvitate regulaarselt mingeid ravimeid? Palun loetlege, milliseid</caption> -->
+								<list>
+									<item>
+										<caption>Ravimid</caption>
+										<content>26.03.2013, FLUDERIN, Tavaretsept nr 123</content>
+										<content>26.03.2013, Pneumokokk, puhastatud polüsahhariidantigeen, Tavaretsept nr 1234</content>
+									</item>
+								</list>
+							</item>
+							<item>
+								<caption>Kas olete viibinud haiglaravil?</caption>
+								<list>
+									<item>
+										<caption>Haigusjuhtum</caption>
+										<content>31.01.2007 - 15.02.2007, SA Põhja-Eesti Regionaalhaigla, Statsionaarne epikriis nr 111</content>
+										<content>31.01.2011 - 15.02.2011, SA Põhja-Eesti Regionaalhaigla, Statsionaarne epikriis nr 1111</content>
+									</item>
+								</list>
+							</item>
+							<item>
+								<caption>Kas teid on opereeritud? Palun täpsustage, millal, mille tõttu</caption>
+								<list>
+									<item>
+										<caption>Operatsioon</caption>
+										<content>10.02.2007, NGD01 - Pőlve meniski artroskoopiline operatsioon, Statsionaarne epikriis nr 111</content>
+										<content>10.02.2011, NGD01 - Pőlve meniski artroskoopiline operatsioon, Statsionaarne epikriis nr 1111</content>
+									</item>
+								</list>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!--14.1 Kas olete välismaal saanud  haiglaravi või käinud arsti vastuvõtul? Palun täpsustage millal, kus, ja millega seoses-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--14.1 Kas olete välismaal saanud  haiglaravi või käinud arsti vastuvõtul? Palun täpsustage millal, kus, ja millega seoses-->
+							<code code="14.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas olete välismaal saanud  haiglaravi või käinud arsti vastuvõtul? Palun täpsustage millal, kus, ja millega seoses"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!-- Naistelt: 14.2 Kas arst on määranud teile regulaarseks tarvitamiseks ravimeid (sh rasestumisvastaseid vahendeid)? Palun loetlege, milliseid?-->
+					<!-- Meestelt: 14.3 Kas arst on määranud teile regulaarseks tarvitamiseks ravimeid? Palun loetlege, milliseid?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- Naistelt: 14.2 Kas tarvitate regulaarselt mingeid ravimeid (sh rasestumisvastaseid vahendeid)? Palun loetlege, milliseid-->
+							<!-- Meestelt: 14.3 Kas tarvitate regulaarselt mingeid ravimeid? Palun loetlege, milliseid-->
+							<code code="14.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas tarvitate regulaarselt mingeid ravimeid (sh rasestumisvastaseid vahendeid)? Palun loetlege, milliseid"/>
+							<!--Viide ravimile 1-->
+							<entryRelationship typeCode="REFR">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi andmete tüüp (tehniline)-->
+									<code code="PRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.1" codeSystemName="Ravimi andmete tüüp" displayName="Retsepti andmed"/>
+									<consumable>
+										<manufacturedProduct>
+											<manufacturedMaterial>
+												<!-- toimeaine ATC kood ja nimetus
+												<code code="J07AL01" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC" displayName="Pneumokokk, puhastatud polüsahhariidantigeen"/>-->
+												<epsos:asContent classCode="CONT">
+													<epsos:containerPackagedMedicine classCode="CONT" determinerCode="INSTANCE">
+														<!--pakend-->
+														<epsos:code code="1528309" codeSystem="1.3.6.1.4.1.28284.6.2.4.44" codeSystemName="Ravimipreparaadi kood" displayName="FLUDERIN"/>
+													</epsos:containerPackagedMedicine>
+												</epsos:asContent>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<author>
+										<!-- dokumendi (retsepti) kuupäev-->
+										<time value="20130326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90003"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Ustav</family>
+													<given>Juhan</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="123"/>
+											<!-- dokumendi tüüp-->
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.2.41.1" codeSystemName="ER_Retsepti liik" displayName="Tavaretsept"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</substanceAdministration>
+							</entryRelationship>
+							<!--Viide ravimile 2-->
+							<entryRelationship typeCode="REFR">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi andmete tüüp (tehniline)-->
+									<code code="PRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.1" codeSystemName="Ravimi andmete tüüp" displayName="Retsepti andmed"/>
+									<!-- toimeaine -->
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<!-- toimeaine ATC kood ja nimetus-->
+												<code code="J07AL01" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC" displayName="Pneumokokk, puhastatud polüsahhariidantigeen"/>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<author>
+										<!-- dokumendi (retsepti) kuupäev-->
+										<time value="20130326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90003"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Ustav</family>
+													<given>Juhan</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="1234"/>
+											<!-- dokumendi tüüp-->
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.2.41.1" codeSystemName="ER_Retsepti liik" displayName="Tavaretsept"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</substanceAdministration>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--14.4 Kas olete viibinud haiglaravil?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--14.4 Kas olete viibinud haiglaravil?-->
+							<code code="14.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas olete viibinud haiglaravil?"/>
+							<!--Viide statsionaarsele haigusjuhtumile 1-->
+							<entryRelationship typeCode="REFR">
+								<encounter classCode="ENC" moodCode="EVN">
+									<code code="STAT" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Statsionaarne haigusjuht"/>
+									<!-- haigusjuhtumi algus- ja lõppaeg -->
+									<effectiveTime>
+										<!-- haigusjuhtumi alguskuupäev-->
+										<low value="20070131"/>
+										<!-- haigusjuhtumi lõppkuupäev-->
+										<high value="20070215"/>
+									</effectiveTime>
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90003"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Ustav</family>
+													<given>Juhan</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="111"/>
+											<!-- dokumendi tüüp-->
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</encounter>
+							</entryRelationship>
+							<!--Viide statsionaarsele haigusjuhtumile 2-->
+							<entryRelationship typeCode="REFR">
+								<encounter classCode="ENC" moodCode="EVN">
+									<code code="STAT" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="Statsionaarne haigusjuht"/>
+									<!-- haigusjuhtumi algus- ja lõppaeg -->
+									<effectiveTime>
+										<!-- haigusjuhtumi alguskuupäev-->
+										<low value="20110131"/>
+										<!-- haigusjuhtumi lõppkuupäev-->
+										<high value="20110215"/>
+									</effectiveTime>
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20110326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90003"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Ustav</family>
+													<given>Juhan</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="1111"/>
+											<!-- dokumendi tüüp-->
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</encounter>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--14.5 Kas teid on opereeritud? Palun täpsustage, millal, mille tõttu?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--14.5 Kas teid on opereeritud? Palun täpsustage, millal, mille tõttu?-->
+							<code code="14.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas teid on opereeritud? Palun täpsustage, millal, mille tõttu"/>
+							<!--Viide operatsioonile 1-->
+							<entryRelationship typeCode="REFR">
+								<procedure classCode="PROC" moodCode="EVN">
+									<code code="NGD01" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP EE" displayName="Pőlve meniski artroskoopiline operatsioon">
+										<!-- lisakoodid-->
+										<qualifier>
+											<value code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP EE" displayName="Nimetus"/>
+										</qualifier>
+									</code>
+									<!--staatus-->
+									<statusCode code="completed"/>
+									<!-- operatsiooni aeg-->
+									<effectiveTime value="20070211"/>
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070210"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90002"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Kass</family>
+													<given>Ants</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="111"/>
+											<!-- dokumendi tüüp-->
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</procedure>
+							</entryRelationship>
+							<!--Viide operatsioonile 2-->
+							<entryRelationship typeCode="REFR">
+								<procedure classCode="PROC" moodCode="EVN">
+									<code code="NGD01" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP EE" displayName="Pőlve meniski artroskoopiline operatsioon">
+										<!-- lisakoodid-->
+										<qualifier>
+											<value code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP EE" displayName="Nimetus"/>
+										</qualifier>
+									</code>
+									<!--staatus-->
+									<statusCode code="completed"/>
+									<!-- operatsiooni aeg-->
+									<effectiveTime value="20110211"/>
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20110210"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90002"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Kass</family>
+													<given>Ants</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="1111"/>
+											<!-- dokumendi tüüp-->
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</procedure>
+							</entryRelationship>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!--15. TRAUMAD-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!--sektsiooni kood: 15. Traumad-->
+					<code code="15" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Traumad"/>
+					<!-- sektsiooni pealkiri -->
+					<title>15. Traumad</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Puuduvad</caption>
+							</item>
+							<item>
+								<caption>Luumurrud (palun täpsustage, millised ja millal)</caption>
+							</item>
+							<item>
+								<caption>Muud olulised vigastused (palun täpsustage, millised ja millal)</caption>
+							</item>
+						</list>
+					</text>
+					<!-- tekstilise kirjelduse lõpp-->
+					<!--Mall: Küsimus-->
+					<!-- 15.1 Puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 15.1 Puuduvad-->
+							<code code="15.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!-- 15.2 Luumurrud (palun täpsustage, millised ja millal)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 15.2 Luumurrud (palun täpsustage, millised ja millal)-->
+							<code code="15.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Luumurrud (palun täpsustage, millised ja millal)"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--15.3 Muud olulised vigastused (palun täpsustage, millised ja millal)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--15.3 Muud olulised vigastused (palun täpsustage, millised ja millal)-->
+							<code code="Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muud olulised vigastused (palun täpsustage, millised ja millal)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (Traumad)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>S01.0 - Pealae lahtine haav</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>S03.0 - Alalõuanihestus</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="S01.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Pealae lahtine haav" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="S03.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Alalõuanihestus" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--16. Ainult naistel-->
+			<!--16.  KAS OLETE PRAEGU RASE?-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!--sektsiooni kood: 16.Kas olete praegu rase?  -->
+					<code code="16" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas olete praegu rase?"/>
+					<!-- sektsiooni pealkiri -->
+					<title>16. Kas olete praegu rase?</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kas olete praegu rase?</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!--16. Kas olete praegu rase?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--16. Kas olete praegu rase?-->
+							<code code="16" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas olete praegu rase?"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!--17.  NAHAHAIGUSED: millal põdenud, milliseid? -->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 17. Nahahaigused: millal põdenud, milliseid? -->
+					<code code="17" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Nahahaigused: millal põdenud, milliseid?"/>
+					<!-- sektsiooni pealkiri -->
+					<title>17. Nahahaigused: millal põdenud, milliseid?</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Nahahaigused: millal põdenud, milliseid?</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 17. Nahahaigused: millal põdenud, milliseid?-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--17. Nahahaigused: millal põdenud, milliseid? -->
+							<code code="17" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Nahahaigused: millal põdenud, milliseid?"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (Nahahaigused)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>L50.0  - Allergiline nõgeslööve</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>L50.8 - Perioodiliselt korduv nõgeslööve</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="L50.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Allergiline nõgeslööve" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="L50.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Perioodiliselt korduv nõgeslööve" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--18. SEEDEELUNDID-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 18. Seedeelundid-->
+					<code code="18" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Seedeelundid"/>
+					<!-- sektsiooni pealkiri -->
+					<title>18. Seedeelundid</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Maksahaigused</caption>
+							</item>
+							<item>
+								<caption>Sapikivid</caption>
+							</item>
+							<item>
+								<caption>Mao- ja kaksteistsõrmiksoole haavandid</caption>
+							</item>
+							<item>
+								<caption>Haavandiline koliit või Crohni tõbi</caption>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 18.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 18.1 Kaebused puuduvad-->
+							<code code="18.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!-- 18.2 Maksahaigused-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 18.2 Maksahaigused-->
+							<code code="18.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Maksahaigused"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--18.3 Sapikivid-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--18.3 Sapikivid-->
+							<code code="18.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Sapikivid"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--18.4 Mao- ja kaksteistsõrmiksoole haavandid-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--18.4 Mao- ja kaksteistsõrmiksoole haavandid-->
+							<code code="18.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Mao- ja kaksteistsõrmiksoole haavandid"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--18.5 Haavandiline koliit või Crohni tõbi-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--18.5 Mao- ja kaksteistsõrmiksoole haavandid-->
+							<code code="18.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Haavandiline koliit või Crohni tõbi"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--18.6 Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--18.6 Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)-->
+							<code code="18.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (Seedeelundid)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>K25.3 - Maohaavand, äge ilma hemorraagia või perforatsioonita</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>K30 - Düspepsia e seedehäire</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="K25.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Maohaavand, äge ilma hemorraagia või perforatsioonita" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="K30" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Düspepsia e seedehäire" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--19. KUSE-JA SUGUELUNDID-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 19. Kuse- ja suguelundid -->
+					<code code="19" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kuse- ja suguelundid"/>
+					<!-- sektsiooni pealkiri -->
+					<title>19.   Kuse- ja suguelundid</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Neerude haigused</caption>
+								<list>
+									<item>
+										<caption>Neerukivitõbi</caption>
+									</item>
+									<item>
+										<caption>Neerupuudulikkus</caption>
+									</item>
+								</list>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 19.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 19.1 Kaebused puuduvad-->
+							<code code="19.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!-- 19.2 Neerude haigused-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 19.2 Neerude haigused-->
+							<code code="19.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Neerude haigused"/>
+							<!--Mall: Alamküsimus-->
+							<!-- 19.2.1 Neerukivitõbi-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="RQO">
+									<!--Küsimuse kood-->
+									<!-- 19.2.1 Neerukivitõbi-->
+									<code code="19.2.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Neerukivitõbi"/>
+								</observation>
+							</entryRelationship>
+							<!--Mall: Alamküsimus-->
+							<!-- 19.2.2 Neerupuudulikkus-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="RQO">
+									<!--Küsimuse kood-->
+									<!-- 19.2.2 Neerupuudulikkus-->
+									<code code="19.2.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Neerupuudulikkus"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--19.3 Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--19.3 Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)-->
+							<code code="19.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (Kuse- ja suguelundid)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>N01.0 - Kiirelt progresseeruv nefriidisündroom + väike glomeerulite abnormsus</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>N04.0 - Nefroosisündroom + väike glomeerulite abnormsus</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="N01.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Kiirelt progresseeruv nefriidisündroom + väike glomeerulite abnormsus" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="N04.0" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Nefroosisündroom + väike glomeerulite abnormsus" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+				<!-- KUSE_ JA ERITUSELUNDID LÕPP-->
+			</component>
+			<!--20.   VEREHAIGUSED-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 20.Verehaigused -->
+					<code code="20" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Verehaigused"/>
+					<!-- sektsiooni pealkiri -->
+					<title>20. Verehaigused</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kaebused puuduvad</caption>
+							</item>
+							<item>
+								<caption>Verehaigused</caption>
+								<list>
+									<item>
+										<caption>Aneemia ehk kehvveresus</caption>
+									</item>
+								</list>
+							</item>
+							<item>
+								<caption>Muu haigus/seisund/sümptom (palun täpsustage)</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!-- 20.1 Kaebused puuduvad-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 20.1 Kaebused puuduvad-->
+							<code code="20.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kaebused puuduvad"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--20.2 Verehaigused-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--20.2 Verehaigused-->
+							<code code="20.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Verehaigused"/>
+							<!--Mall: Alamküsimus-->
+							<!--20.2.1 Aneemia ehk kehvveresus-->
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="RQO">
+									<!--Küsimuse kood-->
+									<!--20.2.1 Aneemia ehk kehvveresus-->
+									<code code="20.2.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Aneemia ehk kehvveresus"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--20.3 Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--20.3 Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)-->
+							<code code="20.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu haigus/seisund/sümptom (palun täpsustage, millised ja millal)"/>
+						</observation>
+					</entry>
+					<!--Põetud haigused (Verehaigused)-->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>D50.9  - Täpsustamata rauavaegusaneemia</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+										<tr>
+											<td>D51.8 - Muud B12-vitamiinivaegusaneemiad</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="D50.9" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Täpsustamata rauavaegusaneemia" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!--Põetud haigus 2-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="D51.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Muud B12-vitamiinivaegusaneemiad" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+			<!--21. KASUTAN JÄRGMISI MEDITSIINISEADMEID/ABIVAHENDEID-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 21. Kasutan järgmisi meditsiiniseadmeid/abivahendeid  -->
+					<code code="21" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kasutan järgmisi meditsiiniseadmeid/abivahendeid"/>
+					<!-- sektsiooni pealkiri -->
+					<title>21. Kasutan järgmisi meditsiiniseadmeid/abivahendeid</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Ei kasuta</caption>
+							</item>
+							<item>
+								<caption>Prillid</caption>
+							</item>
+							<item>
+								<caption>Kontaktläätsed</caption>
+							</item>
+							<item>
+								<caption>Kuuldeaparaat/kohleaarimplantaat</caption>
+							</item>
+							<item>
+								<caption>Käeprotees</caption>
+							</item>
+							<item>
+								<caption>Jalaprotees</caption>
+							</item>
+							<item>
+								<caption>Liikumise abivahend</caption>
+							</item>
+							<item>
+								<caption>CPAP või mitteinvasiivse ventilatsiooni seade</caption>
+							</item>
+							<item>
+								<caption>Intraoraalne uneapnoe seade</caption>
+							</item>
+							<item>
+								<caption>Muu abivahend (palun täpsustage, milline)</caption>
+							</item>
+						</list>
+					</text>
+					<!-- tekstilise kirjelduse lõpp-->
+					<!--Mall: Küsimus-->
+					<!-- 21.1  Ei kasuta-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!-- 21.1  Ei kasuta-->
+							<code code="21.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Ei kasuta"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--21.2 Prillid-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--21.2 Prillid-->
+							<code code="21.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Prillid"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--21.3 Kontaktläätsed-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--21.3 Kontaktläätsed-->
+							<code code="21.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kontaktläätsed"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--21.4 Kuuldeaparaat/kohleaarimplantaat-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--21.4 Kuuldeaparaat/kohleaarimplantaat-->
+							<code code="21.4" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kuuldeaparaat/kohleaarimplantaat"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--21.5 Käeprotees-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--21.5 Käeprotees-->
+							<code code="21.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Käeprotees"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--21.6 Jalaprotees-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--21.6 Jalaprotees-->
+							<code code="21.6" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Jalaprotees"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--21.7 Liikumise abivahend-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--21.7 Liikumise abivahend-->
+							<code code="21.7" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Liikumise abivahend"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--21.9 CPAP või mitteinvasiivse ventilatsiooni seade-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--21.9 CPAP või mitteinvasiivse ventilatsiooni seade-->
+							<code code="21.9" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="CPAP või mitteinvasiivse ventilatsiooni seade"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--21.10 Intraoraalne uneapnoe seade-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--21.10 Intraoraalne uneapnoe seade-->
+							<code code="21.10" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Intraoraalne uneapnoe seade"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--21.8 Muu abivahend (palun täpsustage, milline)-->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--21.8 Muu abivahend (palun täpsustage, milline)-->
+							<code code="21.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Muu abivahend (palun täpsustage, milline)"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<!--22. Uni-->
+			<!--Mall: Küsimuse sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kood: 22.Uni -->
+					<code code="22" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Uni"/>
+					<!-- sektsiooni pealkiri -->
+					<title>22. Uni</title>
+					<!-- tekstiline kirjeldus-->
+					<text>
+						<list>
+							<item>
+								<caption>Kas Te norskate valjult (valjemini kui tavaline kõne, või Teie norskamist on kosta kõrvalruumi ka siis, kui magamistoa uks on suletud)?</caption>
+							</item>
+							<item>
+								<caption>Kas Te tunnete end sageli mitteväljapuhanuna, väsinuna või unisena päevasel ajal?</caption>
+							</item>
+							<item>
+								<caption>Kas Teil on täheldatud uneaegseid hingamisseisakuid?</caption>
+							</item>
+						</list>
+					</text>
+					<!--Mall: Küsimus-->
+					<!--22.1 Kas Te norskate valjult (valjemini kui tavaline kõne, või Teie norskamist on kosta kõrvalruumi ka siis, kui magamistoa uks on suletud)? -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--22.1 Kas Te norskate valjult (valjemini kui tavaline kõne, või Teie norskamist on kosta kõrvalruumi ka siis, kui magamistoa uks on suletud)?-->
+							<code code="22.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas Te norskate valjult (valjemini kui tavaline kõne, või Teie norskamist on kosta kõrvalruumi ka siis, kui magamistoa uks on suletud)?"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--22.2 Kas Te tunnete end sageli mitteväljapuhanuna, väsinuna või unisena päevasel ajal? -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--22.2 Kas Te tunnete end sageli mitteväljapuhanuna, väsinuna või unisena päevasel ajal?-->
+							<code code="22.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas Te tunnete end sageli mitteväljapuhanuna, väsinuna või unisena päevasel ajal?"/>
+						</observation>
+					</entry>
+					<!--Mall: Küsimus-->
+					<!--22.3 Kas Teil on täheldatud uneaegseid hingamisseisakuid? -->
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="RQO">
+							<!--Küsimuse kood-->
+							<!--22.3 Kas Teil on täheldatud uneaegseid hingamisseisakuid?-->
+							<code code="22.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Kas Teil on täheldatud uneaegseid hingamisseisakuid?"/>
+						</observation>
+					</entry>
+					<!-- Põetud haigused -->
+					<component>
+						<section>
+							<code code="11348-0" codeSystem="1.3.6.1.4.1.28284.6.2.1.269.2" codeSystemName="Tervisedeklaratsiooni koosseis" displayName="Põetud haigused"/>
+							<title>Põetud haigused</title>
+							<text>
+								<table>
+									<tbody>
+										<tr>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Arsti sõnaline diagnoos</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>G47.3  - Uneapnoe</td>
+											<td>Arsti sõnaline diagnoos</td>
+											<td>Ambulatoorne epikriis nr 12345</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Põetud haigus 1-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="G47.3 " codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Uneapnoe" xsi:type="CD">
+										<!-- arsti poolt sisestatud vabatekst -->
+										<originalText>Arsti sõnaline diagnoos</originalText>
+									</value>
+									<!-- allikas (autor)-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Põik</family>
+													<given>Mai</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!-- asutuse nimetus -->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- andmete allika (dokumendi) algus-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="DokumendiNROID" extension="12345"/>
+											<!-- dokumendi tüüp-->
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>

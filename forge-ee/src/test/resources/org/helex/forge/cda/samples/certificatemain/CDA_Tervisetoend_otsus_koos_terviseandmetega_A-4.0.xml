@@ -1,0 +1,1010 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/4.0/XSL/certificatemain.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns:epsos="urn:epsos-org:ep:medication" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">	
+	<!-- Mall: Tehniline dokumendi tüüp -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Mall: Standardi versiooni number: Tervisetõendi otsus koos terviseandmetega, versioon 1-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.250.1"/>
+	<!-- Mall: Dokumendi number -->
+	<!-- Dokumendi numbri OID ja dokumendi number peavad moodustama unikaalse kombinatsiooni üle kõikide TIS dokumentide. Tervisetõendi OID on 1.3.6.1.4.1.28284.6.2.4.79-->
+	<id root="1.3.6.1.4.1.28284.6.2.4.79" extension="20130401195030861"/>
+	<!-- Mall: Dokumendi tüüp: 80.A - A-tervisetõend, 80.B - B-tervisetõend või 80.C - C-tervisetõend  -->
+	<code code="80.A" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.2" codeSystemName="Dokumendi tüüp" displayName="A-tervisetõend"/>
+	<!-- Mall: Pealkiri -->
+	<title>A-tervisetõend</title>
+	<!-- Mall: Kehtivuse vahemik: tervisetõendi väljastamise aeg ja kehtivuse lõpp-->
+	<effectiveTime xsi:type="IVL_TS">
+		<low value="20130411145030"/>
+		<high value="20230410"/>
+	</effectiveTime>
+	<!--Mall: Konfidentsiaalsus-->
+	<!-- konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<!--konfidentsiaalsuse tunnus arstile-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!-- Mall: Keel -->
+	<languageCode code="EST"/>
+	<!--Mall: Versiooni number-->
+	<versionNumber value="1"/>
+	<!-- Mall: Patsient_tervisetõend-->
+	<recordTarget typeCode="RCT">
+		<!-- Dokumendiga seotud patsiendi roll -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- Patsiendi isikukood -->
+			<!-- OID sõltub, kas tegu on Eesti isikukoodi omava isiku või välisriigi isikuga-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!-- Patsiendi tegelik aadress PP-st või viimasest meditsiinidokumendist. Kui puudub, siis RR aadress-->
+			<addr use="PHYS">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<county>Harju maakond</county>
+				<city>Tallinn</city>
+				<!-- streetAddressLine kasutatakse mitte-struktureeritud aadressi korral-->
+				<!--<streetAddressLine>Toompuiestee 12-2, Tallinn, 50706 Harju, Eesti</streetAddressLine>-->
+				<streetName>Toompuiestee</streetName>
+				<houseNumber>12</houseNumber>-->
+				<additionalLocator>2</additionalLocator>
+				<!-- EHAK klassifikaatori kood-->
+				<unitID>0298</unitID>
+				<postalCode>10137</postalCode>
+			</addr>
+			<!--Patsiendi kontaktandmed Patsiendiportaalist või viimasest meditsiinidokumendist-->
+			<telecom value="tel:+3725000006"/>
+			<telecom value="mailto:ly.cuusk@example.org"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- Patsiendi nimi RR-st või viimasest meditsiinidokumendist (välisriigi isik)-->
+				<name>
+					<!-- Eesnimi -->
+					<given>Ly</given>
+					<!-- Perekonnanimi -->
+					<family>Cuusk</family>
+				</name>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!--autor 1: otsuse teinud tervishoiutöötaja-->
+	<!-- Mall: Tervishoiutöötaja_autor-->
+	<author typeCode="AUT">
+		<!-- dokumendi koostamise aeg-->
+		<time value="20130411145030"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- dokumendi koostaja tervishoiutöötaja (arsti) kood-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+			<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!-- Eriala kood ja nimetus-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E300" assigningAuthorityName="peremeditsiin"/>
+			</ext:asLicencedEntity>
+			<!-- tervishoiutöötaja tüüp (tehniline kood)-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!-- tervishoiutöötaja nime algus-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- tervishoiutöötaja eesnimi -->
+					<given>Mari</given>
+					<!-- tervishoiutöötaja perekonnanimi-->
+					<family>Mänd</family>
+				</name>
+			</assignedPerson>
+			<!-- tervishoiutöötaja nime lõpp-->
+			<!-- MALL: Tervishoiuasutus-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--TTO registrikood-->
+				<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+				<!--TTO litsentsi nr-->
+				<id root="1.3.6.1.4.1.28284.1" extension="L01730"/>
+				<!--TTO nimi-->
+				<name>OÜ Järveotsa Perearstikeskus</name>
+				<!--TTO kontaktid-->
+				<telecom value="tel:+3725000004"/>
+				<telecom value="fax:+3725000008"/>
+				<telecom value="mailto:tohter@example.org"/>
+				<!--TTO aadress-->
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harjumaa</county>
+					<city>Tallinn</city>
+					<streetAddressLine>Ehitajate tee 137</streetAddressLine>
+					<additionalLocator>Kabinet 302</additionalLocator>
+					<unitID>37784</unitID>
+					<postalCode>13517</postalCode>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!--autor 2: TIS (lisab terviseandmed)-->
+	<!--Mall: Autor_digiloo teatis-->
+	<author typeCode="AUT">
+		<!--Koostamise aeg-->
+		<time value="20130401195030"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- dokumendi koostaja kood (Digilugu)-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			<!-- Asutuse nimetus-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--Digilugu -->
+				<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!--Mall: Vastutaja-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja kood-->
+				<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+				<!-- vastutaja asutuse nimetus -->
+				<name>DL</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!-- Mall: Tervisetõend (CDA) Otsus sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- mis tüüpi sektsiooniga on tegu Final report (record artifact)  ConceptId: 445665009-->
+					<code code="TTDEC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.3" codeSystemName="Sektsiooni kodeering" displayName="Tervisetõendi otsus"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Tervisetõendi otsus</title>
+					<!-- tekstilise kirjelduse algus-->
+					<text>
+						<paragraph>
+							<caption>Otsus</caption>
+							<content>JAH tingimustega, 11.04.2013 - 10.04.2015</content>
+							<!--<content>Põhjendus</content>-->
+						</paragraph>
+						<list>
+							<caption>Mootorsõidukijuhi meditsiinilised piirangud</caption>
+							<item>Prillid või kontaktläätsed</item>
+							<item>kuuldeaparaat ühe kõrva jaoks</item>
+						</list>
+						<list>
+							<caption>Relvaloa piirangud</caption>
+							<item>Füüsiline puue, mis takistab relva õiget käsitsemist : Parema käe protees</item>
+						</list>
+					</text>
+					<!-- tekstilise kirjelduse lõpp-->
+					<!-- Mall: Tõendi otsus-->
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<!-- Otsus-->
+							<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.259.1" codeSystemName="Arsti otsus" displayName="Jah tingimustega"/>
+							<!--EI otsuse korral põhjendus - standardlause-->
+							<text>Patsiendi terviseseisund ei vasta A/B/C-tõendi nõuetele</text>
+							<!-- tervisetõendi kehtivuse algus ja lõpp st tervisetõendi väljastamise kuupäev ja kehtivuse lõpp-->
+							<effectiveTime xsi:type="IVL_TS">
+								<low value="20130411145030"/>
+								<high value="20150410"/>
+							</effectiveTime>
+							<!--Mall: Meditsiinilised piirangud (0..mitu)-->
+							<precondition>
+								<criterion classCode="COND" moodCode="EVN.CRT">
+									<code code="01.06 " codeSystem="1.3.6.1.4.1.28284.6.2.1.260.1" codeSystemName="Mootorsõidukijuhi meditsiinilised piirangud" displayName="Prillid või kontaktläätsed" xsi:type="CD"/>
+								</criterion>
+							</precondition>
+							<!--Mall: Meditsiinilised piirangud-->
+							<precondition>
+								<criterion classCode="COND" moodCode="EVN.CRT">
+									<code code="02.01" codeSystem="1.3.6.1.4.1.28284.6.2.1.260.1" codeSystemName="Mootorsõidukijuhi meditsiinilised piirangud" displayName="kuuldeaparaat ühe kõrva jaoks" xsi:type="CD"/>
+								</criterion>
+							</precondition>
+							<precondition>
+								<criterion classCode="COND" moodCode="EVN.CRT">
+									<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.261.1" codeSystemName="Relvaloa meditsiinilised piirangud" displayName="on narkootiliste ja psühhotroopsete ainete kasutamisest tingitud psüühika- või käitumishäirega" xsi:type="CD"/>
+								</criterion>
+							</precondition>
+						</act>
+					</entry>
+				</section>
+			</component>
+			<!--Mall: Tervisetõendi terviseandmed-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- mis tüüpi sektsiooniga on tegu "TTHEALTH"  - Isiku terviseandmed -->
+					<code code="TTHEALTH" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.3" codeSystemName="Sektsiooni kodeering" displayName="Isiku terviseandmed"/>
+					<!-- *****************************************-->
+					<!--Mall: Viimase 6 kuu jooksul välja kirjutatud ravimite sektsioon-->
+					<component>
+						<section>
+							<!--Sektsiooni kood: DRUGLST6 - Viimase 6 kuu jooksul välja kirjutatud retseptid-->
+							<code code="DRUGLST6" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.3" codeSystemName="Sektsiooni kodeering" displayName="Viimase 6 kuu jooksul välja kirjutatud retseptid"/>
+							<!--sektsiooni pealkiri-->
+							<title>Viimase 6 kuu jooksul välja kirjutatud retseptid</title>
+							<!--sektsiooni sisu inimloetaval kujul-->
+							<text>
+								<table border="1">
+									<tbody>
+										<tr>
+											<th>Retsepti koostamise kuupäev</th>
+											<th>Toimeaine/ravimi nimetus</th>
+											<th>Ravimvormi nimetus</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>17.03.2013</td>
+											<td>amoksitsiliin</td>
+											<td>õhukese polümeerikattega tablett</td>
+											<td>Statsionaarne epikriis nr 1130</td>
+										</tr>
+										<tr>
+											<td>15.05.2011</td>
+											<td>FLUDERIN</td>
+											<td>suukaudse lahuse pulber</td>
+											<td>Retsept nr 1000000387978</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!--Mall: Ravim tervisetõendil (1..mitu)-->
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi andmete tüüp (tehniline)-->
+									<code code="PRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.1" codeSystemName="Ravimi andmete tüüp" displayName="Retsepti andmed"/>
+									<!-- ravimvorm-->
+									<administrationUnitCode code="1256" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.9" codeSystemName="Ravimvormid" displayName="õhukese polümeerikattega tablett"/>
+									<!-- toimeaine -->
+									<consumable typeCode="CSM">
+										<manufacturedProduct classCode="MANU">
+											<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+												<!-- toimeaine ATC kood ja nimetus-->
+												<code code="J01CA04" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC" displayName="amoksitsilliin"/>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<!-- ravim lõpp-->
+									<!-- Mall: Allikas-->
+									<author>
+										<!-- retsepti koostamise aeg ehk ravimi välja kirjutamise kuupäev-->
+										<time value="20130317"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood või retsepti koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi või retsepti koostaja nimi-->
+												<name>
+													<family>Kuusk</family>
+													<given>Mari</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi või retsepti koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- Mall: Allikdokument-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.4" extension="1000000387978"/>
+											<!-- dokumendi tüüp-->
+											<code code="29305-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Retsept"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</substanceAdministration>
+							</entry>
+							<!--Mall: Ravim tervisetõendil -->
+							<entry typeCode="COMP">
+								<substanceAdministration classCode="SBADM" moodCode="EVN">
+									<!-- ravimi andmete tüüp (tehniline)-->
+									<code code="PRE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.1" codeSystemName="Ravimi andmete tüüp" displayName="Retsepti andmed"/>
+									<!-- ravimvorm-->
+									<administrationUnitCode code="1296" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.14" codeSystemName="Ravimvormid" displayName="suukaudse lahuse pulber"/>
+									<consumable>
+										<manufacturedProduct>
+											<manufacturedMaterial>
+												<epsos:asContent classCode="CONT">
+													<epsos:containerPackagedMedicine classCode="CONT" determinerCode="INSTANCE">
+														<!--pakend-->
+														<epsos:code code="1528309" codeSystem="1.3.6.1.4.1.28284.6.2.4.44" codeSystemName="Ravimipreparaadi kood" displayName="FLUDERIN"/>
+													</epsos:containerPackagedMedicine>
+												</epsos:asContent>
+											</manufacturedMaterial>
+										</manufacturedProduct>
+									</consumable>
+									<!-- ravim lõpp-->
+									<!-- Mall: Allikas-->
+									<author>
+										<!-- retsepti koostamise aeg ehk ravimi välja kirjutamise kuupäev-->
+										<time value="20130317"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood või retsepti koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi või retsepti koostaja nimi-->
+												<name>
+													<family>Kuusk</family>
+													<given>Mari</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi või retsepti koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- Mall: Allikdokument-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="111"/>
+											<!-- dokumendi tüüp-->
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+									<!-- andmete allika (dokumendi) lõpp-->
+								</substanceAdministration>
+							</entry>
+						</section>
+					</component>
+					<!-- *****************************************-->
+					<!-- Mall: Diagnooside sektsioon (tervisetõend)-->
+					<component typeCode="COMP">
+						<section classCode="DOCSECT" moodCode="EVN">
+							<!-- Sektsiooni kood: "DGN" Diagnoosid-->
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.3" codeSystemName="Sektsiooni kodeering" displayName="Diagnoosid"/>
+							<!-- sektsiooni pealkiri -->
+							<title>Põetud haigused (diagnoosid)</title>
+							<!--sektsiooni sisu inimloetaval kujul-->
+							<text>
+								<table border="1">
+									<tbody>
+										<tr>
+											<th>Kuupäev</th>
+											<th>Diagnoosi kood ja nimetus</th>
+											<th>Vastunäidustus</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>15.06.2011</td>
+											<td>J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused</td>
+											<td/>
+											<td>Ambulatoorne epikriis nr 1130</td>
+										</tr>
+										<tr>
+											<td>15.06.2011</td>
+											<td>G40.9 - Täpsustamata epilepsia</td>
+											<td>Suhteline; Epilepsiahoogu ei ole esinenud vähemalt ühe aasta jooksul</td>
+											<td>Ambulatoorne epikriis nr 1130</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!-- tekstilise kirjelduse lõpp -->
+							<!-- Mall: Diagnoos tervisetõendil (0.. mitu)-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi määramise kuupäev on haigusjuhtumi lõppkuupäev -->
+									<effectiveTime value="20110530"/>
+									<!-- diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="J06.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused" xsi:type="CD"/>
+									<!-- Mall: Allikas-->
+									<author>
+										<time value="20110515112345"/>
+										<assignedAuthor>
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+											<assignedPerson>
+												<name>
+													<given>Heldur</given>
+													<family>Loogus</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!--Mall: Allikdokument-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<id root="1.3.6.1.4.1.28284.1.26.2.2.3" extension="1130"/>
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!-- Mall: Diagnoos tervisetõendil-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!-- eristab mis liiki Observation kirjega on tegemist-->
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- diagnoosi määramise kuupäev -->
+									<effectiveTime value="20110530"/>
+									<!-- diagnoosi diagnoosi kood ja RHK-10 järgi vastav väärtus -->
+									<value code="G40.9" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" codeSystemName="RHK-10" displayName="Täpsustamata epilepsia" xsi:type="CD"/>
+									<!-- Mall: Allikas-->
+									<author>
+										<time value="20110515112345"/>
+										<assignedAuthor>
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+											<assignedPerson>
+												<name>
+													<given>Heldur</given>
+													<family>Loogus</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- Mall: Allikdokument-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<id root="1.3.6.1.4.1.28284.1.26.2.2.3" extension="1130"/>
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+									<!--Mall: Mittevastavus-->
+									<reference typeCode="SPRT">
+										<externalObservation>
+											<!--mittevastavuse kood-->
+											<code code="G40.9" codeSystem="1.3.6.1.4.1.28284.6.2.1.263.1" codeSystemName="A-tervisetõendi absoluut vastunäidustused (RHK-10)" displayName="Täpsustamata epilepsia">
+											<originalText>Epilepsiahoogu ei ole esinenud vähemalt ühe aasta jooksul</originalText>
+												<qualifier>
+													<!--mittevastavuse liik: Suhteline (code= 29920004) või absoluutne (code=56136002) -->
+													<value xsi:type="CD" code="29920004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Suhteline"/>
+												</qualifier>
+											</code>
+										</externalObservation>
+									</reference>
+								</observation>
+							</entry>
+						</section>
+					</component>
+					<!-- *****************************************-->
+					<!--Mall: Operatsiooni sektsioon-->
+					<component typeCode="COMP">
+						<section classCode="DOCSECT" moodCode="EVN">
+							<!--Sektsiooni kodeering SUR - Operatsioonid-->
+							<code code="SUR" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.3" codeSystemName="Sektsiooni kodeering" displayName="Operatsioonid"/>
+							<!-- sektsiooni pealkiri -->
+							<title>Operatsioonid</title>
+							<!--sektsiooni sisu inimloetaval kujul-->
+							<text>
+								<table border="1">
+									<tbody>
+										<tr>
+											<th>Teostamise kuupäev</th>
+											<th>Operatsioon</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>02.02.2007</td>
+											<td>Põlveliigese esmane proteesimine totaalse proteesiga</td>
+											<td>Statsionaarne epikriis nr 111</td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!-- tekstilise kirjelduse lõpp -->
+							<!--Mall: TSK Operatsioon-->
+							<entry typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<!-- kirurgilise protseduuri kood-->
+									<code code="NGB40" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP EE" displayName="Põlveliigese esmane proteesimine totaalse proteesiga"/>
+									<!-- operatsiooni teostamise aeg-->
+									<effectiveTime value="20070202"/>
+									<!--Mall: Allikas-->
+									<author>
+										<!-- dokumendi kuupäev-->
+										<time value="20070326"/>
+										<assignedAuthor>
+											<!-- dokumendi koostaja tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90002"/>
+											<assignedPerson>
+												<!-- dokumendi koostaja nimi-->
+												<name>
+													<family>Kass</family>
+													<given>Ants</given>
+												</name>
+											</assignedPerson>
+											<!-- dokumendi koostaja TTO asutus-->
+											<representedOrganization>
+												<!-- asutuse (TTO) registrikood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!-- asutuse nimetus -->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!--Mall: Allikdokument-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<!-- dokumendi number-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="111"/>
+											<!-- dokumendi tüüp-->
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Statsionaarne epikriis"/>
+											<!-- dokumendi versiooni number-->
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+									<!-- andmete allika (dokumendi) lõpp-->
+								</procedure>
+							</entry>
+							<!-- operatsioon lõpp-->
+						</section>
+					</component>
+					<!-- *****************************************-->
+					<!--Mall: Põhjendus-->
+					<!--Eitava otsuse korral sisestab arst põhjenduse (põhjendus kuulub isiku terviseandmete alla)-->
+					<component typeCode="COMP">
+						<section classCode="DOCSECT" moodCode="EVN">
+							<!--sektsiooni kood "REASON"-->
+							<code code="REASON" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.3" codeSystemName="Sektsiooni kodeering" displayName="Põhjendus"/>
+							<!--sektsooni pealkiri-->
+							<title>Põhjendus</title>
+							<!--põhjendus-->
+							<text>
+								<paragraph ID="REASON">
+									<content>Vabatekstiline põhjendus</content>
+								</paragraph>
+							</text>
+						</section>
+					</component>
+					<!-- *****************************************-->
+					<!--Mall: Täiendavad uuringud sektsioon-->
+					<component typeCode="COMP">
+						<section classCode="DOCSECT" moodCode="EVN">
+							<!--Sektsiooni kood TTPROC-->
+							<code code="TTPROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.3" codeSystemName="Sektsiooni kodeering" displayName="Tervisetõendi täiendavad leiud ja uuringud"/>
+							<!-- sektsiooni pealkiri -->
+							<title>Täiendavad uuringud</title>
+							<!--sektsiooni sisu inimloetaval kujul-->
+							<text>
+								<table border="1">
+									<tbody>
+										<tr>
+											<th>Kuupäev</th>
+											<th>Uuring</th>
+											<th>Tulemus</th>
+											<th>Vastunäidustus</th>
+											<th>Teostaja</th>
+											<th>Viide allikale</th>
+										</tr>
+										<tr>
+											<td>08.04.2013</td>
+											<td>Silma/nägemise leid</td>
+											<td>Korrigeerimata monokulaarne: parem silm 0.4, vasak silm 0.2, korrigeerimata binokulaarselt 0.35, Korrigeeritult monokulaarne parem silm 0.45, vasak silm 0.5 , korrigeeritult binokulaarselt 0.45, 
+											vabatekstiline kirjeldus: (sh vaatevälja ulatus mõõdetuna sõrmperimeetria alusel; hindamine Donders`i meetodil; kontrastitundlikkus)
+												Abivahendid: 01.06 - Prillid või kontaktläätsed, kasutamine/vajadus</td>
+											<td>korrigeeritult binokulaarne nägemisteravus &lt; 0.5</td>
+											<td>Katrin Kadakas (D90005), SA Põhja-Eesti Regionaalhaigla</td>
+											<td>Kuupäev 08.04.2013 , Tervishoiutöötaja kood D90004, Nimi Heldur Loogus, TTO asutus 10614298 OÜ Järveotsa Perearstikeskus,  Dokumendi number A12345, Versioon 1, Dokumendi tüüp Ambulatoorne epikriis </td>
+										</tr>
+										<tr>
+											<td>12.04.2013</td>
+											<td>Vererõhk</td>
+											<td>vererõhk - parem käsi: süstoolne 165 mmHg, diastoolne 110 mmHg, vererõhk - vasak käsi, süstoolne 163 mmHg, diastoolne 109 mmHg </td>
+											<td>parem käsi: Süstoolne vererõhk &gt; 160 mHg, parem käsi: Diastoolne vererõhk &gt; 100 mHg, vasak käsi: Süstoolne vererõhk &gt; 160 mHg, vasak käsi: Diastoolne vererõhk &gt; 100 mHg</td>
+											<td/>
+											<td>Kuupäev 12.04.2013 , Tervishoiutöötaja kood D90004, Nimi Heldur Loogus, TTO asutus 10614298 OÜ Järveotsa Perearstikeskus,  Dokumendi number A12345, Versioon 1, Dokumendi tüüp Ambulatoorne epikriis </td>
+										</tr>
+										<tr>
+											<td>12.04.2013</td>
+											<td>Veresuhkur</td>
+											<td>8 mmol/L</td>
+											<td>Veresuhkur &gt;= 8 mmol/L</td>
+											<td>Hiie Hiibapuu (D90006), SA Põhja-Eesti Regionaalhaigla</td>
+											<td>Kuupäev 12.04.2013 , Tervishoiutöötaja kood D90004, Nimi Heldur Loogus, TTO asutus 10614298 OÜ Järveotsa Perearstikeskus,  Dokumendi number A12345, Versioon 1, Dokumendi tüüp Ambulatoorne epikriis </td>
+										</tr>
+									</tbody>
+								</table>
+							</text>
+							<!-- tekstilise kirjelduse lõpp -->
+							<!-- *****************************************-->
+							<!--Mall: Terviseandmed - Silma/nägemise leid"-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--uuringu kood : ConceptId: 260246004 Silma/nägemise leid-->
+									<code code="363926002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Silma/nägemise leid"/>
+									<!--kirjeldus vabatekstina [0..1]-->
+									<text>muu nägemise leiu olemasolul vabatekstiline kirjeldus: sh vaatevälja ulatus mõõdetuna sõrmperimeetria alusel; hindamine Donders`i meetodil; kontrastitundlikkus</text>
+									<!-- staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- teostamise kuupäev -->
+									<effectiveTime value="20130412"/>
+									<!--Mall: Toimingu teostaja (vajalik juhul, kui erineb autorist). Näiteks perearst sisestab uuringu tulemuse ja edastab TIS-i tervisetõendi teatisega-->
+									<performer>
+										<assignedEntity>
+											<!--Tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90005"/>
+											<assignedPerson>
+												<!--Tervishoiutöötaja nimi-->
+												<name>
+													<given>Katrin</given>
+													<family>Kadakas</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<!--TTO asutuse kood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!--TTO asutuse nimi-->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+									<!--Mall: Allikas-->
+									<author>
+										<!--dokumendi koostamise aeg-->
+										<time value="20130412145030"/>
+										<assignedAuthor>
+											<!--Tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+											<assignedPerson>
+												<!--Tervishoiutöötaja nimi-->
+												<name>
+													<given>Heldur</given>
+													<family>Loogus</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<!--TTO asutuse kood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!--TTO asutuse nimi-->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!-- Mall: Silma/nägemise leid-->
+									<!--Korrigeerimata monokulaarne silma/nägemise leid - parem silm-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--silma/nägemise leiu mõiste: SNOMED: 260246004 Visual acuity finding (finding)-->
+											<code code="386709002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeerimata monokulaarne silma/nägemise leid - parem silm"/>
+											<!--tulemus-->
+											<value xsi:type="PQ" value="0.4"/>
+										</observation>
+									</entryRelationship>
+									<!-- Mall: Silma/nägemise leid-->
+									<!--Korrigeerimata monokulaarne silma/nägemise leid - vasak silm-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--silma/nägemise leiu mõiste: SNOMED: 260246004 Visual acuity finding (finding)-->
+											<code code="386708005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeerimata monokulaarne silma/nägemise leid - vasak silm"/>
+											<!--tulemus-->
+											<value xsi:type="PQ" value="0.2"/>
+										</observation>
+									</entryRelationship>
+									<!-- Mall: Silma/nägemise leid-->
+									<!--Korrigeerimata binokulaarne silma/nägemise leid-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--silma/nägemise leiu mõiste: ConceptId: 420050001 Uncorrected visual acuity (observable entity) -->
+											<code code="420050001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeerimata binokulaarne silma/nägemise leid"/>
+											<!--tulemus-->
+											<value xsi:type="PQ" value="0.35"/>
+										</observation>
+									</entryRelationship>
+									<!-- Mall: Silma/nägemise leid-->
+									<!--Korrigeeritult monokulaarne silma/nägemise leid - parem silm-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--silma/nägemise leiu mõiste: ConceptId: 397535006 -->
+											<code code="397535006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeeritult monokulaarne silma/nägemise leid - parem silm"/>
+											<!--väärtus-->
+											<value xsi:type="PQ" value="0.45"/>
+										</observation>
+									</entryRelationship>
+									<!-- Mall: Silma/nägemise leid-->
+									<!--Korrigeeritult monokulaarne silma/nägemise leid - vasak silm-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--silma/nägemise leiu mõiste: ConceptId: 397534005 -->
+											<code code="397534005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeeritult monokulaarne silma/nägemise leid - vasak silm"/>
+											<!--väärtus-->
+											<value xsi:type="PQ" value="0.5"/>
+										</observation>
+									</entryRelationship>
+									<!-- Mall: Silma/nägemise leid-->
+									<!--Korrigeeritult binokulaarne silma/nägemise leid-->
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--silma/nägemise leiu mõiste: ConceptId: 397536007 -->
+											<code code="397536007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Korrigeeritult binokulaarne silma/nägemise leid"/>
+											<!--väärtus-->
+											<value xsi:type="PQ" value="0.45"/>
+											<!--Mall: Mittevastavus-->
+											<reference typeCode="SPRT">
+												<externalObservation>
+													<!--mittevastavuse kood-->
+													<code code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.262.1" codeSystemName="Uuringu tulemuste piirväärtused vastunäidustustele" displayName="korrigeeritult binokulaarne nägemisteravus &lt; 0.5">
+													<!--mittevastavuse liik: Suhteline (code= 29920004) või absoluutne (code=56136002)-->
+														<qualifier>
+															<value xsi:type="CD" code="29920004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="suhteline"/>
+														</qualifier>
+													</code>
+												</externalObservation>
+											</reference>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Abivahend-->
+									<entryRelationship typeCode="COMP">
+										<supply classCode="SPLY" moodCode="EVN">
+											<!--abivahendi kood ja nimetus. Valikus klassifikaatorist "Mootorsõidukijuhi meditsiinilised piirangud" koodi "01" alamkoodid-->
+											<code code="01.06" codeSystem="1.3.6.1.4.1.28284.6.2.1.260.1" codeSystemName="Mootorsõidukijuhi meditsiinilised piirangud" displayName="Prillid või kontaktläätsed"/>
+											<!--vabatekst vajadusel veel lisaks [0..1]: kasutamine/vajadus. Näiteks: "talutava korrektsiooni saamiseks võib kasutada prille või kontaktläätsi, mille tugevus on:  pluss või miinus N dioptrit"-->
+											<text>kasutamine/vajadus</text>
+										</supply>
+									</entryRelationship>
+									<!--Mall: Allikdokument-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<id root="1.3.6.1.4.1.28284.1.26.2.2.3" extension="A12345"/>
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.2" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!-- *****************************************-->
+							<!--Mall: Terviseandmed - Vererõhk-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Vererõhk: ConceptId: 392570002  Blood pressure finding (finding) -->
+									<code code="392570002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vererõhk"/>
+									<!-- uuringu staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- mõõtmise kuupäev -->
+									<effectiveTime value="20130412"/>
+									<!--Mall: Allikas-->
+									<author>
+										<!--dokumendi koostamise aeg-->
+										<time value="20130412145030"/>
+										<assignedAuthor>
+											<!--Tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+											<assignedPerson>
+												<!--Tervishoiutöötaja nimi-->
+												<name>
+													<given>Heldur</given>
+													<family>Loogus</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<!--TTO asutuse kood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!--TTO asutuse nimi-->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!--Mall: Vererõhk: süstoolne või diastoolne-->
+									<!--süstoolne , parem käsi-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--Süstoolse vererõhu mõiste: 271649006 Systolic BP (süstoolne)-->
+											<code code="271649006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Süstoolne"/>
+											<!--Tulemus [mmHg]-->
+											<value xsi:type="PQ" value="165" unit="mmHg"/>
+											<!--mõõtmise koht [1]: parem käsi/vasak käsi:
+										parem käsi	Entire right hand (body structure)	368455003-->
+											<targetSiteCode code="368455003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="parem käsi"/>
+											<!--Mall: Mittevastavus-->
+											<reference typeCode="SPRT">
+												<externalObservation>
+													<!-- mittevastavuse kood ja nimetus-->
+													<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.262.1" codeSystemName="Uuringu tulemuste piirväärtused vastunäidustustele" displayName="Süstoolne vererõhk &gt; 160 mHg">
+													<!--mittevastavuse liik-->
+														<qualifier>
+															<value xsi:type="CD" code="29920004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="suhteline"/>
+														</qualifier>
+													</code>
+												</externalObservation>
+											</reference>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Vererõhk: süstoolne või diastoolne-->
+									<!--diastoolne, parem käsi-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--Diastoolse vererõhu mõiste: 271650006 Diastolic BP (diastoolne)-->
+											<code code="271650006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diastoolne"/>
+											<!--Tulemus [mmHg]-->
+											<value xsi:type="PQ" value="110" unit="mmHg"/>
+											<!--mõõtmise koht [1]: parem käsi/vasak käsi:
+										parem käsi	Entire right hand (body structure)	368455003-->
+											<targetSiteCode code="368455003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="parem käsi"/>
+											<!--Mall: Mittevastavus-->
+											<reference typeCode="SPRT">
+												<externalObservation>
+													<!--mittevastavuse kood ja nimetus-->
+													<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.262.1" codeSystemName="Uuringu tulemuste piirväärtused vastunäidustustele" displayName="Diastoolne vererõhk &gt; 100 mHg">
+													<!--mittevastavuse liik-->
+														<qualifier>
+															<value xsi:type="CD" code="29920004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="suhteline"/>
+														</qualifier>
+													</code>
+												</externalObservation>
+											</reference>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Vererõhk: süstoolne või diastoolne-->
+									<!--süstoolne, vasak käsi-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--Süstoolse vererõhu mõiste: 271649006 Systolic BP (süstoolne)-->
+											<code code="271649006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Süstoolne"/>
+											<!--Tulemus [mmHg]-->
+											<value xsi:type="PQ" value="163" unit="mmHg"/>
+											<!--mõõtmise koht [1]: parem käsi/vasak käsi:
+										vasak käsi	Entire left hand (body structure)	368456002-->
+											<targetSiteCode code="368456002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="vasak käsi"/>
+											<!--Mall: Mittevastavus-->
+											<reference typeCode="SPRT">
+												<externalObservation>
+													<!--mittevastavuse kood ja nimetus-->
+													<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.262.1" codeSystemName="Uuringu tulemuste piirväärtused vastunäidustustele" displayName="Süstoolne vererõhk &gt; 160 mHg">
+													<!--mittevastavuse liik-->
+														<qualifier>
+															<value xsi:type="CD" code="29920004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="suhteline"/>
+														</qualifier>
+													</code>
+												</externalObservation>
+											</reference>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Vererõhk: süstoolne või diastoolne-->
+									<!--süstoolne, vasak käsi-->
+									<entryRelationship typeCode="REFR">
+										<observation classCode="OBS" moodCode="EVN">
+											<!--Diastoolse vererõhu mõiste: 271650006 Diastolic BP (diastoolne)-->
+											<code code="271650006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diastoolne"/>
+											<!--Tulemus [mmHg]-->
+											<value xsi:type="PQ" value="109" unit="mmHg"/>
+											<!--mõõtmise koht [1]: parem käsi/vasak käsi:
+										vasak käsi	Entire left hand (body structure)	368456002-->
+											<targetSiteCode code="368456002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="vasak käsi"/>
+											<!--Mall: Mittevastavus-->
+											<reference typeCode="SPRT">
+												<externalObservation>
+													<!--mittevastavuse kood ja nimetus-->
+													<code code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.262.1" codeSystemName="Uuringu tulemuste piirväärtused vastunäidustustele" displayName="Diastoolne vererõhk &gt; 100 mHg">
+														<!--mittevastavuse liik-->
+														<qualifier>
+															<value xsi:type="CD" code="29920004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="suhteline"/>
+														</qualifier>
+													</code>
+												</externalObservation>
+											</reference>
+										</observation>
+									</entryRelationship>
+									<!--Mall: Allikas-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<id root="1.3.6.1.4.1.28284.1.26.2.2.3" extension="A12345"/>
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.2" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+								</observation>
+							</entry>
+							<!-- *****************************************-->
+							<!--Mall: Terviseandmed - Veresuhkur-->
+							<entry typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<!--Veresuhkur: Hinnakirja kood "9101" -->
+									<code code="9101" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" displayName="Veresuhkur"/>
+									<!-- uuringu staatus: lõplik-->
+									<statusCode code="completed"/>
+									<!-- teostamise kuupäev -->
+									<effectiveTime value="20130412"/>
+									<value xsi:type="PQ" value="8" unit="mmol/l"/>
+									<!--Mall: Toimingu teostaja (vajalik juhul, kui erineb autorist). Näiteks perearst sisestab uuringu tulemuse ja edastab TIS-i tervisetõendi teatisega-->
+									<performer>
+										<assignedEntity>
+											<!--Tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90006"/>
+											<assignedPerson>
+												<!--Tervishoiutöötaja nimi-->
+												<name>
+													<given>Hiie</given>
+													<family>Hiibapuu</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<!--TTO asutuse kood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+												<!--TTO asutuse nimi-->
+												<name>SA Põhja-Eesti Regionaalhaigla</name>
+											</representedOrganization>
+										</assignedEntity>
+									</performer>
+									<!--Mall: Allikas-->
+									<author>
+										<!--dokumendi koostamise aeg-->
+										<time value="20130412145030"/>
+										<assignedAuthor>
+											<!--Tervishoiutöötaja kood-->
+											<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90004"/>
+											<assignedPerson>
+												<!--Tervishoiutöötaja nimi-->
+												<name>
+													<given>Heldur</given>
+													<family>Loogus</family>
+												</name>
+											</assignedPerson>
+											<representedOrganization>
+												<!--TTO asutuse kood-->
+												<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+												<!--TTO asutuse nimi-->
+												<name>OÜ Järveotsa Perearstikeskus</name>
+											</representedOrganization>
+										</assignedAuthor>
+									</author>
+									<!--Mall: Allikdokument-->
+									<reference typeCode="REFR">
+										<externalDocument>
+											<id root="1.3.6.1.4.1.28284.1.26.2.2.3" extension="A12345"/>
+											<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.2" codeSystemName="Dokumendi tüüp" displayName="Ambulatoorne epikriis"/>
+											<versionNumber value="1"/>
+										</externalDocument>
+									</reference>
+									<!--Mall: Mittevastavus-->
+									<reference typeCode="SPRT">
+										<externalObservation>
+											<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.262.1" codeSystemName="Uuringu tulemuste piirväärtused vastunäidustustele" displayName="Veresuhkur &gt;= 8 mmol/L">
+												<qualifier>
+													<value xsi:type="CD" code="29920004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="suhteline"/>
+												</qualifier>
+											</code>
+										</externalObservation>
+									</reference>
+								</observation>
+							</entry>
+							<!-- *****************************************-->
+						</section>
+					</component>
+					<!-- *****************************************-->
+					<!--Mall: Tervisedeklaratsioon tervisetõendil-->
+					<component typeCode="COMP">
+						<section classCode="DOCSECT" moodCode="EVN">
+							<!--mis tüüpi sektsiooniga on tegu: personal history finding (finding) ConceptId: 307294006-->
+							<code code="TD" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.3" codeSystemName="Sektsiooni kodeering" displayName="Tervisedeklaratsioon"/>
+							<title>Tervisedeklaratsioon</title>
+							<text>
+							Tervisedeklaratsioon täidetud paberil : jah
+							</text>
+							<entry>
+								<act classCode="ACT" moodCode="EVN">
+									<code code="TDP" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.4" codeSystemName="Sündmuse liik" displayName="Tervisedeklaratsioon täidetud paberil"/>
+									<!--Staatus: completed või new (kui deklratasioon puudub, siis on "active", kui on allkirjastatud, siis on staatus "completed"-->
+									<statusCode code="completed"/>
+								</act>
+							</entry>
+						</section>
+					</component>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>
