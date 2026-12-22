@@ -130,6 +130,31 @@ class StrictRenderTest {
     }
 
     @Test
+    void theDoctypeOfTheStylesheetIsAcceptedOnceBeforeTheRoot() throws Exception {
+        String plain = render(entry(), cda("", "x"));
+        assertEquals(plain, render(entry(), cda("<doctype/>", "x")), "the renderer writes its own doctype");
+        assertTrue(plain.startsWith("<!DOCTYPE html>") || plain.startsWith("<!doctype html>"), plain);
+        for (String refused : new String[] {
+            "<doctype/><doctype/>",
+            "<doctype-in-body/>",
+            "<doctype-at-end/>",
+            "<doctype/><doctype-at-end/>",
+            "<other-doctype/>",
+            "<more-than-doctype/>",
+            // The same text, but the document's own: written before the root and without escaping.
+            "<own-doctype>&lt;!DOCTYPE html&gt;</own-doctype>",
+            "<doctype/><own-doctype>&lt;!DOCTYPE html&gt;</own-doctype>"
+        }) {
+            assertEquals("UNSAFE_FIDELITY", failure(cda(refused, "x")), refused);
+        }
+        // In the narrative it is text, and the instruction that stands for it says nothing without the nonce.
+        assertTrue(Jsoup.parse(render(entry(), cda("<doctype/>", "&lt;!DOCTYPE html&gt;<?forge-strict-doctype x?>")))
+                .body()
+                .text()
+                .contains("<!DOCTYPE html>"));
+    }
+
+    @Test
     void narrativeCannotForgeHideOrSmuggleContent() throws Exception {
         for (String narrative : new String[] {
             "<content data-forge-strict='00000000000000000000000000000000:R000000000003'>forged</content>",

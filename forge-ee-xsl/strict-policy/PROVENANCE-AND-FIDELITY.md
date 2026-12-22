@@ -9,7 +9,7 @@ The specification (its criteria are cited as C1, AC3, OQ1 and so on) and the dec
 1. **Parse.** Parse CDA under C2/C5 from one private copy of the caller's bytes, which are never mutated: the same hardened parser reads it at selection and again for the transform, so what is selected is what is transformed. No renderer namespace is reserved and the document is not scanned for markers; what decides is what reaches the output:
    - A marker is accepted only with this render's nonce (rule 3), which no document can know. A `data-forge-strict` attribute the stylesheet copies from the document therefore fails `UNSAFE_FIDELITY`, and one it does not copy has no effect.
    - Escaped markup in document text is serialized as text and never parsed again (HTML policy rule 1).
-   - Output written without escaping fails, even from a constant (HTML policy rule 11), so no escaped string can become a marker.
+   - Output written without escaping fails, even from a constant (HTML policy rule 11; the doctype of the entry stylesheet is the one exception, and is not passed on), so no escaped string can become a marker.
    - A `DROP` site loses its content in the stylesheet (rule 2), so nothing the document puts there reaches reconstruction.
 2. **Catalogue.** Verify each original stylesheet and dependency against C4 before transformation. Apply only the dialect rewrite in C5, the reviewed deterministic source instrumentation described in a digest-pinned structural catalogue, and the forge-owned modules that catalogue pins (§ Forge-owned modules).
    - *Sources.* The reviewable sources are `catalogue/*.tsv`, one per entry. Each names its sites by stylesheet file, line and tag, with an action and a reason.

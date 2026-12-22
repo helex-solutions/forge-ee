@@ -115,7 +115,7 @@ final class StrictRender {
             // C5: the document is read again here, by the same hardened parser as at selection, never a default one.
             transformer.transform(
                     new SAXSource(StrictXml.reader(null), new InputSource(new ByteArrayInputStream(cda))),
-                    new SAXResult(new NoRawOutput(serializer, failure)));
+                    new SAXResult(new NoRawOutput(serializer, failure, nonce)));
         } catch (TransformerException
                 | RuntimeException
                 | AssertionError
@@ -273,6 +273,10 @@ final class StrictRender {
      * text becomes markup only when serialized, so neither the catalogue nor the markers could vouch for it. Other
      * processing instructions are dropped; reconstruction drops them anyway.
      *
+     * <p>The one exception is the doctype {@code <!DOCTYPE html>} of the stylesheet itself, which the instrumenter turns
+     * into an instruction with the nonce: once and before the root element it is dropped, since reconstruction writes
+     * its own; anywhere else it is refused like any raw output.
+     *
      * <p>It also refuses an element named {@code html}, {@code head} or {@code body}, in any namespace or letter case,
      * anywhere but the document shell: the root {@code html} and one {@code head} and one {@code body} directly in it
      * (HTML policy rule 1). An HTML parser ends the body at such an element's end tag and moves the white space after
@@ -281,19 +285,26 @@ final class StrictRender {
     private static final class NoRawOutput implements ContentHandler, LexicalHandler {
         private final TransformerHandler next;
         private final Failure failure;
+        private final String nonce;
+        private boolean doctype;
+        private boolean started;
         private int depth;
         private boolean shellHtml;
         private boolean shellHead;
         private boolean shellBody;
 
-        NoRawOutput(TransformerHandler next, Failure failure) {
+        NoRawOutput(TransformerHandler next, Failure failure, String nonce) {
             this.next = next;
             this.failure = failure;
+            this.nonce = nonce;
         }
 
         @Override
         public void processingInstruction(String target, String data) throws SAXException {
-            if (Result.PI_DISABLE_OUTPUT_ESCAPING.equals(target)) {
+            boolean ours = StrictInstrumenter.DOCTYPE.equals(target) && nonce.equals(data);
+            boolean misplaced = ours && (doctype || started);
+            doctype |= ours;
+            if (misplaced || Result.PI_DISABLE_OUTPUT_ESCAPING.equals(target)) {
                 failure.rawOutput = true;
                 throw new SAXException("UNSAFE_FIDELITY");
             }
@@ -344,6 +355,7 @@ final class StrictRender {
                     throw new SAXException("UNSAFE_FIDELITY");
                 }
             }
+            started = true;
             depth++;
             next.startElement(uri, localName, qName, atts);
         }

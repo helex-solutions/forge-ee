@@ -194,6 +194,20 @@ class StrictInstrumenterTest {
         }
     }
 
+    /** The published stylesheets whose entries write a doctype before the page. */
+    @Test
+    void theDoctypeOfEachPublishedStylesheetIsRecognised() throws Exception {
+        for (String version : List.of("6.1", "7.0", "8.0", "9.0")) {
+            try (var in =
+                    CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + version + "/elustamine.xsl")) {
+                Document doc = StrictInstrumenter.instrument(in.readAllBytes(), List.of(), true, true);
+                String out = text(doc);
+                assertFalse(out.contains("DOCTYPE"), version);
+                assertEquals(1, out.split("name=\"forge-strict-doctype\"", -1).length - 1, version);
+            }
+        }
+    }
+
     @Test
     void refusesADoctypeInAModule() {
         byte[] doctype = ("<!DOCTYPE x [<!ENTITY e SYSTEM 'file:///etc/passwd'>]>"
