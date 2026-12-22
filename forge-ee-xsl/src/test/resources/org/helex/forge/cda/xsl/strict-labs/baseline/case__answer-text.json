@@ -1,0 +1,195 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: , Proovinõu ID: , Võetud: 16.05.2014 09:00",
+       "raw": "Proovimaterjal: , Proovinõu ID: ,\n                           Võetud: 16.05.2014 09:00"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "nbspname",
+        "raw": "nbspname"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "12",
+          "raw": "12"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "gL",
+        "raw": "gL"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Analüüsi märkus: märkusnbsp",
+        "raw": "Analüüsi märkus: märkusnbsp"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "markup <b> & {braces}",
+        "raw": "markup <b> & {braces}"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3",
+          "raw": "3"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: a < b && c > d",
+        "raw": "Tulemuse märkus: a < b && c > d"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "quote \"x\" 'y'",
+        "raw": "quote \"x\" 'y'"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5 < 6",
+          "raw": "5 < 6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "narrative",
+        "raw": "narrative"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: rida sees ja edasi",
+        "raw": "Tulemuse märkus: rida sees ja edasi"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "line break",
+        "raw": "line\nbreak"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "kaks\nrida",
+          "raw": "kaks\nrida"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": true
+  }
+ ]
+}

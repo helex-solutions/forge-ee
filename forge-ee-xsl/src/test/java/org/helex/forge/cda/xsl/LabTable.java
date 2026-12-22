@@ -19,6 +19,7 @@ final class LabTable {
     /** One {@code div.analyseList}: its sample groups in order, or not drawn at all. */
     record Block(boolean drawn, List<Group> groups) {}
 
+    /** A sample group under its heading: its date, or on an answer's page the lines about its specimen. */
     record Group(String date, List<Row> rows) {}
 
     /** An analysis row (shape 1–3) or a remark row (shape 0, text in {@code name}). */
@@ -33,6 +34,10 @@ final class LabTable {
     private static final String MARKER = " (!)";
     private static final String INDENT = "    ";
     static final List<String> HEADER = List.of("Analüüs", "Tulemus", "Ühik", "Ref.väärtus", "Kinnitamise aeg");
+    /** The answers' lab table (strict/labs-answer.xsl): one per specimen, without a confirmation time. */
+    static final List<String> ANSWER_HEADER = HEADER.subList(0, 4);
+
+    private static final String LINES = " | ";
 
     // ===== The published page, as Chrome drew it =====
 
@@ -60,6 +65,8 @@ final class LabTable {
                                 result.get("abnormal").asBoolean(),
                                 result.get("bold").asBoolean()));
                     }
+                    // An answer's cell stands also without a result; nothing is shown in it.
+                    if (row.has("box")) results.removeIf(r -> r.value().isBlank());
                     rows.add(new Row(
                             level,
                             row.get("shape").asInt(),
@@ -68,12 +75,36 @@ final class LabTable {
                             seen(row.get("unit")),
                             seen(row.get("reference")),
                             seen(row.get("time"))));
+                    if (row.has("box")) box(level, row.get("box")).ifPresent(rows::add);
                 }
-                groups.add(new Group(seen(group.get("date")), rows));
+                groups.add(new Group(
+                        group.has("specimen") ? specimen(group.get("specimen")) : seen(group.get("date")), rows));
             }
             blocks.add(new Block(true, groups));
         }
         return blocks;
+    }
+
+    private static String specimen(JsonNode lines) {
+        List<String> out = new ArrayList<>();
+        for (JsonNode line : lines) out.add(seen(line));
+        return String.join(LINES, out);
+    }
+
+    /**
+     * What the answers' page shows in a box when a row is pointed at, as the line the strict view gives the row. The
+     * specimen of a first-level analysis stands above its table, so the line does not repeat it.
+     */
+    private static java.util.Optional<Row> box(int level, JsonNode box) {
+        List<String> out = new ArrayList<>();
+        for (JsonNode line : box.get("lines")) {
+            String text = normalize(line.asString().replaceAll("[\\t\\n\\r\\f]", " "));
+            if (level > 1 || text.startsWith("Analüüsi kinnitamise aeg:") || text.startsWith("Teostanud:"))
+                out.add(text);
+        }
+        return out.isEmpty()
+                ? java.util.Optional.empty()
+                : java.util.Optional.of(Row.remark(level, String.join(", ", out)));
     }
 
     private static String seen(JsonNode field) {
@@ -91,51 +122,78 @@ final class LabTable {
      */
     static List<Block> fromStrict(Element page, List<String> prelineClasses) {
         List<Block> blocks = new ArrayList<>();
+        Element answer = null;
         for (Element table : page.select("table")) {
             Element head = table.selectFirst("> thead > tr");
-            if (head == null || !head.children().eachText().equals(HEADER)) continue;
+            if (head == null) continue;
+            List<String> header = head.children().eachText();
+            if (header.equals(ANSWER_HEADER)) {
+                // A table for each specimen, in a block of its own under the section's one.
+                Element section = table.parent().parent();
+                if (section != answer) blocks.add(new Block(true, new ArrayList<>()));
+                answer = section;
+                List<String> lines = new ArrayList<>();
+                for (Element line : table.parent().select("> p")) lines.add(seen(line, preline(line, prelineClasses)));
+                Element tbody = table.selectFirst("> tbody");
+                blocks.get(blocks.size() - 1)
+                        .groups()
+                        .add(new Group(String.join(LINES, lines), rows(tbody, 0, 4, prelineClasses)));
+                continue;
+            }
+            if (!header.equals(HEADER)) continue;
             List<Group> groups = new ArrayList<>();
             for (Element tbody : table.select("> tbody")) {
-                Element[] rows = tbody.select("> tr").toArray(Element[]::new);
-                String date = seen(rows[0].child(0), false);
+                String date = seen(tbody.child(0).child(0), false);
                 if (!date.startsWith("Proovi kuupäev:")) throw new IllegalStateException("group without a header row");
-                List<Row> out = new ArrayList<>();
-                int level = 0;
-                for (int i = 1; i < rows.length; i++) {
-                    Element[] cells = rows[i].children().toArray(Element[]::new);
-                    if (cells.length == 2 && cells[1].attr("colspan").equals("4")) {
-                        out.add(Row.remark(level, seen(cells[1], preline(cells[1], prelineClasses))));
-                        continue;
-                    }
-                    level = 1;
-                    String raw = cells[0].wholeText();
-                    while (raw.startsWith(INDENT)) {
-                        level++;
-                        raw = raw.substring(INDENT.length());
-                    }
-                    String name = normalize(raw.replaceAll("[\\t\\n\\r\\f]", " "));
-                    Element result = cells[1];
-                    int shape = result.hasAttr("colspan") ? Integer.parseInt(result.attr("colspan")) : 1;
-                    boolean preline = preline(result, prelineClasses);
-                    List<Result> results = new ArrayList<>();
-                    if (level == 3) {
-                        results.add(result(result, preline));
-                    } else {
-                        for (Element div : result.children()) {
-                            if (!div.tagName().equals("div")) throw new IllegalStateException("result outside a div");
-                            results.add(result(div, preline));
-                        }
-                    }
-                    String unit = shape == 1 ? seen(cells[2], false) : null;
-                    String reference = shape <= 2 ? seen(cells[shape == 1 ? 3 : 2], false) : null;
-                    String time = seen(cells[cells.length - 1], false);
-                    out.add(new Row(level, shape, name, results, unit, reference, time));
-                }
-                groups.add(new Group(date.substring("Proovi kuupäev:".length()).strip(), out));
+                groups.add(new Group(
+                        date.substring("Proovi kuupäev:".length()).strip(), rows(tbody, 1, 5, prelineClasses)));
             }
             blocks.add(new Block(true, groups));
         }
         return blocks;
+    }
+
+    /** The rows of a table of so many columns, the fifth being the confirmation time. */
+    private static List<Row> rows(Element tbody, int from, int columns, List<String> prelineClasses) {
+        Element[] rows = tbody.select("> tr").toArray(Element[]::new);
+        List<Row> out = new ArrayList<>();
+        int level = 0;
+        for (int i = from; i < rows.length; i++) {
+            Element[] cells = rows[i].children().toArray(Element[]::new);
+            if (cells.length == 2
+                    && cells[0].text().isEmpty()
+                    && !cells[1].hasClass("analyse-result-3")
+                    && cells[1].selectFirst("> i") != null
+                    && cells[1].attr("colspan").equals(String.valueOf(columns - 1))) {
+                out.add(Row.remark(level, seen(cells[1], preline(cells[1], prelineClasses))));
+                continue;
+            }
+            level = 1;
+            String raw = cells[0].wholeText();
+            while (raw.startsWith(INDENT)) {
+                level++;
+                raw = raw.substring(INDENT.length());
+            }
+            String name = normalize(raw.replaceAll("[\\t\\n\\r\\f]", " "));
+            Element result = cells[1];
+            int shape = result.hasAttr("colspan") ? Integer.parseInt(result.attr("colspan")) : 1;
+            boolean preline = preline(result, prelineClasses);
+            List<Result> results = new ArrayList<>();
+            if (level == 3) {
+                results.add(result(result, preline));
+            } else {
+                for (Element div : result.children()) {
+                    if (!div.tagName().equals("div")) throw new IllegalStateException("result outside a div");
+                    results.add(result(div, preline));
+                }
+            }
+            if (columns == 4) results.removeIf(r -> r.value().isBlank());
+            String unit = shape == 1 ? seen(cells[2], false) : null;
+            String reference = shape <= 2 ? seen(cells[shape == 1 ? 3 : 2], false) : null;
+            String time = columns == 5 ? seen(cells[cells.length - 1], false) : null;
+            out.add(new Row(level, shape, name, results, unit, reference, time));
+        }
+        return out;
     }
 
     private static boolean preline(Element cell, List<String> prelineClasses) {
@@ -298,7 +356,7 @@ final class LabTable {
     }
 
     /** Field edits a correction may declare: {@code FIELD: FROM => TO}. */
-    static final List<String> FIELDS = List.of("date", "time", "result", "flag", "remark", "name");
+    static final List<String> FIELDS = List.of("date", "time", "result", "results", "flag", "remark", "name");
 
     /** One declared edit of the published table. */
     record Edit(String field, String from, String to) {}
@@ -325,6 +383,10 @@ final class LabTable {
                 if (field.equals("flag") && !List.of("normal", "abnormal").contains(parts[1])) {
                     throw new IllegalArgumentException("a flag edit sets normal or abnormal: " + item);
                 }
+                if (field.equals("results")
+                        && !parts[1].matches("-|\\S+ (normal|abnormal)(, \\S+ (normal|abnormal))*")) {
+                    throw new IllegalArgumentException("a results edit lists VALUE normal|abnormal: " + item);
+                }
                 edits.add(new Edit(field, parts[0], parts[1]));
             } else {
                 String[] parts = item.split(" ");
@@ -339,7 +401,7 @@ final class LabTable {
 
     /**
      * The table with each edit applied to every field equal to its {@code from}: a group date, a row time, a result
-     * value, a result's flag (by its value), a remark ({@code -} removes the row) or a row name. An edit that matches
+     * value, all results of a row whose only one it is, a result's flag (by its value), a remark ({@code -} removes the row) or a row name. An edit that matches
      * nothing is an error, so a stale declaration cannot pass.
      */
     static List<Block> edited(List<Block> blocks, List<Edit> edits) {
@@ -385,6 +447,18 @@ final class LabTable {
                         }
                         List<Result> results = new ArrayList<>();
                         for (Result r : row.results()) {
+                            if (edit.field().equals("results")
+                                    && row.results().size() == 1
+                                    && edit.from().equals(r.value())) {
+                                for (String result : edit.to().equals("-")
+                                        ? new String[0]
+                                        : edit.to().split(", ")) {
+                                    String[] parts = result.split(" ");
+                                    results.add(new Result(parts[0], parts[1].equals("abnormal"), false));
+                                }
+                                hits[0]++;
+                                continue;
+                            }
                             if (edit.field().equals("result") && edit.from().equals(r.value())) {
                                 r = new Result(edit.to(), r.abnormal(), r.bold());
                                 hits[0]++;

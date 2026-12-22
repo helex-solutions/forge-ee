@@ -57,6 +57,9 @@
   <xsl:variable name="fl:procedure-label" as="xs:string" select="'Analüüsi märkus: '"/>
   <xsl:variable name="fl:text-label" as="xs:string" select="'Tulemuse tõlgendus:'"/>
   <xsl:variable name="fl:remark-label" as="xs:string" select="'Tulemuse märkus: '"/>
+  <!-- Whether a row ends in a confirmation time; labs-answer.xsl, whose page has no such column, sets it to false. -->
+  <xsl:variable name="fl:time-column" as="xs:boolean" select="true()"/>
+  <xsl:variable name="fl:remark-columns" as="xs:integer" select="if ($fl:time-column) then 4 else 3"/>
   <xsl:variable name="fl:NBSP" as="xs:string" select="'&#xA0;'"/>
   <xsl:variable name="fl:STATUS" as="map(xs:string, xs:string)"
       select="map{'aborted': 'katkestatud', 'active': 'tellitud', 'nullified': 'tühistatud'}"/>
@@ -748,10 +751,11 @@
 
   <xsl:template name="fl:groups" as="element(fl:group)*">
     <xsl:param name="root" as="element()"/>
+    <xsl:param name="code" as="xs:string" select="'ANA'"/>
     <!-- Template A copies everything under the root; an attribute with &{ in it is written unescaped and the
          script's XML parse of the copy fails: the published page never draws its lab table. Correction: drawn. -->
     <xsl:variable name="sections" select="$root/descendant::*[fl:is(., 'section')][not(ancestor::*[fl:is(., 'text')])]
-        [fl:kids(., 'code')[fl:attr(., 'code') = 'ANA']]"/>
+        [fl:kids(., 'code')[fl:attr(., 'code') = $code]]"/>
     <xsl:variable name="procedures" select="fl:path($sections, 'entry/procedure')"/>
     <xsl:variable name="keyed" as="element(fl:p)*">
       <xsl:for-each select="$procedures">
@@ -790,13 +794,26 @@
   <!-- ===== The view ===== -->
 
   <xsl:template name="Analüüsid">
+    <xsl:call-template name="fl:view">
+      <xsl:with-param name="code" select="'ANA'"/>
+      <xsl:with-param name="title" select="'Laboratoorsed uuringud'"/>
+    </xsl:call-template>
+  </xsl:template>
+
+  <!-- One table under the title for each section with the code, each showing the analyses of every such section. -->
+  <xsl:template name="fl:view">
+    <xsl:param name="code" as="xs:string"/>
+    <xsl:param name="title" as="xs:string"/>
     <xsl:variable name="groups" as="element(fl:group)*">
-      <xsl:call-template name="fl:groups"><xsl:with-param name="root" select="/*"/></xsl:call-template>
+      <xsl:call-template name="fl:groups">
+        <xsl:with-param name="root" select="/*"/>
+        <xsl:with-param name="code" select="$code"/>
+      </xsl:call-template>
     </xsl:variable>
-    <xsl:for-each select="urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code='ANA']">
+    <xsl:for-each select="urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code=$code]">
       <div>
         <hr/>
-        <h2>Laboratoorsed uuringud</h2>
+        <h2><xsl:value-of select="$title"/></h2>
         <br/>
         <div>
           <table>
@@ -838,9 +855,13 @@
       </xsl:choose>
       <xsl:if test="$shape = 1"><td><xsl:value-of select="fl:out(@unit)"/></td></xsl:if>
       <xsl:if test="$shape le 2"><td><xsl:value-of select="fl:out(@reference)"/></td></xsl:if>
-      <td><xsl:value-of select="fl:out(@time)"/></td>
+      <xsl:if test="$fl:time-column"><td><xsl:value-of select="fl:out(@time)"/></td></xsl:if>
     </tr>
-    <xsl:variable name="sep" select="if ($level = 1 or $fl:text-label = '') then '' else ' '"/>
+    <xsl:variable name="sep" select="if ($level = 1 or $fl:text-label = '' or ends-with($fl:text-label, ' ')) then '' else ' '"/>
+    <!-- What the answers' page shows of a row in a box under the pointer (labs-answer.xsl). -->
+    <xsl:if test="@details != ''">
+      <xsl:call-template name="fl:remark"><xsl:with-param name="text" select="fl:out(@details)"/></xsl:call-template>
+    </xsl:if>
     <xsl:if test="@procedure-text != '' and $fl:procedure-label != ''">
       <xsl:call-template name="fl:remark"><xsl:with-param name="text" select="$fl:procedure-label || fl:out(@procedure-text)"/></xsl:call-template>
     </xsl:if>
@@ -867,7 +888,7 @@
 
   <xsl:template name="fl:remark">
     <xsl:param name="text" as="xs:string"/>
-    <tr><td/><td colspan="4" class="analyse-remark"><i><xsl:value-of select="$text"/></i></td></tr>
+    <tr><td/><td colspan="{$fl:remark-columns}" class="analyse-remark"><i><xsl:value-of select="$text"/></i></td></tr>
   </xsl:template>
 
 </xsl:stylesheet>

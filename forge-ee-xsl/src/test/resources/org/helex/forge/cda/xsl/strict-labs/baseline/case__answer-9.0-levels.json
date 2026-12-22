@@ -1,0 +1,361 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: , Proovinõu ID: , Võetud: 16.05.2014 09:00",
+       "raw": "Proovimaterjal: , Proovinõu ID: ,\n                           Võetud: 16.05.2014 09:00"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "panel",
+        "raw": "panel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "",
+          "raw": ""
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "param 1",
+        "raw": "\n                                                   param 1"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "param 2",
+        "raw": "\n                                                   param 2"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "param 3",
+        "raw": "\n                                                   param 3"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5\n"
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "",
+          "raw": ""
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "Mikroobide samastamine",
+        "raw": "\n                                                   Mikroobide samastamine"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "Escherichia coli",
+          "raw": "Escherichia coli"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 17.05.2014 12:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "Ampitsilliin",
+        "raw": "\n                                                               Ampitsilliin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "resistentne",
+          "raw": "resistentne"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "",
+        "raw": "\n"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 17.05.2014 13:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse tõlgendus: tõlgendus 3",
+        "raw": "Tulemuse tõlgendus: tõlgendus 3"
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse märkus: märkus 3",
+        "raw": "Tulemuse märkus: märkus 3"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "Gentamütsiin",
+        "raw": "\n                                                               Gentamütsiin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/L",
+        "raw": "mg/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 17.05.2014 13:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Analüüsi märkus: level 3 note",
+        "raw": "Analüüsi märkus: level 3 note"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "Tsiprofloksatsiin",
+        "raw": "\n                                                               Tsiprofloksatsiin"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "tühistatud",
+          "raw": "tühistatud"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/L",
+        "raw": "mg/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "level-2 own value",
+        "raw": "level-2 own value"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "",
+          "raw": ""
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "bold by translation",
+        "raw": "\n                                                   bold by translation"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "kvalitatiivne",
+          "raw": "kvalitatiivne"
+         },
+         "abnormal": false,
+         "bold": true
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Analüüsi märkus: level 2 note",
+        "raw": "Analüüsi märkus: level 2 note"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

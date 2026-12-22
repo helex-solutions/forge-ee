@@ -20,13 +20,13 @@ import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
 
 /**
- * The outpatient, day care and nursing epicrises and the older referral answers against their published pages. Each
+ * The outpatient, day care, nursing and birth epicrises and the referral answers against their published pages. Each
  * document is one the national standard publishes for that version; for 9.0, which has none, it is the 8.x one made to
  * name it, which is no evidence about real 9.0 documents.
  */
 class StrictVisitsAndAnswersTest {
-    private static final List<String> FAMILIES =
-            List.of("ambulatoorne.xsl", "paevaravi.xsl", "oendusepikriis.xsl", "vastusSaatekirjale.xsl");
+    private static final List<String> FAMILIES = List.of(
+            "ambulatoorne.xsl", "paevaravi.xsl", "oendusepikriis.xsl", "synniepikriis.xsl", "vastusSaatekirjale.xsl");
 
     /** What the 5.x page marks by a red border or a computed class. */
     private static final String MARKED = "td.red-left-border, .abnormal-analysis-value";
@@ -229,7 +229,8 @@ class StrictVisitsAndAnswersTest {
         var shown = new java.util.TreeSet<String>();
         for (StrictPages.Page page : allPages()) {
             if (!page.entry()
-                    .matches("([67]\\.0/(ambulatoorne|epikriis|saatekiri|vastusSaatekirjale)|6\\.1/saatekiri)\\.xsl")) {
+                    .matches("([67]\\.0/(ambulatoorne|epikriis|saatekiri|vastusSaatekirjale)|6\\.1/saatekiri"
+                            + "|(8\\.[01]|9\\.0)/vastusSaatekirjale)\\.xsl")) {
                 assertFalse(strict(page.cda()).text().contains(note), page.name());
                 continue;
             }
@@ -238,6 +239,8 @@ class StrictVisitsAndAnswersTest {
                 String cda =
                         sample.replaceFirst("(<templateId [^>]*extension=\"[0-9.]*)[0-9]\"", "$1" + version + "\"");
                 int start = cda.indexOf("<code code=\"ANA\"");
+                // From 8.0 the newer template is filled by the page's script, which marks them.
+                if (version.equals("9") && page.entry().matches("[89]\\..*")) start = -1;
                 int notes = strict(cda.getBytes(StandardCharsets.UTF_8))
                         .select(before)
                         .size();
@@ -255,7 +258,7 @@ class StrictVisitsAndAnswersTest {
                 assertFalse(text.contains(note), page.name() + ", version " + version + ", without a result");
             }
         }
-        assertEquals(18, shown.size(), shown.toString());
+        assertEquals(21, shown.size(), shown.toString());
     }
 
     /** The oldest answers mark an abnormal lab result by a computed class alone. */

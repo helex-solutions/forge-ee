@@ -287,15 +287,21 @@ final class StrictEvidence {
     private static void removeLabTables(Document strict) {
         for (var table : strict.select("table")) {
             var head = table.selectFirst("> thead > tr");
-            if (head != null && head.children().eachText().equals(LabTable.HEADER))
-                table.parent().parent().remove();
+            if (head == null) continue;
+            var names = head.children().eachText();
+            if (!names.equals(LabTable.HEADER) && !names.equals(LabTable.ANSWER_HEADER)) continue;
+            // An answer has a table for each specimen in one block, which goes with the first.
+            Element block = table.parent().parent();
+            if (block.hasParent()) block.remove();
         }
     }
 
     /** The record of the vendored template the lab module overrides: the script-filled lab block. */
     static boolean isLabView(StrictCatalogue.Record record) {
-        return record.file().endsWith("/common/templates/analysis-template.xsl")
-                && record.path().contains("template[5]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]");
+        return record.action() == StrictCatalogue.Action.UNSUPPORTED
+                && record.reason()
+                        .matches("lab table the published page fills with its script; strict/labs[a-z0-9.-]*\\.xsl"
+                                + " overrides this template, so the site is reached only without that module");
     }
 
     /**

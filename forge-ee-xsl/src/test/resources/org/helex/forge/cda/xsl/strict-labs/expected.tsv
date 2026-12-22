@@ -5,7 +5,9 @@
 #              TEXT normal|abnormal   the next result the page shows as "undefined" (status corrections)
 #              FIELD: FROM => TO      every date, time, result, flag (by result), remark (TO "-" removes the row)
 #                                     or name equal to FROM; an edit that matches nothing fails
+#              results: V => V normal|abnormal, ...   the row whose only result is V has these instead (- for none)
 #              base: NAME             start from the page's drawing of another document (a twin) instead
+#   match    -, with a fourth column: reads the same but for the line breaks that column takes
 #   skip     why the document is not compared
 # A fourth column, wrapped N, takes exactly N line breaks the page draws where the module draws a space as that space.
 # forge-ee renders the page with Saxon-HE, whose indenter wraps a long text line of the page's copy of the document at a
@@ -76,7 +78,15 @@ case__defect-8.0-coded	correct	flag: negatiivne => normal
 # It draws no table for a document whose copy it cannot parse; the module reads the document (proposed correction).
 case__defect-8.0-attr-lt	correct	base: case__twin-8.0-attr-lt; name: lt 5 => lt <5
 case__answer-in-8.0	correct	tühistatud abnormal; tühistatud abnormal; tühistatud abnormal; katkestatud normal
-# vastusSaatekirjale.xsl (8.0, 8.1) carries its own inline copy of the lab script with its own template; not ported yet.
-sample__readable_REFERRAL_ANSWER_V9	skip	8.1 vastusSaatekirjale inline lab script
-sample__referral_Vastus_saatekirjale	skip	8.1 vastusSaatekirjale inline lab script
-sample__readable_REFERRAL_ANSWER_V8	skip	8.0 vastusSaatekirjale inline lab script
+# The referral answers' own lab script and template (strict/labs-answer.xsl), corrections proposed 2026-12-22.
+# A group's date is the lines about its specimen there, and the box of a row is a remark under it.
+sample__readable_REFERRAL_ANSWER_V8	match	-	wrapped 9
+sample__readable_REFERRAL_ANSWER_V9	match	-	wrapped 9
+sample__referral_Vastus_saatekirjale	match	-	wrapped 9
+case__answer-statuses	correct	results: kvalitatiivne => -
+case__defect-answer-several	correct	results: 1 => 1 normal, 2 normal, 3 normal; results: 4 => 4 normal, 9 abnormal
+case__defect-answer-sub-value	correct	base: case__twin-answer-sub-value
+case__defect-answer-same-name	correct	base: case__twin-answer-same-name; name: ASAT => ALAT
+case__defect-answer-bare-specimen	correct	base: case__twin-answer-bare-specimen; date: Proovimaterjal: , Proovinõu ID: V-9, Võetud: | Paige: kõrv | sobimatu | vähe materjali => Paige: kõrv | sobimatu | vähe materjali
+case__defect-answer-uncoded	correct	base: case__twin-answer-uncoded
+case__defect-answer-beside	refuse	an analysis beside sub-procedures has no row of its own
