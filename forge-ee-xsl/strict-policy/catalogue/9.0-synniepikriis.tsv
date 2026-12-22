@@ -15,6 +15,7 @@ preline	class	description-text
 preline	class	analyse-result-3
 preline	class	analyse-remark
 module	strict/labs-birth.xsl	forge-owned lab view for the two lab sections of a birth summary: labs.xsl with the section and title its page passes to the template
+module	strict/controls-withheld.xsl	forge-owned: leaves a denied or cancelled entry and a vaccination that was not given out of the page and names it after the page (HTML policy rule 31)
 site	9.0/synniepikriis.xsl	36	meta	DROP	page metadata
 site	9.0/synniepikriis.xsl	37	meta	DROP	page metadata
 site	9.0/synniepikriis.xsl	39	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens

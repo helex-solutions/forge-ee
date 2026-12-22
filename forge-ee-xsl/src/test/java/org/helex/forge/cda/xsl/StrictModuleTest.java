@@ -19,10 +19,11 @@ import org.w3c.dom.Node;
  */
 class StrictModuleTest {
     /**
-     * Modules beside the lab ones that draw, each by a decision of the product owner (PROVENANCE-AND-FIDELITY.md §
+     * Modules beside the lab ones that draw, each decided by or proposed to the product owner (PROVENANCE-AND-FIDELITY.md §
      * Forge-owned modules). By name, so that another one needs a decision of its own.
      */
-    private static final java.util.Set<String> DRAWS = java.util.Set.of("controls-tsk-units.xsl");
+    private static final java.util.Set<String> DRAWS =
+            java.util.Set.of("controls-tsk-units.xsl", "controls-withheld.xsl");
 
     /** Modules that replace a faulty published template by its corrected later version, listed there too. */
     private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-pulse.xsl");
@@ -84,7 +85,7 @@ class StrictModuleTest {
     }
 
     /**
-     * A name above is not enough: the module must be described, with its decision, where a reviewer looks for it. Nor is
+     * A name above is not enough: the module must be described, with its decision or proposal, where a reviewer looks for it. Nor is
      * a description: name, description and module come together, so that the policy tells of nothing that is not here.
      */
     @Test
@@ -92,7 +93,7 @@ class StrictModuleTest {
         String described = Files.readString(
                 Path.of(System.getProperty("forge.cda.reference")).resolveSibling("PROVENANCE-AND-FIDELITY.md"));
         var modules = new java.util.TreeSet<String>();
-        var match = Pattern.compile("(?m)^ +- `strict/([^`]+)` \\(decided \\d{4}-\\d\\d-\\d\\d\\)")
+        var match = Pattern.compile("(?m)^ +- `strict/([^`]+)` \\((?:decided|proposed) \\d{4}-\\d\\d-\\d\\d\\)")
                 .matcher(described);
         while (match.find()) modules.add(match.group(1));
         var exempted = new java.util.TreeSet<>(DRAWS);

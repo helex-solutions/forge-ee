@@ -73,6 +73,31 @@ final class StrictEvidence {
     /** The published blood pressure and pulse but for a space before the unit, which strict adds to the page. */
     private static final String PULSE = "strict/repair-tsk-pulse.xsl";
 
+    /** Draws the published page without what the document denies or cancels, and names that after the page. */
+    private static final String WITHHELD = "strict/controls-withheld.xsl";
+
+    /** HTML policy rule 31: the document the page is drawn from. A nullified analysis is all that the documents have. */
+    private static byte[] withoutNullified(String name, byte[] cda) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        if (!StrictCatalogue.pinned().entry(name).modules().contains(WITHHELD) || !xml.contains("\"nullified\""))
+            return cda;
+        var document = Jsoup.parse(xml, "", org.jsoup.parser.Parser.xmlParser());
+        document.outputSettings().prettyPrint(false);
+        document.select("entry:has(> procedure > statusCode[code=nullified])").remove();
+        return document.outerHtml().getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** What stands after the page by HTML policy rule 31; {@link StrictWithheldTest} reads it. */
+    static void removeRest(Document strict) {
+        var rest = strict.selectFirst("h3:matchesOwn(^Dokumendi ülejäänud andmed$)");
+        if (rest == null) return;
+        rest.parent().remove();
+        // The note before the page is there for these parts, unless the page has some of its own.
+        var body = strict.body();
+        if (!body.text().replace(body.child(0).text(), "").contains(StrictParts.Words.EST.part))
+            body.child(0).remove();
+    }
+
     /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
     static Document audit(String name, byte[] cda, String nonce) throws Exception {
         return audit(name, cda, nonce, true);
@@ -158,12 +183,13 @@ final class StrictEvidence {
      */
     static void compare(String name, byte[] cda, Map<StrictCatalogue.Action, SiteText> siteText) throws Exception {
         String nonce = StrictRender.nonce();
-        Document audit = audit(name, cda, nonce);
-        String published = Jsoup.parse(
-                        CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
+        byte[] drawn = withoutNullified(name, cda);
+        Document audit = audit(name, drawn, nonce);
+        String published = Jsoup.parse(CdaStylesheets.render(drawn, CdaStylesheets.Scripts.KEEP)
+                        .html())
                 .body()
                 .text();
-        assertEquals(published, audit(name, cda, nonce, false).body().text(), name);
+        assertEquals(published, audit(name, drawn, nonce, false).body().text(), name);
 
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         int dropped = 0;
@@ -188,6 +214,7 @@ final class StrictEvidence {
         assertEquals(name, result.entry());
         var strict = Jsoup.parse(result.html());
         removeLabTables(strict);
+        removeRest(strict);
         assertEquals(audit.body().text(), strict.body().text(), name);
     }
 
@@ -198,7 +225,7 @@ final class StrictEvidence {
      */
     static void compareColumns(String name, byte[] cda) throws Exception {
         String nonce = StrictRender.nonce();
-        Document page = audit(name, cda, nonce, false);
+        Document page = audit(name, withoutNullified(name, cda), nonce, false);
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         for (var marked : page.select("[" + StrictInstrumenter.MARKER + "]")) {
             var record =
@@ -207,6 +234,7 @@ final class StrictEvidence {
         }
         var strict = Jsoup.parse(CdaStylesheets.renderStrict(cda, OPTIONS).html());
         removeLabTables(strict);
+        removeRest(strict);
         // HTML policy rules 17 to 19: without the columns strict adds, the rest of the table is the published one.
         if (entry.records().values().stream().anyMatch(r -> r.action().addsToThePage()))
             for (String heading : java.util.List.of(RESULT, EXAMINATION, ADEQUACY)) {

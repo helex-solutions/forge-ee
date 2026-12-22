@@ -2385,6 +2385,7 @@ entry	8.0/vastusSaatekirjale.xsl	pilot	classification proposed 2026-12-22 for th
 resource	8.0/vastusSaatekirjale.xsl	8.0/vastusSaatekirjale.xsl	028ce16541dac5f4dfa2f1c38ed323913630df729b4f34dfe0ee3176c569ff8e
 resource	8.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	af91a2609f892304935a83035724982afac605310a14962888c353782b18f32b
 resource	8.0/vastusSaatekirjale.xsl	strict/labs.xsl	20c2a5d2576f9f5cbe6c40629448ea7f1d3b69767302a5269bb69177c37cf13b
+resource	8.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	2303be98d91dd09585e96b92a51e91a9a1510dbde81c4a8fb5dad31adc1edcc4
 hide	8.0/vastusSaatekirjale.xsl	class	show-in-print
 hide	8.0/vastusSaatekirjale.xsl	class	show-text-in-print
 hide	8.0/vastusSaatekirjale.xsl	class	show-cell-in-print
@@ -2397,6 +2398,7 @@ preline	8.0/vastusSaatekirjale.xsl	class	description-text
 preline	8.0/vastusSaatekirjale.xsl	class	analyse-result-3
 preline	8.0/vastusSaatekirjale.xsl	class	analyse-remark
 module	8.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl
+module	8.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl
 select	8.0/vastusSaatekirjale.xsl	id	analyse-info
 select	8.0/vastusSaatekirjale.xsl	id	analysis-block
 select	8.0/vastusSaatekirjale.xsl	id	analysis-container
@@ -3033,6 +3035,7 @@ resource	8.1/synniepikriis.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc
 resource	8.1/synniepikriis.xsl	8.1/synniepikriis.xsl	6256c8c860a7697f748da22a6fec353b1ac88c98535a151b3d74978b727cc048
 resource	8.1/synniepikriis.xsl	strict/labs-birth.xsl	63aa4b93fac0b66999531cf3686db967259860c99bf2f2323ba7c5d3f6efc7cf
 resource	8.1/synniepikriis.xsl	strict/labs.xsl	20c2a5d2576f9f5cbe6c40629448ea7f1d3b69767302a5269bb69177c37cf13b
+resource	8.1/synniepikriis.xsl	strict/controls-withheld.xsl	2303be98d91dd09585e96b92a51e91a9a1510dbde81c4a8fb5dad31adc1edcc4
 hide	8.1/synniepikriis.xsl	class	show-in-print
 hide	8.1/synniepikriis.xsl	class	show-text-in-print
 hide	8.1/synniepikriis.xsl	class	show-cell-in-print
@@ -3045,6 +3048,7 @@ hide	8.1/synniepikriis.xsl	id	print-version-part
 preline	8.1/synniepikriis.xsl	class	text-content
 preline	8.1/synniepikriis.xsl	class	description-text
 module	8.1/synniepikriis.xsl	strict/labs-birth.xsl
+module	8.1/synniepikriis.xsl	strict/controls-withheld.xsl
 select	8.1/synniepikriis.xsl	id	analysis-table
 select	8.1/synniepikriis.xsl	id	analysis-table-container
 select	8.1/synniepikriis.xsl	id	analysis-table-print
@@ -3118,6 +3122,7 @@ entry	8.1/vastusSaatekirjale.xsl	pilot	classification proposed 2026-12-22 for th
 resource	8.1/vastusSaatekirjale.xsl	8.1/vastusSaatekirjale.xsl	0d7e9d6e32e8b0ad645f26cbb4cc46889f2a1f4489dfc8ff284ee2735d9b27e2
 resource	8.1/vastusSaatekirjale.xsl	strict/labs-answer.xsl	af91a2609f892304935a83035724982afac605310a14962888c353782b18f32b
 resource	8.1/vastusSaatekirjale.xsl	strict/labs.xsl	20c2a5d2576f9f5cbe6c40629448ea7f1d3b69767302a5269bb69177c37cf13b
+resource	8.1/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	2303be98d91dd09585e96b92a51e91a9a1510dbde81c4a8fb5dad31adc1edcc4
 hide	8.1/vastusSaatekirjale.xsl	class	show-in-print
 hide	8.1/vastusSaatekirjale.xsl	class	show-text-in-print
 hide	8.1/vastusSaatekirjale.xsl	class	show-cell-in-print
@@ -3130,6 +3135,7 @@ preline	8.1/vastusSaatekirjale.xsl	class	description-text
 preline	8.1/vastusSaatekirjale.xsl	class	analyse-result-3
 preline	8.1/vastusSaatekirjale.xsl	class	analyse-remark
 module	8.1/vastusSaatekirjale.xsl	strict/labs-answer.xsl
+module	8.1/vastusSaatekirjale.xsl	strict/controls-withheld.xsl
 select	8.1/vastusSaatekirjale.xsl	id	analyse-info
 select	8.1/vastusSaatekirjale.xsl	id	analysis-block
 select	8.1/vastusSaatekirjale.xsl	id	analysis-container
@@ -4112,6 +4118,7 @@ resource	9.0/synniepikriis.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc
 resource	9.0/synniepikriis.xsl	9.0/synniepikriis.xsl	6256c8c860a7697f748da22a6fec353b1ac88c98535a151b3d74978b727cc048
 resource	9.0/synniepikriis.xsl	strict/labs-birth.xsl	63aa4b93fac0b66999531cf3686db967259860c99bf2f2323ba7c5d3f6efc7cf
 resource	9.0/synniepikriis.xsl	strict/labs.xsl	20c2a5d2576f9f5cbe6c40629448ea7f1d3b69767302a5269bb69177c37cf13b
+resource	9.0/synniepikriis.xsl	strict/controls-withheld.xsl	2303be98d91dd09585e96b92a51e91a9a1510dbde81c4a8fb5dad31adc1edcc4
 hide	9.0/synniepikriis.xsl	class	show-in-print
 hide	9.0/synniepikriis.xsl	class	show-text-in-print
 hide	9.0/synniepikriis.xsl	class	show-cell-in-print
@@ -4126,6 +4133,7 @@ preline	9.0/synniepikriis.xsl	class	description-text
 preline	9.0/synniepikriis.xsl	class	analyse-result-3
 preline	9.0/synniepikriis.xsl	class	analyse-remark
 module	9.0/synniepikriis.xsl	strict/labs-birth.xsl
+module	9.0/synniepikriis.xsl	strict/controls-withheld.xsl
 select	9.0/synniepikriis.xsl	id	analysis-table
 select	9.0/synniepikriis.xsl	id	analysis-table-container
 select	9.0/synniepikriis.xsl	id	analysis-table-print
@@ -4199,6 +4207,7 @@ entry	9.0/vastusSaatekirjale.xsl	pilot	classification proposed 2026-12-22 for th
 resource	9.0/vastusSaatekirjale.xsl	9.0/vastusSaatekirjale.xsl	0d7e9d6e32e8b0ad645f26cbb4cc46889f2a1f4489dfc8ff284ee2735d9b27e2
 resource	9.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	af91a2609f892304935a83035724982afac605310a14962888c353782b18f32b
 resource	9.0/vastusSaatekirjale.xsl	strict/labs.xsl	20c2a5d2576f9f5cbe6c40629448ea7f1d3b69767302a5269bb69177c37cf13b
+resource	9.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	2303be98d91dd09585e96b92a51e91a9a1510dbde81c4a8fb5dad31adc1edcc4
 hide	9.0/vastusSaatekirjale.xsl	class	show-in-print
 hide	9.0/vastusSaatekirjale.xsl	class	show-text-in-print
 hide	9.0/vastusSaatekirjale.xsl	class	show-cell-in-print
@@ -4211,6 +4220,7 @@ preline	9.0/vastusSaatekirjale.xsl	class	description-text
 preline	9.0/vastusSaatekirjale.xsl	class	analyse-result-3
 preline	9.0/vastusSaatekirjale.xsl	class	analyse-remark
 module	9.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl
+module	9.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl
 select	9.0/vastusSaatekirjale.xsl	id	analyse-info
 select	9.0/vastusSaatekirjale.xsl	id	analysis-block
 select	9.0/vastusSaatekirjale.xsl	id	analysis-container

@@ -244,13 +244,19 @@ class StrictColumnsTest {
                 var whole = strict(with(sample.getValue(), examinations + bare, entry, version));
                 var page = CdaStylesheets.renderStrict(
                         with(sample.getValue(), unnamed + bare, entry, version), StrictEvidence.OPTIONS);
-                assertEquals(results, page.unprocessedParts(), where);
+                // The page of an old answer has more parts that cannot be shown, whatever the names are.
+                long others = CdaStylesheets.renderStrict(
+                                with(sample.getValue(), examinations + bare, entry, version), StrictEvidence.OPTIONS)
+                        .unprocessedParts();
+                assertTrue(others == 0 || version == 2 && entry.matches("[89].*/vastusSaatekirjale.xsl"), where);
+                assertEquals(results + others, page.unprocessedParts(), where);
                 var expected = texts(whole, StrictEvidence.RESULT).stream()
                         .map(text -> text.matches("tulemus ([1-9]\\.1|4\\.2)") ? words : text)
                         .toList();
                 var shown = org.jsoup.Jsoup.parse(page.html());
                 assertEquals(expected, texts(shown, StrictEvidence.RESULT), where);
                 shown.body().child(0).remove();
+                if (others > 0) whole.body().child(0).remove();
                 assertEquals(
                         whole.body()
                                 .text()
