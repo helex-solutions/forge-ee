@@ -144,3 +144,8 @@ This is deliberately conservative; it may remove presentation or semantics and m
         - neither of two bounds is inclusive and the result is not between them: the page has no case for such a reference and marks nothing. A bound without `inclusive` is not inclusive, as everywhere on these pages.
     - A coded result or another text beside bounds is shown without a mark, as published.
     - The lab tables drawn by script (`strict/labs.xsl`) refuse a result or a bound that the script reads only in part, `3,5` as 3 and `1 000` as 1 (PROVENANCE-AND-FIDELITY.md, refusals).
+26. **A lab result without the time its table is ordered by** (product owner's decision, 2026-12-22; rule 25 comes with another change).
+    - The lab tables that the stylesheets of 4.0 to 7.0 draw have a column for each time, and a result stands under its own. A result without that time has no column. The published page leaves it out and says nothing. Strict refuses the document with `UNSAFE_FIDELITY`.
+    - Which time it is differs. The table of `epikriis.xsl` and `ambulatoorne.xsl` 5.0 to 5.2 goes by the sample time, that of `epikriis.xsl` 4.0 and of all pages of 6.0 to 7.0 by the time of the analysis, and the table for the oldest documents, also in `vastusSaatekirjale.xsl` 5.0 to 5.2, by the time of the result itself. Another time in the document does not help: the page does not look at it.
+    - A `DATED` site is the variable such a table takes its analyses or its times from. The check takes the path of the time from the stylesheet.
+    - An analysis without a result needs no time and is drawn as before. In the table for the oldest documents, though, a time without a value also takes the column from the time after it, so there it is refused beside any result.

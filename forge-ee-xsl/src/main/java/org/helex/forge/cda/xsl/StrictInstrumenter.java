@@ -110,6 +110,9 @@ final class StrictInstrumenter {
     /** Whether an element says something; one with a unit alone does not. */
     private static final String SAYS = "@value or @code or @displayName or .//@value or normalize-space(.)";
 
+    private static final String LAB_SECTION =
+            "urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code='ANA']";
+
     private static final String PATHOLOGY = "PatoloogiaUuringud";
     private static final java.util.Set<String> CHOOSES =
             java.util.Set.of("if", "choose", "when", "otherwise", "for-each");
@@ -158,6 +161,8 @@ final class StrictInstrumenter {
                 addAdequacy(site, record);
             } else if (record.action() == StrictCatalogue.Action.COMPARED) {
                 compared(site, record);
+            } else if (record.action() == StrictCatalogue.Action.DATED) {
+                dated(site, record);
             } else if (!record.action().guarded().isEmpty()) {
                 guard(site, record);
             } else if (XSL.equals(site.getNamespaceURI())) {
@@ -233,6 +238,64 @@ final class StrictInstrumenter {
             throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
         }
         refuseWhen(choose, UNCOMPARED, "a result that cannot be compared with its reference");
+    }
+
+    /**
+     * After the variable that an older lab table is drawn from, the check that each result has the time it is placed by
+     * (rule 26). Which time that is, the stylesheet says: in its {@code TimeKey}, or in the list of times it collects.
+     */
+    private static void dated(Element site, StrictCatalogue.Record record) {
+        String test = null;
+        if (XSL.equals(site.getNamespaceURI()) && nextElement(site) != null) {
+            if ("data".equals(site.getAttribute("name")) && LAB_SECTION.equals(site.getAttribute("select")))
+                test = undatedByKey(site);
+            else if ("allTimeList".equals(site.getAttribute("name"))) test = undatedInList(site);
+        }
+        if (test == null)
+            throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
+        refuseWhen((Element) nextElement(site), test, "a lab result without the time its table is ordered by");
+    }
+
+    private static String undatedByKey(Element data) {
+        String analyses = LAB_SECTION + "/urn:entry/urn:procedure/";
+        for (Node n = data.getOwnerDocument().getDocumentElement().getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (!(n instanceof Element key)
+                    || !"key".equals(key.getLocalName())
+                    || !"TimeKey".equals(key.getAttribute("name"))
+                    || !key.getAttribute("match").startsWith(analyses)) continue;
+            String time = key.getAttribute("match").substring(analyses.length());
+            return "$data/urn:entry/urn:procedure[not(" + time.replaceFirst("/@value$", "")
+                    + "/@value)]//urn:observation/urn:value[" + SAYS + "]";
+        }
+        return null;
+    }
+
+    private static String undatedInList(Element list) {
+        String analysis = "urn:entry/urn:procedure", time = "/urn:effectiveTime";
+        var undated = new java.util.ArrayList<String>();
+        var times = new java.util.ArrayList<String>();
+        var results = new java.util.ArrayList<String>();
+        for (Node n = nextElement(list.getFirstChild(), true); n instanceof Element e; n = nextElement(n)) {
+            String select = e.getAttribute("select");
+            if (!"for-each".equals(e.getLocalName()) || !select.startsWith(analysis) || !select.endsWith(time))
+                return null;
+            String holder = select.substring(0, select.length() - time.length());
+            String result = holder.equals(analysis) ? "//urn:observation/urn:value" : "/urn:value";
+            undated.add(holder + "[not(urn:effectiveTime/@value)]" + result + "[" + SAYS + "]");
+            if (holder.equals(analysis)) continue;
+            times.add(select + "[not(@value)]");
+            results.add(holder + result + "[" + SAYS + "]");
+        }
+        if (undated.isEmpty()) return null;
+        String test = String.join(" or ", undated);
+        // A time without a value also takes the column from the time after it: nothing is unequal to no value.
+        return times.isEmpty()
+                ? test
+                : test + " or (" + String.join(" or ", times) + ") and (" + String.join(" or ", results) + ")";
+    }
+
+    private static Node nextElement(Node n, boolean itself) {
+        return itself && n instanceof Element ? n : n == null ? null : nextElement(n);
     }
 
     private static Node nextElement(Node n) {

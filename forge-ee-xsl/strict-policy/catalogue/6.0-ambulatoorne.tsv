@@ -168,3 +168,5 @@ site	6.0/ambulatoorne.xsl	4673	value-of	SINGLE	the result of the analysis stands
 site	6.0/ambulatoorne.xsl	4731	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
 site	6.0/ambulatoorne.xsl	4780	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
 site	6.0/ambulatoorne.xsl	4918	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)
+site	6.0/ambulatoorne.xsl	4546	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
+site	6.0/ambulatoorne.xsl	4682	variable	DATED	its table has a column for each sample time or time of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)

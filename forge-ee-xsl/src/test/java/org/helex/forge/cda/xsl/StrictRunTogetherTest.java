@@ -182,6 +182,7 @@ class StrictRunTogetherTest {
             value.parent().select("> effectiveTime").remove();
             value.before("<effectiveTime value=\"20200102\"/>");
             value.text("5");
+            StrictDatedTest.date(value.ownerDocument());
         };
         assertTrue(drawn(entry, 2, GRID, below).contains("02.01.2020"), entry);
         refusedAt(

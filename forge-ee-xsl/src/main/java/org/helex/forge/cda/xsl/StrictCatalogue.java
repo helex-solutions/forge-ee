@@ -100,7 +100,12 @@ final class StrictCatalogue {
          * The {@code xsl:variable} with the reference that an older lab table compares a result with: refused when the
          * page would leave a result unmarked because it cannot compare the two (rule 24).
          */
-        COMPARED;
+        COMPARED,
+        /**
+         * The {@code xsl:variable} an older lab table takes its analyses or its times from. It has a column for each time
+         * and a result stands under its own, so one without that time would be missing: refused (rule 26).
+         */
+        DATED;
 
         /** The instructions a record that only refuses may name; none for any other record. */
         Set<String> guarded() {
@@ -108,7 +113,7 @@ final class StrictCatalogue {
                 case SINGLE -> Set.of("for-each", "value-of", "param");
                 case APART -> Set.of("for-each");
                 case REFERENCE -> Set.of("variable", "param");
-                case COMPARED -> Set.of("variable");
+                case COMPARED, DATED -> Set.of("variable");
                 default -> Set.of();
             };
         }

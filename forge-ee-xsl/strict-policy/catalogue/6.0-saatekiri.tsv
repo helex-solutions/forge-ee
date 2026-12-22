@@ -165,3 +165,4 @@ site	6.0/saatekiri.xsl	4995	param	SINGLE	the table shows only the first of sever
 site	6.0/saatekiri.xsl	4867	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
 site	6.0/saatekiri.xsl	4916	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
 site	6.0/saatekiri.xsl	5064	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)
+site	6.0/saatekiri.xsl	4818	variable	DATED	its table has a column for each sample time or time of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
