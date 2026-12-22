@@ -157,3 +157,7 @@ site	7.0/saatekiri.xsl	4539	td	KEEP	pathology: a cell the empty result cell is p
 site	7.0/saatekiri.xsl	4441	th	ADEQUACY	pathology: after it the adequacy of the specimen, a column the published referrals have switched off; shown when a specimen has it (HTML policy rule 19)
 site	7.0/saatekiri.xsl	4511	td	ADEQUACY	pathology: after it the adequacy of the specimen, a column the published referrals have switched off; shown when a specimen has it (HTML policy rule 19)
 follows	7.0/saatekiri.xsl	4539	4527	4532
+site	7.0/saatekiri.xsl	1998	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	7.0/saatekiri.xsl	2099	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	7.0/saatekiri.xsl	2200	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	7.0/saatekiri.xsl	2293	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)

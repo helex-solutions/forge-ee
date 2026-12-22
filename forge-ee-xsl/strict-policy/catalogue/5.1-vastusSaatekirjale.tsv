@@ -81,3 +81,7 @@ own-row	5.1/vastusSaatekirjale.xsl	1056
 site	5.1/vastusSaatekirjale.xsl	1318	td	KEEP	a result of the lab table; the note before the table is about it
 site	5.1/vastusSaatekirjale.xsl	1199	table	KEEP	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
 note	5.1/vastusSaatekirjale.xsl	1199	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	1318
+site	5.1/vastusSaatekirjale.xsl	1377	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.1/vastusSaatekirjale.xsl	1399	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.1/vastusSaatekirjale.xsl	1427	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.1/vastusSaatekirjale.xsl	1446	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)

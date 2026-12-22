@@ -37,6 +37,8 @@ NOTES, decided likewise; no stylesheet writes it.
 of them gets an empty cell there, so its later values stay under their own headings (HTML-POLICY.md rule 15). 'own-row FILE LINE' names a kept tr: a rowspan of 0 on its cells is
 one row (rule 16).
 
+A SINGLE or APART site names an xsl:for-each that writes its values with nothing between them (rule 22).
+
 The catalogue also lists, per entry, the ids its page acts on ('select ENTRY id TOKEN') and the literal starts of
 ids a template or script builds ('select ENTRY id-prefix TOKEN'): every #id its CSS selects, every #id or
 getElementById its scripts name, and every id its own markup writes. A document carrying one fails the render.
@@ -55,9 +57,11 @@ SOURCES = REPO / 'forge-ee-xsl/strict-policy/catalogue'
 CLOSURE = REPO / 'forge-ee-xsl/strict-policy/dependency-closure.json'
 OUTPUT = XSL_ROOT / 'strict/catalogue.tsv'
 XSL = 'http://www.w3.org/1999/XSL/Transform'
-ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED', 'ALWAYS', 'NAME', 'ADEQUACY'}
+ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED', 'ALWAYS', 'NAME', 'ADEQUACY', 'SINGLE', 'APART'}
 # Those that mark no element of the page but add to it (StrictCatalogue.Action.addsToThePage).
 ON_A_CONDITION = {'ALWAYS', 'NAME'}
+# The actions that check what an xsl:for-each writes one value directly after the other (rule 22).
+ON_A_LOOP = {'SINGLE', 'APART'}
 CONTAINERS = {'DROP', 'UNSUPPORTED'}
 # The reconstructor's element sets (StrictHtmlReconstructor.java, HTML-POLICY.md rule 1), which StrictRuleSyncTest
 # holds equal to these: every element the renderer rejects or drops when unmarked needs a classification here first.
@@ -602,7 +606,11 @@ def build():
             if action == 'ALWAYS' and not writes_only_cells(element):
                 errors.append(f'{where}: ALWAYS is for a condition round headings and cells alone (rule 17)')
                 continue
-            if element.is_xsl and element.local not in ('element', 'if'):
+            if (action in ON_A_LOOP) != (element.is_xsl and element.local == 'for-each') or (
+                    action in ON_A_LOOP and len(reason) > 1):
+                errors.append(f'{where}: SINGLE and APART are for an xsl:for-each, and every such site is one (rule 22)')
+                continue
+            if element.is_xsl and element.local not in ('element', 'if', 'for-each'):
                 errors.append(f'{where}: an xsl:{element.local} cannot be marked; classify its element')
                 continue
             if element in classified:

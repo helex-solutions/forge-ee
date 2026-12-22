@@ -53,6 +53,12 @@ final class StrictInstrumenter {
     private static final String ADEQUATE =
             "ext:specimen/ext:subjectOf1/ext:specimenObservationEvent" + "[ext:code/@code='SPECVALUE']/ext:value";
 
+    /** Stands between two values while they are compared; a document that holds it can only be refused more often. */
+    private static final String BETWEEN = "\uE000";
+
+    /** Two attributes of one element that a page writes side by side. */
+    private static final String[][] PAIRS = {{"@value", "@unit"}, {"@code", "@displayName"}};
+
     private static final String PATHOLOGY = "PatoloogiaUuringud";
     private static final java.util.Set<String> CHOOSES =
             java.util.Set.of("if", "choose", "when", "otherwise", "for-each");
@@ -99,6 +105,8 @@ final class StrictInstrumenter {
                 named.put(record, site);
             } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
                 addAdequacy(site, record);
+            } else if (record.action().guardsALoop()) {
+                guard(site, record);
             } else if (XSL.equals(site.getNamespaceURI())) {
                 if (!"element".equals(site.getLocalName())) {
                     throw new IllegalStateException("catalogue record " + record.id() + " names an instruction");
@@ -123,8 +131,86 @@ final class StrictInstrumenter {
         }
         // Last: the heading it copies has its own markers by now.
         named.forEach((record, site) -> addName(site, record));
+        guardPairs(root);
         if (entryModule) declareNonce(doc, root);
         return doc;
+    }
+
+    /** Before a loop that writes its values without anything between them, the check that nothing is misread (rule 22). */
+    private static void guard(Element loop, StrictCatalogue.Record record) {
+        if (!XSL.equals(loop.getNamespaceURI()) || !"for-each".equals(loop.getLocalName())) {
+            throw new IllegalStateException("catalogue record " + record.id() + " names no loop");
+        }
+        String values = "(" + loop.getAttribute("select") + ")";
+        if (record.action() == StrictCatalogue.Action.APART && loopBefore(loop) instanceof Element before)
+            values = "(" + before.getAttribute("select") + ", " + loop.getAttribute("select") + ")";
+        refuseWhen(
+                loop,
+                record.action() == StrictCatalogue.Action.SINGLE
+                        ? "count(" + values
+                                + "[@value or @code or @displayName or .//@value or normalize-space(.)]) > 1"
+                        : "matches(string-join(for $n in " + values + " return concat('" + BETWEEN
+                                + "', normalize-space($n)), ''), '[0-9][-.,/]?" + BETWEEN + "+[-.,/]?[0-9]')",
+                "values would run together");
+    }
+
+    /** The loop that stands directly before this one, so that its last text touches the first one of this, or null. */
+    private static Element loopBefore(Element loop) {
+        Node n = loop.getPreviousSibling();
+        while (n instanceof org.w3c.dom.Comment
+                || n instanceof org.w3c.dom.Text t && t.getData().isBlank()) n = n.getPreviousSibling();
+        return n instanceof Element e && XSL.equals(e.getNamespaceURI()) && "for-each".equals(e.getLocalName())
+                ? e
+                : null;
+    }
+
+    /**
+     * Where a stylesheet writes {@code P/@value} and then {@code P/@unit}, each is taken from the first element that has
+     * it. With several elements at P a number could get the unit of another, and a code the name of another: such a
+     * document is refused (rule 22). This needs no record, since it can only refuse.
+     */
+    private static void guardPairs(Element root) {
+        var written = new java.util.LinkedHashMap<Element, String>();
+        collectValues(root, written);
+        written.forEach((second, select) -> {
+            for (String[] pair : PAIRS) {
+                if (!select.endsWith("/" + pair[1])) continue;
+                String path = select.substring(0, select.length() - pair[1].length() - 1);
+                boolean both = written.entrySet().stream()
+                        .anyMatch(first -> first.getValue().equals(path + "/" + pair[0])
+                                && context(first.getKey()) == context(second));
+                if (both) {
+                    refuseWhen(
+                            second,
+                            "count((" + path + ")[" + pair[0] + "][1] | (" + path + ")[" + pair[1] + "][1]) > 1",
+                            "a value and its " + pair[1] + " are of different elements");
+                }
+            }
+        });
+    }
+
+    private static void collectValues(Element element, Map<Element, String> into) {
+        if (XSL.equals(element.getNamespaceURI()) && "value-of".equals(element.getLocalName()))
+            into.put(element, element.getAttribute("select").trim());
+        for (Node n = element.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e) collectValues(e, into);
+    }
+
+    /** The loop or template that decides from where the paths of this instruction start. */
+    private static Node context(Element instruction) {
+        Node n = instruction.getParentNode();
+        while (n instanceof Element e
+                && !(XSL.equals(e.getNamespaceURI())
+                        && java.util.Set.of("for-each", "template").contains(e.getLocalName()))) n = n.getParentNode();
+        return n;
+    }
+
+    private static void refuseWhen(Element before, String test, String reason) {
+        Element check = condition(before, test);
+        Element refusal = before.getOwnerDocument().createElementNS(XSL, "xsl:value-of");
+        refusal.setAttribute("select", "error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), '" + reason + "')");
+        check.appendChild(refusal);
+        before.getParentNode().insertBefore(check, before);
     }
 
     /** Whether the site stands in the template that draws the pathology table. */

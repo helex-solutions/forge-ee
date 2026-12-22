@@ -121,3 +121,7 @@ site	7.0/vastusSaatekirjale.xsl	3288	td	KEEP	a result of the lab table; the note
 site	7.0/vastusSaatekirjale.xsl	3340	td	KEEP	a result of the lab table; the note before the table is about it
 site	7.0/vastusSaatekirjale.xsl	2774	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
 site	7.0/vastusSaatekirjale.xsl	2825	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	7.0/vastusSaatekirjale.xsl	3289	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	7.0/vastusSaatekirjale.xsl	3298	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	7.0/vastusSaatekirjale.xsl	3341	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	7.0/vastusSaatekirjale.xsl	3349	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)

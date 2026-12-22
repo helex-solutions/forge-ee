@@ -181,6 +181,17 @@ class StrictCatalogueTest {
     }
 
     @Test
+    void onlyALoopIsGuarded() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String record = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\t";
+        for (String good : new String[] {"for-each\tSINGLE\tx", "for-each\tAPART\tx"})
+            parse(entry, self, record + good);
+        for (String bad : new String[] {"td\tSINGLE\tx", "if\tAPART\tx", "for-each\tKEEP\tx", "for-each\tDROP\tx"})
+            assertThrows(IllegalStateException.class, () -> parse(entry, self, record + bad), bad);
+    }
+
+    @Test
     void onlyAKeptRowIsARowOfItsOwn() {
         String entry = "entry\tv/one.xsl\tpilot\tn";
         String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;

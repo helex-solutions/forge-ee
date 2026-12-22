@@ -235,6 +235,18 @@ class OwnRow(unittest.TestCase):
             self.assertIn('no row is kept', errors_at(entry, 2794, site, f'own-row\t{entry}\t2794\n')[0][0])
 
 
+class RunTogether(unittest.TestCase):
+    def test_only_a_loop_is_guarded(self):
+        entry = '7.0/vastusSaatekirjale.xsl'
+        for action in ('SINGLE', 'APART'):
+            errors, out = errors_at(entry, 3289, f'for-each\t{action}\tx')
+            self.assertEqual([], errors)
+            self.assertRegex(out, rf'\tfor-each\t{action}\tx\n')
+        for site in ('for-each\tKEEP\tx', 'for-each\tSINGLE\tx\twidth:15px'):
+            self.assertIn('SINGLE and APART are for', errors_at(entry, 3289, site)[0][0], site)
+        self.assertIn('SINGLE and APART are for', errors_at(entry, 2855, 'td\tSINGLE\tx')[0][0])
+
+
 class AlwaysDrawn(unittest.TestCase):
     ENTRY = '7.0/vastusSaatekirjale.xsl'
 

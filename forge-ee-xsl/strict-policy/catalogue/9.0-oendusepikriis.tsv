@@ -63,3 +63,16 @@ site	9.0/oendusepikriis.xsl	4889	a	DROP	toggle link text for content that is kep
 site	9.0/oendusepikriis.xsl	4965	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/oendusepikriis.xsl	4966	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/oendusepikriis.xsl	4973	div	KEEP	content the screen view shows only in print or on click
+site	9.0/oendusepikriis.xsl	3229	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3251	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3351	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3373	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3470	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3492	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3589	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3611	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3703	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	4846	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	4849	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	4922	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	4944	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
