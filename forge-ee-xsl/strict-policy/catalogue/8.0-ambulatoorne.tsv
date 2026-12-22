@@ -1,6 +1,6 @@
 # 8.0/ambulatoorne.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. The file is the same in 8.0, 8.1 and 9.0;
 # the shared lab and finding templates are classified as in the epicrisis and referral of this version.
-entry	8.0/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+entry	8.0/ambulatoorne.xsl	pilot	classification after 8.1/epikriis.xsl and 8.1/saatekiri.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -137,3 +137,13 @@ site	8.0/common/templates/obj_leid-template.xsl	981	label	DROP	opener checkbox o
 site	8.0/common/templates/obj_leid-template.xsl	1003	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	8.0/common/templates/obj_leid-template.xsl	1021	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	8.0/common/templates/obj_leid-template.xsl	1022	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	8.0/ambulatoorne.xsl	2249	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.0/ambulatoorne.xsl	2330	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.0/ambulatoorne.xsl	2378	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.0/ambulatoorne.xsl	2397	if	ALWAYS	pathology: the coded result, which the page draws only for some documents; shown for every one by decision of the product owner (HTML policy rule 17)
+site	8.0/ambulatoorne.xsl	2239	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	8.0/ambulatoorne.xsl	2281	if	NAME	pathology: the name of the examination, which the page draws only for some documents; where a result would stand in a row that does not name it, the column stands here (HTML policy rule 18)
+site	8.0/ambulatoorne.xsl	2334	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	8.0/ambulatoorne.xsl	2339	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	8.0/ambulatoorne.xsl	2346	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+follows	8.0/ambulatoorne.xsl	2346	2334	2339

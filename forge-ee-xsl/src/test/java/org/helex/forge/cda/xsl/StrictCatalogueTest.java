@@ -163,6 +163,24 @@ class StrictCatalogueTest {
     }
 
     @Test
+    void onlyAConditionCanAlwaysHold() {
+        String entry = "entry\tv/one.xsl\tpilot\tn";
+        String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;
+        String record = "record\tR000000000001\tv/one.xsl\t" + A + "\t/x[1]\t";
+        for (String good : new String[] {"if\tALWAYS\tx", "if\tNAME\tx", "th\tADEQUACY\tx", "td\tADEQUACY\tx"})
+            parse(entry, self, record + good);
+        for (String bad : new String[] {
+            "td\tALWAYS\tx",
+            "td\tNAME\tx",
+            "if\tADEQUACY\tx",
+            "tr\tADEQUACY\tx",
+            "if\tKEEP\tx",
+            "if\tDROP\tx",
+            "if\tALWAYS\tx\twidth:15px"
+        }) assertThrows(IllegalStateException.class, () -> parse(entry, self, record + bad), bad);
+    }
+
+    @Test
     void onlyAKeptRowIsARowOfItsOwn() {
         String entry = "entry\tv/one.xsl\tpilot\tn";
         String self = "resource\tv/one.xsl\tv/one.xsl\t" + A;

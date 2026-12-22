@@ -196,6 +196,19 @@ class Notes(unittest.TestCase):
                      f'note\t{entry}\t4734\tTäiendvaade\n'):
             self.assertIn('did not decide', errors_at(entry, 4734, site, line)[0][0])
 
+    def test_a_note_names_the_cells_that_hold_results(self):
+        entry, site, note = '7.0/ambulatoorne.xsl', 'table\tKEEP\tlab results', sorted(builder.NOTES)[0]
+        cells = f'site\t{entry}\t4796\ttd\tKEEP\tx\nsite\t{entry}\t4849\ttd\tDROP\tx\n'
+
+        def said(lines):
+            return errors_at(entry, 4734, site, cells + f'note\t{entry}\t4734\t{note}\t{lines}\n')
+        errors, out = said('4796')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nnote\tR[0-9a-f]{12}\t[^\t\n]*\tR[0-9a-f]{12}\n')
+        for lines in ('4849', '4797', '4734', '4796\t4796'):
+            self.assertIn('each result must be', said(lines)[0][0])
+        self.assertIn('malformed', said('x')[0][0])
+
 
 class Follows(unittest.TestCase):
     def test_a_cell_follows_kept_cells_before_it_in_the_same_row(self):
@@ -220,6 +233,36 @@ class OwnRow(unittest.TestCase):
         self.assertRegex(out, r'\nown-row\tR[0-9a-f]{12}\n')
         for site in ('tr\tDROP\tx', None):
             self.assertIn('no row is kept', errors_at(entry, 2794, site, f'own-row\t{entry}\t2794\n')[0][0])
+
+
+class AlwaysDrawn(unittest.TestCase):
+    ENTRY = '7.0/vastusSaatekirjale.xsl'
+
+    def test_only_a_condition_on_an_older_version_always_holds(self):
+        errors, out = errors_at(self.ENTRY, 2791, 'if\tALWAYS\tx')
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\tif\tALWAYS\tx\n')
+        self.assertEqual([], errors_at(self.ENTRY, 2774, 'if\tNAME\tx')[0])
+        # A newer version, another condition, a condition that is dropped, and an element.
+        for line, site in ((2794, 'if\tALWAYS\tx'), (2855, 'td\tALWAYS\tx'), (2791, 'if\tKEEP\tx'), (2791, 'if\tDROP\tx')):
+            self.assertIn('ALWAYS and NAME are for', errors_at(self.ENTRY, line, site)[0][0], (line, site))
+        self.assertIn('ADEQUACY is for', errors_at(self.ENTRY, 2791, 'if\tADEQUACY\tx')[0][0])
+
+    def test_nothing_is_added_outside_the_pathology_table(self):
+        # The same condition stands round the block of the referring doctor, which it leaves out on purpose.
+        for action in ('ALWAYS', 'NAME'):
+            self.assertIn('for the pathology table alone',
+                          errors_at('9.0/saatekiri.xsl', 161, f'if\t{action}\tx')[0][0])
+        self.assertIn('for the pathology table alone', errors_at('8.0/elustamine.xsl', 3303, 'td\tADEQUACY\tx')[0][0])
+
+    def test_a_condition_that_guards_more_than_cells_never_always_holds(self):
+        xsl = 'xmlns:xsl="http://www.w3.org/1999/XSL/Transform"'
+        for inside, fits in (('<td><p>x</p></td>', True), ('<xsl:for-each select="a"><td/></xsl:for-each>', True),
+                             ('<xsl:variable name="a"><p/></xsl:variable><th/>', True), ('<p/>', False), ('x<td/>', False),
+                             ('<td/><xsl:value-of select="a"/>', False), ('<td/><xsl:call-template name="a"/>', False),
+                             ('<xsl:if test="a"><tr/></xsl:if>', False)):
+            tree = builder.parse(f'<xsl:if {xsl} test="a">{inside}</xsl:if>'.encode())
+            self.assertEqual(fits, builder.writes_only_cells(tree), inside)
 
 
 class DoubledClass(unittest.TestCase):
