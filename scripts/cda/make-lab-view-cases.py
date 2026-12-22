@@ -158,7 +158,7 @@ CODED = rng('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>')
 SAID = [('tühi', NA), ('väärtuseta', NA), ('muu', rng(ivl('136', '145'), 'muu')), ('teadmata', NA), ('tekst', rng(ivl('136', '145'), 'vt markust'))]
 
 OWN = [('tekst', '<value xsi:type="ST">vt allpool</value>'), ('ühikuta', '<value xsi:type="INT" value="140"/>'),
-       ('kood', '<value xsi:type="CD" code="Q" displayName="kvalitatiivne"/>')]
+       ('kood', '<value xsi:type="CD" code="Q" displayName="kvalitatiivne"/>'), ('teine ühik', pq('4.0', 'g/L'))]
 # A result, its unit and the unit of its reference (136 to 145).
 UNITS = [('4.0', 'g/L', 'mmol/L'), ('150', 'mmol/L', 'mmol/L'), ('150', 'mmol/l', 'mmol/L'), ('150', 'G/L', 'g/L'),
          ('150', ' mmol/L ', 'mmol/L'), ('150', '', 'mmol/L'), ('150', 'mmol/L', ''), ('150', '1', 'mmol/L'),
@@ -537,8 +537,10 @@ DEFECTS = {
              for (name, _), text in zip(NO_REFERENCE, ('', '', 'muu', '', 'vt markust'))), [])),
     # A result of the analysis that is no number, or has no unit, does not take the range away from a deeper one.
     'defect-nested-own-text': (
-        [proc(name, ana(own, NA, inner=deeper(pq('150')))) for name, own in OWN],
-        sum(([proc(name, ana(own, NA)), proc(name, ana(pq('150'), NA))] for name, own in OWN), [])),
+        [proc(name, ana(own, NA, inner=deeper(pq('150')))) for name, own in OWN]
+        + [proc('paneel', param(name, own + NA + deeper(pq('150')))) for name, own in OWN],
+        sum(([proc(name, ana(own, NA)), proc(name, ana(pq('150'), NA))] for name, own in OWN), [])
+        + [proc('paneel', param(name, ana(own, NA)) + param(name, ana(pq('150'), NA))) for name, own in OWN]),
     # A remark on one of two results is a difference; the same one on both is not, and stands once.
     'defect-nested-one-remark': (
         [proc('ühel', ana(inner=deeper(pq('147'), text='hemolüüs') + deeper(pq('140')))),
