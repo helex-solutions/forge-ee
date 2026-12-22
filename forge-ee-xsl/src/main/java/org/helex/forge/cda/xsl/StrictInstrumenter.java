@@ -81,8 +81,34 @@ final class StrictInstrumenter {
             + " if (number($b/@value) = number($b/@value)) then string(number($b/@value)) else $b/@value),"
             + " normalize-space($v)), '|')";
 
+    /**
+     * Whether the page leaves a result unmarked without having compared it. The result is a number, an interval or a
+     * ratio, or a text that is a number; a coded one or another text is not compared with bounds and needs no mark.
+     * Refused: a bound or a result that is not a plain number; bounds of a number beside a ratio, and the reverse; an
+     * interval beside two bounds; and a result outside two bounds of which neither is inclusive, for which the page has
+     * no case.
+     */
+    private static final String UNCOMPARED = """
+            (some $forge-result in number(string($väärtus)),
+                  $forge-bounds in count($referents/(urn:low | urn:high)/@value),
+                  $forge-ratios in count($referents/urn:denominator//@value) satisfies
+              ($andmed//@value or $forge-result = $forge-result)
+              and $forge-bounds + $forge-ratios > 0
+              and ((some $forge-n in ($referents//@value, $andmed//@value) satisfies not(number($forge-n) = number($forge-n)))
+                or ($forge-bounds > 0 and not($forge-result = $forge-result)
+                    and ($referents/urn:low/@value and $referents/urn:high/@value or not($andmed/(urn:low | urn:high)/@value)))
+                or ($forge-bounds = 0 and not($andmed/urn:denominator//@value))
+                or ($referents/urn:low/@value and $referents/urn:high/@value
+                    and not($referents/(urn:low | urn:high)/@inclusive = 'true')
+                    and ($referents/urn:low/@value/number(.) >= $forge-result
+                      or $forge-result >= $referents/urn:high/@value/number(.)))))
+            """.replaceAll("\\s+", " ").strip();
+
     /** Two attributes of one element that a page writes side by side. */
     private static final String[][] PAIRS = {{"@value", "@unit"}, {"@code", "@displayName"}};
+
+    /** Whether an element says something; one with a unit alone does not. */
+    private static final String SAYS = "@value or @code or @displayName or .//@value or normalize-space(.)";
 
     private static final String PATHOLOGY = "PatoloogiaUuringud";
     private static final java.util.Set<String> CHOOSES =
@@ -130,6 +156,8 @@ final class StrictInstrumenter {
                 named.put(record, site);
             } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
                 addAdequacy(site, record);
+            } else if (record.action() == StrictCatalogue.Action.COMPARED) {
+                compared(site, record);
             } else if (!record.action().guarded().isEmpty()) {
                 guard(site, record);
             } else if (XSL.equals(site.getNamespaceURI())) {
@@ -182,7 +210,7 @@ final class StrictInstrumenter {
                 values = "(" + first.getAttribute("select") + " | " + site.getAttribute("select") + ")";
             test = "count(" + values + "[normalize-space(.)]) > 1";
         } else {
-            test = "count(" + values + "[@value or @code or @displayName or .//@value or normalize-space(.)]) > 1";
+            test = "count(" + values + "[" + SAYS + "]) > 1";
         }
         Node at = site;
         while (param && at instanceof Element e && "param".equals(e.getLocalName())) at = nextElement(at);
@@ -190,6 +218,21 @@ final class StrictInstrumenter {
             throw new IllegalStateException(
                     "catalogue record " + record.id() + " names a template that writes nothing");
         refuseWhen(first, test, "values would run together or be mixed");
+    }
+
+    /**
+     * After the variable with the reference, the check that the older lab tables can compare the result with it (rule
+     * 24). They mark a result by {@code number(..)}, and a text that is no number is neither above nor below a bound.
+     */
+    private static void compared(Element site, StrictCatalogue.Record record) {
+        if (!XSL.equals(site.getNamespaceURI())
+                || !"variable".equals(site.getLocalName())
+                || !"referents".equals(site.getAttribute("name"))
+                || !(nextElement(site) instanceof Element choose)
+                || !"choose".equals(choose.getLocalName())) {
+            throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
+        }
+        refuseWhen(choose, UNCOMPARED, "a result that cannot be compared with its reference");
     }
 
     private static Node nextElement(Node n) {
@@ -231,13 +274,15 @@ final class StrictInstrumenter {
 
     /**
      * Where a stylesheet writes {@code P/@value} and then {@code P/@unit}, each is taken from the first element that has
-     * it. With several elements at P a number could get the unit of another, and a code the name of another: such a
-     * document is refused (rule 22). This needs no record, since it can only refuse.
+     * it. With several elements at P a number could get the unit of another, and a code the name of another; and of
+     * several numbers only the first is shown, without a word on the others. Such a document is refused (rule 22). This
+     * needs no record, since it can only refuse.
      */
     private static void guardPairs(Element root) {
         var written = new java.util.LinkedHashMap<Element, String>();
         collectValues(root, written);
         written.forEach((second, select) -> {
+            if (!"value-of".equals(second.getLocalName())) return;
             for (String[] pair : PAIRS) {
                 if (!select.endsWith("/" + pair[1])) continue;
                 String path = select.substring(0, select.length() - pair[1].length() - 1);
@@ -247,15 +292,17 @@ final class StrictInstrumenter {
                 if (both) {
                     refuseWhen(
                             second,
-                            "count((" + path + ")[" + pair[0] + "][1] | (" + path + ")[" + pair[1] + "][1]) > 1",
-                            "a value and its " + pair[1] + " are of different elements");
+                            "count((" + path + ")[" + pair[0] + "][1] | (" + path + ")[" + pair[1] + "][1]) > 1"
+                                    + ("@unit".equals(pair[1]) ? " or count((" + path + ")[" + SAYS + "]) > 1" : ""),
+                            "a value and its " + pair[1] + " are of different elements, or one of several values");
                 }
             }
         });
     }
 
     private static void collectValues(Element element, Map<Element, String> into) {
-        if (XSL.equals(element.getNamespaceURI()) && "value-of".equals(element.getLocalName()))
+        if (XSL.equals(element.getNamespaceURI())
+                && java.util.Set.of("value-of", "with-param").contains(element.getLocalName()))
             into.put(element, element.getAttribute("select").trim());
         for (Node n = element.getFirstChild(); n != null; n = n.getNextSibling())
             if (n instanceof Element e) collectValues(e, into);

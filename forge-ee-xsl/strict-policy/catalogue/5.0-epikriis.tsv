@@ -103,3 +103,4 @@ site	5.0/epikriis.xsl	2629	value-of	SINGLE	the table shows only the first of sev
 site	5.0/epikriis.xsl	2689	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
 site	5.0/epikriis.xsl	2739	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
 site	5.0/epikriis.xsl	3010	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)
+site	5.0/epikriis.xsl	2881	variable	COMPARED	a result the page cannot compare with this reference would stand without a mark; it is refused (HTML policy rule 24)

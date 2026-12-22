@@ -23,12 +23,12 @@ import org.junit.jupiter.params.provider.MethodSource;
  * published page does the same, so comparing with it cannot find this.
  */
 class StrictRunTogetherTest {
-    private static final String LAB = "procedure > entryRelationship > observation > entryRelationship > observation";
+    static final String LAB = "procedure > entryRelationship > observation > entryRelationship > observation";
     private static final String DRUG = "substanceAdministration > entryRelationship:has(> substanceAdministration)";
     private static final String NAME = "manufacturedLabeledDrug > name";
     private static final String SIZE = "entryRelationship:has(> observation > code[code=255506008])";
 
-    private static final String GRID = "section:has(> code[code=ANA]) > entry > " + LAB + " > value[value]";
+    static final String GRID = "section:has(> code[code=ANA]) > entry > " + LAB + " > value[value]";
 
     private static StrictPages pages;
 
@@ -42,7 +42,7 @@ class StrictRunTogetherTest {
         return pages;
     }
 
-    private static Stream<String> entries(StrictCatalogue.Action action) throws Exception {
+    static Stream<String> entries(StrictCatalogue.Action action) throws Exception {
         return pages().pages.stream()
                 .map(StrictPages.Page::entry)
                 .distinct()
@@ -257,10 +257,91 @@ class StrictRunTogetherTest {
         }
     }
 
+    /** Of two values of one finding the page shows the first alone, and nothing says that there is another. */
+    @Test
+    void aSecondValueOfAFindingIsNotLeftOut() throws Exception {
+        for (String entry : List.of(
+                "5.1/ambulatoorne.xsl",
+                "5.2/ambulatoorne.xsl",
+                "6.0/ambulatoorne.xsl",
+                "7.0/ambulatoorne.xsl",
+                "6.1/tsk.xsl",
+                "7.0/tsk.xsl",
+                "7.0/saatekiri.xsl",
+                "8.2/oendusepikriis.xsl")) {
+            // Weight, height and waist, of the entries that have them, and a pressure.
+            for (String finding : List.of(
+                    "section observation:has(> code[code=363809009]) > value[value]",
+                    "section observation:has(> code[code=50373000]) > value[value]",
+                    "section observation:has(> code[code=276361009]) > value[value]",
+                    "section observation > value[unit=mmHg]")) {
+                if (!has(entry, finding)) {
+                    assertTrue(!entry.startsWith("5."), entry + " has no " + finding);
+                    continue;
+                }
+                shown(entry, finding, "777", value -> value.attr("value", "777"));
+                refused(entry, finding, "777", value -> {
+                    value.attr("value", "777");
+                    twin(value).attr("value", "888");
+                });
+            }
+        }
+        for (String entry : List.of("5.1/ambulatoorne.xsl", "5.2/ambulatoorne.xsl"))
+            refused(entry, "section observation > value:has(> numerator[unit])", "kg", StrictRunTogetherTest::twin);
+    }
+
+    /** Two results of one parameter and one time, in one document entry or in two: both are shown, or none. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void aSecondResultOfOneTimeIsNotLeftOut(String entry) throws Exception {
+        for (int version : new int[] {2, 5}) {
+            if (version == 2 && entry.contains("saatekiri")) continue; // They show the table of the narrative.
+            for (String again : List.of("parameter", "entry")) {
+                byte[] cda = at(entry, version, GRID, value -> {
+                    value.closest("entry").select("referenceRange").remove();
+                    if (version == 2) {
+                        value.parent().select("> effectiveTime").remove();
+                        value.before("<effectiveTime value=\"20200102\"/>");
+                        value.text("777");
+                    } else value.attr("value", "777");
+                    Element whole = again.equals("entry")
+                            ? value.closest("entry")
+                            : value.parent().parent().parent().parent();
+                    Element second =
+                            twin(whole).selectFirst(version == 2 ? "value:containsOwn(777)" : "value[value=777]");
+                    if (version == 2) second.text("888");
+                    else second.attr("value", "888");
+                });
+                String text;
+                try {
+                    text = Jsoup.parse(CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS)
+                                    .html())
+                            .text();
+                } catch (CdaXmlException refusal) {
+                    assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+                    continue;
+                }
+                assertTrue(
+                        text.contains("777") && text.contains("888"),
+                        entry + " " + version + ": a second " + again + " is left out");
+            }
+        }
+    }
+
+    private static boolean has(String entry, String selector) throws Exception {
+        for (var page : pages().pages)
+            if (page.entry().equals(entry)
+                    && Jsoup.parse(new String(page.cda(), StandardCharsets.UTF_8), "", Parser.xmlParser())
+                                    .selectFirst(selector)
+                            != null) return true;
+        return false;
+    }
+
     private static Element range(int low, int high, String unit) {
         return Jsoup.parse(
-                        "<referenceRange><observationRange><value unit=\"" + unit + "\"><low value=\"" + low
-                                + "\"/><high value=\"" + high
+                        "<referenceRange><observationRange><value unit=\"" + unit
+                                + "\"><low inclusive=\"true\" value=\"" + low
+                                + "\"/><high inclusive=\"true\" value=\"" + high
                                 + "\"/></value></observationRange></referenceRange>",
                         "",
                         Parser.xmlParser())
@@ -305,13 +386,13 @@ class StrictRunTogetherTest {
         assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
     }
 
-    private static byte[] at(String entry, int version, String selector, Consumer<Element> change) throws Exception {
+    static byte[] at(String entry, int version, String selector, Consumer<Element> change) throws Exception {
         String cda = new String(changed(entry, selector, change), StandardCharsets.UTF_8);
         return StrictVisitsAndAnswersTest.versioned(Jsoup.parse(cda, "", Parser.xmlParser()), entry, version);
     }
 
     /** A page of the entry that has such an element, with the first one changed; else one of version 8.0. */
-    private static byte[] changed(String entry, String selector, Consumer<Element> change) throws Exception {
+    static byte[] changed(String entry, String selector, Consumer<Element> change) throws Exception {
         // A page without a sample of its own that has one: that of 8.0, whose templates are the same.
         String other = "8.0" + entry.substring(entry.indexOf('/'));
         for (boolean own : new boolean[] {true, false}) {

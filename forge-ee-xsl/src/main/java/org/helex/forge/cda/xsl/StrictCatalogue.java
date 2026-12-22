@@ -50,10 +50,10 @@ import java.util.regex.Pattern;
 final class StrictCatalogue {
     static final String RESOURCE = CdaStylesheets.XSL_ROOT + "strict/catalogue.tsv";
 
-    /** What reconstruction does with an element a record marks as trusted stylesheet output. */
-    /** The instructions only a record that refuses may name; none is an element of HTML the pages write. */
+    /** The instructions only a record that only refuses may name; none is an element of HTML the pages write. */
     private static final Set<String> INSTRUCTIONS = Set.of("for-each", "value-of", "variable");
 
+    /** What reconstruction does with an element a record marks as trusted stylesheet output. */
     enum Action {
         /** UI-only chrome, controls or a raw source copy: dropped with its content. */
         DROP,
@@ -95,7 +95,12 @@ final class StrictCatalogue {
          * The {@code xsl:variable} with the reference of a row that shows several lab results, or the {@code xsl:param}
          * a reference is written from: refused when the numbers or units of two references would meet (rule 22).
          */
-        REFERENCE;
+        REFERENCE,
+        /**
+         * The {@code xsl:variable} with the reference that an older lab table compares a result with: refused when the
+         * page would leave a result unmarked because it cannot compare the two (rule 24).
+         */
+        COMPARED;
 
         /** The instructions a record that only refuses may name; none for any other record. */
         Set<String> guarded() {
@@ -103,6 +108,7 @@ final class StrictCatalogue {
                 case SINGLE -> Set.of("for-each", "value-of", "param");
                 case APART -> Set.of("for-each");
                 case REFERENCE -> Set.of("variable", "param");
+                case COMPARED -> Set.of("variable");
                 default -> Set.of();
             };
         }

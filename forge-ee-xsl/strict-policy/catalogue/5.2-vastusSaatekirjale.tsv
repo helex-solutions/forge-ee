@@ -91,3 +91,4 @@ site	5.2/vastusSaatekirjale.xsl	1520	for-each	SINGLE	only one value is expected 
 site	5.2/vastusSaatekirjale.xsl	1542	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
 site	5.2/vastusSaatekirjale.xsl	1570	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
 site	5.2/vastusSaatekirjale.xsl	1589	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1728	variable	COMPARED	a result the page cannot compare with this reference would stand without a mark; it is refused (HTML policy rule 24)

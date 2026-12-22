@@ -1,6 +1,6 @@
 # 9.0/paevaravi.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it, after 8.1/epikriis.xsl,
 # from which the page differs in a few lines.
-entry	9.0/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	9.0/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); where one immunisation entry holds several vaccines the page shows the name, batch and dose of the first alone and says nothing of the others, and so does strict until it marks such a place (HTML policy rule 22, known limits)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
