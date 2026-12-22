@@ -907,6 +907,10 @@ class StrictCertificatemainTest {
                 "parem käsi süstoolne 111 mmHg diastoolne 71 mmHg vererõhk - vasak käsi süstoolne 222 mmHg diastoolne 82 mmHg");
         shapes.put(low.apply("71", arm) + high.apply("111", arm), "parem käsi süstoolne 111 mmHg diastoolne 71 mmHg");
         shapes.put(high.apply("111", "") + low.apply("71", ""), "vererõhk süstoolne 111 mmHg diastoolne 71 mmHg");
+        // The diastolic value first, every time.
+        shapes.put(
+                low.apply("71", arm) + high.apply("111", arm) + low.apply("82", arm) + high.apply("222", arm),
+                "parem käsi süstoolne 111 mmHg diastoolne 71 mmHg vererõhk - parem käsi süstoolne 222 mmHg diastoolne 82 mmHg");
         for (var shape : shapes.entrySet()) {
             String page = squeezed(
                     strict(examined(version, code + shape.getKey())).body().text());
@@ -916,11 +920,30 @@ class StrictCertificatemainTest {
         var untold = new java.util.LinkedHashMap<String, Integer>();
         untold.put(high.apply("111", arm) + high.apply("222", arm) + low.apply("71", arm) + low.apply("82", arm), 2);
         untold.put(high.apply("111", arm) + low.apply("71", arm) + low.apply("82", arm), 1);
+        untold.put(high.apply("111", arm) + low.apply("71", arm) + high.apply("222", arm), 2);
+        untold.put(high.apply("111", arm) + low.apply("71", arm) + low.apply("82", arm) + high.apply("222", arm), 2);
+        untold.put(low.apply("71", arm) + high.apply("111", arm) + high.apply("222", arm) + low.apply("82", arm), 2);
+        untold.put(low.apply("71", arm) + high.apply("111", arm) + high.apply("222", arm), 2);
         untold.put(low.apply("71", arm), 1);
         untold.put(high.apply("111", arm).replace("</observation>", quantity("5", "") + "</observation>"), 1);
         for (var shape : untold.entrySet()) {
             String page = marked(examined(version, code + shape.getKey()), shape.getValue(), version + shape.getKey());
-            assertFalse(page.contains("71 mmHg"), page);
+            assertFalse(page.contains("71 mmHg") || page.contains("82 mmHg"), page);
+        }
+        // A pulse has a cell of its own, so one that is lost leaves the blood pressures.
+        String both = code + high.apply("111", arm) + low.apply("71", arm);
+        String pressure = "parem käsi süstoolne 111 mmHg diastoolne 71 mmHg Pulss ehk löögisagedus ";
+        for (String unit : List.of("1/min", "/min", "{beats}/min", "")) {
+            String page = squeezed(strict(
+                            examined(version, both + within("<code code=\"364075005\"/>", quantity("65", unit))))
+                    .body()
+                    .text());
+            assertTrue(page.contains(pressure + "65 lööki/min") && !page.contains(WORDS), unit + ": " + page);
+        }
+        for (String lost : List.of(quantity("65", "1/s"), quantity("65", "/min") + quantity("70", "/min"))) {
+            String page =
+                    marked(examined(version, both + within("<code code=\"364075005\"/>", lost)), 1, version + lost);
+            assertTrue(page.contains(pressure + WORDS), page);
         }
     }
 

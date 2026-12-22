@@ -5,8 +5,12 @@
   forge-words of controls-declaration.xsl, which stands in the same entries.
 
   - Blood pressure: the page writes the first reading of an arm once for each reading of it, so 111/71 and 222/82 read
-    111/71 twice. Here each systolic value stands with its own diastolic one, the next one of the same arm in the order of
-    the document. Where that cannot be told, the unprocessable words stand for the diastolic value.
+    111/71 twice. Here each systolic value stands with its own diastolic one: the readings of an arm are taken
+    two by two in the order of the document, when each two are a systolic and a diastolic value and the same one comes first
+    every time. Else nobody can tell which belong together, and the unprocessable words stand for every diastolic value of the
+    arm.
+  - Pulse: the page writes "lööki/min" whatever the unit is. A pulse in another unit, or a second one, has the words in its own
+    cell, and the blood pressures beside it stay.
   - Clinical blood count: the published table, with the words in a cell whose result, reference or name would be lost. It
     marks no abnormal result, which a note before the table says.
   - Any other result that is not on the page as it stands in the document has the words in its cell: a second value, one
@@ -43,7 +47,7 @@
         else if ($code = '60621009') then exists($value[count(urn:numerator) = 1 and count(urn:denominator) = 1]
             [urn:numerator[normalize-space(@unit) = 'kg']/@value[. castable as xs:decimal][number(.) gt 0]]
             [urn:denominator[normalize-space(@unit) = ('m2', 'm^2', 'm²')]/@value[. castable as xs:decimal][number(.) gt 0]])
-        else every $piece in fc:pieces($value)[not($code = '364075005' and . = '1/min')] satisfies contains($words, concat(' ', $piece, ' '))"/>
+        else every $piece in fc:pieces($value)[not($code = '364075005' and lower-case(.) = ('1/min', '/min', '{beats}/min', '{beat}/min', '{lööki}/min', 'lööki/min', 'bpm'))] satisfies contains($words, concat(' ', $piece, ' '))"/>
   </xsl:function>
 
   <!-- A state of health has a cell for each of its findings, which comes here by itself. -->
@@ -53,10 +57,14 @@
     </xsl:variable>
     <xsl:variable name="words" select="fc:words($drawn)"/>
     <xsl:variable name="readings" select=".[urn:code/@code != '66202'], .//urn:observation[not(urn:code/@code = ('271649006', '271650006'))]"/>
+    <xsl:variable name="lost" select="$readings[count(urn:value[exists(fc:pieces(.))]) gt 1
+        or (some $value in urn:value[exists(fc:pieces(.))] satisfies not(fc:drawn($value, $words)))]"/>
     <xsl:choose>
-      <xsl:when test="$readings[count(urn:value[exists(fc:pieces(.))]) gt 1]
-          or (some $value in $readings/urn:value[exists(fc:pieces(.))] satisfies not(fc:drawn($value, $words)))">
+      <xsl:when test="$lost[not(urn:code/@code = '364075005')] or $lost and not($drawn//td[fc:is-pulse(.)])">
         <xsl:call-template name="forge-words"/>
+      </xsl:when>
+      <xsl:when test="$lost">
+        <xsl:apply-templates select="$drawn" mode="fc:pulse"/>
       </xsl:when>
       <xsl:otherwise>
         <xsl:next-match/>
@@ -67,6 +75,24 @@
       <xsl:text> </xsl:text>
       <xsl:call-template name="forge-words"/>
     </xsl:if>
+  </xsl:template>
+
+  <!-- The cell of the pulse on the drawn page, which stands beside its title. -->
+  <xsl:function name="fc:is-pulse" as="xs:boolean">
+    <xsl:param name="cell" as="element()"/>
+    <xsl:sequence select="$cell/preceding-sibling::td[1]/normalize-space(.) = 'Pulss ehk löögisagedus'"/>
+  </xsl:function>
+  <xsl:template match="node()" mode="fc:pulse">
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:apply-templates mode="#current"/>
+    </xsl:copy>
+  </xsl:template>
+  <xsl:template match="td[fc:is-pulse(.)]" mode="fc:pulse" priority="1">
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:call-template name="forge-words"/>
+    </xsl:copy>
   </xsl:template>
 
   <!-- The blood pressures of the arm of a reading, itself included, in the order of the document. -->
@@ -97,10 +123,12 @@
     <xsl:variable name="readings" select="fc:readings(.)"/>
     <xsl:variable name="systolic" select="$readings[urn:code/@code = '271649006']"/>
     <xsl:variable name="diastolic" select="$readings[urn:code/@code = '271650006']"/>
-    <!-- Of one reading the order does not matter; of several, what stands before the next systolic value belongs to this one. -->
-    <xsl:variable name="next" select="$systolic[. >> current()][1]"/>
-    <xsl:variable name="own" select="if (count($systolic) = 1) then $diastolic else $diastolic[. >> current()][not($next) or . &lt;&lt; $next]"/>
-    <xsl:variable name="told" select="count($own) = 1 or empty($diastolic)"/>
+    <xsl:variable name="alternate" select="count($systolic) = count($diastolic)
+        and (every $place in 2 to count($readings) satisfies ($readings[$place] intersect $systolic or $readings[$place - 1] intersect $systolic)
+          and ($readings[$place] intersect $diastolic or $readings[$place - 1] intersect $diastolic))"/>
+    <xsl:variable name="pair" select="count($readings[. &lt;&lt; current()]) idiv 2"/>
+    <xsl:variable name="own" select="$readings[$alternate][(position() - 1) idiv 2 = $pair] intersect $diastolic"/>
+    <xsl:variable name="told" select="$alternate or empty($diastolic)"/>
     <tr class="rowValue">
       <td class="rowTitle" valign="top">
         <xsl:text>vererõhk</xsl:text>
