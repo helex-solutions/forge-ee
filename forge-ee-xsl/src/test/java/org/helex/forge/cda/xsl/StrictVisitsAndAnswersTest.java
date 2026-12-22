@@ -7,6 +7,7 @@ import static org.helex.forge.cda.xsl.StrictEvidence.compareReference;
 import static org.helex.forge.cda.xsl.StrictEvidence.naming;
 import static org.helex.forge.cda.xsl.StrictEvidence.read;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -32,14 +33,17 @@ class StrictVisitsAndAnswersTest {
 
     /** What {@code strict-pages/*.tsv} lists for these entries; {@link StrictPageTextTest} compares the same documents. */
     private static List<StrictPages.Page> pages() throws Exception {
+        return allPages().stream()
+                .filter(page ->
+                        FAMILIES.contains(page.entry().substring(page.entry().indexOf('/') + 1)))
+                .toList();
+    }
+
+    private static List<StrictPages.Page> allPages() throws Exception {
         Path root = Path.of(StrictVisitsAndAnswersTest.class
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());
-        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root)
-                .pages.stream()
-                        .filter(page -> FAMILIES.contains(
-                                page.entry().substring(page.entry().indexOf('/') + 1)))
-                        .toList();
+        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root).pages;
     }
 
     @Test
@@ -148,10 +152,10 @@ class StrictVisitsAndAnswersTest {
 
     /**
      * 8.1 gives a pathology row with neither a value nor a translated code a row span of 0, which a browser stretches
-     * over the rest of the table. Strict refuses the document; 9.0 writes 1.
+     * over the rest of the table; 9.0 writes 1. Strict draws the row of 8.1 as that of 9.0 (HTML policy rule 16).
      */
     @Test
-    void aPathologyRowWithoutValueOrTranslationIsRefusedWhereThePageStretchesIt() throws Exception {
+    void aPathologyRowWithoutValueOrTranslationIsNotStretchedOverTheTable() throws Exception {
         String sample = new String(read("CDA_Paevaravi.xml"), StandardCharsets.UTF_8);
         int start = sample.indexOf("<code code=\"PAT_PROC\"");
         int end = sample.indexOf("</section>", start);
@@ -162,22 +166,108 @@ class StrictVisitsAndAnswersTest {
                         .replaceAll("(?s)<value [^>]*(/>|>.*?</value>)", "")
                 + sample.substring(end);
         byte[] cda = bare.getBytes(StandardCharsets.UTF_8);
+        String table = "h2:containsOwn(Patoloogia uuringud) ~ table";
+        String corrected =
+                strict(naming(cda, "9.0/paevaravi.xsl")).select(table).outerHtml();
+        assertTrue(corrected.contains("<td"), corrected);
         assertEquals(
-                "UNSAFE_FIDELITY",
-                assertThrows(CdaXmlException.class, () -> strict(cda)).getMessage());
-        assertTrue(strict(naming(cda, "9.0/paevaravi.xsl")).text().contains("Patoloogia uuringud"));
+                corrected.replace(" rowspan=\"1\"", ""),
+                strict(cda).select(table).outerHtml());
+    }
+
+    /**
+     * When both bounds of a titre are above the reference, a 5.x stylesheet writes its class twice without a space, and
+     * no CSS rule colours the value. The product owner decided on 2026-12-22 that strict marks it, once.
+     */
+    @Test
+    void aResultJudgedAbnormalTwiceIsMarkedOnce() throws Exception {
+        for (var family : java.util.Map.of(
+                        "CDA_Ambulatoorne.xml",
+                        List.of(
+                                "5.1/ambulatoorne.xsl",
+                                "5.2/ambulatoorne.xsl",
+                                "5.0/epikriis.xsl",
+                                "5.1/epikriis.xsl",
+                                "5.2/epikriis.xsl"),
+                        "Vastus_saatekirjale.xml",
+                        List.of(
+                                "5.0/vastusSaatekirjale.xsl",
+                                "5.1/vastusSaatekirjale.xsl",
+                                "5.2/vastusSaatekirjale.xsl"))
+                .entrySet()) {
+            String sample = java.nio.file.Files.readString(Path.of(StrictVisitsAndAnswersTest.class
+                    .getResource("/org/helex/forge/cda/xsl/strict-pages/cases/5.1/" + family.getKey())
+                    .toURI()));
+            String both = sample.replaceFirst(
+                    "<numerator value=\"1\"/>\\s*<denominator value=\"1000\"/>",
+                    "<numerator xsi:type=\"IVL_PQ\"><high value=\"1\"/></numerator><denominator xsi:type=\"IVL_PQ\">"
+                            + "<low value=\"1000\"/><high value=\"2000\"/></denominator>");
+            assertNotEquals(sample, both);
+            for (String entry : family.getValue()) {
+                byte[] cda = naming(both.getBytes(StandardCharsets.UTF_8), entry);
+                String twice = "[class~=^(abnormal[-_]analysis[-_]value){2}$]";
+                var published = Jsoup.parse(StrictPages.published(cda)).select(twice);
+                assertEquals(1, published.size(), entry);
+                compare(entry, cda);
+                String value = published.first().text();
+                assertTrue(value.contains("2000"), entry + ": " + value);
+                String text = strict(cda).body().text();
+                assertTrue(text.contains(value + " (!)"), entry);
+                assertFalse(text.contains("(!) (!)"), entry);
+            }
+        }
+    }
+
+    /**
+     * These versions mark no abnormal lab result, and say so where there is one to look at. Each draws an older
+     * document's results by another template, chosen by the last digit of the document's own version.
+     */
+    @Test
+    void aPageThatMarksNoLabResultSaysSo() throws Exception {
+        String note = StrictCatalogue.NOTES.iterator().next();
+        String before = "p:containsOwn(" + note + ") + table";
+        var shown = new java.util.TreeSet<String>();
+        for (StrictPages.Page page : allPages()) {
+            if (!page.entry()
+                    .matches("([67]\\.0/(ambulatoorne|epikriis|saatekiri|vastusSaatekirjale)|6\\.1/saatekiri)\\.xsl")) {
+                assertFalse(strict(page.cda()).text().contains(note), page.name());
+                continue;
+            }
+            String sample = new String(page.cda(), StandardCharsets.UTF_8);
+            for (String version : List.of("2", "9")) {
+                String cda =
+                        sample.replaceFirst("(<templateId [^>]*extension=\"[0-9.]*)[0-9]\"", "$1" + version + "\"");
+                int start = cda.indexOf("<code code=\"ANA\"");
+                int notes = strict(cda.getBytes(StandardCharsets.UTF_8))
+                        .select(before)
+                        .size();
+                assertEquals(start < 0 ? 0 : 1, notes, page.name() + ", version " + version);
+                if (start < 0) continue;
+                shown.add(page.entry() + " " + version);
+                int end = cda.indexOf("</section>", start);
+                String none = cda.substring(0, start)
+                        + cda.substring(start, end)
+                                .replaceAll("(?s)<entry[ >].*</entry>", "")
+                                .replaceAll("(?s)<tbody[ >].*</tbody>", "")
+                        + cda.substring(end);
+                String text = strict(none.getBytes(StandardCharsets.UTF_8)).text();
+                assertTrue(text.contains("Analüüsid") || text.contains("Laboratoorsed uuringud"), page.name());
+                assertFalse(text.contains(note), page.name() + ", version " + version + ", without a result");
+            }
+        }
+        assertEquals(18, shown.size(), shown.toString());
     }
 
     /** The oldest answers mark an abnormal lab result by a computed class alone. */
     @Test
     void anAbnormalResultOfAnOldAnswerIsMarkedInText() throws Exception {
-        int entries = 0;
+        var entries = new java.util.TreeSet<String>();
         for (StrictPages.Page page : pages()) {
             if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")) continue;
             assertTrue(compareMarks(page.entry(), page.cda(), ".abnormal_analysis_value") > 0, page.name());
-            entries++;
+            entries.add(page.entry());
         }
-        assertEquals(3, entries);
+        assertEquals(3, entries.size());
     }
 
     /** An open case says so on the page, in brown; a finished one does not. */
@@ -208,7 +298,7 @@ class StrictVisitsAndAnswersTest {
      */
     @Test
     void theNursingPageNamesItsReferral() throws Exception {
-        int shown = 0;
+        var shown = new java.util.TreeSet<String>();
         for (StrictPages.Page page : pages()) {
             if (!page.entry().endsWith("/oendusepikriis.xsl")) continue;
             String text = strict(page.cda()).body().text().replaceAll("[\\s\\p{Z}]+", " ");
@@ -216,9 +306,30 @@ class StrictVisitsAndAnswersTest {
                     2,
                     text.split("Saatekiri: Saatekiri õendusabiteenusele nr SaatekirjaNumber", -1).length,
                     page.name());
-            shown++;
+            shown.add(page.entry());
         }
-        assertEquals(4, shown);
+        assertEquals(4, shown.size());
+    }
+
+    /** A document written under a prefix has it in its narrative too, which this page copies as it is. */
+    @Test
+    void boldTextUnderAPrefixIsShownAndALineBreakUnderOneIsRefused() throws Exception {
+        String sample = null;
+        for (StrictPages.Page page : pages())
+            if (page.entry().equals("5.1/ambulatoorne.xsl")) sample = new String(page.cda(), StandardCharsets.UTF_8);
+        String prefixed = sample.replace("<ClinicalDocument ", "<ClinicalDocument xmlns:ns=\"urn:hl7-org:v3\" ");
+        String bold = prefixed.replace(
+                "<content>Anamneesi tekst </content>",
+                "<content>Anamneesi <ns:content styleCode=\"Bold\">oluline</ns:content> tekst</content>");
+        assertNotEquals(prefixed, bold);
+        assertTrue(strict(bold.getBytes(StandardCharsets.UTF_8))
+                .select("p")
+                .eachText()
+                .contains("Anamneesi oluline tekst"));
+        byte[] broken = prefixed.replace("Anamneesi tekst ", "1<ns:br/>0").getBytes(StandardCharsets.UTF_8);
+        assertEquals(
+                "UNSAFE_FIDELITY",
+                assertThrows(CdaXmlException.class, () -> strict(broken)).getMessage());
     }
 
     private static org.jsoup.nodes.Document strict(byte[] cda) {
