@@ -51,6 +51,7 @@ case__defect-ratio-opposite	refuse	a ratio bound result against a reference that
 # in strict/labs.xsl is named by a refuse line here (LabViewEquivalenceTest.everyModuleReasonHasACaseAndIsInTheTable).
 case__defect-radix	refuse	a number in radix notation
 case__defect-bound-notation	refuse	a result at an inclusive bound is equal to it only in another number notation
+case__defect-number-in-part	refuse	a result or a bound that is not a plain number
 case__defect-bound-not-number	refuse	a bound that is not a plain number
 case__defect-interval-ratio	refuse	an interval ratio result is compared as text
 case__defect-ratio-no-denominator	refuse	a ratio result without a denominator value is compared as NaN

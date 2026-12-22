@@ -37,6 +37,11 @@ NOTES, decided likewise; no stylesheet writes it.
 of them gets an empty cell there, so its later values stay under their own headings (HTML-POLICY.md rule 15). 'own-row FILE LINE' names a kept tr: a rowspan of 0 on its cells is
 one row (rule 16).
 
+A SINGLE, APART or REFERENCE site names an instruction that would write two values as one or mix two (rule 22), a
+COMPARED site the reference an older lab table compares a result with (rule 24), a SPACE site an instruction that writes a
+unit directly after its number (rule 25), a DATED
+site the variable such a table takes its analyses or its times from (rule 26).
+
 The catalogue also lists, per entry, the ids its page acts on ('select ENTRY id TOKEN') and the literal starts of
 ids a template or script builds ('select ENTRY id-prefix TOKEN'): every #id its CSS selects, every #id or
 getElementById its scripts name, and every id its own markup writes. A document carrying one fails the render.
@@ -55,9 +60,15 @@ SOURCES = REPO / 'forge-ee-xsl/strict-policy/catalogue'
 CLOSURE = REPO / 'forge-ee-xsl/strict-policy/dependency-closure.json'
 OUTPUT = XSL_ROOT / 'strict/catalogue.tsv'
 XSL = 'http://www.w3.org/1999/XSL/Transform'
-ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED', 'ALWAYS', 'NAME', 'ADEQUACY'}
+ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED', 'ALWAYS', 'NAME', 'ADEQUACY', 'SINGLE', 'APART', 'REFERENCE',
+           'COMPARED', 'SPACE', 'DATED'}
 # Those that mark no element of the page but add to it (StrictCatalogue.Action.addsToThePage).
 ON_A_CONDITION = {'ALWAYS', 'NAME'}
+# The actions that mark no element, with the instructions each may name (rules 22 to 26, StrictCatalogue.Action.guarded).
+GUARDS = {'SINGLE': {'for-each', 'value-of', 'param'}, 'APART': {'for-each'}, 'REFERENCE': {'variable', 'param'},
+          'COMPARED': {'variable'}, 'SPACE': {'for-each', 'value-of'},
+          'DATED': {'variable'}}
+GUARDED = set().union(*GUARDS.values())
 CONTAINERS = {'DROP', 'UNSUPPORTED'}
 # The reconstructor's element sets (StrictHtmlReconstructor.java, HTML-POLICY.md rule 1), which StrictRuleSyncTest
 # holds equal to these: every element the renderer rejects or drops when unmarked needs a classification here first.
@@ -602,7 +613,11 @@ def build():
             if action == 'ALWAYS' and not writes_only_cells(element):
                 errors.append(f'{where}: ALWAYS is for a condition round headings and cells alone (rule 17)')
                 continue
-            if element.is_xsl and element.local not in ('element', 'if'):
+            if (action in GUARDS) != (element.is_xsl and element.local in GUARDED) or (
+                    action in GUARDS and (element.local not in GUARDS[action] or len(reason) > 1)):
+                errors.append(f'{where}: {", ".join(sorted(GUARDS))} are for {sorted(GUARDED)} of a stylesheet (rules 22 to 26)')
+                continue
+            if element.is_xsl and element.local not in {'element', 'if'} | GUARDED:
                 errors.append(f'{where}: an xsl:{element.local} cannot be marked; classify its element')
                 continue
             if element in classified:

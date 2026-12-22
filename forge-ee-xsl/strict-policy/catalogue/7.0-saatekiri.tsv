@@ -157,3 +157,12 @@ site	7.0/saatekiri.xsl	4539	td	KEEP	pathology: a cell the empty result cell is p
 site	7.0/saatekiri.xsl	4441	th	ADEQUACY	pathology: after it the adequacy of the specimen, a column the published referrals have switched off; shown when a specimen has it (HTML policy rule 19)
 site	7.0/saatekiri.xsl	4511	td	ADEQUACY	pathology: after it the adequacy of the specimen, a column the published referrals have switched off; shown when a specimen has it (HTML policy rule 19)
 follows	7.0/saatekiri.xsl	4539	4527	4532
+site	7.0/saatekiri.xsl	1998	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	7.0/saatekiri.xsl	2099	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	7.0/saatekiri.xsl	2200	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	7.0/saatekiri.xsl	2293	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	7.0/saatekiri.xsl	4935	param	SINGLE	the table shows only the first of several results of one analysis; a second is refused (HTML policy rule 22)
+site	7.0/saatekiri.xsl	4807	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	7.0/saatekiri.xsl	4856	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	7.0/saatekiri.xsl	5004	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)
+site	7.0/saatekiri.xsl	4758	variable	DATED	its table has a column for each sample time or time of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)

@@ -358,6 +358,9 @@ DEFECTS = {
     # page reads them, and refuses rather than guess. Each twin is the same without the trigger, which both draw alike.
     'defect-radix': ([proc('radix result', ana(pq('0x10', ''), rng(ivl('1', '20', li='true', unit=''))))],
                      [proc('radix result', ana(pq('16', ''), rng(ivl('1', '20', li='true', unit=''))))]),
+    # The script reads "3,5" as 3, so 3.2 would stand unmarked although it is below the range.
+    'defect-number-in-part': ([proc('comma in a bound', ana(pq('3.2', ''), rng(ivl('3,5', '5.1', li='true', hi='true', unit=''))))],
+                              [proc('comma in a bound', ana(pq('3.2', ''), rng(ivl('3.5', '5.1', li='true', hi='true', unit=''))))]),
     'defect-bound-notation': ([proc('at the bound in exponent notation', ana(pq('1e2', ''), rng(ivl('100', '200', li='true', unit=''))))],
                               [proc('at the bound in exponent notation', ana(pq('100', ''), rng(ivl('100', '200', li='true', unit=''))))]),
     # A bound is read only where the answer depends on it (XPath may skip an operand that cannot change the result):

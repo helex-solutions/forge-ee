@@ -98,3 +98,11 @@ own-row	5.0/epikriis.xsl	2361
 site	5.0/epikriis.xsl	2628	td	KEEP	a result of the lab table; the note before the table is about it
 site	5.0/epikriis.xsl	2501	table	KEEP	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
 note	5.0/epikriis.xsl	2501	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	2628
+site	5.0/epikriis.xsl	2816	param	SINGLE	the table shows only the first of several results of one analysis; a second is refused (HTML policy rule 22)
+site	5.0/epikriis.xsl	2629	value-of	SINGLE	the table shows only the first of several results of one time; a second is refused (HTML policy rule 22)
+site	5.0/epikriis.xsl	2689	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	5.0/epikriis.xsl	2739	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	5.0/epikriis.xsl	3010	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)
+site	5.0/epikriis.xsl	2881	variable	COMPARED	a result the page cannot compare with this reference would stand without a mark; it is refused (HTML policy rule 24)
+site	5.0/epikriis.xsl	2509	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
+site	5.0/epikriis.xsl	2638	variable	DATED	its table has a column for each sample time or time of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)

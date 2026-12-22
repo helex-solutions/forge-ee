@@ -234,6 +234,8 @@ class StrictColumnsTest {
         if (entry.equals("9.0/saatekiri.xsl"))
             document.selectFirst("ClinicalDocument > code")
                     .attr("code", List.of("63.1", "63.5", "63.6", "63.7").get(version % 4));
+        // The older pages read the last digit alone, so version 10 is drawn as an old one too.
+        if (version % 10 < 5) StrictDatedTest.date(document);
         return StrictVisitsAndAnswersTest.versioned(document, entry, version);
     }
 

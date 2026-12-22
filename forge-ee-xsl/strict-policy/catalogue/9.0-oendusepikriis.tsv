@@ -1,6 +1,6 @@
 # 9.0/oendusepikriis.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. The file is the same in 8.0 to
 # 9.0. A single file without laboratory results; its script only opens rows, so it needs no module.
-entry	9.0/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version
+entry	9.0/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -63,3 +63,29 @@ site	9.0/oendusepikriis.xsl	4889	a	DROP	toggle link text for content that is kep
 site	9.0/oendusepikriis.xsl	4965	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/oendusepikriis.xsl	4966	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/oendusepikriis.xsl	4973	div	KEEP	content the screen view shows only in print or on click
+site	9.0/oendusepikriis.xsl	3229	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3251	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3351	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3373	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3470	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3492	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3589	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3611	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3703	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	4846	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	4849	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	4922	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	4944	for-each	APART	several texts follow each other with nothing between them; a digit may not touch a digit (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	3211	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/oendusepikriis.xsl	3333	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/oendusepikriis.xsl	3452	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/oendusepikriis.xsl	3571	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/oendusepikriis.xsl	3705	value-of	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/oendusepikriis.xsl	4904	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	9.0/oendusepikriis.xsl	2675	for-each	SINGLE	only one score is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	2692	for-each	SINGLE	only one score is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	2709	for-each	SINGLE	only one score is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	2726	for-each	SINGLE	only one score is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	2743	for-each	SINGLE	only one score is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	2760	for-each	SINGLE	only one score is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	9.0/oendusepikriis.xsl	2955	for-each	SINGLE	only one score is expected here; a second would follow it with nothing between them (HTML policy rule 22)

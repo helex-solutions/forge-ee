@@ -1,6 +1,6 @@
 # 5.2/ambulatoorne.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	5.2/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 4 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
+entry	5.2/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 4 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does; a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -132,3 +132,13 @@ own-row	5.2/ambulatoorne.xsl	3097
 site	5.2/ambulatoorne.xsl	3443	td	KEEP	a result of the lab table; the note before the table is about it
 site	5.2/ambulatoorne.xsl	3314	table	KEEP	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
 note	5.2/ambulatoorne.xsl	3314	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3443
+site	5.2/ambulatoorne.xsl	3632	param	SINGLE	the table shows only the first of several results of one analysis; a second is refused (HTML policy rule 22)
+site	5.2/ambulatoorne.xsl	3444	value-of	SINGLE	the table shows only the first of several results of one time; a second is refused (HTML policy rule 22)
+site	5.2/ambulatoorne.xsl	3505	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	5.2/ambulatoorne.xsl	3555	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
+site	5.2/ambulatoorne.xsl	3826	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)
+site	5.2/ambulatoorne.xsl	3697	variable	COMPARED	a result the page cannot compare with this reference would stand without a mark; it is refused (HTML policy rule 24)
+site	5.2/ambulatoorne.xsl	2431	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	5.2/ambulatoorne.xsl	2437	for-each	SPACE	the unit follows its number with nothing between them, so 65 and 1/min would read 651/min; a space stands there (HTML policy rule 25)
+site	5.2/ambulatoorne.xsl	3322	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
+site	5.2/ambulatoorne.xsl	3454	variable	DATED	its table has a column for each sample time or time of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)

@@ -53,6 +53,106 @@ final class StrictInstrumenter {
     private static final String ADEQUATE =
             "ext:specimen/ext:subjectOf1/ext:specimenObservationEvent" + "[ext:code/@code='SPECVALUE']/ext:value";
 
+    /** Stands between two values while they are compared; a document that holds it can only be refused more often. */
+    private static final String BETWEEN = "\uE000";
+
+    /** Whether a reference is written with the bounds, the unit or the name of more than one, or as a text and bounds. */
+    private static final String MIXED = "count(REF[urn:low/@value or urn:numerator/urn:low/@value][1]"
+            + " | REF[urn:high/@value or urn:numerator/urn:high/@value][1] | REF[urn:numerator/@value][1]"
+            + " | REF[@displayName][1] | REF[@unit][1] | REF[normalize-space(.)][1]) > 1"
+            + " or REF[normalize-space(.)]//@value";
+
+    private static final String RESULT = "urn:entryRelationship/urn:observation/urn:value";
+
+    /** The analyses with a result that the older lab tables put in one row. */
+    private static final String RESULTS = "$data/urn:entry/urn:procedure[urn:code/@code = %s]/urn:entryRelationship"
+            + "/urn:observation[urn:entryRelationship/urn:observation/urn:value]%s";
+
+    private static final String SAME_PARAMETER = "[urn:code/@code = $ThisParameter]";
+
+    /** The same in the answers of the first versions: the result is of the analysis itself. */
+    private static final String OWN_RESULTS = "$data/urn:entry/urn:procedure[urn:code/@code = $ThisAnalysis]"
+            + "/urn:entryRelationship/urn:observation[urn:value]%s";
+
+    private static final String SAME_SPECIMEN =
+            "[urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:code/@code = $ThisParameter]";
+
+    /** The reference of such an analysis. */
+    private static final String REFERENCE_TEXT =
+            "string-join(urn:referenceRange/urn:observationRange/urn:text/normalize-space(.), '|')";
+
+    /** The table of {@code epikriis.xsl} 4.0 has a row for each pair of bounds, but not for each unit. */
+    private static final String SAME_BOUNDS = "[urn:code/@code = $param/urn:code/@code]"
+            + "[not(urn:referenceRange//urn:low/@value) or urn:referenceRange//urn:low/@value"
+            + " = $param/urn:referenceRange//urn:low/@value]"
+            + "[not(urn:referenceRange//urn:high) or urn:referenceRange//urn:high/@value"
+            + " = $param/urn:referenceRange//urn:high/@value]";
+
+    /**
+     * A unit in one spelling, from the unit in the context: those that the specification takes for one unit. The case
+     * of a letter stays, but for the litre: these tables print one unit for a row, and {@code G/L} (giga) read as
+     * {@code g/L} (gram) would be wrong.
+     */
+    private static final String UNIT = spelling();
+
+    private static String spelling() {
+        String unit = "translate(., '\u00A0\u2044\u2215\u03BC\u00D7l', ' //\u00B5xL')";
+        for (String[] one : new String[][] {
+            {"\\s*/\\s*", "/"},
+            {"10([\u2070\u00B9\u00B2\u00B3\u2074-\u2079]+)", "10*$1"},
+            {"^\\s*[x*]\\s*10", "10"},
+            {"10[\\^E]([0-9])", "10*$1"},
+            {"(^|/)(mcg|ug)", "$1\u00B5g"},
+            {"(^|/)u([A-Za-z])", "$1\u00B5$2"},
+            {"^\\s*/", "1/"},
+            {"mm\\[Hg\\]", "mmHg"},
+            {"\u00B0C", "CeL"},
+            {"\\[iU\\]", "IU"},
+            {"^\\s*1\\s*$", ""}
+        }) unit = "replace(" + unit + ", '" + one[0] + "', '" + one[1] + "')";
+        return "normalize-space(translate(" + unit
+                + ", '\u2070\u00B9\u00B2\u00B3\u2074\u2075\u2076\u2077\u2078\u2079', '0123456789'))";
+    }
+
+    /** The reference of an analysis as one text; 5 and 5.0 are one number. */
+    private static final String REFERENCE = "string-join(for $v in urn:referenceRange/urn:observationRange/urn:value"
+            + " return (string-join($v//@unit/" + UNIT + ", '+'), string-join($v//@displayName, '+'),"
+            + " for $b in $v//*[@value] | $v[@value] return concat(local-name($b), $b/@inclusive = 'true',"
+            + " if (number($b/@value) = number($b/@value)) then string(number($b/@value)) else $b/@value),"
+            + " normalize-space($v)), '|')";
+
+    /**
+     * Whether the page leaves a result unmarked without having compared it. The result is a number, an interval or a
+     * ratio, or a text that is a number; a coded one or another text is not compared with bounds and needs no mark.
+     * Refused: a bound or a result that is not a plain number; bounds of a number beside a ratio, and the reverse; an
+     * interval beside two bounds; and a result outside two bounds of which neither is inclusive, for which the page has
+     * no case.
+     */
+    private static final String UNCOMPARED = """
+            (some $forge-result in number(string($väärtus)),
+                  $forge-bounds in count($referents/(urn:low | urn:high)/@value),
+                  $forge-ratios in count($referents/urn:denominator//@value) satisfies
+              ($andmed//@value or $forge-result = $forge-result)
+              and $forge-bounds + $forge-ratios > 0
+              and ((some $forge-n in ($referents//@value, $andmed//@value) satisfies not(number($forge-n) = number($forge-n)))
+                or ($forge-bounds > 0 and not($forge-result = $forge-result)
+                    and ($referents/urn:low/@value and $referents/urn:high/@value or not($andmed/(urn:low | urn:high)/@value)))
+                or ($forge-bounds = 0 and not($andmed/urn:denominator//@value))
+                or ($referents/urn:low/@value and $referents/urn:high/@value
+                    and not($referents/(urn:low | urn:high)/@inclusive = 'true')
+                    and ($referents/urn:low/@value/number(.) >= $forge-result
+                      or $forge-result >= $referents/urn:high/@value/number(.)))))
+            """.replaceAll("\\s+", " ").strip();
+
+    /** Two attributes of one element that a page writes side by side. */
+    private static final String[][] PAIRS = {{"@value", "@unit"}, {"@code", "@displayName"}};
+
+    /** Whether an element says something; one with a unit alone does not. */
+    private static final String SAYS = "@value or @code or @displayName or .//@value or normalize-space(.)";
+
+    private static final String LAB_SECTION =
+            "urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code='ANA']";
+
     private static final String PATHOLOGY = "PatoloogiaUuringud";
     private static final java.util.Set<String> CHOOSES =
             java.util.Set.of("if", "choose", "when", "otherwise", "for-each");
@@ -85,7 +185,9 @@ final class StrictInstrumenter {
             if (site == null || !record.tag().equals(site.getLocalName())) {
                 throw new IllegalStateException("catalogue record " + record.id() + " names no such site");
             }
-            if (record.action().addsToThePage() && !inPathology(site))
+            if (record.action().addsToThePage()
+                    && record.action() != StrictCatalogue.Action.SPACE
+                    && !inPathology(site))
                 throw new IllegalStateException("catalogue record " + record.id() + " is not in the pathology table");
             String value = "{$" + NONCE_PARAM + "}:" + record.id();
             if (record.action() == StrictCatalogue.Action.ALWAYS) {
@@ -99,6 +201,14 @@ final class StrictInstrumenter {
                 named.put(record, site);
             } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
                 addAdequacy(site, record);
+            } else if (record.action() == StrictCatalogue.Action.SPACE) {
+                space(site, record);
+            } else if (record.action() == StrictCatalogue.Action.COMPARED) {
+                compared(site, record);
+            } else if (record.action() == StrictCatalogue.Action.DATED) {
+                dated(site, record);
+            } else if (!record.action().guarded().isEmpty()) {
+                guard(site, record);
             } else if (XSL.equals(site.getNamespaceURI())) {
                 if (!"element".equals(site.getLocalName())) {
                     throw new IllegalStateException("catalogue record " + record.id() + " names an instruction");
@@ -123,8 +233,264 @@ final class StrictInstrumenter {
         }
         // Last: the heading it copies has its own markers by now.
         named.forEach((record, site) -> addName(site, record));
+        guardPairs(root);
         if (entryModule) declareNonce(doc, root);
         return doc;
+    }
+
+    /** Before an instruction that writes values of a document, the check that none is misread (rule 22). */
+    private static void guard(Element site, StrictCatalogue.Record record) {
+        String kind = site.getLocalName();
+        if (!XSL.equals(site.getNamespaceURI()) || !record.action().guarded().contains(kind)) {
+            throw new IllegalStateException("catalogue record " + record.id() + " names another instruction");
+        }
+        boolean param = "param".equals(kind);
+        String values = param ? "$" + site.getAttribute("name") : "(" + site.getAttribute("select") + ")";
+        String test;
+        if (record.action() == StrictCatalogue.Action.REFERENCE) {
+            if (param) {
+                test = MIXED.replace("REF", values);
+            } else {
+                String row = row(site);
+                String reference = row + "/" + (text(site) ? REFERENCE_TEXT : REFERENCE);
+                test = "count(distinct-values(" + reference + "[translate(., '|', '') != ''])) > 1 or "
+                        + severalUnits(row, text(site) ? "urn:value" : RESULT);
+            }
+        } else if (record.action() == StrictCatalogue.Action.APART) {
+            if (before(site, "for-each") instanceof Element loop)
+                values = "(" + loop.getAttribute("select") + ", " + site.getAttribute("select") + ")";
+            // Without white space and characters that nobody sees; then one sign more, but no letter, on each side.
+            test = "matches(replace(string-join(for $n in " + values + " return concat('" + BETWEEN
+                    + "', $n), ''), '[\\p{Z}\\p{Cf}\\s]', ''), '\\p{N}[^\\p{L}\\p{N}]?" + BETWEEN
+                    + "+[^\\p{L}\\p{N}]?\\p{N}')";
+        } else if ("value-of".equals(kind)) {
+            if (before(site, "value-of") instanceof Element first)
+                values = "(" + first.getAttribute("select") + " | " + site.getAttribute("select") + ")";
+            test = "count(" + values + "[normalize-space(.)]) > 1";
+        } else {
+            test = "count(" + values + "[" + SAYS + "]) > 1";
+            // The result of a row in an answer to a referral, which shows the unit of the reference alone.
+            String select = site.getAttribute("select");
+            if (select.endsWith("urn:observation/" + RESULT))
+                test += " or " + severalUnits(select.substring(0, select.length() - RESULT.length() - 1), RESULT);
+        }
+        Node at = site;
+        while (param && at instanceof Element e && "param".equals(e.getLocalName())) at = nextElement(at);
+        if (!(at instanceof Element first))
+            throw new IllegalStateException(
+                    "catalogue record " + record.id() + " names a template that writes nothing");
+        refuseWhen(first, test, "values would run together or be mixed");
+    }
+
+    /** A space before each unit in this instruction that directly follows its number (rule 25). */
+    private static void space(Element site, StrictCatalogue.Record record) {
+        var written = new java.util.LinkedHashMap<Element, String>();
+        collectValues(site, written);
+        int spaced = 0;
+        for (var unit : written.entrySet()) {
+            String select = unit.getValue();
+            if (!select.endsWith("/@unit") || !"value-of".equals(unit.getKey().getLocalName())) continue;
+            Element number = before(unit.getKey(), "value-of");
+            if (number == null
+                    || !number.getAttribute("select").trim().equals(select.replaceFirst("/@unit$", "/@value")))
+                continue;
+            Element space = site.getOwnerDocument().createElementNS(XSL, "xsl:text");
+            space.setTextContent(" ");
+            Element there = condition(unit.getKey(), "normalize-space((" + select + ")[1]) != ''");
+            there.appendChild(space);
+            unit.getKey().getParentNode().insertBefore(there, unit.getKey());
+            spaced++;
+        }
+        if (spaced == 0)
+            throw new IllegalStateException(
+                    "catalogue record " + record.id() + " names no unit that directly follows its number");
+    }
+
+    /**
+     * After the variable with the reference, the check that the older lab tables can compare the result with it (rule
+     * 24). They mark a result by {@code number(..)}, and a text that is no number is neither above nor below a bound.
+     */
+    private static void compared(Element site, StrictCatalogue.Record record) {
+        if (!XSL.equals(site.getNamespaceURI())
+                || !"variable".equals(site.getLocalName())
+                || !"referents".equals(site.getAttribute("name"))
+                || !(nextElement(site) instanceof Element choose)
+                || !"choose".equals(choose.getLocalName())) {
+            throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
+        }
+        refuseWhen(choose, UNCOMPARED, "a result that cannot be compared with its reference");
+    }
+
+    /**
+     * After the variable that an older lab table is drawn from, the check that each result has the time it is placed by
+     * (rule 26). Which time that is, the stylesheet says: in its {@code TimeKey}, or in the list of times it collects.
+     */
+    private static void dated(Element site, StrictCatalogue.Record record) {
+        String test = null;
+        if (XSL.equals(site.getNamespaceURI()) && nextElement(site) != null) {
+            if ("data".equals(site.getAttribute("name")) && LAB_SECTION.equals(site.getAttribute("select")))
+                test = undatedByKey(site);
+            else if ("allTimeList".equals(site.getAttribute("name"))) test = undatedInList(site);
+        }
+        if (test == null)
+            throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
+        refuseWhen((Element) nextElement(site), test, "a lab result without one time that its table is ordered by");
+    }
+
+    private static String undatedByKey(Element data) {
+        String analyses = LAB_SECTION + "/urn:entry/urn:procedure/";
+        for (Node n = data.getOwnerDocument().getDocumentElement().getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (!(n instanceof Element key)
+                    || !"key".equals(key.getLocalName())
+                    || !"TimeKey".equals(key.getAttribute("name"))
+                    || !key.getAttribute("match").startsWith(analyses)) continue;
+            String time =
+                    key.getAttribute("match").substring(analyses.length()).replaceFirst("/@value$", "") + "/@value";
+            return "$data/urn:entry/urn:procedure[" + notOnce(time) + "]//urn:observation/urn:value[" + SAYS + "]";
+        }
+        return null;
+    }
+
+    /** With two times a result would stand in the columns of both, one perhaps the date of another sample. */
+    private static String notOnce(String time) {
+        return "not(" + time + ") or count(distinct-values(" + time + ")) > 1";
+    }
+
+    private static String undatedInList(Element list) {
+        String analysis = "urn:entry/urn:procedure", time = "/urn:effectiveTime";
+        var undated = new java.util.ArrayList<String>();
+        var times = new java.util.ArrayList<String>();
+        var results = new java.util.ArrayList<String>();
+        for (Node n = nextElement(list.getFirstChild(), true); n instanceof Element e; n = nextElement(n)) {
+            String select = e.getAttribute("select");
+            if (!"for-each".equals(e.getLocalName()) || !select.startsWith(analysis) || !select.endsWith(time))
+                return null;
+            String holder = select.substring(0, select.length() - time.length());
+            String result = holder.equals(analysis) ? "//urn:observation/urn:value" : "/urn:value";
+            undated.add(holder + "[" + notOnce("urn:effectiveTime/@value") + "]" + result + "[" + SAYS + "]");
+            if (holder.equals(analysis)) continue;
+            times.add(select + "[not(@value)]");
+            results.add(holder + result + "[" + SAYS + "]");
+        }
+        if (undated.isEmpty()) return null;
+        String test = String.join(" or ", undated);
+        // A time without a value also takes the column from the time after it: nothing is unequal to no value.
+        return times.isEmpty()
+                ? test
+                : test + " or (" + String.join(" or ", times) + ") and (" + String.join(" or ", results) + ")";
+    }
+
+    private static Node nextElement(Node n, boolean itself) {
+        return itself && n instanceof Element ? n : n == null ? null : nextElement(n);
+    }
+
+    private static Node nextElement(Node n) {
+        do n = n.getNextSibling();
+        while (n != null && !(n instanceof Element));
+        return n;
+    }
+
+    /** Whether the results of a row, or one of them and its reference, are in different units (rule 22). */
+    private static String severalUnits(String row, String result) {
+        return "count(distinct-values(" + row + "/(urn:referenceRange | " + result + ")//@unit/" + UNIT
+                + "[. != ''])) > 1";
+    }
+
+    /** The analyses whose results the row of this variable shows. */
+    private static String row(Element variable) {
+        for (Node n = variable.getParentNode(); n instanceof Element e; n = n.getParentNode()) {
+            if (!XSL.equals(e.getNamespaceURI())) continue;
+            if ("AnalüüsidSisu".equals(e.getAttribute("name")))
+                return RESULTS.formatted("$procedure/urn:code/@code", SAME_BOUNDS);
+            if ("template".equals(e.getLocalName()))
+                return text(variable) ? OWN_RESULTS.formatted("") : RESULTS.formatted("$ThisAnalysis", "");
+            if (declares(e, "ThisParameter"))
+                return text(variable)
+                        ? "(ancestor::urn:observation[1] | " + OWN_RESULTS.formatted(SAME_SPECIMEN) + ")"
+                        : "(. | " + RESULTS.formatted("$ThisAnalysis", SAME_PARAMETER) + ")";
+        }
+        throw new IllegalStateException("a reference outside a template");
+    }
+
+    /** Whether the reference of the row is a text, as in the answers of the first versions, drawn by 6.0 to 7.0. */
+    private static boolean text(Element variable) {
+        return writes(variable, "urn:observationRange/urn:text");
+    }
+
+    private static boolean writes(Node in, String path) {
+        for (Node n = in.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e && (e.getAttribute("select").contains(path) || writes(e, path))) return true;
+        return false;
+    }
+
+    private static boolean declares(Element parent, String variable) {
+        for (Node n = parent.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e
+                    && XSL.equals(e.getNamespaceURI())
+                    && "variable".equals(e.getLocalName())
+                    && variable.equals(e.getAttribute("name"))) return true;
+        return false;
+    }
+
+    /** Such an instruction directly before this one, so that its last text touches the first one of this, or null. */
+    private static Element before(Element site, String kind) {
+        Node n = site.getPreviousSibling();
+        while (n instanceof org.w3c.dom.Comment
+                || n instanceof org.w3c.dom.Text t && t.getData().isBlank()) n = n.getPreviousSibling();
+        return n instanceof Element e && XSL.equals(e.getNamespaceURI()) && kind.equals(e.getLocalName()) ? e : null;
+    }
+
+    /**
+     * Where a stylesheet writes {@code P/@value} and then {@code P/@unit}, each is taken from the first element that has
+     * it. With several elements at P a number could get the unit of another, and a code the name of another; and of
+     * several numbers only the first is shown, without a word on the others. Such a document is refused (rule 22). This
+     * needs no record, since it can only refuse.
+     */
+    private static void guardPairs(Element root) {
+        var written = new java.util.LinkedHashMap<Element, String>();
+        collectValues(root, written);
+        written.forEach((second, select) -> {
+            if (!"value-of".equals(second.getLocalName())) return;
+            for (String[] pair : PAIRS) {
+                if (!select.endsWith("/" + pair[1])) continue;
+                String path = select.substring(0, select.length() - pair[1].length() - 1);
+                boolean both = written.entrySet().stream()
+                        .anyMatch(first -> first.getValue().equals(path + "/" + pair[0])
+                                && context(first.getKey()) == context(second));
+                if (both) {
+                    refuseWhen(
+                            second,
+                            "count((" + path + ")[" + pair[0] + "][1] | (" + path + ")[" + pair[1] + "][1]) > 1"
+                                    + ("@unit".equals(pair[1]) ? " or count((" + path + ")[" + SAYS + "]) > 1" : ""),
+                            "a value and its " + pair[1] + " are of different elements, or one of several values");
+                }
+            }
+        });
+    }
+
+    private static void collectValues(Element element, Map<Element, String> into) {
+        if (XSL.equals(element.getNamespaceURI())
+                && java.util.Set.of("value-of", "with-param").contains(element.getLocalName()))
+            into.put(element, element.getAttribute("select").trim());
+        for (Node n = element.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e) collectValues(e, into);
+    }
+
+    /** The loop or template that decides from where the paths of this instruction start. */
+    private static Node context(Element instruction) {
+        Node n = instruction.getParentNode();
+        while (n instanceof Element e
+                && !(XSL.equals(e.getNamespaceURI())
+                        && java.util.Set.of("for-each", "template").contains(e.getLocalName()))) n = n.getParentNode();
+        return n;
+    }
+
+    private static void refuseWhen(Element before, String test, String reason) {
+        Element check = condition(before, test);
+        Element refusal = before.getOwnerDocument().createElementNS(XSL, "xsl:value-of");
+        refusal.setAttribute("select", "error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), '" + reason + "')");
+        check.appendChild(refusal);
+        before.getParentNode().insertBefore(check, before);
     }
 
     /** Whether the site stands in the template that draws the pathology table. */

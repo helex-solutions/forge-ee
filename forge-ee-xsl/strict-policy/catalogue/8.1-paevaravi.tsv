@@ -1,6 +1,6 @@
 # 8.1/paevaravi.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it, after 8.1/epikriis.xsl,
 # from which the page differs in a few lines.
-entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
+entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); where one immunisation entry holds several vaccines the page shows the name, batch and dose of the first alone and says nothing of the others, and so does strict until it marks such a place (HTML policy rule 22, known limits)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -123,3 +123,4 @@ site	8.1/paevaravi.xsl	2265	td	KEEP	pathology: a cell the empty result cell is p
 site	8.1/paevaravi.xsl	2270	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 site	8.1/paevaravi.xsl	2277	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 follows	8.1/paevaravi.xsl	2277	2265	2270
+site	8.1/common/templates/analysis-template.xsl	205	variable	DATED	its table has a column for each time of a result; a result without one would be missing without a word, and is refused (HTML policy rule 26)

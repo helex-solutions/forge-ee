@@ -163,3 +163,21 @@ unreached	8.1/ambulatoorne.xsl	R707c16e20914	older lab table, for a document who
 unreached	8.1/ambulatoorne.xsl	R873c33cc7a52	a result of the lab table; the note before the table is about it
 unreached	9.0/ambulatoorne.xsl	Ra891a024240a	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
 unreached	9.0/ambulatoorne.xsl	Re3e3a15e0de5	a result of the lab table; the note before the table is about it
+spaced	5.1/ambulatoorne.xsl	Diastoolne, parem käsi: 109mmHg	Diastoolne, parem käsi: 109 mmHg
+spaced	5.1/ambulatoorne.xsl	Diastoolne, vasak käsi: 100mmHg	Diastoolne, vasak käsi: 100 mmHg
+spaced	5.1/ambulatoorne.xsl	Pulss ehk löögisagedus: 651/min	Pulss ehk löögisagedus: 65 1/min
+spaced	5.1/ambulatoorne.xsl	Diastoolne, parem käsi: 110mmHg	Diastoolne, parem käsi: 110 mmHg
+spaced	5.1/ambulatoorne.xsl	Diastoolne, vasak käsi: 101mmHg	Diastoolne, vasak käsi: 101 mmHg
+spaced	5.1/ambulatoorne.xsl	Süstoolne, parem käsi: 163mmHg	Süstoolne, parem käsi: 163 mmHg
+spaced	5.1/ambulatoorne.xsl	Süstoolne, vasak käsi: 160mmHg	Süstoolne, vasak käsi: 160 mmHg
+spaced	5.1/ambulatoorne.xsl	Süstoolne, parem käsi: 165mmHg	Süstoolne, parem käsi: 165 mmHg
+spaced	5.1/ambulatoorne.xsl	Süstoolne, vasak käsi: 161mmHg	Süstoolne, vasak käsi: 161 mmHg
+spaced	5.2/ambulatoorne.xsl	Diastoolne, parem käsi: 109mmHg	Diastoolne, parem käsi: 109 mmHg
+spaced	5.2/ambulatoorne.xsl	Diastoolne, vasak käsi: 100mmHg	Diastoolne, vasak käsi: 100 mmHg
+spaced	5.2/ambulatoorne.xsl	Pulss ehk löögisagedus: 651/min	Pulss ehk löögisagedus: 65 1/min
+spaced	5.2/ambulatoorne.xsl	Diastoolne, parem käsi: 110mmHg	Diastoolne, parem käsi: 110 mmHg
+spaced	5.2/ambulatoorne.xsl	Diastoolne, vasak käsi: 101mmHg	Diastoolne, vasak käsi: 101 mmHg
+spaced	5.2/ambulatoorne.xsl	Süstoolne, parem käsi: 163mmHg	Süstoolne, parem käsi: 163 mmHg
+spaced	5.2/ambulatoorne.xsl	Süstoolne, vasak käsi: 160mmHg	Süstoolne, vasak käsi: 160 mmHg
+spaced	5.2/ambulatoorne.xsl	Süstoolne, parem käsi: 165mmHg	Süstoolne, parem käsi: 165 mmHg
+spaced	5.2/ambulatoorne.xsl	Süstoolne, vasak käsi: 161mmHg	Süstoolne, vasak käsi: 161 mmHg
