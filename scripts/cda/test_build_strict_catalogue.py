@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The builder's rule for a style accepted at one place, on the stylesheets it is needed for.
+"""What the builder refuses: a style nobody reviewed, and lines that differ from the page's own CSS.
 
     python3 scripts/cda/test_build_strict_catalogue.py
 
@@ -13,6 +13,7 @@ from pathlib import Path
 SPEC = importlib.util.spec_from_file_location('builder', Path(__file__).with_name('build-strict-catalogue.py'))
 builder = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(builder)
+SOURCES = builder.SOURCES
 
 
 def errors_at(entry, line, site, more=''):
@@ -119,6 +120,78 @@ class PlaceStyle(unittest.TestCase):
                 ('name="id"', '<xsl:value-of select="@id"/><xsl:value-of select="@id"/>'),
                 ('name="id"', '<xsl:if test="true()"><xsl:value-of select="@id"/></xsl:if>')):
             self.assertFalse(builder.copies_document_id(attribute(attrs, content)), (attrs, content))
+
+
+class ScreenCss(unittest.TestCase):
+    """The hide, preline and flag lines of an entry are those its screen CSS asks for."""
+
+    @staticmethod
+    def changed(source, old, new=''):
+        """What the builder says of a committed entry once one of its lines is changed."""
+        text = (SOURCES / source).read_text(encoding='utf-8')
+        assert text.count(old) == 1, old
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / source).write_text(text.replace(old, new), encoding='utf-8')
+            builder.SOURCES = Path(folder)
+            return builder.build()[1]
+
+    def test_a_forgotten_or_invented_line_is_refused(self):
+        for source, line, message in (
+                ('9.0-ambulatoorne.tsv', 'preline\tclass\ttext-content\n', "line breaks of the class 'text-content'"),
+                ('5.0-epikriis.tsv', 'preline\tclass\ttext_content\n', "line breaks of the class 'text_content'"),
+                ('8.1-paevaravi.tsv', 'hide\tid\tprint-version-part\n', "hides the id 'print-version-part'"),
+                ('8.1-paevaravi.tsv', 'hide\tclass\tshow-in-print\n', "hides the class 'show-in-print'")):
+            with self.subTest(source=source, line=line):
+                self.assertEqual([], self.changed(source, line, line))
+                self.assertTrue(any(message in e for e in self.changed(source, line)))
+        line = 'hide\tid\tprint-version-part\n'
+        for extra, message in (('hide\tclass\tnever\n', 'does not hide it'),
+                               ('preline\tclass\tnever\n', 'does not keep its line breaks'),
+                               ('flag\tclass\tnever\n', 'has no rule for it')):
+            with self.subTest(extra=extra):
+                self.assertTrue(any(message in e for e in self.changed('8.1-paevaravi.tsv', line, line + extra)))
+
+    @staticmethod
+    def rules(css, attributes=''):
+        head = f'<html xmlns:xsl="{builder.XSL}"><style {attributes}><![CDATA[{css}]]></style></html>'
+        return builder.screen_rules({'t.xsl': builder.parse(head.encode())})
+
+    def problems(self, css, attributes=''):
+        return list(builder.css_problems(self.rules(css, attributes), [], [], []))
+
+    def test_each_way_to_hide_counts(self):
+        for css in ('.a{display:none}', '.a { DISPLAY : None !important; }', '.a{visibility:hidden}', '.a{opacity:0}',
+                    '.a{opacity:0.0}', '.a{content-visibility:hidden}', '.b,\n.a{color:red;display:none}',
+                    '@media screen{.a{display:none}}', '/* x */.a{/*y*/display:none}', '@media print{.b{x:y}}.a{display:none}'):
+            with self.subTest(css=css):
+                self.assertTrue(any("hides the class 'a'" in p for p in self.problems(css)), css)
+        for css in ('.a{opacity:0.5}', '.a{display:block}', '@media print{.a{display:none}}', '/*.a{display:none}*/'):
+            with self.subTest(css=css):
+                self.assertEqual([], self.problems(css))
+        self.assertEqual([], self.problems('.a{display:none}', 'media="print"'))
+
+    def test_a_selector_no_line_can_name_must_be_listed(self):
+        self.assertIn('OTHER_HIDING', self.problems('div .a{display:none}')[0])
+        self.assertEqual([], self.problems('#analysis-table td:nth-child(4){display:none}'))
+        self.assertIn('no preline line can name', self.problems('div .a{white-space:pre-wrap}')[0])
+
+    def test_css_that_cannot_be_read_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'braces'):
+            self.rules('.a{display:none')
+        with self.assertRaisesRegex(ValueError, 'not published'):
+            builder.screen_rules({'t.xsl': builder.parse(b'<html><link rel="stylesheet" href="x.css"/></html>')})
+
+    def test_a_mark_that_shows_without_text_is_told_from_a_colour(self):
+        rules = self.rules('.a{box-shadow:inset 8px 0 0 red}.b{color:red;font-weight:bolder}.c{border-left:1px solid red}')
+        self.assertEqual(['box', 'text', 'box'], [builder.flag_kind(rules, token) for token in 'abc'])
+
+
+class NamesInCss(unittest.TestCase):
+    def test_a_name_cut_short_by_an_unknown_character_is_refused(self):
+        self.assertEqual(['part-Töö', 'a_1'], [m.group(1) for m in builder.names_after('#', '#part-Töö .x #a_1{')])
+        for text in ('#part-To\u0308o\u0308', '#a\u200db', '#a\u2116', '#\u0308a'):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'cannot be read'):
+                list(builder.names_after('#', text))
 
 
 if __name__ == '__main__':

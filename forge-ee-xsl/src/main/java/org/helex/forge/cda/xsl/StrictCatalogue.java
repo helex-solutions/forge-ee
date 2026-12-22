@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
  * resource  ENTRY  PATH  SHA256
  * hide      ENTRY  class|id  TOKEN
  * preline   ENTRY  class  TOKEN
- * flag      ENTRY  class  TOKEN
+ * flag      ENTRY  class  TOKEN  text|box
  * select    ENTRY  id|id-prefix  TOKEN
  * module    ENTRY  PATH
  * record    ID  FILE  FILE_SHA256  ELEMENT_PATH  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
@@ -85,6 +85,7 @@ final class StrictCatalogue {
             Set<String> hiddenIds,
             Set<String> prelineClasses,
             Set<String> flagClasses,
+            Set<String> boxFlagClasses,
             List<String> modules,
             Map<String, Record> records,
             Set<String> selectedIds,
@@ -186,6 +187,7 @@ final class StrictCatalogue {
         Map<String, Set<String>> ids = new LinkedHashMap<>();
         Map<String, Set<String>> prelines = new LinkedHashMap<>();
         Map<String, Set<String>> flags = new LinkedHashMap<>();
+        Map<String, Set<String>> boxFlags = new LinkedHashMap<>();
         Map<String, Set<String>> selected = new LinkedHashMap<>();
         Map<String, Set<String>> selectedPrefixes = new LinkedHashMap<>();
         Map<String, List<String>> modules = new LinkedHashMap<>();
@@ -238,15 +240,20 @@ final class StrictCatalogue {
                     }
                 }
                 case "preline", "flag" -> {
+                    boolean flag = "flag".equals(f[0]);
                     require(
-                            f.length == 4
+                            f.length == (flag ? 5 : 4)
+                                    && (!flag || "box".equals(f[4]) || "text".equals(f[4]))
                                     && status.containsKey(f[1])
                                     && "class".equals(f[2])
                                     && TOKEN.matcher(f[3]).matches(),
                             lineNo);
-                    ("flag".equals(f[0]) ? flags : prelines)
+                    (flag ? flags : prelines)
                             .computeIfAbsent(f[1], k -> new LinkedHashSet<>())
                             .add(f[3]);
+                    if (flag && "box".equals(f[4]))
+                        boxFlags.computeIfAbsent(f[1], k -> new LinkedHashSet<>())
+                                .add(f[3]);
                 }
                 case "select" -> {
                     require(
@@ -358,6 +365,7 @@ final class StrictCatalogue {
                             Collections.unmodifiableSet(ids.getOrDefault(name, Set.of())),
                             Collections.unmodifiableSet(prelines.getOrDefault(name, Set.of())),
                             Collections.unmodifiableSet(flags.getOrDefault(name, Set.of())),
+                            Collections.unmodifiableSet(boxFlags.getOrDefault(name, Set.of())),
                             List.copyOf(own),
                             Collections.unmodifiableMap(applicable),
                             Collections.unmodifiableSet(selected.getOrDefault(name, Set.of())),

@@ -174,6 +174,123 @@ def place_style_problem(style, explained):
     return None
 
 
+# Rules of the screen CSS that hide something but name no single class or id. Neither the page nor strict can tell from an
+# element alone that one applies, so each was read and is listed with what strict does instead.
+CELLS = 'a column or line of the lab table, which strict keeps or its lab module draws'
+OTHER_HIDING = {
+    '#analysis-table td hr:last-child': CELLS,
+    '#analysis-table td:nth-child(4)': CELLS,
+    '#analysis-table th:nth-child(4)': CELLS,
+    '#analysis_table td:nth-child(4)': CELLS,
+    '#analysis_table th:nth-child(4)': CELLS,
+    '#analysis-table thead tr td': CELLS,
+    'input[type="checkbox"]': 'a control: every input needs a site of its own',
+    'input[type = "checkbox"]': 'a control: every input needs a site of its own',
+}
+KEEPS_LINES = {'pre', 'pre-line', 'pre-wrap', 'break-spaces'}
+# Properties that draw something in an element without text.
+DRAWS_BOX = re.compile(r'border|background|box-shadow|outline')
+
+
+def screen_rules(trees):
+    """The (selector, {property: value}) rules of the CSS an entry's page has on screen, one per selector of a list."""
+    named = {}
+    for tree in trees.values():
+        for e in walk(tree):
+            if e.is_xsl and e.local == 'template' and 'name' in e.attrs:
+                named.setdefault(e.attrs['name'], []).append(e)
+
+    def text(element, seen):
+        parts = [element.text]
+        for child in element.children:
+            parts.append(text(child, seen))
+            called = child.attrs.get('name') if child.is_xsl and child.local == 'call-template' else None
+            if called in named and called not in seen:
+                parts += [text(e, seen | {called}) for e in named[called]]
+        return '\n'.join(parts)
+
+    rules = []
+    for file, tree in trees.items():
+        for e in walk(tree):
+            if e.is_xsl:
+                continue
+            attrs = {ascii_lower(k): ascii_lower(v).strip(HTML_SPACE) for k, v in e.attrs.items()}
+            if attrs.get('media') == 'print':
+                continue
+            if ascii_lower(e.local) == 'link' and 'stylesheet' in attrs.get('rel', ''):
+                raise ValueError(f'{file}:{e.line}: the page loads CSS that is not published with it')
+            if ascii_lower(e.local) != 'style':
+                continue
+            css = re.sub(r'/\*.*?\*/', ' ', text(e, frozenset()), flags=re.S)
+            if css.count('{') != css.count('}'):
+                raise ValueError(f'{file}:{e.line}: the braces of this CSS do not match, so it cannot be read')
+            around = []
+            for before, brace in re.findall(r'([^{}]*)([{}])', css):
+                if brace == '{':
+                    around.append(' '.join(before.split()))
+                    continue
+                selectors = around.pop()
+                if selectors.startswith('@') or '@media print' in around:
+                    continue
+                declared = {}
+                for piece in ascii_lower(before).split(';'):
+                    name, _, value = piece.partition(':')
+                    declared[name.strip()] = value.replace('!important', '').strip()
+                rules += [(selector.strip(), declared) for selector in selectors.split(',')]
+    return rules
+
+
+def hides(declared):
+    return (declared.get('display') == 'none' or declared.get('visibility') in ('hidden', 'collapse')
+            or declared.get('content-visibility') == 'hidden'
+            or re.fullmatch(r'0*\.?0*%?', declared.get('opacity', '1')) is not None)
+
+
+def css_problems(rules, hide_lines, preline_lines, flag_lines):
+    """Where the hide, preline and flag lines of an entry differ from its screen CSS."""
+    hidden, lines = set(), set()
+    for selector, declared in rules:
+        simple = re.fullmatch('([.#])(' + IDENT + ')', selector)
+        if hides(declared):
+            if simple:
+                hidden.add(('class' if simple.group(1) == '.' else 'id', simple.group(2)))
+            elif selector not in OTHER_HIDING:
+                yield f'its screen CSS hides {selector!r}, which no hide line can name; read it and list it in OTHER_HIDING'
+        if declared.get('white-space') in KEEPS_LINES:
+            if simple and simple.group(1) == '.':
+                lines.add(simple.group(2))
+            else:
+                yield f'its screen CSS keeps the line breaks of {selector!r}, which no preline line can name'
+    for kind, token in sorted(hidden - set(hide_lines)):
+        yield f'its screen CSS hides the {kind} {token!r}, which has no hide line'
+    for kind, token in sorted(set(hide_lines) - hidden):
+        yield f'the {kind} {token!r} has a hide line, but the screen CSS does not hide it'
+    for token in sorted(lines - set(preline_lines)):
+        yield f'its screen CSS keeps the line breaks of the class {token!r}, which has no preline line'
+    for token in sorted(set(preline_lines) - lines):
+        yield f'the class {token!r} has a preline line, but the screen CSS does not keep its line breaks'
+    for token in flag_lines:
+        if not any(selector == '.' + token for selector, _ in rules):
+            yield f'the class {token!r} has a flag line, but the screen CSS has no rule for it'
+
+
+def flag_kind(rules, token):
+    """'box' if the class shows on an element without text, as a border does; 'text' if it only colours the text."""
+    return 'box' if any(selector == '.' + token and any(DRAWS_BOX.match(name) for name in declared)
+                        for selector, declared in rules) else 'text'
+
+
+def names_after(mark, text):
+    """The names that follow a mark in CSS or a script. One cut short by a character this reading does not know (a
+    combining mark, a joiner) would be another name, so it is refused."""
+    for m in re.finditer(mark + '(' + IDENT + ')?', text):
+        after = text[m.end():m.end() + 1]
+        if after and not after.isascii():
+            raise ValueError(f'the name at {text[m.start():m.end() + 1]!r} holds U+{ord(after):04X}, which cannot be read')
+        if m.group(1):
+            yield m
+
+
 def selected_ids(files):
     """Ids the entry's page acts on: selected by its CSS or named by its scripts, or written by its own markup
     (exact), and the literal start of an id a template or script builds (prefix). A document id among them fails the
@@ -184,16 +301,16 @@ def selected_ids(files):
         css = text if '/css/' in f else ''.join(re.findall(r'<style[^>]*>(.*?)</style>', text, re.S))
         css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
         css = re.sub(r'\{[^{}]*\}', ' ', css)
-        exact |= set(re.findall('#(' + IDENT + ')', css))
+        exact |= {m.group(1) for m in names_after('#', css)}
         # A script resource, and any script a stylesheet writes inline.
         script = text if '/js/' in f else ''.join(re.findall(r'<script[^>]*>(.*?)</script>', text, re.S))
         if script:
             for quoted in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'', script):
                 s = quoted[0] or quoted[1]
-                for m in re.finditer('#(' + IDENT + ')', s):
+                for m in names_after('#', s):
                     token = m.group(1)
                     (prefixes if s.endswith(token) and token[-1] in '-_' else exact).add(token)
-            exact |= set(re.findall(r'getElementById\(\s*["\'](' + IDENT + ')', script))
+            exact |= {m.group(1) for m in names_after(r'getElementById\(\s*["\']', script)}
         if f.endswith('.xsl'):
             for e in walk(parse(text.encode('utf-8'))):
                 value = None if e.is_xsl else e.attrs.get('id')
@@ -351,7 +468,7 @@ def build():
            '# forge-ee-xsl/strict-policy/catalogue/*.tsv; do not edit. Its SHA-256 is resourceManifestSha256.']
     records = {}
     for source in sorted(SOURCES.glob('*.tsv')):
-        entry, hides, prelines, flags, modules, sites, headings = load_source(source, errors)
+        entry, hides_declared, prelines, flags, modules, sites, headings = load_source(source, errors)
         if entry is None:
             continue
         name, status, note = entry
@@ -395,14 +512,21 @@ def build():
                 trees[imported] = parse(data)
                 if any(e.is_xsl and e.local in ('import', 'include') for e in walk(trees[imported])):
                     errors.append(f'{source.name}: {imported} imports further; only one level is pinned')
-        hidden_classes = {t for k, t in hides if k == 'class'}
-        hidden_ids = {t for k, t in hides if k == 'id'}
-        for kind, token in hides:
+        hidden_classes = {t for k, t in hides_declared if k == 'class'}
+        hidden_ids = {t for k, t in hides_declared if k == 'id'}
+        for kind, token in hides_declared:
             out.append('\t'.join(['hide', name, kind, token]))
         for token in prelines:
             out.append('\t'.join(['preline', name, 'class', token]))
+        try:
+            rules = screen_rules(trees)
+        except ValueError as ex:
+            errors.append(f'{name}: {ex}')
+            rules = []
+        else:
+            errors += [f'{name}: {problem}' for problem in css_problems(rules, hides_declared, prelines, flags)]
         for token in flags:
-            out.append('\t'.join(['flag', name, 'class', token]))
+            out.append('\t'.join(['flag', name, 'class', token, flag_kind(rules, token)]))
         for module in modules:
             if module in pins:
                 out.append('\t'.join(['module', name, module]))

@@ -20,7 +20,8 @@ class StrictHtmlReconstructorTest {
                             "hide\tt/e.xsl\tclass\tshow-in-print",
                             "hide\tt/e.xsl\tid\tprint-select",
                             "preline\tt/e.xsl\tclass\ttext-content",
-                            "flag\tt/e.xsl\tclass\tred-left-border",
+                            "flag\tt/e.xsl\tclass\tred-left-border\tbox",
+                            "flag\tt/e.xsl\tclass\tabnormal\ttext",
                             "record\tR000000000001\tt/e.xsl\t" + SHA + "\t/a[1]\tdiv\tDROP\tmenu",
                             "record\tR000000000002\tt/e.xsl\t" + SHA + "\t/a[2]\tp\tKEEP\tprint-only text",
                             "record\tR000000000003\tt/e.xsl\t" + SHA + "\t/a[3]\tinput\tCONTROL\tclinical checkbox",
@@ -369,6 +370,18 @@ class StrictHtmlReconstructorTest {
         assertTrue(doc.select("[style]").isEmpty());
         for (String style : new String[] {"padding-top:-20px", "padding:0px", "color:brown;background:brown"})
             assertEquals("UNSAFE_FIDELITY", failure("<p style='" + style + "'>1</p>"), style);
+    }
+
+    /** A missing result compared with a reference "differs" from it, but a red colour on no text shows nothing. */
+    @Test
+    void anEmptyElementIsMarkedOnlyWhereThePageShowsTheMarkWithoutText() {
+        String text = "<p>a<span class=abnormal" + mark("R00000000000c") + ">%s</span>b</p>";
+        assertEquals("a7 (!)b", reconstructText(text.formatted("7")));
+        for (String nothing : new String[] {"", " ", "&nbsp;", "\u200b\u2060", "<b></b>"})
+            assertFalse(reconstructText(text.formatted(nothing)).contains("!"), nothing);
+        String cell = "<table><tr><td class=red-left-border" + mark("R00000000000b") + ">%s</td></tr></table>";
+        assertEquals("x (!)", reconstructText(cell.formatted("x")));
+        assertEquals("(!)", reconstructText(cell.formatted("")));
     }
 
     @Test

@@ -134,7 +134,7 @@ final class StrictEvidence {
             if (record.action() == StrictCatalogue.Action.DROP) dropped++;
             SiteText text = siteText.getOrDefault(record.action(), SITE_TEXT.get(record.action()));
             if (text != null) text.apply(marked, record);
-            if (entry.flagClasses().stream().anyMatch(marked::hasClass)) {
+            if (entry.flagClasses().stream().anyMatch(marked::hasClass) && showsAMark(marked)) {
                 // HTML policy rule 12.
                 marked.appendText(StrictHtmlReconstructor.ABNORMAL_MARKER);
             }
@@ -173,7 +173,7 @@ final class StrictEvidence {
         var published = new ArrayList<String>();
         for (var value : Jsoup.parse(
                         CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
-                .select(flaggedOnThePage)) published.add(value.text());
+                .select(flaggedOnThePage)) if (showsAMark(value)) published.add(value.text());
         var result = CdaStylesheets.renderStrict(cda, OPTIONS);
         assertEquals(name, result.entry());
         var page = Jsoup.parse(result.html());
@@ -194,6 +194,12 @@ final class StrictEvidence {
         return published.size();
     }
 
+    /** The page's red border shows on an empty cell; its red letters need a letter. */
+    private static boolean showsAMark(Element value) {
+        return value.hasClass("red-left-border")
+                || !value.text().replace('\u00a0', ' ').isBlank();
+    }
+
     /** Takes out what a lab module drew, which the published page holds only once its script ran. */
     private static void removeLabTables(Document strict) {
         for (var table : strict.select("table")) {
@@ -210,8 +216,8 @@ final class StrictEvidence {
     }
 
     /**
-     * The KEEP and CONTROL sites of an entry that none of these documents reaches, as {@code file path}: what its
-     * tests say nothing about.
+     * The KEEP and CONTROL sites of an entry that none of these documents reaches, as {@code id reason} with a
+     * tab between: what its tests say nothing about.
      */
     static TreeSet<String> unreached(String name, Iterable<byte[]> documents) throws Exception {
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
@@ -226,9 +232,7 @@ final class StrictEvidence {
                 open.remove(marked.attr(StrictInstrumenter.MARKER).substring(nonce.length() + 1));
         }
         var out = new TreeSet<String>();
-        for (String id : open)
-            out.add(entry.records().get(id).file() + " "
-                    + entry.records().get(id).path());
+        for (String id : open) out.add(id + "\t" + entry.records().get(id).reason());
         return out;
     }
 }

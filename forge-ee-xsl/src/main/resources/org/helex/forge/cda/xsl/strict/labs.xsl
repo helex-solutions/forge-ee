@@ -855,9 +855,11 @@
 
   <xsl:template match="fl:result" mode="fl:result">
     <xsl:variable name="value" select="fl:out(@value)"/>
+    <!-- The page only colours the text, so it shows nothing for a result that is not given (HTML policy rule 12). -->
+    <xsl:variable name="marker" select="if (matches($value, '[^\s\p{Z}\p{Cc}\p{Cf}]')) then $fl:abnormal-marker else ''"/>
     <xsl:choose>
-      <xsl:when test="@normal = 'false' and @bold = 'true'"><strong><b><xsl:value-of select="$value"/></b></strong><xsl:value-of select="$fl:abnormal-marker"/></xsl:when>
-      <xsl:when test="@normal = 'false'"><strong><xsl:value-of select="$value"/></strong><xsl:value-of select="$fl:abnormal-marker"/></xsl:when>
+      <xsl:when test="@normal = 'false' and @bold = 'true'"><strong><b><xsl:value-of select="$value"/></b></strong><xsl:value-of select="$marker"/></xsl:when>
+      <xsl:when test="@normal = 'false'"><strong><xsl:value-of select="$value"/></strong><xsl:value-of select="$marker"/></xsl:when>
       <xsl:when test="@bold = 'true'"><b><xsl:value-of select="$value"/></b></xsl:when>
       <xsl:otherwise><xsl:value-of select="$value"/></xsl:otherwise>
     </xsl:choose>

@@ -153,3 +153,169 @@ missing	9.0/epikriis.xsl	Vaata ülesvõtte andmeid	link that opens content the s
 missing	9.0/saatekiri.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	9.0/saatekiri.xsl	Vaata kirjeldust	link that opens content the strict page shows
 missing	9.0/saatekiri.xsl	Väljavõte: Saatekir*	header of a partial print; repeats the identifiers of the full header, which is kept
+unreached	4.0/epikriis.xsl	R705ab832dfe9	content the screen view shows only in print or on click
+unreached	5.0/epikriis.xsl	R30db7f3b1c73	content the screen view shows only in print or on click
+unreached	5.0/epikriis.xsl	Ra7260ae4e989	content the screen view shows only in print or on click
+unreached	5.1/epikriis.xsl	Ra17ed2a0d6bd	content the screen view shows only in print or on click
+unreached	5.1/epikriis.xsl	Rc092867cfe05	content the screen view shows only in print or on click
+unreached	5.2/epikriis.xsl	R4c18209b3744	content the screen view shows only in print or on click
+unreached	5.2/epikriis.xsl	R7ee1309ae4d6	content the screen view shows only in print or on click
+unreached	5.2/epikriis.xsl	Rae76c7684c79	content the screen view shows only in print or on click
+unreached	5.2/epikriis.xsl	Re56f7fc2edf1	content the screen view shows only in print or on click
+unreached	5.2/epikriis.xsl	Red8a84c31161	content the screen view shows only in print or on click
+unreached	6.0/epikriis.xsl	R1da6ef3f6d4d	content the screen view shows only in print or on click
+unreached	6.0/epikriis.xsl	R267ccdd6c79d	content the screen view shows only in print or on click
+unreached	6.0/epikriis.xsl	R377ffd31b6aa	content the screen view shows only in print or on click
+unreached	6.0/epikriis.xsl	R63ce44fe7ff8	content the screen view shows only in print or on click
+unreached	6.0/epikriis.xsl	R8adece31890d	content the screen view shows only in print or on click
+unreached	6.0/epikriis.xsl	Re09d8ab80bdd	content the screen view shows only in print or on click
+unreached	6.0/epikriis.xsl	Rf8e741d53de5	content the screen view shows only in print or on click
+unreached	6.0/saatekiri.xsl	R146921a780b1	content the screen view shows only in print or on click
+unreached	6.0/saatekiri.xsl	R14d7f478d33c	content the screen view shows only in print or on click
+unreached	6.0/saatekiri.xsl	Ra36416c45557	content the screen view shows only in print or on click
+unreached	6.0/saatekiri.xsl	Rbc59d11e9c42	content the screen view shows only in print or on click
+unreached	6.0/saatekiri.xsl	Rcd758e40306a	content the screen view shows only in print or on click
+unreached	6.0/saatekiri.xsl	Rd28f4a7b7fe0	content the screen view shows only in print or on click
+unreached	6.0/saatekiri.xsl	Rfbc39719ff6c	content the screen view shows only in print or on click
+unreached	6.0/saatekiri.xsl	Rff841ebe06ff	content the screen view shows only in print or on click
+unreached	6.1/saatekiri.xsl	R0527f97f58f2	content the screen view shows only in print or on click
+unreached	6.1/saatekiri.xsl	R347e11481139	content the screen view shows only in print or on click
+unreached	6.1/saatekiri.xsl	R7dc342dadfdc	content the screen view shows only in print or on click
+unreached	6.1/saatekiri.xsl	R8591e17a93b9	content the screen view shows only in print or on click
+unreached	6.1/saatekiri.xsl	Rafe7038917bc	content the screen view shows only in print or on click
+unreached	6.1/saatekiri.xsl	Re06bc9844fe6	content the screen view shows only in print or on click
+unreached	6.1/saatekiri.xsl	Rf96e2ea02578	content the screen view shows only in print or on click
+unreached	6.1/saatekiri.xsl	Rff6b2765000a	content the screen view shows only in print or on click
+unreached	7.0/epikriis.xsl	R21d51ff59ae2	content the screen view shows only in print or on click
+unreached	7.0/epikriis.xsl	R61ad73b8c1b5	content the screen view shows only in print or on click
+unreached	7.0/epikriis.xsl	R7fe45ca5d44c	content the screen view shows only in print or on click
+unreached	7.0/epikriis.xsl	R88c95b008116	content the screen view shows only in print or on click
+unreached	7.0/epikriis.xsl	R90808c4b0da7	content the screen view shows only in print or on click
+unreached	7.0/epikriis.xsl	R908f84108e9f	content the screen view shows only in print or on click
+unreached	7.0/epikriis.xsl	Ra8c7cb24b1b3	content the screen view shows only in print or on click
+unreached	7.0/epikriis.xsl	Rac2859b26634	content the screen view shows only in print or on click
+unreached	7.0/saatekiri.xsl	R13fdd8dc5fcb	content the screen view shows only in print or on click
+unreached	7.0/saatekiri.xsl	R2d5e56c364c1	content the screen view shows only in print or on click
+unreached	7.0/saatekiri.xsl	R306a07e7f3e4	content the screen view shows only in print or on click
+unreached	7.0/saatekiri.xsl	R3dfedbbc0421	content the screen view shows only in print or on click
+unreached	7.0/saatekiri.xsl	R4a9dc4f6f9f5	content the screen view shows only in print or on click
+unreached	7.0/saatekiri.xsl	R554c7e138919	content the screen view shows only in print or on click
+unreached	7.0/saatekiri.xsl	R6386c52093c0	content the screen view shows only in print or on click
+unreached	7.0/saatekiri.xsl	R6824328033cb	content the screen view shows only in print or on click
+unreached	7.0/saatekiri.xsl	R8e4e2275cbea	content the screen view shows only in print or on click
+unreached	8.0/epikriis.xsl	R39ac667417b6	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.0/epikriis.xsl	R4dcb830d26d5	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.0/epikriis.xsl	R8cec50809e37	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.0/epikriis.xsl	R9776d281d91a	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.0/epikriis.xsl	Rc0258344b77f	code prefix shown only in print
+unreached	8.0/epikriis.xsl	Rce1f09498405	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.0/epikriis.xsl	Rd07d539eb3a6	code prefix shown only in print
+unreached	8.0/epikriis.xsl	Rde3a08944256	print-only clinical text or block, shown on screen only by the show-all link
+unreached	8.0/saatekiri.xsl	R20b931708a25	content the screen view shows only in print or on click
+unreached	8.0/saatekiri.xsl	R38c709897794	content the screen view shows only in print or on click
+unreached	8.0/saatekiri.xsl	R52dcb15ac752	content the screen view shows only in print or on click
+unreached	8.0/saatekiri.xsl	R55fd92113960	content the screen view shows only in print or on click
+unreached	8.0/saatekiri.xsl	R92a05ab4307e	content the screen view shows only in print or on click
+unreached	8.0/saatekiri.xsl	R9be107477578	content the screen view shows only in print or on click
+unreached	8.0/saatekiri.xsl	R9ddd5de82eff	content the screen view shows only in print or on click
+unreached	8.0/saatekiri.xsl	Rb1e10f642437	content the screen view shows only in print or on click
+unreached	8.0/saatekiri.xsl	Rc6e5422e2faf	content the screen view shows only in print or on click
+unreached	8.0/saatekiri.xsl	Rdf9686dba71d	content the screen view shows only in print or on click
+unreached	8.0/saatekiri.xsl	Re3320f442692	list item styled by the document's styleCode; its style must pass the allowlist
+unreached	8.1/epikriis.xsl	R03fd059b1c81	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/epikriis.xsl	R21db686cbb7f	code prefix shown only in print
+unreached	8.1/epikriis.xsl	R282b2129bb70	print-only clinical text or block, shown on screen only by the show-all link
+unreached	8.1/epikriis.xsl	R41f8b805f172	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/epikriis.xsl	R849b416d3270	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/epikriis.xsl	Rc3032e22a097	code prefix shown only in print
+unreached	8.1/epikriis.xsl	Rf4c27ca47b8c	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/epikriis.xsl	Rf5547f27b24e	print-only cell or row: codes, translations or details not shown on screen
+unreached	8.1/saatekiri.xsl	R243386cb59d9	list item styled by the document's styleCode; its style must pass the allowlist
+unreached	8.1/saatekiri.xsl	R2809d8c97f9f	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	R2d5560e4fe55	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	R37d30411003a	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	R3b7e91474989	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	R50dea1b31d64	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	R68be4ab4b2c3	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	R69c1d6a5fc0b	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	R6e4c8c6853ab	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	R71ea37f63ac6	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	R836419f7646d	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	R8bc49fa7a736	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	Ra59cfd53da7d	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	Rbf4355b4e947	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	Rc0767bddbd19	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	Rd61eb309697d	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	Rdc66bc8586f2	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	Re15af2ab217b	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	Rf8cdcdb62e87	content the screen view shows only in print or on click
+unreached	8.1/saatekiri.xsl	Rf9bf248367b0	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	R06bfd42e1987	list item styled by the document's styleCode; its style must pass the allowlist
+unreached	8.2/saatekiri.xsl	R0810a00a3461	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	R0e56595e079b	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	R23e87eac8cfc	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	R587d5f7c4cfb	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	R5f2183d2cf8c	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	R6c98a8979194	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	R6feb159964a5	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	R82eb31bbb4b8	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	R9754c25805d0	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	R9edacef2cc65	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	Ra6ccbd526e84	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	Rbfc18b97b5d1	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	Rcb0c81c7af39	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	Rd2f7f2b711af	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	Re3256152ba13	content the screen view shows only in print or on click
+unreached	8.2/saatekiri.xsl	Ref75d6a9502e	content the screen view shows only in print or on click
+unreached	9.0/epikriis.xsl	R0f507572a642	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/epikriis.xsl	R1c886c90420b	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/epikriis.xsl	R24fea9b973d0	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/epikriis.xsl	R8b601d183ebf	code prefix shown only in print
+unreached	9.0/epikriis.xsl	Rac314044e96c	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/epikriis.xsl	Raf014c7dfdcb	print-only cell or row: codes, translations or details not shown on screen
+unreached	9.0/epikriis.xsl	Rd0c71c57b472	print-only clinical text or block, shown on screen only by the show-all link
+unreached	9.0/epikriis.xsl	Re90a8f595490	code prefix shown only in print
+unreached	9.0/saatekiri.xsl	R038f1a9ea5df	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	R109feb059246	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R176b6697e133	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	R17e8d8394f04	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	R18c84dd1c486	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R2090d5a94faf	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R25231c4972f7	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	R3082759a990b	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R328a1d69b0f4	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R3539304cd9f6	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R43241fae90b5	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	R43a13badefcf	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R4b065bdd5480	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R5373fdb689db	list item styled by the document's styleCode; its style must pass the allowlist
+unreached	9.0/saatekiri.xsl	R62984ee4d3be	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	R65d29eaf64d3	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R6d2bd0c93e9f	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R73b160d40d6b	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R74cb40bb2ac0	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R795915178e2a	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R7cc408363271	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R7ecbc4d6eb3a	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R82f3e9ecdd3f	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R854c4f62269c	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	R8d54c5814328	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	R92d4b63b16af	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R9501b282cc25	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	R9f810f64a3bd	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	Ra828fbbf784c	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	Rac0748a04eec	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	Rb6c147bac7f3	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	Rb81453953c94	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	Rc36d79b66b83	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	Rcf63d77411e9	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	Rdaa7fe158c8f	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	Rdc8f04d20fe0	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	Re32a7e581502	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	Re456bfd0f0a6	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	Re5747bbc64c6	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	Rec48645265cb	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	Rf5e84c5623c6	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	Rf9223bce0ebf	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+unreached	9.0/saatekiri.xsl	Rfe68d989f74a	content the screen view shows only in print or on click
+unreached	9.0/saatekiri.xsl	Rffca83e46a2f	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)

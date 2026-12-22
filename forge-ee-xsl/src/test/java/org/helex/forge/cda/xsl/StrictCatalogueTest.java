@@ -74,8 +74,10 @@ class StrictCatalogueTest {
             {entry, self, record.replace("\tmenu", "\t")},
             {entry, self, "hide\tv/one.xsl\tstyle\tx"},
             {entry, self, "preline\tv/one.xsl\tid\tx"},
-            {entry, self, "flag\tv/one.xsl\tid\tx"},
-            {entry, self, "flag\tv/other.xsl\tclass\tx"},
+            {entry, self, "flag\tv/one.xsl\tid\tx\ttext"},
+            {entry, self, "flag\tv/other.xsl\tclass\tx\ttext"},
+            {entry, self, "flag\tv/one.xsl\tclass\tx"},
+            {entry, self, "flag\tv/one.xsl\tclass\tx\tother"},
             // A select line names an id or an id prefix of a known entry, as a plain token.
             {entry, self, "select\tv/one.xsl\tclass\tx"},
             {entry, self, "select\tv/other.xsl\tid\tx"},
