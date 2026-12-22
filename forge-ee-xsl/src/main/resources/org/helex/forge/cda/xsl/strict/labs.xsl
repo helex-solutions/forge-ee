@@ -427,7 +427,7 @@
     <xsl:variable name="each" select="$numbers and exists(fl:kids($r, 'low')) and exists(fl:kids($r, 'high')) and count(distinct-values($ends)) gt 1"/>
     <xsl:variable name="unit" select="if ($numbers) then fl:unit-of($r) else ''"/>
     <xsl:variable name="added" select="if ($each) then ' ' || $ends[last()]
-        else if ($unit = '' or fl:no-unit($beside) or fl:trim($beside) = $unit) then '' else ' ' || $unit"/>
+        else if ($unit = '' or fl:trim($beside) = ('', $unit) or fl:trim($beside) = '1' and fl:pure-number($unit)) then '' else ' ' || $unit"/>
     <xsl:variable name="value" select="fl:published-reference($r, if ($each) then ' ' || $ends[1] else '')"/>
     <xsl:sequence select="if ($value = '') then '' else $value || $added"/>
   </xsl:function>
@@ -799,7 +799,7 @@
   <xsl:function name="fl:unit" as="xs:string">
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="written" select="(fl:attr($v, 'unit'), '')[1]"/>
-    <xsl:sequence select="if (normalize-space($written) != '') then $written else (fl:unit-of($v)[. != ''], $written)[1]"/>
+    <xsl:sequence select="if (normalize-space($written) != '') then $written else (fl:unit-of($v)[. != ''], if (fl:worded($v) and fl:one($v)) then '1' else (), $written)[1]"/>
   </xsl:function>
 
   <!-- The unit cell: as the page finds it, else the unit of the results in the row. -->
@@ -849,19 +849,44 @@
       </xsl:when>
       <xsl:when test="fl:ratio($ref) and fl:ratio($v)">
         <xsl:sequence select="some $part in ('numerator', 'denominator') satisfies
-            fl:two-units((fl:ends(fl:kids($ref, $part)[1]), '')[1], (fl:ends(fl:kids($v, $part)[1]), '')[1])"/>
+            fl:two-units(fl:kids($ref, $part)[1], fl:kids($v, $part)[1])"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:sequence select="fl:two-units(if (fl:ratio($ref)) then fl:unit-of($ref) else fl:ends($ref)[1],
-            if (fl:ratio($v)) then fl:unit-of($v) else fl:ends($v)[1])"/>
+        <xsl:sequence select="fl:two-units($ref, $v)"/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:function>
 
+  <!-- Of two values, two numerators or two denominators. -->
   <xsl:function name="fl:two-units" as="xs:boolean">
-    <xsl:param name="one" as="xs:string"/>
-    <xsl:param name="other" as="xs:string"/>
-    <xsl:sequence select="$one != '' and $other != '' and fl:spelled($one) != fl:spelled($other)"/>
+    <xsl:param name="one" as="element()?"/>
+    <xsl:param name="other" as="element()?"/>
+    <xsl:variable name="units" select="($one, $other) ! (if (fl:ratio(.)) then fl:unit-of(.) else fl:ends(.)[1])[. != '']"/>
+    <xsl:sequence select="count(distinct-values($units ! fl:spelled(.))) gt 1
+        or fl:number-beside($one, $other) or fl:number-beside($other, $one)"/>
+  </xsl:function>
+
+  <!--
+    Whether the first has the unit "1" and the other a real one: a pure number is not compared with 3.5 - 7.5 mmol/L, as
+    in the older tables (HTML policy rule 28). A unit that only names a pure number is none here.
+  -->
+  <xsl:function name="fl:number-beside" as="xs:boolean">
+    <xsl:param name="number" as="element()?"/>
+    <xsl:param name="other" as="element()?"/>
+    <xsl:variable name="unit" select="fl:unit-of($other)"/>
+    <xsl:sequence select="$unit != '' and not(fl:pure-number($unit)) and fl:one($number)"/>
+  </xsl:function>
+
+  <xsl:function name="fl:pure-number" as="xs:boolean">
+    <xsl:param name="unit" as="xs:string"/>
+    <xsl:sequence select="matches($unit, '^(\{[^{}]*\}|INR|pH|\[pH\])$', 'i')"/>
+  </xsl:function>
+
+  <!-- Whether a value has the unit "1" and no other, itself, on a bound or in the value beside a text. -->
+  <xsl:function name="fl:one" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="exists($v) and fl:unit-of($v) = ''
+        and ($v, fl:kids($v, 'low'), fl:kids($v, 'high'), $v[fl:worded(.)]/.. ! fl:unit-holders(.)) ! fl:trim(fl:attr(., 'unit')) = '1'"/>
   </xsl:function>
 
   <!-- Whether a value gives a number: by itself, as a bound or in a ratio. -->

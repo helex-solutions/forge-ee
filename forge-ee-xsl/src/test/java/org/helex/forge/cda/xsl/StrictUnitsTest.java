@@ -264,7 +264,7 @@ class StrictUnitsTest {
                                 new Case(number("150.1", "mmol/L"), upper, "150.1 (!)", "<=140.5 mmol/L"),
                                 new Case(number("140.5", "mmol/L"), upper, "140.5", "<=140.5 mmol/L"),
                                 new Case(CODED, range("3.5", "7.5", "%"), "positiivne", "3.5 - 7.5 %"),
-                                new Case(CODED, CODED, "positiivne", "positiivne"),
+                                new Case(CODED, coded("POS"), "positiivne", "negatiivne"),
                                 new Case(CODED, coded("NEG"), "positiivne" + UNCOMPARED, "negatiivne"),
                                 new Case(text("5", null), coded("NEG"), "5" + UNCOMPARED, "negatiivne"),
                                 new Case(
@@ -285,6 +285,15 @@ class StrictUnitsTest {
                                                 + "<denominator><high value=\"40\"/></denominator></value>",
                                         "1:80" + UNCOMPARED,
                                         "<=1:40"))));
+        // No words beside a result that says nothing.
+        String empty = "<value xsi:type=\"PQ\" unit=\"%\"/>";
+        for (String page : List.of(entry, "5.0/epikriis.xsl"))
+            assertEquals(
+                    List.of(),
+                    cells(only(page, empty, IN_WORDS)).stream()
+                            .filter(c -> c.contains("[võrdlemata"))
+                            .filter(c -> !c.matches("(<|>|1:).*"))
+                            .toList());
         // Without a reference the row stands as well.
         assertTrue(cells(only(entry, text("negatiivne", null), null)).contains("negatiivne"));
         assertTrue(cells(only(entry, CODED, null)).contains("positiivne"));

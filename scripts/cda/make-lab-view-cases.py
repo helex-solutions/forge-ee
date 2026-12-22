@@ -202,10 +202,11 @@ def ratio(numerator, denominator, one='', other=''):
             f' unit="{other}"/></value>').replace(' unit=""', '')
 
 
+FIO2 = rng(ivl('3.5', '7.5', unit='%'))
 # Pairs of a result and a range in one unit, as the page takes them all to be: compared, the unit of the range shown
 # only where it is written otherwise. A line for each kind of spelling that does not count, and for no unit.
-ONE_UNIT = [('mmol/L', 'mmol/L', ''), ('', 'mmol/L', ''), ('1', 'mmol/L', ''), (' ', 'mmol/L', ''), ('mmol/L', '', ''),
-            ('mmol/L', '1', ''), (' mmol/L ', 'mmol/L', '')] + [(u, r, r) for u, r in (
+ONE_UNIT = [('mmol/L', 'mmol/L', ''), ('', 'mmol/L', ''), (' ', 'mmol/L', ''), ('mmol/L', '', ''),
+            (' mmol/L ', 'mmol/L', '')] + [(u, r, r) for u, r in (
                 ('mmol / L', 'mmol/L'), ('mmol/l', 'mmol/L'), ('G/L', 'g/L'), ('10^9/L', '10*9/L'),
                 ('10E9/L', '10*9/L'), ('10⁹/L', '10*9/L'), ('x10^9/L', '10*9/L'), ('×10⁹/L', '10*9/L'),
                 ('*10^12/L', '10*12/L'), ('\u00b5mol/L', '\u03bcmol/L'), ('umol/L', '\u00b5mol/L'), ('mcg/L', '\u00b5g/L'),
@@ -219,6 +220,17 @@ UNITS = [(f'{u} ja {r}', ana(pq('150', u), rng(ivl('136', '145', unit=r))),
           marked('150', u, '136 - 145' + (f' {shown}' if shown else ''))) for u, r, shown in ONE_UNIT]
 UNITS += [(f'{v} {u} ja {r}', ana(pq(v, u), rng(ivl('136', '145', unit=r))), uncompared(v, u, f'136 - 145 {r}'))
           for u, r in TWO_UNITS for v in ('4.0', '140')]
+# The unit "1" is another unit than a real one, but not than one that names a pure number.
+UNITS += [
+    ('1 ja mmol/L', ana(pq('150', '1'), NA), uncompared('150', '1', '136 - 145 mmol/L')),
+    ('mmol/L ja 1', ana(pq('140'), rng(ivl('136', '145', unit='1'))), uncompared('140', 'mmol/L', '136 - 145')),
+    ('1 ja 1', ana(pq('150', '1'), rng(ivl('136', '145', unit='1'))), marked('150', '1', '136 - 145')),
+    ('1 ja ühikuta', ana(pq('150', '1'), rng(ivl('136', '145', unit=''))), marked('150', '1', '136 - 145')),
+    ('1 ja {ratio}', ana(pq('1.3', '1'), rng(ivl('0.9', '1.2', unit='{ratio}'))), marked('1.3', '1', '0.9 - 1.2')),
+    ('pH ja 1', ana(pq('7.4', 'pH'), rng(ivl('7.35', '7.45', unit='1'))), unmarked('7.4', 'pH', '7.35 - 7.45')),
+    ('piir 1', ana(pq('5'), rng(bounds('1', '1'))), uncompared('5', 'mmol/L', '136 - 145')),
+    ('tekst ja 1', ana(apart('21.0', '1'), FIO2), uncompared('21.0', '1', '3.5 - 7.5 %')),
+]
 UNITS += [
     ('piirides', ana(pq('4.0', 'g/L'), rng(bounds('mmol/L', 'mmol/L'))), uncompared('4.0', 'g/L', '136 - 145 mmol/L')),
     ('piirides aste', ana(pq('150', '10^9/L'), rng(bounds('10*9/L', '10*9/L'))), marked('150', '10^9/L', '136 - 145 10*9/L')),
@@ -243,7 +255,6 @@ UNITS += [
     ('kood', ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', NA),
      ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', rng('<value xsi:type="CD" code="N" displayName="136 - 145"/>'))),
 ]
-FIO2 = rng(ivl('3.5', '7.5', unit='%'))
 IN_WORDS = rng('<value xsi:type="ED">3.5 - 7.5</value>')
 
 
