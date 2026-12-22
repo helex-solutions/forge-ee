@@ -25,7 +25,8 @@
     they are whole; a run without a break may go on to the next line (wbr), which adds no character.
   - Material. The page names the material of a group's first analysis for all of them, though it groups by the
     material's code alone. Here two names are two groups. Product owner, 2026-12-22. An analysis of several materials has
-    all their names in the heading, where the page has the first: its results do not say which one they come from.
+    all their names in the heading, where the page has the first: its results do not say which one they come from. One with a code and no name has the
+    unprocessable words there.
   - Results one level deeper than their analysis: as in labs.xsl (its correction row 14), which has the whole rule.
 -->
 <xsl:stylesheet version="3.0"
@@ -89,15 +90,15 @@
           <xsl:sequence select="fl:refuse-document('an analysis with samples of different days')"/>
         </xsl:if>
         <fl:p index="{position()}" material="{string-join(distinct-values(fl:attr-list($material, 'displayName')[normalize-space(.) != ''] ! upper-case(.)), ', ')}"
-            code="{(fl:first-attr($material, 'code'), '')[1]}" time="{$time}" day="{substring($time, 1, 8)}"
+            code="{string-join(fl:attr-list($material, 'code'), ' ')}" nameless="{exists($material[fl:attr(., 'code') != ''][normalize-space(fl:attr(., 'displayName')) = ''])}" time="{$time}" day="{substring($time, 1, 8)}"
             report="{(fl:first-attr(fl:path($p, 'reference/externalDocument/id'), 'extension'), '')[1]}"/>
       </xsl:for-each>
     </xsl:variable>
     <xsl:variable name="groups" as="element(fl:group)*">
-      <xsl:for-each-group select="$keyed" group-by="@day, @code, @material, @report" composite="yes"
+      <xsl:for-each-group select="$keyed" group-by="@day, @code, @material, @nameless, @report" composite="yes"
           collation="http://www.w3.org/2005/xpath-functions/collation/codepoint">
         <xsl:variable name="time" select="string(current-group()[1]/@time)"/>
-        <fl:group time="{$time}" order="{position()}" date="{fl:day($time)}" material="{current-group()[1]/@material}">
+        <fl:group time="{$time}" order="{position()}" date="{fl:day($time)}" material="{current-group()[1]/@material}" nameless="{current-group()[1]/@nameless}">
           <xsl:for-each select="current-group()">
             <xsl:call-template name="fl:level1"><xsl:with-param name="p" select="$procedures[xs:integer(current()/@index)]"/></xsl:call-template>
           </xsl:for-each>
@@ -137,7 +138,7 @@
                 </thead>
                 <xsl:for-each select="$groups">
                   <tbody>
-                    <tr><th colspan="4">Kuupäev: <xsl:value-of select="@date"/><xsl:if test="@material != ''">, Materjal: <xsl:call-template name="fl:long"><xsl:with-param name="text" select="@material"/></xsl:call-template></xsl:if></th></tr>
+                    <tr><th colspan="4">Kuupäev: <xsl:value-of select="@date"/><xsl:if test="@material != '' or @nameless = 'true'">, Materjal: <xsl:call-template name="fl:long"><xsl:with-param name="text" select="@material"/></xsl:call-template></xsl:if><xsl:if test="@nameless = 'true'"><xsl:if test="@material != ''">, </xsl:if><xsl:call-template name="fl:words"/></xsl:if></th></tr>
                     <xsl:apply-templates select="fl:row" mode="fl:row"/>
                   </tbody>
                 </xsl:for-each>

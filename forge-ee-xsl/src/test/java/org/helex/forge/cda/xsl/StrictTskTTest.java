@@ -1,16 +1,19 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.regex.Pattern;
 import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -175,6 +178,41 @@ class StrictTskTTest {
                 List.of("9"), page(document(version, "texts")).select("sup").eachText());
         assertEquals(
                 List.of("9"), page(document(version, "studies")).select("sup").eachText());
+    }
+
+    /** The words of this module and those of the lab table are counted together, under one line at the top. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void theWordsOfBothModulesAreCountedUnderOneLine(String version) throws Exception {
+        for (String name : cases(version)) assertCounted(document(version, name), name);
+
+        String sample = new String(sample("8.2", version), StandardCharsets.UTF_8);
+        String given = "<ns:substanceAdministration classCode=\"SBADM\" moodCode=\"EVN\"";
+        String result = "<ns:value xsi:type=\"ED\">";
+        assertTrue(sample.contains(given) && sample.contains(result), "the sample has a medicine and a result");
+        String denied = sample.replace(given, given + " negationInd=\"true\"");
+        String broken = result + "<ns:br/>7";
+        int own = assertCounted(denied.getBytes(StandardCharsets.UTF_8), "ours");
+        int labs = assertCounted(sample.replace(result, broken).getBytes(StandardCharsets.UTF_8), "labs");
+        assertTrue(own > 0 && labs > 0, own + " and " + labs);
+        assertEquals(
+                own + labs, assertCounted(denied.replace(result, broken).getBytes(StandardCharsets.UTF_8), "both"));
+    }
+
+    private static int assertCounted(byte[] cda, String name) {
+        var rendered = CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS);
+        String text = Jsoup.parse(rendered.html()).body().text();
+        int lines = 0;
+        for (var words : StrictParts.Words.values()) {
+            if (!text.contains(words.topLine)) continue;
+            lines++;
+            assertTrue(text.startsWith(words.topLine), name);
+            text = text.substring(words.topLine.length());
+            assertEquals(rendered.unprocessedParts(), text.split(Pattern.quote(words.part), -1).length - 1, name);
+            assertFalse(text.contains(words.topLine), name);
+        }
+        assertEquals(rendered.unprocessedParts() > 0 ? 1 : 0, lines, name);
+        return rendered.unprocessedParts();
     }
 
     @Test
