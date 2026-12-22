@@ -234,6 +234,11 @@ class StrictVisitsAndAnswersTest {
             var document = Jsoup.parse(
                     new String(page.cda(), StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser());
             if (!prepareLabResults(document, true)) continue;
+            // Where a result of the analysis itself is refused (rule 27), the tables show the ones below it alone.
+            if (StrictCatalogue.pinned().entry(page.entry()).records().values().stream()
+                    .anyMatch(r -> r.action() == StrictCatalogue.Action.BELOW))
+                document.select("section > entry > procedure > entryRelationship > observation > value")
+                        .remove();
             for (String type : types(page.entry(), document)) {
                 if (!type.isEmpty())
                     document.selectFirst("ClinicalDocument > code").attr("code", type);

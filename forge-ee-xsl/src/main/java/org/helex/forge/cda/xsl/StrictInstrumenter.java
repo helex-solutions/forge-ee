@@ -29,6 +29,7 @@ import org.xml.sax.SAXException;
  * document's version always hold, so it can only add what the stylesheet itself draws for an older document. {@code NAME}
  * and {@code ADEQUACY} records mark nothing either: each puts one fixed instruction of ours after its site. All three
  * are refused outside the pathology table, and an {@code ALWAYS} record also where its condition guards more than cells.
+ * A {@code BELOW} record marks nothing: it puts a refusal first in the template of a lab table.
  */
 final class StrictInstrumenter {
     static final String MARKER = "data-forge-strict";
@@ -52,6 +53,15 @@ final class StrictInstrumenter {
      */
     private static final String ADEQUATE =
             "ext:specimen/ext:subjectOf1/ext:specimenObservationEvent" + "[ext:code/@code='SPECVALUE']/ext:value";
+
+    /** The templates of the older lab tables; each is called on the document. */
+    private static final java.util.Set<String> LAB_TABLES =
+            java.util.Set.of("Analüüsid", "AnalüüsidVana", "LaboratoorsedUuringud");
+
+    /** A result that an analysis has itself and that says something. */
+    private static final String OWN_RESULT = "urn:component/urn:structuredBody/urn:component/urn:section"
+            + "[urn:code/@code='ANA']/urn:entry/urn:procedure/urn:entryRelationship/urn:observation/urn:value"
+            + "[@value or @code or @displayName or .//@value or normalize-space(.)]";
 
     private static final String PATHOLOGY = "PatoloogiaUuringud";
     private static final java.util.Set<String> CHOOSES =
@@ -99,6 +109,8 @@ final class StrictInstrumenter {
                 named.put(record, site);
             } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
                 addAdequacy(site, record);
+            } else if (record.action() == StrictCatalogue.Action.BELOW) {
+                refuseOwnResults(site, record);
             } else if (XSL.equals(site.getNamespaceURI())) {
                 if (!"element".equals(site.getLocalName())) {
                     throw new IllegalStateException("catalogue record " + record.id() + " names an instruction");
@@ -125,6 +137,26 @@ final class StrictInstrumenter {
         named.forEach((record, site) -> addName(site, record));
         if (entryModule) declareNonce(doc, root);
         return doc;
+    }
+
+    /** First in the template of a lab table, the refusal of a result it has no place for (rule 27). */
+    private static void refuseOwnResults(Element site, StrictCatalogue.Record record) {
+        if (!XSL.equals(site.getNamespaceURI())
+                || !"template".equals(site.getLocalName())
+                || !LAB_TABLES.contains(site.getAttribute("name"))) {
+            throw new IllegalStateException("catalogue record " + record.id() + " names no lab table");
+        }
+        Document doc = site.getOwnerDocument();
+        Element check = doc.createElementNS(XSL, "xsl:if");
+        check.setAttribute("test", OWN_RESULT);
+        Element refusal = doc.createElementNS(XSL, "xsl:value-of");
+        refusal.setAttribute(
+                "select", "error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'a lab result with no place')");
+        check.appendChild(refusal);
+        Node first = site.getFirstChild();
+        for (Node n = first; n != null; n = n.getNextSibling())
+            if (n instanceof Element e && "param".equals(e.getLocalName())) first = n.getNextSibling();
+        site.insertBefore(check, first);
     }
 
     /** Whether the site stands in the template that draws the pathology table. */

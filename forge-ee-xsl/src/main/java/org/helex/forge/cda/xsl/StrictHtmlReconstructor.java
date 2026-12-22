@@ -407,7 +407,7 @@ final class StrictHtmlReconstructor {
                     case DROP -> {
                         return;
                     }
-                    case UNSUPPORTED, ALWAYS, NAME, ADEQUACY -> throw new CdaXmlException("UNSAFE_FIDELITY");
+                    case UNSUPPORTED, ALWAYS, NAME, ADEQUACY, BELOW -> throw new CdaXmlException("UNSAFE_FIDELITY");
                     case CONTROL -> {
                         control(element, target);
                         return;

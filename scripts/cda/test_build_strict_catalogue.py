@@ -255,6 +255,16 @@ class AlwaysDrawn(unittest.TestCase):
                           errors_at('9.0/saatekiri.xsl', 161, f'if\t{action}\tx')[0][0])
         self.assertIn('for the pathology table alone', errors_at('8.0/elustamine.xsl', 3303, 'td\tADEQUACY\tx')[0][0])
 
+    def test_only_the_template_of_a_lab_table_refuses_results(self):
+        entry = '5.2/epikriis.xsl'
+        lines = (builder.XSL_ROOT / entry).read_text(encoding='utf-8').splitlines()
+        at = {name: next(n for n, line in enumerate(lines, 1) if f'<xsl:template name="{name}"' in line)
+              for name in ('AnalüüsidVana', 'AnalüüsidSisuVana')}
+        self.assertEqual([], errors_at(entry, at['AnalüüsidVana'], 'template\tBELOW\tx')[0])
+        for line, site in ((at['AnalüüsidSisuVana'], 'template\tBELOW\tx'), (at['AnalüüsidVana'], 'template\tKEEP\tx'),
+                           (2641, 'table\tBELOW\tx')):
+            self.assertIn('BELOW is for', errors_at(entry, line, site)[0][0], (line, site))
+
     def test_a_condition_that_guards_more_than_cells_never_always_holds(self):
         xsl = 'xmlns:xsl="http://www.w3.org/1999/XSL/Transform"'
         for inside, fits in (('<td><p>x</p></td>', True), ('<xsl:for-each select="a"><td/></xsl:for-each>', True),

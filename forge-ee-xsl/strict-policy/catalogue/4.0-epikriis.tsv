@@ -95,3 +95,5 @@ own-row	4.0/epikriis.xsl	1168
 site	4.0/epikriis.xsl	1414	td	KEEP	a result of the lab table; the note before the table is about it
 site	4.0/epikriis.xsl	1291	table	KEEP	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
 note	4.0/epikriis.xsl	1291	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	1414
+site	4.0/epikriis.xsl	1277	template	BELOW	its lab table shows a result one level below the analysis alone; one of the analysis itself would leave its row empty, so it is refused
+site	4.0/epikriis.xsl	1422	template	BELOW	its lab table shows a result one level below the analysis alone; one of the analysis itself would leave its row empty, so it is refused

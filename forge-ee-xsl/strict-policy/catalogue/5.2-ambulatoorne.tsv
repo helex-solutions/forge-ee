@@ -132,3 +132,5 @@ own-row	5.2/ambulatoorne.xsl	3097
 site	5.2/ambulatoorne.xsl	3443	td	KEEP	a result of the lab table; the note before the table is about it
 site	5.2/ambulatoorne.xsl	3314	table	KEEP	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
 note	5.2/ambulatoorne.xsl	3314	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	3443
+site	5.2/ambulatoorne.xsl	3301	template	BELOW	its lab table shows a result one level below the analysis alone; one of the analysis itself would leave its row empty, so it is refused
+site	5.2/ambulatoorne.xsl	3453	template	BELOW	its lab table shows a result one level below the analysis alone; one of the analysis itself would leave its row empty, so it is refused

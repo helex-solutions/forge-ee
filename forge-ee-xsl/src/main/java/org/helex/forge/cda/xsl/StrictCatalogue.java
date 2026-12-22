@@ -76,7 +76,12 @@ final class StrictCatalogue {
          * The heading or the cell of a pathology specimen: one with its adequacy stands after it, when a specimen of the
          * table has it (rule 19).
          */
-        ADEQUACY;
+        ADEQUACY,
+        /**
+         * The {@code xsl:template} of a lab table that shows only a result one level below its analysis: a document whose
+         * analysis has a result itself is refused, or its row would stand there empty (rule 27).
+         */
+        BELOW;
 
         /** Whether the record names a place in the stylesheet and marks no element of the page. */
         boolean addsToThePage() {
@@ -339,6 +344,7 @@ final class StrictCatalogue {
                         throw new IllegalStateException("strict catalogue line " + lineNo + " is malformed");
                     }
                     require((action == Action.ALWAYS || action == Action.NAME) == "if".equals(f[5]), lineNo);
+                    require((action == Action.BELOW) == "template".equals(f[5]), lineNo);
                     require(action != Action.ADEQUACY || "th".equals(f[5]) || "td".equals(f[5]), lineNo);
                     String style = f.length > 8 ? f[8] : null;
                     require(
