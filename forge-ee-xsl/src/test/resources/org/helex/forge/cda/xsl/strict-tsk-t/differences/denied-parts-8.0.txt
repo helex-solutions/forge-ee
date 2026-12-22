@@ -1,6 +1,7 @@
 # What an entry holds and the document denies or has cancelled there has a mark; the page shows it as a fact.
 # A booking or a referral that was broken off (aborted) has a mark; a medicine that was stopped stays.
 # The page says that lymphovascular invasion is present under diagnoses that record none.
+# The mark for a denied substance stands for its vaccination, batch and dose included.
 + Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
 - Diagnoos: J45 - Astma
 + Diagnoos: [ei saa töödelda]
@@ -9,16 +10,12 @@
 + Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Hommikul: [ei saa töödelda] / Lõunal: jah
 - Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 9 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV
 + Annustamine: [ei saa töödelda]
-- Mille vastu immuniseeriti: Teetanus
-- Immuun-preparaat: Vaktsiin keelatud
 + Mille vastu immuniseeriti: [ei saa töödelda]
-+ Immuun-preparaat: [ei saa töödelda]
 + Immuniseerimise kuupäev: 01.01.2020
-+ Mille vastu immuniseeriti: Teetanus
+- Immuun-preparaat: Vaktsiin keelatud
+- Partii number: L1
 + Immuun-preparaat: Vaktsiin antud
 + Partii number: L2
-+ Manustatud annus: 0.5 ml
-+ Manustamise kordsus: 1
 - Põhidiagnoos: C18 - Vähk
 + Põhidiagnoos: C18 - Vähk, C50 - Vähk B, C61 - Vähk C
 - Asutus: Haigla, Keelatud haigla, Järgmine haigla

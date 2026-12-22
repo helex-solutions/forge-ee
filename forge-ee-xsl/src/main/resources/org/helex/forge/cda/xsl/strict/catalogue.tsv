@@ -2471,13 +2471,13 @@ select	8.0/tsk.xsl	id-prefix	div-
 select	8.0/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.0/tsk.xsl	id-prefix	div-visiidid-
 select	8.0/tsk.xsl	id-prefix	print-
-entry	8.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limit: the laboratory table shows an analysis that the document denies as a fact; not marked, as on the published page: a result written as text that is no plain number, such as 3,5 or <5; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; a vaccination that was denied, only planned or stopped, and a booking or a referral that was stopped, held or suspended, have the words for what cannot be processed; known limit: the laboratory table shows an analysis that the document denies as a fact; not marked, as on the published page: a result written as text that is no plain number, such as 3,5 or <5; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/tsk_t.xsl	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0
 resource	8.0/tsk_t.xsl	strict/labs-tsk.xsl	cf8c37d8eacf4120161ed57f13096c831bb6b0ca42ab80d9efab52e73c88432f
 resource	8.0/tsk_t.xsl	strict/labs.xsl	5a79b8dcda571e5b384a41d037664240379d3ffe76b7dba17e1f706bb99c0b56
 resource	8.0/tsk_t.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
 resource	8.0/tsk_t.xsl	strict/controls-tsk-t-8.0.xsl	cb5e557e8dffb11cab5d045c6129e4e0c9325b9bd0837d1fd0e948aaf27dad01
-resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	b98d92e2c71fe1bbd76f30beb9e2c2aa4c0cd09cab1c4e24999a286e56b2db0b
+resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	0fbcea771ba2bd6abef44f18fb8649eb6754e6faa949dead81a956459aef4999
 hide	8.0/tsk_t.xsl	id	print-select
 hide	8.0/tsk_t.xsl	class	show-in-print
 hide	8.0/tsk_t.xsl	class	show-text-in-print
@@ -3222,11 +3222,11 @@ select	8.1/tsk.xsl	id-prefix	div-
 select	8.1/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.1/tsk.xsl	id-prefix	div-visiidid-
 select	8.1/tsk.xsl	id-prefix	print-
-entry	8.1/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limit: the laboratory table shows an analysis that the document denies as a fact; not marked, as on the published page: a result written as text that is no plain number, such as 3,5 or <5; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.1/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; a vaccination that was denied, only planned or stopped, and a booking or a referral that was stopped, held or suspended, have the words for what cannot be processed; known limit: the laboratory table shows an analysis that the document denies as a fact; not marked, as on the published page: a result written as text that is no plain number, such as 3,5 or <5; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.1/tsk_t.xsl	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	8.1/tsk_t.xsl	strict/labs-tsk.xsl	cf8c37d8eacf4120161ed57f13096c831bb6b0ca42ab80d9efab52e73c88432f
 resource	8.1/tsk_t.xsl	strict/labs.xsl	5a79b8dcda571e5b384a41d037664240379d3ffe76b7dba17e1f706bb99c0b56
-resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	b98d92e2c71fe1bbd76f30beb9e2c2aa4c0cd09cab1c4e24999a286e56b2db0b
+resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	0fbcea771ba2bd6abef44f18fb8649eb6754e6faa949dead81a956459aef4999
 hide	8.1/tsk_t.xsl	id	print-select
 hide	8.1/tsk_t.xsl	class	show-in-print
 hide	8.1/tsk_t.xsl	class	show-text-in-print
@@ -3646,11 +3646,11 @@ select	8.2/tsk.xsl	id-prefix	div-
 select	8.2/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.2/tsk.xsl	id-prefix	div-visiidid-
 select	8.2/tsk.xsl	id-prefix	print-
-entry	8.2/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limit: the laboratory table shows an analysis that the document denies as a fact; not marked, as on the published page: a result written as text that is no plain number, such as 3,5 or <5; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.2/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; a vaccination that was denied, only planned or stopped, and a booking or a referral that was stopped, held or suspended, have the words for what cannot be processed; known limit: the laboratory table shows an analysis that the document denies as a fact; not marked, as on the published page: a result written as text that is no plain number, such as 3,5 or <5; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.2/tsk_t.xsl	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	8.2/tsk_t.xsl	strict/labs-tsk.xsl	cf8c37d8eacf4120161ed57f13096c831bb6b0ca42ab80d9efab52e73c88432f
 resource	8.2/tsk_t.xsl	strict/labs.xsl	5a79b8dcda571e5b384a41d037664240379d3ffe76b7dba17e1f706bb99c0b56
-resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	b98d92e2c71fe1bbd76f30beb9e2c2aa4c0cd09cab1c4e24999a286e56b2db0b
+resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	0fbcea771ba2bd6abef44f18fb8649eb6754e6faa949dead81a956459aef4999
 hide	8.2/tsk_t.xsl	id	print-select
 hide	8.2/tsk_t.xsl	class	show-in-print
 hide	8.2/tsk_t.xsl	class	show-text-in-print
@@ -4507,11 +4507,11 @@ select	9.0/tsk.xsl	id-prefix	div-
 select	9.0/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	9.0/tsk.xsl	id-prefix	div-visiidid-
 select	9.0/tsk.xsl	id-prefix	print-
-entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limit: the laboratory table shows an analysis that the document denies as a fact; not marked, as on the published page: a result written as text that is no plain number, such as 3,5 or <5; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; a vaccination that was denied, only planned or stopped, and a booking or a referral that was stopped, held or suspended, have the words for what cannot be processed; known limit: the laboratory table shows an analysis that the document denies as a fact; not marked, as on the published page: a result written as text that is no plain number, such as 3,5 or <5; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/tsk_t.xsl	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	9.0/tsk_t.xsl	strict/labs-tsk.xsl	cf8c37d8eacf4120161ed57f13096c831bb6b0ca42ab80d9efab52e73c88432f
 resource	9.0/tsk_t.xsl	strict/labs.xsl	5a79b8dcda571e5b384a41d037664240379d3ffe76b7dba17e1f706bb99c0b56
-resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	b98d92e2c71fe1bbd76f30beb9e2c2aa4c0cd09cab1c4e24999a286e56b2db0b
+resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	0fbcea771ba2bd6abef44f18fb8649eb6754e6faa949dead81a956459aef4999
 hide	9.0/tsk_t.xsl	id	print-select
 hide	9.0/tsk_t.xsl	class	show-in-print
 hide	9.0/tsk_t.xsl	class	show-text-in-print
