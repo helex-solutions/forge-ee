@@ -187,6 +187,51 @@ class StrictCertificatesTest {
         }
     }
 
+    /** The page marks no abnormal lab result, while other findings have their mark; a note before the table says so. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void theLabTableOfTheStateOfHealthSaysThatItMarksNoResult(String version) throws Exception {
+        Document doc = strict(tsk(version));
+        var table = doc.selectFirst("h2:containsOwn(Laboratoorsed uuringud) ~ table");
+        assertEquals(
+                "Selles dokumendis ei ole normist erinevad tulemused märgistatud.",
+                table.previousElementSibling().text());
+        var row = table.selectFirst("tr:has(td:contains(B-HGB))");
+        assertTrue(row.text().contains("75") && row.text().contains("130"), row.text());
+        assertFalse(table.text().contains("(!)"), "a mark would contradict the note");
+    }
+
+    /**
+     * An analysis without a parameter, and so without a result, gets rowspan 0 from the page, which a browser reads as
+     * "to the end of the table". Strict gives it a row of its own, and the next analysis stands under its headings.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void anAnalysisWithoutAResultHasARowOfItsOwn(String version) throws Exception {
+        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        int start = sample.indexOf("<ns:procedure", sample.indexOf("<ns:title>Laboratoorsed uuringud"));
+        int first = sample.indexOf("<ns:entryRelationship", start);
+        int end = sample.indexOf("</ns:procedure>", start);
+        int last = sample.lastIndexOf("</ns:entryRelationship>", end) + "</ns:entryRelationship>".length();
+        assertTrue(start > 0 && first > start && last > first);
+        byte[] cda = (sample.substring(0, first) + sample.substring(last)).getBytes(StandardCharsets.UTF_8);
+        assertTrue(StrictPages.published(cda).contains("rowspan=\"0\""));
+        StrictEvidence.compare(version + "/tsk.xsl", cda);
+        StrictEvidence.compareColumns(version + "/tsk.xsl", cda);
+
+        Document doc = strict(cda);
+        assertEquals(0, doc.select("[rowspan=0]").size());
+        var rows = doc.selectFirst("h2:containsOwn(Laboratoorsed uuringud) ~ table")
+                .select("tr");
+        var bare = rows.get(1).select("td");
+        assertEquals("01.06.2016", bare.get(0).text());
+        assertTrue(bare.get(1).text().endsWith("B-CBC"), bare.get(1).text());
+        assertEquals(
+                List.of("", "", "", ""),
+                bare.subList(2, 6).stream().map(td -> td.text().strip()).toList());
+        assertEquals("01.06.2016", rows.get(2).select("td").get(0).text(), "the next analysis starts a row");
+    }
+
     /** The published sample of the version; 9.0 has none and takes that of 8.0. */
     private static byte[] passport(String version) throws Exception {
         String sample = version.equals("9.0") ? "8.0" : version;
