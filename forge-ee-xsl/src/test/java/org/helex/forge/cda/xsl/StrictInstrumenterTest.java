@@ -31,7 +31,7 @@ class StrictInstrumenterTest {
     private static final String TEMPLATE = "/" + X + "stylesheet[1]/" + X + "template[1]";
 
     private static StrictCatalogue.Record record(String id, String path, String tag, StrictCatalogue.Action action) {
-        return new StrictCatalogue.Record(id, "t/m.xsl", SHA, path, tag, action, "test", null);
+        return new StrictCatalogue.Record(id, "t/m.xsl", SHA, path, tag, action, "test", null, null);
     }
 
     private static String text(Document doc) throws Exception {

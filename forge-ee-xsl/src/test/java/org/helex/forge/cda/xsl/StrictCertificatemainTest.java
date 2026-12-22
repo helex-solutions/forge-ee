@@ -138,9 +138,13 @@ class StrictCertificatemainTest {
         // indenting
         // cell of other documents, and the columns, which the published table leaves out.
         var open = StrictEvidence.unreached(name, documents);
-        open.removeIf(site -> site.startsWith("strict/"));
+        open.removeIf(site -> site.endsWith("\tanswer of the health declaration"));
         assertEquals(3, open.size(), open.toString());
-        assertTrue(open.first().contains("/formatting.xsl ") && open.last().endsWith("/colgroup[1]"), open.toString());
+        assertEquals(
+                1,
+                open.stream()
+                        .filter(site -> site.endsWith("\tempty cell that indents a line"))
+                        .count());
     }
 
     @ParameterizedTest

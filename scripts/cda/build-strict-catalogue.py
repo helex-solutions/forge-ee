@@ -13,6 +13,7 @@ Sources: forge-ee-xsl/strict-policy/catalogue/*.tsv, one per entry. Tab-separate
     module   PATH  NOTE             a forge-owned stylesheet under strict/ compiled over the entry: the renderer
                                     imports the entry and includes the module, so the module's templates win
     site     FILE  LINE  TAG  ACTION  REASON  [STYLE  [EXPLANATION]]
+    heading  FILE  LINE  TEXT       a heading put before the table a KEEP site keeps
 
 A site names the stylesheet element of that local name that starts on that line of that file. The builder resolves
 it to the namespace-aware element path the renderer instruments, so a reviewer reads a line number and the renderer
@@ -26,6 +27,8 @@ template; one that differs fails the build. It must be a style a reviewer may ac
 colour, a fixed height, a text size or a float needs an EXPLANATION: why nothing the reader needs is lost. Resource digests
 come from the candidate dependency closure and are re-checked against the vendored bytes. A module is pinned by the
 digest of its own bytes and checked like the closure: whatever it can emit must be classified too.
+
+A heading is one of HEADINGS, which the product owner decided, and must be a text of the same stylesheet.
 
 The catalogue also lists, per entry, the ids its page acts on ('select ENTRY id TOKEN') and the literal starts of
 ids a template or script builds ('select ENTRY id-prefix TOKEN'): every #id its CSS selects, every #id or
@@ -62,11 +65,11 @@ RISKY = UNSAFE | CONTAINER_TAGS | VOID_DROPPED | REVIEWED_TOO
 # render (a browser may draw it without its content), so the builder refuses it; the shell is the stylesheet's own.
 ALLOWED = {'p', 'div', 'span', 'br', 'hr', 'b', 'strong', 'i', 'em', 'u', 's', 'sub', 'sup', 'small', 'h1', 'h2',
            'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'dl', 'dt', 'dd', 'table', 'caption', 'thead', 'tbody',
-           'tfoot', 'tr', 'th', 'td', 'pre', 'code', 'blockquote', 'bdo', 'bdi', 'q', 'ruby', 'rt', 'rp'}
+           'tfoot', 'tr', 'th', 'td', 'pre', 'code', 'blockquote', 'bdo', 'bdi', 'q', 'ruby', 'rt', 'rp', 'wbr'}
 BLOCKS = {'address', 'article', 'aside', 'center', 'dir', 'fieldset', 'figcaption', 'figure', 'footer', 'form',
           'header', 'hgroup', 'legend', 'main', 'menu', 'nav', 'search', 'section', 'summary'}
 UNWRAPPED = {'a', 'abbr', 'acronym', 'cite', 'dfn', 'kbd', 'samp', 'var', 'tt', 'big', 'mark', 'time', 'data',
-             'ins', 'del', 'strike', 'font', 'label', 'nobr', 'wbr', 'rb', 'rtc', 'col', 'colgroup', 'text',
+             'ins', 'del', 'strike', 'font', 'label', 'nobr', 'rb', 'rtc', 'col', 'colgroup', 'text',
              'content', 'paragraph', 'list', 'item', 'footnote', 'footnoteref', 'linkhtml', 'rendermultimedia'}
 KNOWN = ALLOWED | BLOCKS | UNWRAPPED | RISKY | {'html', 'head', 'body'}
 # The reconstructor's inline-style rule (HTML-POLICY.md rule 8): the style without white space or control characters
@@ -144,6 +147,10 @@ def style_passes(value):
     return True
 
 
+# The headings the product owner decided (HTML-POLICY.md rule 13, StrictCatalogue.HEADINGS).
+HEADINGS = {'Täiendvaade'}
+
+
 def place_style_problem(style, explained):
     """Why a reviewer may not accept this style at a place, or None (StrictPlaceStyle.acceptable)."""
     for piece in style.split(';'):
@@ -167,6 +174,123 @@ def place_style_problem(style, explained):
     return None
 
 
+# Rules of the screen CSS that hide something but name no single class or id. Neither the page nor strict can tell from an
+# element alone that one applies, so each was read and is listed with what strict does instead.
+CELLS = 'a column or line of the lab table, which strict keeps or its lab module draws'
+OTHER_HIDING = {
+    '#analysis-table td hr:last-child': CELLS,
+    '#analysis-table td:nth-child(4)': CELLS,
+    '#analysis-table th:nth-child(4)': CELLS,
+    '#analysis_table td:nth-child(4)': CELLS,
+    '#analysis_table th:nth-child(4)': CELLS,
+    '#analysis-table thead tr td': CELLS,
+    'input[type="checkbox"]': 'a control: every input needs a site of its own',
+    'input[type = "checkbox"]': 'a control: every input needs a site of its own',
+}
+KEEPS_LINES = {'pre', 'pre-line', 'pre-wrap', 'break-spaces'}
+# Properties that draw something in an element without text.
+DRAWS_BOX = re.compile(r'border|background|box-shadow|outline')
+
+
+def screen_rules(trees):
+    """The (selector, {property: value}) rules of the CSS an entry's page has on screen, one per selector of a list."""
+    named = {}
+    for tree in trees.values():
+        for e in walk(tree):
+            if e.is_xsl and e.local == 'template' and 'name' in e.attrs:
+                named.setdefault(e.attrs['name'], []).append(e)
+
+    def text(element, seen):
+        parts = [element.text]
+        for child in element.children:
+            parts.append(text(child, seen))
+            called = child.attrs.get('name') if child.is_xsl and child.local == 'call-template' else None
+            if called in named and called not in seen:
+                parts += [text(e, seen | {called}) for e in named[called]]
+        return '\n'.join(parts)
+
+    rules = []
+    for file, tree in trees.items():
+        for e in walk(tree):
+            if e.is_xsl:
+                continue
+            attrs = {ascii_lower(k): ascii_lower(v).strip(HTML_SPACE) for k, v in e.attrs.items()}
+            if attrs.get('media') == 'print':
+                continue
+            if ascii_lower(e.local) == 'link' and 'stylesheet' in attrs.get('rel', ''):
+                raise ValueError(f'{file}:{e.line}: the page loads CSS that is not published with it')
+            if ascii_lower(e.local) != 'style':
+                continue
+            css = re.sub(r'/\*.*?\*/', ' ', text(e, frozenset()), flags=re.S)
+            if css.count('{') != css.count('}'):
+                raise ValueError(f'{file}:{e.line}: the braces of this CSS do not match, so it cannot be read')
+            around = []
+            for before, brace in re.findall(r'([^{}]*)([{}])', css):
+                if brace == '{':
+                    around.append(' '.join(before.split()))
+                    continue
+                selectors = around.pop()
+                if selectors.startswith('@') or '@media print' in around:
+                    continue
+                declared = {}
+                for piece in ascii_lower(before).split(';'):
+                    name, _, value = piece.partition(':')
+                    declared[name.strip()] = value.replace('!important', '').strip()
+                rules += [(selector.strip(), declared) for selector in selectors.split(',')]
+    return rules
+
+
+def hides(declared):
+    return (declared.get('display') == 'none' or declared.get('visibility') in ('hidden', 'collapse')
+            or declared.get('content-visibility') == 'hidden'
+            or re.fullmatch(r'0*\.?0*%?', declared.get('opacity', '1')) is not None)
+
+
+def css_problems(rules, hide_lines, preline_lines, flag_lines):
+    """Where the hide, preline and flag lines of an entry differ from its screen CSS."""
+    hidden, lines = set(), set()
+    for selector, declared in rules:
+        simple = re.fullmatch('([.#])(' + IDENT + ')', selector)
+        if hides(declared):
+            if simple:
+                hidden.add(('class' if simple.group(1) == '.' else 'id', simple.group(2)))
+            elif selector not in OTHER_HIDING:
+                yield f'its screen CSS hides {selector!r}, which no hide line can name; read it and list it in OTHER_HIDING'
+        if declared.get('white-space') in KEEPS_LINES:
+            if simple and simple.group(1) == '.':
+                lines.add(simple.group(2))
+            else:
+                yield f'its screen CSS keeps the line breaks of {selector!r}, which no preline line can name'
+    for kind, token in sorted(hidden - set(hide_lines)):
+        yield f'its screen CSS hides the {kind} {token!r}, which has no hide line'
+    for kind, token in sorted(set(hide_lines) - hidden):
+        yield f'the {kind} {token!r} has a hide line, but the screen CSS does not hide it'
+    for token in sorted(lines - set(preline_lines)):
+        yield f'its screen CSS keeps the line breaks of the class {token!r}, which has no preline line'
+    for token in sorted(set(preline_lines) - lines):
+        yield f'the class {token!r} has a preline line, but the screen CSS does not keep its line breaks'
+    for token in flag_lines:
+        if not any(selector == '.' + token for selector, _ in rules):
+            yield f'the class {token!r} has a flag line, but the screen CSS has no rule for it'
+
+
+def flag_kind(rules, token):
+    """'box' if the class shows on an element without text, as a border does; 'text' if it only colours the text."""
+    return 'box' if any(selector == '.' + token and any(DRAWS_BOX.match(name) for name in declared)
+                        for selector, declared in rules) else 'text'
+
+
+def names_after(mark, text):
+    """The names that follow a mark in CSS or a script. One cut short by a character this reading does not know (a
+    combining mark, a joiner) would be another name, so it is refused."""
+    for m in re.finditer(mark + '(' + IDENT + ')?', text):
+        after = text[m.end():m.end() + 1]
+        if after and not after.isascii():
+            raise ValueError(f'the name at {text[m.start():m.end() + 1]!r} holds U+{ord(after):04X}, which cannot be read')
+        if m.group(1):
+            yield m
+
+
 def selected_ids(files):
     """Ids the entry's page acts on: selected by its CSS or named by its scripts, or written by its own markup
     (exact), and the literal start of an id a template or script builds (prefix). A document id among them fails the
@@ -177,16 +301,16 @@ def selected_ids(files):
         css = text if '/css/' in f else ''.join(re.findall(r'<style[^>]*>(.*?)</style>', text, re.S))
         css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
         css = re.sub(r'\{[^{}]*\}', ' ', css)
-        exact |= set(re.findall('#(' + IDENT + ')', css))
+        exact |= {m.group(1) for m in names_after('#', css)}
         # A script resource, and any script a stylesheet writes inline.
         script = text if '/js/' in f else ''.join(re.findall(r'<script[^>]*>(.*?)</script>', text, re.S))
         if script:
             for quoted in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'', script):
                 s = quoted[0] or quoted[1]
-                for m in re.finditer('#(' + IDENT + ')', s):
+                for m in names_after('#', s):
                     token = m.group(1)
                     (prefixes if s.endswith(token) and token[-1] in '-_' else exact).add(token)
-            exact |= set(re.findall(r'getElementById\(\s*["\'](' + IDENT + ')', script))
+            exact |= {m.group(1) for m in names_after(r'getElementById\(\s*["\']', script)}
         if f.endswith('.xsl'):
             for e in walk(parse(text.encode('utf-8'))):
                 value = None if e.is_xsl else e.attrs.get('id')
@@ -206,6 +330,7 @@ class Element:
     def __init__(self, clark, attrs, line, parent):
         self.clark, self.attrs, self.line, self.parent = clark, attrs, line, parent
         self.children = []
+        self.text = ''
         self.path = None
 
     @property
@@ -237,6 +362,10 @@ def parse(data):
         stack.append(element)
 
     parser.StartElementHandler = start
+    def characters(data):
+        stack[-1].text += data
+
+    parser.CharacterDataHandler = characters
     parser.EndElementHandler = lambda name: stack.pop()
     parser.Parse(data, True)
     return root[0]
@@ -290,9 +419,16 @@ def must_record(element, hidden_classes, hidden_ids):
     return ', '.join(reasons) or None
 
 
+def copies_document_id(attribute):
+    """An xsl:attribute that does nothing but copy the id of the document's element."""
+    return attribute.attrs == {'name': 'id'} and not attribute.text.strip() and [
+        (c.clark, c.attrs, c.text.strip(), c.children) for c in attribute.children] in (
+        [('{' + XSL + '}value-of', {'select': select}, '', [])] for select in ('@id', '@ID'))
+
+
 def load_source(path, errors):
     entry = None
-    hides, prelines, flags, modules, sites = [], [], [], [], []
+    hides, prelines, flags, modules, sites, headings = [], [], [], [], [], []
     for number, line in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
         if not line or line.startswith('#'):
             continue
@@ -312,11 +448,13 @@ def load_source(path, errors):
         elif f[0] == 'site' and 6 <= len(f) <= 8 and f[2].isdigit() and f[4] in ACTIONS \
                 and all(value.strip() for value in f[5:]):
             sites.append((f[1], int(f[2]), f[3], f[4], tuple(f[5:]), where))
+        elif f[0] == 'heading' and len(f) == 4 and f[2].isdigit():
+            headings.append((f[1], int(f[2]), f[3], where))
         else:
             errors.append(f'{where}: malformed line')
     if entry is None:
         errors.append(f'{path.name}: no entry line')
-    return entry, hides, prelines, flags, modules, sites
+    return entry, hides, prelines, flags, modules, sites, headings
 
 
 def record_id(file, path):
@@ -330,7 +468,7 @@ def build():
            '# forge-ee-xsl/strict-policy/catalogue/*.tsv; do not edit. Its SHA-256 is resourceManifestSha256.']
     records = {}
     for source in sorted(SOURCES.glob('*.tsv')):
-        entry, hides, prelines, flags, modules, sites = load_source(source, errors)
+        entry, hides_declared, prelines, flags, modules, sites, headings = load_source(source, errors)
         if entry is None:
             continue
         name, status, note = entry
@@ -374,14 +512,21 @@ def build():
                 trees[imported] = parse(data)
                 if any(e.is_xsl and e.local in ('import', 'include') for e in walk(trees[imported])):
                     errors.append(f'{source.name}: {imported} imports further; only one level is pinned')
-        hidden_classes = {t for k, t in hides if k == 'class'}
-        hidden_ids = {t for k, t in hides if k == 'id'}
-        for kind, token in hides:
+        hidden_classes = {t for k, t in hides_declared if k == 'class'}
+        hidden_ids = {t for k, t in hides_declared if k == 'id'}
+        for kind, token in hides_declared:
             out.append('\t'.join(['hide', name, kind, token]))
         for token in prelines:
             out.append('\t'.join(['preline', name, 'class', token]))
+        try:
+            rules = screen_rules(trees)
+        except ValueError as ex:
+            errors.append(f'{name}: {ex}')
+            rules = []
+        else:
+            errors += [f'{name}: {problem}' for problem in css_problems(rules, hides_declared, prelines, flags)]
         for token in flags:
-            out.append('\t'.join(['flag', name, 'class', token]))
+            out.append('\t'.join(['flag', name, 'class', token, flag_kind(rules, token)]))
         for module in modules:
             if module in pins:
                 out.append('\t'.join(['module', name, module]))
@@ -411,6 +556,20 @@ def build():
                     errors.append(f'{where}: {file}:{line} <{tag}> style: {problem}')
                     continue
             classified[element] = (file, tag, action, reason)
+        headed = {}
+        for file, line, text, where in headings:
+            kept = [e for e, (f, tag, action, _) in classified.items()
+                    if f == file and e.line == line and tag == 'table' and action == 'KEEP']
+            if len(kept) != 1:
+                errors.append(f'{where}: no table is kept at {file}:{line}')
+            elif text not in HEADINGS:
+                errors.append(f'{where}: the product owner did not decide the heading {text!r}')
+            elif not any(not e.is_xsl and e.text.strip() == text for e in walk(trees[file])):
+                errors.append(f'{where}: {file} does not write {text!r}')
+            elif kept[0] in headed:
+                errors.append(f'{where}: {file}:{line} has a heading already')
+            else:
+                headed[kept[0]] = text
         for element, (file, tag, action, reason) in classified.items():
             ancestor = element.parent
             while ancestor is not None:
@@ -429,6 +588,10 @@ def build():
                     while owner is not None and owner.is_xsl and owner.local != 'element':
                         owner = owner.parent
                     if owner is not None and owner in classified:
+                        continue
+                    # In a template that writes no element of its own there is nothing to classify. The renderer refuses
+                    # a document with an id the page acts on (the select and hide lines), so a copied one does nothing.
+                    if owner is None and copies_document_id(element):
                         continue
                 inside = element.parent
                 while inside is not None and not (inside in classified and classified[inside][2] in CONTAINERS):
@@ -468,13 +631,14 @@ def build():
             rid = record_id(file, element.path)
             previous = records.get(rid)
             row = ['record', rid, file, pins[file], element.path, tag, action, *reason]
+            rows = [row] + ([['heading', rid, headed[element]]] if element in headed else [])
             if previous is not None:
-                if previous != row:
+                if previous != rows:
                     errors.append(f'{file}:{element.line} is classified differently by two entries')
                 continue
-            records[rid] = row
-    for row in records.values():
-        out.append('\t'.join(row))
+            records[rid] = rows
+    for rows in records.values():
+        out.extend('\t'.join(row) for row in rows)
     return '\n'.join(out) + '\n', errors
 
 

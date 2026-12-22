@@ -125,11 +125,43 @@ class StrictCertificatesTest {
      */
     @Test
     void anAbnormalPsychiatricFindingIsRefusedIn61() throws Exception {
-        byte[] cda = StrictEvidence.naming(tsk("7.0"), "6.1/tsk.xsl");
-        assertThrows(CdaXmlException.class, () -> CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP));
+        String sample = new String(tsk("6.1"), StandardCharsets.UTF_8);
+        String text = "<ns:text>Psüühilise seisundi kirjeldus</ns:text>";
+        assertTrue(sample.contains(text));
+        // The one mark the sample was relieved of, so that nothing else tells this document from the one shown.
+        byte[] cda = sample.replaceFirst(text, text + "<ns:interpretationCode code=\"FINDING\"/>")
+                .getBytes(StandardCharsets.UTF_8);
+        var published =
+                assertThrows(CdaXmlException.class, () -> CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP));
+        var reasons = new StringBuilder();
+        for (Throwable cause = published; cause != null; cause = cause.getCause())
+            reasons.append(cause).append('\n');
+        assertTrue(reasons.toString().contains("line 3518 of module tsk.xsl"), reasons.toString());
         var refusal =
                 assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
         assertEquals("RENDER_FAILED", refusal.getMessage());
+    }
+
+    /**
+     * The page copies the marks of a free text as they are written. A browser does not know a prefixed one: it runs two
+     * lines together and draws 10 to the ninth as 109. Strict refuses such a document and shows the unprefixed marks.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aPrefixedMarkInAFreeTextIsRefused(String version) throws Exception {
+        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        String content = "<ns:content>Anamneesi tekst</ns:content>";
+        assertTrue(sample.contains(content));
+        for (String mark : List.of("esimene<%sbr/>teine", "10<%ssup>9</%ssup>")) {
+            byte[] plain = sample.replace(content, "<ns:content>" + mark.replace("%s", "") + "</ns:content>")
+                    .getBytes(StandardCharsets.UTF_8);
+            StrictEvidence.compare(version + "/tsk.xsl", plain);
+            byte[] prefixed = sample.replace(content, "<ns:content>" + mark.replace("%s", "ns:") + "</ns:content>")
+                    .getBytes(StandardCharsets.UTF_8);
+            var refusal = assertThrows(
+                    CdaXmlException.class, () -> CdaStylesheets.renderStrict(prefixed, StrictEvidence.OPTIONS), mark);
+            assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), mark);
+        }
     }
 
     @ParameterizedTest
@@ -182,6 +214,9 @@ class StrictCertificatesTest {
                         .map(t -> t.selectFirst("th").text())
                         .toList());
         var tables = doc.select("table");
+        var headings = doc.select("h2:containsOwn(Täiendvaade)");
+        assertEquals(List.of("Täiendvaade"), headings.eachText());
+        assertEquals(tables.get(1), headings.first().nextElementSibling(), "it stands before the regrouped table");
         assertTrue(tables.get(0).text().contains("Difteeria, Teetanus, Läkaköha 10.10.2015"), "one row a vaccination");
         assertTrue(tables.get(0).text().contains("Dokumendi nr: 2943"), "the source of a vaccination");
         for (String disease : List.of("Difteeria", "Läkaköha", "Teetanus", "Tuberkuloos")) {
@@ -196,7 +231,7 @@ class StrictCertificatesTest {
         }
         assertTrue(doc.select("script,style,input,label,img,a,form,[id],[style],[onclick],[href]")
                 .isEmpty());
-        for (String control : List.of("Näita kõiki andmeid", "Täiendvaade", "Vaata allikat", "Milliseid andmeid")) {
+        for (String control : List.of("Näita kõiki andmeid", "Vaata allikat", "Milliseid andmeid")) {
             assertFalse(text.contains(control), control);
         }
     }
@@ -239,7 +274,7 @@ class StrictCertificatesTest {
         }
     }
 
-    /** The regrouped table has no heading on the published page either, only the link that opens it. */
+    /** The heading of the regrouped table is ours and of a lower level, so the published ones still name the parts. */
     @ParameterizedTest
     @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
     void thePassportKeepsItsPublishedHeadings(String version) throws Exception {

@@ -22,7 +22,11 @@ import tools.jackson.databind.ObjectMapper;
  * Everything a reader can see on the published page is on the strict page. The page is what headless Chrome drew
  * ({@code scripts/cda/page-text-baseline.py}): the text on screen after the page's scripts ran, and the text it hides
  * until a click or in print, without its print and navigation controls. The catalogue has no part in it, so a site
- * wrongly classified DROP fails here. What an entry does leave out is declared in {@code strict-pages/*.tsv}.
+ * wrongly classified DROP fails here. What an entry does leave out is declared in {@code strict-pages/*.tsv}; such a line
+ * excuses every occurrence of its text.
+ *
+ * <p>It compares pieces of text and nothing else. It does not see titles, tooltips, line breaks, order or place: a value
+ * moved to another row passes. {@link StrictEvidence#compare} sees order, and the draft references place.
  */
 class StrictPageTextTest {
     /** Stands where a piece was found, so that one place on the strict page answers for one place on the page. */

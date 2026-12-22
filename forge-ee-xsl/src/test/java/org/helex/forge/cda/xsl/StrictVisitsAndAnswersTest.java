@@ -7,11 +7,14 @@ import static org.helex.forge.cda.xsl.StrictEvidence.compareReference;
 import static org.helex.forge.cda.xsl.StrictEvidence.naming;
 import static org.helex.forge.cda.xsl.StrictEvidence.read;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
+import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
 
@@ -23,6 +26,9 @@ import org.junit.jupiter.api.Test;
 class StrictVisitsAndAnswersTest {
     private static final List<String> FAMILIES =
             List.of("ambulatoorne.xsl", "paevaravi.xsl", "oendusepikriis.xsl", "vastusSaatekirjale.xsl");
+
+    /** What the 5.x page marks by a red border or a computed class. */
+    private static final String MARKED = "td.red-left-border, .abnormal-analysis-value";
 
     /** What {@code strict-pages/*.tsv} lists for these entries; {@link StrictPageTextTest} compares the same documents. */
     private static List<StrictPages.Page> pages() throws Exception {
@@ -67,6 +73,99 @@ class StrictVisitsAndAnswersTest {
             assertTrue(findings - results > 0, page.name() + " has an abnormal finding");
             assertTrue(!old || results > 0, page.name() + " has an abnormal lab result");
         }
+    }
+
+    /**
+     * A result not given "differs" from a reference in words, so the 5.x page gives it its red class and shows nothing;
+     * strict must not call it abnormal. The red border of a finding shows without text, so there the mark stays.
+     */
+    @Test
+    void aMissingResultIsNotCalledAbnormal() throws Exception {
+        for (String version : List.of("5.1", "5.2")) {
+            String entry = version + "/ambulatoorne.xsl";
+            String sample = null;
+            for (StrictPages.Page page : pages())
+                if (page.entry().equals(entry)) sample = new String(page.cda(), StandardCharsets.UTF_8);
+            int before = compareMarks(entry, sample.getBytes(StandardCharsets.UTF_8), MARKED);
+            String missing = sample.replaceFirst(
+                    "(?s)<value xsi:type=\"PQ\" value=\"7.95\" unit=\"[^\"]*\"/>(.*?<referenceRange.*?)"
+                            + "<value xsi:type=\"IVL_PQ\".*?</value>",
+                    "<value xsi:type=\"PQ\" nullFlavor=\"NI\"/>$1<value xsi:type=\"ST\">negatiivne</value>");
+            assertNotEquals(sample, missing);
+            byte[] cda = missing.getBytes(StandardCharsets.UTF_8);
+            var published = Jsoup.parse(StrictPages.published(cda)).select(".abnormal-analysis-value");
+            assertEquals(1, published.stream().filter(e -> e.text().isBlank()).count(), "the page's empty red result");
+            compare(entry, cda);
+            assertTrue(compareMarks(entry, cda, MARKED) <= before, entry);
+            assertEquals(
+                    0,
+                    strict(cda)
+                            .select("span:matchesWholeOwnText(^\\s*\\(!\\)$)")
+                            .size(),
+                    entry);
+
+            String unnamed = sample.replaceFirst(
+                    "(<code [^>]*displayName=\")[^\"]*(\"/>(?:(?!</observation>)(?s:.))*?<interpretationCode code=\"FINDING\")",
+                    "$1$2");
+            assertNotEquals(sample, unnamed);
+            cda = unnamed.getBytes(StandardCharsets.UTF_8);
+            compare(entry, cda);
+            assertEquals(before, compareMarks(entry, cda, MARKED), entry);
+            assertEquals(
+                    1,
+                    strict(cda).select("td:matchesWholeOwnText(^\\s*\\(!\\)$)").size(),
+                    entry);
+        }
+    }
+
+    /** As above for a table the page's script fills: our lab module draws it, and marked such a result until now. */
+    @Test
+    void aMissingResultInAScriptFilledTableIsNotCalledAbnormal() throws Exception {
+        for (String entry : List.of("8.0/ambulatoorne.xsl", "8.1/paevaravi.xsl", "9.0/ambulatoorne.xsl")) {
+            String sample = new String(
+                    naming(read(entry.contains("paeva") ? "CDA_Paevaravi.xml" : "CDA_Ambulatoorne.xml"), entry),
+                    StandardCharsets.UTF_8);
+            String missing = sample.replaceAll(
+                    "(<value xsi:type=\"PQ\" )value=\"[^\"]*\"(?=[^>]*>(?:(?!</organizer>)(?s:.)){0,1500}?<referenceRange)",
+                    "$1nullFlavor=\"NI\"");
+            int before = labMarks(sample);
+            int after = labMarks(missing);
+            assertTrue(0 < after && after < before, entry + ": " + before + " marks, then " + after);
+            assertEquals(
+                    0,
+                    strict(missing.getBytes(StandardCharsets.UTF_8))
+                            .select("td:matchesWholeText(^[\\s\\p{Z}]*\\(!\\)$)")
+                            .size(),
+                    entry);
+        }
+    }
+
+    private static int labMarks(String cda) {
+        return strict(cda.getBytes(StandardCharsets.UTF_8))
+                .select("strong + *, td:has(strong):contains((!))")
+                .size();
+    }
+
+    /**
+     * 8.1 gives a pathology row with neither a value nor a translated code a row span of 0, which a browser stretches
+     * over the rest of the table. Strict refuses the document; 9.0 writes 1.
+     */
+    @Test
+    void aPathologyRowWithoutValueOrTranslationIsRefusedWhereThePageStretchesIt() throws Exception {
+        String sample = new String(read("CDA_Paevaravi.xml"), StandardCharsets.UTF_8);
+        int start = sample.indexOf("<code code=\"PAT_PROC\"");
+        int end = sample.indexOf("</section>", start);
+        String bare = sample.substring(0, start)
+                + sample.substring(start, end)
+                        .replaceAll("(?s)<!--.*?-->", "")
+                        .replaceAll("<translation [^>]*/>", "")
+                        .replaceAll("(?s)<value [^>]*(/>|>.*?</value>)", "")
+                + sample.substring(end);
+        byte[] cda = bare.getBytes(StandardCharsets.UTF_8);
+        assertEquals(
+                "UNSAFE_FIDELITY",
+                assertThrows(CdaXmlException.class, () -> strict(cda)).getMessage());
+        assertTrue(strict(naming(cda, "9.0/paevaravi.xsl")).text().contains("Patoloogia uuringud"));
     }
 
     /** The oldest answers mark an abnormal lab result by a computed class alone. */

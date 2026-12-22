@@ -20,7 +20,8 @@ class StrictHtmlReconstructorTest {
                             "hide\tt/e.xsl\tclass\tshow-in-print",
                             "hide\tt/e.xsl\tid\tprint-select",
                             "preline\tt/e.xsl\tclass\ttext-content",
-                            "flag\tt/e.xsl\tclass\tred-left-border",
+                            "flag\tt/e.xsl\tclass\tred-left-border\tbox",
+                            "flag\tt/e.xsl\tclass\tabnormal\ttext",
                             "record\tR000000000001\tt/e.xsl\t" + SHA + "\t/a[1]\tdiv\tDROP\tmenu",
                             "record\tR000000000002\tt/e.xsl\t" + SHA + "\t/a[2]\tp\tKEEP\tprint-only text",
                             "record\tR000000000003\tt/e.xsl\t" + SHA + "\t/a[3]\tinput\tCONTROL\tclinical checkbox",
@@ -34,6 +35,8 @@ class StrictHtmlReconstructorTest {
                             "record\tR00000000000a\tt/e.xsl\t" + SHA + "\t/a[10]\ttitle\tKEEP\tthe page title",
                             "record\tR00000000000b\tt/e.xsl\t" + SHA + "\t/a[11]\ttd\tKEEP\tfinding cell",
                             "record\tR00000000000c\tt/e.xsl\t" + SHA + "\t/a[12]\tspan\tKEEP\tlab result",
+                            "record\tR00000000000d\tt/e.xsl\t" + SHA + "\t/a[13]\ttable\tKEEP\tsecond table",
+                            "heading\tR00000000000d\tTäiendvaade",
                             "")
                     .getBytes(StandardCharsets.UTF_8))
             .entry("t/e.xsl");
@@ -367,6 +370,41 @@ class StrictHtmlReconstructorTest {
         assertTrue(doc.select("[style]").isEmpty());
         for (String style : new String[] {"padding-top:-20px", "padding:0px", "color:brown;background:brown"})
             assertEquals("UNSAFE_FIDELITY", failure("<p style='" + style + "'>1</p>"), style);
+    }
+
+    /** A missing result compared with a reference "differs" from it, but a red colour on no text shows nothing. */
+    @Test
+    void anEmptyElementIsMarkedOnlyWhereThePageShowsTheMarkWithoutText() {
+        String text = "<p>a<span class=abnormal" + mark("R00000000000c") + ">%s</span>b</p>";
+        assertEquals("a7 (!)b", reconstructText(text.formatted("7")));
+        for (String nothing : new String[] {"", " ", "&nbsp;", "\u200b\u2060", "<b></b>"})
+            assertFalse(reconstructText(text.formatted(nothing)).contains("!"), nothing);
+        String cell = "<table><tr><td class=red-left-border" + mark("R00000000000b") + ">%s</td></tr></table>";
+        assertEquals("x (!)", reconstructText(cell.formatted("x")));
+        assertEquals("(!)", reconstructText(cell.formatted("")));
+    }
+
+    @Test
+    void aDecidedHeadingStandsBeforeItsTableEachTimeAndNowhereElse() {
+        String second = "<table" + mark("R00000000000d") + "><tr><td>2</td></tr></table>";
+        var doc = Jsoup.parse(reconstruct("<table><tr><td>1</td></tr></table>" + second + "<p>x</p>" + second));
+        assertEquals("1 Täiendvaade 2 x Täiendvaade 2", doc.body().text());
+        assertEquals(2, doc.select("h2 + table").size());
+        assertEquals("1", reconstructText("<table><tr><td>1</td></tr></table>"));
+        // In quirks mode a table stays in an open paragraph, which the heading would close.
+        assertEquals("UNSAFE_FIDELITY", failure("<!DOCTYPE><p>x" + second));
+    }
+
+    /** It lets a long run wrap; the characters a reader reads or copies stay the document's. */
+    @Test
+    void aBreakOpportunityIsKeptAndAddsNoCharacter() {
+        String html = reconstruct("<p>1234567<wbr>89012<b>AB<wbr>CD</b></p>");
+        assertTrue(html.contains("1234567<wbr>89012<b>AB<wbr>CD</b>"), html);
+        assertEquals("123456789012ABCD", Jsoup.parse(html).body().text());
+    }
+
+    private static String reconstructText(String input) {
+        return Jsoup.parse(reconstruct(input)).body().text();
     }
 
     @Test
