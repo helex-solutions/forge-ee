@@ -19,7 +19,7 @@
 
   <xsl:template match="/">
     <xsl:if test="/urn:ClinicalDocument[urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270'
-        and urn:component/urn:structuredBody/urn:component/urn:section/urn:entry//urn:act[@negationInd != 'false']]">
+        and urn:component/urn:structuredBody/urn:component/urn:section/urn:entry//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0') and @negationInd != 'false']]">
       <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'will: a cross-border refusal that reads as a consent')"/>
     </xsl:if>
     <xsl:if test="/urn:ClinicalDocument[urn:templateId/substring(@extension, 1, 27) = ('1.3.6.1.4.1.28284.6.1.1.270', '1.3.6.1.4.1.28284.6.1.1.298')

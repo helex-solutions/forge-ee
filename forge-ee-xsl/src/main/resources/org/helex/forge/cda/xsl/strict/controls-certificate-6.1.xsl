@@ -6,7 +6,7 @@
 
   - The page shows only the caption and the content of each list item. Any other text of the declaration is lost.
   - The page of a cross-border declaration (270) shows no country and no date when its decision is written in another way
-    than true or false. A refusal is shown as such, in the words of the document.
+    than true or false, as 1 or TRUE. A refusal is shown as such, in the words of the document.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -21,7 +21,7 @@
       <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'will: a text the page does not show')"/>
     </xsl:if>
     <xsl:if test="/urn:ClinicalDocument[urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270'
-        and urn:component/urn:structuredBody/urn:component/urn:section/urn:entry/urn:act[not(string(@negationInd) = ('true', 'false', ''))]]">
+        and urn:component/urn:structuredBody/urn:component/urn:section/urn:entry/urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0') and not(@negationInd = ('true', 'false'))]]">
       <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'will: a cross-border decision the page does not show')"/>
     </xsl:if>
     <xsl:apply-imports/>

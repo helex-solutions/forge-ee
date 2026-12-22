@@ -2,8 +2,8 @@
 # the pull request that adds it. The page has no script, no image, no hidden class or id, no laboratory table and no abnormal mark. Its only
 # clinical controls are the answers of the health declaration, which strict/controls-declaration.xsl draws in place of the published templates.
 entry	6.0/certificatemain.xsl	pilot	health declaration, health certificates and declarations of will; PROPOSED 2026-12-22 for the clinical owner's approval
-module	strict/controls-declaration.xsl	forge-owned: draws the answers of the health declaration; an unknown one says that it is not recorded, by the product owner's decision of 2026-12-22, where the published page shows no box
-module	strict/controls-certificate.xsl	forge-owned check: refuses a document whose published page shows its header alone, an answer without a box or a declaration of will without its decision; draws nothing itself
+module	strict/controls-declaration.xsl	forge-owned: draws the answers of the health declaration; an unknown one says that it is not recorded, by the product owner's decision of 2026-12-22, where the published page shows no box; and a declaration of will without any decision, which says the same above its text
+module	strict/controls-certificate.xsl	forge-owned check: refuses a document whose published page shows its header alone, an answer without a box or a declaration of will with only some of its decisions; draws nothing itself
 module	strict/controls-certificate-4.0.xsl	forge-owned check: refuses a declaration of will that the published page of this version shows wrongly or in part; draws nothing itself
 site	6.0/certificatemain.xsl	29	meta	DROP	page metadata
 site	6.0/certificatemain.xsl	35	style	DROP	page stylesheet; it hides nothing

@@ -279,13 +279,9 @@ class StrictCertificatemainTest {
     }
 
     @Test
-    void aDeclarationOfWillWhoseTextOrDecisionThePageLosesIsRefused() throws Exception {
+    void aDeclarationOfWillWhoseTextThePageLosesIsRefused() throws Exception {
         for (String version : VERSIONS) {
             byte[] will = sample(version, ORGANS);
-            assertRefused(
-                    replaced(will, "(<act [^>]*) negationInd=\"false\"", "$1"),
-                    version + " neither consent nor refusal");
-            assertRefused(replaced(will, "(?s)<entry\\b.*?</entry>", ""), version + " no decision");
             assertRefused(replaced(will, "<list\\b", "<paragraph>lisatingimus</paragraph><list"), version + " text");
 
             byte[] inParagraph = replaced(
@@ -304,6 +300,87 @@ class StrictCertificatemainTest {
                 assertRefused(
                         replaced(sample(version, SHARING + "KM_jah-7.0"), "<list\\b", "<br/>lisatingimus<list"),
                         version + " text beside the list");
+        }
+    }
+
+    /** Without a decision the page says so and shows the text of the document (product owner, 2026-12-22). */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aDeclarationOfWillWithoutADecisionSaysThatItIsNotRecorded(String version) throws Exception {
+        var wills = new java.util.LinkedHashMap<String, List<String>>();
+        wills.put(ORGANS, List.of("Tervishoiuteenuse tahteavalduse otsus", "Nõusolek rakkude", "annan oma nõusoleku"));
+        if (before(version, "7.0"))
+            wills.put(
+                    SHARING + "valisriigis-4.0",
+                    List.of("Tahteavaldus isikuandmete", "Annan nõusoleku", "Riik: Prantsusmaa", "22.03.2011"));
+        else if (!version.equals("7.0"))
+            wills.put(
+                    SHARING + "valisriigis_jah-7.0", List.of("Nõusolek terviseandmete", "Siia tuleb nõusoleku tekst"));
+        if (!before(version, "6.1"))
+            wills.put(SHARING + "KM_ei-7.0", List.of("Terviseandmete avamise otsus", "Keeldun nõusoleku andmisest"));
+        for (var will : wills.entrySet()) {
+            byte[] cda = sample(version, will.getKey());
+            assertFalse(strict(cda).body().text().contains("märgitud"), "a decision is recorded");
+            for (String decision : new String[] {"", " negationInd=\"\"", " negationInd=\"vahel\""})
+                assertUndecided(all(cda, "(<act\\b[^>]*?) negationInd=\"[^\"]*\"", "$1" + decision), will.getValue());
+            assertUndecided(all(cda, "(?s)<entry\\b.*?</entry>", ""), will.getValue());
+        }
+        assertTrue(strict(all(
+                        replaced(sample(version, ORGANS), "(<languageCode code=)\"[^\"]*\"", "$1\"ENG\""),
+                        " negationInd=\"false\"",
+                        ""))
+                .body()
+                .text()
+                .contains("Otsus: [not recorded]"));
+    }
+
+    /** The countries of a cross-border declaration stand in its text; one that the text leaves out is added. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aCountryWithoutADecisionIsShownOnce(String version) throws Exception {
+        byte[] cda = all(sample(version, SHARING + "valisriigis-4.0"), " negationInd=\"false\"", "");
+        String text = strict(cda).body().text();
+        String bare = strict(replaced(cda, "(?s)<list>.*</list>", "")).body().text();
+        for (String country : List.of("Austria", "Prantsusmaa", "Itaalia")) {
+            assertEquals(1, count(text, country), text);
+            assertEquals(1, count(bare, "Riik: " + country), bare);
+        }
+        assertEquals(3, count(bare, "Kehtivuse algus: 22.03.2011"), bare);
+        assertTrue(bare.contains("Kehtiv kuni: 23.03.2016"), bare);
+    }
+
+    private static void assertUndecided(byte[] cda, List<String> parts) {
+        String text = strict(cda).body().text();
+        assertEquals(1, count(text, "Otsus: [ei ole märgitud]"), text);
+        int at = text.indexOf(parts.get(0));
+        assertTrue(at >= 0 && at < text.indexOf("Otsus: ["), "the heading comes first: " + text);
+        for (String part : parts.subList(1, parts.size()))
+            assertTrue(text.indexOf(part) > text.indexOf("Otsus: ["), part + ": " + text);
+    }
+
+    private static byte[] all(byte[] cda, String pattern, String by) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        String changed = xml.replaceAll(pattern, by);
+        assertFalse(changed.equals(xml), pattern);
+        return changed.getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The page has one place for the decision, so it could not say which of them is missing. */
+    @Test
+    void aDeclarationOfWillWithOnlySomeOfItsDecisionsIsRefused() throws Exception {
+        for (String version : VERSIONS) {
+            byte[] two = replaced(
+                    sample(version, ORGANS), "(?s)(<entry\\b.*?</entry>)", "$1<entry><act classCode=\"ACT\"/></entry>");
+            assertRefused(two, version + " organs");
+            assertRefused(
+                    replaced(
+                            sample(version, ORGANS),
+                            "(?s)<act\\b([^>]*)>(.*?)</act>",
+                            "<act><entryRelationship><act$1>$2</act></entryRelationship></act>"),
+                    version + " a decision where the page does not look");
+            byte[] sharing = sample(version, SHARING + (before(version, "7.0") ? "valisriigis-4.0" : "KM_ei-7.0"));
+            strict(sharing);
+            assertRefused(replaced(sharing, "(<act [^>]*?) negationInd=\"[^\"]*\"", "$1"), version + " sharing");
         }
     }
 

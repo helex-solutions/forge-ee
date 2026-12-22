@@ -96,6 +96,78 @@
     </tr>
   </xsl:template>
 
+  <!--
+    A declaration of will without any decision: no act has a negationInd that is true or false. The published page then
+    shows nothing of it, or its text alone, which may read as a consent. The product owner decided on 2026-12-22 that
+    the page says "Otsus: [ei ole märgitud]" under the heading and shows the text of the document below. A declaration
+    with its decision is left to the published templates.
+  -->
+  <xsl:template match="urn:structuredBody[not(urn:component/urn:section/urn:entry//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')])]"
+      mode="willhealthcare willhealthcare_epSOS willhealthcare_record_sharing">
+    <tr>
+      <td class="rowValue">
+        <xsl:for-each select="urn:component/urn:section">
+          <table>
+            <tr>
+              <td>
+                <span class="title">
+                  <xsl:value-of select="if (/urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = ('1.3.6.1.4.1.28284.6.1.1.270', '1.3.6.1.4.1.28284.6.1.1.298'))
+                      then urn:title else 'Tervishoiuteenuse tahteavalduse otsus'"/>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <xsl:text>Otsus: </xsl:text>
+                <xsl:call-template name="forge-not-recorded"/>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <xsl:apply-templates select="urn:text" mode="text"/>
+              </td>
+            </tr>
+            <!-- A cross-border declaration has its countries and dates here as well. The published page takes them from
+              here; the text has them in a table each, so only a country that the text leaves out is added. -->
+            <xsl:for-each select="urn:entry/urn:act[urn:participant/urn:participantRole/urn:code/@displayName[not(. = current()/urn:text//urn:td)]]">
+              <tr>
+                <td>
+                  <xsl:text>Riik: </xsl:text>
+                  <xsl:value-of select="urn:participant/urn:participantRole/urn:code/@displayName"/>
+                </td>
+              </tr>
+              <xsl:if test="urn:effectiveTime/urn:low/@value">
+                <tr>
+                  <td>
+                    <xsl:text>Kehtivuse algus: </xsl:text>
+                    <xsl:call-template name="dateFormat">
+                      <xsl:with-param name="date" select="urn:effectiveTime/urn:low/@value"/>
+                      <xsl:with-param name="format" select="'time'"/>
+                    </xsl:call-template>
+                  </td>
+                </tr>
+              </xsl:if>
+              <xsl:if test="urn:effectiveTime/urn:high/@value">
+                <tr>
+                  <td>
+                    <xsl:text>Kehtiv kuni: </xsl:text>
+                    <xsl:call-template name="dateFormat">
+                      <xsl:with-param name="date" select="urn:effectiveTime/urn:high/@value"/>
+                      <xsl:with-param name="format" select="'time'"/>
+                    </xsl:call-template>
+                  </td>
+                </tr>
+              </xsl:if>
+            </xsl:for-each>
+          </table>
+        </xsl:for-each>
+      </td>
+    </tr>
+    <tr>
+      <td>&#160;</td>
+    </tr>
+  </xsl:template>
+
   <xsl:template name="forge-not-recorded">
     <xsl:variable name="language" select="//urn:languageCode/@code"/>
     <xsl:value-of select="if ($language = 'RUS') then '[не указано]'
