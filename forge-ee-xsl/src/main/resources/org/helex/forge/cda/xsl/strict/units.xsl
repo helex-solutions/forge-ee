@@ -49,12 +49,13 @@
     <xsl:variable name="own" select="$v/../../../urn:referenceRange/urn:observationRange/urn:value"/>
     <xsl:variable name="unit" select="if (fu:measured($v) or fu:plain($v) or fu:unread($v)) then fu:unit-of($v) else ''"/>
     <xsl:variable name="others" select="($own | $shown) ! fu:unit-of(.)[. != '']"/>
+    <xsl:variable name="in-words" select="fu:in-words($own[1]) and fu:says($v)"/>
     <xsl:variable name="several" select="empty($others) and count(distinct-values($results ! fu:unit-of(.)[. != ''])) gt 1"/>
     <xsl:variable name="apart" select="fu:other-units($own[1], $v)"/>
     <xsl:sequence select="string-join((
-        if ($unit != '' and ($several or $apart or $others != $unit)) then ' ' || $unit else (),
+        if ($unit != '' and ($several or $apart or $in-words or $others != $unit)) then ' ' || $unit else (),
         if ($apart) then ' ' || fu:words($v, $fu:WORDS)
-        else if (fu:unread($v) and fu:measured($own[1])) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
+        else if ($in-words or fu:unread($v) and fu:measured($own[1])) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
   </xsl:function>
 
   <xsl:function name="fu:words" as="xs:string">
@@ -129,13 +130,85 @@
     <xsl:sequence select="fu:written($v) and matches($v, '[0-9]') and not(fu:plain($v))"/>
   </xsl:function>
 
-  <!-- The text of a result as the page compares it with these references: "3,5" as 3.5 beside a number. -->
+  <!--
+    Whether a reference is written as text and holds a number, such as "3.5 - 7.5": the page compares the two as texts and
+    marks a normal 5.0. Nothing is compared with it.
+  -->
+  <xsl:function name="fu:in-words" as="xs:boolean">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:sequence select="exists($ref) and not(fu:measured($ref)) and matches($ref, '[0-9]')"/>
+  </xsl:function>
+
+  <!-- ===== The table of 4.0, which prints a number and knows no other kind of result ===== -->
+
+  <!-- A result or a reference of any kind: its number, text, name or code, else its bounds or its ratio. -->
+  <xsl:function name="fu:shown" as="xs:string">
+    <xsl:param name="values" as="element()*"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:variable name="said" select="(($v/@value, $v[fu:written(.)], $v/@displayName, $v/@code) ! fu:trim(.))[. != ''][1]"/>
+    <xsl:variable name="n" select="if (fu:ratio($v)) then $v/urn:numerator[1] else $v"/>
+    <xsl:variable name="of" select="function($side as element()?) as xs:string {
+        ($n/*[name() = $side/name()]/@value, $side/@value)[1] || (if (fu:ratio($v)) then ':' || $v/urn:denominator[1]/*[name() = $side/name()]/@value else '')}"/>
+    <xsl:variable name="sign" select="function($side as element()?) as xs:string { if ($side/@inclusive = 'true') then '=' else '' }"/>
+    <xsl:variable name="low" select="$n/urn:low[@value]"/>
+    <xsl:variable name="high" select="$n/urn:high[@value]"/>
+    <xsl:sequence select="if (count(($values except $values/.. ! fu:unit-holders(.))[fu:says(.)]) gt 1)
+        then fu:refuse('several results in one cell')
+        else if (exists($said)) then $said
+        else if (exists($low) and exists($high)) then (if (fu:ratio($v)) then fu:refuse('a ratio between bounds') else $low/@value || ' - ' || $high/@value)
+        else if (exists($low)) then '>' || $sign($low) || $of($low)
+        else if (exists($high)) then '&lt;' || $sign($high) || $of($high)
+        else if ($v/urn:numerator/@value and $v/urn:denominator/@value) then $v/urn:numerator/@value || ':' || $v/urn:denominator/@value
+        else if (fu:says($v)) then fu:refuse('a result that its table cannot show') else ''"/>
+  </xsl:function>
+
+  <xsl:function name="fu:says" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="($v/descendant-or-self::*/(@value, @code, @displayName), $v) ! normalize-space(.) != ''"/>
+  </xsl:function>
+
+  <!-- A reference that its table leaves empty: a ratio, a name or a number without bounds. -->
+  <xsl:function name="fu:reference-shown" as="xs:string">
+    <xsl:param name="ref" as="element()*"/>
+    <xsl:sequence select="if (fu:other-kind($ref[1])) then fu:shown($ref[1]) else ''"/>
+  </xsl:function>
+
+  <xsl:function name="fu:other-kind" as="xs:boolean">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:sequence select="fu:says($ref) and empty($ref/(urn:low | urn:high)/@value) and normalize-space($ref) = ''"/>
+  </xsl:function>
+
+  <!-- Whether the table has no comparison for the two: bounds or a ratio as the result, or a reference of another kind. -->
+  <xsl:function name="fu:no-comparison" as="xs:boolean">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:param name="values" as="element()*"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:sequence select="fu:says($v) and (not($v/@value) and fu:measured($v) and fu:measured($ref)
+        or fu:other-kind($ref) and not($v/@code = $ref/@code))"/>
+  </xsl:function>
+
+  <!-- fu:beside for that table. -->
+  <xsl:function name="fu:beside-any" as="xs:string">
+    <xsl:param name="values" as="element()*"/>
+    <xsl:param name="shown" as="element()*"/>
+    <xsl:param name="results" as="element()*"/>
+    <xsl:variable name="beside" select="fu:beside($values, $shown, $results)"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:sequence select="$beside || (if (not(fu:other-units($v/../../../urn:referenceRange/urn:observationRange/urn:value[1], $v)) and fu:no-comparison($v/../../../urn:referenceRange/urn:observationRange/urn:value[1], $v))
+        then ' ' || fu:words($v, $fu:UNCOMPARED) else '')"/>
+  </xsl:function>
+
+  <!--
+    The text of a result as the page compares it with these references: "3,5" as 3.5 beside a number. Another text is no
+    number there, also "INF", which the comparison would read as one.
+  -->
   <xsl:function name="fu:read" as="xs:string">
     <xsl:param name="values" as="element()*"/>
     <xsl:param name="text" as="item()*"/>
     <xsl:param name="references" as="element()*"/>
     <xsl:variable name="v" select="fu:result($values)"/>
-    <xsl:sequence select="if (fu:plain($v) and fu:measured($references[1])) then translate(fu:trim($v), ',', '.') else string-join($text)"/>
+    <xsl:sequence select="if (fu:plain($v) and fu:measured($references[1])) then translate(fu:trim($v), ',', '.')
+        else if (fu:written($v) and fu:measured($references[1])) then 'NaN' else string-join($text)"/>
   </xsl:function>
 
   <!-- Whether a value has something of a measured quantity: by itself, as a bound or in a ratio. -->

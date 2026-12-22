@@ -2,7 +2,7 @@
 # forge-ee-xsl/strict-policy/catalogue/*.tsv; do not edit. Its SHA-256 is resourceManifestSha256.
 entry	4.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does; the lab table leaves out an analysis whose result is not a number, such as a text or a code, without a word, as the page does
 resource	4.0/epikriis.xsl	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e
-resource	4.0/epikriis.xsl	strict/units.xsl	eff5398a7f0c0fd37769e0d13cd7aaa6502fad1a1a4c108392b4e99e935b2e1e
+resource	4.0/epikriis.xsl	strict/units.xsl	7d031ae3e0d9324d75f2fc6f929dc5a1ea7f02c800696c9b44acfa47d561bad3
 hide	4.0/epikriis.xsl	class	regular-checkbox
 hide	4.0/epikriis.xsl	class	div_show_only_in_print
 hide	4.0/epikriis.xsl	class	show_table_row_in_print
@@ -86,7 +86,7 @@ select	4.0/epikriis.xsl	id-prefix	div_radioloogiauuring_
 select	4.0/epikriis.xsl	id-prefix	div_uuring_
 entry	5.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
 resource	5.0/epikriis.xsl	5.0/epikriis.xsl	ee468abf6c3b463ced71b2b8986b018ede0a9a3db9561c9997d803b18cdddf33
-resource	5.0/epikriis.xsl	strict/units.xsl	eff5398a7f0c0fd37769e0d13cd7aaa6502fad1a1a4c108392b4e99e935b2e1e
+resource	5.0/epikriis.xsl	strict/units.xsl	7d031ae3e0d9324d75f2fc6f929dc5a1ea7f02c800696c9b44acfa47d561bad3
 hide	5.0/epikriis.xsl	id	print-select
 hide	5.0/epikriis.xsl	class	show-in-print
 hide	5.0/epikriis.xsl	class	show-text-in-print
@@ -159,7 +159,7 @@ select	5.0/epikriis.xsl	id-prefix	div-uuring-
 select	5.0/epikriis.xsl	id-prefix	print-
 entry	5.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1.1 and 1.2 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
 resource	5.0/vastusSaatekirjale.xsl	5.0/vastusSaatekirjale.xsl	ca5d1b846bce0a28cfa46d9886b7297284fab984d1105c287d9b656c052f4ae8
-resource	5.0/vastusSaatekirjale.xsl	strict/units.xsl	eff5398a7f0c0fd37769e0d13cd7aaa6502fad1a1a4c108392b4e99e935b2e1e
+resource	5.0/vastusSaatekirjale.xsl	strict/units.xsl	7d031ae3e0d9324d75f2fc6f929dc5a1ea7f02c800696c9b44acfa47d561bad3
 hide	5.0/vastusSaatekirjale.xsl	class	div_show_only_in_print
 hide	5.0/vastusSaatekirjale.xsl	class	hidden
 hide	5.0/vastusSaatekirjale.xsl	class	regular-checkbox
@@ -226,7 +226,7 @@ select	5.0/vastusSaatekirjale.xsl	id-prefix	div_radioloogiauuring_
 select	5.0/vastusSaatekirjale.xsl	id-prefix	div_uuring_
 entry	5.1/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 4 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does; a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25)
 resource	5.1/ambulatoorne.xsl	5.1/ambulatoorne.xsl	3e3df5c360c314b326db229c8752fff0d10eb5df92413a903b8ee5b38d745b38
-resource	5.1/ambulatoorne.xsl	strict/units.xsl	eff5398a7f0c0fd37769e0d13cd7aaa6502fad1a1a4c108392b4e99e935b2e1e
+resource	5.1/ambulatoorne.xsl	strict/units.xsl	7d031ae3e0d9324d75f2fc6f929dc5a1ea7f02c800696c9b44acfa47d561bad3
 hide	5.1/ambulatoorne.xsl	class	show-in-print
 hide	5.1/ambulatoorne.xsl	class	show-text-in-print
 hide	5.1/ambulatoorne.xsl	class	show-cell-in-print
@@ -308,7 +308,7 @@ select	5.1/ambulatoorne.xsl	id-prefix	div-uuring-
 select	5.1/ambulatoorne.xsl	id-prefix	print-
 entry	5.1/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
 resource	5.1/epikriis.xsl	5.1/epikriis.xsl	ee468abf6c3b463ced71b2b8986b018ede0a9a3db9561c9997d803b18cdddf33
-resource	5.1/epikriis.xsl	strict/units.xsl	eff5398a7f0c0fd37769e0d13cd7aaa6502fad1a1a4c108392b4e99e935b2e1e
+resource	5.1/epikriis.xsl	strict/units.xsl	7d031ae3e0d9324d75f2fc6f929dc5a1ea7f02c800696c9b44acfa47d561bad3
 hide	5.1/epikriis.xsl	id	print-select
 hide	5.1/epikriis.xsl	class	show-in-print
 hide	5.1/epikriis.xsl	class	show-text-in-print
@@ -381,7 +381,7 @@ select	5.1/epikriis.xsl	id-prefix	div-uuring-
 select	5.1/epikriis.xsl	id-prefix	print-
 entry	5.1/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1.1 and 1.2 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
 resource	5.1/vastusSaatekirjale.xsl	5.1/vastusSaatekirjale.xsl	ca5d1b846bce0a28cfa46d9886b7297284fab984d1105c287d9b656c052f4ae8
-resource	5.1/vastusSaatekirjale.xsl	strict/units.xsl	eff5398a7f0c0fd37769e0d13cd7aaa6502fad1a1a4c108392b4e99e935b2e1e
+resource	5.1/vastusSaatekirjale.xsl	strict/units.xsl	7d031ae3e0d9324d75f2fc6f929dc5a1ea7f02c800696c9b44acfa47d561bad3
 hide	5.1/vastusSaatekirjale.xsl	class	div_show_only_in_print
 hide	5.1/vastusSaatekirjale.xsl	class	hidden
 hide	5.1/vastusSaatekirjale.xsl	class	regular-checkbox
@@ -448,7 +448,7 @@ select	5.1/vastusSaatekirjale.xsl	id-prefix	div_radioloogiauuring_
 select	5.1/vastusSaatekirjale.xsl	id-prefix	div_uuring_
 entry	5.2/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 4 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does; a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25)
 resource	5.2/ambulatoorne.xsl	5.2/ambulatoorne.xsl	93935c6b4e15c2f816acea32543beb43161f06146e2fbf9f0537a1ca23e51978
-resource	5.2/ambulatoorne.xsl	strict/units.xsl	eff5398a7f0c0fd37769e0d13cd7aaa6502fad1a1a4c108392b4e99e935b2e1e
+resource	5.2/ambulatoorne.xsl	strict/units.xsl	7d031ae3e0d9324d75f2fc6f929dc5a1ea7f02c800696c9b44acfa47d561bad3
 hide	5.2/ambulatoorne.xsl	class	show-in-print
 hide	5.2/ambulatoorne.xsl	class	show-text-in-print
 hide	5.2/ambulatoorne.xsl	class	show-cell-in-print
@@ -530,7 +530,7 @@ select	5.2/ambulatoorne.xsl	id-prefix	div-uuring-
 select	5.2/ambulatoorne.xsl	id-prefix	print-
 entry	5.2/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
 resource	5.2/epikriis.xsl	5.2/epikriis.xsl	3c5015b23f482e2467ed390b46eb22f15aef8daea1e396a70d32069bf761afef
-resource	5.2/epikriis.xsl	strict/units.xsl	eff5398a7f0c0fd37769e0d13cd7aaa6502fad1a1a4c108392b4e99e935b2e1e
+resource	5.2/epikriis.xsl	strict/units.xsl	7d031ae3e0d9324d75f2fc6f929dc5a1ea7f02c800696c9b44acfa47d561bad3
 hide	5.2/epikriis.xsl	id	print-select
 hide	5.2/epikriis.xsl	class	show-in-print
 hide	5.2/epikriis.xsl	class	show-text-in-print
@@ -603,7 +603,7 @@ select	5.2/epikriis.xsl	id-prefix	div-uuring-
 select	5.2/epikriis.xsl	id-prefix	print-
 entry	5.2/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1.1 and 1.2 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
 resource	5.2/vastusSaatekirjale.xsl	5.2/vastusSaatekirjale.xsl	42d404b331b2809616e6c93ab6628bfa2f01fa93e283e11ccad89920abc770c4
-resource	5.2/vastusSaatekirjale.xsl	strict/units.xsl	eff5398a7f0c0fd37769e0d13cd7aaa6502fad1a1a4c108392b4e99e935b2e1e
+resource	5.2/vastusSaatekirjale.xsl	strict/units.xsl	7d031ae3e0d9324d75f2fc6f929dc5a1ea7f02c800696c9b44acfa47d561bad3
 hide	5.2/vastusSaatekirjale.xsl	class	div_show_only_in_print
 hide	5.2/vastusSaatekirjale.xsl	class	hidden
 hide	5.2/vastusSaatekirjale.xsl	class	regular-checkbox
@@ -1834,7 +1834,7 @@ resource	8.0/ambulatoorne.xsl	8.0/common/templates/analysis-template.xsl	ad9b219
 resource	8.0/ambulatoorne.xsl	8.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.0/ambulatoorne.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/ambulatoorne.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/ambulatoorne.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	8.0/ambulatoorne.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	8.0/ambulatoorne.xsl	class	show-in-print
 hide	8.0/ambulatoorne.xsl	class	show-text-in-print
 hide	8.0/ambulatoorne.xsl	class	show-cell-in-print
@@ -1949,7 +1949,7 @@ resource	8.0/epikriis.xsl	8.0/common/templates/analysis-template.xsl	ad9b219e889
 resource	8.0/epikriis.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/epikriis.xsl	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
 resource	8.0/epikriis.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/epikriis.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	8.0/epikriis.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	8.0/epikriis.xsl	class	show-in-print
 hide	8.0/epikriis.xsl	class	show-text-in-print
 hide	8.0/epikriis.xsl	class	show-cell-in-print
@@ -2232,7 +2232,7 @@ resource	8.0/saatekiri.xsl	8.0/common/templates/obj_leid-template.xsl	ef8bf9653a
 resource	8.0/saatekiri.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/saatekiri.xsl	8.0/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
 resource	8.0/saatekiri.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/saatekiri.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	8.0/saatekiri.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	8.0/saatekiri.xsl	class	show-in-print
 hide	8.0/saatekiri.xsl	class	show-text-in-print
 hide	8.0/saatekiri.xsl	class	show-cell-in-print
@@ -2397,7 +2397,7 @@ resource	8.1/ambulatoorne.xsl	8.1/common/js/obj_leid.js.xsl	2a25918ddf098cb8cdc7
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
-resource	8.1/ambulatoorne.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	8.1/ambulatoorne.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	8.1/ambulatoorne.xsl	class	show-in-print
 hide	8.1/ambulatoorne.xsl	class	show-text-in-print
 hide	8.1/ambulatoorne.xsl	class	show-cell-in-print
@@ -2511,7 +2511,7 @@ resource	8.1/epikriis.xsl	8.1/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f
 resource	8.1/epikriis.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/epikriis.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/epikriis.xsl	8.1/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
-resource	8.1/epikriis.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	8.1/epikriis.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	8.1/epikriis.xsl	class	show-in-print
 hide	8.1/epikriis.xsl	class	show-text-in-print
 hide	8.1/epikriis.xsl	class	show-cell-in-print
@@ -2716,7 +2716,7 @@ resource	8.1/paevaravi.xsl	8.1/common/js/jquery.ba-floatingscrollbar.min.js.xsl	
 resource	8.1/paevaravi.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/paevaravi.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/paevaravi.xsl	8.1/paevaravi.xsl	6310959b9e2d3be2fe5f121557bc72db6081b38065e187562b3b215eb7810345
-resource	8.1/paevaravi.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	8.1/paevaravi.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	8.1/paevaravi.xsl	class	show-in-print
 hide	8.1/paevaravi.xsl	class	show-text-in-print
 hide	8.1/paevaravi.xsl	class	show-cell-in-print
@@ -2825,7 +2825,7 @@ resource	8.1/saatekiri.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da
 resource	8.1/saatekiri.xsl	8.1/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.1/saatekiri.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/saatekiri.xsl	8.1/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
-resource	8.1/saatekiri.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	8.1/saatekiri.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	8.1/saatekiri.xsl	class	show-in-print
 hide	8.1/saatekiri.xsl	class	show-text-in-print
 hide	8.1/saatekiri.xsl	class	show-cell-in-print
@@ -3064,7 +3064,7 @@ resource	8.2/saatekiri.xsl	8.2/common/templates/analysis-template.xsl	0ec10fd1da
 resource	8.2/saatekiri.xsl	8.2/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.2/saatekiri.xsl	8.2/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.2/saatekiri.xsl	8.2/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
-resource	8.2/saatekiri.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	8.2/saatekiri.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	8.2/saatekiri.xsl	class	show-in-print
 hide	8.2/saatekiri.xsl	class	show-text-in-print
 hide	8.2/saatekiri.xsl	class	show-cell-in-print
@@ -3203,7 +3203,7 @@ resource	9.0/ambulatoorne.xsl	9.0/common/js/obj_leid.js.xsl	2a25918ddf098cb8cdc7
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
-resource	9.0/ambulatoorne.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	9.0/ambulatoorne.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	9.0/ambulatoorne.xsl	class	show-in-print
 hide	9.0/ambulatoorne.xsl	class	show-text-in-print
 hide	9.0/ambulatoorne.xsl	class	show-cell-in-print
@@ -3319,7 +3319,7 @@ resource	9.0/epikriis.xsl	9.0/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f
 resource	9.0/epikriis.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/epikriis.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/epikriis.xsl	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
-resource	9.0/epikriis.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	9.0/epikriis.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	9.0/epikriis.xsl	class	show-in-print
 hide	9.0/epikriis.xsl	class	show-text-in-print
 hide	9.0/epikriis.xsl	class	show-cell-in-print
@@ -3599,7 +3599,7 @@ resource	9.0/paevaravi.xsl	9.0/common/js/jquery.ba-floatingscrollbar.min.js.xsl	
 resource	9.0/paevaravi.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/paevaravi.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/paevaravi.xsl	9.0/paevaravi.xsl	fef29ced0e96ec53f6681f6c1f153d490cea640fb2acd7bda0cccfbe1736fe4a
-resource	9.0/paevaravi.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	9.0/paevaravi.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	9.0/paevaravi.xsl	class	show-in-print
 hide	9.0/paevaravi.xsl	class	show-text-in-print
 hide	9.0/paevaravi.xsl	class	show-cell-in-print
@@ -3710,7 +3710,7 @@ resource	9.0/saatekiri.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da
 resource	9.0/saatekiri.xsl	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	9.0/saatekiri.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/saatekiri.xsl	9.0/saatekiri.xsl	56bdc9e792b088141a166d2a710a48cfca74780772e8fcba9129b81d0a89d1eb
-resource	9.0/saatekiri.xsl	strict/labs.xsl	461620df4bf0eafb1fb25b838a05915711d75382c917587e3c7db18ef94cf8f0
+resource	9.0/saatekiri.xsl	strict/labs.xsl	3dcf951d6403e6454903cac9d9b9887b205f8255603e7c9d1a210538e886a17a
 hide	9.0/saatekiri.xsl	class	show-in-print
 hide	9.0/saatekiri.xsl	class	show-text-in-print
 hide	9.0/saatekiri.xsl	class	show-cell-in-print

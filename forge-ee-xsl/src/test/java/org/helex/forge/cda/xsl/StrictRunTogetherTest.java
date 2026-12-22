@@ -184,11 +184,9 @@ class StrictRunTogetherTest {
                 })) {
             Consumer<Element> change = same.andThen(value ->
                     other.accept(value.closest("entry").nextElementSibling().selectFirst("referenceRange value")));
-            // 4.0 gives other bounds a row of their own.
-            if (entry.startsWith("4.")
-                    && !new String(at(entry, 5, GRID, change), StandardCharsets.UTF_8).matches("(?s).*(mg|G)/L.*"))
-                continue;
-            refusedAt(entry, 5, GRID, change);
+            // 4.0 gives each reference a row of its own.
+            if (entry.startsWith("4.")) assertTrue(drawn(entry, 5, GRID, change).contains("888"));
+            else refusedAt(entry, 5, GRID, change);
         }
         // 5 and 5.0 are one number.
         drawn(
@@ -204,15 +202,16 @@ class StrictRunTogetherTest {
                 .nextElementSibling()
                 .select("referenceRange")
                 .remove());
-        if (showsUnits(entry)) refusedAt(entry, 5, GRID, later);
+        if (showsUnits(entry) && !entry.startsWith("4.")) refusedAt(entry, 5, GRID, later);
         else drawn(entry, 5, GRID, later);
         // The row shows none, so the reference of the later result would be lost.
-        refusedAt(
-                entry,
-                5,
-                GRID,
-                same.andThen(
-                        value -> value.closest("entry").select("referenceRange").remove()));
+        if (!entry.startsWith("4."))
+            refusedAt(
+                    entry,
+                    5,
+                    GRID,
+                    same.andThen(value ->
+                            value.closest("entry").select("referenceRange").remove()));
     }
 
     /** The tables that mark by comparing show the unit of such a result instead ({@link StrictUnitsTest}). */

@@ -165,7 +165,7 @@
     <xsl:param name="e" as="element()?"/>
     <xsl:param name="name" as="xs:string"/>
     <xsl:sequence select="($e/@*[name() = $name], $e/@*[contains($name, ':') and namespace-uri() = fl:step-namespace($name)
-                              and local-name() = substring-after($name, ':')])[1] ! translate(., $fl:NBSP, '')"/>
+                              and local-name() = substring-after($name, ':')])[1] ! translate(., $fl:NBSP, if ($name = 'value') then ' ' else '')"/>
   </xsl:function>
 
   <!--
@@ -201,12 +201,13 @@
     jQuery text() of one element as the copy holds it. Template A writes an element named exactly 'text' as its string
     value; any other element with markup inside is serialized with indentation that the script then reads as text, which
     this module does not reproduce: refused. An HL7 text element under a prefix (ns:text, which Template A copies with
-    its markup) is read as text, its string value (correction row 12).
+    its markup) is read as text, its string value (correction row 12). The page removes a no-break space. In a result or a
+    reference an ordinary one stands for it, or 4 and 5 would read 45.
   -->
   <xsl:function name="fl:text" as="xs:string">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="if (not(fl:is($e, 'text')) and $e/*) then fl:refuse('a lab text field holds markup')
-                          else translate(string($e), $fl:NBSP, '')"/>
+                          else translate(string($e), $fl:NBSP, if (fl:is($e, 'value')) then ' ' else '')"/>
   </xsl:function>
 
   <!--
@@ -667,8 +668,13 @@
   <!-- The results an observation holds: its values that say something. A null value is none, unless it has a name. -->
   <xsl:function name="fl:said" as="element()*">
     <xsl:param name="a" as="element()*"/>
-    <xsl:sequence select="fl:kids($a, 'value')[normalize-space(.) != ''
-        or descendant-or-self::*/(@value, @code, @displayName) ! normalize-space(.) != '']"/>
+    <xsl:sequence select="fl:kids($a, 'value')[fl:says(.)]"/>
+  </xsl:function>
+
+  <xsl:function name="fl:says" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="exists($v) and (normalize-space($v) != ''
+        or $v/descendant-or-self::*/(@value, @code, @displayName) ! normalize-space(.) != '')"/>
   </xsl:function>
 
   <!--
@@ -693,7 +699,13 @@
     <xsl:param name="ref" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
     <xsl:sequence select="if (fl:other-units($ref, $v)) then $fl:other-unit
-        else if (fl:inexact($v) and exists($ref) and fl:measured($ref)) then $fl:uncompared else ''"/>
+        else if (fl:says($v) and fl:in-words($ref) or fl:inexact($v) and exists($ref) and fl:measured($ref)) then $fl:uncompared else ''"/>
+  </xsl:function>
+
+  <!-- Whether a reference is written as text and holds a number, such as "3.5 - 7.5": nothing is compared with it. -->
+  <xsl:function name="fl:in-words" as="xs:boolean">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:sequence select="exists($ref) and not(fl:measured($ref)) and matches($ref, '[0-9]')"/>
   </xsl:function>
 
   <!-- Whether a result is given as text. -->

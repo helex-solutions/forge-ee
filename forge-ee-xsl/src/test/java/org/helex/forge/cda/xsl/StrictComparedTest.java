@@ -115,12 +115,15 @@ class StrictComparedTest {
                 outcome = Jsoup.parse(html).select("td, span").eachText().contains(shown + " (!)") ? MARKED : PLAIN;
                 if (outcome.equals(PLAIN)
                         && !Jsoup.parse(html).select("td, span").eachText().contains(shown)) outcome = "not shown";
+                // 4.0 has no comparison for such a result, so it says so instead.
+                if (entry.startsWith("4.")
+                        && outcome.equals("not shown")
+                        && Jsoup.parse(html).select("td").eachText().stream()
+                                .anyMatch(t -> t.endsWith(" [võrdlemata]"))) outcome = REFUSED;
             } catch (CdaXmlException refusal) {
                 outcome = refusal.getMessage().equals("UNSAFE_FIDELITY") ? REFUSED : refusal.getMessage();
             }
-            // The table of 4.0 leaves out an analysis whose result is not a number (a known limit, its entry note).
-            String expected = entry.startsWith("4.") && !c.value().contains("PQ") ? "not shown" : c.outcome();
-            if (!outcome.equals(expected)) wrong.add(c + " is " + outcome);
+            if (!outcome.equals(c.outcome())) wrong.add(c + " is " + outcome);
         }
         assertEquals(List.of(), wrong, entry);
     }

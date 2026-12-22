@@ -172,8 +172,8 @@ def apart(v, unit):
 
 
 def marked(v, unit, reference):
-    """Drawn with a mark beside this reference: the page marks a number beside a text that says something else."""
-    return ana(pq(v, unit), rng(f'<value xsi:type="ED">{reference}</value>'))
+    """Drawn with a mark beside this reference: the page marks a number beside a name."""
+    return ana(pq(v, unit), rng(f'<value xsi:type="CD" code="N" displayName="{reference}"/>'))
 
 
 def unmarked(v, unit, reference):
@@ -239,11 +239,19 @@ UNITS += [
     ('suhe ja viide, nimetaja', ana(ratio(1, 80, 'mg', 'L'), rng(ratio(1, 40, 'mg', 'mL'))), uncompared('1:80', 'mg / L', '1:40 mg / mL')),
     ('suhe ja viide, üks ühik', ana(ratio(1, 80, 'mg', 'ml'), rng(ratio(1, 40, 'mg', 'mL'))), marked('1:80', 'mg / ml', '1:40 mg / mL')),
     # What says nothing, or is no quantity, is not compared by its unit, and there is nothing to add to it.
-    ('tulemuseta', ana('<value xsi:type="PQ" unit="g/L"/>', NA), ana('<value xsi:type="PQ" unit="g/L"/>', rng('<value xsi:type="ED">136 - 145 mmol/L</value>'))),
+    ('tulemuseta', ana('<value xsi:type="PQ" unit="g/L"/>', NA), ana('<value xsi:type="PQ" unit="g/L"/>', rng('<value xsi:type="CD" code="N" displayName="136 - 145 mmol/L"/>'))),
     ('kood', ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', NA),
-     ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', rng('<value xsi:type="ED">136 - 145</value>'))),
+     ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', rng('<value xsi:type="CD" code="N" displayName="136 - 145"/>'))),
 ]
 FIO2 = rng(ivl('3.5', '7.5', unit='%'))
+IN_WORDS = rng('<value xsi:type="ED">3.5 - 7.5</value>')
+
+
+def beside_words(v, unit=''):
+    """Drawn with the words for a result that is not compared, beside a reference written as text."""
+    return ana(text(v + ' [võrdlemata]', unit), rng(text='3.5 - 7.5'))
+
+
 TEXTS = [
     ('üle', ana(apart('21.0', '%'), FIO2), marked('21.0', '%', '3.5 - 7.5')),
     ('normis', ana(apart('5.0', '%'), FIO2), unmarked('5.0', '%', '3.5 - 7.5')),
@@ -269,6 +277,15 @@ TEXTS = [
     ('üle piiri', ana(text('&gt;100').replace('ED', 'ST'), FIO2), unread('&gt;100')),
     ('tühik', ana(text('1 000'), FIO2), unread('1 000')),
     ('alla teises ühikus', ana(apart('&lt;5', 'g/L'), FIO2), uncompared('&lt;5', 'g/L', '3.5 - 7.5 %')),
+    # A no-break space between two numbers stays a space; "INF" is a word; nothing is compared with numbers in a text.
+    ('kõva tühik', ana(text('4&#xA0;5'), FIO2), unread('4 5')),
+    ('kõva tühik arvus', ana('<value xsi:type="PQ" value="4&#xA0;5"/>'), ana('<value xsi:type="PQ" value="4 5"/>')),
+    ('kitsas tühik', ana(text('4&#x2009;5'), FIO2), unread('4&#x2009;5')),
+    ('nähtamatu', ana(text('4&#x200B;5'), FIO2), unread('4&#x200B;5')),
+    ('lõpmatus', ana(text('INF'), FIO2), unmarked('INF', '', '3.5 - 7.5')),
+    ('sõnades', ana(pq('5.0', '%'), IN_WORDS), beside_words('5.0', '%')),
+    ('sõnades tekst', ana(text('9.5'), IN_WORDS), beside_words('9.5')),
+    ('sõnades tulemuseta', ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS), ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS)),
     ('alla tekstväärtusega', ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>')),
      ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>'))),
     ('alla tekstiga', ana(text('&lt;5'), rng(text='vt markust')), ana(text('&lt;5'), rng(text='vt markust'))),
@@ -364,7 +381,7 @@ LEVELS = [
 ]
 
 TEXT = [
-    proc('nbsp name', ana(pq('1 2', 'g L')), ptext='märkus nbsp'),
+    proc('nbsp name', ana(pq('12', 'g L')), ptext='märkus nbsp'),
     proc('markup &lt;b&gt; &amp; {braces}', ana(pq('3'), text='a &lt; b &amp;&amp; c &gt; d')),
     proc('quote &quot;x&quot; \'y\'', ana('<value xsi:type="ST">5 &lt; 6</value>')),
     proc('narrative', ana(pq('4'), text='rida <content>sees</content> ja <br/>edasi')),
@@ -805,9 +822,9 @@ DEFECTS = {
                                  proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
                                  culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
                                          antibiotic('mitu', ana(ref=NA + rng(text='mehed'))))],
-                                [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">5 10</value>'))),
-                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5 10</value>'))),
-                                 culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5 10</value>'))),
+                                [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">viis kuni kümme</value>'))),
+                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">viis kuni kümme</value>'))),
+                                 culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">viis kuni kümme</value>'))),
                                          antibiotic('mitu', ana(ref=rng(ivl('136', '145'), 'mehed'))))]),
     # The copy is serialized with indentation, which the script reads as text inside markup.
     # The same, in a document indented at its source: the interpretation holds only white space around its markup.

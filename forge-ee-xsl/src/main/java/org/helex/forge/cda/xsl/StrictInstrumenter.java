@@ -84,13 +84,6 @@ final class StrictInstrumenter {
     private static final String REFERENCE_TEXT =
             "string-join(urn:referenceRange/urn:observationRange/urn:text/normalize-space(.), '|')";
 
-    /** The table of {@code epikriis.xsl} 4.0 has a row for each pair of bounds, but not for each unit. */
-    private static final String SAME_BOUNDS = "[urn:code/@code = $param/urn:code/@code]"
-            + "[not(urn:referenceRange//urn:low/@value) or urn:referenceRange//urn:low/@value"
-            + " = $param/urn:referenceRange//urn:low/@value]"
-            + "[not(urn:referenceRange//urn:high) or urn:referenceRange//urn:high/@value"
-            + " = $param/urn:referenceRange//urn:high/@value]";
-
     /**
      * A unit in one spelling, from the unit in the context: those that the specification takes for one unit. The case
      * of a letter stays, but for the litre: these tables print one unit for a row, and {@code G/L} (giga) read as
@@ -130,6 +123,18 @@ final class StrictInstrumenter {
     private static final String REFERENCE_OR_NONE =
             "(" + REFERENCE + " ! (if (translate(., '|', '') = '') then '' else .))";
 
+    /**
+     * The analyses of one row in the table of {@code epikriis.xsl} 4.0. It asks for the same bounds, so an analysis without
+     * any stands beside every reference of the document; here the whole reference is the same (rule 28).
+     */
+    private static final String SAME_ROW =
+            "[urn:code/@code = $param/urn:code/@code][" + REFERENCE_OR_NONE + " = $param/" + REFERENCE_OR_NONE + "]";
+
+    private static final String SAME_BOUNDS_40 = "[urn:code/@code = $param/urn:code/@code"
+            + " and (not(urn:referenceRange//urn:low/@value) or urn:referenceRange//urn:low/@value"
+            + " = $param/urn:referenceRange//urn:low/@value)"
+            + " and (not(urn:referenceRange//urn:high) or urn:referenceRange//urn:high/@value"
+            + " = $param/urn:referenceRange//urn:high/@value)]";
     /**
      * Whether the page leaves a result unmarked without having compared it. The result is a number, an interval or a
      * ratio, or a text that is a number; a coded one or another text is not compared with bounds and needs no mark.
@@ -370,12 +375,18 @@ final class StrictInstrumenter {
                 || !"choose".equals(choose.getLocalName())) {
             throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
         }
+        // The table of 4.0 knows a number and a text, and no other kind of result.
+        boolean numbers = instructions(site.getOwnerDocument().getDocumentElement(), "value-of").stream()
+                .noneMatch(e -> e.getAttribute("select").equals("$andmed/@code"));
         // A text such as "3,5" is a number, which number(..) cannot read (rule 28).
         Element read = site.getOwnerDocument().createElementNS(XSL, "xsl:variable");
         read.setAttribute("name", "väärtus");
-        read.setAttribute("select", UNITS + "read($andmed, $väärtus, $referents)");
+        read.setAttribute(
+                "select",
+                UNITS + "read($andmed, " + (numbers ? UNITS + "shown($andmed)" : "$väärtus") + ", $referents)");
         site.getParentNode().insertBefore(read, choose);
-        String otherUnits = UNITS + "other-units($referents[1], $andmed)";
+        String otherUnits = "(" + UNITS + "other-units($referents[1], $andmed) or " + UNITS + "in-words($referents[1])"
+                + (numbers ? " or " + UNITS + "no-comparison($referents[1], $andmed)" : "") + ")";
         refuseWhen(
                 choose,
                 "not(" + otherUnits + ") and " + UNCOMPARED,
@@ -479,6 +490,12 @@ final class StrictInstrumenter {
             site.setAttribute("select", UNITS + "reference-unit($ref, $" + OF_THE_ROW + ")");
             for (Element low : instructions(template, "value-of"))
                 if (low.getAttribute("select").equals("$ref/urn:low/@value")) writeAfter(low, UNITS + "low-unit($ref)");
+                // A slip in 4.0: it writes "<" for an upper bound alone, and no number.
+                else if (low.getAttribute("select").equals("$ref/urn:hith/@value"))
+                    low.setAttribute("select", "$ref/urn:high/@value");
+                // Nor does it write a reference that is a name or a ratio.
+                else if (low.getAttribute("select").equals("$ref") && !writes(template, "$ref/@displayName"))
+                    writeAfter(low, UNITS + "reference-shown($ref)");
             return;
         }
         String values = call
@@ -486,9 +503,41 @@ final class StrictInstrumenter {
                 : select.endsWith("/" + RESULT + "/@value") ? select.substring(0, select.length() - 7) : null;
         if (values == null)
             throw new IllegalStateException("catalogue record " + record.id() + " writes no result and no unit");
+        if (!call) showEveryKind(site, values, record);
+        values = values.replace(SAME_BOUNDS_40, SAME_ROW);
         writeAfter(
                 site,
-                UNITS + "beside(" + values + ", " + (inARow(site) ? "$" + SHOWN + ", $" + OF_THE_ROW : "(), ()") + ")");
+                UNITS + (call ? "beside(" : "beside-any(") + values + ", "
+                        + (inARow(site) ? "$" + SHOWN + ", $" + OF_THE_ROW : "(), ()") + ")");
+    }
+
+    /**
+     * The table of 4.0 prints only the number of a result, and has no row for one without. It gets a row for each analysis
+     * and reference, with a result of any kind.
+     */
+    private static void showEveryKind(Element site, String values, StrictCatalogue.Record record) {
+        site.setAttribute("select", UNITS + "shown(" + values.replace(SAME_BOUNDS_40, SAME_ROW) + ")");
+        Element row = null, first = null, template = site;
+        for (Node n = site.getParentNode(); n instanceof Element e && first == null; n = n.getParentNode()) {
+            if (!"if".equals(e.getLocalName())) continue;
+            if (e.getAttribute("test").endsWith("/" + RESULT + "/@value")) row = e;
+            else if (e.getAttribute("test").startsWith("$position2 = 1 or ")) first = e;
+        }
+        if (row == null || first == null || !row.getAttribute("test").contains(SAME_BOUNDS_40))
+            throw new IllegalStateException("catalogue record " + record.id() + " stands in no row for a result");
+        row.setAttribute("test", row.getAttribute("test").replaceFirst("/@value$", "") + "[" + SAYS + "]");
+        // The first with this name and reference in the list, which need not stand beside the next.
+        first.setAttribute("test", "$param is $paramNodeList" + SAME_ROW + "[1]");
+        while (!"template".equals(template.getLocalName())) template = (Element) template.getParentNode();
+        replaceIn(template, SAME_BOUNDS_40, SAME_ROW);
+    }
+
+    private static void replaceIn(Element in, String old, String by) {
+        for (String name : new String[] {"select", "test"})
+            if (in.hasAttribute(name))
+                in.setAttribute(name, in.getAttribute(name).replace(old, by));
+        for (Node n = in.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e) replaceIn(e, old, by);
     }
 
     private static void writeAfter(Element instruction, String select) {
@@ -624,7 +673,7 @@ final class StrictInstrumenter {
         for (Node n = variable.getParentNode(); n instanceof Element e; n = n.getParentNode()) {
             if (!XSL.equals(e.getNamespaceURI())) continue;
             if ("AnalüüsidSisu".equals(e.getAttribute("name")))
-                return RESULTS.formatted("$procedure/urn:code/@code", SAME_BOUNDS);
+                return RESULTS.formatted("$procedure/urn:code/@code", SAME_ROW);
             if ("template".equals(e.getLocalName()))
                 return text(variable) ? OWN_RESULTS.formatted("") : RESULTS.formatted("$ThisAnalysis", "");
             if (declares(e, "ThisParameter"))
