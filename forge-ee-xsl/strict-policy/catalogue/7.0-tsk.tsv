@@ -19,6 +19,7 @@ preline	class	text-content
 flag	class	red-left-border
 module	strict/controls-tsk-units.xsl	forge-owned: the published lab table with a row for each result and its own unit; the page joins several results of a parameter and writes the first unit of the analysis into its first row; the colonoscopy table with a row for each finding
 module	strict/controls-tsk-findings.xsl	forge-owned check: refuses an objective finding with several numbers, of which the page writes the first number beside the first unit
+module	strict/repair-tsk-pulse.xsl	forge-owned: the published template of blood pressure and pulse with the publisher's later space between number and unit; without it 65 1/min reads 651/min
 site	7.0/tsk.xsl	35	meta	DROP	page metadata
 site	7.0/tsk.xsl	36	meta	DROP	page metadata
 site	7.0/tsk.xsl	37	script	DROP	page script; strict output runs no script
@@ -41,9 +42,7 @@ site	7.0/tsk.xsl	2896	td	KEEP	objective finding: the cell a red border marks as 
 site	7.0/tsk.xsl	3218	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	7.0/tsk.xsl	3237	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	7.0/tsk.xsl	3238	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
-site	7.0/tsk.xsl	3260	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
-site	7.0/tsk.xsl	3289	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
-site	7.0/tsk.xsl	3290	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	7.0/tsk.xsl	3251	tr	UNSUPPORTED	blood pressure and pulse, whose number runs into its unit; strict/repair-tsk-pulse.xsl draws them instead; reached only if the module is missing
 site	7.0/tsk.xsl	3313	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	7.0/tsk.xsl	3347	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	7.0/tsk.xsl	3348	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
@@ -71,3 +70,6 @@ site	strict/controls-tsk-units.xsl	164	span	KEEP	laboratory analysis code, which
 site	strict/controls-tsk-units.xsl	172	span	KEEP	laboratory analysis code, which the screen view shows only in print
 note	strict/controls-tsk-units.xsl	109	Selles dokumendis ei ole normist erinevad tulemused märgistatud.	188
 own-row	strict/controls-tsk-units.xsl	132
+site	strict/repair-tsk-pulse.xsl	31	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	strict/repair-tsk-pulse.xsl	62	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	strict/repair-tsk-pulse.xsl	63	label	DROP	opener checkbox or its styled label for an expandable finding; UI only

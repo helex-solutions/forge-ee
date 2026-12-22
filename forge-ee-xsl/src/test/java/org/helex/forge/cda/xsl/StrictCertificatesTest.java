@@ -468,6 +468,40 @@ class StrictCertificatesTest {
         }
     }
 
+    /** The page writes a pulse of 65 with the unit 1/min as 651/min, on the published sample itself. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aSpaceStandsBetweenAPulseOrBloodPressureAndItsUnit(String version) throws Exception {
+        String page = Jsoup.parse(StrictPages.published(tsk(version))).text();
+        String text = strict(tsk(version)).text();
+        assertTrue(page.contains("Pulss ehk löögisagedus: 651/min"));
+        assertTrue(text.contains("Pulss ehk löögisagedus: 65 1/min"));
+        assertFalse(text.contains("651/min"));
+        assertTrue(java.util.regex.Pattern.compile("\\d+mmHg").matcher(page).find());
+        assertFalse(java.util.regex.Pattern.compile("\\d+mmHg").matcher(text).find());
+        assertTrue(java.util.regex.Pattern.compile("\\d+ mmHg").matcher(text).find());
+    }
+
+    /** The repair is the published template of each version but for the two spaces. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void theRepairOfThePulseChangesNothingElse(String version) throws Exception {
+        String space = "<xsl:text> </xsl:text>";
+        String repaired = template("strict/repair-tsk-pulse.xsl");
+        assertEquals(3, repaired.split(space, -1).length, "two spaces");
+        assertEquals(
+                template(version + "/tsk.xsl").replaceAll("\\s+", ""),
+                repaired.replace(space, "").replaceAll("\\s+", ""));
+    }
+
+    private static String template(String file) throws Exception {
+        try (var in = CdaStylesheets.class.getResourceAsStream("/org/helex/forge/cda/xsl/" + file)) {
+            String xsl = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            int start = xsl.indexOf("<xsl:template name=\"ObjektiivneLeidSyda\"");
+            return xsl.substring(start, xsl.indexOf("</xsl:template>", start));
+        }
+    }
+
     /** Of several numbers in one finding the page writes the first, beside the first unit it finds. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})

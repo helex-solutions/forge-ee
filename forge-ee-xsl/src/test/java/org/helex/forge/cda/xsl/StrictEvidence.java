@@ -70,12 +70,15 @@ final class StrictEvidence {
     /** Writes a table that is the published one unless a unit or a second result differs, so it is read as the page. */
     private static final String UNITS = "strict/controls-tsk-units.xsl";
 
+    /** The published blood pressure and pulse but for a space before the unit, which strict adds to the page. */
+    private static final String PULSE = "strict/repair-tsk-pulse.xsl";
+
     /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
     static Document audit(String name, byte[] cda, String nonce) throws Exception {
         return audit(name, cda, nonce, true);
     }
 
-    /** Without what strict adds to the pathology table (HTML policy rules 17 to 19), this is the published page. */
+    /** Without what strict adds (HTML policy rules 17 to 19 and 24), this is the published page. */
     private static Document audit(String name, byte[] cda, String nonce, boolean always) throws Exception {
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         var resolver = new StrictResourceResolver(
@@ -98,7 +101,9 @@ final class StrictEvidence {
                                 new java.io.StringReader("<xsl:stylesheet version=\"3.0\""
                                         + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
                                         + file
-                                        + "\"/><xsl:include href=\"../" + UNITS + "\"/></xsl:stylesheet>"),
+                                        + "\"/><xsl:include href=\"../" + UNITS + "\"/>"
+                                        + (always ? "<xsl:include href=\"../" + PULSE + "\"/>" : "")
+                                        + "</xsl:stylesheet>"),
                                 "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
                         : resolver.resolve(file, "forge-strict:/" + name));
         var transformer = templates.newTransformer();
