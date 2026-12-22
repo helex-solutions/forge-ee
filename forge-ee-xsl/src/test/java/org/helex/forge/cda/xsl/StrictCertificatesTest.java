@@ -154,8 +154,14 @@ class StrictCertificatesTest {
                 word.text(word.text().replaceFirst("Diagn ", ""));
             });
 
+    /** What strict corrects in the published text of this entry. */
+    static Map<StrictCatalogue.Action, StrictEvidence.SiteText> corrections(String entry) {
+        return entry.equals("6.1/tsk.xsl") ? REPAIRED : Map.of();
+    }
+
     private static void compareTsk(String version, byte[] cda) throws Exception {
-        StrictEvidence.compare(version + "/tsk.xsl", cda, version.equals("6.1") ? REPAIRED : Map.of());
+        String entry = version + "/tsk.xsl";
+        StrictEvidence.compare(entry, cda, corrections(entry));
     }
 
     private static int findings(String cda) {

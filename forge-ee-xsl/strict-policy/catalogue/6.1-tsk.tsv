@@ -9,7 +9,7 @@
 # Two kinds of document are refused. A free text with marks under a prefix ("ns:br", "ns:sup") is copied as it is, and a
 # browser runs its lines or digits together. A laboratory panel without a parameter, or with more than 100, gives its cell a
 # row count strict does not take.
-entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; an abnormal psychiatric finding, which stops the published page, is drawn with the corrected template of the published 7.0 and compared with the 7.0 page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; an abnormal psychiatric finding, which stops the published page, is drawn with the corrected template of the published 7.0 and compared with the 7.0 page; the word "Diagn" goes from a normal psychiatric finding with it; no published sample whose strict page was shown before the repair changes: samples 1 and 3 were refused, and sample 2 has no such finding; PROPOSED 2026-12-22 for the clinical owner's approval
 module	strict/repair-tsk-6.1.xsl	forge-owned repair: the template of a psychiatric finding as the published 7.0 corrects it, since that of 6.1 stops on an abnormal one
 hide	id	print-select
 hide	class	show-in-print

@@ -1007,7 +1007,7 @@ select	6.0/saatekiri.xsl	id-prefix	div-ravim2-
 select	6.0/saatekiri.xsl	id-prefix	div-ravim3-
 select	6.0/saatekiri.xsl	id-prefix	div-uuring-
 select	6.0/saatekiri.xsl	id-prefix	print-
-entry	6.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 6 the page does not show the coded result of a pathology examination, and neither does strict: TEHIK's sample says that it repeats the pathology diagnosis, which TEHIK is asked to confirm
+entry	6.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 6 the page does not show the coded result of a pathology examination, and neither does strict: the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm
 resource	6.0/vastusSaatekirjale.xsl	6.0/vastusSaatekirjale.xsl	353028d7dd08ecad8bd20cccd240933aad1aa60941a3e309832e5a78d211efb9
 hide	6.0/vastusSaatekirjale.xsl	class	show-in-print
 hide	6.0/vastusSaatekirjale.xsl	class	show-text-in-print
@@ -1172,7 +1172,7 @@ select	6.1/saatekiri.xsl	id-prefix	div-ravim2-
 select	6.1/saatekiri.xsl	id-prefix	div-ravim3-
 select	6.1/saatekiri.xsl	id-prefix	div-uuring-
 select	6.1/saatekiri.xsl	id-prefix	print-
-entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; an abnormal psychiatric finding, which stops the published page, is drawn with the corrected template of the published 7.0 and compared with the 7.0 page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; an abnormal psychiatric finding, which stops the published page, is drawn with the corrected template of the published 7.0 and compared with the 7.0 page; the word "Diagn" goes from a normal psychiatric finding with it; no published sample whose strict page was shown before the repair changes: samples 1 and 3 were refused, and sample 2 has no such finding; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	6.1/tsk.xsl	6.1/tsk.xsl	cc49e8630df61fa4a95e22c4dc0e5869c00b870e9ce824cde2d8c29a4be5ac36
 resource	6.1/tsk.xsl	strict/repair-tsk-6.1.xsl	dc8f147c1ca934af8ce5b15eab53ddddf96dc9017ca428b3a420801b30cf92a0
 hide	6.1/tsk.xsl	id	print-select
@@ -1724,7 +1724,7 @@ select	7.0/tsk.xsl	id-prefix	div-
 select	7.0/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	7.0/tsk.xsl	id-prefix	div-visiidid-
 select	7.0/tsk.xsl	id-prefix	print-
-entry	7.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 6 the page does not show the coded result of a pathology examination, and neither does strict: TEHIK's sample says that it repeats the pathology diagnosis, which TEHIK is asked to confirm
+entry	7.0/vastusSaatekirjale.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 6 the page does not show the coded result of a pathology examination, and neither does strict: the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm
 resource	7.0/vastusSaatekirjale.xsl	7.0/vastusSaatekirjale.xsl	39c8b925887de89e8547399e3804fb803775975528f8e8c203d1af7dc02ad48f
 hide	7.0/vastusSaatekirjale.xsl	class	show-in-print
 hide	7.0/vastusSaatekirjale.xsl	class	show-text-in-print
