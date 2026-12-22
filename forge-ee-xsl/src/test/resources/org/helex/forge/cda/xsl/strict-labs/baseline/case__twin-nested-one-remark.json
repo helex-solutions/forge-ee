@@ -1,0 +1,593 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014",
+      "raw": "16.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühel",
+        "raw": "ühel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "147",
+          "raw": "147"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: hemolüüs",
+        "raw": "Tulemuse märkus: hemolüüs"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühel",
+        "raw": "ühel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "140",
+          "raw": "140"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühine ja ühel",
+        "raw": "ühine ja ühel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: ühine",
+        "raw": "Tulemuse märkus: ühine"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühine ja ühel",
+        "raw": "ühine ja ühel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: ühine teise",
+        "raw": "Tulemuse märkus: ühine\n                                          teise"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "ühine",
+        "raw": "ühine"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: ühine",
+        "raw": "Tulemuse märkus: ühine"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "sama",
+        "raw": "sama"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: sama",
+        "raw": "Tulemuse märkus: sama"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "sama ja ühine",
+        "raw": "sama ja ühine"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: ühine sama",
+        "raw": "Tulemuse märkus: ühine\n                                          sama"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "ühel",
+        "raw": "ühel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "ühel",
+        "raw": "ühel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse märkus: teise",
+        "raw": "Tulemuse märkus: teise"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "sama",
+        "raw": "sama"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        },
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 2,
+       "remark": {
+        "text": "Tulemuse märkus: sama",
+        "raw": "Tulemuse märkus: sama"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "ühel",
+        "raw": "ühel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "ühel",
+        "raw": "ühel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse märkus: teise",
+        "raw": "Tulemuse märkus: teise"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "sama",
+        "raw": "sama"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse märkus: sama",
+        "raw": "Tulemuse märkus: sama"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "sama",
+        "raw": "sama"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Tulemuse märkus: sama",
+        "raw": "Tulemuse märkus: sama"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

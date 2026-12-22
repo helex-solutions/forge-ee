@@ -267,6 +267,7 @@ class LabViewEquivalenceTest {
             String name = file.getFileName().toString().replaceFirst("\\.json$", "");
             byte[] cda = Files.readAllBytes(documents.get(name));
             String[] expectation = expected.getOrDefault(name, new String[] {name, "match"});
+            if (expectation[1].equals("skip")) continue;
             String outcome;
             try {
                 var result = CdaStylesheets.renderStrict(cda, options);
@@ -362,6 +363,66 @@ class LabViewEquivalenceTest {
         }
     }
 
+    /** A plain number written as text is compared, so a bound that the script reads only in part refuses it too. */
+    @Test
+    void aTextComparedWithABoundReadInPartIsRefused() throws Exception {
+        String document = Files.readString(documents().get("case__twin-number-in-part"));
+        String text = document.replaceFirst(
+                "<value xsi:type=\"PQ\" value=\"3.2\"[^>]*/>", "<value xsi:type=\"ST\">3.2</value>");
+        assertTrue(text.contains(">3.2<"), "the case has the result");
+        var shown = run(text.getBytes(StandardCharsets.UTF_8));
+        assertTrue(shown.html().contains("<strong>3.2</strong> (!)"), "below its range");
+        String comma = text.replace("value=\"3.5\"", "value=\"3,5\"");
+        assertTrue(!comma.equals(text), "the case has the bound");
+        String refusal = run(comma.getBytes(StandardCharsets.UTF_8)).refusal();
+        assertTrue(refusal != null && refusal.contains("a result or a bound that is not a plain number"), refusal);
+    }
+
+    /** Two units beside one result written as text: nobody can say which is its own, and only that cell gives way. */
+    @Test
+    void aTextWithTwoUnitsGivesWayAlone() throws Exception {
+        String document = Files.readString(documents().get("case__defect-text-results"));
+        var holder = Pattern.compile(
+                        "(<value xsi:type=\"ED\">21\\.0</value>\\s*)(<value xsi:type=\"PQ\" unit=\"[^\"]+\"/>)")
+                .matcher(document);
+        assertTrue(holder.find(), "the case has such a result");
+        String two = document.substring(0, holder.end())
+                + holder.group(2).replaceFirst("unit=\"[^\"]+\"", "unit=\"mol/L\"")
+                + document.substring(holder.end());
+        var one = LabTable.fromStrict(
+                Jsoup.parse(run(document.getBytes(StandardCharsets.UTF_8)).html())
+                        .body(),
+                List.of());
+        var gone = LabTable.fromStrict(
+                Jsoup.parse(run(two.getBytes(StandardCharsets.UTF_8)).html()).body(), List.of());
+        assertEquals(0, LabTable.unshown(one));
+        assertEquals(1, LabTable.unshown(gone));
+    }
+
+    /** The words for a result in another unit: Estonian, unless the document is Russian or English. */
+    @Test
+    void theWordsForAnotherUnitFollowTheLanguageOfTheDocument() throws Exception {
+        String document = Files.readString(documents().get("case__defect-units"));
+        String code = "<languageCode code=\"";
+        int at = document.indexOf(code) + code.length();
+        assertTrue(at > code.length(), "the document has a language");
+        for (var language : Map.of(
+                        "EST", "[võrdlemata: erinev ühik]",
+                        "FIN", "[võrdlemata: erinev ühik]",
+                        "RUS", "[не сравнивалось: другая единица]",
+                        "eng", "[not compared: different unit]")
+                .entrySet()) {
+            String html = run((document.substring(0, at)
+                                    + language.getKey()
+                                    + document.substring(document.indexOf('"', at)))
+                            .getBytes(StandardCharsets.UTF_8))
+                    .html();
+            assertTrue(html.contains("4.0 " + language.getValue()), language.getKey());
+            for (String other : List.of("[võrdlemata", "[не сравнивалось", "[not compared"))
+                assertEquals(language.getValue().startsWith(other), html.contains(other), language + " " + other);
+        }
+    }
+
     /**
      * T5: the refusals the module can raise, the cases that refuse for each, and the canonical refusal table of
      * PROVENANCE-AND-FIDELITY.md name exactly the same reasons, so the table neither lists a reason the module cannot
@@ -386,7 +447,7 @@ class LabViewEquivalenceTest {
             assertTrue(what.matches("'[^']+'"), "fl:single's second argument is a literal: " + what);
             module.add("several " + what.substring(1, what.length() - 1) + " where the script reads one");
         }
-        assertEquals(17, module.size(), "the module's reasons: " + module);
+        assertEquals(19, module.size(), "the module's reasons: " + module);
 
         java.util.Set<String> cased = new java.util.TreeSet<>();
         for (String[] line : expected.values()) if (List.of("part", "refuse").contains(line[1])) cased.add(line[2]);

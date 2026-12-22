@@ -301,7 +301,8 @@ final class LabTable {
     }
 
     /** Field edits a correction may declare: {@code FIELD: FROM => TO}. */
-    static final List<String> FIELDS = List.of("date", "time", "result", "flag", "remark", "name", "unshown");
+    static final List<String> FIELDS =
+            List.of("date", "time", "result", "flag", "remark", "name", "reference", "unshown");
 
     /** One declared edit of the published table. */
     record Edit(String field, String from, String to) {}
@@ -386,7 +387,11 @@ final class LabTable {
                             }
                             continue;
                         }
-                        String name = row.name(), time = row.time();
+                        String name = row.name(), time = row.time(), reference = row.reference();
+                        if (edit.field().equals("reference") && edit.from().equals(reference)) {
+                            reference = edit.to();
+                            hits[0]++;
+                        }
                         if (edit.field().equals("name") && edit.from().equals(name)) {
                             name = edit.to();
                             hits[0]++;
@@ -407,7 +412,6 @@ final class LabTable {
                             }
                             results.add(r);
                         }
-                        String reference = row.reference();
                         if (edit.field().equals("unshown") && edit.from().equals(row.name())) {
                             for (String cell : edit.to().split(", ")) {
                                 hits[0]++;

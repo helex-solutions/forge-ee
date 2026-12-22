@@ -5,7 +5,8 @@
 #   correct  how the module's table differs from the page's, ;-separated, and nothing else may differ:
 #              TEXT normal|abnormal   the next result the page shows as "undefined" (status corrections)
 #              FIELD: FROM => TO      every date, time, result, flag (by result), remark (TO "-" removes the row)
-#                                     or name equal to FROM; an edit that matches nothing fails
+#                                     name
+#                                     or reference equal to FROM; an edit that matches nothing fails
 #              base: NAME             start from the page's drawing of another document (a twin) instead
 #   skip     why the document is not compared
 # A fourth column, wrapped N, takes exactly N line breaks the page draws where the module draws a space as that space.
@@ -98,7 +99,43 @@ case__defect-nested-whole	correct	base: case__twin-nested-whole
 case__defect-nested-named	correct	base: case__twin-nested-named
 case__defect-nested-once	correct	base: case__twin-nested-once
 case__defect-nested-status	correct	base: case__twin-nested-status; result: 147 => tellitud; result: 140 => tellitud
-case__defect-nested-too-deep	part	a result deeper than the script reads	unshown: üks => result; unshown: kaks => result; unshown: kolm => result
+# A result in another unit than its reference is not compared and says so; a number written as text is compared; each
+# analysis stands under its own date (owner decisions 2026-12-22, rows 15 to 17).
+# In the published samples one result has 10^9/L and its reference 10*9/L: compared, and both stand on the page.
+sample__CDA_Ambulatoorne	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__CDA_Epikriis	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__CDA_Paevaravi	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__readable_EPICRISIS_INPATIENT_V9	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__readable_EPICRISIS_OUTPATIENT_V10	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__readable_REFERRAL_E_CONSULTATION_V4	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__readable_REFERRAL_E_CONSULTATION_V5	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__readable_REFERRAL_INPATIENT_V3	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__readable_REFERRAL_NURSING_V3	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__readable_REFERRAL_OUTPATIENT_V4	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__referral_Saatekiri_ambulatoorsele_vastuvotule	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__referral_Saatekiri_e-konsultatsioonile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__referral_Saatekiri_haiglaravile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+sample__referral_Saatekiri_oendusabiteenusele	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+case__defect-units	correct	base: case__twin-units
+case__defect-units-two-bounds	refuse	bounds in two units
+case__defect-text-results	correct	base: case__twin-text-results
+case__defect-dates	correct	base: case__twin-dates
+case__defect-two-sample-days	refuse	an analysis with samples of different days
+case__defect-nested-too-deep	part	a result deeper than the script reads	unshown: üks => result
+case__defect-nested-too-deep-2	part	a result deeper than the script reads	unshown: kaks => result
+case__defect-nested-too-deep-3	part	a result deeper than the script reads	unshown: kolm => result
+case__defect-nested-two-steps	part	a result deeper than the script reads	unshown: üks => result
+case__defect-nested-deep-null	correct	base: case__twin-nested-deep-null
+case__defect-nested-text-reference	correct	base: case__twin-nested-text-reference
+case__defect-nested-units	correct	base: case__twin-nested-units
+case__defect-nested-remarks	correct	base: case__twin-nested-remarks
+case__defect-nested-coded-reference	correct	base: case__twin-nested-coded-reference
+case__defect-nested-own-text	correct	base: case__twin-nested-own-text
+case__defect-nested-one-remark	correct	base: case__twin-nested-one-remark
+case__defect-nested-own-null	correct	base: case__twin-nested-own-null
+case__matrix-1	skip	read entry by entry in LabViewMatrixTest
+case__matrix-2	skip	read entry by entry in LabViewMatrixTest
+case__matrix-3	skip	read entry by entry in LabViewMatrixTest
 case__defect-8.0-nested	correct	flag: 147 => abnormal
 # What cannot be shown takes no more than its cell; only what forms the groups takes the table.
 case__defect-group-time	part	a time the script shows as NaN	unshown table
