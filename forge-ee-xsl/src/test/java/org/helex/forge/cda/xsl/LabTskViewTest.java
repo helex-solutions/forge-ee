@@ -531,6 +531,21 @@ class LabTskViewTest {
         assertUnsafe(changed(version, "unit-first", end, more.formatted("201405170900")));
     }
 
+    /** An analysis of two materials names both, once each: its result does not say which it comes from. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void everyMaterialOfAnAnalysisIsNamed(String version) throws Exception {
+        String end = "</ext:productOf></ext:specimen>";
+        String more = end + "<ext:specimen><ext:specimenNatural><ext:code code=\"U\" displayName=\"%s\"/>"
+                + "</ext:specimenNatural></ext:specimen>";
+        List<String> one = strict(version, "unit-first");
+        assertEquals("# 16.05.2014 | VERI", one.get(0));
+        assertEquals(one, words(changed(version, "unit-first", end, more.formatted("veri")), 0));
+        List<String> both = words(changed(version, "unit-first", end, more.formatted("Uriin")), 0);
+        assertEquals("# 16.05.2014 | VERI, URIIN", both.get(0));
+        assertEquals(one.subList(1, one.size()), both.subList(1, both.size()));
+    }
+
     /** A result deeper than the table reads would be lost without a sign, so its analysis has the words. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})

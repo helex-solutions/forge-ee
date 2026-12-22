@@ -24,7 +24,8 @@
   - Long texts (product owner, 2026-12-22). The page cuts a result and an interpretation after 250 characters. Here
     they are whole; a run without a break may go on to the next line (wbr), which adds no character.
   - Material. The page names the material of a group's first analysis for all of them, though it groups by the
-    material's code alone. Here two names are two groups. Product owner, 2026-12-22.
+    material's code alone. Here two names are two groups. Product owner, 2026-12-22. An analysis of several materials has
+    all their names in the heading, where the page has the first: its results do not say which one they come from.
   - Results one level deeper than their analysis: as in labs.xsl (its correction row 14), which has the whole rule.
 -->
 <xsl:stylesheet version="3.0"
@@ -98,7 +99,7 @@
         <xsl:if test="count(distinct-values(fl:attr-list($sampled, 'value')[. != ''] ! substring(., 1, 8))) gt 1">
           <xsl:sequence select="fl:refuse-document('an analysis with samples of different days')"/>
         </xsl:if>
-        <fl:p index="{position()}" material="{upper-case((fl:first-attr($material, 'displayName'), '')[1])}"
+        <fl:p index="{position()}" material="{string-join(distinct-values(fl:attr-list($material, 'displayName')[normalize-space(.) != ''] ! upper-case(.)), ', ')}"
             code="{(fl:first-attr($material, 'code'), '')[1]}" time="{$time}" day="{substring($time, 1, 8)}"
             report="{(fl:first-attr(fl:path($p, 'reference/externalDocument/id'), 'extension'), '')[1]}"/>
       </xsl:for-each>
