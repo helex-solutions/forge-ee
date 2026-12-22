@@ -2495,7 +2495,7 @@ resource	8.0/tsk_t.xsl	strict/labs-tsk.xsl	881ec27df0fb7d782ec6343246856ad30c33c
 resource	8.0/tsk_t.xsl	strict/labs.xsl	4df484ac6af2178963d03e2f67071b57d6e78fd91d18c4276da6fe6db7ca8758
 resource	8.0/tsk_t.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
 resource	8.0/tsk_t.xsl	strict/controls-tsk-t-8.0.xsl	cb5e557e8dffb11cab5d045c6129e4e0c9325b9bd0837d1fd0e948aaf27dad01
-resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	f29d0687405124259da28cb0dcd91b3068ccbf43af5bdd7f8eafa71c72fad857
+resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	245eccab0168eb1255630fb812257b85a2ef64f8fa7286e18ce29c2c15985723
 hide	8.0/tsk_t.xsl	id	print-select
 hide	8.0/tsk_t.xsl	class	show-in-print
 hide	8.0/tsk_t.xsl	class	show-text-in-print
@@ -3244,7 +3244,7 @@ entry	8.1/tsk_t.xsl	pilot	description of the state of health for a health profes
 resource	8.1/tsk_t.xsl	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	8.1/tsk_t.xsl	strict/labs-tsk.xsl	881ec27df0fb7d782ec6343246856ad30c33c663eb47e62a02813f2fb4e05e40
 resource	8.1/tsk_t.xsl	strict/labs.xsl	4df484ac6af2178963d03e2f67071b57d6e78fd91d18c4276da6fe6db7ca8758
-resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	f29d0687405124259da28cb0dcd91b3068ccbf43af5bdd7f8eafa71c72fad857
+resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	245eccab0168eb1255630fb812257b85a2ef64f8fa7286e18ce29c2c15985723
 hide	8.1/tsk_t.xsl	id	print-select
 hide	8.1/tsk_t.xsl	class	show-in-print
 hide	8.1/tsk_t.xsl	class	show-text-in-print
@@ -3668,7 +3668,7 @@ entry	8.2/tsk_t.xsl	pilot	description of the state of health for a health profes
 resource	8.2/tsk_t.xsl	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	8.2/tsk_t.xsl	strict/labs-tsk.xsl	881ec27df0fb7d782ec6343246856ad30c33c663eb47e62a02813f2fb4e05e40
 resource	8.2/tsk_t.xsl	strict/labs.xsl	4df484ac6af2178963d03e2f67071b57d6e78fd91d18c4276da6fe6db7ca8758
-resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	f29d0687405124259da28cb0dcd91b3068ccbf43af5bdd7f8eafa71c72fad857
+resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	245eccab0168eb1255630fb812257b85a2ef64f8fa7286e18ce29c2c15985723
 hide	8.2/tsk_t.xsl	id	print-select
 hide	8.2/tsk_t.xsl	class	show-in-print
 hide	8.2/tsk_t.xsl	class	show-text-in-print
@@ -4529,7 +4529,7 @@ entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health profes
 resource	9.0/tsk_t.xsl	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	9.0/tsk_t.xsl	strict/labs-tsk.xsl	881ec27df0fb7d782ec6343246856ad30c33c663eb47e62a02813f2fb4e05e40
 resource	9.0/tsk_t.xsl	strict/labs.xsl	4df484ac6af2178963d03e2f67071b57d6e78fd91d18c4276da6fe6db7ca8758
-resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	f29d0687405124259da28cb0dcd91b3068ccbf43af5bdd7f8eafa71c72fad857
+resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	245eccab0168eb1255630fb812257b85a2ef64f8fa7286e18ce29c2c15985723
 hide	9.0/tsk_t.xsl	id	print-select
 hide	9.0/tsk_t.xsl	class	show-in-print
 hide	9.0/tsk_t.xsl	class	show-text-in-print

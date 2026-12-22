@@ -1,6 +1,7 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
@@ -248,6 +249,126 @@ class StrictTskTStatesTest {
             if (text && !page.contains("lisatud tekst")) lost.add("text of " + kind(all.get(i)));
         }
         assertEquals(Set.of(), lost);
+    }
+
+    /** The same with an entry that is no observation: its name stands on the page with the words. */
+    @ParameterizedTest
+    @ValueSource(strings = {"act", "supply", "procedure"})
+    void anEntryOfAnotherKindIsNamed(String name) throws Exception {
+        byte[] cda = Files.readAllBytes(resource("strict-pages/cases/8.2/CDA_TSK_Tervishoiutootajale.xml"));
+        List<Element> all = entries(parsed(cda));
+        Set<String> seen = new HashSet<>(), lost = new TreeSet<>();
+        for (int i = 0; i < all.size(); i++) {
+            String kind = kind(all.get(i));
+            if (kind.startsWith("/ANA") || !seen.add(kind)) continue;
+            org.w3c.dom.Document changed = parsed(cda);
+            Element relationship = element(changed, "entryRelationship", ""),
+                    entry = element(changed, name, ""),
+                    code = element(changed, "code", "");
+            code.setAttribute("displayName", "alumine nimi");
+            entry.appendChild(code);
+            relationship.appendChild(entry);
+            entries(changed).get(i).appendChild(relationship);
+            if (!page(serialized(changed)).body().text().contains("alumine nimi")) lost.add(kind);
+        }
+        assertEquals(Set.of(), lost);
+    }
+
+    /** What a prescription or a certificate says beside its diagnosis stands there once, with its name. */
+    @Test
+    void aTextBesideADiagnosisStandsOnce() throws Exception {
+        byte[] cda = Files.readAllBytes(resource("strict-pages/cases/8.2/CDA_TSK_Tervishoiutootajale.xml"));
+        List<Element> all = entries(parsed(cda));
+        Set<String> seen = new HashSet<>();
+        for (int i = 0; i < all.size(); i++) {
+            String kind = kind(all.get(i));
+            // The entries themselves, not what stands below them.
+            if (!kind.matches("/(DRUG|DOC)/[^/]*") || !seen.add(kind)) continue;
+            for (String code : List.of("X", "DGN")) {
+                org.w3c.dom.Document changed = parsed(cda);
+                Element relationship = element(changed, "entryRelationship", ""),
+                        observation = element(changed, "observation", ""),
+                        name = element(changed, "code", ""),
+                        value = element(changed, "value", "palavik");
+                name.setAttribute("code", code);
+                name.setAttribute("displayName", "Alanimi");
+                value.setAttributeNS("http://www.w3.org/2001/XMLSchema-instance", "xsi:type", "ST");
+                observation.appendChild(name);
+                observation.appendChild(value);
+                observation.appendChild(element(changed, "text", "lisatud tekst"));
+                relationship.appendChild(observation);
+                entries(changed).get(i).appendChild(relationship);
+                String page = page(serialized(changed)).body().text();
+                assertEquals(2, page.split("palavik", -1).length, kind + code);
+                assertEquals(2, page.split("lisatud tekst", -1).length, kind + code);
+                if (code.equals("X")) assertTrue(page.contains("Alanimi: palavik, lisatud tekst"), kind);
+            }
+        }
+        assertTrue(seen.size() > 1, seen.toString());
+    }
+
+    /** The text of a vaccination with two substances belongs to neither of them. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void theTextOfAVaccinationWithTwoSubstancesHasItsOwnRow(String version) throws Exception {
+        String cda = document(version, "vaccinations");
+        int own = cda.lastIndexOf("<entry>", cda.indexOf("Sama päev")), end = cda.indexOf("</entry>", own);
+        String entry = cda.substring(own, end);
+        var given = java.util.regex.Pattern.compile(
+                        "(?s)<entryRelationship\\b[^>]*>(?:(?!</entryRelationship>).)*<substanceAdministration.*?</entryRelationship>")
+                .matcher(entry);
+        assertTrue(given.find());
+        String denied = given.group().replace("<substanceAdministration>", "<substanceAdministration negationInd=\"true\">");
+        assertFalse(denied.equals(given.group()));
+        entry = entry.substring(0, given.start()) + "<text>Talus hästi</text>" + denied + entry.substring(given.start());
+        List<List<String>> rows = rows(
+                cda.substring(0, cda.indexOf("<entry>")) + entry + cda.substring(cda.indexOf("</section>", own) - 8),
+                "Immuniseerimise kuupäev");
+        assertEquals(
+                List.of(
+                        List.of("01.01.2021", WORDS, "01.01.2031"),
+                        GIVEN,
+                        List.of("01.01.2021", "Immuniseerimine: Talus hästi")),
+                rows);
+    }
+
+    /** A result below a study says what it is of, unless its name is that of the study or says nothing. */
+    @Test
+    void theResultOfAStudyHasItsName() throws Exception {
+        byte[] cda = Files.readAllBytes(resource("strict-pages/cases/8.2/CDA_TSK_Tervishoiutootajale.xml"));
+        int study = 0;
+        List<Element> all = entries(parsed(cda));
+        while (!kind(all.get(study)).startsWith("/PROC")) study++;
+        for (String name : List.of("Alanimi", "Uuring")) {
+            for (int results = 1; results < 3; results++) {
+                org.w3c.dom.Document changed = parsed(cda);
+                Element entry = entries(changed).get(study);
+                for (Node n = entry.getFirstChild(), next; n != null; n = next) {
+                    next = n.getNextSibling();
+                    if (n instanceof Element e && Set.of("entryRelationship", "text", "value").contains(e.getLocalName()))
+                        entry.removeChild(n);
+                }
+                for (int i = 0; i < results; i++) {
+                    Element relationship = element(changed, "entryRelationship", ""),
+                            observation = element(changed, "observation", ""),
+                            code = element(changed, "code", "");
+                    code.setAttribute("displayName", name);
+                    observation.appendChild(code);
+                    observation.appendChild(element(changed, "text", "kirjeldus" + i));
+                    if (i == 0) {
+                        Element value = element(changed, "value", "leid");
+                        value.setAttributeNS("http://www.w3.org/2001/XMLSchema-instance", "xsi:type", "ST");
+                        observation.appendChild(value);
+                    }
+                    relationship.appendChild(observation);
+                    entry.appendChild(relationship);
+                }
+                String page = page(serialized(changed)).body().text(), before = name.equals("Uuring") ? "" : name + ": ";
+                assertTrue(page.contains("kirjeldus0 " + before + "leid"), page);
+                if (results == 2) assertTrue(page.contains(" " + before + "kirjeldus1"), page);
+                if (before.isEmpty()) assertFalse(page.contains("Uuring: leid"), page);
+            }
+        }
     }
 
     private static Element element(org.w3c.dom.Document document, String name, String text) {
