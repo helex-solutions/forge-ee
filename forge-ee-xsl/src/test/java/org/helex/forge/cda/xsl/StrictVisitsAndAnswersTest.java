@@ -9,13 +9,11 @@ import static org.helex.forge.cda.xsl.StrictEvidence.read;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
-import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
 
@@ -423,7 +421,7 @@ class StrictVisitsAndAnswersTest {
 
     /** A document written under a prefix has it in its narrative too, which this page copies as it is. */
     @Test
-    void boldTextUnderAPrefixIsShownAndALineBreakUnderOneIsRefused() throws Exception {
+    void boldTextUnderAPrefixIsShownAndALineBreakUnderOneGivesWay() throws Exception {
         String sample = null;
         for (StrictPages.Page page : pages())
             if (page.entry().equals("5.1/ambulatoorne.xsl")) sample = new String(page.cda(), StandardCharsets.UTF_8);
@@ -437,9 +435,10 @@ class StrictVisitsAndAnswersTest {
                 .eachText()
                 .contains("Anamneesi oluline tekst"));
         byte[] broken = prefixed.replace("Anamneesi tekst ", "1<ns:br/>0").getBytes(StandardCharsets.UTF_8);
-        assertEquals(
-                "UNSAFE_FIDELITY",
-                assertThrows(CdaXmlException.class, () -> strict(broken)).getMessage());
+        var page = CdaStylesheets.renderStrict(broken, OPTIONS);
+        assertEquals(1, page.unprocessedParts());
+        assertFalse(
+                Jsoup.parse(page.html()).select("p").eachText().contains("10"), "the page would read 1 and 0 as 10");
     }
 
     private static org.jsoup.nodes.Document strict(byte[] cda) {

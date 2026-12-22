@@ -144,11 +144,11 @@ class StrictCertificatesTest {
 
     /**
      * The page copies the marks of a free text as they are written. A browser does not know a prefixed one: it runs two
-     * lines together and draws 10 to the ninth as 109. Strict refuses such a document and shows the unprefixed marks.
+     * lines together and draws 10 to the ninth as 109. In strict such a text gives way; unprefixed marks are shown.
      */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})
-    void aPrefixedMarkInAFreeTextIsRefused(String version) throws Exception {
+    void aFreeTextWithAPrefixedMarkGivesWay(String version) throws Exception {
         String sample = new String(tsk(version), StandardCharsets.UTF_8);
         String content = "<ns:content>Anamneesi tekst</ns:content>";
         assertTrue(sample.contains(content));
@@ -158,9 +158,18 @@ class StrictCertificatesTest {
             StrictEvidence.compare(version + "/tsk.xsl", plain);
             byte[] prefixed = sample.replace(content, "<ns:content>" + mark.replace("%s", "ns:") + "</ns:content>")
                     .getBytes(StandardCharsets.UTF_8);
-            var refusal = assertThrows(
-                    CdaXmlException.class, () -> CdaStylesheets.renderStrict(prefixed, StrictEvidence.OPTIONS), mark);
-            assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), mark);
+            var page = CdaStylesheets.renderStrict(prefixed, StrictEvidence.OPTIONS);
+            assertEquals(sample.split(content, -1).length - 1, page.unprocessedParts(), mark);
+            // The page without the change, with the words where the text stood: the paragraph holds its label too.
+            var whole = Jsoup.parse(
+                    CdaStylesheets.renderStrict(sample.getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS)
+                            .html());
+            var shown = Jsoup.parse(page.html()).body();
+            shown.child(0).remove();
+            assertEquals(
+                    whole.body().text().replace("Anamnees Anamneesi tekst", StrictParts.Words.EST.part),
+                    shown.text(),
+                    mark);
         }
     }
 
@@ -397,20 +406,32 @@ class StrictCertificatesTest {
 
     /**
      * Infant details without a single value: the page draws their table 0% wide. It would hold nothing, but a width of
-     * zero is none a reviewer can accept, so the document is refused.
+     * zero is none a reviewer can accept, so the table gives way and its heading stays.
      */
     @ParameterizedTest
     @ValueSource(strings = {"7.0", "8.0", "9.0"})
-    void infantDetailsWithoutAnyValueAreRefused(String version) throws Exception {
+    void infantDetailsWithoutAnyValueGiveWay(String version) throws Exception {
         byte[] cda = infantDetailsWithoutValues(version);
         String page = CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html();
         assertTrue(page.contains("style=\"width: 0%\""), "the case the test is about");
-        var refusal =
-                assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
-        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+        var strict = CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS);
+        assertEquals(1, strict.unprocessedParts());
+        // The page of the notice with its values, but for the words where their table stood under its heading.
+        var whole = strict(deathNotice(version, "CDA_Perinataalsurma_pohjuse_teatis"));
+        var table = whole.select("table").stream()
+                .filter(t -> t.text().contains("Sündinud laste arv")
+                        && t.select("table").size() == 1)
+                .findFirst()
+                .orElseThrow();
+        table.replaceWith(new org.jsoup.nodes.Element("div").text(StrictParts.Words.EST.part));
+        var shown = Jsoup.parse(strict.html()).body();
+        assertEquals(StrictParts.Words.EST.topLine, shown.child(0).text());
+        shown.child(0).remove();
+        assertEquals(whole.body().text(), shown.text());
+        assertTrue(shown.text().contains("Imiku surma täpsustavad andmed " + StrictParts.Words.EST.part));
     }
 
-    /** A notice that says nothing about the infant has no such table, so the refusal above does not touch it. */
+    /** A notice that says nothing about the infant has no such table, so nothing gives way in it. */
     @ParameterizedTest
     @ValueSource(strings = {"7.0", "8.0", "9.0"})
     void aNoticeWithoutInfantDetailsIsShown(String version) throws Exception {

@@ -20,8 +20,8 @@ import org.jsoup.parser.Parser;
 /**
  * Builds the strict output: parses the transformation's serialized HTML as a browser would, then builds a new tree
  * from an allowlist (HTML-POLICY.md). Trust comes only from the per-render markers the instrumented stylesheet wrote
- * on catalogued sites; a class, id or marker a document carries is never trusted. Whatever cannot be classified
- * safely fails the whole render; no partial HTML leaves this class.
+ * on catalogued sites; a class, id or marker a document carries is never trusted. A part that cannot be shown safely gives
+ * way to the unprocessable words ({@link StrictParts}); what has no place on the page fails the whole render.
  */
 final class StrictHtmlReconstructor {
     static final Set<String> ALLOWED = Set.of(
@@ -276,18 +276,23 @@ final class StrictHtmlReconstructor {
 
     private StrictHtmlReconstructor() {}
 
+    /** The strict HTML, and the number of parts in it that gave way to the unprocessable words. */
+    record Page(String html, int parts) {}
+
     /**
      * The strict HTML for one render.
      *
      * @param nonce the render's marker secret, as passed to the instrumented stylesheet
      * @param entry the catalogue entry the stylesheet was instrumented from
+     * @param words the words for a part that cannot be shown, in the language of the document
      */
-    static String reconstruct(
+    static Page reconstruct(
             byte[] intermediate,
             int maxIntermediateBytes,
             int maxHtmlBytes,
             String nonce,
-            StrictCatalogue.Entry entry) {
+            StrictCatalogue.Entry entry,
+            StrictParts.Words words) {
         if (maxIntermediateBytes <= 0 || maxHtmlBytes <= 0)
             throw new IllegalArgumentException("limits must be positive");
         if (nonce == null || nonce.length() < 32 || entry == null)
@@ -313,16 +318,24 @@ final class StrictHtmlReconstructor {
         if (parsed.body().nextSibling() != null || parsed.body().parent().nextSibling() != null) {
             throw new CdaXmlException("UNSAFE_FIDELITY");
         }
-        Walk walk = new Walk(nonce, entry, new java.util.ArrayList<>());
-        Document out = Document.createShell("");
-        out.outputSettings().prettyPrint(false).charset(StandardCharsets.UTF_8);
-        // The head is classified like the body so an unmarked style there fails too; only its title is kept: the text
-        // of the first title the walk keeps, never one at a DROP site.
-        Element discard = new Element("div");
-        for (Node node : parsed.head().childNodes()) walk.copy(node, discard, 0, false, true);
-        if (!walk.titles().isEmpty() && !walk.titles().get(0).isEmpty())
-            out.title(walk.titles().get(0));
-        for (Node node : parsed.body().childNodes()) walk.copy(node, out.body(), 0, false, false);
+        Walk walk;
+        Document out;
+        for (int pass = 0; ; pass++) {
+            walk = new Walk(nonce, entry, words);
+            out = Document.createShell("");
+            out.outputSettings().prettyPrint(false).charset(StandardCharsets.UTF_8);
+            // The head is classified like the body so an unmarked style there fails too; only its title is kept: the
+            // text of the first title the walk keeps, never one at a DROP site. Nothing in it has a place on the page.
+            Element discard = new Element("div");
+            for (Node node : parsed.head().childNodes()) walk.copy(node, discard, 0, false, true);
+            if (!walk.problems.isEmpty()) throw new CdaXmlException("UNSAFE_FIDELITY");
+            if (!walk.titles.isEmpty() && !walk.titles.get(0).isEmpty()) out.title(walk.titles.get(0));
+            for (Node node : parsed.body().childNodes()) walk.copy(node, out.body(), 0, false, false);
+            if (walk.problems.isEmpty()) break;
+            if (pass == StrictParts.MAX_PASSES) throw new CdaXmlException("UNSAFE_FIDELITY");
+            StrictParts.replace(walk.problems, nonce, true, walk::markerKept);
+        }
+        if (walk.parts > 0) out.body().prependElement("p").text(words.topLine);
         String html;
         try {
             LimitedBytes bytes = new LimitedBytes(maxHtmlBytes);
@@ -336,7 +349,7 @@ final class StrictHtmlReconstructor {
         }
         if (html.contains(nonce)) throw new CdaXmlException("RENDER_FAILED");
         requireStable(html, out);
-        return html;
+        return new Page(html, walk.parts);
     }
 
     /**
@@ -351,22 +364,29 @@ final class StrictHtmlReconstructor {
     }
 
     /**
-     * Rule 8: reads an inline style against the allowlist. Returns whether it carries {@code display:block}; fails the
-     * render on any declaration outside {@link #NEUTRAL_STYLES} and on a forbidden character.
+     * Rule 8: reads an inline style against the allowlist. Returns whether it carries {@code display:block}; any
+     * declaration outside {@link #NEUTRAL_STYLES} and any forbidden character is a problem of its element.
      */
     static boolean blockStyle(String style) {
         String lowered = asciiLower(style);
-        for (String forbidden : STYLE_FORBIDDEN)
-            if (lowered.contains(forbidden)) throw new CdaXmlException("UNSAFE_FIDELITY");
+        for (String forbidden : STYLE_FORBIDDEN) if (lowered.contains(forbidden)) throw problem();
         boolean block = false;
         for (String piece : lowered.split(";", -1)) {
             int colon = piece.indexOf(':');
             if (colon < 0) continue;
             String declaration = cssTrim(piece.substring(0, colon)) + ":" + cssTrim(piece.substring(colon + 1));
             if (declaration.equals(CARRIED_BLOCK)) block = true;
-            else if (!NEUTRAL_STYLES.contains(declaration)) throw new CdaXmlException("UNSAFE_FIDELITY");
+            else if (!NEUTRAL_STYLES.contains(declaration)) throw problem();
         }
         return block;
+    }
+
+    /** Rule 1: whether an element of this name is listed, or known to draw its content in the line. */
+    static boolean isKnown(String tag) {
+        return ALLOWED.contains(tag)
+                || BLOCKS.contains(tag)
+                || UNWRAPPED.contains(tag)
+                || PREFIXED_CONTENT.matcher(tag).matches();
     }
 
     /**
@@ -391,9 +411,52 @@ final class StrictHtmlReconstructor {
         return s.replaceAll("^[ \\t\\n\\r\\f]+|[ \\t\\n\\r\\f]+$", "");
     }
 
-    private record Walk(String nonce, StrictCatalogue.Entry entry, java.util.List<String> titles) {
+    /** Thrown at the element with the problem, and caught where that element is copied. */
+    private static final class PartProblem extends RuntimeException {
+        private final StrictParts.Reach reach;
+
+        PartProblem(StrictParts.Reach reach) {
+            super(null, null, false, false);
+            this.reach = reach;
+        }
+    }
+
+    private static PartProblem problem() {
+        return new PartProblem(StrictParts.Reach.PART);
+    }
+
+    /** One copy of the page. It collects its problems; a page with any is copied again without those parts. */
+    private static final class Walk {
+        private final String nonce;
+        private final StrictCatalogue.Entry entry;
+        private final StrictParts.Words words;
+        private final java.util.List<String> titles = new java.util.ArrayList<>();
+        private final java.util.List<StrictParts.Problem> problems = new java.util.ArrayList<>();
+        private int parts;
+
+        Walk(String nonce, StrictCatalogue.Entry entry, StrictParts.Words words) {
+            this.nonce = nonce;
+            this.entry = entry;
+            this.words = words;
+        }
 
         void copy(Node source, Element target, int depth, boolean preline, boolean inHead) {
+            try {
+                copyNode(source, target, depth, preline, inHead);
+            } catch (PartProblem ex) {
+                problems.add(new StrictParts.Problem(source, ex.reach));
+            }
+        }
+
+        /** The marker a replaced element keeps: that of a reviewed site which is shown. */
+        private String markerKept(Element element) {
+            StrictCatalogue.Record record = record(element);
+            return record == null || record.action() != StrictCatalogue.Action.KEEP
+                    ? null
+                    : element.attr(StrictInstrumenter.MARKER);
+        }
+
+        private void copyNode(Node source, Element target, int depth, boolean preline, boolean inHead) {
             if (depth > MAX_DEPTH) throw new CdaXmlException("LIMIT_EXCEEDED");
             if (source instanceof TextNode text) {
                 appendText(target, text.getWholeText(), preline);
@@ -401,6 +464,13 @@ final class StrictHtmlReconstructor {
             }
             if (!(source instanceof Element element)) return; // comments, doctypes, processing instructions
             String tag = element.normalName();
+            if (StrictParts.isPlace(element, nonce)) {
+                target.appendChild(new TextNode(words.part));
+                parts++;
+                return;
+            }
+            // What follows up to the inline styles is also checked before the page is written as HTML, where the part
+            // still has its place (StrictResultTree). Found only here, it may have taken more with it: the page fails.
             StrictCatalogue.Record record = record(element);
             if (record != null) {
                 switch (record.action()) {
@@ -438,46 +508,38 @@ final class StrictHtmlReconstructor {
                     titles.add(element.text());
                     return;
                 }
-                if (UNSAFE.contains(tag) || CONTAINERS.contains(tag) || hidden(element)) {
-                    throw new CdaXmlException("UNSAFE_FIDELITY");
-                }
+                if (UNSAFE.contains(tag) || CONTAINERS.contains(tag)) throw new CdaXmlException("UNSAFE_FIDELITY");
+                if (hidden(element)) throw problem();
             }
-            // Rule 1: an element that is neither listed nor known to draw inline with its content fails.
-            if (!(ALLOWED.contains(tag)
-                    || BLOCKS.contains(tag)
-                    || UNWRAPPED.contains(tag)
-                    || PREFIXED_CONTENT.matcher(tag).matches())) {
-                throw new CdaXmlException("UNSAFE_FIDELITY");
-            }
+            if (!isKnown(tag)) throw new CdaXmlException("UNSAFE_FIDELITY");
             boolean flagged = element.classNames().stream().anyMatch(entry.flagClasses()::contains);
             // Rule 12: only a reviewed site may say that a finding is abnormal.
             if (flagged && (record == null || !(tag.equals("td") || tag.equals("th") || tag.equals("span")))) {
-                throw new CdaXmlException("UNSAFE_FIDELITY");
+                throw problem();
             }
             boolean childPreline = preline || element.classNames().stream().anyMatch(entry.prelineClasses()::contains);
             boolean block = false;
-            if (record != null && record.style() != null) {
+            if (record != null && record.style() != null && !StrictParts.isReplaced(element, nonce)) {
                 // Rule 8: the style reviewed at this site and no other; it is left out like every style.
-                if (!StrictPlaceStyle.matches(record.style(), element.attr("style")))
-                    throw new CdaXmlException("UNSAFE_FIDELITY");
+                if (!StrictPlaceStyle.matches(record.style(), element.attr("style"))) throw problem();
             } else block = blockStyle(element.attr("style"));
             boolean rebuilt = (block && !(BLOCK_ALREADY.contains(tag) || BLOCKS.contains(tag)))
                     || (BLOCKS.contains(tag) && !ALLOWED.contains(tag));
             if (block && ALLOWED.contains(tag) && !INLINE.contains(tag) && !BLOCK_ALREADY.contains(tag)) {
                 // A list item would lose its marker and a table part would leave its row.
-                throw new CdaXmlException("UNSAFE_FIDELITY");
+                throw problem();
             }
             if ((tag.equals("big") || (tag.equals("font") && element.hasAttr("size"))) && shrunk(target)) {
                 // Rule 8: small, sub and sup are kept and each shrinks the text again; big and a font size, which undo
                 // that on the page, are unwrapped, so strict would draw the text smaller than the page, down to 6px.
-                throw new CdaXmlException("UNSAFE_FIDELITY");
+                throw problem();
             }
             if (record != null
                     && record.before() != null
                     && (!record.isNote() || hasResult(element, record.results()))) {
                 // Rules 13 and 14. A heading or paragraph would close an open paragraph when a browser parses the
                 // output.
-                if (inParagraph(target)) throw new CdaXmlException("UNSAFE_FIDELITY");
+                if (inParagraph(target)) throw problem();
                 target.appendElement(record.isNote() ? "p" : "h2").text(record.before());
             }
             Element next;
@@ -485,7 +547,7 @@ final class StrictHtmlReconstructor {
             if (rebuilt && inParagraph(target)) {
                 // Rule 1: on the page the line is a block, which a bdo around it does not reverse; between breaks
                 // inside the bdo strict would reverse it.
-                if (inBdo(target)) throw new CdaXmlException("UNSAFE_FIDELITY");
+                if (inBdo(target)) throw problem();
                 // Rules 1 and 8: a line of its own inside an open paragraph. A div there would close the paragraph when
                 // a browser parses the output, and with it every inline element around the text that follows (a bdo
                 // would stop reversing it), so the line is drawn with breaks and the element keeps its place.
@@ -631,9 +693,9 @@ final class StrictHtmlReconstructor {
                     // HTML's own integer parsing skips ASCII white space only; leading zeros are normalized.
                     String value = element.attr(name).replaceAll("^[ \\t\\n\\f\\r]+|[ \\t\\n\\f\\r]+$", "");
                     if (name.equals("rowspan") && value.equals("0") && inOwnRow(element)) continue; // Rule 16.
-                    if (!value.matches("0*[1-9][0-9]{0,2}")) throw new CdaXmlException("UNSAFE_FIDELITY");
+                    if (!value.matches("0*[1-9][0-9]{0,2}")) throw new PartProblem(StrictParts.Reach.TABLE);
                     int span = Integer.parseInt(value.replaceFirst("^0+", ""));
-                    if (span > 100) throw new CdaXmlException("UNSAFE_FIDELITY");
+                    if (span > 100) throw new PartProblem(StrictParts.Reach.TABLE);
                     next.attr(name, Integer.toString(span));
                 }
             }
@@ -645,18 +707,18 @@ final class StrictHtmlReconstructor {
             return next;
         }
 
-        /** A reviewed clinical checkbox or radio: its state as text, never a control. */
+        /** A reviewed clinical checkbox or radio: its state as text, never a control. The words stand for one with another. */
         private static void control(Element element, Element target) {
             String type = asciiLower(element.attr("type"));
             if (!element.normalName().equals("input") || !(type.equals("checkbox") || type.equals("radio"))) {
-                throw new CdaXmlException("UNSAFE_FIDELITY");
+                throw new PartProblem(StrictParts.Reach.ELEMENT);
             }
             target.appendChild(new TextNode(element.hasAttr("checked") ? "[x]" : "[ ]"));
         }
 
         /** A reviewed stylesheet image: kept only as a bounded, canonical PNG or JPEG data URI. */
         private static void image(Element element, Element target) {
-            if (!element.normalName().equals("img")) throw new CdaXmlException("UNSAFE_FIDELITY");
+            if (!element.normalName().equals("img")) throw problem();
             String src = element.attr("src");
             String base64;
             byte[] signature;
@@ -667,20 +729,20 @@ final class StrictHtmlReconstructor {
                 base64 = src.substring("data:image/jpeg;base64,".length());
                 signature = new byte[] {(byte) 0xff, (byte) 0xd8, (byte) 0xff};
             } else {
-                throw new CdaXmlException("UNSAFE_FIDELITY");
+                throw problem();
             }
-            if (base64.length() > (MAX_IMAGE_BYTES + 2) / 3 * 4) throw new CdaXmlException("UNSAFE_FIDELITY");
+            if (base64.length() > (MAX_IMAGE_BYTES + 2) / 3 * 4) throw problem();
             byte[] bytes;
             try {
                 bytes = Base64.getDecoder().decode(base64);
             } catch (IllegalArgumentException ex) {
-                throw new CdaXmlException("UNSAFE_FIDELITY");
+                throw problem();
             }
             if (bytes.length > MAX_IMAGE_BYTES
                     || bytes.length < signature.length
                     || !Base64.getEncoder().encodeToString(bytes).equals(base64)
                     || !java.util.Arrays.equals(java.util.Arrays.copyOf(bytes, signature.length), signature)) {
-                throw new CdaXmlException("UNSAFE_FIDELITY");
+                throw problem();
             }
             Element img = target.appendElement("img");
             img.attr("src", src);
