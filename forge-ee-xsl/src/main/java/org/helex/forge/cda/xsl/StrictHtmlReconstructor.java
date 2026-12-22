@@ -407,7 +407,7 @@ final class StrictHtmlReconstructor {
                     case DROP -> {
                         return;
                     }
-                    case UNSUPPORTED -> throw new CdaXmlException("UNSAFE_FIDELITY");
+                    case UNSUPPORTED, ALWAYS, NAME, ADEQUACY -> throw new CdaXmlException("UNSAFE_FIDELITY");
                     case CONTROL -> {
                         control(element, target);
                         return;
@@ -474,7 +474,7 @@ final class StrictHtmlReconstructor {
             }
             if (record != null
                     && record.before() != null
-                    && (!record.isNote() || element.select("td").stream().anyMatch(cell -> hasVisibleText(cell)))) {
+                    && (!record.isNote() || hasResult(element, record.results()))) {
                 // Rules 13 and 14. A heading or paragraph would close an open paragraph when a browser parses the
                 // output.
                 if (inParagraph(target)) throw new CdaXmlException("UNSAFE_FIDELITY");
@@ -524,6 +524,16 @@ final class StrictHtmlReconstructor {
                             || element.classNames().stream().anyMatch(entry.boxFlagClasses()::contains)))
                 next.appendChild(new TextNode(ABNORMAL_MARKER));
             if (lineAfter) target.appendElement("br");
+        }
+
+        /** Whether the table shows a result: in one of these cells or, where the catalogue names none, in any. */
+        private boolean hasResult(Element table, Set<String> cells) {
+            for (Element cell : table.select("td")) {
+                StrictCatalogue.Record record = cells.isEmpty() ? null : record(cell);
+                if ((cells.isEmpty() || (record != null && cells.contains(record.id()))) && hasVisibleText(cell))
+                    return true;
+            }
+            return false;
         }
 
         /** Whether the page has a character to colour here: not only white space, no-break spaces or joiners. */

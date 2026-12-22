@@ -69,12 +69,19 @@ final class StrictEvidence {
 
     /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
     static Document audit(String name, byte[] cda, String nonce) throws Exception {
+        return audit(name, cda, nonce, true);
+    }
+
+    /** Without what strict adds to the pathology table (HTML policy rules 17 to 19), this is the published page. */
+    private static Document audit(String name, byte[] cda, String nonce, boolean always) throws Exception {
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         var resolver = new StrictResourceResolver(
                 entry.resources(),
                 path -> CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + path),
                 (path, bytes, systemId) -> {
-                    var records = entry.recordsFor(path);
+                    var records = entry.recordsFor(path).stream()
+                            .filter(r -> always || !r.action().addsToThePage())
+                            .toList();
                     boolean entryModule = path.equals(name);
                     if (records.isEmpty() && !entryModule) return null;
                     return new DOMSource(StrictInstrumenter.instrument(bytes, records, entryModule, false), systemId);
@@ -96,6 +103,15 @@ final class StrictEvidence {
     @FunctionalInterface
     interface SiteText {
         void apply(Element site, StrictCatalogue.Record record);
+    }
+
+    /** HTML policy rule 14: a value in a cell the note names or, where it names none, in any cell. */
+    private static boolean showsAResult(Element table, StrictCatalogue.Record note, String nonce) {
+        return table.select("td").stream()
+                .filter(cell -> note.results().isEmpty()
+                        || note.results()
+                                .contains(cell.attr(StrictInstrumenter.MARKER).replace(nonce + ":", "")))
+                .anyMatch(cell -> !cell.text().isBlank());
     }
 
     /** What each action does to the text; an action absent here changes nothing. */
@@ -127,7 +143,7 @@ final class StrictEvidence {
                         CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
                 .body()
                 .text();
-        assertEquals(published, audit.body().text(), name);
+        assertEquals(published, audit(name, cda, nonce, false).body().text(), name);
 
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         int dropped = 0;
@@ -144,8 +160,7 @@ final class StrictEvidence {
                 marked.appendText(StrictHtmlReconstructor.ABNORMAL_MARKER);
             }
             // HTML policy rules 13 and 14.
-            if (record.before() != null
-                    && (!record.isNote() || !marked.select("td").text().isBlank()))
+            if (record.before() != null && (!record.isNote() || showsAResult(marked, record, nonce)))
                 marked.before(new Element(record.isNote() ? "p" : "h2").text(record.before()));
         }
         assertTrue(dropped > 0, name);
@@ -163,7 +178,7 @@ final class StrictEvidence {
      */
     static void compareColumns(String name, byte[] cda) throws Exception {
         String nonce = StrictRender.nonce();
-        Document page = audit(name, cda, nonce);
+        Document page = audit(name, cda, nonce, false);
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         for (var marked : page.select("[" + StrictInstrumenter.MARKER + "]")) {
             var record =
@@ -172,6 +187,13 @@ final class StrictEvidence {
         }
         var strict = Jsoup.parse(CdaStylesheets.renderStrict(cda, OPTIONS).html());
         removeLabTables(strict);
+        // HTML policy rules 17 to 19: without the columns strict adds, the rest of the table is the published one.
+        if (entry.records().values().stream().anyMatch(r -> r.action().addsToThePage()))
+            for (String heading : java.util.List.of(RESULT, EXAMINATION, ADEQUACY)) {
+                if (!pathologyHeading(page, heading).isEmpty()) continue;
+                for (var value : pathologyValues(strict, heading)) value.empty();
+                pathologyHeading(strict, heading).forEach(Element::empty);
+            }
         number(page);
         number(strict);
         assertEquals(
@@ -195,9 +217,58 @@ final class StrictEvidence {
         }
     }
 
+    static final String PATHOLOGY = "h2:containsOwn(Patoloogia uuringud) ~ table";
+
+    static final String RESULT = "Tulemus";
+    static final String EXAMINATION = "Uuring LOINC järgi";
+    static final String ADEQUACY = "Proovimaterjali adekvaatsus";
+
+    /** The headings of the pathology table with exactly this text. */
+    static java.util.List<Element> pathologyHeading(Document html, String text) {
+        return html.select(PATHOLOGY + " th").stream()
+                .filter(th -> th.text().equals(text))
+                .toList();
+    }
+
+    /** The cells of the pathology table that hold text and stand under this heading, in document order. */
+    static java.util.List<Element> pathologyValues(Document html, String heading) {
+        number(html);
+        var out = new ArrayList<Element>();
+        for (var cell : headings(html).entrySet())
+            if (cell.getValue() != null && cell.getValue().text().equals(heading)) {
+                Element value = html.selectFirst("[data-cell=" + cell.getKey() + "]");
+                if (html.select(PATHOLOGY).stream()
+                        .anyMatch(table -> value.parents().contains(table))) out.add(value);
+            }
+        return out;
+    }
+
+    /** The columns each row of this table fills, with the cells that reach into it from above, in order. */
+    static java.util.List<Integer> widths(Element table) {
+        var out = new ArrayList<Integer>();
+        var above = new java.util.HashMap<Integer, Integer>();
+        for (var row : table.select("> tr, > thead > tr, > tbody > tr")) {
+            int width = (int) above.values().stream().filter(left -> left > 0).count();
+            var next = new java.util.HashMap<Integer, Integer>();
+            above.forEach((c, left) -> next.put(c, left - 1));
+            int column = 0;
+            for (var cell : row.children())
+                for (int i = 0; i < span(cell, "colspan"); i++) {
+                    while (above.getOrDefault(column, 0) > 0) column++;
+                    next.put(column++, span(cell, "rowspan") - 1);
+                    width++;
+                }
+            above.clear();
+            above.putAll(next);
+            out.add(width);
+        }
+        return out;
+    }
+
     /** Numbers the cells that hold text, which are the same ones, in the same order, on both pages. */
     private static void number(Document html) {
         int n = 0;
+        html.select("[data-cell]").removeAttr("data-cell");
         for (var cell : html.select("td, th"))
             if (!cell.text().replace('\u00a0', ' ').isBlank()) cell.attr("data-cell", String.valueOf(n++));
     }
