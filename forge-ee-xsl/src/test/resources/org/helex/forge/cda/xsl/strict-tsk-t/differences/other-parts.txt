@@ -20,10 +20,11 @@
 - Kasvaja andmed
 - Lümfovaskulaarne invasioon
 - esineb lümfovaskulaarne invasioon
-+ [muu kasvaja | lisa kasvajal | sügav kasvajal]
++ [muu kasvaja | lisa kasvajal | sügav kasvajal | vahend]
 + muu kasvaja: muu väärtus
 + lisa kasvajal: väärtus kasvajal
 + sügav kasvajal: tekst kasvajal
++ vahend: [ei saa töödelda]
 + ### STATE
 + lisa seisundil: väärtus seisundil
 + sügav seisundil: tekst seisundil

@@ -318,9 +318,11 @@ class StrictTskTStatesTest {
                         "(?s)<entryRelationship\\b[^>]*>(?:(?!</entryRelationship>).)*<substanceAdministration.*?</entryRelationship>")
                 .matcher(entry);
         assertTrue(given.find());
-        String denied = given.group().replace("<substanceAdministration>", "<substanceAdministration negationInd=\"true\">");
+        String denied =
+                given.group().replace("<substanceAdministration>", "<substanceAdministration negationInd=\"true\">");
         assertFalse(denied.equals(given.group()));
-        entry = entry.substring(0, given.start()) + "<text>Talus hästi</text>" + denied + entry.substring(given.start());
+        entry = entry.substring(0, given.start()) + "<text>Talus hästi</text>" + denied
+                + entry.substring(given.start());
         List<List<String>> rows = rows(
                 cda.substring(0, cda.indexOf("<entry>")) + entry + cda.substring(cda.indexOf("</section>", own) - 8),
                 "Immuniseerimise kuupäev");
@@ -345,7 +347,8 @@ class StrictTskTStatesTest {
                 Element entry = entries(changed).get(study);
                 for (Node n = entry.getFirstChild(), next; n != null; n = next) {
                     next = n.getNextSibling();
-                    if (n instanceof Element e && Set.of("entryRelationship", "text", "value").contains(e.getLocalName()))
+                    if (n instanceof Element e
+                            && Set.of("entryRelationship", "text", "value").contains(e.getLocalName()))
                         entry.removeChild(n);
                 }
                 for (int i = 0; i < results; i++) {
@@ -363,7 +366,8 @@ class StrictTskTStatesTest {
                     relationship.appendChild(observation);
                     entry.appendChild(relationship);
                 }
-                String page = page(serialized(changed)).body().text(), before = name.equals("Uuring") ? "" : name + ": ";
+                String page = page(serialized(changed)).body().text(),
+                        before = name.equals("Uuring") ? "" : name + ": ";
                 assertTrue(page.contains("kirjeldus0 " + before + "leid"), page);
                 if (results == 2) assertTrue(page.contains(" " + before + "kirjeldus1"), page);
                 if (before.isEmpty()) assertFalse(page.contains("Uuring: leid"), page);

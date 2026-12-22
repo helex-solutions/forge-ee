@@ -391,7 +391,7 @@
   </xsl:function>
 
   <xsl:template name="ft:prescription-end">
-    <td><xsl:value-of select="entryRelationship/observation[code/@code = 'DGN']/value ! (if (ft:denied(..)) then $ft:UNREADABLE else (@code/string(), ft:name(.))[1]),
+    <td><xsl:value-of select="entryRelationship/observation[code/@code = 'DGN']/value ! (if (ft:denied(..)) then $ft:UNREADABLE else (@code/string(), ft:diagnosis-name(.))[1]),
         entryRelationship/observation[not(code/@code = 'DGN' and value)] ! ft:other-said(.)" separator=", "/>
       <xsl:for-each select="entryRelationship/observation"><xsl:call-template name="ft:rest-of-one"/></xsl:for-each></td>
     <td>
@@ -1424,9 +1424,15 @@
     <xsl:sequence select="string-join($e/reference/externalDocument/code ! ft:name(.), ', ')"/>
   </xsl:function>
 
+  <!-- The name of a diagnosis; one without a code or a name says what it says, such as a text. -->
+  <xsl:function name="ft:diagnosis-name" as="xs:string">
+    <xsl:param name="v" as="element()"/>
+    <xsl:sequence select="if ($v/(@code, @displayName, *:originalText)) then ft:name($v) else ft:value($v)"/>
+  </xsl:function>
+
   <xsl:function name="ft:diagnosis-text" as="xs:string">
     <xsl:param name="v" as="element()?"/>
-    <xsl:sequence select="if (empty($v)) then '' else if ($v/@code and ft:name($v) != $v/@code) then $v/@code || ' - ' || ft:name($v) else ft:name($v)"/>
+    <xsl:sequence select="if (empty($v)) then '' else if ($v/@code and ft:diagnosis-name($v) != $v/@code) then $v/@code || ' - ' || ft:diagnosis-name($v) else ft:diagnosis-name($v)"/>
   </xsl:function>
 
   <!-- A diagnosis in a line, or the mark in place of one that the document denies. -->
@@ -1453,8 +1459,8 @@
     <xsl:param name="v" as="element()?"/>
     <xsl:for-each select="$v">
       <xsl:choose>
-        <xsl:when test="@code and ft:name(.) != @code"><b><xsl:value-of select="@code"/> - </b><xsl:value-of select="ft:name(.)"/></xsl:when>
-        <xsl:otherwise><xsl:value-of select="ft:name(.)"/></xsl:otherwise>
+        <xsl:when test="@code and ft:diagnosis-name(.) != @code"><b><xsl:value-of select="@code"/> - </b><xsl:value-of select="ft:diagnosis-name(.)"/></xsl:when>
+        <xsl:otherwise><xsl:value-of select="ft:diagnosis-name(.)"/></xsl:otherwise>
       </xsl:choose>
     </xsl:for-each>
     <xsl:if test="empty($v)"><xsl:value-of select="$ft:NONE"/></xsl:if>
