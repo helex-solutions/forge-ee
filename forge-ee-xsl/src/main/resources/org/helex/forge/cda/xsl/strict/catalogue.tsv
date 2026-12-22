@@ -2353,7 +2353,7 @@ select	8.0/surmateatis.xsl	id	table-death
 select	8.0/surmateatis.xsl	id	tele-med-block
 select	8.0/surmateatis.xsl	id	top-small-table
 select	8.0/surmateatis.xsl	id	whole-Page-Wrapper
-entry	8.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; known limit, as on the published page: a document with immunisations that names this version shows none; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; known limit, as on the published page: a document with immunisations that names this version shows none; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/tsk.xsl	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086
 resource	8.0/tsk.xsl	strict/labs-tsk.xsl	025f912571a9e33f0444d62237d558923cb927c45ffc5b3eae59e126bd554bd0
 resource	8.0/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
@@ -3010,7 +3010,7 @@ select	8.1/saatekiri.xsl	id-prefix	div-ravim5-
 select	8.1/saatekiri.xsl	id-prefix	div-uuring-
 select	8.1/saatekiri.xsl	id-prefix	div-vahend-
 select	8.1/saatekiri.xsl	id-prefix	print-
-entry	8.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.1/tsk.xsl	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
 resource	8.1/tsk.xsl	strict/labs-tsk.xsl	025f912571a9e33f0444d62237d558923cb927c45ffc5b3eae59e126bd554bd0
 resource	8.1/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
@@ -3340,7 +3340,7 @@ select	8.2/saatekiri.xsl	id-prefix	div-ravim5-
 select	8.2/saatekiri.xsl	id-prefix	div-uuring-
 select	8.2/saatekiri.xsl	id-prefix	div-vahend-
 select	8.2/saatekiri.xsl	id-prefix	print-
-entry	8.2/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.2/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.2/tsk.xsl	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
 resource	8.2/tsk.xsl	strict/labs-tsk.xsl	025f912571a9e33f0444d62237d558923cb927c45ffc5b3eae59e126bd554bd0
 resource	8.2/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d
@@ -4105,7 +4105,7 @@ select	9.0/surmateatis.xsl	id	table-death
 select	9.0/surmateatis.xsl	id	tele-med-block
 select	9.0/surmateatis.xsl	id	top-small-table
 select	9.0/surmateatis.xsl	id	whole-Page-Wrapper
-entry	9.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/tsk.xsl	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
 resource	9.0/tsk.xsl	strict/labs-tsk.xsl	025f912571a9e33f0444d62237d558923cb927c45ffc5b3eae59e126bd554bd0
 resource	9.0/tsk.xsl	strict/labs.xsl	fd4817c336232da3e071b6b887e5e22d23883d4a83dc955cb22b987d5ac1378d

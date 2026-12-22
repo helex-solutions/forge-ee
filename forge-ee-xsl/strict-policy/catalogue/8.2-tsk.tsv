@@ -1,7 +1,7 @@
 # 8.2/tsk.xsl strict classification. The file is 9.0/tsk.xsl byte for byte, and so is this list.
 # Proposed 2026-12-22 for the owner's approval with the pull request that adds it. As in 7.0, a free text with marks under a
 # prefix ("ns:br", "ns:sup") is refused.
-entry	8.2/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.2/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; not marked yet, as on the published page: a result written as text (value of type ED) outside its reference range, also when the text is a plain number; PROPOSED 2026-12-22 for the clinical owner's approval
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
