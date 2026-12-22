@@ -59,7 +59,20 @@ class StrictResuscitationTest {
         return draw(cda, "9.0");
     }
 
+    /** The page without the texts of the sections, which say much of what the entries do and would answer for them. */
     private static Document draw(String cda, String version) {
+        Document page = whole(cda, version);
+        for (Element label :
+                page.select("p").stream().filter(p -> p.text().equals("Tekst:")).toList()) {
+            while (label.nextElementSibling() != null
+                    && !label.nextElementSibling().is("h4"))
+                label.nextElementSibling().remove();
+            label.remove();
+        }
+        return page;
+    }
+
+    private static Document whole(String cda, String version) {
         return Jsoup.parse(CdaStylesheets.renderStrict(
                         StrictEvidence.naming(cda.getBytes(StandardCharsets.UTF_8), version + "/elustamine.xsl"),
                         StrictEvidence.OPTIONS)
@@ -300,7 +313,8 @@ class StrictResuscitationTest {
         String cda = sample();
         String prefixed = cda.replaceAll("<(/?)(?![?!]|ext:|xsi:)([A-Za-z])", "<$1v3:$2")
                 .replace("xmlns=\"urn:hl7-org:v3\"", "xmlns:v3=\"urn:hl7-org:v3\"");
-        assertEquals(draw(cda).body().text(), draw(prefixed).body().text());
+        assertEquals(
+                whole(cda, "9.0").body().text(), whole(prefixed, "9.0").body().text());
     }
 
     @Test
@@ -310,9 +324,98 @@ class StrictResuscitationTest {
         String added = "<component><section><title>Uus jaotis</title><text><paragraph>ainult tekst</paragraph></text>"
                 + "<component><section><title>Sisemine jaotis</title><text>sisemine tekst</text></section></component>"
                 + "</section></component>";
-        String rest = parts(draw(cda.substring(0, end) + added + cda.substring(end)))[1];
-        for (String text : List.of("Uus jaotis", "ainult tekst", "Sisemine jaotis", "sisemine tekst"))
-            assertTrue(rest.contains(text), text);
+        Document page = whole(cda.substring(0, end) + added + cda.substring(end), "9.0");
+        assertEquals("Tekst: ainult tekst", textOf(page, "Uus jaotis"));
+        assertEquals("Tekst: sisemine tekst", textOf(page, "Sisemine jaotis"));
+    }
+
+    private static final String TEXT_OF_DENIED =
+            "Selles jaotises on eitatud või tühistatud kanne. Tekst on esitatud nii, nagu see on dokumendis.";
+
+    /** The text of the section with this heading, with what stands over it. */
+    private static String textOf(Document page, String heading) {
+        List<Element> headings =
+                page.select("h4").stream().filter(h -> h.text().equals(heading)).toList();
+        assertEquals(1, headings.size(), heading);
+        String text = headings.getFirst().nextElementSiblings().stream()
+                .takeWhile(next -> !next.is("h4"))
+                .map(Element::text)
+                .collect(Collectors.joining(" "));
+        assertTrue(text.contains("Tekst: "), heading + ": " + text);
+        return text.substring(text.indexOf("Tekst: "));
+    }
+
+    /** No comparison tells whether the text says more than the entries, so it is always there. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "9.0"})
+    void theTextOfEverySectionIsShownWhole(String version) throws Exception {
+        String cda = sample();
+        Document page = whole(cda, version);
+        List<String> shown = page.select("p").stream()
+                .filter(p -> p.text().equals("Tekst:"))
+                .map(p -> p.nextElementSibling().text().replaceAll("\\s+", ""))
+                .toList();
+        List<String> written = Jsoup.parse(cda, "", Parser.xmlParser()).select("section > text").stream()
+                .map(text -> text.text().replaceAll("\\s+", ""))
+                .filter(text -> !text.isEmpty())
+                .toList();
+        assertTrue(written.size() > 25, written.size() + " texts");
+        assertEquals(written, shown);
+        assertFalse(page.body().text().contains(TEXT_OF_DENIED));
+    }
+
+    @Test
+    void theTextOfASectionWithADeniedEntrySaysSo() throws Exception {
+        for (String how : List.of("negationInd=\"true\"", "negationInd=\"1\"", "")) {
+            String cda = sample();
+            String denied = section(cda, "ALL");
+            String changed = how.isEmpty()
+                    ? denied.replaceFirst("<statusCode[^>]*/>", "")
+                            .replaceFirst("(<observation[^>]*>)", "$1<statusCode code=\"cancelled\"/>")
+                    : denied.replaceFirst("<observation ", "<observation " + how + " ");
+            Document page = whole(replaced(cda, denied, changed), "9.0");
+            assertTrue(textOf(page, "Allergia").startsWith("Tekst: " + TEXT_OF_DENIED + " Kuupäev Materjal"), how);
+            // The text of the section over it tells of the allergy as well.
+            assertTrue(
+                    textOf(page, "Aeg-kriitilised andmed patsiendi kohta").startsWith("Tekst: " + TEXT_OF_DENIED), how);
+            assertFalse(textOf(page, "Immuniseerimine").contains(TEXT_OF_DENIED), how);
+        }
+    }
+
+    @Test
+    void theTextOfASectionKeepsItsLinesAndCells() throws Exception {
+        String text =
+                "<text>enne<list listType=\"ordered\"><caption>Loend</caption><item>üks</item><item>kaks</item></list>"
+                        + "<paragraph>10<sup>9</sup>/L ja H<sub>2</sub>O<br/>uus rida<footnote>märkus</footnote></paragraph>"
+                        + "<paragraph><content>5</content><content>6</content> <content revised=\"delete\">kustutatud</content>"
+                        + "<renderMultiMedia referencedObject=\"p1\"/></paragraph>"
+                        + "<paragraph>esimene rida\n   teine rida\n\n</paragraph>"
+                        + "<table><caption>Tabel</caption><tfoot><tr><td>jalus</td></tr></tfoot><thead><tr><th colspan=\"2\">pea</th></tr></thead>"
+                        + "<tbody><tr><td>1</td><td>0</td></tr></tbody></table></text>";
+        String cda = sample();
+        int end = cda.lastIndexOf("</structuredBody>");
+        Document page = whole(
+                cda.substring(0, end) + "<component><section><title>Uus jaotis</title>" + text
+                        + "</section></component>" + cda.substring(end),
+                "9.0");
+        Element shown = page.select("h4").last().nextElementSibling().nextElementSibling();
+        assertEquals("üks|kaks", String.join("|", shown.select("ol > li").eachText()));
+        assertEquals("pea|1|0|jalus", String.join("|", shown.select("th, td").eachText()));
+        assertEquals("2", shown.selectFirst("th").attr("colspan"));
+        assertEquals("9", shown.selectFirst("sup").text());
+        assertEquals("2", shown.selectFirst("sub").text());
+        assertEquals("Loend|Tabel", String.join("|", shown.select("b").eachText()));
+        assertEquals(
+                List.of(
+                        "Loend",
+                        "109/L ja H2O uus rida (märkus)",
+                        "5 6 " + UNREADABLE + " " + UNREADABLE,
+                        "esimene rida teine rida",
+                        "Tabel"),
+                shown.select("p").eachText());
+        assertEquals(2, shown.select("br").size());
+        assertTrue(shown.text().startsWith("enne Loend "), shown.text());
+        assertTrue(page.body().text().startsWith("Osa sellest dokumendist ei saanud töödelda."));
     }
 
     /** The page adds up the shocks; how many there were of each energy stands in the list. */

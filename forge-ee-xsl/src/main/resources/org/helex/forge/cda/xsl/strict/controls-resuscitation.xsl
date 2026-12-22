@@ -21,7 +21,9 @@
   - How many times a shock was given is the sum of all counts, or the words when one of them is unknown or no number.
   - A time on another day than the one over the times of the call has its date.
   - What the document denies (negationInd) or has cancelled is not on the page, which would show it as a fact; after the page
-    [ei saa töödelda] stands for it.
+    [ei saa töödelda] stands for it, with the name of what an observation asks.
+  - The text of every section stands after what its entries say, whole. Where one of them is denied or cancelled, a line over the
+    text says so.
 
   How a left-out value is found: in the copy every name, text and number has a tag of characters that the document does not
   have. The tags on the drawn page tell which values are on it; then they are taken away. A tag that gets lost shows its value a
@@ -847,31 +849,73 @@
 
   <xsl:template name="fr:rest">
     <xsl:param name="sections" as="element()*"/>
-    <xsl:param name="shown" as="map(*)" tunnel="yes"/>
     <xsl:for-each select="$sections">
       <xsl:variable name="items" as="element()*">
         <xsl:for-each select="ns:entry"><xsl:call-template name="fr:items"/></xsl:for-each>
-        <!-- A section without entries has nothing but its text. -->
-        <xsl:if test="not(ns:entry/*) and normalize-space(ns:text[1])">
-          <xsl:for-each-group select="ns:text//text()[normalize-space(.)]" group-adjacent="generate-id((ancestor::*[self::ns:paragraph or self::ns:item or self::ns:tr][1], ancestor::ns:text[last()])[1])">
-            <xsl:variable name="words" select="if (current-group()[not(ancestor::ns:caption)]) then current-group()[not(ancestor::ns:caption)] else current-group()"/>
-            <xsl:if test="some $word in $words satisfies not(map:contains($shown, map:keys(fr:keys($word))[1]))">
-              <li>
-                <xsl:for-each select="tokenize(string-join(current-group(), ' '), '\n')[normalize-space(.)]">
-                  <xsl:if test="position() gt 1"><br/></xsl:if>
-                  <xsl:value-of select="normalize-space(.)"/>
-                </xsl:for-each>
-              </li>
-            </xsl:if>
-          </xsl:for-each-group>
-        </xsl:if>
       </xsl:variable>
-      <xsl:if test="$items">
+      <xsl:variable name="text" select="ns:text[normalize-space(.) or .//ns:renderMultiMedia]"/>
+      <xsl:if test="$items or $text">
         <h4><xsl:value-of select="(ns:title/normalize-space(.), ns:code/@displayName/string(), ns:code/@code/string())[normalize-space(.)][1]"/></h4>
-        <ul><xsl:copy-of select="$items"/></ul>
+        <xsl:if test="$items"><ul><xsl:copy-of select="$items"/></ul></xsl:if>
+        <xsl:if test="$text">
+          <p><b><xsl:value-of select="$fr:TEXT"/></b>:</p>
+          <!-- The text of a section over others tells what theirs do. -->
+          <xsl:if test=".//ns:entry//*[fr:denied(.)]"><p><xsl:value-of select="$fr:TEXT-OF-DENIED"/></p></xsl:if>
+          <xsl:for-each select="$text"><div><xsl:apply-templates mode="fr:text"/></div></xsl:for-each>
+        </xsl:if>
       </xsl:if>
     </xsl:for-each>
   </xsl:template>
+
+  <!--
+    The text of a section stands after what its entries say, always and whole: no comparison tells whether it says more than they
+    do. So the page can say the same twice.
+  -->
+  <xsl:variable name="fr:TEXT" as="xs:string" select="'Tekst'"/>
+  <xsl:variable name="fr:TEXT-OF-DENIED" as="xs:string" select="'Selles jaotises on eitatud või tühistatud kanne. Tekst on esitatud nii, nagu see on dokumendis.'"/>
+
+  <!-- The line breaks of the document part its lines, and are all that parts them in many documents. -->
+  <xsl:template match="text()" mode="fr:text">
+    <xsl:variable name="lines" select="tokenize(fr:untagged(.), '\n')[normalize-space(.)]"/>
+    <xsl:if test="matches(., '^\s')"><xsl:text> </xsl:text></xsl:if>
+    <xsl:for-each select="$lines">
+      <xsl:if test="position() gt 1"><br/></xsl:if>
+      <xsl:value-of select="normalize-space(.)"/>
+    </xsl:for-each>
+    <xsl:if test="exists($lines) and matches(fr:untagged(.), '\s$')"><xsl:text> </xsl:text></xsl:if>
+  </xsl:template>
+  <xsl:template match="ns:content" mode="fr:text">
+    <xsl:if test="preceding-sibling::node()[1][self::ns:content]"><xsl:text> </xsl:text></xsl:if>
+    <xsl:apply-templates mode="#current"/>
+  </xsl:template>
+  <!-- What the document marks as deleted, and a picture that is not drawn, may not go without a sign. -->
+  <xsl:template match="ns:content[lower-case(normalize-space(@revised)) = 'delete'] | ns:renderMultiMedia" mode="fr:text" priority="2">
+    <xsl:text> </xsl:text><xsl:value-of select="$fr:UNREADABLE"/><xsl:text> </xsl:text>
+  </xsl:template>
+  <xsl:template match="ns:br" mode="fr:text"><br/></xsl:template>
+  <xsl:template match="ns:sub" mode="fr:text"><sub><xsl:apply-templates mode="#current"/></sub></xsl:template>
+  <xsl:template match="ns:sup" mode="fr:text"><sup><xsl:apply-templates mode="#current"/></sup></xsl:template>
+  <xsl:template match="ns:paragraph" mode="fr:text"><p><xsl:apply-templates mode="#current"/></p></xsl:template>
+  <xsl:template match="ns:footnote" mode="fr:text"><xsl:text> (</xsl:text><xsl:apply-templates mode="#current"/><xsl:text>)</xsl:text></xsl:template>
+  <xsl:template match="ns:caption" mode="fr:text"><b><xsl:apply-templates mode="#current"/></b><xsl:text> </xsl:text></xsl:template>
+  <xsl:template match="ns:list" mode="fr:text">
+    <xsl:for-each select="ns:caption"><p><xsl:apply-templates select="." mode="#current"/></p></xsl:for-each>
+    <xsl:choose>
+      <xsl:when test="@listType = 'ordered'"><ol><xsl:apply-templates select="ns:item" mode="#current"/></ol></xsl:when>
+      <xsl:otherwise><ul><xsl:apply-templates select="ns:item" mode="#current"/></ul></xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+  <xsl:template match="ns:item" mode="fr:text"><li><xsl:apply-templates mode="#current"/></li></xsl:template>
+  <xsl:template match="ns:table" mode="fr:text">
+    <xsl:for-each select="ns:caption"><p><xsl:apply-templates select="." mode="#current"/></p></xsl:for-each>
+    <table>
+      <xsl:apply-templates select="ns:thead//ns:tr" mode="#current"/>
+      <xsl:apply-templates select=".//ns:tr[not(ancestor::ns:thead or ancestor::ns:tfoot)], ns:tfoot//ns:tr" mode="#current"/>
+    </table>
+  </xsl:template>
+  <xsl:template match="ns:tr" mode="fr:text"><tr><xsl:apply-templates select="ns:th | ns:td" mode="#current"/></tr></xsl:template>
+  <xsl:template match="ns:th" mode="fr:text"><th><xsl:copy-of select="@colspan, @rowspan"/><xsl:apply-templates mode="#current"/></th></xsl:template>
+  <xsl:template match="ns:td" mode="fr:text"><td><xsl:copy-of select="@colspan, @rowspan"/><xsl:apply-templates mode="#current"/></td></xsl:template>
 
   <!-- One item for each statement within the context that says something the page does not, with those within it below. -->
   <xsl:template name="fr:items">
