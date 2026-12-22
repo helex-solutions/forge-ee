@@ -273,7 +273,7 @@ class LabTskViewTest {
                 assertEquals(breaks, cell.select("wbr").size(), name);
     }
 
-    /** Proposed 2026-12-22: two materials under one code are two groups; the page names the first for both. */
+    /** Product owner, 2026-12-22: two materials under one code are two groups; the page names the first for both. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
     void eachResultStandsUnderItsOwnMaterial(String version) throws Exception {
@@ -301,7 +301,7 @@ class LabTskViewTest {
                 strict(version, "number-at-bound").get(1));
     }
 
-    /** Proposed 2026-12-22, as in labs-8.0.xsl: two defects of the 8.0 script that 8.1 corrected. */
+    /** Product owner, 2026-12-22, as in labs-8.0.xsl: two defects of the 8.0 script that 8.1 corrected. */
     @Test
     void theDefectsOf80ThatItsNextVersionCorrected() throws Exception {
         assertEquals(

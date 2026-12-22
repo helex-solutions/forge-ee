@@ -8,9 +8,9 @@
   - it shows no note of any analysis. Here each stands at its own analysis, with the label of the later versions
     (product owner, 2026-12-22).
   - it compares a coded result with whether the reference has a code, not with that code, and flags every such result
-    abnormal. Here flagged by the 8.1 rule, as in labs-8.0.xsl. Proposed 2026-12-22.
+    abnormal. Here flagged by the 8.1 rule, as in labs-8.0.xsl. Product owner, 2026-12-22.
   - it does not repair a copy of the document it cannot parse (a "<" in an attribute), and then draws no table. This
-    module reads the document itself and draws it, as labs-8.0.xsl does. Proposed 2026-12-22.
+    module reads the document itself and draws it, as labs-8.0.xsl does. Product owner, 2026-12-22.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"

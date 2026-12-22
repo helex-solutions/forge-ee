@@ -22,7 +22,7 @@
   - Long texts (product owner, 2026-12-22). The page cuts a result and an interpretation after 250 characters. Here
     they are whole; a run without a break may go on to the next line (wbr), which adds no character.
   - Material. The page names the material of a group's first analysis for all of them, though it groups by the
-    material's code alone. Here two names are two groups. Proposed 2026-12-22.
+    material's code alone. Here two names are two groups. Product owner, 2026-12-22.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
