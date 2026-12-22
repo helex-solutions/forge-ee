@@ -41,7 +41,7 @@
     table, or [ei saa töödelda] when it has none; the page leaves it out.
   - The doctor's own words for a diagnosis stand under its name.
   - Our own words are in the language of the document, Estonian, English or Russian; the headings are the page's.
-  - A single value that cannot be read says [ei saa töödelda], and a line at the top says so.
+  - A single value that cannot be read has the place of the unprocessable words, which the renderer writes and counts.
   Product owner, 2026-12-22.
 -->
 <xsl:stylesheet version="3.0"
@@ -58,17 +58,26 @@
   <!-- The published stylesheet strips white space everywhere, which would join the words of two marked runs. -->
   <xsl:preserve-space elements="urn:paragraph urn:content urn:caption urn:item urn:td urn:th"/>
 
-  <!-- Our own words, in the language of the document: Russian, English, else Estonian. -->
-  <xsl:variable name="ft:words" as="xs:string*" select="
-      let $language := lower-case(normalize-space((/ClinicalDocument/languageCode/@code)[1]))
-      return if (starts-with($language, 'ru')) then ('[не указано]', '[не может быть обработано]',
-                 'Часть этого документа не удалось обработать. Такие места отмечены текстом [не может быть обработано].')
-             else if (starts-with($language, 'en')) then ('[not recorded]', '[cannot be processed]',
-                 'Parts of this document could not be processed. They are marked [cannot be processed].')
-             else ('[ei ole märgitud]', '[ei saa töödelda]',
-                 'Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].')"/>
-  <xsl:variable name="ft:NONE" as="xs:string" select="$ft:words[1]"/>
-  <xsl:variable name="ft:UNREADABLE" as="xs:string" select="$ft:words[2]"/>
+  <!-- What the document does not record, in its language: Russian, English, else Estonian, as the renderer reads it. -->
+  <xsl:variable name="ft:NONE" as="xs:string" select="
+      (map{'RUS': '[не указано]', 'ENG': '[not recorded]'}(upper-case(normalize-space((/ClinicalDocument/languageCode/@code)[1]))),
+       '[ei ole märgitud]')[1]"/>
+  <!--
+    What cannot be processed: one character for private use that the document does not have. It goes through the texts of
+    this module like a word, and at the end the place of the unprocessable words stands for it. So the renderer writes the
+    words and the line at the top, and counts them with those of the lab table (HTML policy rule 20).
+  -->
+  <xsl:variable name="ft:UNREADABLE" as="xs:string" select="
+      let $all := string-join((string(/), //@*))
+      return (reverse(57344 to 63743) ! codepoints-to-string(.))[not(contains($all, .))][1]"/>
+  <xsl:mode name="ft:place" on-no-match="shallow-copy"/>
+  <xsl:template match="text()[contains(., $ft:UNREADABLE)]" mode="ft:place">
+    <xsl:for-each select="tokenize(., $ft:UNREADABLE)">
+      <xsl:if test="position() gt 1"><xsl:call-template name="fl:words"/></xsl:if>
+      <xsl:value-of select="."/>
+    </xsl:for-each>
+  </xsl:template>
+
   <xsl:variable name="ft:EE" as="xs:string" select="'1.3.6.1.4.1.28284.6.2.'"/>
 
   <!-- The heading of the first column of the medicines; 8.0 has another. -->
@@ -127,10 +136,7 @@
     <html>
       <head><title><xsl:value-of select="code/@displayName"/></title></head>
       <body>
-        <xsl:if test="contains(string($page), $ft:UNREADABLE)">
-          <p><b><xsl:value-of select="$ft:words[3]"/></b></p>
-        </xsl:if>
-        <xsl:sequence select="$page"/>
+        <xsl:apply-templates select="$page" mode="ft:place"/>
       </body>
     </html>
   </xsl:template>

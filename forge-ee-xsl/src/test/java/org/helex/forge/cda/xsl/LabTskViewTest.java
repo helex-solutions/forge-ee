@@ -568,6 +568,12 @@ class LabTskViewTest {
         List<String> both = words(changed(version, "unit-first", end, more.formatted("Uriin")), 0);
         assertEquals("# 16.05.2014 | VERI, URIIN", both.get(0));
         assertEquals(one.subList(1, one.size()), both.subList(1, both.size()));
+        // One with a code but no name has the words, beside the other and alone.
+        List<String> nameless = words(changed(version, "unit-first", end, more.replace(" displayName=\"%s\"", "")), 1);
+        assertEquals("# 16.05.2014 | VERI, " + WORDS, nameless.get(0));
+        assertEquals(one.subList(1, one.size()), nameless.subList(1, nameless.size()));
+        List<String> alone = words(changed(version, "unit-first", "displayName=\"Veri\"", ""), 1);
+        assertEquals("# 16.05.2014 | " + WORDS, alone.get(0));
     }
 
     /** A result deeper than the table reads would be lost without a sign, so its analysis has the words. */
