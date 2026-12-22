@@ -1,0 +1,126 @@
+# 5.2/ambulatoorne.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
+# lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
+entry	5.2/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	class	openable
+hide	class	show-cell-only-in-print
+hide	id	print-select
+hide	id	print-version-part
+preline	class	text_content
+flag	class	red-left-border
+flag	class	abnormal-analysis-value
+site	5.2/ambulatoorne.xsl	21	meta	DROP	page metadata
+site	5.2/ambulatoorne.xsl	22	meta	DROP	page metadata
+site	5.2/ambulatoorne.xsl	23	script	DROP	page script; strict output runs no script
+site	5.2/ambulatoorne.xsl	361	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	5.2/ambulatoorne.xsl	1081	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	5.2/ambulatoorne.xsl	1290	div	DROP	side bar: section navigation menu and print menu
+site	5.2/ambulatoorne.xsl	1383	div	DROP	print options panel: print checkboxes and print button
+site	5.2/ambulatoorne.xsl	1414	div	DROP	header of a partial print; repeats the identifiers of the full header
+site	5.2/ambulatoorne.xsl	1420	div	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	1446	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	1451	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	1474	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	1486	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	1511	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	1551	div	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	1732	p	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	1735	p	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	2034	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	2067	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2078	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2089	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2100	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2111	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2122	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2150	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2186	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2198	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2393	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2404	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2405	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2424	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2445	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2446	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2465	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2486	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2487	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2506	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2518	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2519	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2538	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2550	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2551	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2570	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	5.2/ambulatoorne.xsl	2582	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2583	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2604	th	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	2608	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	2621	span	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	2629	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	2643	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2644	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2649	div	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	2705	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	2737	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2738	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2743	div	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	2802	th	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	2806	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	2809	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	2857	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	2859	span	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	2895	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2896	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2899	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2900	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	2905	div	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	2975	div	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3072	span	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3074	th	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3080	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	3107	span	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3117	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3124	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3163	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	3164	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	5.2/ambulatoorne.xsl	3176	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3186	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3208	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3235	div	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	3306	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	3360	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3361	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3372	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3373	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3381	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3382	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3414	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3415	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3458	a	DROP	toggle link text for content that is kept
+site	5.2/ambulatoorne.xsl	3470	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3471	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3479	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3480	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3486	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3487	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3512	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3513	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3535	span	KEEP	lab result; the class the stylesheet computes for it alone marks an abnormal one
+site	5.2/ambulatoorne.xsl	3563	input	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3564	label	DROP	lab-table print selection checkbox or its label; UI only
+site	5.2/ambulatoorne.xsl	3588	span	KEEP	lab result; the class the stylesheet computes for it alone marks an abnormal one
+site	5.2/ambulatoorne.xsl	3945	tr	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	4153	h2	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	4154	p	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	4165	div	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	4257	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	4269	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	4279	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	4289	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	4430	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	4473	td	KEEP	content the screen view shows only in print or on click
+site	5.2/ambulatoorne.xsl	4582	div	KEEP	content the screen view shows only in print or on click
