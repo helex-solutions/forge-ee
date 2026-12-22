@@ -138,7 +138,7 @@ MT255 uuendatud süsteemsete klassifikaatorite OID-d:
 							<!-- 7.1.2.4.	 telefoninumber -->
 							<ext:telecom value="tel:+3725000004"/>
 							<!--MT251: HK-st faksi ja e-posti andmeid ei tule, ei kasutata kiirabikaardil 
-							<ext:telecom value="fax:+3727123457"/>
+							<ext:telecom value="fax:+3725000003"/>
 							7.1.2.3.	 e-post. 
 							<ext:telecom value="mailto:info@example.org"/>-->
 							<!-- praksise kontaktandmed lõpp -->

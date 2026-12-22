@@ -2,19 +2,25 @@ package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
+import org.jsoup.parser.Parser;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -31,6 +37,9 @@ class StrictResuscitationTest {
     private static final String NONE = "[ei ole märgitud]";
     private static final String UNREADABLE = "[ei saa töödelda]";
     /** The heading of what the page leaves out. */
+    private static final String DATES =
+            "the same text, with the date of each time: the day of the call cannot be read in this document";
+
     private static final String REST = "Dokumendi ülejäänud andmed";
     /** The reason of a line of {@code resuscitation.tsv} whose text differs from the page's by spaces alone. */
     private static final String SPACES = "the same text, with a space between a name and its value";
@@ -109,22 +118,27 @@ class StrictResuscitationTest {
         String entry = version + "/elustamine.xsl";
         Map<String, String> declared =
                 new StrictPages(Path.of(System.getProperty("forge.cda.samples")), pages()).missing.get(entry);
-        String strict = draw(sample(), version).body().text().replaceAll("[\\s\\p{Z}]", "");
+        String strict = bare(draw(sample(), version).body().text());
         JsonNode baseline = new ObjectMapper()
                 .readTree(pages().resolve("baseline/" + version + "-elustamine__8.0_CDA_Kiirabikaart.json")
                         .toFile());
         int seen = 0;
         for (JsonNode piece : baseline.get("text")) {
-            if (!SPACES.equals(declared.get(piece.asString()))) continue;
+            if (!Set.of(SPACES, DATES).contains(String.valueOf(declared.get(piece.asString())))) continue;
             seen++;
-            assertTrue(strict.contains(piece.asString().replaceAll("[\\s\\p{Z}]", "")), piece.asString());
+            assertTrue(strict.contains(bare(piece.asString())), piece.asString());
         }
-        assertTrue(seen >= 40, seen + " lines");
+        assertTrue(seen >= 45, seen + " lines");
+    }
+
+    /** Without spaces, and without the date before a time: the day of the sample's call cannot be read, so strict writes each. */
+    private static String bare(String text) {
+        return text.replaceAll("\\d\\d\\.\\d\\d\\.\\d{4} (?=\\d\\d:)", "").replaceAll("[\\s\\p{Z}]", "");
     }
 
     private static List<String> squeezed(Element row) {
         return row.children().stream()
-                .map(cell -> cell.text().replaceAll("[\\s\\p{Z}]", ""))
+                .map(cell -> bare(cell.text()))
                 .filter(cell -> !cell.isEmpty())
                 .toList();
     }
@@ -227,7 +241,15 @@ class StrictResuscitationTest {
 
     /** The page would show each as a fact. */
     @ParameterizedTest
-    @CsvSource({"negationInd=\"true\",''", "negationInd=\"1\",''", "'',cancelled", "'',nullified", "'',' cancelled'"})
+    @CsvSource({
+        "negationInd=\"true\",''",
+        "negationInd=\"1\",''",
+        "'',cancelled",
+        "'',nullified",
+        "'',' cancelled'",
+        "'',CANCELLED",
+        "'',Nullified"
+    })
     void whatIsDeniedOrCancelledIsNoFact(String attribute, String status) throws Exception {
         String cda = sample();
         int at = cda.indexOf("displayName=\"Endotrahheaalne intubatsioon\"");
@@ -406,5 +428,516 @@ class StrictResuscitationTest {
         int date = cda.indexOf("<effectiveTime", at);
         String page = parts(draw(cda.substring(0, date) + cda.substring(cda.indexOf("/>", date) + 2)))[0];
         assertTrue(page.contains("Visiidi tulemus " + none), page.substring(page.indexOf("Visiidi tulemus")));
+    }
+
+    /** The sample after a change of its elements. */
+    private static Document changed(Consumer<Document> change) throws Exception {
+        Document cda = Jsoup.parse(sample(), "", Parser.xmlParser());
+        cda.outputSettings().prettyPrint(false);
+        change.accept(cda);
+        return draw(cda.outerHtml());
+    }
+
+    private static Element one(Document cda, String query) {
+        Element found = cda.selectFirst(query);
+        assertNotNull(found, "the sample has no " + query);
+        return found;
+    }
+
+    private static Element procedure(Document cda, String section, String code) {
+        return one(cda, "section:has(> code[code=" + section + "]) > entry > procedure:has(> code[code=" + code + "])");
+    }
+
+    private static Element finding(Element within, String code) {
+        Element found = within.selectFirst("observation:has(> interpretationCode[code=" + code + "])");
+        assertNotNull(found, "no " + code);
+        return found;
+    }
+
+    private static Element value(Element within, String code) {
+        return finding(within, code).selectFirst("> value");
+    }
+
+    private static void call(Document cda, String time) {
+        one(cda, "encompassingEncounter > effectiveTime").attr("value", time);
+    }
+
+    /** The element once more after itself, to be changed. */
+    private static Element again(Element element) {
+        Element copy = element.clone();
+        element.after(copy);
+        return copy;
+    }
+
+    private static String item(Document page, String start) {
+        return page.select("li").stream()
+                .map(Element::text)
+                .filter(text -> text.startsWith(start))
+                .collect(Collectors.joining(" | "));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"0", "false"})
+    void whatIsNotDeniedStays(String negation) throws Exception {
+        Document page = changed(cda -> procedure(cda, "AMBULANCEPROC", "16.8").attr("negationInd", negation));
+        assertTrue(parts(page)[0].contains("Kardioversioon"));
+        assertFalse(parts(page)[1].contains(UNREADABLE));
+    }
+
+    @Test
+    void nothingWithinADeniedStatementIsListed() throws Exception {
+        Document page = changed(cda -> {
+            Element shock = procedure(cda, "AMBULANCEPROC", "12.14");
+            shock.attr("negationInd", "true");
+            value(shock, "12.14.1").attr("displayName", "ainulaadne");
+        });
+        assertFalse(page.body().text().contains("ainulaadne"));
+    }
+
+    /** By the code of the question or by its name, and by any answer that is not yes. */
+    @ParameterizedTest
+    @CsvSource({
+        "BL,false,,Protseduuri õnnestumine,16.1.4,Ei",
+        "BL,0,,Protseduuri õnnestumine,muu,Ei",
+        "BL,false,,,16.1.4,Ei",
+        "CD,,ebaõnnestus,tulemus,16.1.4,ebaõnnestus",
+        "BL,,,Protseduuri õnnestumine,16.1.4,[ei ole märgitud]",
+        "BL,true,,,16.1.4,",
+        "BL,1,,Protseduuri õnnestumine,muu,",
+        "CD,,Jah,tulemus,16.1.4,"
+    })
+    void aProcedureThatDidNotSucceedSaysSo(
+            String type, String answer, String name, String question, String code, String said) throws Exception {
+        for (boolean text : new boolean[] {false, true}) {
+            Document page = changed(cda -> {
+                Element procedure = procedure(cda, "AMBULANCEPROC", "16.1");
+                if (text)
+                    one(cda, "section:has(> code[code=CPR]) organizer:has(> code[code=12.18]) procedure > code")
+                            .empty()
+                            .appendElement("originalText")
+                            .text("nimi tekstina");
+                Element about = text
+                        ? one(cda, "section:has(> code[code=CPR]) organizer:has(> code[code=12.18]) procedure")
+                        : procedure;
+                if (text)
+                    about.appendElement("entryRelationship")
+                            .appendChild(finding(procedure, "16.1.4").clone());
+                Element observation = finding(about, "16.1.4");
+                observation
+                        .selectFirst("> interpretationCode")
+                        .attr("code", code)
+                        .attr("displayName", question == null ? "" : question);
+                Element value = observation.selectFirst("> value");
+                value.clearAttributes().attr("xsi:type", type);
+                if (answer != null) value.attr("value", answer);
+                if (name != null) value.attr("code", "X").attr("displayName", name);
+            });
+            String shown = parts(page)[0];
+            String subject = text ? "nimi tekstina" : "Veeni kanüleerimine";
+            if (said == null) assertFalse(shown.contains(subject + " (Protseduuri"), shown);
+            else assertTrue(shown.contains(subject + " (Protseduuri õnnestumine: " + said + ")"), shown);
+        }
+    }
+
+    @Test
+    void aDeniedAnswerIsNoFailure() throws Exception {
+        Document page = changed(cda -> {
+            Element answer = finding(procedure(cda, "AMBULANCEPROC", "16.1"), "16.1.4");
+            answer.attr("negationInd", "true").selectFirst("> value").attr("value", "false");
+        });
+        assertFalse(parts(page)[0].contains("Protseduuri õnnestumine"));
+    }
+
+    /** The page writes the name of the medicine, and fixed headings for the shock and the pacing. */
+    @Test
+    void whatWasBrokenOffSaysSoWhereThePageHasIt() throws Exception {
+        Document page = changed(cda -> {
+            call(cda, "20070215235959");
+            for (String code : List.of("AMBULANCEDRUG", "CPR"))
+                for (Element medicine : cda.select("section:has(> code[code=" + code + "]) substanceAdministration")) {
+                    medicine.select("> statusCode").remove();
+                    medicine.prependElement("statusCode").attr("code", "Aborted");
+                }
+            for (String code : List.of("12.14", "12.16"))
+                procedure(cda, "CPR", code).prependElement("statusCode").attr("code", "aborted");
+        });
+        String shown = parts(page)[0];
+        assertTrue(
+                shown.contains("Citromon (katkestatud) , 20 ml") || shown.contains("Citromon (katkestatud), 20 ml"),
+                shown);
+        assertTrue(shown.contains("Naloksoon (0.4 mg/1 ml 1 ml) (katkestatud), 0.4 mg"), shown);
+        assertTrue(shown.contains("Defibrilleerimine 23:59 (katkestatud)"), shown);
+        assertTrue(shown.contains("Elektrokardiostimulatsioon 23:59 (katkestatud) - 16.02.2007 00:12"), shown);
+        assertTrue(item(page, "Manustatud ravim: Citromon").contains("katkestatud"), item(page, "Manustatud ravim"));
+    }
+
+    @Test
+    void whatHasNoPlaceForItsFailureIsInTheListAlone() throws Exception {
+        Document page = changed(cda -> {
+            Element shock = procedure(cda, "CPR", "12.14");
+            shock.select("> effectiveTime").remove();
+            shock.prependElement("statusCode").attr("code", "aborted");
+            Element medicine = one(cda, "section:has(> code[code=AMBULANCEDRUG]) substanceAdministration");
+            medicine.select("manufacturedMaterial > code").remove();
+            medicine.select("> statusCode").remove();
+            medicine.prependElement("statusCode").attr("code", "aborted");
+            medicine.selectFirst("> consumable manufacturedMaterial")
+                    .appendElement("name")
+                    .text("nimeta ravim");
+        });
+        assertFalse(parts(page)[0].contains("150 J"), parts(page)[0]);
+        assertTrue(item(page, "Defibrilleerimine").contains("katkestatud"), item(page, "Defibrilleerimine"));
+        assertTrue(item(page, "Defibrilleerimine").contains("150 J"));
+        assertFalse(parts(page)[0].contains("0.1 mg/ml"), parts(page)[0]);
+        assertTrue(item(page, "Manustatud ravim").contains("nimeta ravim"), item(page, "Manustatud ravim"));
+    }
+
+    /** The published page adds up whatever it finds, and fails on a count that is no number. */
+    @ParameterizedTest
+    @CsvSource({
+        "2,1,(Kordade arv: 3)",
+        "2,,(Kordade arv: [ei ole märgitud])",
+        "2,kolm,(Kordade arv: [ei saa töödelda])",
+        "'2,0',1,(Kordade arv: [ei saa töödelda])",
+        "-,1,(Kordade arv: [ei saa töödelda])",
+        "none,none,"
+    })
+    void aCountOfShocksIsTheWholeOneOrSaysThatItIsNot(String first, String second, String said) throws Exception {
+        Document page = changed(cda -> {
+            List<Element> counts = procedure(cda, "AMBULANCEPROC", "12.14")
+                    .select("observation:has(> interpretationCode[code=16.45])");
+            assertEquals(2, counts.size());
+            List<String> values = Arrays.asList(first, second);
+            for (int i = 0; i < 2; i++) {
+                String value = values.get(i);
+                if ("none".equals(value)) counts.get(i).parent().remove();
+                else if (value == null)
+                    counts.get(i).selectFirst("> value").removeAttr("value").attr("nullFlavor", "UNK");
+                else if ("-".equals(value)) counts.get(i).attr("negationInd", "true");
+                else counts.get(i).selectFirst("> value").attr("value", value);
+            }
+        });
+        String shown = parts(page)[0];
+        assertTrue(shown.contains("Defibrilleerimine" + (said == null ? ";" : " " + said + ";")), shown);
+        if ("kolm".equals(second)) assertTrue(parts(page)[1].contains("Kordade arv: kolm"), parts(page)[1]);
+    }
+
+    @Test
+    void aTimeOnAnotherDayThanTheCallHasItsDate() throws Exception {
+        String shown = parts(changed(cda -> {
+            call(cda, "20070215235959");
+            one(cda, "act:has(> code[code=CLINDEATH]) > effectiveTime").attr("value", "200702140005");
+        }))[0];
+        assertTrue(shown.contains("15.02.2007 Teatatud 23:59 Korraldus 23:59 Väljasõit 16.02.2007 01:36"), shown);
+        assertTrue(shown.contains("Kl.surma tekke aeg 14.02.2007 00:05"), shown);
+        assertTrue(shown.contains("Defibrilleerimine 23:59"), shown);
+        // Without a day over the times each has its own.
+        assertTrue(parts(draw(sample()))[0].contains("Defibrilleerimine 15.02.2007 23:59"));
+        // A date alone has no time of day to stand under that day.
+        shown = parts(changed(cda -> {
+            call(cda, "20070215235959");
+            one(cda, "act:has(> code[code=CLINDEATH]) > effectiveTime").attr("value", "20070215");
+        }))[0];
+        assertTrue(shown.contains("Kl.surma tekke aeg 15.02.2007"), shown);
+    }
+
+    /** The day over the times comes from the first of three places that the document has. */
+    @Test
+    void theDayOfTheCallIsTheOneThatThePageWrites() throws Exception {
+        String shown = parts(changed(cda -> {
+            one(cda, "encompassingEncounter > effectiveTime").remove();
+            one(cda, "section:has(> code[code=EMCALL_ENTER]) act:has(> code[code=EMCALL]) > effectiveTime")
+                    .attr("value", "20070216000100");
+        }))[0];
+        assertTrue(shown.contains("16.02.2007 Teatatud Korraldus 00:01 Väljasõit 01:36"), shown);
+        assertTrue(shown.contains("Defibrilleerimine 15.02.2007 23:59"), shown);
+        shown = parts(changed(cda -> {
+            one(cda, "encompassingEncounter > effectiveTime").remove();
+            cda.select("section:has(> code[code=EMCALL_ENTER]) act:has(> code[code=EMCALL]) > effectiveTime")
+                    .remove();
+        }))[0];
+        assertTrue(shown.contains("16.02.2007 Teatatud"), shown);
+        assertTrue(shown.contains("Väljasõit 01:36"), shown);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"C1,HANDOVERAMB", "C3,C3"})
+    void eachWhoTakesOverHasTheirOwnDate(String result, String code) throws Exception {
+        String shown = parts(changed(cda -> {
+            Element summary = one(cda, "section:has(> code[code=AMBVISITSUMMARY]) > entry > observation");
+            summary.selectFirst("> value").attr("code", result).attr("displayName", "anti üle");
+            Element first = summary.selectFirst("act:has(> code[code=" + code + "])");
+            first.select("> effectiveTime").remove();
+            first.selectFirst("> code").after("<effectiveTime value=\"20070216031700\"/>");
+            Element act = again(first.parent()).selectFirst("act");
+            act.selectFirst("> effectiveTime").attr("value", "20070216050505");
+            act.select("performer > assignedEntity > id").attr("extension", "Tartu9");
+            act.select("> code > originalText").forEach(name -> name.text("naaber"));
+        }))[0];
+        shown = shown.substring(shown.indexOf("Visiidi tulemus"));
+        boolean crew = result.equals("C1");
+        assertTrue(
+                shown.contains("16.02.2007 03:17:00 anti üle: " + (crew ? "Tartu4" : "vanaema Maie Tamm")
+                        + "; 16.02.2007 05:05:05 anti üle: " + (crew ? "Tartu9" : "naaber")),
+                shown);
+    }
+
+    @Test
+    void aHandoverHasNoDateOfAnotherAct() throws Exception {
+        String shown = parts(changed(cda -> {
+            Element summary = one(cda, "section:has(> code[code=AMBVISITSUMMARY]) > entry > observation");
+            summary.selectFirst("> value").attr("code", "C1").attr("displayName", "anti üle");
+            summary.select("act:has(> code[code=HANDOVERAMB])")
+                    .forEach(act -> act.parent().remove());
+            assertFalse(summary.select("act > effectiveTime").isEmpty());
+        }))[0];
+        assertTrue(shown.contains("Visiidi tulemus " + NONE + " anti üle:"), shown);
+    }
+
+    /** The published page writes the values of both side by side. */
+    @Test
+    void ofTwoShocksThePageHasTheEarliestAndTheListTheOther() throws Exception {
+        Document page = changed(cda -> {
+            call(cda, "20070215235959");
+            Element second = procedure(cda, "CPR", "12.14");
+            Element first = again(second.parent()).selectFirst("procedure");
+            first.selectFirst("> effectiveTime").attr("value", "200702152350");
+            value(first, "12.14.3").attr("value", "200");
+            value(first, "16.45").attr("value", "7");
+        });
+        String shown = parts(page)[0];
+        assertTrue(
+                shown.contains(
+                        "Defibrilleerimine 23:50 (esimene 2-st, ülejäänud lehe lõpus) Faasilisus bi Energia 200 J Max 150 J"),
+                shown);
+        assertTrue(shown.contains("Kordade arv 7 Esimese"), shown);
+        String other = item(page, "Defibrilleerimine");
+        for (String said : List.of("Aeg: 15.02.2007 23:59", "Esmane energia: 150 J", "Kordade arv: 2"))
+            assertTrue(other.contains(said), other);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"12.24,Seisund vereringe taastumise järgselt", "12.25,Seisund haiglasse saabumisel"})
+    void twoStatesOfThePatientAreNotMixed(String code, String heading) throws Exception {
+        Document page = changed(cda -> {
+            call(cda, "20070215235959");
+            Element state = one(
+                    cda,
+                    "section:has(> code[code=CPR]) > entry > observation:has(> interpretationCode[code=" + code + "])");
+            Element later = again(state.parent()).selectFirst("observation");
+            later.selectFirst("> effectiveTime").attr("value", "200702160030");
+            value(later, "12.24.8.1").attr("value", "90");
+            value(later, "12.24.8.2").attr("value", "50");
+        });
+        String shown = parts(page)[0];
+        assertTrue(shown.contains(heading + " 23:59 (esimene 2-st, ülejäänud lehe lõpus)"), shown);
+        assertTrue(shown.contains("Vererõhk 130/80 "), shown);
+        assertFalse(shown.contains("90/"), shown);
+        String other = item(page, "Patsiendi seisund");
+        for (String said : List.of("16.02.2007 00:30", "Vererõhk süstoolne: 90 mmHg", "Vererõhk diastoolne: 50 mmHg"))
+            assertTrue(other.contains(said), other);
+    }
+
+    @Test
+    void twoPressuresOfOneMeasurementAreNotMixed() throws Exception {
+        String battery = "observation:has(> interpretationCode[code=13.3]) organizer:has(> code[code=13.3.2])";
+        Document page = changed(cda -> {
+            Element second = again(one(cda, battery).parent());
+            value(second, "12.24.8.1").attr("value", "91");
+            value(second, "12.24.8.2").attr("value", "51");
+        });
+        assertEquals(List.of("130/80 keskm 80"), filled(row(page, "Hemodünaamika", "Vererõhk")));
+        assertTrue(
+                items(page).contains("Vererõhk süstoolne: 91 mmHg"), items(page).toString());
+        assertTrue(items(page).contains("Vererõhk diastoolne: 51 mmHg"));
+        // Nobody can tell which of the two the diastolic pressures belong to.
+        page = changed(cda -> {
+            Element systolic = finding(one(cda, battery), "12.24.8.1").parent();
+            again(systolic).selectFirst("value").attr("value", "91");
+        });
+        assertEquals(List.of(), filled(row(page, "Hemodünaamika", "Vererõhk")));
+        for (String said :
+                List.of("Vererõhk süstoolne: 130 mmHg", "Vererõhk süstoolne: 91 mmHg", "Vererõhk diastoolne: 80 mmHg"))
+            assertTrue(items(page).contains(said), said);
+    }
+
+    @Test
+    void aPressureSaysAnotherUnitAndAnUnknownNumber() throws Exception {
+        String state = "section:has(> code[code=CPR]) > entry > observation:has(> interpretationCode[code=12.24])";
+        String shown = parts(changed(
+                cda -> value(one(cda, state), "12.24.8.1").attr("value", "17").attr("unit", "kPa")))[0];
+        assertTrue(shown.contains("Vererõhk 17 kPa/80"), shown);
+        shown = parts(changed(
+                cda -> value(one(cda, state), "12.24.8.1").removeAttr("value").attr("nullFlavor", "UNK")))[0];
+        assertTrue(shown.contains("Vererõhk [ei ole märgitud]/80"), shown);
+        Document page =
+                changed(cda -> finding(one(cda, state), "12.24.8.1").parent().remove());
+        assertFalse(parts(page)[0].contains("Vererõhk /80"), parts(page)[0]);
+        assertTrue(items(page).contains("Vererõhk diastoolne: 80 mmHg"));
+    }
+
+    @Test
+    void aWitnessWithoutANameKeepsItsOwnCode() throws Exception {
+        String shown = parts(changed(cda -> finding(one(cda, "section:has(> code[code=CPR])"), "C")
+                .selectFirst("> value")
+                .attr("code", "12.1.3")
+                .removeAttr("displayName")))[0];
+        assertTrue(shown.contains("Kl. surma tunnistamine 12.1.3"), shown);
+    }
+
+    /** Beside its labels, which are on the page in any case, stand the words. */
+    @ParameterizedTest
+    @CsvSource({"12.14,Defibrilleerimine", "12.16,Elektrokardiostimulatsioon"})
+    void aDeniedShockHasTheWordsInItsPlace(String code, String heading) throws Exception {
+        String shown = parts(changed(cda -> procedure(cda, "CPR", code).attr("negationInd", "true")))[0];
+        assertTrue(shown.contains(heading + " " + UNREADABLE), shown);
+        assertFalse(shown.contains(code.equals("12.14") ? "150 J" : "100 mA"), shown);
+    }
+
+    @Test
+    void fourLimbsWithoutParalysisAreOneNone() throws Exception {
+        String limbs = "observation:has(> interpretationCode[code=13.1.9])";
+        String[][] names = {
+            {"Parem käsi", "vasak  käsi", "PAREM JALG", "vasak jalg"},
+            {"parem käsi", "vasak käsi", "parem jalg", "saba"}
+        };
+        for (String[] four : names) {
+            Document page = changed(cda -> {
+                Element first = one(cda, limbs);
+                cda.select(limbs).stream()
+                        .filter(limb -> limb != first)
+                        .toList()
+                        .forEach(limb -> limb.parent().remove());
+                for (int i = 0; i < 4; i++) {
+                    Element limb = i == 0 ? first : again(first.parent()).selectFirst(limbs);
+                    limb.selectFirst("> value")
+                            .clearAttributes()
+                            .attr("xsi:type", "CD")
+                            .attr("code", "A")
+                            .attr("displayName", "puudub");
+                    limb.selectFirst("> targetSiteCode").attr("displayName", four[3 - i]);
+                }
+            });
+            boolean known = !four[3].equals("saba");
+            assertEquals(known ? 0 : 4, parts(page)[1].split("puudub", -1).length - 1, parts(page)[1]);
+            assertEquals(!known, parts(page)[1].contains("saba"));
+        }
+    }
+
+    /** A limb has its row when another measurement has paralysis there. */
+    @Test
+    void aLimbStandsBesideTheOneOfAnotherMeasurement() throws Exception {
+        Document page = changed(cda -> {
+            Element first = one(cda, "entry:has(> observation > interpretationCode[code=13.1])");
+            Element second = again(first);
+            second.selectFirst("> observation > effectiveTime").attr("value", "200702160030");
+            second.select(
+                            "observation:has(> interpretationCode[code=13.1.9]):has(> targetSiteCode[displayName=parem jalg]) > value")
+                    .attr("code", "A")
+                    .attr("displayName", "puudub");
+        });
+        assertEquals(List.of("parees", "puudub"), filled(row(page, "Motoorne defitsiit", "parem jalg")));
+        assertEquals(List.of("pleegia", "pleegia"), filled(row(page, "Motoorne defitsiit", "vasak käsi")));
+        assertEquals(
+                1,
+                page.select("tr").stream()
+                        .filter(row -> row.children().size() == 3
+                                && row.child(0).text().equals("Motoorne defitsiit"))
+                        .count());
+    }
+
+    @Test
+    void theListNamesWhatElseAStatementSays() throws Exception {
+        Document page = changed(cda -> {
+            Element procedure = procedure(cda, "AMBULANCEPROC", "16.8");
+            procedure.select("> statusCode").remove();
+            procedure.prependElement("statusCode").attr("code", "SUSPENDED");
+            Element medicine = one(cda, "section:has(> code[code=AMBULANCEDRUG]) substanceAdministration");
+            medicine.select("> routeCode").first().empty().attr("code", "Z9").removeAttr("displayName");
+            finding(one(cda, "section:has(> code[code=PATOBJ])"), "13.1.7")
+                    .selectFirst("> targetSiteCode")
+                    .attr("code", "1")
+                    .attr("displayName", "kolmas silm");
+            finding(one(cda, "section:has(> code[code=PATOBJ])"), "13.4.3")
+                    .selectFirst("> value")
+                    .clearAttributes()
+                    .attr("xsi:type", "IVL_PQ")
+                    .append("<low value=\"33.3\" unit=\"C\" inclusive=\"false\"/>");
+        });
+        assertTrue(parts(page)[1].contains("Olek: SUSPENDED"), parts(page)[1]);
+        assertTrue(parts(page)[1].contains("Manustamistee: Z9"), parts(page)[1]);
+        assertTrue(parts(page)[1].contains("Koht: kolmas silm"), parts(page)[1]);
+        assertTrue(page.body().text().contains(">33.3 C"));
+    }
+
+    @Test
+    void twoAuthorsDoNotRunTogether() throws Exception {
+        String shown = parts(changed(cda -> {
+            Element second = again(one(cda, "ClinicalDocument > author"));
+            second.select("assignedPerson > name").first().empty().text("Ants Teinearst");
+        }))[0];
+        assertTrue(shown.contains("); ") && shown.contains(", Ants Teinearst ("), shown);
+    }
+
+    /** The text of the page with each name, bold or in the first cell of a row, between ‹ and ›. */
+    private static String named(Document page) {
+        Document copy = page.clone();
+        for (Element name : copy.select("b, td:first-child:not(:only-child)"))
+            if (name.is("b") || name.select("b, table").isEmpty())
+                name.prependText("‹").appendText("›");
+        return copy.body().text();
+    }
+
+    private static String nameOf(String named, String word) {
+        int at = named.indexOf(word);
+        if (at < 0) return "";
+        int end = named.lastIndexOf('›', at);
+        return named.substring(named.lastIndexOf('‹', end) + 1, end)
+                .replaceAll("[›:]", "")
+                .strip();
+    }
+
+    /** Each value of the body, made a word of its own, stands beside its name. The file has what the document asks and what the page calls it. */
+    @Test
+    void everyValueStandsBesideItsName() throws Exception {
+        Document cda = Jsoup.parse(sample(), "", Parser.xmlParser());
+        cda.outputSettings().prettyPrint(false);
+        List<String> asked = new ArrayList<>();
+        for (Element value : cda.select("structuredBody observation > value")) {
+            Element question = value.parent().selectFirst("> interpretationCode");
+            if (question == null) continue;
+            String word = "sõna" + asked.size() + "x";
+            if (value.hasAttr("displayName")) value.attr("displayName", word);
+            else if (value.hasAttr("unit")) value.attr("unit", word);
+            else if (!value.hasAttr("value")
+                    && value.childrenSize() == 0
+                    && !value.text().isBlank()) value.text(word);
+            else continue;
+            asked.add(question.attr("code") + " " + question.attr("displayName"));
+        }
+        Document page = draw(cda.outerHtml());
+        String named = named(page);
+        List<String> pairs = new ArrayList<>();
+        for (int i = 0; i < asked.size(); i++) {
+            // Their label is not in the first cell of its row, or their own name is the value.
+            if (Set.of(
+                            "4.2",
+                            "11.1",
+                            "11.5",
+                            "14.3",
+                            "14.1.1.2",
+                            "14.3.1.3",
+                            "14.3.1.4",
+                            "15.1.1.2",
+                            "BY_ILLNESS",
+                            "OUTER",
+                            "MAIN")
+                    .contains(asked.get(i).split(" ")[0])) continue;
+            pairs.add(asked.get(i) + "\t" + nameOf(named, "sõna" + i + "x"));
+        }
+        assertEquals(
+                Files.readString(pages().resolve("../strict-names/ambulance-card.tsv"))
+                        .strip(),
+                String.join("\n", pairs));
     }
 }
