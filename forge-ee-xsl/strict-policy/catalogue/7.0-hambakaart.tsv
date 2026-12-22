@@ -1,0 +1,71 @@
+# 7.0/hambakaart.xsl strict classification, proposed 2026-12-23 for the owner's approval with the pull request that adds it. The page loads the pictures of its teeth with a
+# script and places them with CSS; strict/dental.xsl does both.
+entry	7.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
+module	strict/controls-main.xsl	forge-owned: draws the published page from a copy of the document without its denied and cancelled entries, and lists after it what the page leaves out
+module	strict/dental.xsl	forge-owned: the pictures of the teeth, which the page loads with a script, and their places as a table
+hide	class	show-in-print
+hide	class	hide-in-browser
+hide	id	print-version-part
+hide	class	show-row-in-print
+hide	id	print-select
+hide	class	regular-checkbox
+hide	class	print-checkbox
+hide	class	openable
+hide	class	helper
+preline	class	text_content
+site	7.0/hambakaart.xsl	30	meta	DROP	page metadata
+site	7.0/hambakaart.xsl	31	meta	DROP	page metadata
+site	7.0/hambakaart.xsl	32	script	DROP	page script; strict output runs no script
+site	7.0/hambakaart.xsl	319	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	7.0/hambakaart.xsl	427	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	7.0/hambakaart.xsl	458	div	DROP	side bar: section navigation menu and print menu
+site	7.0/hambakaart.xsl	474	div	DROP	print options panel: print checkboxes and print button
+site	7.0/hambakaart.xsl	491	div	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	495	div	DROP	header of a partial print; repeats the identifiers of the full header
+site	7.0/hambakaart.xsl	534	tr	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	547	tr	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	552	tr	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	557	tr	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	562	tr	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	808	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	830	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	854	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	879	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	902	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	927	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	952	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	955	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	1078	div	KEEP	empty place that the page fills while the chart is fixed on the screen
+site	7.0/hambakaart.xsl	1332	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	1366	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/hambakaart.xsl	1366	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/hambakaart.xsl	1371	div	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	1512	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	1516	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/hambakaart.xsl	1516	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/hambakaart.xsl	1520	div	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	1677	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	1680	img	IMAGE	picture of a tooth, by its number and whether something is recorded
+site	7.0/hambakaart.xsl	1708	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/hambakaart.xsl	1708	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	7.0/hambakaart.xsl	1715	div	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	1739	visit	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1796	tooth	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1799	diagnose	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1801	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1804	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1811	diagnose	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1813	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1823	tooth	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1826	diagnose	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1828	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1831	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1838	diagnose	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	1840	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	7.0/hambakaart.xsl	2084	tr	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	2089	tr	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	2094	tr	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	2099	tr	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	2131	tr	KEEP	content the screen view shows only in print or on click
+site	7.0/hambakaart.xsl	2186	div	KEEP	content the screen view shows only in print or on click
+site	strict/dental.xsl	44	img	IMAGE	published picture of the tooth, from strict/teeth.xsl

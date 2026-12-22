@@ -1,0 +1,27 @@
+# The dental record and the card of the status of the teeth: every version, with the published samples of 8.0. The chart is a table of
+# the published pictures (HTML policy rule 7). A made-up record has a diagnosis of a tooth, and one of no tooth, without any work.
+page	5.1/hambakaart.xsl	cases/8.0/CDA_Hambaravikaart.xml
+page	5.1/hambakaart.xsl	cases/8.0/CDA_Hambaravikaart_min.xml
+page	5.1/hambastaatus.xsl	cases/8.0/CDA_Hamba_staatus.xml
+page	6.0/hambakaart.xsl	cases/8.0/CDA_Hambaravikaart.xml
+page	6.0/hambakaart.xsl	cases/8.0/CDA_Hambaravikaart_min.xml
+page	6.0/hambastaatus.xsl	cases/8.0/CDA_Hamba_staatus.xml
+page	7.0/hambakaart.xsl	cases/8.0/CDA_Hambaravikaart.xml
+page	7.0/hambakaart.xsl	cases/8.0/CDA_Hambaravikaart_min.xml
+page	7.0/hambastaatus.xsl	cases/8.0/CDA_Hamba_staatus.xml
+page	8.0/hambakaart.xsl	cases/8.0/CDA_Hambaravikaart.xml
+page	8.0/hambakaart.xsl	cases/8.0/CDA_Hambaravikaart_min.xml
+page	8.0/hambastaatus.xsl	cases/8.0/CDA_Hamba_staatus.xml
+page	9.0/hambakaart.xsl	cases/8.0/CDA_Hambaravikaart.xml
+page	9.0/hambakaart.xsl	cases/8.0/CDA_Hambaravikaart_min.xml
+page	9.0/hambastaatus.xsl	cases/8.0/CDA_Hamba_staatus.xml
+page	5.1/hambakaart.xsl	cases/synthetic/dental_diagnosis_without_work.xml
+page	6.0/hambakaart.xsl	cases/synthetic/dental_diagnosis_without_work.xml
+page	7.0/hambakaart.xsl	cases/synthetic/dental_diagnosis_without_work.xml
+page	8.0/hambakaart.xsl	cases/synthetic/dental_diagnosis_without_work.xml
+page	9.0/hambakaart.xsl	cases/synthetic/dental_diagnosis_without_work.xml
+missing	5.1/hambakaart.xsl	Väljavõte hambaravikaardist nr DokumendiNumber. versioon 1.	the header of a partial print, which the strict page does not offer; the header of the whole document has the number and the version
+missing	6.0/hambakaart.xsl	Väljavõte hambaravikaardist nr DokumendiNumber. versioon 1.	the header of a partial print, which the strict page does not offer; the header of the whole document has the number and the version
+missing	7.0/hambakaart.xsl	Väljavõte hambaravikaardist nr DokumendiNumber. versioon 1.	the header of a partial print, which the strict page does not offer; the header of the whole document has the number and the version
+missing	8.0/hambakaart.xsl	Väljavõte hambaravikaardist nr DokumendiNumber. versioon 1.	the header of a partial print, which the strict page does not offer; the header of the whole document has the number and the version
+missing	9.0/hambakaart.xsl	Väljavõte hambaravikaardist nr DokumendiNumber. versioon 1.	the header of a partial print, which the strict page does not offer; the header of the whole document has the number and the version

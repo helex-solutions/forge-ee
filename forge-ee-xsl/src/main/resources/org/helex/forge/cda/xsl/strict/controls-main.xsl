@@ -164,8 +164,8 @@
 
   <!--
     An entry whose yes or no the page itself writes beside the question: whether a finding is negative, a movement clicks, teeth are
-    intact, a bitten person's animal is watched, a mother was treated. The page knows only "true" and "false"; the copy has these
-    words for 1 and 0 too.
+    intact, the risk of caries is high, the mouth is treated, a bitten person's animal is watched, a mother was treated. The page
+    knows only "true" and "false"; the copy has these words for 1 and 0 too.
   -->
   <xsl:function name="fm:own-mark" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
@@ -180,6 +180,8 @@
              or $over = '298376001' and $e/ns:targetSiteCode/@code = ('362626009', '362627000') and $e/ns:methodCode/@code = ('109638009', '1284000')
              or $over = '270479002' and $code = ('278651003', '251333000')
              or $code = '278430006'
+             or $over = '34043003' and $code = ('163151002', '251333000')
+             or $section = 'SUM' and $code = '90910008'
              or $over = ('95898004', '31986002') and $code = '159828007'
              or $over = '288252009' and $code = ('416234007', '129429009', '69840006')
              or $section = '420721002' and $code = '416234007'

@@ -234,6 +234,7 @@ final class StrictEvidence {
                 for (var value : pathologyValues(strict, heading)) value.empty();
                 pathologyHeading(strict, heading).forEach(Element::empty);
             }
+        if (entry.modules().contains("strict/dental.xsl")) removeChart(strict, name);
         number(page);
         number(strict);
         assertEquals(
@@ -255,6 +256,20 @@ final class StrictEvidence {
                             + "\", on the screen under \""
                             + (cell.getValue() == null ? "" : cell.getValue().text()) + "\"");
         }
+    }
+
+    /**
+     * The chart of the teeth is a table on the strict page alone (HTML policy rule 7): the published page sets the same
+     * places by coordinates, so it has no cells to compare. {@code StrictDentalTest} checks what stands in each place.
+     */
+    private static void removeChart(Document strict, String name) {
+        var charts = strict.select("table").stream()
+                .filter(table -> table.select("> tbody > tr").size() == 2
+                        && table.select("> tbody > tr").stream()
+                                .allMatch(row -> row.select("> td").size() == 16))
+                .toList();
+        assertEquals(1, charts.size(), name + ": charts");
+        charts.get(0).remove();
     }
 
     static final String PATHOLOGY = "h2:containsOwn(Patoloogia uuringud) ~ table";
