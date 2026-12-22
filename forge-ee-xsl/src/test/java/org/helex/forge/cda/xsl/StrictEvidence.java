@@ -292,15 +292,21 @@ final class StrictEvidence {
     private static void removeLabTables(Document strict) {
         for (var table : strict.select("table")) {
             var head = table.selectFirst("> thead > tr");
-            if (head != null && head.children().eachText().equals(LabTable.HEADER))
-                table.parent().parent().remove();
+            if (head == null) continue;
+            var headings = head.children().eachText();
+            if (headings.equals(LabTable.HEADER)) table.parent().parent().remove();
+            else if (headings.equals(LabTskTable.HEADER)) table.parent().remove();
         }
     }
 
     /** The record of the vendored template the lab module overrides: the script-filled lab block. */
     static boolean isLabView(StrictCatalogue.Record record) {
+        String block = "/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]";
         return record.file().endsWith("/common/templates/analysis-template.xsl")
-                && record.path().contains("template[5]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]");
+                        && record.path().contains("template[5]" + block)
+                || record.file().endsWith("/tsk.xsl")
+                        && record.action() == StrictCatalogue.Action.UNSUPPORTED
+                        && record.path().endsWith("template[25]" + block + "/div[1]");
     }
 
     /**
