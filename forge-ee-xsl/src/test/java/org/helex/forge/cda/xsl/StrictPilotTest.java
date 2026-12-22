@@ -2,6 +2,8 @@ package org.helex.forge.cda.xsl;
 
 import static org.helex.forge.cda.xsl.StrictEvidence.OPTIONS;
 import static org.helex.forge.cda.xsl.StrictEvidence.compare;
+import static org.helex.forge.cda.xsl.StrictEvidence.compareMarks;
+import static org.helex.forge.cda.xsl.StrictEvidence.naming;
 import static org.helex.forge.cda.xsl.StrictEvidence.read;
 import static org.helex.forge.cda.xsl.StrictEvidence.renamed;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -227,6 +229,18 @@ class StrictPilotTest {
             String entry = version + "/saatekiri.xsl";
             for (String name : new String[] {"REFERRAL_INPATIENT_V2", "REFERRAL_NURSING_V2", "REFERRAL_OUTPATIENT_V3"})
                 compare(entry, renamed(read("readable/" + name + ".xml"), "7.0/saatekiri.xsl", entry));
+        }
+    }
+
+    /** The older epicrises mark an abnormal lab result only by the colour of a class their stylesheet computes. */
+    @Test
+    void anAbnormalLabResultOfAnOlderEpicrisisIsMarkedInText() throws Exception {
+        byte[] sample = read("readable/EPICRISIS_INPATIENT_V8.xml");
+        for (String version : new String[] {"4.0", "5.0", "5.1", "5.2"}) {
+            String entry = version + "/epikriis.xsl";
+            int marked =
+                    compareMarks(entry, naming(sample, entry), ".abnormal-analysis-value, .abnormal_analysis_value");
+            assertEquals(version.equals("4.0") ? 3 : 5, marked, entry);
         }
     }
 

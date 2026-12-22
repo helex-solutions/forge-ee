@@ -9,6 +9,7 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -148,6 +149,33 @@ final class StrictEvidence {
                 table.parent().parent().remove();
         }
         assertEquals(audit.body().text(), strict.body().text(), name);
+    }
+
+    /**
+     * Asserts that the strict page marks exactly the values the published page marks as abnormal by a class alone, and
+     * returns how many. Compared by their text, so a mark on the wrong value fails even when the number is right.
+     */
+    static int compareMarks(String name, byte[] cda, String flaggedOnThePage) throws Exception {
+        var published = new ArrayList<String>();
+        for (var value : Jsoup.parse(
+                        CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
+                .select(flaggedOnThePage)) published.add(value.text());
+        var result = CdaStylesheets.renderStrict(cda, OPTIONS);
+        assertEquals(name, result.entry());
+        var strict = new ArrayList<String>();
+        for (var value : Jsoup.parse(result.html()).select("td, th, span")) {
+            if (!value.ownText().endsWith(StrictHtmlReconstructor.ABNORMAL_MARKER.strip())) continue;
+            String text = value.text();
+            strict.add(text.substring(
+                            0,
+                            text.length()
+                                    - StrictHtmlReconstructor.ABNORMAL_MARKER
+                                            .strip()
+                                            .length())
+                    .strip());
+        }
+        assertEquals(published, strict, name);
+        return published.size();
     }
 
     /** The record of the vendored template the lab module overrides: the script-filled lab block. */
