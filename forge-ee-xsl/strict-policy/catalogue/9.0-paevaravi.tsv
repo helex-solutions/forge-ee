@@ -100,7 +100,8 @@ site	9.0/paevaravi.xsl	3134	td	KEEP	print-only cell or row: codes, translations 
 site	9.0/paevaravi.xsl	3177	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 site	9.0/paevaravi.xsl	3283	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
 site	9.0/common/templates/analysis-template.xsl	33	div	UNSUPPORTED	lab table the published page fills with its script; strict/labs.xsl overrides this template, so the site is reached only without that module
-site	9.0/common/templates/analysis-template.xsl	187	div	UNSUPPORTED	older lab table: column visibility depends on nth-child screen rules and a script toggle; not classified
+site	9.0/common/templates/analysis-template.xsl	190	a	DROP	toggle link text for content that is kept
+site	9.0/common/templates/analysis-template.xsl	197	table	KEEP	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
 site	9.0/common/templates/analysis-template.xsl	17	div	DROP	raw source copy inside a comment for the lab-results script; never displayed
 site	9.0/common/templates/analysis-template.xsl	246	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 site	9.0/common/templates/analysis-template.xsl	247	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
@@ -119,4 +120,6 @@ site	9.0/paevaravi.xsl	2215	if	NAME	pathology: the name of the examination, whic
 site	9.0/paevaravi.xsl	2268	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 site	9.0/paevaravi.xsl	2273	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 site	9.0/paevaravi.xsl	2280	td	KEEP	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+site	9.0/common/templates/analysis-template.xsl	329	td	KEEP	a result of the lab table; the note before the table is about it
+note	9.0/common/templates/analysis-template.xsl	197	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	329
 follows	9.0/paevaravi.xsl	2280	2268	2273

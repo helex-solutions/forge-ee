@@ -238,7 +238,6 @@ class StrictVisitsAndAnswersTest {
                 if (!type.isEmpty())
                     document.selectFirst("ClinicalDocument > code").attr("code", type);
                 for (int version = 1; version <= 10; version++) {
-                    if (page.entry().matches("[89].*/paevaravi.xsl") && (version < 4 || version == 10)) continue;
                     String where = page.name() + " " + type + ", version " + version;
                     var html = strict(versioned(document, page.entry(), version));
                     for (var table : new java.util.LinkedHashSet<>(html.select("td:contains(99999)").stream()
@@ -284,8 +283,10 @@ class StrictVisitsAndAnswersTest {
                 7.0/saatekiri [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 7.0/vastusSaatekirjale [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 8.0/saatekiri [1, 2, 10]
+                8.1/paevaravi [1, 2, 3, 10]
                 8.1/saatekiri [1, 2, 10]
                 8.2/saatekiri [1, 2, 10]
+                9.0/paevaravi [1, 2, 3, 10]
                 9.0/saatekiri 63.5 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 9.0/saatekiri 63.6 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 9.0/saatekiri 63.7 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]

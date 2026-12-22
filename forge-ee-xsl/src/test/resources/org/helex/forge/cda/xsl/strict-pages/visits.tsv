@@ -154,3 +154,12 @@ unreached	8.1/ambulatoorne.xsl	R6a30ab4a689e	pathology: a cell the empty result 
 unreached	9.0/ambulatoorne.xsl	Rc982a978db25	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 unreached	8.1/paevaravi.xsl	Rf2914f5190b1	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 unreached	9.0/paevaravi.xsl	Rf7475e3a9b50	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+# Synthetic: a day care document of version 3, whose lab results the page draws by its older template.
+page	8.1/paevaravi.xsl	cases/synthetic/daycare_old.xml
+page	9.0/paevaravi.xsl	cases/synthetic/daycare_old.xml
+missing	8.1/paevaravi.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	Näita Referentsväärtusi ja ühikuid	link that opens content the strict page shows
+unreached	8.1/ambulatoorne.xsl	R707c16e20914	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	8.1/ambulatoorne.xsl	R873c33cc7a52	a result of the lab table; the note before the table is about it
+unreached	9.0/ambulatoorne.xsl	Ra891a024240a	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	9.0/ambulatoorne.xsl	Re3e3a15e0de5	a result of the lab table; the note before the table is about it

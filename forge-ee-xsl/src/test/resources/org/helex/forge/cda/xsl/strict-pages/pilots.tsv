@@ -348,3 +348,11 @@ unreached	9.0/epikriis.xsl	R11e444b0d49d	pathology: a cell the empty result cell
 unreached	9.0/saatekiri.xsl	R23866b41d81c	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 unreached	9.0/saatekiri.xsl	R75b9d61a8708	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
 unreached	9.0/saatekiri.xsl	Re84952ea3d76	pathology: a cell the empty result cell is placed by (HTML policy rule 15)
+unreached	8.1/epikriis.xsl	R707c16e20914	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	8.1/epikriis.xsl	R873c33cc7a52	a result of the lab table; the note before the table is about it
+unreached	8.1/saatekiri.xsl	R707c16e20914	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	8.1/saatekiri.xsl	R873c33cc7a52	a result of the lab table; the note before the table is about it
+unreached	9.0/epikriis.xsl	Ra891a024240a	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	9.0/epikriis.xsl	Re3e3a15e0de5	a result of the lab table; the note before the table is about it
+unreached	9.0/saatekiri.xsl	Ra891a024240a	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
+unreached	9.0/saatekiri.xsl	Re3e3a15e0de5	a result of the lab table; the note before the table is about it
