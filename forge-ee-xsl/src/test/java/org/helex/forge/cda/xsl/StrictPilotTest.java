@@ -353,6 +353,11 @@ class StrictPilotTest {
         for (String name : REFERRALS) {
             cases.put(root.resolve("9.0-saatekiri/" + name.replace(".xml", ".html")), referral(name));
         }
+        // No published 9.0 referral has a pathology section (HTML policy rules 17 to 19).
+        try (var in = StrictPilotTest.class.getResourceAsStream(
+                "/org/helex/forge/cda/xsl/strict-pages/cases/synthetic/referral_pathology.xml")) {
+            cases.put(root.resolve("9.0-saatekiri/referral_pathology.html"), in.readAllBytes());
+        }
         for (var c : cases.entrySet()) {
             byte[] html =
                     CdaStylesheets.renderStrict(c.getValue(), OPTIONS).html().getBytes(StandardCharsets.UTF_8);
