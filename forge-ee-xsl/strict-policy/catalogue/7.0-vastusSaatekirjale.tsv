@@ -73,6 +73,7 @@ site	7.0/vastusSaatekirjale.xsl	2933	td	KEEP	content the screen view shows only 
 site	7.0/vastusSaatekirjale.xsl	2957	td	KEEP	content the screen view shows only in print or on click
 site	7.0/vastusSaatekirjale.xsl	2989	div	KEEP	content the screen view shows only in print or on click
 site	7.0/vastusSaatekirjale.xsl	3059	a	DROP	toggle link text for content that is kept
+site	7.0/vastusSaatekirjale.xsl	3067	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	7.0/vastusSaatekirjale.xsl	3071	input	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/vastusSaatekirjale.xsl	3072	label	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/vastusSaatekirjale.xsl	3080	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -83,6 +84,7 @@ site	7.0/vastusSaatekirjale.xsl	3111	input	DROP	lab-table print selection checkb
 site	7.0/vastusSaatekirjale.xsl	3112	label	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/vastusSaatekirjale.xsl	3161	input	DROP	lab-table print selection checkbox or its label; UI only
 site	7.0/vastusSaatekirjale.xsl	3162	label	DROP	lab-table print selection checkbox or its label; UI only
+site	7.0/vastusSaatekirjale.xsl	3236	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	7.0/vastusSaatekirjale.xsl	3240	span	KEEP	content the screen view shows only in print or on click
 site	7.0/vastusSaatekirjale.xsl	3242	th	KEEP	content the screen view shows only in print or on click
 site	7.0/vastusSaatekirjale.xsl	3245	span	KEEP	content the screen view shows only in print or on click
@@ -99,3 +101,5 @@ site	7.0/vastusSaatekirjale.xsl	3629	td	KEEP	content the screen view shows only 
 site	7.0/vastusSaatekirjale.xsl	3639	td	KEEP	content the screen view shows only in print or on click
 site	7.0/vastusSaatekirjale.xsl	3649	td	KEEP	content the screen view shows only in print or on click
 site	7.0/vastusSaatekirjale.xsl	3663	div	KEEP	content the screen view shows only in print or on click
+note	7.0/vastusSaatekirjale.xsl	3067	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	7.0/vastusSaatekirjale.xsl	3236	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.

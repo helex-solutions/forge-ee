@@ -113,7 +113,9 @@ site	6.0/saatekiri.xsl	4612	td	KEEP	content the screen view shows only in print 
 site	6.0/saatekiri.xsl	4622	td	KEEP	content the screen view shows only in print or on click
 site	6.0/saatekiri.xsl	4645	td	KEEP	content the screen view shows only in print or on click
 site	6.0/saatekiri.xsl	4676	div	KEEP	content the screen view shows only in print or on click
+site	6.0/saatekiri.xsl	4764	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	6.0/saatekiri.xsl	4822	a	DROP	toggle link text for content that is kept
+site	6.0/saatekiri.xsl	4830	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	6.0/saatekiri.xsl	4834	input	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/saatekiri.xsl	4835	label	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/saatekiri.xsl	4843	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -135,3 +137,5 @@ site	6.0/saatekiri.xsl	5345	td	KEEP	content the screen view shows only in print 
 site	6.0/saatekiri.xsl	5381	td	KEEP	content the screen view shows only in print or on click
 site	6.0/saatekiri.xsl	5424	td	KEEP	content the screen view shows only in print or on click
 site	6.0/saatekiri.xsl	5530	div	KEEP	content the screen view shows only in print or on click
+note	6.0/saatekiri.xsl	4764	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	6.0/saatekiri.xsl	4830	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.

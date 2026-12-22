@@ -95,7 +95,7 @@ This is deliberately conservative; it may remove presentation or semantics and m
     - The text must be one of this list, which the builder and the renderer hold, and a text the same stylesheet writes:
       - `Täiendvaade`, before the second table of `immuniseerimispass.xsl` 6.0 to 9.0.
 14. **Notes the product owner decided** (2026-12-22).
-    - `ambulatoorne.xsl` 6.0 and 7.0 mark no abnormal lab result, while other versions do. A reader used to the mark could take its absence for a normal result.
+    - `ambulatoorne.xsl`, `epikriis.xsl` and `vastusSaatekirjale.xsl` 6.0 and 7.0, and `saatekiri.xsl` 6.0, 6.1 and 7.0, mark no abnormal lab result, while other versions do. A reader used to the mark could take its absence for a normal result.
     - A `note` line in the catalogue puts a `p` with a fixed text before a table kept at a catalogued `KEEP` site, when a cell of the table (`td`) has a visible character. An empty table gets none. Inside an open paragraph it fails `UNSAFE_FIDELITY`, as a heading does.
     - The text must be one of this list, which the builder and the renderer hold. No stylesheet writes it:
-      - `[TEKST KINNITAMISEL] Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.`, before the lab table of `ambulatoorne.xsl` 6.0 and 7.0. The product owner decides the final words; until then the brackets stand in the text, and the two entries must not be released.
+      - `Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.`, before the lab tables of these nine entries.

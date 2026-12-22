@@ -78,6 +78,7 @@ site	6.0/epikriis.xsl	3306	td	KEEP	content the screen view shows only in print o
 site	6.0/epikriis.xsl	3330	td	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	3359	div	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	3429	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	3437	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	6.0/epikriis.xsl	3486	input	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/epikriis.xsl	3487	label	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/epikriis.xsl	3498	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -87,6 +88,7 @@ site	6.0/epikriis.xsl	3508	label	DROP	lab-table print selection checkbox or its 
 site	6.0/epikriis.xsl	3540	input	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/epikriis.xsl	3541	label	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/epikriis.xsl	3585	a	DROP	toggle link text for content that is kept
+site	6.0/epikriis.xsl	3593	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 site	6.0/epikriis.xsl	3597	input	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/epikriis.xsl	3598	label	DROP	lab-table print selection checkbox or its label; UI only
 site	6.0/epikriis.xsl	3606	input	DROP	lab-table print selection checkbox or its label; UI only
@@ -112,3 +114,5 @@ site	6.0/epikriis.xsl	4428	td	KEEP	content the screen view shows only in print o
 site	6.0/epikriis.xsl	4563	td	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	4606	td	KEEP	content the screen view shows only in print or on click
 site	6.0/epikriis.xsl	4711	div	KEEP	content the screen view shows only in print or on click
+note	6.0/epikriis.xsl	3437	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
+note	6.0/epikriis.xsl	3593	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.

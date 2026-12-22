@@ -151,8 +151,8 @@ def style_passes(value):
 
 # The headings the product owner decided (HTML-POLICY.md rule 13, StrictCatalogue.HEADINGS).
 HEADINGS = {'Täiendvaade'}
-# The notes the product owner decided (rule 14, StrictCatalogue.NOTES). The wording waits for them, hence the brackets.
-NOTES = {'[TEKST KINNITAMISEL] Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.'}
+# The notes the product owner decided (rule 14, StrictCatalogue.NOTES).
+NOTES = {'Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.'}
 
 
 def place_style_problem(style, explained):

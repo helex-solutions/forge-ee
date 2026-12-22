@@ -33,14 +33,17 @@ class StrictVisitsAndAnswersTest {
 
     /** What {@code strict-pages/*.tsv} lists for these entries; {@link StrictPageTextTest} compares the same documents. */
     private static List<StrictPages.Page> pages() throws Exception {
+        return allPages().stream()
+                .filter(page ->
+                        FAMILIES.contains(page.entry().substring(page.entry().indexOf('/') + 1)))
+                .toList();
+    }
+
+    private static List<StrictPages.Page> allPages() throws Exception {
         Path root = Path.of(StrictVisitsAndAnswersTest.class
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());
-        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root)
-                .pages.stream()
-                        .filter(page -> FAMILIES.contains(
-                                page.entry().substring(page.entry().indexOf('/') + 1)))
-                        .toList();
+        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root).pages;
     }
 
     @Test
@@ -212,36 +215,44 @@ class StrictVisitsAndAnswersTest {
         }
     }
 
-    /** These two versions mark no abnormal lab result, and say so where there is one to look at. */
+    /**
+     * These versions mark no abnormal lab result, and say so where there is one to look at. Each draws an older
+     * document's results by another template, chosen by the last digit of the document's own version.
+     */
     @Test
     void aPageThatMarksNoLabResultSaysSo() throws Exception {
         String note = StrictCatalogue.NOTES.iterator().next();
-        int shown = 0;
-        for (StrictPages.Page page : pages()) {
-            boolean says = page.entry().matches("[67]\\.0/ambulatoorne\\.xsl");
-            var html = strict(page.cda());
-            assertEquals(
-                    says ? 1 : 0,
-                    html.select("p:containsOwn(" + note.substring(note.indexOf(']') + 2) + ") + table")
-                            .size(),
-                    page.name());
-            if (!says) continue;
-            shown++;
+        String before = "p:containsOwn(" + note + ") + table";
+        var shown = new java.util.TreeSet<String>();
+        for (StrictPages.Page page : allPages()) {
+            if (!page.entry()
+                    .matches("([67]\\.0/(ambulatoorne|epikriis|saatekiri|vastusSaatekirjale)|6\\.1/saatekiri)\\.xsl")) {
+                assertFalse(strict(page.cda()).text().contains(note), page.name());
+                continue;
+            }
             String sample = new String(page.cda(), StandardCharsets.UTF_8);
-            // The older lab section, which these stylesheets draw by another template.
-            String older = sample.replaceFirst("(<templateId [^>]*extension=\"[0-9.]*)[0-9]\"", "$14\"");
-            assertNotEquals(sample, older);
-            assertTrue(strict(older.getBytes(StandardCharsets.UTF_8)).text().contains(note), page.name() + ", older");
-            int start = sample.indexOf("<code code=\"ANA\"");
-            int end = sample.indexOf("</section>", start);
-            String none = sample.substring(0, start)
-                    + sample.substring(start, end).replaceAll("(?s)<entry[ >].*</entry>", "")
-                    + sample.substring(end);
-            String text = strict(none.getBytes(StandardCharsets.UTF_8)).text();
-            assertTrue(text.contains("Analüüsid"), page.name());
-            assertFalse(text.contains(note), page.name() + ", without a result");
+            for (String version : List.of("2", "9")) {
+                String cda =
+                        sample.replaceFirst("(<templateId [^>]*extension=\"[0-9.]*)[0-9]\"", "$1" + version + "\"");
+                int start = cda.indexOf("<code code=\"ANA\"");
+                int notes = strict(cda.getBytes(StandardCharsets.UTF_8))
+                        .select(before)
+                        .size();
+                assertEquals(start < 0 ? 0 : 1, notes, page.name() + ", version " + version);
+                if (start < 0) continue;
+                shown.add(page.entry() + " " + version);
+                int end = cda.indexOf("</section>", start);
+                String none = cda.substring(0, start)
+                        + cda.substring(start, end)
+                                .replaceAll("(?s)<entry[ >].*</entry>", "")
+                                .replaceAll("(?s)<tbody[ >].*</tbody>", "")
+                        + cda.substring(end);
+                String text = strict(none.getBytes(StandardCharsets.UTF_8)).text();
+                assertTrue(text.contains("Analüüsid") || text.contains("Laboratoorsed uuringud"), page.name());
+                assertFalse(text.contains(note), page.name() + ", version " + version + ", without a result");
+            }
         }
-        assertEquals(2, shown);
+        assertEquals(18, shown.size(), shown.toString());
     }
 
     /** The oldest answers mark an abnormal lab result by a computed class alone. */
