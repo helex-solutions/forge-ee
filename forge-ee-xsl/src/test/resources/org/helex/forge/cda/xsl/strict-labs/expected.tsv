@@ -80,3 +80,11 @@ case__answer-in-8.0	correct	tühistatud abnormal; tühistatud abnormal; tühista
 sample__readable_REFERRAL_ANSWER_V9	skip	8.1 vastusSaatekirjale inline lab script
 sample__referral_Vastus_saatekirjale	skip	8.1 vastusSaatekirjale inline lab script
 sample__readable_REFERRAL_ANSWER_V8	skip	8.0 vastusSaatekirjale inline lab script
+# A result one level deeper than its analysis (owner decision 2026-12-22, row 14): compared with the reference of its
+# own observation, which stands beside it. Several of them get a row each, as the page draws them in analyses of their own.
+case__defect-nested-level1	correct	flag: 147 => abnormal; flag: 151 => abnormal
+case__defect-nested-both	correct	base: case__twin-nested-both
+case__defect-nested-several	correct	base: case__twin-nested-several
+case__defect-nested-level2	correct	base: case__twin-nested-level2
+case__defect-nested-level3	correct	base: case__twin-nested-level3
+case__defect-8.0-nested	correct	flag: 147 => abnormal

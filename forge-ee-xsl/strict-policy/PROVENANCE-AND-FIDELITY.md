@@ -100,7 +100,7 @@ Decision record, items 7–12. In this section, *item N* is an entry of that rec
   The page marks an abnormal result in bold red, which strict output cannot carry. ` (!)` is a fixed forge-authored string that the page does not show; it is never document content.
 - **Never reproduce a page defect.** Where the published page shows a result wrongly, the module applies the owner's correction listed below, or refuses the whole document with `UNSAFE_FIDELITY`. A refusal anywhere in a document wins over every correction (case `defect-refusal-wins`).
 
-**Canonical table: corrections** (items 8, 11, 15 and 16): row S is item 8; rows 1–10 and 11a are item 11; row 12 is item 15, its result types item 16; row 13 is item 16. The case names are the test documents in `strict-labs/cases`; each correction is declared in `strict-labs/expected.tsv`.
+**Canonical table: corrections** (items 8, 11, 15 and 16): row S is item 8; rows 1–10 and 11a are item 11; row 12 is item 15, its result types item 16; row 13 is item 16; row 14 was decided on 2026-12-22. The case names are the test documents in `strict-labs/cases`; each correction is declared in `strict-labs/expected.tsv`.
 
 | # | Shape in the document | Published page shows | Strict output | Cases |
 |---|---|---|---|---|
@@ -118,13 +118,14 @@ Decision record, items 7–12. In this section, *item N* is an entry of that rec
 | 11a | a procedure with several analysis observations | the first observation only | one row per observation, with its own unit, range and remarks; sub-procedures after the last | `defect-several-ana` |
 | 12 | the HL7 namespace under a prefix other than `ns:` (`hl7:`); a result type written with the HL7 prefix (`ns:ED`); the schema-instance namespace under another prefix | `hl7:`: no lab table; `ns:ED` or a rebound `xsi:type`: the ED result is not recognised, so its reference is lost and it is flagged | the table the page draws for the same document in the default namespace; an element is read by namespace and name, `xsi:type` by namespace, and a type `P:ED` is ED when `P` is a prefix bound to the HL7 namespace; `:ED`, with no prefix, is read as written, as the page reads it | `defect-prefix-sample`, `defect-prefix-values`, `defect-prefix-text`, `defect-prefix-ns-values`, `defect-prefix-ext`; `prefix-ns-text` (a prefix the page already reads) and `type-empty-prefix` (an empty prefix), drawn as the page draws them |
 | 13 | a plain ratio result at an inclusive reference ratio bound, its denominator equal to the bound's as a plain decimal but not as text (`1:40.0` against `<=1:40`) | flagged | normal; a denominator equal only in another number notation is refused, as in row 6 | `defect-ratio-notation` |
+| 14 | a result in an observation inside the analysis, one level deeper, or a reference there (`entryRelationship/observation`) | the references of a level are found by a path of their own: at level 1 `147` stands unmarked beside `136 - 145`; at level 2 a potassium of `4.0` is flagged against the sodium range of the observation before it; at level 3 the reference shown is not the one compared, and a second result is missing | the result is compared with the reference of its own observation, and that one stands beside it; without one, with the reference of the analysis round it, as on the page. When several observations of an analysis hold a result and one of those deeper has a reference, each has a row of its own, with its own unit, reference and remarks, as in row 11a; one without a reference is not flagged by another's | `defect-nested-level1`, `defect-nested-both`, `defect-nested-several`, `defect-nested-level2`, `defect-nested-level3`, `defect-8.0-nested` |
 
 **Canonical table: refusals.** Each fails the document with `UNSAFE_FIDELITY`. The reason is what the module names; it is not returned to the caller.
 
 | Shape | Published page shows | Module reason | Case |
 |---|---|---|---|
 | several values in one observation (row 11b) | the first value | `several lab results where the script reads one` | `defect-two-values` |
-| several reference ranges (row 11c) | the first range, and the flag against it | `several reference ranges where the script reads one` | `defect-two-ranges` |
+| several reference ranges of one observation (row 11c) | the first range, and the flag against it | `several reference ranges where the script reads one` | `defect-two-ranges` |
 | an open interval result against a two-sided range (row 7) | flagged | `an open interval result against a two-sided range` | `defect-interval-open` |
 | an interval result crossing a bound of a two-sided range (row 7) | flagged | `an interval result crosses a bound of a two-sided range` | `defect-interval-crossing` |
 | a ratio bound result against a reference bound the other way, or a plain reference (row 8) | flagged | `a ratio bound result against a reference that is not a bound the same way` | `defect-ratio-opposite` |
