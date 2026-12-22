@@ -194,6 +194,7 @@ class StrictCertificatemainTest {
                         will + " willhealthcare_epSOS willhealthcare_record_sharing priority 3",
                         will + " willhealthcare_record_sharing priority 1",
                         will + "_epSOS priority 1",
+                        will + "_epSOS priority 4",
                         will + "_record_sharing priority 4")),
                 templates);
     }
@@ -574,6 +575,98 @@ class StrictCertificatemainTest {
                 .body()
                 .text()
                 .contains("Otsus: [not recorded]"));
+    }
+
+    /**
+     * Up to 6.1 the published page tells a refused country from a consent by its missing name alone. No refused decision
+     * is listed as a country: the words stand for it above the text, whatever the form of that text.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aRefusedCountryIsNeverListedAsAConsent(String version) throws Exception {
+        byte[] consent = sample(version, SHARING + "valisriigis-4.0");
+        assertFalse(strict(consent).body().text().contains(WORDS));
+        String act = "(<act [^>]*?negationInd=)\"false\"([^>]*>.*?</act>)";
+        var texts = new java.util.LinkedHashMap<String, byte[]>();
+        texts.put("tables", consent);
+        texts.put(
+                "no tables",
+                replaced(consent, "(?s)<list>.*</list>", "<list><item><content>Luban</content></item></list>"));
+        texts.put(
+                "countries in a list",
+                replaced(
+                        consent,
+                        "(?s)<list>.*</list>",
+                        "<list><item><content>Austria, Prantsusmaa, Itaalia</content></item></list>"));
+        for (var text : texts.entrySet()) {
+            byte[] cda = text.getValue();
+            boolean tables = text.getKey().equals("tables");
+            // The country, the words and the consents left; the second act is that of Prantsusmaa.
+            var shapes = new java.util.LinkedHashMap<String, Object[]>();
+            byte[] second = nth(cda, 2, act, "$1\"true\"$2");
+            shapes.put("the second refused", new Object[] {second, 1, List.of("Austria", "Itaalia")});
+            shapes.put(
+                    "all refused",
+                    new Object[] {all(cda, " negationInd=\"false\"", " negationInd=\"true\""), 3, List.of()});
+            shapes.put(
+                    "refused beside unclear", new Object[] {nth(second, 1, act, "$1\"1\"$2"), 2, List.of("Itaalia")});
+            shapes.put(
+                    "refused beside one without a decision",
+                    new Object[] {nth(second, 1, act, "$1\"\"$2"), 2, List.of("Itaalia")});
+            for (String negation : List.of("true", "false"))
+                shapes.put("another code " + negation, new Object[] {
+                    nth(
+                            cda,
+                            2,
+                            "(<act [^>]*?negationInd=)\"false\"([^>]*>\\s*<code code=)\"64292-6\"",
+                            "$1\"" + negation + "\"$2\"60591-5\""),
+                    1,
+                    List.of("Austria", "Itaalia")
+                });
+            shapes.put("no act", new Object[] {nth(cda, 2, "<act\\b.*?</act>", ""), 1, List.of("Austria", "Itaalia")});
+            for (var shape : shapes.entrySet()) {
+                String what = version + ", " + text.getKey() + ", " + shape.getKey();
+                byte[] changed = (byte[]) shape.getValue()[0];
+                String page = marked(changed, (int) shape.getValue()[1], what);
+                assertWholeText(changed, what);
+                assertTrue(page.indexOf(WORDS) < page.indexOf("Annan nõusoleku"), what + ": " + page);
+                assertTrue(page.lastIndexOf(WORDS) < page.indexOf("Annan nõusoleku"), what + ": " + page);
+                // A country of a consent stands in the table of the text or, without one, in the list of the module.
+                if (!tables) {
+                    List<?> left = (List<?>) shape.getValue()[2];
+                    assertEquals(left.size(), count(page, "Riik: "), what + ": " + page);
+                    for (Object country : left) assertTrue(page.contains("Riik: " + country), what + ": " + page);
+                }
+            }
+        }
+        // A consent without a country keeps its empty place, as published: without it, it would look like a refusal.
+        byte[] unnamed = nth(texts.get("no tables"), 2, "<participant\\b.*?</participant>", "");
+        String page = strict(unnamed).body().text();
+        assertFalse(page.contains(WORDS), page);
+        assertEquals(3, count(page, "Riik:"), page);
+        // The refusal in the form of 7.0, whose entry has no country and whose text reads as a consent.
+        byte[] later = sample(version, SHARING + "valisriigis_ei-7.0");
+        String text = marked(later, 1, version + " in the form of 7.0");
+        assertTrue(text.indexOf(WORDS) < text.indexOf("Siia tuleb nõusoleku tekst"), text);
+        assertFalse(text.contains("Riik:"), text);
+    }
+
+    /** The document with the match of this place replaced, counted from 1. */
+    private static byte[] nth(byte[] cda, int place, String pattern, String by) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        var match = java.util.regex.Pattern.compile(pattern, java.util.regex.Pattern.DOTALL)
+                .matcher(xml);
+        int from = 0;
+        for (int i = 0; i < place; i++) {
+            assertTrue(match.find(), pattern + " " + place);
+            if (i < place - 1) from = match.end();
+        }
+        String rest = xml.substring(from);
+        String changed = java.util.regex.Pattern.compile(pattern, java.util.regex.Pattern.DOTALL)
+                .matcher(rest)
+                .replaceFirst(by);
+        assertFalse(changed.equals(rest), pattern);
+        return (xml.substring(0, from) + changed).getBytes(StandardCharsets.UTF_8);
     }
 
     /** The countries of a cross-border declaration stand in its text; one that the text leaves out is added. */

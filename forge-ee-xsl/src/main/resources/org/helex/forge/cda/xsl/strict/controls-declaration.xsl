@@ -196,6 +196,18 @@
   </xsl:template>
 
   <!--
+    The same for an entry of a cross-border declaration up to 6.1 that holds no act of the consent to release data
+    (64292-6). The published page takes it for a consent, also when its act is a refusal.
+  -->
+  <xsl:template match="urn:structuredBody[urn:component/urn:section/urn:entry//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')]
+        and urn:component/urn:section/urn:entry[not(urn:act/urn:code/@code = '64292-6')]]"
+      mode="willhealthcare_epSOS" priority="4">
+    <xsl:call-template name="forge-will">
+      <xsl:with-param name="unclear" select="true()"/>
+    </xsl:call-template>
+  </xsl:template>
+
+  <!--
     A declaration of will with its decision. Each version of the published page leaves out other parts of the text: a
     paragraph, a footnote, a word in bold, whatever stands beside the list. The product owner decided on 2026-12-22 that
     the full text is shown then. The published page is drawn to see whether it is complete (forge:holds). If nothing is
@@ -282,7 +294,13 @@
             $node/urn:tfoot/forge:drawn(.)), '')"/>
   </xsl:function>
 
-  <!-- The heading and the whole text of a declaration of will. -->
+  <!--
+    The heading and the whole text of a declaration of will.
+
+    The published page of a cross-border declaration up to 6.1 tells a refusal from a consent by one thing: it has dates
+    but no country. The countries listed here have no such form, so a country stands here for a consent alone, and an
+    entry with another decision has the unprocessable words above the text, which may read as a consent.
+  -->
   <xsl:template name="forge-will">
     <xsl:param name="undecided" select="false()"/>
     <xsl:param name="unclear" select="false()"/>
@@ -291,6 +309,7 @@
     <xsl:variable name="drawn">
       <xsl:apply-templates select="urn:component/urn:section/urn:text" mode="text"/>
     </xsl:variable>
+    <xsl:variable name="cross-border" select="ends-with(forge:type(.), '.270') and not(forge:type(.) = $forge-from-text)"/>
     <xsl:variable name="whole" select="every $text in urn:component/urn:section/urn:text satisfies forge:holds(string($drawn), $text)"/>
     <tr>
       <td class="rowValue">
@@ -312,7 +331,12 @@
                 </td>
               </tr>
             </xsl:if>
-            <xsl:if test="$unclear">
+            <xsl:if test="$cross-border and not($undecided)">
+              <xsl:for-each select="(urn:entry[not(urn:act[urn:code/@code = '64292-6']/@negationInd = 'false')], .[not(urn:entry)][$unclear])">
+                <tr><td><xsl:call-template name="forge-words"/></td></tr>
+              </xsl:for-each>
+            </xsl:if>
+            <xsl:if test="$unclear and not($cross-border)">
               <xsl:for-each select="(urn:entry/urn:act[not(@negationInd = ('true', 'false'))], .[not(urn:entry/urn:act)])">
                 <tr><td><xsl:call-template name="forge-words"/></td></tr>
               </xsl:for-each>
@@ -328,7 +352,7 @@
             <!-- A cross-border declaration has its countries and dates in the entries as well. An entry is added unless
               the text has a table that says the same, so a reader sees both where they differ. -->
             <xsl:variable name="tables" select="urn:text//urn:table/replace(string(.), $forge-spaces, '')"/>
-            <xsl:for-each select="urn:entry/urn:act[$entries and (not($unclear) or @negationInd = ('true', 'false')) and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
+            <xsl:for-each select="urn:entry/urn:act[$entries and ($undecided or @negationInd = 'false') and (not($cross-border) or $undecided or urn:code/@code = '64292-6') and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
               <xsl:variable name="country" select="string-join(urn:participant/urn:participantRole/urn:code/@displayName, ' ')"/>
               <xsl:variable name="from">
                 <xsl:if test="urn:effectiveTime/urn:low/@value">
@@ -346,10 +370,10 @@
                   </xsl:call-template>
                 </xsl:if>
               </xsl:variable>
-              <xsl:variable name="same" select="replace(concat(if ($country) then concat('Riik:', $country) else '', if (string($from)) then concat('Kehtivuse algus:', $from) else '',
+              <xsl:variable name="same" select="replace(concat(if ($country or $cross-border) then concat('Riik:', $country) else '', if (string($from)) then concat('Kehtivuse algus:', $from) else '',
                   'Kehtiv kuni:', $until), $forge-spaces, '')"/>
               <xsl:if test="not(some $table in $tables satisfies (if (string($until)) then $table = $same else starts-with($table, $same)))">
-                <xsl:for-each select="('Riik: '[$country], 'Kehtivuse algus: '[string($from)], 'Kehtiv kuni: '[string($until)])">
+                <xsl:for-each select="('Riik: '[$country or $cross-border], 'Kehtivuse algus: '[string($from)], 'Kehtiv kuni: '[string($until)])">
                   <tr>
                     <td>
                       <xsl:value-of select="."/>

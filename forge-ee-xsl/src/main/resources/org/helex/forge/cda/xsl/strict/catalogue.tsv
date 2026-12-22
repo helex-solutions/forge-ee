@@ -10,7 +10,7 @@ resource	4.0/certificatemain.xsl	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	4.0/certificatemain.xsl	4.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	4.0/certificatemain.xsl	4.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	4.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	4.0/certificatemain.xsl	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f
+resource	4.0/certificatemain.xsl	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3
 module	4.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 select	4.0/certificatemain.xsl	id	mainTable
 entry	4.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
@@ -105,7 +105,7 @@ resource	5.0/certificatemain.xsl	5.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.0/certificatemain.xsl	5.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.0/certificatemain.xsl	5.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.0/certificatemain.xsl	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f
+resource	5.0/certificatemain.xsl	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3
 module	5.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 select	5.0/certificatemain.xsl	id	mainTable
 entry	5.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
@@ -334,7 +334,7 @@ resource	5.1/certificatemain.xsl	5.1/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.1/certificatemain.xsl	5.1/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.1/certificatemain.xsl	5.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.1/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.1/certificatemain.xsl	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f
+resource	5.1/certificatemain.xsl	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3
 module	5.1/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 select	5.1/certificatemain.xsl	id	mainTable
 entry	5.1/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
@@ -563,7 +563,7 @@ resource	5.2/certificatemain.xsl	5.2/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.2/certificatemain.xsl	5.2/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.2/certificatemain.xsl	5.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.2/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.2/certificatemain.xsl	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f
+resource	5.2/certificatemain.xsl	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3
 module	5.2/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 select	5.2/certificatemain.xsl	id	mainTable
 entry	5.2/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does
@@ -808,7 +808,7 @@ resource	6.0/certificatemain.xsl	6.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	6.0/certificatemain.xsl	6.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	6.0/certificatemain.xsl	6.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	6.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	6.0/certificatemain.xsl	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f
+resource	6.0/certificatemain.xsl	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3
 module	6.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
 select	6.0/certificatemain.xsl	id	mainTable
 entry	6.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 7 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
@@ -1147,7 +1147,7 @@ resource	6.1/certificatemain.xsl	6.1/willhealthcare.xsl	9d560234d0e43cec93eabde3
 resource	6.1/certificatemain.xsl	6.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	6.1/certificatemain.xsl	6.1/willhealthcare_record_sharing.xsl	a2e9c9174eee7fa60c859710235feb42741a6e2701f1b8832b1235d117e8cb87
 resource	6.1/certificatemain.xsl	strict/controls-declaration-6.1.xsl	a5ef826cee32af33b3fc2a2ecf0fbc7c903878fbdda9738766b0fccdf2fcc47e
-resource	6.1/certificatemain.xsl	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f
+resource	6.1/certificatemain.xsl	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3
 module	6.1/certificatemain.xsl	strict/controls-declaration-6.1.xsl
 select	6.1/certificatemain.xsl	id	mainTable
 entry	6.1/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
@@ -1440,7 +1440,7 @@ resource	7.0/certificatemain.xsl	7.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	7.0/certificatemain.xsl	7.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	7.0/certificatemain.xsl	7.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	7.0/certificatemain.xsl	7.0/willhealthcare_record_sharing.xsl	a2e9c9174eee7fa60c859710235feb42741a6e2701f1b8832b1235d117e8cb87
-resource	7.0/certificatemain.xsl	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f
+resource	7.0/certificatemain.xsl	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3
 module	7.0/certificatemain.xsl	strict/controls-declaration.xsl
 select	7.0/certificatemain.xsl	id	mainTable
 entry	7.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 7 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
@@ -2010,7 +2010,7 @@ resource	8.0/certificatemain.xsl	8.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	8.0/certificatemain.xsl	8.0/willhealthcare.xsl	85ca07ddd31a0385c434b50d13020e8a3773bb01594eb3cea426b46c64000cc9
 resource	8.0/certificatemain.xsl	8.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.0/certificatemain.xsl	8.0/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	8.0/certificatemain.xsl	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f
+resource	8.0/certificatemain.xsl	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3
 module	8.0/certificatemain.xsl	strict/controls-declaration.xsl
 select	8.0/certificatemain.xsl	id	mainTable
 entry	8.0/epikriis.xsl	pilot	classification carried over from 8.1/epikriis.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
@@ -3037,7 +3037,7 @@ resource	8.2/certificatemain.xsl	8.2/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	8.2/certificatemain.xsl	8.2/willhealthcare.xsl	85ca07ddd31a0385c434b50d13020e8a3773bb01594eb3cea426b46c64000cc9
 resource	8.2/certificatemain.xsl	8.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.2/certificatemain.xsl	8.2/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	8.2/certificatemain.xsl	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f
+resource	8.2/certificatemain.xsl	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3
 module	8.2/certificatemain.xsl	strict/controls-declaration.xsl
 select	8.2/certificatemain.xsl	id	mainTable
 entry	8.2/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
@@ -3409,7 +3409,7 @@ resource	9.0/certificatemain.xsl	9.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	9.0/certificatemain.xsl	9.0/willhealthcare.xsl	b4dea38f920f29d5f3192ae7f259872feb6057c323408bbe5694ef40ca373a8b
 resource	9.0/certificatemain.xsl	9.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	9.0/certificatemain.xsl	9.0/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	9.0/certificatemain.xsl	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f
+resource	9.0/certificatemain.xsl	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3
 module	9.0/certificatemain.xsl	strict/controls-declaration.xsl
 select	9.0/certificatemain.xsl	id	mainTable
 entry	9.0/epikriis.xsl	pilot	classification carried over from 8.1/epikriis.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result kept one level deeper than its analysis is marked against its own reference, or that of the analysis when its own has nothing to compare with, where the page leaves it unmarked or marks it against another's, for the clinical owner's approval (PROVENANCE-AND-FIDELITY.md, lab correction 14)
@@ -3999,15 +3999,15 @@ record	R9431a7504741	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4
 record	R0f4fc0830900	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/th[1]	th	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
 record	Rf6a5e378d861	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/thead[1]	thead	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
 record	R859274d1cda5	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/tr[1]	tr	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
-record	R78bf35c8e1b6	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
-record	R15b42f61d7d6	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[2]	input	CONTROL	answer of the health declaration
-record	Ra9ab14947a69	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
-record	R42754157779b	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[2]	input	CONTROL	answer of the health declaration
-record	Rfc60c719f4ef	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/input[1]	input	CONTROL	answer of the health declaration
-record	R9a46db64a144	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/input[2]	input	CONTROL	answer of the health declaration
-record	Rde24089cf94a	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
-record	R496db489415b	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
-record	R8cd3b2ca4637	strict/controls-declaration.xsl	ffc574e98697e1b64dcfe91e2c5328b6a774b9d9cc706e61b6f29638be04507f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/input[1]	input	CONTROL	answer of the health declaration
+record	R78bf35c8e1b6	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
+record	R15b42f61d7d6	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[2]	input	CONTROL	answer of the health declaration
+record	Ra9ab14947a69	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
+record	R42754157779b	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[2]	input	CONTROL	answer of the health declaration
+record	Rfc60c719f4ef	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/input[1]	input	CONTROL	answer of the health declaration
+record	R9a46db64a144	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/input[2]	input	CONTROL	answer of the health declaration
+record	Rde24089cf94a	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
+record	R496db489415b	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
+record	R8cd3b2ca4637	strict/controls-declaration.xsl	68279ad7bc875cd382627de8736b5d8f2f90c23c430e6671ec481b8897a145b3	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/input[1]	input	CONTROL	answer of the health declaration
 record	Re3cc6ff2e331	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	Rf108cfffa482	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
 record	Rfc50ecbb5ef4	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
