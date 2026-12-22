@@ -15,9 +15,12 @@
   Where the published page shows something wrong or not all, and this module does not follow it:
   - Sample date (product owner, 2026-12-22). The script looks for the sample date under "specimen", which the document
     calls ext:specimen, and groups by the time of the analysis instead: two samples of different days stand under the
-    date of the first. Here each result stands under the date of its own sample, as in labs.xsl.
+    date of the first. Here each result stands under the date of its own sample. An analysis without one stands under its
+    own time, else under the last time below it. The page groups by the last of these times and heads the group with the
+    first, so a result can stand under the date of another; here one date is both.
   - Notes (product owner, 2026-12-22). The page repeats the note of a main analysis under each analysis below it and
-    leaves their own notes out. Here each note stands once, at its own analysis.
+    leaves their own notes out. Here each note stands at its own analysis alone; one with several results has a row for
+    each, and the note after each.
   - Long texts (product owner, 2026-12-22). The page cuts a result and an interpretation after 250 characters. Here
     they are whole; a run without a break may go on to the next line (wbr), which adds no character.
   - Material. The page names the material of a group's first analysis for all of them, though it groups by the
@@ -81,10 +84,11 @@
     <xsl:variable name="keyed" as="element(fl:p)*">
       <xsl:for-each select="$procedures">
         <xsl:variable name="p" select="."/>
-        <xsl:variable name="sampled" select="fl:path($p, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime')"/>
         <xsl:variable name="material" select="fl:path($p, 'ext:specimen/ext:specimenNatural/ext:code')"/>
-        <!-- getTime: the first sample, else the time of the analysis, else the last time below it. As in labs.xsl, the date in the
-             heading is part of what makes a group, and samples of different days have no one date. -->
+        <xsl:variable name="sampled" select="fl:path($p, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime')"/>
+        <!-- getTime: the analysis' first sample, else its own time, else the last time below it. Its day is the key of the group
+             and the heading, so that no result stands under the date of another. Samples of different days have no one
+             date: refused, as in labs.xsl. -->
         <xsl:variable name="time" select="fl:bmp((
             fl:first-attr($sampled, 'value'),
             fl:first-attr(fl:kids($p, 'effectiveTime'), 'value'),

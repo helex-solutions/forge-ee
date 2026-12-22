@@ -28,12 +28,24 @@ import tools.jackson.databind.ObjectMapper;
 class LabTskViewTest {
     private static final List<String> VERSIONS = List.of("8.0", "9.0");
     /** The cases that read as the page in both versions. */
-    private static final List<String> SAME = List.of("values", "text", "groups", "bounds", "length-250");
+    private static final List<String> SAME = List.of(
+            "values",
+            "text",
+            "groups",
+            "bounds",
+            "length-250",
+            // An analysis without a sample date, whose own day is not that of the analysis below it.
+            "own-day-first",
+            "own-day-second",
+            "material-codes");
 
     /** The cases a test below reads. */
     private static final List<String> OTHER = List.of(
             "sample-dates",
             "sample-day-in-two-groups",
+            "own-days-differ",
+            "refused-two-specimens",
+            "result-not-given",
             "note-main",
             "note-sub",
             "note-both",
@@ -177,6 +189,43 @@ class LabTskViewTest {
                         "1 analysed on the fifth: 1, mmol/L",
                         "1 analysed on the sixth: 2, mmol/L"),
                 strict(version, "sample-day-in-two-groups"));
+    }
+
+    /** The page groups by the last time below an analysis and heads the group with the first analysis' own. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void noResultStandsUnderTheDateOfAnother(String version) throws Exception {
+        String first = "# 01.04.2014 | VERI";
+        assertEquals(
+                List.of(first, "1 own day", "2 below: 1, mmol/L", "1 other day", "2 below: 1, mmol/L"),
+                published(version, "own-days-differ"));
+        assertEquals(
+                List.of(
+                        "# 02.04.2014 | VERI",
+                        "1 other day",
+                        "2 below: 1, mmol/L",
+                        first,
+                        "1 own day",
+                        "2 below: 1, mmol/L"),
+                strict(version, "own-days-differ"));
+        assertEquals(
+                List.of(first, "1 sampled twice: 1, mmol/L", "1 sampled on the third: 2, mmol/L"),
+                published(version, "refused-two-specimens"));
+    }
+
+    /** HTML policy rule 12: a mark alone would call a missing result abnormal. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aResultThatIsNotGivenHasNoMark(String version) throws Exception {
+        var table =
+                LabTskTable.tables(page(document(version, "result-not-given"))).getFirst();
+        var rows = table.select("tr:contains(mmol/L)");
+        assertEquals(2, rows.size());
+        for (var row : rows) {
+            assertEquals("", row.child(1).text(), row.text());
+            assertEquals("3.5 - 7.5", row.child(3).text());
+        }
+        assertEquals(0, table.select(":containsOwn((!))").size());
     }
 
     /** Product owner, 2026-12-22: each note once, at its own analysis, in 8.0 too. */
@@ -528,7 +577,7 @@ class LabTskViewTest {
                 "# NaN.NaN.NaN | VERI", published(version, "refused-short-date").get(0));
         assertEquals(
                 "1 markup: 510", published(version, "refused-markup-in-result").get(1));
-        for (String name : List.of("refused-short-date", "refused-markup-in-result")) {
+        for (String name : List.of("refused-short-date", "refused-markup-in-result", "refused-two-specimens")) {
             byte[] cda = document(version, name);
             var refusal = assertThrows(
                     CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS), name);

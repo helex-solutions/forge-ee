@@ -79,6 +79,9 @@ ED = '<value xsi:type="ED">21.0</value>'
 UNIT = '<value xsi:type="PQ" unit="%"/>'
 
 RANGE = rng(ivl('3.5', '7.5', li='true', hi='true'))
+NOT_GIVEN = '<value xsi:type="PQ" nullFlavor="NI" unit="mmol/L"/>'
+OWN_DAY = proc('own day', below('below', '<effectiveTime value="201404031000"/>' + ana(pq('1'))), time='201404011000', sample=None)
+ON_THE_THIRD = proc('sampled on the third', ana(pq('2')), time='201404051000', sample='201404030800')
 OPEN = rng(ivl('3.5', '7.5', li='false', hi='false'))
 
 
@@ -169,6 +172,14 @@ cases = {
     'sample-day-in-two-groups': lambda v: [
         proc('analysed on the fifth', ana(pq('1')), time='201404051000', sample='201404010800'),
         proc('analysed on the sixth', ana(pq('2')), time='201404061000', sample='201404010800')],
+    # One analysis without a sample date, whose own day differs from that of the analysis below it.
+    'own-day-first': lambda v: [OWN_DAY, ON_THE_THIRD],
+    'own-day-second': lambda v: [ON_THE_THIRD, OWN_DAY],
+    'own-days-differ': lambda v: [OWN_DAY, OWN_DAY.replace('own day', 'other day').replace('20140401', '20140402')],
+    'material-codes': lambda v: [
+        proc('first code', ana(pq('1')), material=('X', 'Veri')), proc('second code', ana(pq('2')), material=('Y', 'Veri'))],
+    'result-not-given': lambda v: [
+        proc('main', ana(NOT_GIVEN, RANGE)), proc('panel', below('sub', ana(NOT_GIVEN, RANGE)))],
     'note-main': lambda v: [
         proc('main', below('sub', ana(pq('1')) + below('subsub', ana(pq('2')))), ptext='main note')],
     'note-sub': lambda v: [
@@ -197,6 +208,10 @@ cases = {
     'less-than-in-attribute': lambda v: [proc('coded', ana(coded('L', 'alla &lt;5')))],
     'unit-first': lambda v: [proc('unit first', ana(UNIT + ED, RANGE))],
     # Refused.
+    'refused-two-specimens': lambda v: [
+        proc('sampled twice', ana(pq('1')), time='201404051000', sample='201404010800',
+             extra=specimen('201404030800', 'B', 'Veri')),
+        ON_THE_THIRD],
     'refused-short-date': lambda v: [proc('month alone', ana(pq('1')), time='201405', sample='201405')],
     'refused-markup-in-result': lambda v: [proc('markup', ana('<value xsi:type="ED">5<br/>10</value>'))],
 }
