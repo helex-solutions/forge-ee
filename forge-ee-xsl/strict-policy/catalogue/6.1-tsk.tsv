@@ -5,9 +5,10 @@
 # that 7.0 repaired. A document with such a finding is refused (RENDER_FAILED), the published 6.1 samples 1 and 3 among
 # them. The comparison with the published page rests on sample 1 with the two abnormal marks of those findings removed.
 # Two more kinds of document are refused. A free text with marks under a prefix ("ns:br", "ns:sup") is copied as it is, and a
-# browser runs its lines or digits together. A laboratory panel without a parameter, or with more than 100, gives its cell a
-# row count strict does not take.
-entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; compared on the published sample with two abnormal marks removed, a document with an abnormal psychiatric finding is refused; PROPOSED 2026-12-22 for the clinical owner's approval
+# browser runs its lines or digits together. A laboratory panel with more than 100 parameters gives its cell a row count
+# strict does not take. One without a parameter, and so without a result, has a row of its own (HTML policy rule 16).
+# The laboratory table marks no abnormal result, as the published page; a note before it says so (HTML policy rule 14).
+entry	6.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; compared on the published sample with two abnormal marks removed, a document with an abnormal psychiatric finding is refused; its lab table marks no abnormal result, which a note before the table says; PROPOSED 2026-12-22 for the clinical owner's approval
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -27,6 +28,10 @@ site	6.1/tsk.xsl	1321	a	DROP	toggle link text for content that is kept
 site	6.1/tsk.xsl	1325	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
 site	6.1/tsk.xsl	1363	a	DROP	toggle link text for content that is kept
 site	6.1/tsk.xsl	1367	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+site	6.1/tsk.xsl	2440	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+site	6.1/tsk.xsl	2450	tr	KEEP	the row of an analysis, whose cells the page gives rowspan 0 when it has no result (HTML policy rule 16)
+site	6.1/tsk.xsl	2510	td	KEEP	a result of the lab table; the note before the table is about it
+site	6.1/tsk.xsl	2560	td	KEEP	a result of the lab table; the note before the table is about it
 site	6.1/tsk.xsl	2481	span	KEEP	laboratory analysis code, which the screen view shows only in print
 site	6.1/tsk.xsl	2490	span	KEEP	laboratory analysis code, which the screen view shows only in print
 site	6.1/tsk.xsl	2543	span	KEEP	laboratory analysis code, which the screen view shows only in print
@@ -65,3 +70,5 @@ site	6.1/tsk.xsl	3901	div	DROP	print options panel: print checkboxes and print b
 site	6.1/tsk.xsl	4021	div	DROP	header of a partial print; repeats the identifiers of the full header
 site	6.1/tsk.xsl	4030	div	KEEP	print header with the document number, which the screen view shows only in print
 site	6.1/tsk.xsl	4069	a	DROP	toggle link text for content that is kept
+note	6.1/tsk.xsl	2440	Selles dokumendis ei ole normist erinevad tulemused märgistatud.	2510	2560
+own-row	6.1/tsk.xsl	2450
