@@ -21,7 +21,8 @@ import org.junit.jupiter.api.Test;
  * name it, which is no evidence about real 9.0 documents.
  */
 class StrictVisitsAndAnswersTest {
-    private static final List<String> FAMILIES = List.of("ambulatoorne.xsl", "paevaravi.xsl");
+    private static final List<String> FAMILIES =
+            List.of("ambulatoorne.xsl", "paevaravi.xsl", "oendusepikriis.xsl", "vastusSaatekirjale.xsl");
 
     /** What {@code strict-pages/*.tsv} lists for these entries; {@link StrictPageTextTest} compares the same documents. */
     private static List<StrictPages.Page> pages() throws Exception {
@@ -88,6 +89,25 @@ class StrictVisitsAndAnswersTest {
             }
         }
         assertEquals(3, shown);
+    }
+
+    /**
+     * The nursing page prints this line in two headers, one of them for a partial print. strict-pages/nursing.tsv leaves
+     * that one out, which would also excuse losing the other.
+     */
+    @Test
+    void theNursingPageNamesItsReferral() throws Exception {
+        int shown = 0;
+        for (StrictPages.Page page : pages()) {
+            if (!page.entry().endsWith("/oendusepikriis.xsl")) continue;
+            String text = strict(page.cda()).body().text().replaceAll("[\\s\\p{Z}]+", " ");
+            assertEquals(
+                    2,
+                    text.split("Saatekiri: Saatekiri õendusabiteenusele nr SaatekirjaNumber", -1).length,
+                    page.name());
+            shown++;
+        }
+        assertEquals(4, shown);
     }
 
     private static org.jsoup.nodes.Document strict(byte[] cda) {

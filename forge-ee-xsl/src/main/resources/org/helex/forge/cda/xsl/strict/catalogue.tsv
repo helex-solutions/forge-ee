@@ -1347,6 +1347,106 @@ select	8.0/epikriis.xsl	id-prefix	div-radioloogiaulesvote-
 select	8.0/epikriis.xsl	id-prefix	div-radioloogiauuring-
 select	8.0/epikriis.xsl	id-prefix	div-uuring-
 select	8.0/epikriis.xsl	id-prefix	print-
+entry	8.0/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+resource	8.0/oendusepikriis.xsl	8.0/common/js/common.js.xsl	c00a3dfe6a3fd3df3a8808ca4487d0afb0206b5fb5f1c7fdcd727180a9e26649
+resource	8.0/oendusepikriis.xsl	8.0/common/js/jquery-3.3.1.min.js.xsl	c83b9d1157877771b1847d24cb8de213ec6d6bb0e135f7f68db6048cbabccbd7
+resource	8.0/oendusepikriis.xsl	8.0/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f43709c3b8dba3d92b18c8c19b227d333803b337d4c0b0969312e42316ffcfce
+resource	8.0/oendusepikriis.xsl	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7
+hide	8.0/oendusepikriis.xsl	class	show-in-print
+hide	8.0/oendusepikriis.xsl	class	show-text-in-print
+hide	8.0/oendusepikriis.xsl	class	show-cell-in-print
+hide	8.0/oendusepikriis.xsl	class	hide-in-browser
+hide	8.0/oendusepikriis.xsl	class	openable
+hide	8.0/oendusepikriis.xsl	class	show-cell-only-in-print
+hide	8.0/oendusepikriis.xsl	id	print-select
+hide	8.0/oendusepikriis.xsl	id	print-version-part
+preline	8.0/oendusepikriis.xsl	class	text-content
+select	8.0/oendusepikriis.xsl	id	acts-block
+select	8.0/oendusepikriis.xsl	id	analysis-container
+select	8.0/oendusepikriis.xsl	id	analysis-table
+select	8.0/oendusepikriis.xsl	id	analysis-table-container
+select	8.0/oendusepikriis.xsl	id	check-analysis-all-col
+select	8.0/oendusepikriis.xsl	id	check-analysis-all-row
+select	8.0/oendusepikriis.xsl	id	diagnosis-block
+select	8.0/oendusepikriis.xsl	id	drug-block
+select	8.0/oendusepikriis.xsl	id	fall-block
+select	8.0/oendusepikriis.xsl	id	fff
+select	8.0/oendusepikriis.xsl	id	header-table
+select	8.0/oendusepikriis.xsl	id	header-table-link
+select	8.0/oendusepikriis.xsl	id	healthbehavior-block
+select	8.0/oendusepikriis.xsl	id	healthstate-block
+select	8.0/oendusepikriis.xsl	id	invasivetool-block
+select	8.0/oendusepikriis.xsl	id	main-container
+select	8.0/oendusepikriis.xsl	id	menu-list
+select	8.0/oendusepikriis.xsl	id	menu-list-container
+select	8.0/oendusepikriis.xsl	id	metrics-block
+select	8.0/oendusepikriis.xsl	id	part-acts
+select	8.0/oendusepikriis.xsl	id	part-diagnoos
+select	8.0/oendusepikriis.xsl	id	part-drug
+select	8.0/oendusepikriis.xsl	id	part-fall
+select	8.0/oendusepikriis.xsl	id	part-healthbehavior
+select	8.0/oendusepikriis.xsl	id	part-healthstate
+select	8.0/oendusepikriis.xsl	id	part-invasivetool
+select	8.0/oendusepikriis.xsl	id	part-metrics
+select	8.0/oendusepikriis.xsl	id	part-regime
+select	8.0/oendusepikriis.xsl	id	part-riskfactors
+select	8.0/oendusepikriis.xsl	id	part-safety
+select	8.0/oendusepikriis.xsl	id	part-ulcer
+select	8.0/oendusepikriis.xsl	id	part-visits
+select	8.0/oendusepikriis.xsl	id	print-acts
+select	8.0/oendusepikriis.xsl	id	print-all
+select	8.0/oendusepikriis.xsl	id	print-diagnosis
+select	8.0/oendusepikriis.xsl	id	print-drug
+select	8.0/oendusepikriis.xsl	id	print-fall
+select	8.0/oendusepikriis.xsl	id	print-healthbehavior
+select	8.0/oendusepikriis.xsl	id	print-healthstate
+select	8.0/oendusepikriis.xsl	id	print-invasivetool
+select	8.0/oendusepikriis.xsl	id	print-metrics
+select	8.0/oendusepikriis.xsl	id	print-regime
+select	8.0/oendusepikriis.xsl	id	print-riskfactors
+select	8.0/oendusepikriis.xsl	id	print-safety
+select	8.0/oendusepikriis.xsl	id	print-select
+select	8.0/oendusepikriis.xsl	id	print-table
+select	8.0/oendusepikriis.xsl	id	print-ulcer
+select	8.0/oendusepikriis.xsl	id	print-version-all
+select	8.0/oendusepikriis.xsl	id	print-version-part
+select	8.0/oendusepikriis.xsl	id	print-visits
+select	8.0/oendusepikriis.xsl	id	regime-block
+select	8.0/oendusepikriis.xsl	id	riskfactors-block
+select	8.0/oendusepikriis.xsl	id	row_valispohjused
+select	8.0/oendusepikriis.xsl	id	safety-block
+select	8.0/oendusepikriis.xsl	id	show-all-hidden-link
+select	8.0/oendusepikriis.xsl	id	show-ref-link
+select	8.0/oendusepikriis.xsl	id	side-bar
+select	8.0/oendusepikriis.xsl	id	side-bar-footer
+select	8.0/oendusepikriis.xsl	id	table-death
+select	8.0/oendusepikriis.xsl	id	tele-med-block
+select	8.0/oendusepikriis.xsl	id	top-small-table
+select	8.0/oendusepikriis.xsl	id	ulcer-block
+select	8.0/oendusepikriis.xsl	id	visits-block
+select	8.0/oendusepikriis.xsl	id	whole-Page-Wrapper
+select	8.0/oendusepikriis.xsl	id-prefix	cell-
+select	8.0/oendusepikriis.xsl	id-prefix	cell-cover-
+select	8.0/oendusepikriis.xsl	id-prefix	check-haav-
+select	8.0/oendusepikriis.xsl	id-prefix	check-lamatis-
+select	8.0/oendusepikriis.xsl	id-prefix	check-ravim-
+select	8.0/oendusepikriis.xsl	id-prefix	check-ravim2-
+select	8.0/oendusepikriis.xsl	id-prefix	check-ravim3-
+select	8.0/oendusepikriis.xsl	id-prefix	check-ravim4-
+select	8.0/oendusepikriis.xsl	id-prefix	check-ravim5-
+select	8.0/oendusepikriis.xsl	id-prefix	check-vahend-
+select	8.0/oendusepikriis.xsl	id-prefix	check-visiit-
+select	8.0/oendusepikriis.xsl	id-prefix	div-
+select	8.0/oendusepikriis.xsl	id-prefix	div-haav-
+select	8.0/oendusepikriis.xsl	id-prefix	div-lamatis-
+select	8.0/oendusepikriis.xsl	id-prefix	div-ravim-
+select	8.0/oendusepikriis.xsl	id-prefix	div-ravim2-
+select	8.0/oendusepikriis.xsl	id-prefix	div-ravim3-
+select	8.0/oendusepikriis.xsl	id-prefix	div-ravim4-
+select	8.0/oendusepikriis.xsl	id-prefix	div-ravim5-
+select	8.0/oendusepikriis.xsl	id-prefix	div-vahend-
+select	8.0/oendusepikriis.xsl	id-prefix	div-visiit-
+select	8.0/oendusepikriis.xsl	id-prefix	print-
 entry	8.0/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it
 resource	8.0/saatekiri.xsl	8.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.0/saatekiri.xsl	8.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -1710,6 +1810,106 @@ select	8.1/epikriis.xsl	id-prefix	div-radioloogiaulesvote-
 select	8.1/epikriis.xsl	id-prefix	div-radioloogiauuring-
 select	8.1/epikriis.xsl	id-prefix	div-uuring-
 select	8.1/epikriis.xsl	id-prefix	print-
+entry	8.1/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+resource	8.1/oendusepikriis.xsl	8.1/common/js/common.js.xsl	c00a3dfe6a3fd3df3a8808ca4487d0afb0206b5fb5f1c7fdcd727180a9e26649
+resource	8.1/oendusepikriis.xsl	8.1/common/js/jquery-3.3.1.min.js.xsl	c83b9d1157877771b1847d24cb8de213ec6d6bb0e135f7f68db6048cbabccbd7
+resource	8.1/oendusepikriis.xsl	8.1/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f43709c3b8dba3d92b18c8c19b227d333803b337d4c0b0969312e42316ffcfce
+resource	8.1/oendusepikriis.xsl	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7
+hide	8.1/oendusepikriis.xsl	class	show-in-print
+hide	8.1/oendusepikriis.xsl	class	show-text-in-print
+hide	8.1/oendusepikriis.xsl	class	show-cell-in-print
+hide	8.1/oendusepikriis.xsl	class	hide-in-browser
+hide	8.1/oendusepikriis.xsl	class	openable
+hide	8.1/oendusepikriis.xsl	class	show-cell-only-in-print
+hide	8.1/oendusepikriis.xsl	id	print-select
+hide	8.1/oendusepikriis.xsl	id	print-version-part
+preline	8.1/oendusepikriis.xsl	class	text-content
+select	8.1/oendusepikriis.xsl	id	acts-block
+select	8.1/oendusepikriis.xsl	id	analysis-container
+select	8.1/oendusepikriis.xsl	id	analysis-table
+select	8.1/oendusepikriis.xsl	id	analysis-table-container
+select	8.1/oendusepikriis.xsl	id	check-analysis-all-col
+select	8.1/oendusepikriis.xsl	id	check-analysis-all-row
+select	8.1/oendusepikriis.xsl	id	diagnosis-block
+select	8.1/oendusepikriis.xsl	id	drug-block
+select	8.1/oendusepikriis.xsl	id	fall-block
+select	8.1/oendusepikriis.xsl	id	fff
+select	8.1/oendusepikriis.xsl	id	header-table
+select	8.1/oendusepikriis.xsl	id	header-table-link
+select	8.1/oendusepikriis.xsl	id	healthbehavior-block
+select	8.1/oendusepikriis.xsl	id	healthstate-block
+select	8.1/oendusepikriis.xsl	id	invasivetool-block
+select	8.1/oendusepikriis.xsl	id	main-container
+select	8.1/oendusepikriis.xsl	id	menu-list
+select	8.1/oendusepikriis.xsl	id	menu-list-container
+select	8.1/oendusepikriis.xsl	id	metrics-block
+select	8.1/oendusepikriis.xsl	id	part-acts
+select	8.1/oendusepikriis.xsl	id	part-diagnoos
+select	8.1/oendusepikriis.xsl	id	part-drug
+select	8.1/oendusepikriis.xsl	id	part-fall
+select	8.1/oendusepikriis.xsl	id	part-healthbehavior
+select	8.1/oendusepikriis.xsl	id	part-healthstate
+select	8.1/oendusepikriis.xsl	id	part-invasivetool
+select	8.1/oendusepikriis.xsl	id	part-metrics
+select	8.1/oendusepikriis.xsl	id	part-regime
+select	8.1/oendusepikriis.xsl	id	part-riskfactors
+select	8.1/oendusepikriis.xsl	id	part-safety
+select	8.1/oendusepikriis.xsl	id	part-ulcer
+select	8.1/oendusepikriis.xsl	id	part-visits
+select	8.1/oendusepikriis.xsl	id	print-acts
+select	8.1/oendusepikriis.xsl	id	print-all
+select	8.1/oendusepikriis.xsl	id	print-diagnosis
+select	8.1/oendusepikriis.xsl	id	print-drug
+select	8.1/oendusepikriis.xsl	id	print-fall
+select	8.1/oendusepikriis.xsl	id	print-healthbehavior
+select	8.1/oendusepikriis.xsl	id	print-healthstate
+select	8.1/oendusepikriis.xsl	id	print-invasivetool
+select	8.1/oendusepikriis.xsl	id	print-metrics
+select	8.1/oendusepikriis.xsl	id	print-regime
+select	8.1/oendusepikriis.xsl	id	print-riskfactors
+select	8.1/oendusepikriis.xsl	id	print-safety
+select	8.1/oendusepikriis.xsl	id	print-select
+select	8.1/oendusepikriis.xsl	id	print-table
+select	8.1/oendusepikriis.xsl	id	print-ulcer
+select	8.1/oendusepikriis.xsl	id	print-version-all
+select	8.1/oendusepikriis.xsl	id	print-version-part
+select	8.1/oendusepikriis.xsl	id	print-visits
+select	8.1/oendusepikriis.xsl	id	regime-block
+select	8.1/oendusepikriis.xsl	id	riskfactors-block
+select	8.1/oendusepikriis.xsl	id	row_valispohjused
+select	8.1/oendusepikriis.xsl	id	safety-block
+select	8.1/oendusepikriis.xsl	id	show-all-hidden-link
+select	8.1/oendusepikriis.xsl	id	show-ref-link
+select	8.1/oendusepikriis.xsl	id	side-bar
+select	8.1/oendusepikriis.xsl	id	side-bar-footer
+select	8.1/oendusepikriis.xsl	id	table-death
+select	8.1/oendusepikriis.xsl	id	tele-med-block
+select	8.1/oendusepikriis.xsl	id	top-small-table
+select	8.1/oendusepikriis.xsl	id	ulcer-block
+select	8.1/oendusepikriis.xsl	id	visits-block
+select	8.1/oendusepikriis.xsl	id	whole-Page-Wrapper
+select	8.1/oendusepikriis.xsl	id-prefix	cell-
+select	8.1/oendusepikriis.xsl	id-prefix	cell-cover-
+select	8.1/oendusepikriis.xsl	id-prefix	check-haav-
+select	8.1/oendusepikriis.xsl	id-prefix	check-lamatis-
+select	8.1/oendusepikriis.xsl	id-prefix	check-ravim-
+select	8.1/oendusepikriis.xsl	id-prefix	check-ravim2-
+select	8.1/oendusepikriis.xsl	id-prefix	check-ravim3-
+select	8.1/oendusepikriis.xsl	id-prefix	check-ravim4-
+select	8.1/oendusepikriis.xsl	id-prefix	check-ravim5-
+select	8.1/oendusepikriis.xsl	id-prefix	check-vahend-
+select	8.1/oendusepikriis.xsl	id-prefix	check-visiit-
+select	8.1/oendusepikriis.xsl	id-prefix	div-
+select	8.1/oendusepikriis.xsl	id-prefix	div-haav-
+select	8.1/oendusepikriis.xsl	id-prefix	div-lamatis-
+select	8.1/oendusepikriis.xsl	id-prefix	div-ravim-
+select	8.1/oendusepikriis.xsl	id-prefix	div-ravim2-
+select	8.1/oendusepikriis.xsl	id-prefix	div-ravim3-
+select	8.1/oendusepikriis.xsl	id-prefix	div-ravim4-
+select	8.1/oendusepikriis.xsl	id-prefix	div-ravim5-
+select	8.1/oendusepikriis.xsl	id-prefix	div-vahend-
+select	8.1/oendusepikriis.xsl	id-prefix	div-visiit-
+select	8.1/oendusepikriis.xsl	id-prefix	print-
 entry	8.1/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
 resource	8.1/paevaravi.xsl	8.1/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.1/paevaravi.xsl	8.1/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -1954,6 +2154,106 @@ select	8.1/saatekiri.xsl	id-prefix	div-ravim5-
 select	8.1/saatekiri.xsl	id-prefix	div-uuring-
 select	8.1/saatekiri.xsl	id-prefix	div-vahend-
 select	8.1/saatekiri.xsl	id-prefix	print-
+entry	8.2/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+resource	8.2/oendusepikriis.xsl	8.2/common/js/common.js.xsl	c00a3dfe6a3fd3df3a8808ca4487d0afb0206b5fb5f1c7fdcd727180a9e26649
+resource	8.2/oendusepikriis.xsl	8.2/common/js/jquery-3.3.1.min.js.xsl	c83b9d1157877771b1847d24cb8de213ec6d6bb0e135f7f68db6048cbabccbd7
+resource	8.2/oendusepikriis.xsl	8.2/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f43709c3b8dba3d92b18c8c19b227d333803b337d4c0b0969312e42316ffcfce
+resource	8.2/oendusepikriis.xsl	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7
+hide	8.2/oendusepikriis.xsl	class	show-in-print
+hide	8.2/oendusepikriis.xsl	class	show-text-in-print
+hide	8.2/oendusepikriis.xsl	class	show-cell-in-print
+hide	8.2/oendusepikriis.xsl	class	hide-in-browser
+hide	8.2/oendusepikriis.xsl	class	openable
+hide	8.2/oendusepikriis.xsl	class	show-cell-only-in-print
+hide	8.2/oendusepikriis.xsl	id	print-select
+hide	8.2/oendusepikriis.xsl	id	print-version-part
+preline	8.2/oendusepikriis.xsl	class	text-content
+select	8.2/oendusepikriis.xsl	id	acts-block
+select	8.2/oendusepikriis.xsl	id	analysis-container
+select	8.2/oendusepikriis.xsl	id	analysis-table
+select	8.2/oendusepikriis.xsl	id	analysis-table-container
+select	8.2/oendusepikriis.xsl	id	check-analysis-all-col
+select	8.2/oendusepikriis.xsl	id	check-analysis-all-row
+select	8.2/oendusepikriis.xsl	id	diagnosis-block
+select	8.2/oendusepikriis.xsl	id	drug-block
+select	8.2/oendusepikriis.xsl	id	fall-block
+select	8.2/oendusepikriis.xsl	id	fff
+select	8.2/oendusepikriis.xsl	id	header-table
+select	8.2/oendusepikriis.xsl	id	header-table-link
+select	8.2/oendusepikriis.xsl	id	healthbehavior-block
+select	8.2/oendusepikriis.xsl	id	healthstate-block
+select	8.2/oendusepikriis.xsl	id	invasivetool-block
+select	8.2/oendusepikriis.xsl	id	main-container
+select	8.2/oendusepikriis.xsl	id	menu-list
+select	8.2/oendusepikriis.xsl	id	menu-list-container
+select	8.2/oendusepikriis.xsl	id	metrics-block
+select	8.2/oendusepikriis.xsl	id	part-acts
+select	8.2/oendusepikriis.xsl	id	part-diagnoos
+select	8.2/oendusepikriis.xsl	id	part-drug
+select	8.2/oendusepikriis.xsl	id	part-fall
+select	8.2/oendusepikriis.xsl	id	part-healthbehavior
+select	8.2/oendusepikriis.xsl	id	part-healthstate
+select	8.2/oendusepikriis.xsl	id	part-invasivetool
+select	8.2/oendusepikriis.xsl	id	part-metrics
+select	8.2/oendusepikriis.xsl	id	part-regime
+select	8.2/oendusepikriis.xsl	id	part-riskfactors
+select	8.2/oendusepikriis.xsl	id	part-safety
+select	8.2/oendusepikriis.xsl	id	part-ulcer
+select	8.2/oendusepikriis.xsl	id	part-visits
+select	8.2/oendusepikriis.xsl	id	print-acts
+select	8.2/oendusepikriis.xsl	id	print-all
+select	8.2/oendusepikriis.xsl	id	print-diagnosis
+select	8.2/oendusepikriis.xsl	id	print-drug
+select	8.2/oendusepikriis.xsl	id	print-fall
+select	8.2/oendusepikriis.xsl	id	print-healthbehavior
+select	8.2/oendusepikriis.xsl	id	print-healthstate
+select	8.2/oendusepikriis.xsl	id	print-invasivetool
+select	8.2/oendusepikriis.xsl	id	print-metrics
+select	8.2/oendusepikriis.xsl	id	print-regime
+select	8.2/oendusepikriis.xsl	id	print-riskfactors
+select	8.2/oendusepikriis.xsl	id	print-safety
+select	8.2/oendusepikriis.xsl	id	print-select
+select	8.2/oendusepikriis.xsl	id	print-table
+select	8.2/oendusepikriis.xsl	id	print-ulcer
+select	8.2/oendusepikriis.xsl	id	print-version-all
+select	8.2/oendusepikriis.xsl	id	print-version-part
+select	8.2/oendusepikriis.xsl	id	print-visits
+select	8.2/oendusepikriis.xsl	id	regime-block
+select	8.2/oendusepikriis.xsl	id	riskfactors-block
+select	8.2/oendusepikriis.xsl	id	row_valispohjused
+select	8.2/oendusepikriis.xsl	id	safety-block
+select	8.2/oendusepikriis.xsl	id	show-all-hidden-link
+select	8.2/oendusepikriis.xsl	id	show-ref-link
+select	8.2/oendusepikriis.xsl	id	side-bar
+select	8.2/oendusepikriis.xsl	id	side-bar-footer
+select	8.2/oendusepikriis.xsl	id	table-death
+select	8.2/oendusepikriis.xsl	id	tele-med-block
+select	8.2/oendusepikriis.xsl	id	top-small-table
+select	8.2/oendusepikriis.xsl	id	ulcer-block
+select	8.2/oendusepikriis.xsl	id	visits-block
+select	8.2/oendusepikriis.xsl	id	whole-Page-Wrapper
+select	8.2/oendusepikriis.xsl	id-prefix	cell-
+select	8.2/oendusepikriis.xsl	id-prefix	cell-cover-
+select	8.2/oendusepikriis.xsl	id-prefix	check-haav-
+select	8.2/oendusepikriis.xsl	id-prefix	check-lamatis-
+select	8.2/oendusepikriis.xsl	id-prefix	check-ravim-
+select	8.2/oendusepikriis.xsl	id-prefix	check-ravim2-
+select	8.2/oendusepikriis.xsl	id-prefix	check-ravim3-
+select	8.2/oendusepikriis.xsl	id-prefix	check-ravim4-
+select	8.2/oendusepikriis.xsl	id-prefix	check-ravim5-
+select	8.2/oendusepikriis.xsl	id-prefix	check-vahend-
+select	8.2/oendusepikriis.xsl	id-prefix	check-visiit-
+select	8.2/oendusepikriis.xsl	id-prefix	div-
+select	8.2/oendusepikriis.xsl	id-prefix	div-haav-
+select	8.2/oendusepikriis.xsl	id-prefix	div-lamatis-
+select	8.2/oendusepikriis.xsl	id-prefix	div-ravim-
+select	8.2/oendusepikriis.xsl	id-prefix	div-ravim2-
+select	8.2/oendusepikriis.xsl	id-prefix	div-ravim3-
+select	8.2/oendusepikriis.xsl	id-prefix	div-ravim4-
+select	8.2/oendusepikriis.xsl	id-prefix	div-ravim5-
+select	8.2/oendusepikriis.xsl	id-prefix	div-vahend-
+select	8.2/oendusepikriis.xsl	id-prefix	div-visiit-
+select	8.2/oendusepikriis.xsl	id-prefix	print-
 entry	8.2/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it
 resource	8.2/saatekiri.xsl	8.2/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.2/saatekiri.xsl	8.2/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -2320,6 +2620,106 @@ select	9.0/epikriis.xsl	id-prefix	div-radioloogiaulesvote-
 select	9.0/epikriis.xsl	id-prefix	div-radioloogiauuring-
 select	9.0/epikriis.xsl	id-prefix	div-uuring-
 select	9.0/epikriis.xsl	id-prefix	print-
+entry	9.0/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version
+resource	9.0/oendusepikriis.xsl	9.0/common/js/common.js.xsl	c00a3dfe6a3fd3df3a8808ca4487d0afb0206b5fb5f1c7fdcd727180a9e26649
+resource	9.0/oendusepikriis.xsl	9.0/common/js/jquery-3.3.1.min.js.xsl	c83b9d1157877771b1847d24cb8de213ec6d6bb0e135f7f68db6048cbabccbd7
+resource	9.0/oendusepikriis.xsl	9.0/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f43709c3b8dba3d92b18c8c19b227d333803b337d4c0b0969312e42316ffcfce
+resource	9.0/oendusepikriis.xsl	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7
+hide	9.0/oendusepikriis.xsl	class	show-in-print
+hide	9.0/oendusepikriis.xsl	class	show-text-in-print
+hide	9.0/oendusepikriis.xsl	class	show-cell-in-print
+hide	9.0/oendusepikriis.xsl	class	hide-in-browser
+hide	9.0/oendusepikriis.xsl	class	openable
+hide	9.0/oendusepikriis.xsl	class	show-cell-only-in-print
+hide	9.0/oendusepikriis.xsl	id	print-select
+hide	9.0/oendusepikriis.xsl	id	print-version-part
+preline	9.0/oendusepikriis.xsl	class	text-content
+select	9.0/oendusepikriis.xsl	id	acts-block
+select	9.0/oendusepikriis.xsl	id	analysis-container
+select	9.0/oendusepikriis.xsl	id	analysis-table
+select	9.0/oendusepikriis.xsl	id	analysis-table-container
+select	9.0/oendusepikriis.xsl	id	check-analysis-all-col
+select	9.0/oendusepikriis.xsl	id	check-analysis-all-row
+select	9.0/oendusepikriis.xsl	id	diagnosis-block
+select	9.0/oendusepikriis.xsl	id	drug-block
+select	9.0/oendusepikriis.xsl	id	fall-block
+select	9.0/oendusepikriis.xsl	id	fff
+select	9.0/oendusepikriis.xsl	id	header-table
+select	9.0/oendusepikriis.xsl	id	header-table-link
+select	9.0/oendusepikriis.xsl	id	healthbehavior-block
+select	9.0/oendusepikriis.xsl	id	healthstate-block
+select	9.0/oendusepikriis.xsl	id	invasivetool-block
+select	9.0/oendusepikriis.xsl	id	main-container
+select	9.0/oendusepikriis.xsl	id	menu-list
+select	9.0/oendusepikriis.xsl	id	menu-list-container
+select	9.0/oendusepikriis.xsl	id	metrics-block
+select	9.0/oendusepikriis.xsl	id	part-acts
+select	9.0/oendusepikriis.xsl	id	part-diagnoos
+select	9.0/oendusepikriis.xsl	id	part-drug
+select	9.0/oendusepikriis.xsl	id	part-fall
+select	9.0/oendusepikriis.xsl	id	part-healthbehavior
+select	9.0/oendusepikriis.xsl	id	part-healthstate
+select	9.0/oendusepikriis.xsl	id	part-invasivetool
+select	9.0/oendusepikriis.xsl	id	part-metrics
+select	9.0/oendusepikriis.xsl	id	part-regime
+select	9.0/oendusepikriis.xsl	id	part-riskfactors
+select	9.0/oendusepikriis.xsl	id	part-safety
+select	9.0/oendusepikriis.xsl	id	part-ulcer
+select	9.0/oendusepikriis.xsl	id	part-visits
+select	9.0/oendusepikriis.xsl	id	print-acts
+select	9.0/oendusepikriis.xsl	id	print-all
+select	9.0/oendusepikriis.xsl	id	print-diagnosis
+select	9.0/oendusepikriis.xsl	id	print-drug
+select	9.0/oendusepikriis.xsl	id	print-fall
+select	9.0/oendusepikriis.xsl	id	print-healthbehavior
+select	9.0/oendusepikriis.xsl	id	print-healthstate
+select	9.0/oendusepikriis.xsl	id	print-invasivetool
+select	9.0/oendusepikriis.xsl	id	print-metrics
+select	9.0/oendusepikriis.xsl	id	print-regime
+select	9.0/oendusepikriis.xsl	id	print-riskfactors
+select	9.0/oendusepikriis.xsl	id	print-safety
+select	9.0/oendusepikriis.xsl	id	print-select
+select	9.0/oendusepikriis.xsl	id	print-table
+select	9.0/oendusepikriis.xsl	id	print-ulcer
+select	9.0/oendusepikriis.xsl	id	print-version-all
+select	9.0/oendusepikriis.xsl	id	print-version-part
+select	9.0/oendusepikriis.xsl	id	print-visits
+select	9.0/oendusepikriis.xsl	id	regime-block
+select	9.0/oendusepikriis.xsl	id	riskfactors-block
+select	9.0/oendusepikriis.xsl	id	row_valispohjused
+select	9.0/oendusepikriis.xsl	id	safety-block
+select	9.0/oendusepikriis.xsl	id	show-all-hidden-link
+select	9.0/oendusepikriis.xsl	id	show-ref-link
+select	9.0/oendusepikriis.xsl	id	side-bar
+select	9.0/oendusepikriis.xsl	id	side-bar-footer
+select	9.0/oendusepikriis.xsl	id	table-death
+select	9.0/oendusepikriis.xsl	id	tele-med-block
+select	9.0/oendusepikriis.xsl	id	top-small-table
+select	9.0/oendusepikriis.xsl	id	ulcer-block
+select	9.0/oendusepikriis.xsl	id	visits-block
+select	9.0/oendusepikriis.xsl	id	whole-Page-Wrapper
+select	9.0/oendusepikriis.xsl	id-prefix	cell-
+select	9.0/oendusepikriis.xsl	id-prefix	cell-cover-
+select	9.0/oendusepikriis.xsl	id-prefix	check-haav-
+select	9.0/oendusepikriis.xsl	id-prefix	check-lamatis-
+select	9.0/oendusepikriis.xsl	id-prefix	check-ravim-
+select	9.0/oendusepikriis.xsl	id-prefix	check-ravim2-
+select	9.0/oendusepikriis.xsl	id-prefix	check-ravim3-
+select	9.0/oendusepikriis.xsl	id-prefix	check-ravim4-
+select	9.0/oendusepikriis.xsl	id-prefix	check-ravim5-
+select	9.0/oendusepikriis.xsl	id-prefix	check-vahend-
+select	9.0/oendusepikriis.xsl	id-prefix	check-visiit-
+select	9.0/oendusepikriis.xsl	id-prefix	div-
+select	9.0/oendusepikriis.xsl	id-prefix	div-haav-
+select	9.0/oendusepikriis.xsl	id-prefix	div-lamatis-
+select	9.0/oendusepikriis.xsl	id-prefix	div-ravim-
+select	9.0/oendusepikriis.xsl	id-prefix	div-ravim2-
+select	9.0/oendusepikriis.xsl	id-prefix	div-ravim3-
+select	9.0/oendusepikriis.xsl	id-prefix	div-ravim4-
+select	9.0/oendusepikriis.xsl	id-prefix	div-ravim5-
+select	9.0/oendusepikriis.xsl	id-prefix	div-vahend-
+select	9.0/oendusepikriis.xsl	id-prefix	div-visiit-
+select	9.0/oendusepikriis.xsl	id-prefix	print-
 entry	9.0/paevaravi.xsl	pilot	classification after 8.1/epikriis.xsl, proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version
 resource	9.0/paevaravi.xsl	9.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	9.0/paevaravi.xsl	9.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -4163,6 +4563,59 @@ record	Rfc99282621b9	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694fe
 record	R8513b25db592	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 record	R8621c5569378	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 record	R0199db0f2595	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/div[1]	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+record	R0d6aec1f3224	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	Rc88d1d808f9f	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	Rd01575aa88bc	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	Rf8e6667c8c60	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
+record	R589bf20db3da	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	print stylesheet; print layout is not rendered
+record	R8504a20d7538	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu and print menu
+record	R74b1d8c3bf1b	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[2]	div	DROP	print options panel: print checkboxes and print button
+record	R203c6934fc65	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	DROP	header of a partial print; repeats the identifiers of print-version-all
+record	R4a581f48d0a5	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[2]	div	KEEP	case, document number and version shown only in print; not repeated on screen
+record	R264b6e0d8a6a	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/a[1]	a	DROP	show-all toggle link; the content it reveals is kept
+record	R7d1d024068ae	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[6]/a[1]	a	DROP	toggle link text for content that is kept
+record	R5ab63e2d8e43	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rf6a2cfb2aaea	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R10da01ce904f	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R8b5b7a6de7d1	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[8]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rbc5a524baddc	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R36dce4577067	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rcc885fc236c2	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R2c7d02bdd257	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R27eb6e4c16dd	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R985c789e9de7	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R371dccb4a3da	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Ra97995fd65ac	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R79f806729f14	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R2fae0eea821a	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R5110b7ca0d9b	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Rd4ad91b194cc	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R6da9e304377a	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Re9b1437534d5	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R3557c124959b	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Raf55cbd21f7b	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R778c8c8638e8	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R736754b431cc	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R9c8e073c25c8	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R92402baea9c2	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/tr[1]/th[3]/a[1]	a	DROP	toggle link text for content that is kept
+record	R5d959a312575	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Ra039a0488026	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R9ee6a32ff0b8	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R647f7b47fe94	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[4]/a[1]	a	DROP	toggle link text for content that is kept
+record	R59020cf1dcd3	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[4]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Re47be80f261c	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[4]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rfa94eadef851	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R9724bfe17ab5	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R96c91f0617b0	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	Racc3dea90774	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	Rfad273ad12e2	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R2a81a5ed976d	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	Rd5a483eaadab	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[7]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	Rdfae1c9af6ca	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Rbbb86e351fb3	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R67ab76744d54	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rb81aa6c30487	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R0eeb258ef686	8.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
 record	R08a1b3e5f971	8.0/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R66903d3a3cbe	8.0/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R98c71ea3715c	8.0/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet
@@ -4469,6 +4922,59 @@ record	Rf191a9ad69bf	8.1/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694fe
 record	R94a9cbbd4eae	8.1/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 record	R041e832cc4d2	8.1/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 record	R769852b3f443	8.1/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/div[1]	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+record	Rb793778e8492	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R423c86021f8d	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	R81cd1d07232a	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	R157391125688	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
+record	R609d8959d712	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	print stylesheet; print layout is not rendered
+record	R860b2ef51f38	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu and print menu
+record	R72299add927c	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[2]	div	DROP	print options panel: print checkboxes and print button
+record	Rebe997a4fe20	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	DROP	header of a partial print; repeats the identifiers of print-version-all
+record	Rda34236aa2c8	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[2]	div	KEEP	case, document number and version shown only in print; not repeated on screen
+record	R5de45c31986a	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/a[1]	a	DROP	show-all toggle link; the content it reveals is kept
+record	R04fc662381ff	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[6]/a[1]	a	DROP	toggle link text for content that is kept
+record	R65ee30d2df70	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R03618f0b876e	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rc8d26a4bb152	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R1ce8acb7bb12	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[8]/a[1]	a	DROP	toggle link text for content that is kept
+record	R0f0e7c6574e4	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R3ba97a007fcd	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R6684ed500cc5	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R3db3c9202617	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R33fd1c156a57	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Re5fa8175ec3a	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Ra480ae7a4fbb	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R9a5ebbe07203	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R7b743f3659fc	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rbda777436a63	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rd067c9de971e	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Rf0663a237e36	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rf119416b558c	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R88b0cd651e7c	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rd1294d047f7e	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R959443390f96	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rdbbc63758965	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rd734e35946ed	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R000a8e92755d	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R260c4c4ac2a2	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/tr[1]/th[3]/a[1]	a	DROP	toggle link text for content that is kept
+record	R94a4c574a35c	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rffb150050da1	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R3b5a393a56fe	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R9a6eafb2df88	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[4]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rccdbd7eda111	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[4]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R651a2f49bff2	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[4]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R7873520e9ac0	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R2c91546182fd	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	Rce0eefe216b9	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	Rb0586c54ad8f	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R5868a381a16a	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R98dde0c6a7c4	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R75c4858de072	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[7]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R485d211bac5d	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R8562dd671988	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R53cd1918e03b	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R8b5953ea94d8	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rc99bc1f996a8	8.1/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
 record	Ra25eaab3110b	8.1/paevaravi.xsl	6310959b9e2d3be2fe5f121557bc72db6081b38065e187562b3b215eb7810345	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	Rfb9dcf0db3e3	8.1/paevaravi.xsl	6310959b9e2d3be2fe5f121557bc72db6081b38065e187562b3b215eb7810345	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	Rd9a5bb045c85	8.1/paevaravi.xsl	6310959b9e2d3be2fe5f121557bc72db6081b38065e187562b3b215eb7810345	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
@@ -4652,6 +5158,59 @@ record	Rda20983dae60	8.1/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6
 record	Rb11f2105bcd3	8.1/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 record	Refe054e78e57	8.1/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
 record	R69c1d6a5fc0b	8.1/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Rc96b9a167487	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R83b2dd5b19be	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	R541e113c8bbe	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	Raedf9b9db184	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
+record	R1798a26ea57e	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	print stylesheet; print layout is not rendered
+record	Ra465f63966da	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu and print menu
+record	R2d2eebc739a9	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[2]	div	DROP	print options panel: print checkboxes and print button
+record	Rba4599318c7d	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	DROP	header of a partial print; repeats the identifiers of print-version-all
+record	R2e70c1a33e43	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[2]	div	KEEP	case, document number and version shown only in print; not repeated on screen
+record	R2b5be62e4cbc	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/a[1]	a	DROP	show-all toggle link; the content it reveals is kept
+record	Reccdfd51a2da	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[6]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rca98cd67fe5f	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rc5e8ee00b81f	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rb120b2dae226	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R6811137db68d	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[8]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rf192bbb523ff	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R503458e06ac1	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R0a77d9cc273e	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R635f4b0a16f2	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R8bd984df473e	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R01e7a2050e6d	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R54e1403fb4b3	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R6c9da5e9104a	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R0bf09d08888a	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rccac702d251f	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rfddba4671bb8	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R818b10014820	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R3a0d2dad988e	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R4b76d58ebb7c	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R672086ff508a	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R5ee2fc291b7e	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R010f13fcca1c	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rd3b135553e9d	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R628b035c3f1c	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R1523d385904e	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/tr[1]/th[3]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rb75d0491dfbd	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R963f268a232b	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R2a0ed854274d	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Rf91c9fc1258a	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[4]/a[1]	a	DROP	toggle link text for content that is kept
+record	R9ecef5bf47b5	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[4]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rc1def6a0cf23	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[4]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R22898f3a1949	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R27fa841d5a91	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R4f6be1032aa2	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	Reb09367ba352	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	Re3e124e749cf	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R8c5d156e2c12	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	Rd97d514d4ede	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[7]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R5c4da07cd78b	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Ref15388e9524	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R790ef349dd03	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R39d6096c4d8b	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R160257500a72	8.2/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
 record	Rf624b8679ee5	8.2/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/div[1]	div	DROP	raw source copy inside a comment for the lab-results script; never displayed
 record	Rb412ec44ec63	8.2/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]	div	UNSUPPORTED	lab table the published page fills with its script; strict/labs.xsl overrides this template, so the site is reached only without that module
 record	R415d9eb05bdd	8.2/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]	div	UNSUPPORTED	older lab table: column visibility depends on nth-child screen rules and a script toggle; not classified
@@ -4999,6 +5558,59 @@ record	R9d14e14fff37	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694fe
 record	R06f783d74731	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 record	R131aed14177d	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[27]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	print-only cell or row: codes, translations or details not shown on screen
 record	Rc640fdb1be82	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[28]/div[1]	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+record	Ra38818c27ab6	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R42933fe9d467	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	R4d5a5993bb78	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	Ref04295e7921	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
+record	R87a025ed9a33	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	print stylesheet; print layout is not rendered
+record	Rd057cccfe064	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu and print menu
+record	Rc6c8ce1c1252	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[2]	div	DROP	print options panel: print checkboxes and print button
+record	R0a216be2fbc7	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]	div	DROP	header of a partial print; repeats the identifiers of print-version-all
+record	R7be3fe1cabd3	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[2]	div	KEEP	case, document number and version shown only in print; not repeated on screen
+record	R7d58e11ecd2d	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/a[1]	a	DROP	show-all toggle link; the content it reveals is kept
+record	Rac3a1e0b87ee	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[6]/a[1]	a	DROP	toggle link text for content that is kept
+record	R86679236aa68	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rfc0d48d5ae98	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rdea56db9049b	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R30023646184d	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[8]/a[1]	a	DROP	toggle link text for content that is kept
+record	R75d1e0b8c4d7	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R7cb03c704005	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[8]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rf6d2cc7ad8eb	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[6]/{http://www.w3.org/1999/XSL/Transform}if[2]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R7160f84d702f	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R29feb023bd51	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rcc5b4ca4bfae	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R947106d66c4c	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R4d185b593ae0	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	Refdc15b85481	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R60f1d42f7525	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R1dbfed2c62c7	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[3]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R9c7b91b36109	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R850bbdaa271f	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R9e8e25def363	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R99a7d6b4ee82	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[4]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R344f56c66694	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R0d6a1d70615b	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R21eeaba44e19	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R5599b9437fe0	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[12]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[5]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R960a20d02896	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/tr[1]/th[3]/a[1]	a	DROP	toggle link text for content that is kept
+record	R6d37b37aeb4e	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	Rabece1eced3b	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[3]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R4be8ed29fdc2	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[13]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Rce5dd65f70bc	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[1]/th[4]/a[1]	a	DROP	toggle link text for content that is kept
+record	R8282d3a0ee22	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[4]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R116091c28255	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[4]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R0e721571fcc7	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	R1328336a181b	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R78493fedd354	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R8cc691c1e8a3	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R50f3af9925b1	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[21]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R55438932e916	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R879c27b2c8b1	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[7]/tr[1]/td[1]	td	KEEP	content the screen view shows only in print or on click
+record	R57ad0ce143c8	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/div[1]	div	KEEP	content the screen view shows only in print or on click
+record	Rea216a3dfbe0	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/tr[2]/{http://www.w3.org/1999/XSL/Transform}if[7]/th[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R0cb7d35dc49c	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/input[1]	input	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R2bb48af679ab	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[7]/td[1]/label[1]	label	DROP	opener checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+record	R5801b90e0e95	9.0/oendusepikriis.xsl	856c50bf6845fd9e291baa546a9ee396313ef88b47ccfd1fd3fe29cf2c9ff1a7	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[32]/{http://www.w3.org/1999/XSL/Transform}if[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/tr[1]/td[1]/div[1]	div	KEEP	content the screen view shows only in print or on click
 record	R27447430452e	9.0/paevaravi.xsl	fef29ced0e96ec53f6681f6c1f153d490cea640fb2acd7bda0cccfbe1736fe4a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R5d433056b0a4	9.0/paevaravi.xsl	fef29ced0e96ec53f6681f6c1f153d490cea640fb2acd7bda0cccfbe1736fe4a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	Re7dfe13451ee	9.0/paevaravi.xsl	fef29ced0e96ec53f6681f6c1f153d490cea640fb2acd7bda0cccfbe1736fe4a	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
