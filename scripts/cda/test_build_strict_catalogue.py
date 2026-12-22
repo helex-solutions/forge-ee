@@ -248,6 +248,22 @@ class AlwaysDrawn(unittest.TestCase):
             self.assertIn('ALWAYS and NAME are for', errors_at(self.ENTRY, line, site)[0][0], (line, site))
         self.assertIn('ADEQUACY is for', errors_at(self.ENTRY, 2791, 'if\tADEQUACY\tx')[0][0])
 
+    def test_nothing_is_added_outside_the_pathology_table(self):
+        # The same condition stands round the block of the referring doctor, which it leaves out on purpose.
+        for action in ('ALWAYS', 'NAME'):
+            self.assertIn('for the pathology table alone',
+                          errors_at('9.0/saatekiri.xsl', 161, f'if\t{action}\tx')[0][0])
+        self.assertIn('for the pathology table alone', errors_at('8.0/elustamine.xsl', 3303, 'td\tADEQUACY\tx')[0][0])
+
+    def test_a_condition_that_guards_more_than_cells_never_always_holds(self):
+        xsl = 'xmlns:xsl="http://www.w3.org/1999/XSL/Transform"'
+        for inside, fits in (('<td><p>x</p></td>', True), ('<xsl:for-each select="a"><td/></xsl:for-each>', True),
+                             ('<xsl:variable name="a"><p/></xsl:variable><th/>', True), ('<p/>', False), ('x<td/>', False),
+                             ('<td/><xsl:value-of select="a"/>', False), ('<td/><xsl:call-template name="a"/>', False),
+                             ('<xsl:if test="a"><tr/></xsl:if>', False)):
+            tree = builder.parse(f'<xsl:if {xsl} test="a">{inside}</xsl:if>'.encode())
+            self.assertEqual(fits, builder.writes_only_cells(tree), inside)
+
 
 class DoubledClass(unittest.TestCase):
     def test_a_class_written_twice_is_known_by_the_rule_for_it_once(self):
