@@ -76,6 +76,31 @@ class StrictInstrumenterTest {
         assertFalse(out.contains("name=\"forge-strict-nonce\""));
     }
 
+    /** An ALWAYS record makes a condition on the document's version hold, writes no marker, and names nothing else. */
+    @Test
+    void onlyAConditionOnTheVersionAlwaysHolds() throws Exception {
+        String path = TEMPLATE + "/" + X + "if[1]";
+        var record = record("R000000000001", path, "if", StrictCatalogue.Action.ALWAYS);
+        java.util.function.Function<String, byte[]> module = test -> new String(MODULE, StandardCharsets.UTF_8)
+                .replace("<xsl:value-of", "<xsl:if test=\"" + test + "\"><td>x</td></xsl:if><xsl:value-of")
+                .getBytes(StandardCharsets.UTF_8);
+        String out = text(StrictInstrumenter.instrument(
+                module.apply("number($documentVersion) &lt; 6"), List.of(record), false, true));
+        assertTrue(out.contains("<xsl:if test=\"true()\"><td>x</td></xsl:if>"), out);
+        assertFalse(out.contains(StrictInstrumenter.MARKER), out);
+        for (String test : new String[] {
+            "number($documentVersion) >= 6",
+            "number($documentVersion) &lt; 6 and @negationInd",
+            "not(@nullFlavor)",
+            "true()"
+        }) {
+            assertThrows(
+                    IllegalStateException.class,
+                    () -> StrictInstrumenter.instrument(module.apply(test), List.of(record), false, true),
+                    test);
+        }
+    }
+
     @Test
     void rejectsAWrongMissingOrInstructionSite() {
         for (var bad : List.of(

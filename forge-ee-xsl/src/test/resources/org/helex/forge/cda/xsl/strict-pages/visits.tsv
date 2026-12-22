@@ -134,3 +134,7 @@ unreached	9.0/paevaravi.xsl	Rc609123d1f84	print-only cell or row: codes, transla
 unreached	9.0/paevaravi.xsl	Rc9c91f4d9dd4	print-only cell or row: codes, translations or details not shown on screen
 unreached	6.0/ambulatoorne.xsl	R7e78a8122543	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
 unreached	7.0/ambulatoorne.xsl	R8fabe46b250c	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+unreached	6.0/epikriis.xsl	R1dcc5b91cb6f	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+unreached	7.0/epikriis.xsl	R05f9f7162c19	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+unreached	6.0/ambulatoorne.xsl	R695c78dc7b4f	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+unreached	7.0/ambulatoorne.xsl	R5113538ddc0a	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)

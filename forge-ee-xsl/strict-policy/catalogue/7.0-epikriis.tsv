@@ -1,6 +1,6 @@
 # 7.0/epikriis.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	7.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0
+entry	7.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 7 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): TEHIK's sample says that it repeats the pathology diagnosis, which TEHIK is asked to confirm
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print
@@ -120,3 +120,11 @@ site	7.0/epikriis.xsl	4739	div	KEEP	content the screen view shows only in print 
 note	7.0/epikriis.xsl	3465	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 note	7.0/epikriis.xsl	3621	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.
 own-row	7.0/epikriis.xsl	3236
+site	7.0/epikriis.xsl	3215	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	7.0/epikriis.xsl	3294	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	7.0/epikriis.xsl	3344	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	7.0/epikriis.xsl	3363	if	ALWAYS	pathology: the coded result, which the page draws only for older versions of the document; shown for every version by decision of the product owner (HTML policy rule 17)
+site	7.0/epikriis.xsl	3298	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+site	7.0/epikriis.xsl	3303	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+site	7.0/epikriis.xsl	3310	td	KEEP	pathology: a cell of the row, kept so that a missing result leaves an empty cell (HTML policy rule 15)
+follows	7.0/epikriis.xsl	3310	3298	3303
