@@ -568,7 +568,38 @@ class StrictResuscitationTest {
         assertTrue(shown.contains("Naloksoon (0.4 mg/1 ml 1 ml) (katkestatud), 0.4 mg"), shown);
         assertTrue(shown.contains("Defibrilleerimine 23:59 (katkestatud)"), shown);
         assertTrue(shown.contains("Elektrokardiostimulatsioon 23:59 (katkestatud) - 16.02.2007 00:12"), shown);
+        assertFalse(shown.contains("16.02.2007 00:12 (katkestatud)"), "said once, beside the beginning: " + shown);
         assertTrue(item(page, "Manustatud ravim: Citromon").contains("katkestatud"), item(page, "Manustatud ravim"));
+    }
+
+    /** The page writes the text of a medicine, and its name when there is none. */
+    @Test
+    void aMedicineWithANameAloneSaysSoToo() throws Exception {
+        String shown = parts(changed(cda -> {
+            Element medicine = cda.selectFirst("section:has(> code[code=AMBULANCEDRUG]) substanceAdministration");
+            medicine.select("> statusCode").remove();
+            medicine.prependElement("statusCode").attr("code", "aborted");
+            Element code = medicine.selectFirst("manufacturedMaterial > code");
+            code.select("> originalText").remove();
+            code.attr("displayName", "Nimega ravim");
+        }))[0];
+        assertTrue(shown.contains("Nimega ravim (katkestatud)"), shown);
+    }
+
+    /** Of these two the published page gives a count only when it is more than one. */
+    @ParameterizedTest
+    @CsvSource({"16.15,1,false", "16.16,1,false", "16.15,2,true", "16.8,1,true"})
+    void onceIsSaidWhereThePageSaysIt(String code, String count, boolean said) throws Exception {
+        String shown = parts(changed(cda -> {
+            Element shock = procedure(cda, "AMBULANCEPROC", "12.14");
+            Element name = shock.selectFirst("> code");
+            name.attr("code", code).attr("displayName", "Muu protseduur");
+            var counts = shock.select("observation:has(> interpretationCode[code=16.45])");
+            for (int i = 1; i < counts.size(); i++) counts.get(i).parent().remove();
+            counts.get(0).selectFirst("> value").attr("value", count);
+        }))[0];
+        assertTrue(shown.contains("Muu protseduur"), shown);
+        assertEquals(said, shown.contains("Muu protseduur (Kordade arv: " + count + ")"), shown);
     }
 
     @Test
