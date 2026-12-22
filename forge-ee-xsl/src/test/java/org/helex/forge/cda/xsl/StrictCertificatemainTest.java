@@ -29,7 +29,18 @@ class StrictCertificatemainTest {
     private static final String DECLARATION = "CDA_Tervisedeklaratsioon-7.0";
     private static final String ORGANS = WILL + "kudede_ja_elundi_siirdamine_JAH-7.0";
 
+    /** The sample as a document of this version: a health declaration has a section 22, on sleep, from 6.0 on. */
     private static byte[] sample(String version, String name) throws Exception {
+        byte[] cda = whole(version, name);
+        return before(version, "6.0") && name.startsWith("CDA_Tervisedeklaratsioon") && !name.endsWith("5.1")
+                ? replaced(cda, SLEEP, "")
+                : cda;
+    }
+
+    private static final String SLEEP =
+            "(?s)<component\\b[^>]*>\\s*<section\\b[^>]*>(?:(?!<section\\b).)*?<code code=\"22\".*(?=</structuredBody>)";
+
+    private static byte[] whole(String version, String name) throws Exception {
         return StrictEvidence.naming(
                 StrictEvidence.read("certificatemain/" + name + ".xml"), version + "/certificatemain.xsl");
     }
@@ -150,7 +161,8 @@ class StrictCertificatemainTest {
         // indenting
         // cell of other documents, and the columns, which the published table leaves out.
         var open = StrictEvidence.unreached(name, documents);
-        open.removeIf(site -> site.endsWith("\tanswer of the health declaration"));
+        open.removeIf(
+                site -> site.endsWith("\tanswer of the health declaration") || site.contains("clinical blood count"));
         assertEquals(3, open.size(), open.toString());
         assertEquals(
                 1,
@@ -185,11 +197,16 @@ class StrictCertificatemainTest {
                         "(urn:title | urn:titleContent | urn:titleFootnote | urn:footnoteRef | urn:renderMultimedia mode text priority 1",
                         "chooseCertificateDocument",
                         "emptyRadiobutton",
+                        "forge-named-words",
                         "forge-not-recorded",
+                        "forge-texts",
                         "forge-will",
                         "forge-words",
                         "option",
+                        "radio",
                         "radiobutton",
+                        "subdata",
+                        will + " willhealthcare_epSOS priority 5",
                         will + " willhealthcare_epSOS willhealthcare_record_sharing priority 2",
                         will + " willhealthcare_epSOS willhealthcare_record_sharing priority 3",
                         will + " willhealthcare_record_sharing priority 1",
@@ -749,6 +766,332 @@ class StrictCertificatemainTest {
             assertWholeText(one, version + " one country");
             String bare = marked(replaced(one, "(?s)<list>.*</list>", ""), 1, version + " one country, no table");
             assertEquals(2, count(bare, "Riik: "), bare);
+        }
+    }
+
+    /** The certificate of 7.0 has examinations that the pages before 6.0 do not know. */
+    private static byte[] health(String version) throws Exception {
+        return sample(version, "CDA_Tervisetoend_koos_terviseandmetega-" + (before(version, "6.0") ? "5.1" : "7.0"));
+    }
+
+    /** The certificate with this in place of its blood sugar. */
+    private static byte[] examined(String version, String observation) throws Exception {
+        return replaced(
+                health(version),
+                "(?s)<observation\\b(?:(?!<observation\\b).)*?<code code=\"9101\".*?</observation>",
+                java.util.regex.Matcher.quoteReplacement(
+                        "<observation classCode=\"OBS\" moodCode=\"EVN\">" + observation + "</observation>"));
+    }
+
+    private static String quantity(String number, String unit) {
+        return "<value xsi:type=\"PQ\" value=\"" + number + "\"" + (unit.isEmpty() ? "" : " unit=\"" + unit + "\"")
+                + "/>";
+    }
+
+    private static String within(String code, String content) {
+        return "<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\">" + code + content
+                + "</observation></entryRelationship>";
+    }
+
+    private static String parameter(String name, String content) {
+        return within(
+                "<code code=\"66202\"/>",
+                content.replaceFirst(
+                        "(?s)^(.*?)(<referenceRange|$)",
+                        "$1<specimen><specimenRole><specimenPlayingEntity>"
+                                + (name.isEmpty() ? "" : "<code code=\"1\" displayName=\"" + name + "\"/>")
+                                + "</specimenPlayingEntity></specimenRole></specimen>$2"));
+    }
+
+    private static String reference(String content) {
+        return "<referenceRange><observationRange>" + content + "</observationRange></referenceRange>";
+    }
+
+    private static List<List<String>> rows(Document doc, String heading) {
+        return doc.select("table:has(> tbody > tr > th:containsOwn(" + heading + "))").last().select("tr").stream()
+                .map(row -> row.children().stream()
+                        .map(cell -> squeezed(cell.text()))
+                        .toList())
+                .toList();
+    }
+
+    /** The clinical blood count marks no abnormal result and says so, as the lab tables without a mark do. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void theClinicalBloodCountSaysThatItMarksNoResult(String version) throws Exception {
+        String note = "Selles dokumendis ei ole normist erinevad tulemused märgistatud.";
+        String range =
+                "<value xsi:type=\"IVL_PQ\"><low value=\"120\" unit=\"g/L\"/><high value=\"160\" unit=\"g/L\"/></value>";
+        String count = "<code code=\"66202\" displayName=\"Hemogramm\"/><effectiveTime value=\"20140504\"/>";
+        byte[] whole = examined(
+                version,
+                count
+                        + parameter("Hemoglobiin", quantity("60", "g/L") + reference(range))
+                        + parameter("Leukotsüüdid", quantity("5", "") + reference("<text>4-10</text>"))
+                        + parameter("Trombotsüüdid", "<value xsi:type=\"ED\">normis</value>"));
+        Document doc = strict(whole);
+        assertEquals(1, count(doc.body().text(), note), version);
+        assertFalse(doc.body().text().contains(WORDS), doc.body().text());
+        assertEquals(
+                List.of(
+                        List.of("Parameeter", "Tulemus", "Referentsväärtus"),
+                        List.of("Hemoglobiin", "60 g/L", "120 - 160"),
+                        List.of("Leukotsüüdid", "5", "4-10"),
+                        List.of("Trombotsüüdid", "normis", "")),
+                rows(doc, "Referentsväärtus"));
+        assertEquals(
+                "p",
+                doc.select("table:has(> tbody > tr > th:containsOwn(Referentsväärtus))")
+                        .last()
+                        .previousElementSibling()
+                        .tagName());
+        // Without a result there is nothing to say it about.
+        assertFalse(strict(health(version)).body().text().contains(note), version);
+        assertFalse(
+                strict(examined(version, count + parameter("Hemoglobiin", "")))
+                        .body()
+                        .text()
+                        .contains(note),
+                version);
+        // One cell of a row gives way, and the rest of the table stays.
+        var wrong = new java.util.LinkedHashMap<String, List<String>>();
+        wrong.put(parameter("Hb", quantity("8", "") + quantity("55", "mg/dl")), List.of("Hb", WORDS, ""));
+        wrong.put(parameter("Hb", "<value xsi:type=\"PQ\" unit=\"g/L\"/>"), List.of("Hb", WORDS, ""));
+        wrong.put(parameter("Hb", "<value xsi:type=\"CD\" code=\"P\" displayName=\"POS\"/>"), List.of("Hb", WORDS, ""));
+        wrong.put(parameter("Hb", range.replace("120", "1")), List.of("Hb", WORDS, ""));
+        wrong.put(parameter("", quantity("8", "g/L")), List.of(WORDS, "8 g/L", ""));
+        wrong.put(
+                parameter("Hb", quantity("5", "") + reference(range) + reference("<text>4-10</text>")),
+                List.of("Hb", "5", WORDS));
+        wrong.put(
+                parameter(
+                        "Hb", quantity("5", "") + reference("<value xsi:type=\"IVL_PQ\"><high value=\"4\"/></value>")),
+                List.of("Hb", "5", WORDS));
+        wrong.put(
+                parameter("Hb", quantity("5", "g/L") + reference(range.replaceFirst("g/L", "mg/L"))),
+                List.of("Hb", "5 g/L", WORDS));
+        for (var one : wrong.entrySet()) {
+            byte[] cda = examined(version, count + one.getKey() + parameter("RBC", quantity("7", "")));
+            marked(cda, 1, version + " " + one.getKey());
+            var rows = rows(strict(cda), "Referentsväärtus");
+            assertEquals(one.getValue(), rows.get(1), one.getKey());
+            assertEquals(List.of("RBC", "7", ""), rows.get(2), one.getKey());
+        }
+        // The unit of a reference beside a result in another unit.
+        assertEquals(
+                List.of("Hb", "5 mg/L", "120 - 160 g/L"),
+                rows(
+                                strict(examined(
+                                        version, count + parameter("Hb", quantity("5", "mg/L") + reference(range)))),
+                                "Referentsväärtus")
+                        .get(1));
+    }
+
+    /** Each reading of the blood pressure of an arm stands with its own second value; the page repeats the first. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void eachBloodPressureOfAnArmStandsWithItsOwnSecondValue(String version) throws Exception {
+        String code = "<code code=\"392570002\" displayName=\"Vererõhk\"/><effectiveTime value=\"20140504\"/>";
+        String arm = "<targetSiteCode code=\"1\" displayName=\"parem käsi\"/>";
+        String other = "<targetSiteCode code=\"2\" displayName=\"vasak käsi\"/>";
+        java.util.function.BiFunction<String, String, String> high =
+                (value, site) -> within("<code code=\"271649006\"/>", quantity(value, "mmHg") + site);
+        java.util.function.BiFunction<String, String, String> low =
+                (value, site) -> within("<code code=\"271650006\"/>", quantity(value, "mmHg") + site);
+        var shapes = new java.util.LinkedHashMap<String, String>();
+        shapes.put(
+                high.apply("111", arm) + low.apply("71", arm) + high.apply("222", arm) + low.apply("82", arm),
+                "parem käsi süstoolne 111 mmHg diastoolne 71 mmHg vererõhk - parem käsi süstoolne 222 mmHg diastoolne 82 mmHg");
+        shapes.put(
+                high.apply("111", arm) + high.apply("222", other) + low.apply("82", other) + low.apply("71", arm),
+                "parem käsi süstoolne 111 mmHg diastoolne 71 mmHg vererõhk - vasak käsi süstoolne 222 mmHg diastoolne 82 mmHg");
+        shapes.put(low.apply("71", arm) + high.apply("111", arm), "parem käsi süstoolne 111 mmHg diastoolne 71 mmHg");
+        shapes.put(high.apply("111", "") + low.apply("71", ""), "vererõhk süstoolne 111 mmHg diastoolne 71 mmHg");
+        for (var shape : shapes.entrySet()) {
+            String page = squeezed(
+                    strict(examined(version, code + shape.getKey())).body().text());
+            assertTrue(page.contains(shape.getValue()), shape.getKey() + ": " + page);
+            assertFalse(page.contains(WORDS), page);
+        }
+        var untold = new java.util.LinkedHashMap<String, Integer>();
+        untold.put(high.apply("111", arm) + high.apply("222", arm) + low.apply("71", arm) + low.apply("82", arm), 2);
+        untold.put(high.apply("111", arm) + low.apply("71", arm) + low.apply("82", arm), 1);
+        untold.put(low.apply("71", arm), 1);
+        untold.put(high.apply("111", arm).replace("</observation>", quantity("5", "") + "</observation>"), 1);
+        for (var shape : untold.entrySet()) {
+            String page = marked(examined(version, code + shape.getKey()), shape.getValue(), version + shape.getKey());
+            assertFalse(page.contains("71 mmHg"), page);
+        }
+    }
+
+    /** A result that the page writes in part, or not at all, has the words in its cell. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aResultThatThePageWouldLoseGivesWay(String version) throws Exception {
+        String sugar = "<code code=\"9101\" displayName=\"Veresuhkur\"/><effectiveTime value=\"20140504\"/>";
+        String unknown = sugar.replace("9101", "4711").replace("Veresuhkur", "Uus uuring");
+        for (String shown : List.of(
+                sugar + quantity("8", "mg/dl"),
+                sugar + quantity("8", ""),
+                sugar,
+                sugar + "<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>",
+                sugar + "<value xsi:type=\"ED\">normis</value>",
+                unknown,
+                unknown + "<value xsi:type=\"ED\">leid kirjeldatud</value>"))
+            assertFalse(strict(examined(version, shown)).body().text().contains(WORDS), shown);
+        String index = sugar.replace("9101", "60621009");
+        for (String lost : List.of(
+                sugar + quantity("8", "") + quantity("55", "mg/dl"),
+                sugar + quantity("8", "") + quantity("8", "mg/dl"),
+                sugar + "<value xsi:type=\"IVL_PQ\"><low value=\"4321\"/></value>",
+                sugar + "<value xsi:type=\"CD\" displayName=\"POSITIIVNE\"/>",
+                unknown + quantity("4321", "mg/L"),
+                unknown + "<value xsi:type=\"CD\" code=\"P\" displayName=\"POSITIIVNE\"/>",
+                unknown + "<value xsi:type=\"BL\" value=\"true\"/>",
+                unknown + within("<code code=\"1\"/>", quantity("4321", "mg/L")),
+                index + "<value xsi:type=\"RTO_PQ_PQ\"><numerator value=\"4321\" unit=\"kg\"/></value>",
+                index + index("65", "kg", "1.7", "m"),
+                index + index("65", "kg", "28900", "cm2"),
+                index + index("65", "kg", "2.89", ""),
+                index + index("65000", "g", "2.89", "m2"),
+                index + index("0", "kg", "0", "m2"),
+                index + index("6,5", "kg", "2.89", "m2"))) {
+            String page = marked(examined(version, lost), 1, version + " " + lost);
+            assertTrue(page.contains(lost.contains("Uus uuring") ? "Uus uuring" : "Veresuhkur"), page);
+            for (String piece : List.of("4321", "mg/dl", "NaN")) assertFalse(page.contains(piece), page);
+            // The index of the sample itself.
+            assertEquals(1, count(page, "kg/m²"), page);
+        }
+        for (String unit : List.of("m2", "m^2", "m²")) {
+            String page = squeezed(strict(examined(version, index + index("65", "kg", "2.89", unit)))
+                    .body()
+                    .text());
+            assertTrue(page.contains("22.49 kg/m²") && !page.contains(WORDS), page);
+        }
+    }
+
+    private static String index(String mass, String unit, String square, String squareUnit) {
+        return "<value xsi:type=\"RTO_PQ_PQ\"><numerator value=\"" + mass + "\" unit=\"" + unit
+                + "\"/><denominator value=\"" + square + "\""
+                + (squareUnit.isEmpty() ? "" : " unit=\"" + squareUnit + "\"") + "/></value>";
+    }
+
+    /** A restriction from a list that the page does not know stands above the decision by its name. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aRestrictionOfAnUnknownListIsNotLost(String version) throws Exception {
+        byte[] cda = sample(version, "CDA_Tervisetoend_otsus-7.0");
+        assertFalse(strict(cda).body().text().contains(WORDS));
+        String other = "(<code code=\"02\\.01\"[^>]*codeSystem=\"1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.2\\.1\\.)260";
+        String page = marked(replaced(cda, other, "$1299"), 1, version);
+        String name = "kuuldeaparaat ühe kõrva jaoks: " + WORDS;
+        assertTrue(page.contains(name) && page.indexOf(name) < page.indexOf("Otsus :"), page);
+        assertTrue(page.contains("Prillid või kontaktläätsed"), page);
+        byte[] unnamed =
+                replaced(replaced(cda, other, "$1299"), "(<code code=\"02\\.01\"[^>]*?) displayName=\"[^\"]*\"", "$1");
+        assertFalse(marked(unnamed, 1, version).contains(": " + WORDS));
+    }
+
+    /** A section that the page of this version does not draw stands by its title below the others. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aSectionThatThePageDoesNotDrawIsNotLost(String version) throws Exception {
+        byte[] cda = whole(version, DECLARATION);
+        if (before(version, "6.0")) assertTrue(marked(cda, 1, version).endsWith("22. Uni: " + WORDS), version);
+        else assertFalse(strict(cda).body().text().contains(WORDS));
+        String extra =
+                "<component><section><code code=\"23\"/>%s<entry><observation><code code=\"23.1\"/></observation></entry>"
+                        + "</section></component></structuredBody>";
+        byte[] known = sample(version, DECLARATION);
+        String page =
+                marked(replaced(known, "</structuredBody>", extra.formatted("<title>23. Uus</title>")), 1, version);
+        assertTrue(page.endsWith("23. Uus: " + WORDS), page);
+        assertFalse(marked(replaced(known, "</structuredBody>", extra.formatted("")), 1, version)
+                .endsWith(": " + WORDS));
+    }
+
+    /** The free text of the questions 16 and 17 stays, wherever it stands, and also beside an unclear answer. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void theFreeTextOfEveryQuestionIsShownOnce(String version) throws Exception {
+        String yes = "<value xsi:type=\"BL\" value=\"true\"/>";
+        String one = "<value xsi:type=\"ED\">TEKST7</value>";
+        String two = "<value xsi:type=\"ED\">8KAKS</value>";
+        for (String question : List.of("16", "17"))
+            for (String values : List.of(yes + one, one + yes, one, yes + one + two, one + two, one + yes + two)) {
+                byte[] cda = replaced(
+                        sample(version, DECLARATION),
+                        "(?s)(<section\\b[^>]*>(?:(?!<section\\b).)*?<code code=\"" + question
+                                + "\"(?:(?!<section\\b|</entry>).)*?<observation\\b[^>]*>(?:(?!</observation>|<value).)*)(?:<value\\b[^>]*?(?:/>|>.*?</value>)\\s*)+",
+                        "$1" + java.util.regex.Matcher.quoteReplacement(values));
+                String what = version + " " + question + " " + values;
+                String page =
+                        squeezed(values.contains("BL") ? strict(cda).body().text() : marked(cda, 1, what));
+                assertEquals(values.contains("TEKST7") ? 1 : 0, count(page, "TEKST7"), what + ": " + page);
+                assertEquals(values.contains("8KAKS") ? 1 : 0, count(page, "8KAKS"), what + ": " + page);
+                assertFalse(page.contains("TEKST78KAKS"), page);
+            }
+    }
+
+    /** Two texts of an answer, and two values of a question below another, do not run together. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void theValuesOfAnAnswerDoNotRunTogether(String version) throws Exception {
+        byte[] cda = sample(version, DECLARATION);
+        String text = squeezed(strict(answer(
+                        cda,
+                        "1.1",
+                        "<value xsi:type=\"BL\" value=\"true\"/><value xsi:type=\"ED\">TEKST7</value>"
+                                + "<value xsi:type=\"ED\">8KAKS</value>"))
+                .body()
+                .text());
+        assertTrue(text.contains("TEKST7 8KAKS"), text);
+        String below = squeezed(strict(answer(cda, "1.1.1", "<value xsi:type=\"ED\">5</value>" + quantity("10", "")))
+                .body()
+                .text());
+        assertTrue(below.contains("nädalas? 5 10 (1 ühik"), below);
+        String both = squeezed(strict(answer(cda, "1.1.1", "<value xsi:type=\"PQ\" value=\"10\">5</value>"))
+                .body()
+                .text());
+        assertTrue(both.contains("nädalas? 5 10 (1 ühik"), both);
+        String unknown = squeezed(strict(answer(cda, "1.1.1", "<value xsi:type=\"PQ\" nullFlavor=\"UNK\"/>"))
+                .body()
+                .text());
+        assertTrue(unknown.contains("nädalas? [ei ole märgitud] (1 ühik"), unknown);
+    }
+
+    /** A decision that the page does not read, or one that contradicts another, has the words above the text. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aDecisionBesideTheOneOfThePageGivesWay(String version) throws Exception {
+        var wills = new ArrayList<>(List.of(sample(version, ORGANS)));
+        if (before(version, "7.0")) wills.add(sample(version, SHARING + "valisriigis-4.0"));
+        String refused = "<act classCode=\"ACT\" moodCode=\"EVN\" negationInd=\"true\"><code code=\"1\"/></act>";
+        for (byte[] will : wills) {
+            boolean organs = will == wills.get(0);
+            var shapes = new java.util.LinkedHashMap<String, byte[]>();
+            shapes.put(
+                    "below", replaced(will, "</act>", "<entryRelationship>" + refused + "</entryRelationship></act>"));
+            shapes.put(
+                    "beside",
+                    replaced(will, "</entry>", "</entry><entry>" + refused.replace("act", "observation") + "</entry>"));
+            if (organs)
+                shapes.put("contradiction", replaced(will, "</entry>", "</entry><entry>" + refused + "</entry>"));
+            shapes.put(
+                    "a second section",
+                    replaced(
+                            will,
+                            "</structuredBody>",
+                            "<component><section><title>Teine</title><text>Teine tekst</text></section></component></structuredBody>"));
+            for (var shape : shapes.entrySet()) {
+                String what = version + " " + organs + " " + shape.getKey();
+                String page = marked(shape.getValue(), 1, what);
+                String text = organs ? "Nõusolek rakkude" : "Annan nõusoleku juurdepääsuks minu elektroonilisele";
+                assertEquals(1, count(page, text), what + ": " + page);
+                if (!shape.getKey().equals("a second section"))
+                    assertTrue(page.indexOf(WORDS) < page.indexOf(text), what + ": " + page);
+                else assertTrue(page.endsWith(WORDS + " Teine tekst"), what + ": " + page);
+            }
         }
     }
 

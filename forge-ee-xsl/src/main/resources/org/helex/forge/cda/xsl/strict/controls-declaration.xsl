@@ -12,6 +12,11 @@
   answer have the unprocessable words in place of the boxes, beside their question; a free text stays in its own cell.
   Everything else is drawn as published, with a space around each box: "[x] jah [ ] ei", not "[x]jah[ ]ei".
 
+  Two texts of one answer stand on lines of their own, and so do two values of a question below another; the page joins them
+  into one. The questions 16 and 17, for whose free text the page has no place or only the second one, have it beside the
+  answer. A section of the declaration that the page of its version does not draw, and a restriction of a health
+  certificate from a list that the page does not know, have the words beside their name.
+
   Of the other certificates of the page it draws what the published one shows wrongly, in part or not at all: a document
   of a type that the page has no layout for, and a declaration of will without a decision, with only some of its decisions,
   that refuses the sharing of data, or whose text is not on the page as a whole.
@@ -43,6 +48,17 @@
     <span data-forge-strict="{$forge-strict-nonce}:part"/>
   </xsl:template>
 
+  <!-- What the page has no place for, by its name. -->
+  <xsl:template name="forge-named-words">
+    <xsl:param name="name"/>
+    <tr>
+      <td class="rowValue">
+        <xsl:value-of select="if ($name) then concat($name, ': ') else ''"/>
+        <xsl:call-template name="forge-words"/>
+      </td>
+    </tr>
+  </xsl:template>
+
   <!--
     The layout of each type, as published. A type without one, or a document without a structured body, shows its header
     alone on the published page; here the words stand in place of the body.
@@ -52,8 +68,29 @@
     <xsl:variable name="body" select="urn:component/urn:structuredBody"/>
     <xsl:choose>
       <xsl:when test="not($body)"><xsl:call-template name="forge-words"/></xsl:when>
-      <xsl:when test="ends-with($type, '.251')"><xsl:apply-templates select="$body" mode="healthdeclaration"/></xsl:when>
-      <xsl:when test="ends-with($type, '.250') or ends-with($type, '.249')"><xsl:apply-templates select="$body" mode="healthcertificate"/></xsl:when>
+      <xsl:when test="ends-with($type, '.251')">
+        <xsl:variable name="page"><xsl:apply-templates select="$body" mode="healthdeclaration"/></xsl:variable>
+        <xsl:apply-templates select="$body" mode="healthdeclaration"/>
+        <!-- The page writes the title of each section that it draws. -->
+        <xsl:for-each select="$body/urn:component/urn:section[urn:entry or urn:component or normalize-space(urn:text)]
+            [if (normalize-space(urn:title[1])) then not($page//text()/normalize-space(.) = normalize-space(urn:title[1])) else not(urn:code/@code = (1 to 21) ! string(.))]">
+          <xsl:call-template name="forge-named-words">
+            <xsl:with-param name="name" select="normalize-space(urn:title[1])"/>
+          </xsl:call-template>
+        </xsl:for-each>
+      </xsl:when>
+      <xsl:when test="ends-with($type, '.250') or ends-with($type, '.249')">
+        <!-- The page has the restrictions of a driver (260) and of a weapon permit (261). Another one would be missing without
+          a word, and the decision would read as one with fewer restrictions. It stands above the decision. -->
+        <xsl:for-each select="$body/urn:component/urn:section[urn:code/@code = 'TTDEC']/urn:entry/urn:act/urn:precondition/urn:criterion
+            [not(substring(urn:code/@codeSystem, 1, 27) = ('1.3.6.1.4.1.28284.6.2.1.260', '1.3.6.1.4.1.28284.6.2.1.261'))]
+            [normalize-space(.) or urn:code/(@code | @displayName)]">
+          <xsl:call-template name="forge-named-words">
+            <xsl:with-param name="name" select="normalize-space(urn:code/@displayName)"/>
+          </xsl:call-template>
+        </xsl:for-each>
+        <xsl:apply-templates select="$body" mode="healthcertificate"/>
+      </xsl:when>
       <xsl:when test="$type = $forge-from-text"><xsl:apply-templates select="$body" mode="willhealthcare_record_sharing"/></xsl:when>
       <xsl:when test="ends-with($type, '.270')"><xsl:apply-templates select="$body" mode="willhealthcare_epSOS"/></xsl:when>
       <xsl:when test="$type != '' and not(ends-with($type, '.298'))"><xsl:apply-templates select="$body" mode="willhealthcare"/></xsl:when>
@@ -98,6 +135,86 @@
         <xsl:call-template name="forge-not-recorded"/>
       </xsl:when>
     </xsl:choose>
+    <!-- Question 16 has no place for a free text, and question 17 has one for the second value alone. -->
+    <xsl:variable name="section" select="ancestor::urn:section[1]/urn:code/@code"/>
+    <xsl:if test="normalize-space(.) and ($section = '16' or $section = '17' and count(preceding-sibling::urn:value) != 1)">
+      <xsl:text> </xsl:text>
+      <xsl:value-of select="."/>
+    </xsl:if>
+  </xsl:template>
+
+  <!-- The free texts of an answer, a line each. -->
+  <xsl:template name="forge-texts">
+    <xsl:for-each select="urn:observation/urn:value[normalize-space(.)]">
+      <xsl:if test="position() gt 1"><br/></xsl:if>
+      <xsl:value-of select="."/>
+    </xsl:for-each>
+  </xsl:template>
+
+  <!-- A question with its boxes and its free text, as published but for the lines of the latter. -->
+  <xsl:template name="radio">
+    <tr>
+      <td colspan="3">&#160;</td>
+    </tr>
+    <tr>
+      <td valign="top" width="40%">
+        <xsl:value-of select="urn:observation/urn:code/@displayName"/>
+        <xsl:for-each select="urn:observation/urn:entryRelationship/urn:encounter">
+          <xsl:call-template name="TDencounters"/>
+        </xsl:for-each>
+        <xsl:for-each select="urn:observation/urn:entryRelationship/urn:procedure">
+          <xsl:call-template name="TDprocedures"/>
+        </xsl:for-each>
+        <xsl:for-each select="urn:observation/urn:entryRelationship/urn:substanceAdministration">
+          <xsl:call-template name="TDprescriptions"/>
+        </xsl:for-each>
+      </td>
+      <td valign="top" width="10%">
+        <xsl:for-each select="urn:observation/urn:value">
+          <xsl:call-template name="radiobutton"/>
+        </xsl:for-each>
+        <xsl:if test="not(urn:observation/urn:value)">
+          <xsl:call-template name="emptyRadiobutton"/>
+        </xsl:if>
+      </td>
+      <td class="rowValue" valign="top" width="50%">
+        <xsl:call-template name="forge-texts"/>
+      </td>
+    </tr>
+  </xsl:template>
+
+  <!-- A question below another, with a value of any kind. The page writes a text 5 and a number 10 as 510. -->
+  <xsl:template name="subdata">
+    <tr>
+      <td valign="top" width="40%">
+        <xsl:text>&#160;&#160;&#160; </xsl:text>
+        <xsl:value-of select="urn:code/@displayName"/>
+      </td>
+      <td colspan="2" valign="top" width="60%">
+        <xsl:for-each select="urn:value">
+          <xsl:if test="position() gt 1"><br/></xsl:if>
+          <xsl:choose>
+            <xsl:when test="@nullFlavor and not(normalize-space(.) or @value or @displayName)"><xsl:call-template name="forge-not-recorded"/></xsl:when>
+            <xsl:otherwise><xsl:value-of select="(string(.), @value, @displayName)[normalize-space(.)]" separator=" "/></xsl:otherwise>
+          </xsl:choose>
+        </xsl:for-each>
+        <xsl:if test="urn:code/@code='1.1.1'">
+          <span class="infovalue">
+            <xsl:choose>
+              <xsl:when test="//urn:languageCode/@code='RUS'">
+                <xsl:text> (1 единица =  40 мл  40% алкоголя или 120 мл 12% вина или 250 мл 5,2% пива)</xsl:text>
+              </xsl:when>
+              <xsl:when test="//urn:languageCode/@code='ENG'">
+                <xsl:text>(1 unit = 40 ml of spirits (40% alcohol by volume) or 120 ml of wine (12% alcohol) or 250 ml of beer (5,2% alcohol))</xsl:text>
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:text> (1 ühik = 40 ml 40% kanget alkoholi või 120 ml 12% veini või 250 ml 5,2% õlut)</xsl:text>
+              </xsl:otherwise>
+            </xsl:choose>
+          </span>
+        </xsl:if>
+      </td>
+    </tr>
   </xsl:template>
 
   <!-- A yes/no question without any value. -->
@@ -145,9 +262,7 @@
         <xsl:value-of select="urn:observation/urn:code/@displayName"/>
       </td>
       <td class="rowValue" valign="baseline">
-        <xsl:for-each select="urn:observation/urn:value">
-          <xsl:value-of select="."/>
-        </xsl:for-each>
+        <xsl:call-template name="forge-texts"/>
       </td>
     </tr>
   </xsl:template>
@@ -190,6 +305,26 @@
   <xsl:template match="urn:structuredBody[urn:component/urn:section/urn:entry//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')]
         and (not(urn:component/urn:section/urn:entry/urn:act) or urn:component/urn:section/urn:entry/urn:act[not(@negationInd = ('true', 'false'))])]"
       mode="willhealthcare willhealthcare_epSOS willhealthcare_record_sharing" priority="3">
+    <xsl:call-template name="forge-will">
+      <xsl:with-param name="unclear" select="true()"/>
+    </xsl:call-template>
+  </xsl:template>
+
+  <!--
+    Whether a section has a decision that the page does not read, or two that contradict each other: below or beside the
+    act of an entry, or of a declaration on one matter (265 to 267) one that agrees and one that refuses.
+  -->
+  <xsl:function name="forge:astray" as="xs:boolean">
+    <xsl:param name="section" as="element()"/>
+    <xsl:sequence select="exists($section/urn:entry//@negationInd except $section/urn:entry/urn:act/@negationInd)
+        or matches(forge:type($section), '\.26[567]$') and exists($section/urn:entry/urn:act/@negationInd)
+          and count(distinct-values($section/../../urn:component/urn:section/urn:entry/urn:act/@negationInd)) gt 1"/>
+  </xsl:function>
+
+  <!-- Then the words stand above the text, and so in a second section without a decision of its own. -->
+  <xsl:template match="urn:structuredBody[urn:component/urn:section/forge:astray(.) = true()
+        or urn:component/urn:section/urn:entry//@negationInd and urn:component/urn:section[not(urn:entry//@negationInd)]]"
+      mode="willhealthcare willhealthcare_epSOS" priority="5">
     <xsl:call-template name="forge-will">
       <xsl:with-param name="unclear" select="true()"/>
     </xsl:call-template>
@@ -331,16 +466,15 @@
                 </td>
               </tr>
             </xsl:if>
-            <xsl:if test="$cross-border and not($undecided)">
-              <xsl:for-each select="(urn:entry[not(urn:act[urn:code/@code = '64292-6']/@negationInd = 'false')], .[not(urn:entry)][$unclear])">
-                <tr><td><xsl:call-template name="forge-words"/></td></tr>
-              </xsl:for-each>
-            </xsl:if>
-            <xsl:if test="$unclear and not($cross-border)">
-              <xsl:for-each select="(urn:entry/urn:act[not(@negationInd = ('true', 'false'))], .[not(urn:entry/urn:act)])">
-                <tr><td><xsl:call-template name="forge-words"/></td></tr>
-              </xsl:for-each>
-            </xsl:if>
+            <!-- What the words stand for: each decision that is not clear, else the section. -->
+            <xsl:variable name="marked" select="
+                if ($undecided) then ()
+                else if ($cross-border) then (urn:entry[not(urn:act[urn:code/@code = '64292-6']/@negationInd = 'false') or .//@negationInd != 'false'], .[not(urn:entry)][$unclear])
+                else if ($unclear) then (urn:entry/urn:act[not(@negationInd = ('true', 'false'))], .[not(urn:entry/urn:act)])
+                else ()"/>
+            <xsl:for-each select="$marked, .[empty($marked) and $unclear and forge:astray(.)]">
+              <tr><td><xsl:call-template name="forge-words"/></td></tr>
+            </xsl:for-each>
             <tr>
               <td>
                 <xsl:choose>
@@ -352,7 +486,7 @@
             <!-- A cross-border declaration has its countries and dates in the entries as well. An entry is added unless
               the text has a table that says the same, so a reader sees both where they differ. -->
             <xsl:variable name="tables" select="urn:text//urn:table/replace(string(.), $forge-spaces, '')"/>
-            <xsl:for-each select="urn:entry/urn:act[$entries and ($undecided or @negationInd = 'false') and (not($cross-border) or $undecided or urn:code/@code = '64292-6') and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
+            <xsl:for-each select="urn:entry/urn:act[$entries and ($undecided or @negationInd = 'false' and not(.//@negationInd != 'false')) and (not($cross-border) or $undecided or urn:code/@code = '64292-6') and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
               <xsl:variable name="country" select="string-join(urn:participant/urn:participantRole/urn:code/@displayName, ' ')"/>
               <xsl:variable name="from">
                 <xsl:if test="urn:effectiveTime/urn:low/@value">

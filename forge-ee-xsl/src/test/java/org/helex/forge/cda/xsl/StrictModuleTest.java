@@ -27,6 +27,7 @@ class StrictModuleTest {
             "controls-declaration.xsl",
             "controls-declaration-4.0.xsl",
             "controls-declaration-6.1.xsl",
+            "controls-health-certificate.xsl",
             "controls-passport.xsl");
 
     /** Modules that replace a published template that cannot run by its corrected later version, listed there too. */
