@@ -408,6 +408,44 @@ select	6.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
 select	6.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
 select	6.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	6.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
+entry	6.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	6.0/immuniseerimispass.xsl	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132
+hide	6.0/immuniseerimispass.xsl	id	print-select
+hide	6.0/immuniseerimispass.xsl	id	immunization-additional-table
+hide	6.0/immuniseerimispass.xsl	class	show-in-print
+hide	6.0/immuniseerimispass.xsl	class	show-text-in-print
+hide	6.0/immuniseerimispass.xsl	class	show-cell-in-print
+hide	6.0/immuniseerimispass.xsl	class	hide-in-browser
+hide	6.0/immuniseerimispass.xsl	id	print-version-part
+hide	6.0/immuniseerimispass.xsl	class	openable
+hide	6.0/immuniseerimispass.xsl	class	show-cell-only-in-print
+preline	6.0/immuniseerimispass.xsl	class	text_content
+select	6.0/immuniseerimispass.xsl	id	english-immunization-general-table
+select	6.0/immuniseerimispass.xsl	id	header-table
+select	6.0/immuniseerimispass.xsl	id	immunization-additional-table
+select	6.0/immuniseerimispass.xsl	id	immunization-general-table
+select	6.0/immuniseerimispass.xsl	id	main-container
+select	6.0/immuniseerimispass.xsl	id	menu-list
+select	6.0/immuniseerimispass.xsl	id	menu-list-container
+select	6.0/immuniseerimispass.xsl	id	part-imm
+select	6.0/immuniseerimispass.xsl	id	print-english
+select	6.0/immuniseerimispass.xsl	id	print-estonian
+select	6.0/immuniseerimispass.xsl	id	print-select
+select	6.0/immuniseerimispass.xsl	id	print-table
+select	6.0/immuniseerimispass.xsl	id	print-version-all
+select	6.0/immuniseerimispass.xsl	id	print-version-part
+select	6.0/immuniseerimispass.xsl	id	show-all-hidden-link
+select	6.0/immuniseerimispass.xsl	id	side-bar
+select	6.0/immuniseerimispass.xsl	id	side-bar-footer
+select	6.0/immuniseerimispass.xsl	id	tele-med-block
+select	6.0/immuniseerimispass.xsl	id	toggle-table-link
+select	6.0/immuniseerimispass.xsl	id	top-small-table
+select	6.0/immuniseerimispass.xsl	id	whole-Page-Wrapper
+select	6.0/immuniseerimispass.xsl	id-prefix	check-immunisation_additional-
+select	6.0/immuniseerimispass.xsl	id-prefix	check-immunisation_general-
+select	6.0/immuniseerimispass.xsl	id-prefix	div-
+select	6.0/immuniseerimispass.xsl	id-prefix	div-immunisation_additional-
+select	6.0/immuniseerimispass.xsl	id-prefix	div-immunisation_general-
 entry	6.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
 resource	6.0/saatekiri.xsl	6.0/saatekiri.xsl	37cda497a4f5fd87d5369a0dddc667c8922868c085146e9941677577cdfda4e1
 hide	6.0/saatekiri.xsl	id	print-select
@@ -813,6 +851,44 @@ select	7.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
 select	7.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
 select	7.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	7.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
+entry	7.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	7.0/immuniseerimispass.xsl	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2
+hide	7.0/immuniseerimispass.xsl	id	print-select
+hide	7.0/immuniseerimispass.xsl	id	immunization-additional-table
+hide	7.0/immuniseerimispass.xsl	class	show-in-print
+hide	7.0/immuniseerimispass.xsl	class	show-text-in-print
+hide	7.0/immuniseerimispass.xsl	class	show-cell-in-print
+hide	7.0/immuniseerimispass.xsl	class	hide-in-browser
+hide	7.0/immuniseerimispass.xsl	id	print-version-part
+hide	7.0/immuniseerimispass.xsl	class	openable
+hide	7.0/immuniseerimispass.xsl	class	show-cell-only-in-print
+preline	7.0/immuniseerimispass.xsl	class	text_content
+select	7.0/immuniseerimispass.xsl	id	english-immunization-general-table
+select	7.0/immuniseerimispass.xsl	id	header-table
+select	7.0/immuniseerimispass.xsl	id	immunization-additional-table
+select	7.0/immuniseerimispass.xsl	id	immunization-general-table
+select	7.0/immuniseerimispass.xsl	id	main-container
+select	7.0/immuniseerimispass.xsl	id	menu-list
+select	7.0/immuniseerimispass.xsl	id	menu-list-container
+select	7.0/immuniseerimispass.xsl	id	part-imm
+select	7.0/immuniseerimispass.xsl	id	print-english
+select	7.0/immuniseerimispass.xsl	id	print-estonian
+select	7.0/immuniseerimispass.xsl	id	print-select
+select	7.0/immuniseerimispass.xsl	id	print-table
+select	7.0/immuniseerimispass.xsl	id	print-version-all
+select	7.0/immuniseerimispass.xsl	id	print-version-part
+select	7.0/immuniseerimispass.xsl	id	show-all-hidden-link
+select	7.0/immuniseerimispass.xsl	id	side-bar
+select	7.0/immuniseerimispass.xsl	id	side-bar-footer
+select	7.0/immuniseerimispass.xsl	id	tele-med-block
+select	7.0/immuniseerimispass.xsl	id	toggle-table-link
+select	7.0/immuniseerimispass.xsl	id	top-small-table
+select	7.0/immuniseerimispass.xsl	id	whole-Page-Wrapper
+select	7.0/immuniseerimispass.xsl	id-prefix	check-immunisation_additional-
+select	7.0/immuniseerimispass.xsl	id-prefix	check-immunisation_general-
+select	7.0/immuniseerimispass.xsl	id-prefix	div-
+select	7.0/immuniseerimispass.xsl	id-prefix	div-immunisation_additional-
+select	7.0/immuniseerimispass.xsl	id-prefix	div-immunisation_general-
 entry	7.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it
 resource	7.0/saatekiri.xsl	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55
 hide	7.0/saatekiri.xsl	id	print-select
@@ -1136,6 +1212,44 @@ select	8.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
 select	8.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
 select	8.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	8.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
+entry	8.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	8.0/immuniseerimispass.xsl	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8
+hide	8.0/immuniseerimispass.xsl	id	print-select
+hide	8.0/immuniseerimispass.xsl	id	immunization-additional-table
+hide	8.0/immuniseerimispass.xsl	class	show-in-print
+hide	8.0/immuniseerimispass.xsl	class	show-text-in-print
+hide	8.0/immuniseerimispass.xsl	class	show-cell-in-print
+hide	8.0/immuniseerimispass.xsl	class	hide-in-browser
+hide	8.0/immuniseerimispass.xsl	id	print-version-part
+hide	8.0/immuniseerimispass.xsl	class	openable
+hide	8.0/immuniseerimispass.xsl	class	show-cell-only-in-print
+preline	8.0/immuniseerimispass.xsl	class	text_content
+select	8.0/immuniseerimispass.xsl	id	english-immunization-general-table
+select	8.0/immuniseerimispass.xsl	id	header-table
+select	8.0/immuniseerimispass.xsl	id	immunization-additional-table
+select	8.0/immuniseerimispass.xsl	id	immunization-general-table
+select	8.0/immuniseerimispass.xsl	id	main-container
+select	8.0/immuniseerimispass.xsl	id	menu-list
+select	8.0/immuniseerimispass.xsl	id	menu-list-container
+select	8.0/immuniseerimispass.xsl	id	part-imm
+select	8.0/immuniseerimispass.xsl	id	print-english
+select	8.0/immuniseerimispass.xsl	id	print-estonian
+select	8.0/immuniseerimispass.xsl	id	print-select
+select	8.0/immuniseerimispass.xsl	id	print-table
+select	8.0/immuniseerimispass.xsl	id	print-version-all
+select	8.0/immuniseerimispass.xsl	id	print-version-part
+select	8.0/immuniseerimispass.xsl	id	show-all-hidden-link
+select	8.0/immuniseerimispass.xsl	id	side-bar
+select	8.0/immuniseerimispass.xsl	id	side-bar-footer
+select	8.0/immuniseerimispass.xsl	id	tele-med-block
+select	8.0/immuniseerimispass.xsl	id	toggle-table-link
+select	8.0/immuniseerimispass.xsl	id	top-small-table
+select	8.0/immuniseerimispass.xsl	id	whole-Page-Wrapper
+select	8.0/immuniseerimispass.xsl	id-prefix	check-immunisation_additional-
+select	8.0/immuniseerimispass.xsl	id-prefix	check-immunisation_general-
+select	8.0/immuniseerimispass.xsl	id-prefix	div-
+select	8.0/immuniseerimispass.xsl	id-prefix	div-immunisation_additional-
+select	8.0/immuniseerimispass.xsl	id-prefix	div-immunisation_general-
 entry	8.0/saatekiri.xsl	pilot	classification carried over from 9.0/saatekiri.xsl, proposed 2026-12-20 for the owner's approval with the pull request that adds it
 resource	8.0/saatekiri.xsl	8.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	8.0/saatekiri.xsl	8.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -1799,6 +1913,44 @@ select	9.0/immuniseerimiseTeatis.xsl	id	whole-Page-Wrapper
 select	9.0/immuniseerimiseTeatis.xsl	id-prefix	check-immuniseerimine-
 select	9.0/immuniseerimiseTeatis.xsl	id-prefix	div-
 select	9.0/immuniseerimiseTeatis.xsl	id-prefix	div-immuniseerimine-
+entry	9.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+resource	9.0/immuniseerimispass.xsl	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972
+hide	9.0/immuniseerimispass.xsl	id	print-select
+hide	9.0/immuniseerimispass.xsl	id	immunization-additional-table
+hide	9.0/immuniseerimispass.xsl	class	show-in-print
+hide	9.0/immuniseerimispass.xsl	class	show-text-in-print
+hide	9.0/immuniseerimispass.xsl	class	show-cell-in-print
+hide	9.0/immuniseerimispass.xsl	class	hide-in-browser
+hide	9.0/immuniseerimispass.xsl	id	print-version-part
+hide	9.0/immuniseerimispass.xsl	class	openable
+hide	9.0/immuniseerimispass.xsl	class	show-cell-only-in-print
+preline	9.0/immuniseerimispass.xsl	class	text_content
+select	9.0/immuniseerimispass.xsl	id	english-immunization-general-table
+select	9.0/immuniseerimispass.xsl	id	header-table
+select	9.0/immuniseerimispass.xsl	id	immunization-additional-table
+select	9.0/immuniseerimispass.xsl	id	immunization-general-table
+select	9.0/immuniseerimispass.xsl	id	main-container
+select	9.0/immuniseerimispass.xsl	id	menu-list
+select	9.0/immuniseerimispass.xsl	id	menu-list-container
+select	9.0/immuniseerimispass.xsl	id	part-imm
+select	9.0/immuniseerimispass.xsl	id	print-english
+select	9.0/immuniseerimispass.xsl	id	print-estonian
+select	9.0/immuniseerimispass.xsl	id	print-select
+select	9.0/immuniseerimispass.xsl	id	print-table
+select	9.0/immuniseerimispass.xsl	id	print-version-all
+select	9.0/immuniseerimispass.xsl	id	print-version-part
+select	9.0/immuniseerimispass.xsl	id	show-all-hidden-link
+select	9.0/immuniseerimispass.xsl	id	side-bar
+select	9.0/immuniseerimispass.xsl	id	side-bar-footer
+select	9.0/immuniseerimispass.xsl	id	tele-med-block
+select	9.0/immuniseerimispass.xsl	id	toggle-table-link
+select	9.0/immuniseerimispass.xsl	id	top-small-table
+select	9.0/immuniseerimispass.xsl	id	whole-Page-Wrapper
+select	9.0/immuniseerimispass.xsl	id-prefix	check-immunisation_additional-
+select	9.0/immuniseerimispass.xsl	id-prefix	check-immunisation_general-
+select	9.0/immuniseerimispass.xsl	id-prefix	div-
+select	9.0/immuniseerimispass.xsl	id-prefix	div-immunisation_additional-
+select	9.0/immuniseerimispass.xsl	id-prefix	div-immunisation_general-
 entry	9.0/saatekiri.xsl	pilot	second pilot entry: real referral samples without lab sections; classification approved by the owner 2026-12-16
 resource	9.0/saatekiri.xsl	9.0/common/css/print_style.css.xsl	01e028c5fe072fea073ef9fcc404615e51760d5b72ba8238c7ec85bca4582b89
 resource	9.0/saatekiri.xsl	9.0/common/css/print_style_analysis.css.xsl	44178a08c88589958eddb7b8b7e9a68b24c32f4e8cab86ab1a7c8b31be28f168
@@ -2384,6 +2536,27 @@ record	Ra88369f95cb1	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4
 record	Rf541dd89d20f	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	patient's place of birth, shown only in print
 record	Rfa2f183f2afd	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	fax of the attending clinician, shown only in print
 record	R493f5d2edcb6	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	KEEP	document date, language, confidentiality and custodian, shown only in print
+record	Rd4428210339d	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R550599a46fbb	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	Rd872badcd7b0	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	Rf786c63c1a02	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	Rca5945c81b98	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	R0ffe006c5a69	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu, print icon and logo
+record	Rd3cea779de2a	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[2]	div	DROP	print options panel: print language checkboxes and print button
+record	Rf925cdb7accf	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rfd717c89ed41	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/a[3]	a	DROP	link that switches between two tables, both of which are kept
+record	R705a2bca0460	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/thead[1]/tr[1]/th[9]/a[1]	a	DROP	toggle link text for content that is kept
+record	R85e3c936f268	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[9]/input[1]	input	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	Rdcc7ea3bd2cf	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[9]/label[1]	label	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	Rfe424f540a39	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	source of the vaccination record, which the screen view shows on click
+record	R5abcb712923a	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]	table	KEEP	the vaccinations regrouped by disease, which the screen view shows in place of the first table on click; kept by the product owner's decision of 2026-12-22
+record	R635d65511afa	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/thead[1]/tr[1]/th[7]/a[1]	a	DROP	toggle link text for content that is kept
+record	R720dc090545b	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/input[1]	input	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	Rac1b496fc657	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/label[1]	label	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	R475c90f00ca9	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	source of the vaccination record, which the screen view shows on click
+record	R2fde632ea8a1	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[2]	div	KEEP	the passport in English, which the published page shows only in an English print; kept by the product owner's decision of 2026-12-22
+record	R2525d8066e42	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]	div	KEEP	date and author of the document, which the screen view shows only in print
+record	R0e595022ae65	6.0/immuniseerimispass.xsl	44a65c0ba6a7e303a97cac2e8f145a0f2d7ccdb9408ff26543c9ed487ab85132	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[2]	div	KEEP	date and author in English, which the published page shows only in an English print; kept by the product owner's decision of 2026-12-22
 record	R19d408ff772b	6.0/saatekiri.xsl	37cda497a4f5fd87d5369a0dddc667c8922868c085146e9941677577cdfda4e1	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R778b62c83a17	6.0/saatekiri.xsl	37cda497a4f5fd87d5369a0dddc667c8922868c085146e9941677577cdfda4e1	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R562d2e79825b	6.0/saatekiri.xsl	37cda497a4f5fd87d5369a0dddc667c8922868c085146e9941677577cdfda4e1	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
@@ -2804,6 +2977,27 @@ record	R5f3b353537e7	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f
 record	R339a64614d09	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	patient's place of birth, shown only in print
 record	Rfa15784f5aa7	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	fax of the attending clinician, shown only in print
 record	R5cea9674e56f	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	KEEP	document date, language, confidentiality and custodian, shown only in print
+record	Rc040eb8baf72	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R7f44e0f44ae5	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	Rd5c89fc121b5	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	Rf35107109ff3	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	Re91129cfd065	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	Rf9090fdcfd2d	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu, print icon and logo
+record	Ra26cce4d5473	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[2]	div	DROP	print options panel: print language checkboxes and print button
+record	Rc3c8e5180f6e	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R732a66e4c0c4	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/a[3]	a	DROP	link that switches between two tables, both of which are kept
+record	R173d009605fb	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/thead[1]/tr[1]/th[9]/a[1]	a	DROP	toggle link text for content that is kept
+record	R9729443580ee	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[9]/input[1]	input	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	Rdb62eb739243	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[9]/label[1]	label	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	R3ad89f57c30e	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	source of the vaccination record, which the screen view shows on click
+record	R5406beff1bcc	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]	table	KEEP	the vaccinations regrouped by disease, which the screen view shows in place of the first table on click; kept by the product owner's decision of 2026-12-22
+record	R795e4d40109c	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/thead[1]/tr[1]/th[7]/a[1]	a	DROP	toggle link text for content that is kept
+record	R90de1a0d6e08	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/input[1]	input	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	R1c5c92a13244	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/label[1]	label	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	R56dd6d4fdf2a	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	source of the vaccination record, which the screen view shows on click
+record	R7aef55fe23af	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[2]	div	KEEP	the passport in English, which the published page shows only in an English print; kept by the product owner's decision of 2026-12-22
+record	R709ce8a6d237	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]	div	KEEP	date and author of the document, which the screen view shows only in print
+record	R08fcb731862d	7.0/immuniseerimispass.xsl	202ba9ad5f449b38f5d82fbb5ddc1c6ec716edc2d4ef330636f26d13c333d5c2	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[2]	div	KEEP	date and author in English, which the published page shows only in an English print; kept by the product owner's decision of 2026-12-22
 record	Rc8ecb223597e	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R19b2b23ee071	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R7103bb0d4ed9	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
@@ -3096,6 +3290,27 @@ record	R75d826ec58ed	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca423319
 record	Rfa8682e41ae1	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	patient's place of birth, shown only in print
 record	Reeb5b1432c1e	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	fax of the attending clinician, shown only in print
 record	R0a05691d7875	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	KEEP	document date, language, confidentiality and custodian, shown only in print
+record	Rf28859fc7288	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R8b3721b6f9f3	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	Re2474b6e8efe	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	R6004148f1a95	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	R10f91fd4bf5a	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	R967184919666	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu, print icon and logo
+record	R807d1b989ff8	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[2]	div	DROP	print options panel: print language checkboxes and print button
+record	R1180dc0f6cc6	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	Rd8b1d1732edd	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/a[3]	a	DROP	link that switches between two tables, both of which are kept
+record	R692f79acd9e9	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/thead[1]/tr[1]/th[9]/a[1]	a	DROP	toggle link text for content that is kept
+record	R779de2d4c6ce	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[9]/input[1]	input	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	R87e714fece16	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[9]/label[1]	label	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	R5a2fa3a18cdc	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	source of the vaccination record, which the screen view shows on click
+record	R9dbf6cc0ec27	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]	table	KEEP	the vaccinations regrouped by disease, which the screen view shows in place of the first table on click; kept by the product owner's decision of 2026-12-22
+record	R1ff196559638	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/thead[1]/tr[1]/th[7]/a[1]	a	DROP	toggle link text for content that is kept
+record	R5d1b5349edcb	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/input[1]	input	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	Rc82b20ed0c89	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/label[1]	label	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	R6cfddb7606ab	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	source of the vaccination record, which the screen view shows on click
+record	Rcba6f5f92e15	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[2]	div	KEEP	the passport in English, which the published page shows only in an English print; kept by the product owner's decision of 2026-12-22
+record	Re8536a661099	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]	div	KEEP	date and author of the document, which the screen view shows only in print
+record	Rae9c93573471	8.0/immuniseerimispass.xsl	a10ba38699ed56c813c8a04f112c8a7edffe0267975a75bde356f305909b04c8	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[2]	div	KEEP	date and author in English, which the published page shows only in an English print; kept by the product owner's decision of 2026-12-22
 record	R951952523f7d	8.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/thead[1]/tr[1]/th[4]/{http://www.w3.org/1999/XSL/Transform}if[1]/a[1]	a	DROP	toggle link text for content that is kept
 record	R9f641d47669a	8.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	Ref584c173470	8.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
@@ -3709,6 +3924,27 @@ record	Rb64775dca431	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca423319
 record	Rfc8e6c0f446f	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[15]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[5]/tr[1]/td[1]	td	KEEP	patient's place of birth, shown only in print
 record	Ra4cae9365b47	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[16]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[3]/tr[1]/td[1]	td	KEEP	fax of the attending clinician, shown only in print
 record	R3eccbb8c7b9e	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[17]/div[1]	div	KEEP	document date, language, confidentiality and custodian, shown only in print
+record	Rcf6940dc5e84	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
+record	R9e1d13715b64	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
+record	Rf3350512e91c	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
+record	Re2055fb5cf82	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	R239698b70271	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[2]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+record	R70405678802c	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]	div	DROP	side bar: section navigation menu, print icon and logo
+record	Re4781dbfc60f	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[2]	div	DROP	print options panel: print language checkboxes and print button
+record	R2e1d7787913d	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/a[1]	a	DROP	toggle link text for content that is kept
+record	R53ba5c69b835	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/a[3]	a	DROP	link that switches between two tables, both of which are kept
+record	R1b731ac2383c	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/thead[1]/tr[1]/th[9]/a[1]	a	DROP	toggle link text for content that is kept
+record	R118dbe2f5d66	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[9]/input[1]	input	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	R66e5e5f83cf9	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[9]/label[1]	label	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	Ra8cd6de9ae8b	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	source of the vaccination record, which the screen view shows on click
+record	Rbc5f861b441a	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]	table	KEEP	the vaccinations regrouped by disease, which the screen view shows in place of the first table on click; kept by the product owner's decision of 2026-12-22
+record	Rec3a551a15c9	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/thead[1]/tr[1]/th[7]/a[1]	a	DROP	toggle link text for content that is kept
+record	R0f5cdf97ab94	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/input[1]	input	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	R0f9028691c4b	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[6]/label[1]	label	DROP	opener checkbox or its styled label for an expandable source row; UI only
+record	Rda7c0032d2c8	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[1]/table[2]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[2]/td[1]/div[1]	div	KEEP	source of the vaccination record, which the screen view shows on click
+record	R7124f5fdf640	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[4]/div[2]	div	KEEP	the passport in English, which the published page shows only in an English print; kept by the product owner's decision of 2026-12-22
+record	Rc8c85d2dade0	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]	div	KEEP	date and author of the document, which the screen view shows only in print
+record	R47b4545503d0	9.0/immuniseerimispass.xsl	23550f2c9e326d5b86cf321f954e527ec0e0a66e60253b0f9198e4857f5ed972	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/div[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[2]	div	KEEP	date and author in English, which the published page shows only in an English print; kept by the product owner's decision of 2026-12-22
 record	R238ae1c49c2b	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}if[1]/thead[1]/tr[1]/th[4]/{http://www.w3.org/1999/XSL/Transform}if[1]/a[1]	a	DROP	toggle link text for content that is kept
 record	R43241fae90b5	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 record	R038f1a9ea5df	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[2]/tr[1]/td[1]	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)

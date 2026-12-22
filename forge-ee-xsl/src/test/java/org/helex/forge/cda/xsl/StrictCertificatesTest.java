@@ -154,6 +154,52 @@ class StrictCertificatesTest {
         }
     }
 
+    /** The published sample of the version; 9.0 has none and takes that of 8.0. */
+    private static byte[] passport(String version) throws Exception {
+        String sample = version.equals("9.0") ? "8.0" : version;
+        return StrictEvidence.naming(
+                StrictEvidence.read("passport/CDA_Immuniseerimispass-" + sample + ".xml"),
+                version + "/immuniseerimispass.xsl");
+    }
+
+    /**
+     * The product owner decided to keep the table regrouped by disease and the English passport, which the published
+     * page hides until a click and in an Estonian print.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
+    void thePassportShowsAllThreeOfItsTables(String version) throws Exception {
+        String name = version + "/immuniseerimispass.xsl";
+        byte[] cda = passport(version);
+        StrictEvidence.compare(name, cda);
+        assertEquals(Set.of(), StrictEvidence.unreached(name, List.of(cda)), name);
+
+        Document doc = strict(cda);
+        assertEquals(
+                List.of("Haigus mille vastu immuniseeriti", "Haigus mille vastu immuniseeriti", "Disease targeted"),
+                doc.select("table").stream()
+                        .map(t -> t.selectFirst("th").text())
+                        .toList());
+        var tables = doc.select("table");
+        assertTrue(tables.get(0).text().contains("Difteeria, Teetanus, Läkaköha 10.10.2015"), "one row a vaccination");
+        assertTrue(tables.get(0).text().contains("Dokumendi nr: 2943"), "the source of a vaccination");
+        for (String disease : List.of("Difteeria", "Läkaköha", "Teetanus", "Tuberkuloos")) {
+            assertEquals(
+                    1, tables.get(1).select("td:matchesOwn(^" + disease + "$)").size(), disease);
+        }
+        assertTrue(tables.get(2).text().contains("Diphtheria"), "the English name of a disease");
+        assertTrue(tables.get(2).text().contains("Vaccination completed"), "the English next booster");
+        String text = doc.body().text();
+        for (String kept : List.of("Passport of Immunization", "Dokument koostatud:", "Document composed on:")) {
+            assertTrue(text.contains(kept), kept);
+        }
+        assertTrue(doc.select("script,style,input,label,img,a,form,[id],[style],[onclick],[href]")
+                .isEmpty());
+        for (String control : List.of("Näita kõiki andmeid", "Täiendvaade", "Vaata allikat", "Milliseid andmeid")) {
+            assertFalse(text.contains(control), control);
+        }
+    }
+
     /** As StrictPilotTest.outputsMatchTheirDraftReferences, for these entries. */
     @Test
     void outputsMatchTheirDraftReferences() throws Exception {
@@ -164,6 +210,7 @@ class StrictCertificatesTest {
             Path folder = root.resolve(version + "-immuniseerimiseTeatis");
             cases.put(folder.resolve("CDA_Immuniseerimise_teatis.html"), notice(version));
             cases.put(folder.resolve("CDA_Tervisekontroll_immuniseerimise_teatis.html"), formerNotice(version));
+            cases.put(root.resolve(version + "-immuniseerimispass/CDA_Immuniseerimispass.html"), passport(version));
         }
         cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_1.html"), tsk("6.1"));
         cases.put(root.resolve("7.0-tsk/CDA_TSK_KM_1.html"), tsk("7.0"));

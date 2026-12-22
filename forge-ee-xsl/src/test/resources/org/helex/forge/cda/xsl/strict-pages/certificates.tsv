@@ -9,6 +9,10 @@ page	9.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Immuniseerimise_teatis.xml
 page	9.0/immuniseerimiseTeatis.xsl	samples/notice/CDA_Tervisekontroll_immuniseerimise_teatis.xml
 page	6.1/tsk.xsl	samples/certificate/CDA_TSK_KM_1-6.1.xml
 page	7.0/tsk.xsl	samples/certificate/CDA_TSK_KM_1-7.0.xml
+page	6.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-6.0.xml
+page	7.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-7.0.xml
+page	8.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-8.0.xml
+page	9.0/immuniseerimispass.xsl	samples/passport/CDA_Immuniseerimispass-8.0.xml
 missing	6.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	6.0/immuniseerimiseTeatis.xsl	Vaata kirjeldust	link that opens content the strict page shows
 missing	7.0/immuniseerimiseTeatis.xsl	Näita kõiki andmeid	link that opens content the strict page shows
@@ -25,3 +29,15 @@ missing	7.0/tsk.xsl	Väljavõte: TSK *	header of a partial print; repeats the id
 missing	7.0/tsk.xsl	Kuva detailandmed	link that opens content the strict page shows
 missing	7.0/tsk.xsl	Näita kõiki andmeid	link that opens content the strict page shows
 missing	7.0/tsk.xsl	Vaata kirjeldust	link that opens content the strict page shows
+missing	6.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	6.0/immuniseerimispass.xsl	Täiendvaade	link that switches between two tables, both of which the strict page shows
+missing	6.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
+missing	7.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	7.0/immuniseerimispass.xsl	Täiendvaade	link that switches between two tables, both of which the strict page shows
+missing	7.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
+missing	8.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	8.0/immuniseerimispass.xsl	Täiendvaade	link that switches between two tables, both of which the strict page shows
+missing	8.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
+missing	9.0/immuniseerimispass.xsl	Näita kõiki andmeid	link that opens content the strict page shows
+missing	9.0/immuniseerimispass.xsl	Täiendvaade	link that switches between two tables, both of which the strict page shows
+missing	9.0/immuniseerimispass.xsl	Vaata allikat	link that opens content the strict page shows
