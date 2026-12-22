@@ -44,6 +44,6 @@ site	strict/controls-declaration.xsl	230	input	CONTROL	answer of the health decl
 site	strict/controls-declaration.xsl	247	input	CONTROL	answer of the health declaration
 site	strict/controls-declaration.xsl	250	input	CONTROL	answer of the health declaration
 site	strict/controls-declaration.xsl	260	input	CONTROL	answer of the health declaration
-site	strict/controls-health-certificate.xsl	202	table	KEEP	clinical blood count of a health certificate; the page marks no abnormal result, which a note before the table says (HTML policy rule 14)
-site	strict/controls-health-certificate.xsl	222	td	KEEP	a result of the clinical blood count; the note before the table is about it
-note	strict/controls-health-certificate.xsl	202	Selles dokumendis ei ole normist erinevad tulemused märgistatud.	222
+site	strict/controls-health-certificate.xsl	215	table	KEEP	clinical blood count of a health certificate; the page marks no abnormal result, which a note before the table says (HTML policy rule 14)
+site	strict/controls-health-certificate.xsl	235	td	KEEP	a result of the clinical blood count; the note before the table is about it
+note	strict/controls-health-certificate.xsl	215	Selles dokumendis ei ole normist erinevad tulemused märgistatud.	235

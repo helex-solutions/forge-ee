@@ -1151,6 +1151,16 @@ class StrictCertificatemainTest {
         shapes.put(
                 low.apply("71", arm) + high.apply("111", arm) + low.apply("82", arm) + high.apply("222", arm),
                 "parem käsi süstoolne 111 mmHg diastoolne 71 mmHg vererõhk - parem käsi süstoolne 222 mmHg diastoolne 82 mmHg");
+        // Two readings with times of their own, each with the time of its second value.
+        java.util.function.BiFunction<String, String, String> at =
+                (reading, time) -> reading.replaceFirst("<value", "<effectiveTime value=\"" + time + "\"/><value");
+        String morning = "201405040800", evening = "201405042000";
+        shapes.put(
+                at.apply(high.apply("111", arm), morning)
+                        + at.apply(low.apply("71", arm), morning + "30")
+                        + at.apply(high.apply("222", arm), evening)
+                        + low.apply("82", arm),
+                "parem käsi süstoolne 111 mmHg diastoolne 71 mmHg vererõhk - parem käsi süstoolne 222 mmHg diastoolne 82 mmHg");
         for (var shape : shapes.entrySet()) {
             String page = squeezed(
                     strict(examined(version, code + shape.getKey())).body().text());
@@ -1165,6 +1175,16 @@ class StrictCertificatemainTest {
         untold.put(low.apply("71", arm) + high.apply("111", arm) + high.apply("222", arm) + low.apply("82", arm), 2);
         untold.put(low.apply("71", arm) + high.apply("111", arm) + high.apply("222", arm), 2);
         untold.put(low.apply("71", arm), 1);
+        // The times say that the values do not follow each other as they belong together.
+        untold.put(
+                at.apply(high.apply("111", arm), morning)
+                        + at.apply(low.apply("82", arm), evening)
+                        + at.apply(high.apply("222", arm), evening)
+                        + at.apply(low.apply("71", arm), morning),
+                2);
+        // Two arms that have a name alone.
+        String right = arm.replace("code=\"1\" ", ""), left = other.replace("code=\"2\" ", "");
+        untold.put(high.apply("111", right) + low.apply("71", left), 1);
         untold.put(high.apply("111", arm).replace("</observation>", quantity("5", "") + "</observation>"), 1);
         for (var shape : untold.entrySet()) {
             String page = marked(examined(version, code + shape.getKey()), shape.getValue(), version + shape.getKey());
@@ -1180,7 +1200,14 @@ class StrictCertificatemainTest {
                     .text());
             assertTrue(page.contains(pressure + "65 lööki/min") && !page.contains(WORDS), unit + ": " + page);
         }
-        for (String lost : List.of(quantity("65", "1/s"), quantity("65", "/min") + quantity("70", "/min"))) {
+        // Also one whose unit or number the blood pressure beside it has.
+        for (String lost : List.of(
+                quantity("65", "1/s"),
+                quantity("65", "mmHg"),
+                quantity("65", "/min") + quantity("70", "/min"),
+                quantity("65", "/min") + "</observation></entryRelationship><entryRelationship typeCode=\"COMP\">"
+                        + "<observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"364075005\"/>"
+                        + quantity("71", "/min"))) {
             String page =
                     marked(examined(version, both + within("<code code=\"364075005\"/>", lost)), 1, version + lost);
             assertTrue(page.contains(pressure + WORDS), page);

@@ -7,7 +7,7 @@
   - Blood pressure: the page writes the first reading of an arm once for each reading of it, so 111/71 and 222/82 read
     111/71 twice. Here each systolic value stands with its own diastolic one: the readings of an arm are taken
     two by two in the order of the document, when each two are a systolic and a diastolic value and the same one comes first
-    every time. Else nobody can tell which belong together, and the unprocessable words stand for every diastolic value of the
+    every time, and when no two carry times that differ. Else nobody can tell which belong together, and the unprocessable words stand for every diastolic value of the
     arm.
   - Pulse: the page writes "lööki/min" whatever the unit is. A pulse in another unit, or a second one, has the words in its own
     cell, and the blood pressures beside it stay.
@@ -59,9 +59,11 @@
       <xsl:next-match/>
     </xsl:variable>
     <xsl:variable name="words" select="fc:words($drawn)"/>
+    <!-- A pulse is looked for in its own cell: a blood pressure beside it may have the same number or unit. -->
+    <xsl:variable name="pulse" select="($drawn//td[fc:is-pulse(.)] ! fc:words(.), $words)[1]"/>
     <xsl:variable name="readings" select=".[urn:code/@code != '66202'], .//urn:observation[not(urn:code/@code = ('271649006', '271650006'))]"/>
     <xsl:variable name="lost" select="$readings[count(urn:value[exists(fc:pieces(.))]) gt 1
-        or (some $value in urn:value[exists(fc:pieces(.))] satisfies not(fc:drawn($value, $words)))]"/>
+        or (some $value in urn:value[exists(fc:pieces(.))] satisfies not(fc:drawn($value, if (urn:code/@code = '364075005') then $pulse else $words)))]"/>
     <xsl:choose>
       <xsl:when test="$lost[not(urn:code/@code = '364075005')] or $lost and not($drawn//td[fc:is-pulse(.)])">
         <xsl:call-template name="forge-words"/>
@@ -142,7 +144,17 @@
   <xsl:function name="fc:readings" as="element()*">
     <xsl:param name="reading" as="element()"/>
     <xsl:sequence select="$reading/../../urn:entryRelationship/urn:observation[urn:code/@code = ('271649006', '271650006')]
-        [string(urn:targetSiteCode/@code) = string($reading/urn:targetSiteCode/@code)]"/>
+        [fc:arm(.) = fc:arm($reading)]"/>
+  </xsl:function>
+  <!-- An arm without a code is known by its name. -->
+  <xsl:function name="fc:arm" as="xs:string">
+    <xsl:param name="reading" as="element()"/>
+    <xsl:sequence select="string($reading/urn:targetSiteCode/(@code, @displayName)[normalize-space(.)][1])"/>
+  </xsl:function>
+  <!-- The minute at which a reading was taken, when it says so. -->
+  <xsl:function name="fc:minute" as="xs:string?">
+    <xsl:param name="reading" as="element()?"/>
+    <xsl:sequence select="$reading/urn:effectiveTime[1]/@value[normalize-space(.)] ! substring(normalize-space(.), 1, 12)"/>
   </xsl:function>
 
   <!-- A number and its unit, as the page writes them; the words when there is more or something else. -->
@@ -169,7 +181,8 @@
     <xsl:variable name="diastolic" select="$readings[urn:code/@code = '271650006']"/>
     <xsl:variable name="alternate" select="count($systolic) = count($diastolic)
         and (every $place in 2 to count($readings) satisfies ($readings[$place] intersect $systolic or $readings[$place - 1] intersect $systolic)
-          and ($readings[$place] intersect $diastolic or $readings[$place - 1] intersect $diastolic))"/>
+          and ($readings[$place] intersect $diastolic or $readings[$place - 1] intersect $diastolic))
+        and (every $n in 1 to count($systolic) satisfies not(fc:minute($readings[2 * $n - 1]) != fc:minute($readings[2 * $n])))"/>
     <xsl:variable name="pair" select="count($readings[. &lt;&lt; current()]) idiv 2"/>
     <xsl:variable name="own" select="$readings[$alternate][(position() - 1) idiv 2 = $pair] intersect $diastolic"/>
     <xsl:variable name="told" select="$alternate or empty($diastolic)"/>
