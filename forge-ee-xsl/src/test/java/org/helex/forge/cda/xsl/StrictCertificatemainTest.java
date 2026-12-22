@@ -347,6 +347,12 @@ class StrictCertificatemainTest {
         }
         assertEquals(3, count(bare, "Kehtivuse algus: 22.03.2011"), bare);
         assertTrue(bare.contains("Kehtiv kuni: 23.03.2016"), bare);
+        // Without a country the published page still shows the dates.
+        String dates = strict(all(cda, "(?s)<participant\\b.*?</participant>", ""))
+                .body()
+                .text();
+        assertEquals(
+                3, count(dates, "Kehtivuse algus: 22.03.2011") - count(text, "Kehtivuse algus: 22.03.2011"), dates);
     }
 
     private static void assertUndecided(byte[] cda, List<String> parts) {

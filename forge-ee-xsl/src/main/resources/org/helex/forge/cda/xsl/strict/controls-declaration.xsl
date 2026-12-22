@@ -128,14 +128,17 @@
               </td>
             </tr>
             <!-- A cross-border declaration has its countries and dates here as well. The published page takes them from
-              here; the text has them in a table each, so only a country that the text leaves out is added. -->
-            <xsl:for-each select="urn:entry/urn:act[urn:participant/urn:participantRole/urn:code/@displayName[not(. = current()/urn:text//urn:td)]]">
-              <tr>
-                <td>
-                  <xsl:text>Riik: </xsl:text>
-                  <xsl:value-of select="urn:participant/urn:participantRole/urn:code/@displayName"/>
-                </td>
-              </tr>
+              here; the text has them in a table each, so only a country that the text leaves out is added, and the dates of an entry without a country. -->
+            <xsl:for-each select="urn:entry/urn:act[/urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']
+                [not(urn:participant/urn:participantRole/urn:code/@displayName = current()/urn:text//urn:td)]">
+              <xsl:if test="urn:participant/urn:participantRole/urn:code/@displayName">
+                <tr>
+                  <td>
+                    <xsl:text>Riik: </xsl:text>
+                    <xsl:value-of select="urn:participant/urn:participantRole/urn:code/@displayName"/>
+                  </td>
+                </tr>
+              </xsl:if>
               <xsl:if test="urn:effectiveTime/urn:low/@value">
                 <tr>
                   <td>
