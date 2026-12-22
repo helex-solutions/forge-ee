@@ -354,7 +354,10 @@ def selected_ids(files):
                     if value.split('{', 1)[0]:
                         prefixes.add(value.split('{', 1)[0])
                     else:
-                        raise ValueError(f'{f}:{e.line}: an id built wholly by a template cannot be bounded')
+                        passed = passed_literals(e, value, files)
+                        if not passed:
+                            raise ValueError(f'{f}:{e.line}: an id built wholly by a template cannot be bounded')
+                        exact |= passed
                 else:
                     exact.add(value)
     return exact, prefixes
@@ -372,6 +375,37 @@ def writes_only_cells(instruction):
     return not instruction.text.strip() and all(
         (e.local == 'variable' or e.local in ('if', 'choose', 'when', 'otherwise', 'for-each') and writes_only_cells(e))
         if e.is_xsl else e.local in ('th', 'td') for e in instruction.children)
+
+
+def passed_literals(element, value, files):
+    """The ids an id="{$name}" can be, when $name is a parameter without a default of the named template around it and
+    every call of that template in the closure passes literal text; an empty set otherwise."""
+    reference = re.fullmatch(r'\{\$([\w.-]+)\}', value)
+    template = element
+    while template is not None and not (template.is_xsl and template.local == 'template'):
+        template = template.parent
+    if not reference or template is None or 'name' not in template.attrs or 'match' in template.attrs:
+        return set()
+    declared = [c for c in walk(template) if c.is_xsl and c.local in ('param', 'variable')
+                and c.attrs.get('name') == reference.group(1)]
+    # A second one of the name would hide the parameter.
+    if len(declared) != 1 or declared[0].local != 'param' or declared[0].parent is not template \
+            or 'select' in declared[0].attrs or declared[0].children or declared[0].text.strip():
+        return set()
+    found = set()
+    for f in files:
+        if not f.endswith('.xsl'):
+            continue
+        for call in walk(parse((XSL_ROOT / f).read_bytes())):
+            if not (call.is_xsl and call.local == 'call-template' and call.attrs.get('name') == template.attrs['name']):
+                continue
+            given = [c for c in call.children if c.is_xsl and c.local == 'with-param'
+                     and c.attrs.get('name') == reference.group(1)]
+            if len(given) != 1 or given[0].children or 'select' in given[0].attrs \
+                    or not re.fullmatch(IDENT, given[0].text.strip()):
+                return set()
+            found.add(given[0].text.strip())
+    return found
 
 
 class Element:

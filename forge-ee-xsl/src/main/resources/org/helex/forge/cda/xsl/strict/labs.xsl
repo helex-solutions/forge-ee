@@ -80,6 +80,9 @@
   <xsl:variable name="fl:procedure-label" as="xs:string" select="'Analüüsi märkus: '"/>
   <xsl:variable name="fl:text-label" as="xs:string" select="'Tulemuse tõlgendus:'"/>
   <xsl:variable name="fl:remark-label" as="xs:string" select="'Tulemuse märkus: '"/>
+  <!-- Whether a row ends in a confirmation time; labs-answer.xsl, whose page has no such column, sets it to false. -->
+  <xsl:variable name="fl:time-column" as="xs:boolean" select="true()"/>
+  <xsl:variable name="fl:remark-columns" as="xs:integer" select="if ($fl:time-column) then 4 else 3"/>
   <xsl:variable name="fl:NBSP" as="xs:string" select="'&#xA0;'"/>
   <xsl:variable name="fl:STATUS" as="map(xs:string, xs:string)"
       select="map{'aborted': 'katkestatud', 'active': 'tellitud', 'nullified': 'tühistatud'}"/>
@@ -959,6 +962,19 @@
     <xsl:sequence select="if (empty($part)) then $inner else $inner[. is $part/.. or empty(fl:said(.))]"/>
   </xsl:function>
 
+  <!-- The sub-analyses of an analysis; labs-answer.xsl gives those beside each other a row each. -->
+  <xsl:function name="fl:children" as="element()*">
+    <xsl:param name="p" as="element()"/>
+    <xsl:sequence select="fl:either(fl:path($p, 'entryRelationship/procedure'),
+        fl:path($p, 'entryRelationship/observation')[fl:kids(., 'code')[not(fl:attr(., 'code') = 'ANA')]])"/>
+  </xsl:function>
+
+  <!-- Nothing; or refused, in labs-answer.xsl, for a result that stands on a procedure itself. -->
+  <xsl:function name="fl:nothing-beside" as="item()*">
+    <xsl:param name="a" as="element()"/>
+    <xsl:sequence select="()"/>
+  </xsl:function>
+
   <!-- Every observation below these. -->
   <xsl:function name="fl:below" as="element()*">
     <xsl:param name="set" as="element()*"/>
@@ -1134,7 +1150,7 @@
     </xsl:variable>
     <xsl:variable name="shown" as="element(fl:result)*">
       <xsl:try>
-        <xsl:sequence select="fl:nothing-below($inner)"/>
+        <xsl:sequence select="fl:nothing-below($inner), fl:nothing-beside($p)"/>
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
           <xsl:when test="empty($read) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
@@ -1170,9 +1186,7 @@
             else fl:shared-notes((fl:first-text(fl:kids($ana, 'text')), fl:first-text(fl:kids($inner, 'text')), '')[1], ($ana, $inner) ! fl:first-text(fl:kids(., 'text')))"/>
       </xsl:call-template>
       <xsl:sequence select="fl:judged($shown, $reference, $status)"/>
-      <xsl:variable name="procedures" select="fl:path($p, 'entryRelationship/procedure')"/>
-      <xsl:for-each select="if (not($children)) then () else if (exists($procedures)) then $procedures
-                            else fl:path($p, 'entryRelationship/observation')[fl:kids(., 'code')[not(fl:attr(., 'code') = 'ANA')]]">
+      <xsl:for-each select="if ($children) then fl:children($p) else ()">
         <xsl:call-template name="fl:level2"><xsl:with-param name="a" select="."/></xsl:call-template>
       </xsl:for-each>
     </fl:row>
@@ -1340,7 +1354,7 @@
     </xsl:variable>
     <xsl:variable name="shown" as="element(fl:result)*">
       <xsl:try>
-        <xsl:sequence select="fl:nothing-below($inner)"/>
+        <xsl:sequence select="fl:nothing-below($inner), fl:nothing-beside($a)"/>
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
           <xsl:when test="empty($read) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
@@ -1375,10 +1389,11 @@
 
   <xsl:template name="fl:groups" as="element(fl:group)*">
     <xsl:param name="root" as="element()"/>
+    <xsl:param name="code" as="xs:string" select="'ANA'"/>
     <!-- Template A copies everything under the root; an attribute with &{ in it is written unescaped and the
          script's XML parse of the copy fails: the published page never draws its lab table. Correction: drawn. -->
     <xsl:variable name="sections" select="$root/descendant::*[fl:is(., 'section')][not(ancestor::*[fl:is(., 'text')])]
-        [fl:kids(., 'code')[fl:attr(., 'code') = 'ANA']]"/>
+        [fl:kids(., 'code')[fl:attr(., 'code') = $code]]"/>
     <xsl:variable name="procedures" select="fl:path($sections, 'entry/procedure')"/>
     <xsl:variable name="keyed" as="element(fl:p)*">
       <xsl:for-each select="$procedures">
@@ -1420,18 +1435,31 @@
   <!-- ===== The view ===== -->
 
   <xsl:template name="Analüüsid">
+    <xsl:call-template name="fl:view">
+      <xsl:with-param name="code" select="'ANA'"/>
+      <xsl:with-param name="title" select="'Laboratoorsed uuringud'"/>
+    </xsl:call-template>
+  </xsl:template>
+
+  <!-- One table under the title for each section with the code, each showing the analyses of every such section. -->
+  <xsl:template name="fl:view">
+    <xsl:param name="code" as="xs:string"/>
+    <xsl:param name="title" as="xs:string"/>
     <!-- A row keeps what cannot be shown in it to itself, so what is caught here is the date of a group: without it
          nobody can say which results belong together, nor in which order. -->
     <xsl:variable name="groups" as="element()*">
       <xsl:try>
-        <xsl:call-template name="fl:groups"><xsl:with-param name="root" select="/*"/></xsl:call-template>
+        <xsl:call-template name="fl:groups">
+          <xsl:with-param name="root" select="/*"/>
+          <xsl:with-param name="code" select="$code"/>
+        </xsl:call-template>
         <xsl:catch errors="forge:UNSAFE_FIDELITY"><fl:unshown/></xsl:catch>
       </xsl:try>
     </xsl:variable>
-    <xsl:for-each select="urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code='ANA']">
+    <xsl:for-each select="urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code=$code]">
       <div>
         <hr/>
-        <h2>Laboratoorsed uuringud</h2>
+        <h2><xsl:value-of select="$title"/></h2>
         <br/>
         <div>
           <xsl:choose>
@@ -1479,9 +1507,16 @@
       </xsl:choose>
       <xsl:if test="$shape = 1"><td><xsl:value-of select="fl:out(@unit)"/></td></xsl:if>
       <xsl:if test="$shape le 2"><td><xsl:apply-templates select="." mode="fl:field"><xsl:with-param name="field" select="@reference"/></xsl:apply-templates></td></xsl:if>
-      <td><xsl:apply-templates select="." mode="fl:field"><xsl:with-param name="field" select="@time"/></xsl:apply-templates></td>
+      <xsl:if test="$fl:time-column"><td><xsl:apply-templates select="." mode="fl:field"><xsl:with-param name="field" select="@time"/></xsl:apply-templates></td></xsl:if>
     </tr>
-    <xsl:variable name="sep" select="if ($level = 1 or $fl:text-label = '') then '' else ' '"/>
+    <xsl:variable name="sep" select="if ($level = 1 or $fl:text-label = '' or ends-with($fl:text-label, ' ')) then '' else ' '"/>
+    <!-- What the answers' page shows of a row in a box under the pointer (labs-answer.xsl). -->
+    <xsl:if test="@details != ''">
+      <xsl:call-template name="fl:remark"><xsl:with-param name="text" select="fl:out(@details)"/></xsl:call-template>
+    </xsl:if>
+    <xsl:if test="@details-unshown">
+      <tr><td/><td colspan="{$fl:remark-columns}" class="analyse-remark"><i><xsl:call-template name="fl:words"/></i></td></tr>
+    </xsl:if>
     <xsl:if test="@procedure-text != '' and $fl:procedure-label != ''">
       <xsl:call-template name="fl:remark"><xsl:with-param name="text" select="$fl:procedure-label || fl:out(@procedure-text)"/></xsl:call-template>
     </xsl:if>
@@ -1522,7 +1557,7 @@
 
   <xsl:template name="fl:remark">
     <xsl:param name="text" as="xs:string"/>
-    <tr><td/><td colspan="4" class="analyse-remark"><i><xsl:value-of select="$text"/></i></td></tr>
+    <tr><td/><td colspan="{$fl:remark-columns}" class="analyse-remark"><i><xsl:value-of select="$text"/></i></td></tr>
   </xsl:template>
 
 </xsl:stylesheet>

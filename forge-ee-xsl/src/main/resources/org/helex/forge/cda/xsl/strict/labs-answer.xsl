@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The strict renderer's lab-results view for the referral answers 8.0, 8.1 and 9.0 (vastusSaatekirjale.xsl), whose page
+  carries its lab script and template inline, the same in all three. labs.xsl reads values, references and flags as that
+  script does; this module replaces what differs:
+  - the analyses are grouped by specimen, in the order of the document, each specimen under its own lines (material,
+    container, time taken; site; adequacy; remark), and a table has no confirmation time;
+  - a row shows what the page shows of it in a box under the pointer, on a line of its own (owner's decision: its
+    confirmation time and laboratory);
+  - an analysis that was not done shows the text of its act, which says why, as its interpretation.
+
+  As in labs.xsl, what the page shows wrongly is never reproduced. The corrections, proposed 2026-12-22:
+  - an analysis with several results shows them all, as the other lab pages do (the first only on the page);
+  - a value or interpretation that belongs to a sub-analysis with a row of its own shows there only (on the page also on
+    the row above it, where that row has none), and an observation beside sub-procedures has such a row (none on the
+    page);
+  - each row shows its own confirmation time and laboratory (on the page a row keeps the box of the row before it when
+    the two have the same name);
+  - a specimen's site, adequacy and remark show also when it has no material, container or time (nowhere on the page);
+  - two specimens that differ only in the name of their material, site or adequacy are two groups (one on the page,
+    under the first one's name), and every specimen of an analysis is shown (the first only on the page);
+  - the text of an act shows at every level, and beside an interpretation (on the page not at level 2, and one of both);
+  - a reference that is only a text shows at every level (on the page only at level 1).
+  The corrections labs.xsl lists for values, units, references, flags, times and prefixes hold here too.
+-->
+<xsl:stylesheet version="3.0"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:urn="urn:hl7-org:v3"
+    xmlns:fl="urn:forge-strict:labs"
+    xmlns:forge="urn:forge-strict"
+    xmlns:map="http://www.w3.org/2005/xpath-functions/map"
+    exclude-result-prefixes="xs urn fl forge map">
+
+  <xsl:import href="labs.xsl"/>
+
+  <xsl:variable name="fl:text-label" as="xs:string" select="'Tulemuse tõlgendus: '"/>
+  <xsl:variable name="fl:time-column" as="xs:boolean" select="false()"/>
+
+  <!-- ===== Specimens ===== -->
+
+  <!-- Every specimen of an analysis with what the page shows of it, '' for what it does not have. A time that cannot be
+       shown is missing here. -->
+  <xsl:function name="fl:specimens" as="element(fl:specimen)*">
+    <xsl:param name="a" as="element()"/>
+    <xsl:for-each select="fl:kids($a, 'ext:specimen')">
+      <xsl:variable name="natural" select="fl:kids(., 'ext:specimenNatural')"/>
+      <xsl:variable name="process" select="fl:path(., 'ext:productOf/ext:process')"/>
+      <xsl:variable name="adequacy" select="fl:path(., 'ext:subjectOf1/ext:specimenObservationEvent/ext:value')"/>
+      <xsl:variable name="raw" select="(fl:first-attr(fl:kids($process, 'ext:effectiveTime'), 'value'), '')[1]"/>
+      <xsl:variable name="time" as="xs:string?">
+        <xsl:try select="fl:date(fl:bmp($raw), true())">
+          <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
+        </xsl:try>
+      </xsl:variable>
+      <!-- What the script groups by, and the names the page shows: a specimen may have a name and no code. -->
+      <fl:specimen substance="{upper-case(string(fl:first-attr(fl:kids($natural, 'ext:code'), 'displayName')))}"
+          container="{fl:first-attr(fl:kids(., 'ext:id'), 'extension')}"
+          site="{fl:first-attr(fl:kids($process, 'ext:targetSiteCode'), 'displayName')}"
+          adequacy="{fl:first-attr($adequacy, 'displayName')}"
+          remark="{fl:note-text(fl:kids($natural, 'ext:desc'))}"
+          material="{fl:first-attr(fl:kids($natural, 'ext:code'), 'code')}"
+          root="{fl:first-attr(fl:kids(., 'ext:id'), 'root')}"
+          taken="{$raw}"
+          place="{fl:first-attr(fl:kids($process, 'ext:targetSiteCode'), 'code')}"
+          fit="{fl:first-attr($adequacy, 'code')}">
+        <xsl:if test="exists($time)"><xsl:attribute name="time" select="$time"/></xsl:if>
+      </fl:specimen>
+    </xsl:for-each>
+  </xsl:function>
+
+  <xsl:template name="fl:groups" as="element(fl:group)*">
+    <xsl:param name="root" as="element()"/>
+    <xsl:param name="code" as="xs:string" select="'ANA'"/>
+    <xsl:variable name="sections" select="$root/descendant::*[fl:is(., 'section')][not(ancestor::*[fl:is(., 'text')])]
+        [fl:kids(., 'code')[fl:attr(., 'code') = $code]]"/>
+    <xsl:variable name="procedures" select="fl:path($sections, 'entry/procedure')"/>
+    <!-- Correction row 16: nobody can say which sample a result is of. -->
+    <xsl:if test="some $a in $procedures/descendant-or-self::*[fl:is(., 'procedure')]
+        satisfies count(distinct-values(fl:specimens($a)/@taken[. != ''] ! substring(., 1, 8))) gt 1">
+      <xsl:sequence select="fl:refuse-document('an analysis with samples of different days')"/>
+    </xsl:if>
+    <xsl:for-each-group select="$procedures" composite="yes"
+        collation="http://www.w3.org/2005/xpath-functions/collation/codepoint"
+        group-by="for $specimen in fl:specimens(.), $name in ('substance', 'container', 'site', 'adequacy', 'remark', 'material', 'root', 'taken', 'place', 'fit')
+            return string($specimen/@*[name() = $name])">
+      <fl:group>
+        <xsl:sequence select="fl:specimens(.)"/>
+        <xsl:for-each select="current-group()">
+          <xsl:call-template name="fl:level1"><xsl:with-param name="p" select="."/></xsl:call-template>
+        </xsl:for-each>
+      </fl:group>
+    </xsl:for-each-group>
+  </xsl:template>
+
+  <!-- ===== Rows ===== -->
+
+  <!--
+    The fields of a row in this table: labs.xsl's, but the confirmation time stands in the line of the box, and the text
+    of an act, which says why an analysis was not done, before the interpretation.
+  -->
+  <xsl:template name="fl:common">
+    <xsl:param name="a" as="element()"/>
+    <xsl:param name="level" as="xs:integer"/>
+    <xsl:param name="unit" as="xs:string"/>
+    <xsl:param name="reference" as="xs:string?"/>
+    <xsl:param name="text" as="xs:string"/>
+    <xsl:param name="remark" as="xs:string"/>
+    <xsl:param name="part" as="element()?"/>
+    <xsl:variable name="performer" select="(fl:note-text(fl:path($a, 'performer/assignedEntity/representedOrganization/name')), '')[1]"/>
+    <!-- The specimens of a sub-analysis are in its box only; those of an analysis are above its table. -->
+    <xsl:variable name="specimens" select="if ($level = 1) then () else fl:specimens($a)"/>
+    <xsl:variable name="confirmed" as="xs:string?">
+      <xsl:try select="fl:date(fl:bmp((fl:first-attr(fl:path($a, 'performer/time'), 'value'),
+          fl:first-attr(fl:kids($a, 'effectiveTime'), 'value'), '')[1]), true())">
+        <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
+      </xsl:try>
+    </xsl:variable>
+    <xsl:attribute name="level" select="$level"/>
+    <xsl:attribute name="name" select="fl:row-name($a, $part)"/>
+    <xsl:attribute name="unit" select="$unit"/>
+    <!-- The script gives a sub-analysis a column for its reference also when nothing of it can be read. -->
+    <xsl:if test="exists($reference)">
+      <xsl:attribute name="reference" select="if ($reference = '' and $level gt 1 and exists(fl:kids(fl:ranges(($a, fl:inner($a))), 'value')))
+          then '&#10;' else $reference"/>
+    </xsl:if>
+    <xsl:choose>
+      <xsl:when test="empty($confirmed) or exists($specimens[not(@time)])"><xsl:attribute name="details-unshown" select="true()"/></xsl:when>
+      <xsl:otherwise>
+        <xsl:attribute name="details" select="string-join((
+            'Analüüsi kinnitamise aeg: '[$confirmed != ''] || $confirmed,
+            'Teostanud: '[$performer != ''] || $performer,
+$specimens ! (if (@substance != '') then 'Proovimaterjal: ' || @substance else (),
+                string(@adequacy), string(@remark),
+                if (@container != '') then 'Proovinõu ID: ' || @container else (),
+                if (@time != '') then 'Võetud: ' || @time else ()))[. != ''], ', ')"/>
+      </xsl:otherwise>
+    </xsl:choose>
+    <xsl:attribute name="procedure-text" select="(fl:first-text(fl:kids($a, 'text')), '')[1]"/>
+    <xsl:attribute name="text" select="fl:notes((fl:path($a, 'entryRelationship/act/text') ! fl:text(.), $text))"/>
+    <xsl:attribute name="remark" select="$remark"/>
+  </xsl:template>
+
+  <!-- The page draws the result of the observation below a sub-analysis in bold, never that of the sub-analysis itself. -->
+  <xsl:function name="fl:bold" as="xs:boolean">
+    <xsl:param name="v" as="element()"/>
+    <xsl:sequence select="exists($v/../../../..[fl:is(., 'entryRelationship')])
+        and (fl:attr($v, 'codeSystem'), fl:first-attr(fl:kids($v, 'translation'), 'codeSystem')) ! starts-with(., '1.3.6.1.4.1.28284.6.2.1.267.') = true()"/>
+  </xsl:function>
+
+  <!-- Sub-analyses that are procedures and those that are observations have a row each, in the order of the document. -->
+  <xsl:function name="fl:children" as="element()*">
+    <xsl:param name="p" as="element()"/>
+    <xsl:sequence select="(fl:path($p, 'entryRelationship/procedure'),
+        fl:path($p, 'entryRelationship/observation')[fl:kids(., 'code')[not(fl:attr(., 'code') = 'ANA')]])/."/>
+  </xsl:function>
+
+  <!-- A result written on a procedure itself, which the page of an answer shows and no row here reads. -->
+  <xsl:function name="fl:nothing-beside" as="item()*">
+    <xsl:param name="a" as="element()"/>
+    <xsl:sequence select="if (exists(fl:said($a))) then fl:refuse('a result of a procedure itself') else ()"/>
+  </xsl:function>
+
+  <!-- ===== The view ===== -->
+
+  <xsl:template name="LaboratoorsedUuringud">
+    <!-- What cannot be shown gives way in its own cell or line; the table does only where that cannot be told. -->
+    <xsl:variable name="groups" as="element()*">
+      <xsl:try>
+        <xsl:call-template name="fl:groups"><xsl:with-param name="root" select="/*"/></xsl:call-template>
+        <xsl:catch errors="forge:UNSAFE_FIDELITY"><fl:unshown/></xsl:catch>
+      </xsl:try>
+    </xsl:variable>
+    <xsl:for-each select="urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code='ANA']">
+      <div>
+        <hr/>
+        <h2>Laboratoorsed uuringud</h2>
+        <br/>
+        <xsl:if test="$groups[self::fl:unshown]"><div><xsl:call-template name="fl:words"/></div></xsl:if>
+        <xsl:for-each select="$groups[self::fl:group]">
+          <div>
+            <xsl:for-each select="fl:specimen">
+              <xsl:if test="@substance != '' or @container != '' or not(@time = '')">
+                <p><b><xsl:value-of select="'Proovimaterjal: ' || @substance || ', Proovinõu ID: ' || @container || ', Võetud: ' || @time"/><xsl:if test="not(@time)"><xsl:call-template name="fl:words"/></xsl:if></b></p>
+              </xsl:if>
+              <xsl:if test="@site != ''"><p><xsl:value-of select="'Paige: ' || @site"/></p></xsl:if>
+              <xsl:if test="@adequacy != ''"><p><xsl:value-of select="@adequacy"/></p></xsl:if>
+              <xsl:if test="@remark != ''"><p class="text-content"><i><xsl:value-of select="@remark"/></i></p></xsl:if>
+            </xsl:for-each>
+            <table>
+              <thead>
+                <tr><th>Analüüs</th><th>Tulemus</th><th>Ühik</th><th>Ref.väärtus</th></tr>
+              </thead>
+              <tbody><xsl:apply-templates select="fl:row" mode="fl:row"/></tbody>
+            </table>
+          </div>
+        </xsl:for-each>
+      </div>
+    </xsl:for-each>
+  </xsl:template>
+
+</xsl:stylesheet>

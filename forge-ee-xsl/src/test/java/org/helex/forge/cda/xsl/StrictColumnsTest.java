@@ -77,7 +77,8 @@ class StrictColumnsTest {
             case "epikriis" -> version.compareTo("8.0") < 0 ? List.of(7, 8, 9) : versions(1, 10);
             case "paevaravi" -> List.of(7, 8, 9);
             case "ambulatoorne" -> version.compareTo("8.0") < 0 ? List.of(8, 9) : List.of(8, 9, 10);
-            case "vastusSaatekirjale" -> List.of(6, 7, 8, 9);
+            // From 8.0 on the answers read the whole number of the version.
+            case "vastusSaatekirjale" -> version.compareTo("8.0") < 0 ? List.of(6, 7, 8, 9) : versions(6, 10);
             default -> version.equals("9.0") ? versions(1, 10) : versions(3, 9);
         };
     }
@@ -103,7 +104,7 @@ class StrictColumnsTest {
                 .toList();
         assertEquals(14, results.size());
         var samples = pathologySamples();
-        assertEquals(21, samples.size(), samples.keySet().toString());
+        assertEquals(24, samples.size(), samples.keySet().toString());
         var compared = new java.util.HashSet<String>();
         for (var sample : samples.entrySet()) {
             String entry = sample.getKey();

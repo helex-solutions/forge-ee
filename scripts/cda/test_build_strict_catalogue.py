@@ -298,6 +298,31 @@ class NamesInCss(unittest.TestCase):
             with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'cannot be read'):
                 list(builder.names_after('#', text))
 
+    def test_an_id_a_template_builds_is_known_only_when_every_call_passes_its_text(self):
+        def ids(param='<xsl:param name="b"/>', call='<xsl:with-param name="b">mother</xsl:with-param>', more=''):
+            sheet = ('<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">'
+                     f'<xsl:template name="t">{param}<div id="{{$b}}"/></xsl:template>'
+                     '<xsl:template match="/"><xsl:call-template name="t"><xsl:with-param name="b">child</xsl:with-param>'
+                     f'</xsl:call-template><xsl:call-template name="t">{call}</xsl:call-template>{more}</xsl:template>'
+                     '</xsl:stylesheet>')
+            root = builder.XSL_ROOT
+            with tempfile.TemporaryDirectory() as folder:
+                (Path(folder) / 'a.xsl').write_text(sheet, encoding='utf-8')
+                builder.XSL_ROOT = Path(folder)
+                try:
+                    return builder.selected_ids(['a.xsl'])[0]
+                finally:
+                    builder.XSL_ROOT = root
+
+        self.assertEqual({'mother', 'child'}, ids())
+        for change in ({'call': ''}, {'call': '<xsl:with-param name="b" select="@x"/>'},
+                       {'call': '<xsl:with-param name="b"><xsl:value-of select="@x"/></xsl:with-param>'},
+                       {'param': '<xsl:param name="b" select="@x"/>'},
+                       {'param': '<xsl:param name="b"/><xsl:variable name="b" select="@x"/>'},
+                       {'param': '<xsl:variable name="b" select="@x"/>'}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'cannot be bounded'):
+                ids(**change)
+
 
 if __name__ == '__main__':
     unittest.main()

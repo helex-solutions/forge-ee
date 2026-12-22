@@ -7,7 +7,11 @@
 #              FIELD: FROM => TO      every date, time, result, flag (by result), remark (TO "-" removes the row)
 #                                     name
 #                                     or reference equal to FROM; an edit that matches nothing fails
+#                                     (\n in TO is a line break)
+#              results: V => V normal|abnormal, ...   the row whose only result is V has these instead (- for none)
+#              added: ROW => TEXT     a remark after those of the row with that name
 #              base: NAME             start from the page's drawing of another document (a twin) instead
+#   match    -, with a fourth column: reads the same but for the line breaks that column takes
 #   skip     why the document is not compared
 # A fourth column, wrapped N, takes exactly N line breaks the page draws where the module draws a space as that space.
 # forge-ee renders the page with Saxon-HE, whose indenter wraps a long text line of the page's copy of the document at a
@@ -79,10 +83,6 @@ case__defect-8.0-coded	correct	flag: negatiivne => normal
 # It draws no table for a document whose copy it cannot parse; the module reads the document (proposed correction).
 case__defect-8.0-attr-lt	correct	base: case__twin-8.0-attr-lt; name: lt 5 => lt <5
 case__answer-in-8.0	correct	tühistatud abnormal; tühistatud abnormal; tühistatud abnormal; katkestatud normal
-# vastusSaatekirjale.xsl (8.0, 8.1) carries its own inline copy of the lab script with its own template; not ported yet.
-sample__readable_REFERRAL_ANSWER_V9	skip	8.1 vastusSaatekirjale inline lab script
-sample__referral_Vastus_saatekirjale	skip	8.1 vastusSaatekirjale inline lab script
-sample__readable_REFERRAL_ANSWER_V8	skip	8.0 vastusSaatekirjale inline lab script
 # A result one level deeper than its analysis (owner decision 2026-12-22, row 14): compared with the reference of its
 # own observation, which stands beside it. Several of them get a row each, as the page draws them in analyses of their own.
 case__defect-nested-level1	correct	flag: 147 => abnormal; flag: 151 => abnormal
@@ -143,3 +143,20 @@ case__defect-part-among-results	part	a lab text field holds markup	unshown: kaks
 case__defect-range-and-text	part	several reference ranges where the script reads one	unshown: Hemoglobiin => result, reference
 case__defect-reference-markup	part	a lab text field holds markup	unshown: viide => result, reference; unshown: tulemuseta => reference; unshown: kolmas => reference; unshown: mitu => reference
 case__part-nullified	part	several reference ranges where the script reads one	tühistatud abnormal; unshown: tühine => reference
+# The referral answers' own lab script and template (strict/labs-answer.xsl), corrections proposed 2026-12-22.
+# A group's date is the lines about its specimen there, and the box of a row is a remark under it.
+sample__readable_REFERRAL_ANSWER_V8	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati	wrapped 9
+sample__readable_REFERRAL_ANSWER_V9	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati	wrapped 9
+sample__referral_Vastus_saatekirjale	correct	added: MCH => Tulemuse tõlgendus: Põhjus, miks MCH tulemus tühistati; added: MCHC => Tulemuse tõlgendus: Põhjus, miks MCHC tulemus tühistati; added: Pct => Tulemuse tõlgendus: Põhjus, miks Pct tulemus tühistati	wrapped 9
+case__answer-parameters	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+case__birth-sample	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
+# Why an analysis was not done stands at every level, and beside an interpretation.
+case__answer-not-done	correct	remark: Tulemuse tõlgendus: katsuti purunes => Tulemuse tõlgendus: katsuti purunes\nei kehti; added: level 2, aborted => Tulemuse tõlgendus: ei näidata
+case__answer-statuses	correct	results: kvalitatiivne => -
+case__defect-answer-several	correct	results: 1 => 1 normal, 2 normal, 3 normal; results: 4 => 4 normal, 9 abnormal
+case__defect-answer-sub-value	correct	base: case__twin-answer-sub-value
+case__defect-answer-same-name	correct	base: case__twin-answer-same-name; name: ASAT => ALAT
+case__defect-answer-bare-specimen	correct	base: case__twin-answer-bare-specimen; date: Proovimaterjal: , Proovinõu ID: V-9, Võetud: | Paige: kõrv | sobimatu | vähe materjali => Paige: kõrv | sobimatu | vähe materjali
+case__defect-answer-uncoded	correct	base: case__twin-answer-uncoded
+case__defect-answer-beside	correct	base: case__twin-answer-beside
+case__defect-answer-own-result	part	a result of a procedure itself	unshown: own => result

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.1/XSL/vastusSaatekirjale.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- dokumendi tüüp (tehniline) -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Mall: Standardi versiooni number  [1]: Vastus saatekirjale, versioon nr 7-->
+	<!--Märksõna muudatuste otsinguks = Versioon 6-->
+	<!--Märksõna muudatuste otsinguks = Versioon 7-->
+	<!--Märksõna muudatuste otsinguks = Versioon 8-->
+    <!--Märksõna muudatuste otsinguks = Versioon 9-->
+    <!--Märksõna muudatuste otsinguks = Versioon 9.1-->
+    <!--Märksõna muudatuste otsinguks = Versioon 10-->
+        	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.64.10"/>
+	<!-- Mall: Dokumendi number  [1]: saatekirja vastuse number + OID. Näites on toodud PERH saatekirja vastuse number-->
+	<id root="1.3.6.1.4.1.28284.1.3.2.2.8" extension="130315000001"/>
+	<!-- Mall: Dokumendi  tüüp [1]: Vastus saatekirjale-->
+	<code code="64" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="saatekirja vastus"/>
+	<!-- Mall: Pealkiri  [1]-->
+	<title>Vastus saatekirjale</title>
+	<!-- Mall: Koostamise aeg  [1]-->
+	<effectiveTime value="20170714124500"/>
+	<!--Mall: Konfidentsiaalsus  [1]-->
+	<!-- konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="V" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="suletud">
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule-->
+		<translation code="R" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.2" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="suletud"/>
+		<!--konfidentsiaalsuse tunnus arstile-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!--Mall: Keel [1]-->
+	<languageCode code="EST"/>
+	<!--Mall: Haigusjuhtumi number [0..1]-->
+	<!-- Haigusjuhtumi OID ja number peavad moodustama unikaalse kombinatsiooni üle kõikide DL haigusjuhtude-->
+	<setId root="1.3.6.1.4.1.28284.1.195.2.1" extension="1234567"/>
+	<!-- Mall: Versiooni number [1] -->
+	<versionNumber value="1"/>
+	<!-- Mall: Patsient_saatekiri ja vastus [1]-->
+	<recordTarget typeCode="RCT">
+		<!-- dokumendiga seotud patsiendi roll [1] -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi kood ja OID [1]-->
+			<!-- OID sõltub, kas tegu on tundmatu isikuga, Eesti isikukoodi omava isiku või välisriigi isikuga-->
+			<!-- näites on toodud Eesti isikukoodi OID ja Eesti isikukood -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!--kontaktandmed [0..*] : telefon, e-mail-->
+			<telecom value="tel:+372 5 000 001"/>
+			<telecom value="mailto: patsient.test@example.org"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!--ees-ja perekonnanimi [0..1]. Tundmatu patsiendi korral võib puududa-->
+				<name>
+					<given>Ly</given>
+					<family>Cuusk</family>
+				</name>
+				<!-- sugu [1]-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg [0..1] Tundmatu patsiendi korral võib puududa-->
+				<birthTime value="19890505"/>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- Mall: Tervishoiutöötja_autor [1] või Autor (puudub) [1]-->
+	<!--antud näites on kasutatud malli Tervishoiutöötaja_autor -->
+	<author typeCode="AUT">
+		<!--seotud objekti loomise kuupäev ja kellaaeg [1]. Antud dokumendi korral on tegemist dokumendi koostamise ajaga (sama, mis ClinicalDocument/effectiveTime)-->
+		<time value="20130318124500"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- tervishoiutöötaja kood [1] OID "1.3.6.1.4.1.28284.6.2.4.9" näitab, et tervishoiutöötaja on registreeritud Terviseametis-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+			<!--Mall: Eriala [1]-->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!-- eriala kood ja nimetus-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.4" extension="E280" assigningAuthorityName="patoloogia"/>
+			</ext:asLicencedEntity>
+			<!--tervishoiutöötaja tüüp (tehniline) [1]-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+			<!--kontaktandmed [0..*] : telefon, fax, e-mail-->
+			<telecom value="tel:+372 5 000 001"/>
+			<telecom value="fax:+372 5 000 015"/>
+			<telecom value="mailto: tsutoloog.test@example.org"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<!--ees-ja perekonnanimi [1]-->
+				<name>
+					<given>Mari</given>
+					<family>Tsütoloog</family>
+				</name>
+			</assignedPerson>
+			<!--Mall: Tervishoiuasutus_autor [1]-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--asutuse kood [1]: Asutuse registrikood või FIE isikukood. OID "1.3.6.1.4.1.28284.4" näitab, et asutus on Terviseametis registreeritud-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!--litsentsi kood [0..1] - tegevusloa number-->
+				<id root="1.3.6.1.4.1.28284.1" extension="L12345"/>
+				<!-- asutuse nimi [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+				<!-- kontaktandmed [0..*] -->
+				<telecom value="tel:+372 5 000 001"/>
+				<telecom value="fax:+372 5 000 015"/>
+				<telecom value="mailto:info.haigla@example.org"/>
+				<!--asutuse aadress või konkreetse korpuse (praksise) tegevuskoha aadress [1], "PHYS" - tegelik aadress -->
+				<addr use="PHYS">
+					<!--3-kohaline riigi tähtkood Riikide klassifikaatorist-->
+					<country>EST</country>
+					<!--maakonna nimi-->
+					<county>Harjumaa</county>
+					<!--omavalitsus (vald või omavalitsuslik linn)-->
+					<city>Tallinn</city>
+					<!--asula (küla, alevik, alev, vallasisene linn) ja linnaosa-->
+					<precinct>Mustamäe linnaosa</precinct>
+					<!--liikluspind-->
+					<streetName>Sütiste tee</streetName>
+					<!--<streetNameBase></streetNameBase>  - maaüksuse nimi (võib olla kohanimi)-->
+					<!--aadressi number-->
+					<houseNumber>19</houseNumber>
+					<!--<additionalLocator></additionalLocator> - korteri, kabineti number-->
+					<!--EHAK klassifikaatori kood või ADS aadressi identifikaator (ADR-ID)-->
+					<unitID>0482</unitID>
+					<!--„EHAK“ või „ADR-ID“-->
+					<unitType>ADR-ID</unitType>
+					<!--postiindeks-->
+					<postalCode>13419</postalCode>
+					<!-- <streetAddressLine></streetAddressLine> - Aadressi osa, mida ei ole võimalik struktureeritult edastada-->
+				</addr>
+				<!-- asutuse aadress lõpp-->
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!--Mall: Vastutaja [1]-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse registrikood (FIE isikukood) või isiku kood [1]-->
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<!-- vastutaja asutuse nimetus [1]-->
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- Mall: Saatekirja number [0..1] - viide saatekirja tellimusele, kasutatakse vaid juhul, kui tegu on TIS-i edastatud saatekirjaga-->
+	<inFulfillmentOf>
+		<order classCode="DOC" moodCode="RQO">
+			<!-- saatekirja number [1]. Näites on toodud TÜK saatekirja number ja OID-->
+			<id root="1.3.6.1.4.1.28284.1.195.2.2.6" extension="130315000001"/>
+			<!--Dokumendi tüüp [1]-->
+			<code code="63.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Saatekiri ambulatoorsele vastuvõtule"/>
+		</order>
+	</inFulfillmentOf>
+	<!--Mall: Seotud dokument [0..1] - dokumendi asendamisel uue versiooniga typeCode="RPLC"
+	<relatedDocument typeCode="RPLC">
+		<parentDocument>
+			dokumendi number ja OID [1]- sama, mis clinicalDocument/id
+			<id root="1.3.6.1.4.1.28284.1.3.2.2.8" extension="130315000001"/>
+			versiooni number [0..1] - versiooni number, mida asendatakse
+			<versionNumber>1</versionNumber>
+		</parentDocument>
+	</relatedDocument>-->
+	<!--Mall: Koondhaigusjuht_saatekirja_vastus [0..1]-->
+	<componentOf>
+		<encompassingEncounter>
+			<!--haigusjuhtumi number [1], sama, mis clinicalDocument/setId.-->
+			<id root="1.3.6.1.4.1.28284.1.195.2.1" extension="1234567"/>
+			<!--haigusjuhtumi aega ei edastata, edastatakse tühi element nullFlavor="NI"-->
+			<effectiveTime nullFlavor="NI"/>
+		</encompassingEncounter>
+	</componentOf>
+	<!-- SISUOSA ALGUS -->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+<!-- answer: escaping, non-breaking spaces, narrative markup -->
+<component><section classCode="DOCSECT" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.4" displayName="Laboratoorsed uuringud"/><title>Laboratoorsed uuringud</title><text>synthetic</text>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X43452" codeSystem="2.16.840.1.113883.6.1" displayName="nbsp name"/><text>märkus nbsp</text><statusCode code="completed"/><effectiveTime value="201405161030"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201405160900"/></ext:process></ext:productOf></ext:specimen><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="PQ" value="1 2" unit="g L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X83427" codeSystem="2.16.840.1.113883.6.1" displayName="markup &lt;b&gt; &amp; {braces}"/><statusCode code="completed"/><effectiveTime value="201405161030"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201405160900"/></ext:process></ext:productOf></ext:specimen><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><text>a &lt; b &amp;&amp; c &gt; d</text><value xsi:type="PQ" value="3" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X5723" codeSystem="2.16.840.1.113883.6.1" displayName="quote &quot;x&quot; 'y'"/><statusCode code="completed"/><effectiveTime value="201405161030"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201405160900"/></ext:process></ext:productOf></ext:specimen><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="ST">5 &lt; 6</value></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X50571" codeSystem="2.16.840.1.113883.6.1" displayName="narrative"/><statusCode code="completed"/><effectiveTime value="201405161030"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201405160900"/></ext:process></ext:productOf></ext:specimen><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><text>rida <content>sees</content> ja <br/>edasi</text><value xsi:type="PQ" value="4" unit="mmol/L"/></observation></entryRelationship></procedure></entry>
+<entry typeCode="COMP"><procedure classCode="PROC" moodCode="EVN"><code code="X66896" codeSystem="2.16.840.1.113883.6.1" displayName="line&#10;break"/><statusCode code="completed"/><effectiveTime value="201405161030"/><ext:specimen><ext:productOf><ext:process moodCode="EVN"><ext:effectiveTime value="201405160900"/></ext:process></ext:productOf></ext:specimen><entryRelationship typeCode="REFR"><observation classCode="OBS" moodCode="EVN"><code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1"/><value xsi:type="CD" code="Q" displayName="kaks&#10;rida"/></observation></entryRelationship></procedure></entry>
+</section></component>
+</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP -->
+</ClinicalDocument>

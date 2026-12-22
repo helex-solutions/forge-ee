@@ -67,11 +67,14 @@ class StrictRunTogetherTest {
             7.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=4
             8.0/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
             8.0/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
+            8.0/vastusSaatekirjale.xsl DATED=1 REFERENCE=3
             8.1/ambulatoorne.xsl       DATED=1
             8.1/epikriis.xsl           DATED=1
             8.1/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
             8.1/paevaravi.xsl          DATED=1
             8.1/saatekiri.xsl          APART=13 DATED=1 SINGLE=1 SPACE=6
+            8.1/synniepikriis.xsl      DATED=1 SPACE=4
+            8.1/vastusSaatekirjale.xsl DATED=1 REFERENCE=3
             8.2/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
             8.2/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
             9.0/ambulatoorne.xsl       DATED=1
@@ -79,6 +82,8 @@ class StrictRunTogetherTest {
             9.0/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
             9.0/paevaravi.xsl          DATED=1
             9.0/saatekiri.xsl          APART=13 DATED=1 SINGLE=1 SPACE=6
+            9.0/synniepikriis.xsl      DATED=1 SPACE=4
+            9.0/vastusSaatekirjale.xsl DATED=1 REFERENCE=3
             """;
 
     /** The entries with a check of this kind. */
@@ -283,13 +288,13 @@ class StrictRunTogetherTest {
             }
     }
 
-    /** The answers of the first versions, drawn by 6.0 and 7.0: the reference is a text and the result its analysis's. */
+    /** The answers of the first versions, drawn by 6.0 to 9.0: the reference is a text and the result its analysis's. */
     @Test
     void aResultOfAnOldAnswerIsNeverReadInTheUnitOrBesideTheReferenceOfAnother() throws Exception {
         String range = "<referenceRange><observationRange><text>%s</text></observationRange></referenceRange>";
         int tables = 0;
         for (var table : StrictDatedTest.tables().toList()) {
-            if (!table.entry().matches("[67].*vastus.*")) continue;
+            if (!table.entry().matches("[6-9].*vastus.*")) continue;
             tables++;
             for (boolean parameter : new boolean[] {true, false}) {
                 Consumer<Element> kind = second -> {
@@ -322,7 +327,7 @@ class StrictRunTogetherTest {
                                         .text("3 - 7"))));
             }
         }
-        assertEquals(2, tables);
+        assertEquals(5, tables);
     }
 
     private static Element first(Element second) {
@@ -729,7 +734,7 @@ class StrictRunTogetherTest {
             }
         }
         assertEquals(java.util.Set.of(), without);
-        assertEquals(92, spaced);
+        assertEquals(100, spaced);
     }
 
     private static boolean has(String entry, String selector) throws Exception {
