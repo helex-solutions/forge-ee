@@ -688,6 +688,16 @@ class StrictCertificatesTest {
             String ranged = whole.replace("<effectiveTime value=\"20160602\"/>", range);
             assertEquals(words, cells(labTable(strict(utf8(ranged)))).get(4).get(0), range);
         }
+        // One within a day is that day.
+        String within = "<effectiveTime><low value=\"201607010800\"/><high value=\"201607011000\"/></effectiveTime>";
+        assertEquals(
+                "01.07.2016",
+                cells(labTable(strict(utf8(whole.replace("<effectiveTime value=\"20160602\"/>", within)))))
+                        .get(4)
+                        .get(0));
+        assertEquals(
+                List.of("01.07.2016", "02.06.2016", "02.06.2016", "02.06.2016"),
+                dates(strict(parameterWith(version, "B1", deeper(within + value("5", "")) + deeper(value("72", ""))))));
         String unknown = "<effectiveTime><low nullFlavor=\"UNK\"/></effectiveTime>";
         assertEquals(
                 NONE,
@@ -778,6 +788,10 @@ class StrictCertificatesTest {
             page = strict(utf8(cda.replace(time, time + samples)));
             assertEquals(List.of("01.07.2016", words, words, words), dates(page));
         }
+        String day = span.replace(
+                "<ext:low value=\"20160401\"/>", "<ext:low value=\"201604010800\"/><ext:high value=\"201604011000\"/>");
+        page = strict(utf8(cda.replace(time, time + day)));
+        assertEquals(List.of("01.07.2016", "01.04.2016", "01.04.2016", "01.04.2016"), dates(page));
         page = strict(utf8(cda.replaceFirst("(<code code=\"B2\"[^>]*/>)", "$1" + span)));
         assertEquals(List.of("01.07.2016", "02.06.2016", words, "02.06.2016"), dates(page));
         // One that is written twice is one, and the time of an observation is that of the result deeper in it.

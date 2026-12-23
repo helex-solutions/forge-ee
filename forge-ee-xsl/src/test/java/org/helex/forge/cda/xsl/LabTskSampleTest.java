@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 import org.jsoup.Jsoup;
@@ -253,6 +254,30 @@ class LabTskSampleTest {
                         sub("a", "<effectiveTime value=\"201404010900\"/>" + result("1", "")) + sub("s", THIRD)));
         assertEquals(
                 List.of("# 01.04.2014 |", "1 panel", "2 a: 1, mmol/L"), named.subList(named.size() - 3, named.size()));
+    }
+
+    /** A sample that was taken from one hour to another of a day has that day; over two days nobody can say which. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aSampleTakenWithinOneDayHasThatDay(String version) throws Exception {
+        Map<String, String> times = Map.of(
+                "<ext:low value=\"201404010800\"/><ext:high value=\"201404011000\"/>", "01.04.2014",
+                "<ext:low value=\"20140401\"/><ext:high value=\"20140401235959\"/>", "01.04.2014",
+                "<ext:low value=\"201404012300\"/><ext:high value=\"201404020100\"/>", WORDS,
+                "<ext:low value=\"201404\"/><ext:high value=\"201404\"/>", WORDS,
+                "<ext:low value=\"20140401\"/><ext:high nullFlavor=\"UNK\"/>", WORDS,
+                "<ext:high value=\"20140401\"/>", WORDS);
+        for (String time : times.keySet()) {
+            String sample = sample("x", "B", "Veri").replace(" value=\"x\"/>", ">" + time + "</ext:effectiveTime>");
+            assertTrue(sample.contains(time), sample);
+            String day = times.get(time);
+            List<String> shown = lines(version, day.equals(WORDS) ? 1 : 0, analysis("panel", sample + result("1", "")));
+            assertEquals("# " + day + " | VERI", shown.get(0), time);
+            // The time of a part too.
+            String own = "<effectiveTime>" + time.replace("ext:", "") + "</effectiveTime>";
+            shown = lines(version, day.equals(WORDS) ? 1 : 0, undated("panel", sub("a", own + result("1", ""))));
+            assertEquals("# " + day + " |", shown.get(0), own);
+        }
     }
 
     /** A result far below the analysis has a day too, and one that is not that of its part has the words. */

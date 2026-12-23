@@ -84,11 +84,16 @@
     <xsl:sequence select="string($times[normalize-space(.)][1])"/>
   </xsl:function>
 
-  <!-- What a time says. One given as a range is there, but the column has no place for it. -->
+  <!-- What a time says. One given as a range is there, but the column has no place for it, unless both ends are on one day. -->
   <xsl:function name="ft:moment" as="xs:string">
     <xsl:param name="time" as="element()?"/>
     <xsl:sequence select="if (normalize-space($time/@value)) then string($time/@value)
-        else if ($time/*[local-name() = ('low', 'high', 'center', 'width')]/@value[normalize-space(.)]) then $ft:MANY else ''"/>
+        else if ($time/*[local-name() = ('low', 'high', 'center', 'width')]/@value[normalize-space(.)]) then (ft:one-day($time), $ft:MANY)[1] else ''"/>
+  </xsl:function>
+  <xsl:function name="ft:one-day" as="xs:string?">
+    <xsl:param name="time" as="element()"/>
+    <xsl:variable name="ends" select="for $end in ('low', 'high') return normalize-space($time/*[local-name() = $end][1]/@value)"/>
+    <xsl:sequence select="$ends[1][matches(., '^[0-9]{8}')][substring(., 1, 8) = substring($ends[2], 1, 8)] ! substring(., 1, 8)"/>
   </xsl:function>
 
   <!-- The time of the sample nearest to a row: at an observation round it, from the inside out, else at the analysis. -->
