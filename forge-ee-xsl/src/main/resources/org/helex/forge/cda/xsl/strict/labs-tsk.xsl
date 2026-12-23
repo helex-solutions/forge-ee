@@ -153,12 +153,20 @@
     <xsl:sequence select="distinct-values(fl:sample-times($specimens) ! substring(., 1, 8))"/>
   </xsl:function>
 
-  <!-- The times of the parts of an analysis that have a result: of each its own, else those of the results below it. -->
+  <!-- What stands below an analysis, at any depth, and is or holds a result. One may stand on a procedure too. -->
+  <xsl:function name="fl:result-parts" as="element()*">
+    <xsl:param name="p" as="element()"/>
+    <xsl:sequence select="fl:path($p, 'entryRelationship/*')/descendant-or-self::*[fl:is-part(.)][some $o in descendant-or-self::*[fl:is-part(.)] satisfies exists(fl:said($o))]"/>
+  </xsl:function>
+  <xsl:function name="fl:is-part" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="fl:is($e, 'observation') or fl:is($e, 'procedure')"/>
+  </xsl:function>
+
+  <!-- The times of those: a result below a part can have another day than the part. -->
   <xsl:function name="fl:part-times" as="xs:string*">
     <xsl:param name="p" as="element()"/>
-    <xsl:variable name="times" select="function($e as element()*) as xs:string* { fl:moments(fl:kids($e, 'effectiveTime')) }"/>
-    <xsl:sequence select="fl:path($p, 'entryRelationship/*')[some $o in descendant-or-self::*[fl:is(., 'observation')] satisfies exists(fl:said($o))]
-        ! (if (exists($times(.))) then $times(.) else $times(fl:path(., 'entryRelationship/*')))"/>
+    <xsl:sequence select="fl:moments(fl:kids(fl:result-parts($p), 'effectiveTime'))"/>
   </xsl:function>
 
   <!-- The materials, each once by its code and its name. -->
@@ -259,13 +267,9 @@
         <xsl:variable name="own" select="fl:moments(fl:kids($p, 'effectiveTime')[1])"/>
         <!-- Where a part with a result has a sample, the day of that sample says nothing of the others: they have the words. -->
         <xsl:variable name="below" select="if (exists($own)) then ()
-            else if (fl:path($p, 'entryRelationship/*')/descendant-or-self::*[exists(fl:sample-times(fl:kids(., 'ext:specimen')))]
-                [some $o in descendant-or-self::*[fl:is(., 'observation')] satisfies exists(fl:said($o))]) then $fl:RANGE
+            else if (fl:result-parts($p)[exists(fl:sample-times(fl:kids(., 'ext:specimen')))]) then $fl:RANGE
             else fl:part-times($p)"/>
-        <xsl:variable name="fallback" select="if ($below = $fl:RANGE or count(distinct-values($below ! substring(., 1, 8))) gt 1) then $below else ((
-            $own, $below[last()],
-            fl:attr-list(fl:path($p, 'entryRelationship/*/effectiveTime'), 'value')[last()],
-            fl:attr-list(fl:path($p, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value')[last()])[. != ''], '')[1]"/>
+        <xsl:variable name="fallback" select="if ($below = $fl:RANGE or count(distinct-values($below ! substring(., 1, 8))) gt 1) then $below else (($own, $below[last()])[. != ''], '')[1]"/>
         <xsl:variable name="made" as="element(fl:p)">
           <fl:p>
             <xsl:call-template name="fl:level1">

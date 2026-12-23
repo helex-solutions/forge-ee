@@ -15,7 +15,8 @@
   Two texts of one answer stand on lines of their own, and so do two values of a question below another; the page joins them
   into one. The questions 16 and 17, for whose free text the page has no place or only the second one, have it beside the
   answer. A section of the declaration that the page of its version does not draw, and a restriction of a health
-  certificate from a list that the page does not know, have the words beside their name.
+  certificate from a list that the page does not know, have the words beside their name. The decision of a health certificate
+  whose code has no name is its code.
 
   Of the other certificates of the page it draws what the published one shows wrongly, in part or not at all: a document
   of a type that the page has no layout for, and a declaration of will without a decision, with only some of its decisions,
@@ -89,13 +90,41 @@
             <xsl:with-param name="name" select="normalize-space(urn:code/@displayName)"/>
           </xsl:call-template>
         </xsl:for-each>
-        <xsl:apply-templates select="$body" mode="healthcertificate"/>
+        <!-- The page has the name of the decision alone, and nothing for one without a name. -->
+        <xsl:variable name="decisions" select="$body/urn:component/urn:section[urn:code/@code = 'TTDEC']/(urn:entry/urn:act, .)[self::urn:act or not(urn:entry/urn:act)]"/>
+        <xsl:choose>
+          <xsl:when test="$decisions[self::urn:section or not(normalize-space(urn:code[1]/@displayName))]">
+            <xsl:variable name="page"><xsl:apply-templates select="$body" mode="healthcertificate"/></xsl:variable>
+            <xsl:apply-templates select="$page" mode="forge:decision"><xsl:with-param name="decisions" select="$decisions" tunnel="yes"/></xsl:apply-templates>
+          </xsl:when>
+          <xsl:otherwise><xsl:apply-templates select="$body" mode="healthcertificate"/></xsl:otherwise>
+        </xsl:choose>
       </xsl:when>
       <xsl:when test="$type = $forge-from-text"><xsl:apply-templates select="$body" mode="willhealthcare_record_sharing"/></xsl:when>
       <xsl:when test="ends-with($type, '.270')"><xsl:apply-templates select="$body" mode="willhealthcare_epSOS"/></xsl:when>
       <xsl:when test="$type != '' and not(ends-with($type, '.298'))"><xsl:apply-templates select="$body" mode="willhealthcare"/></xsl:when>
       <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>
     </xsl:choose>
+  </xsl:template>
+
+  <!-- The decision of a health certificate: its name, else its code, else the sign or the words. -->
+  <xsl:mode name="forge:decision" on-no-match="shallow-copy"/>
+  <xsl:template match="td[@class = 'title'][starts-with(normalize-space(.), 'Otsus :')]" mode="forge:decision">
+    <xsl:param name="decisions" as="element()*" tunnel="yes"/>
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:text>Otsus : </xsl:text>
+      <xsl:for-each select="$decisions">
+        <xsl:variable name="code" select="self::urn:act/urn:code[1]"/>
+        <xsl:variable name="said" select="$code/(@displayName, @code)[normalize-space(.)][1]"/>
+        <xsl:if test="position() gt 1"><xsl:text>; </xsl:text></xsl:if>
+        <xsl:choose>
+          <xsl:when test="$said"><xsl:value-of select="$said"/></xsl:when>
+          <xsl:when test="$code/@nullFlavor or not(normalize-space($code))"><xsl:call-template name="forge-not-recorded"/></xsl:when>
+          <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>
+        </xsl:choose>
+      </xsl:for-each>
+    </xsl:copy>
   </xsl:template>
 
   <!-- Whether the answer to a yes/no question cannot be told: it needs one value of the type BL that is true, false or unknown. -->

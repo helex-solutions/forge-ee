@@ -320,6 +320,7 @@ class StrictCertificatemainTest {
                         "(urn:sub | urn:sup) mode text priority 1",
                         "(urn:title | urn:titleContent | urn:titleFootnote | urn:footnoteRef | urn:renderMultimedia mode text priority 1",
                         "chooseCertificateDocument",
+                        "td mode forge:decision priority ",
                         "emptyRadiobutton",
                         "forge-named-words",
                         "forge-not-recorded",
@@ -1873,6 +1874,44 @@ class StrictCertificatemainTest {
         byte[] unnamed =
                 replaced(replaced(cda, other, "$1299"), "(<code code=\"02\\.01\"[^>]*?) displayName=\"[^\"]*\"", "$1");
         assertFalse(marked(unnamed, 1, version).contains(": " + WORDS));
+    }
+
+    /** The published page has the name of the decision alone, and nothing after "Otsus :" for one without a name. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void theDecisionOfAHealthCertificateIsNeverEmpty(String version) throws Exception {
+        String cda = new String(sample(version, "CDA_Tervisetoend_otsus-7.0"), StandardCharsets.UTF_8);
+        String next = " Mootorsõidukijuhi";
+        var code = java.util.regex.Pattern.compile("(?s)(TTDEC.*?<act [^>]*>\\s*(?:<!--.*?-->\\s*)*)(<code [^>]*/>)")
+                .matcher(cda);
+        assertTrue(code.find());
+        for (var one : java.util.Map.of(
+                        "<code code=\"2\"/>", "2",
+                        "<code code=\"2\" displayName=\" \"/>", "2",
+                        "<code nullFlavor=\"UNK\"/>", "[ei ole märgitud]",
+                        "<code/>", "[ei ole märgitud]",
+                        "", "[ei ole märgitud]",
+                        "<code><originalText>Jah</originalText></code>", WORDS)
+                .entrySet()) {
+            byte[] changed = (cda.substring(0, code.start(2)) + one.getKey() + cda.substring(code.end(2)))
+                    .getBytes(StandardCharsets.UTF_8);
+            String page = squeezed(
+                    one.getValue().equals(WORDS)
+                            ? marked(changed, 1, version)
+                            : strict(changed).body().text());
+            assertTrue(page.contains("Otsus : " + one.getValue() + next), one.getKey() + page);
+        }
+        // Two decisions, and none.
+        String act = "<entry><act classCode=\"ACT\" moodCode=\"EVN\"><code code=\"7\"/></act></entry>";
+        int end = cda.indexOf("</section>", code.end());
+        String two = cda.substring(0, end) + act + cda.substring(end);
+        assertTrue(squeezed(strict(two.getBytes(StandardCharsets.UTF_8)).body().text())
+                .contains("Otsus : Jah tingimustega; 7"));
+        String none = cda.substring(0, code.start(2)).replaceFirst("(?s)(.*)<entry\\b.*", "$1") + cda.substring(end);
+        assertTrue(squeezed(strict(none.getBytes(StandardCharsets.UTF_8)).body().text())
+                .contains("Otsus : [ei ole märgitud]"));
+        assertTrue(squeezed(strict(cda.getBytes(StandardCharsets.UTF_8)).body().text())
+                .contains("Otsus : Jah tingimustega" + next));
     }
 
     /** A section that the page of this version does not draw stands by its title below the others. */

@@ -257,6 +257,50 @@ class LabTskSampleTest {
                 List.of("# 01.04.2014 |", "1 panel", "2 a: 1, mmol/L"), named.subList(named.size() - 3, named.size()));
     }
 
+    /** A result far below the analysis has a day too, and one that is not that of its part has the words. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void noResultStandsUnderTheDayOfAnotherPart(String version) throws Exception {
+        String first = "<effectiveTime value=\"201404010800\"/>";
+        String third = "<effectiveTime value=\"201404030800\"/>";
+        String range = "<effectiveTime><low value=\"20140401\"/></effectiveTime>";
+        String none = "[ei ole märgitud]";
+        String[][] cases = {
+            // An organism without a time, and two antibiotics of their own days below it.
+            {
+                WORDS,
+                sub("org", result("9", "") + sub("ab1", third + result("1", "")) + sub("ab2", first + result("2", "")))
+            },
+            {"03.04.2014", sub("org", result("9", "") + sub("ab1", third + result("1", "")))},
+            {WORDS, sub("x", first + result("1", "")) + sub("org", sub("ab1", result("2", third)))},
+            // The observation has another time than its part.
+            {WORDS, sub("x", first + result("1", third))},
+            {WORDS, sub("x", first + result("1", range))},
+            {"01.04.2014", sub("x", first + result("1", first))},
+            // A part without a result gives no day.
+            {none, sub("a", result("1", "")) + sub("b", third)},
+            {none, sub("b", third) + sub("a", result("1", ""))},
+            // The result stands on the part itself.
+            {WORDS, sub("a", first + VALUE) + sub("b", result("2", third))},
+            {"01.04.2014", sub("a", first + VALUE)}
+        };
+        for (String[] one : cases) {
+            List<String> shown = lines(version, one[0].equals(WORDS) ? 1 : 0, undated("panel", one[1]));
+            assertEquals("# " + one[0] + " |", shown.get(0), one[1] + shown);
+        }
+        // A sample above a result on the part itself is one of another part too.
+        for (String time : List.of(first, "")) {
+            List<String> shown =
+                    lines(version, 1, undated("panel", sub("a", THIRD + VALUE) + sub("b", time + result("2", ""))));
+            assertEquals(
+                    List.of("# 03.04.2014 | VERI", "# " + WORDS + " |"),
+                    shown.stream().filter(line -> line.startsWith("#")).toList(),
+                    shown::toString);
+        }
+    }
+
+    private static final String VALUE = "<value xsi:type=\"PQ\" value=\"1\" unit=\"mmol/L\"/>";
+
     /** The heading of an analysis without any time says so, in the language of the document; a material stays beside it. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})

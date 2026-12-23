@@ -712,6 +712,10 @@ class StrictCertificatesTest {
                 cells(labTable(strict(utf8(parameters)))).subList(4, 7).stream()
                         .map(row -> row.get(0))
                         .toList());
+        // Beside a range the time of the others is not missing: nobody can tell which it is.
+        String beside = new String(without(parameterWith(version, "B1", own)), StandardCharsets.UTF_8)
+                .replaceFirst("(<code code=\"B2\"[^>]*/>)", "$1<effectiveTime value=\"20160415\"/>");
+        assertEquals(List.of(words, words, "15.04.2016", words), dates(strict(utf8(beside))));
         for (var word : Map.of("ENG", "[not recorded]", "rus", "[не указано]").entrySet())
             assertEquals(
                     word.getValue(),
@@ -1079,6 +1083,20 @@ class StrictCertificatesTest {
                             .get(1)
                             .get(1),
                     one.getKey());
+    }
+
+    /** An operation whose code says nothing has the sign, not an empty name. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
+    void anOperationWithAnEmptyCodeHasTheSign(String version) throws Exception {
+        String cda = new String(operation(version, ""), StandardCharsets.UTF_8);
+        String empty = cda.replaceFirst("(?s)<ns:code\\b[^>]*displayName=\"Konhoplastika\".*?</ns:code>", "<ns:code/>");
+        assertFalse(cda.equals(empty));
+        assertEquals(
+                NONE,
+                cells(strict(utf8(empty)).selectFirst("h2:containsOwn(Operatsioonid) + table"))
+                        .get(1)
+                        .get(1));
     }
 
     /** Of three operations each has its own side, and the one without a side has none. */
