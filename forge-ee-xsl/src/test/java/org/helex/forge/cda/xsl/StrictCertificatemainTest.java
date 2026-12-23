@@ -1123,10 +1123,13 @@ class StrictCertificatemainTest {
         assertEquals(1, count(page, "Prantsusmaa"), page);
         assertEquals(1, count(page, "01.04.2025"), page);
         assertTrue(page.contains("Kehtiv kuni: 01.01.2030"), page);
-        // An end that only the document has is not there, nor is the country of a refusal.
+        // The page says nothing of the end of a cross-border document itself, so it is not that of the decision.
         byte[] document = written(consent, "><low value=\"20250601\"/><high value=\"20310101\"/></effectiveTime>");
         page = page(nth(document, 1, high.formatted("20250401"), ""));
-        assertEquals(1, count(page, "Riik: Prantsusmaa (kehtiv kuni 01.01.2031)"), page);
+        assertFalse(page.contains("01.01.2031"), page);
+        page = page(all(document, "<high value=\"20(300101|250401)\"/>", ""));
+        assertTrue(page.contains("Otsus: nõusolek ") && !page.contains("Otsus: nõusolek ("), page);
+        // The page of a refusal does not name its country.
         byte[] refusal = all(consent, " negationInd=\"false\"", " negationInd=\"true\"");
         page = page(refusal);
         assertTrue(page.contains("Otsus: keeldumine Riik: "), page);
