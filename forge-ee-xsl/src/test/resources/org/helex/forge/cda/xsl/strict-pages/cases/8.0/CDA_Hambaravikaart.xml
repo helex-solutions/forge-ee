@@ -1,0 +1,2082 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.0/XSL/hambakaart.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.160.1"/>
+	<id root="DokumendiNumbriOID" extension="DokumendiNumber"/>
+	<code code="34" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.4" codeSystemName="Dokumendi tüüp" displayName="Hambaravikaart"/>
+	<title>Hambaravikaart</title>
+	<effectiveTime value="20091130114723"/>
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<languageCode code="EST"/>
+	<versionNumber value="1"/>
+	<recordTarget typeCode="RCT">
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<addr use="PHYS">
+				<country>EST</country>
+				<county>Harju maakond</county>
+				<city>Tallinn</city>
+				<streetName>Tulika</streetName>
+				<houseNumber>19</houseNumber>
+				<additionalLocator>25</additionalLocator>
+				<unitID>1720</unitID>
+				<postalCode>50706</postalCode>
+			</addr>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Ly</given>
+					<family>Cuusk</family>
+				</name>
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<birthTime value="19890505"/>
+				<ext:patientPerson ext:HL7-ClassName="PSN" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:asEmployment>
+						<ext:jobCode code="712" codeSystem="1.3.6.1.4.1.28284.6.2.3.1.1" codeSystemName="Amet" displayName="üldehitustöölised"/>
+						<ext:employerOrganization classCode="ORG" determinerCode="INSTANCE">
+							<ext:id/>
+							<ext:name>OÜ Minu tööandja</ext:name>
+						</ext:employerOrganization>
+					</ext:asEmployment>
+				</ext:patientPerson>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<author typeCode="AUT">
+		<time value="20091130114723"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E430" assigningAuthorityName="hambaravi"/>
+			</ext:asLicencedEntity>
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<telecom value="tel:+372 5 000 034"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Aino</given>
+					<family>Näidis</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<id root="1.3.6.1.4.1.28284.4" extension="10630305"/>
+				<id root="1.3.6.1.4.1.28284.1" extension="L01137"/>
+				<name>OÜ P &amp; P Hambaravi</name>
+				<telecom value="tel:+372 5 000 035"/>
+				<telecom value="mailto:kontakt2@example.org"/>
+				<telecom value="fax:+372 5 000 032"/>
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Tartu maakond</county>
+					<city>Tõrvandi, Ülenurme vald</city>
+					<streetName>Ringtee</streetName>
+					<houseNumber>18</houseNumber>
+					<unitID>0784</unitID>
+					<postalCode>61701</postalCode>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.3.6.1.4.1.28284.4" extension="10630305"/>
+				<name>OÜ P &amp; P Hambaravi</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<inFulfillmentOf typeCode="FLFS">
+		<order classCode="ACT" moodCode="RQO">
+			<id root="SaatekirjaOID" extension="SaatekirjaNumber"/>
+			<code code="63" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendindi tüüp" displayName="Saatekirja tüübi nimi"/>
+		</order>
+	</inFulfillmentOf>
+	<componentOf>
+		<encompassingEncounter>
+			<id/>
+			<code code="306653003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hambaravi ravijuhtum"/>
+			<effectiveTime>
+				<low value="20091130"/>
+			</effectiveTime>
+			<encounterParticipant typeCode="REF">
+				<assignedEntity>
+					<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90101"/>
+					<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+					<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+						<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E450" assigningAuthorityName="ortodontia"/>
+					</ext:asLicencedEntity>
+					<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+						<name>
+							<given>Helmi</given>
+							<family>Proov</family>
+						</name>
+					</assignedPerson>
+					<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+						<id root="1.3.6.1.4.1.28284.4" extension="10569340"/>
+						<name>Ortodontiakeskus OÜ</name>
+						<telecom value="tel:+372 5 000 033"/>
+						<telecom value="fax:+372 5 000 031"/>
+						<telecom value="mailto:kontakt1@example.org"/>
+						<addr use="PHYS">
+							<country>EST</country>
+							<county>Harjumaa</county>
+							<city>Tallinn</city>
+							<precinct>Mustamäe linnaosa</precinct>
+							<streetName>Sütiste tee</streetName>
+							<houseNumber>19</houseNumber>
+							<unitID>0482</unitID>
+							<unitType>ADR-ID</unitType>
+							<postalCode>13419</postalCode>
+						</addr>
+						<standardIndustryClassCode code="HEA" codeSystem="1.3.6.1.4.1.28284.6.2.2.6.1" codeSystemName="Organisatsiooni tüüp" displayName="Tervishoiuasutus"/>
+					</representedOrganization>
+				</assignedEntity>
+			</encounterParticipant>
+		</encompassingEncounter>
+	</componentOf>
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component>
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="HEALTHSTATE" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.5" codeSystemName="Sektsiooni kodeering" displayName="Patsiendi ütluspõhised terviseandmed"/>
+					<title>Patsiendi ütluspõhised terviseandmed</title>
+					<text>
+						<list>
+							<item>		
+								Terviseprobleemid: Patsiendi ütluspõhised terviseprobleemid, põetud ja põetavad haigused ja teadaolevad allergiad
+								Kasutatavad ravimid: Patsiendi ütluspõhised tarvitatavad ravimid
+							</item>
+							<item>Kahjulikud harjumused : kirjeldus</item>
+							<item>Varasem hambaravi : kirjeldus</item>
+							<item>Pöördumise põhjus: kirjeldus</item>
+							<item>Karioloogiline anamnees: kirjeldus</item>
+							<item>Parodontoloogiline anamnees: kirjeldus</item>
+							<item>Suuõõne hügieen: kirjeldus</item>
+							<item>Hambaproteesid: kirjeldus</item>
+							<item>Traumad: kirjeldus</item>
+						</list>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="COND" moodCode="EVN">
+								<code code="413320001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Terviseprobleemid (ütluspõhine)">
+								<qualifier>
+									<value code="401059001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kasutatavad ravimid (ütluspõhine)">
+										<originalText>Patsiendi ütluspõhised tarvitatavad ravimid</originalText>
+									</value>
+								</qualifier>
+							</code>
+							<text>Patsiendi ütluspõhised terviseprobleemid, põetud ja põetavad haigused ja teadaolevad allergiad</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="228272008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kahjulikud harjumused"/>
+							<text>Kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<encounter classCode="COND" moodCode="EVN">
+							<code code="43341003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Varasem hambaravi (ütluspõhine)"/>
+							<text>kirjeldus</text>
+						</encounter>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="406524005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pöördumise põhjus"/>
+							<text>Kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="251329007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Karioloogiline anamnees"/>
+							<text>Kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="364110006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Parodontoloogiline anamnees"/>
+							<text>Kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="110298001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Suuõõne hügieen (ütluspõhine)"/>
+							<text>Kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="COND" moodCode="EVN">
+							<code code="27606000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hambaproteesid"/>
+							<text>Kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="COND" moodCode="EVN">
+							<code code="118938008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Traumad ja põletikud (ütluspõhine)"/>
+							<text>Kirjeldus</text>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="DENTDISE" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.5" codeSystemName="Sektsiooni kodeering" displayName="Hambaravi haigusjuhtum"/>
+					<title>Hambaravi haigusjuhtum</title>
+					<text>
+						<list>
+							<item>
+								Visiidi kuupäev ja kellaaeg = 30.11.2009 kell 11:47
+								<list>
+									<item>
+										Diagnoos: RHK10Kood - RHK10Diagnoos
+										Arsti sõnaline diagnoos: Arsti sõnaline diagnoos
+										Statistiline liik: -
+										Liik: Põhihaigus
+										Hambavalem: 14
+									</item>
+									<item>
+										Diagnoos: RHK10Kood2 - RHK10Diagnoos
+										Arsti sõnaline diagnoos: Arsti sõnaline diagnoos
+										Statistiline liik: 
+										Liik: Põhihaiguse tüsistus
+										Hambavalem:17 pind 12
+									</item>
+									<item>
+										Diagnoos: RHK10Kood3 - RHK10Diagnoos
+										Arsti sõnaline diagnoos: Arsti sõnaline diagnoos
+										Statistiline liik: +
+										Liik: Kaasuv haigus
+									</item>
+									<item>
+										Töö kood: 5410 - Profülaktiline visiit (konsultatsioon, hügieenivõtete õpetamine, hambapesu harjutamine, hambakivi eemaldamine) 
+										Sisu: Sisu1
+										Märkus: Töö märkus1
+									</item>
+									<item>
+										Töö kood: 5464 - Kolme või enama kanaliga hamba juurekanali avamine ja laiendamine
+										Sisu: Sisu2
+										Märkus: Töö märkus2
+										Hambavalemid: 14
+									</item>
+									<item>
+										Töö kood: 6060  - Panoraamülesvõte
+										Sisu:
+										Märkus: 
+									</item>
+									<item>
+										Töö kood: 5437 - Kolme pinna täidis
+										Sisu: Amalgaam, jääv täidis
+										Märkus: Töö märkus4
+										Hambavalemid: 17 pind 123, 35 pind 123
+									</item>
+									<item>
+										Töö kood: 5413 - Ühe hamba valikuline lihvimine hambumuse korrigeerimiseks
+										Sisu: 
+										Märkus: Töö märkus5
+										Hambavalemid: 18
+									</item>
+								</list>
+							</item>
+							<item>
+								Visiidi kuupäev = 01.12.2009
+								<list>
+									<item>
+										Töö kood: 5410 - Profülaktiline visiit (konsultatsioon, hügieenivõtete õpetamine, hambapesu harjutamine, hambakivi eemaldamine) 
+										Sisu: Sisu1
+										Märkus: Töö märkus1
+									</item>
+									<item>
+										Töö kood: 5464 - Kolme või enama kanaliga hamba juurekanali avamine ja laiendamine
+										Sisu: Sisu2
+										Märkus: Töö märkus2
+										Hambavalemid: 14
+									</item>
+								</list>
+							</item>
+							<item>
+								Suunatud
+								Tervishoiuasutuse nimi : SA Tartu Ülikooli Kliinikum
+								Tervishoiuasutuse (äri)registrikood: 1234567
+							</item>
+						</list>
+					</text>
+					<entry>
+						<encounter classCode="ENC" moodCode="EVN">
+							<code code="DENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.3" codeSystemName="Ravil viibimine" displayName="Hambaravi ravijuhtum"/>
+							<effectiveTime value="200911301147"/>
+							<entryRelationship typeCode="CAUS">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<statusCode code="completed"/>
+									<value code="RHK10Kood1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="RHK10Diagnoos" xsi:type="CD">
+										<originalText>arsti sõnaline diagnoos 1</originalText>
+										<qualifier>
+											<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="-"/>
+										</qualifier>
+									</value>
+									<interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Põhihaigus"/>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="CAUS">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<statusCode code="completed"/>
+									<value code="RHK10Kood2" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="RHK10Diagnoos 2" xsi:type="CD">
+										<originalText>arsti sõnaline diagnoos 2</originalText>
+									</value>
+									<interpretationCode code="MAIN_COMPL" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Põhihaiguse tüsistus"/>
+									<targetSiteCode code="17" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="CAUS">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<statusCode code="completed"/>
+									<value code="RHK10Kood3" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="RHK10Diagnoos 3" xsi:type="CD">
+										<originalText>arsti sõnaline diagnoos 3</originalText>
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="+"/>
+										</qualifier>
+									</value>
+									<interpretationCode code="BY_ILLNESS" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Kaasuv haigus"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<code code="5410" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" codeSystemVersion="2009 november" displayName="Profülaktiline visiit (konsultatsioon, hügieenivõtete õpetamine, hambapesu harjutamine, hambakivi eemaldamine)">
+										<originalText>Sisu 1</originalText>
+									</code>
+									<text>Töö märkus 1</text>
+								</procedure>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<code code="5464" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" codeSystemVersion="2009 november" displayName="Kolme või enama kanaliga hamba juurekanali avamine ja laiendamine">
+										<originalText>Sisu 2</originalText>
+									</code>
+									<text>Töö märkus 2</text>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</procedure>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<code code="6060" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" codeSystemVersion="2009 november" displayName="Panoraamülesvõte">
+									</code>
+								</procedure>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<code code="5437" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" codeSystemVersion="2009 november" displayName="Kolme pinna täidis">
+										<originalText>Amalgaam, jääv täidis</originalText>
+									</code>
+									<text>Töö märkus 4</text>
+									<targetSiteCode code="17" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+										<qualifier>
+											<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+										<qualifier>
+											<value code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+									</targetSiteCode>
+									<targetSiteCode code="35" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+										<qualifier>
+											<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+										<qualifier>
+											<value code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+									</targetSiteCode>
+								</procedure>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<code code="5413" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" codeSystemVersion="2009 november" displayName="Ühe hamba valikuline lihvimine hambumuse korrigeerimiseks">
+									</code>
+									<text>Töö märkus 5</text>
+									<targetSiteCode code="18" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</procedure>
+							</entryRelationship>
+						</encounter>
+					</entry>
+					<entry>
+						<encounter classCode="ENC" moodCode="EVN">
+							<code code="DENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.3" codeSystemName="Ravil viibimine" displayName="Hambaravi ravijuhtum"/>
+							<effectiveTime value="20091201"/>
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<code code="5410" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" codeSystemVersion="2009 november" displayName="Profülaktiline visiit (konsultatsioon, hügieenivõtete õpetamine, hambapesu harjutamine, hambakivi eemaldamine)">
+										<originalText>Sisu 1</originalText>
+									</code>
+									<text>Töö märkus 1</text>
+								</procedure>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<procedure classCode="PROC" moodCode="EVN">
+									<code code="5464" codeSystem="1.3.6.1.4.1.28284.6.2.1.6" codeSystemName="Haigekassa hinnakirjakoodid" codeSystemVersion="2009 november" displayName="Kolme või enama kanaliga hamba juurekanali avamine ja laiendamine">
+										<originalText>Sisu 2</originalText>
+									</code>
+									<text>Töö märkus 2</text>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</procedure>
+							</entryRelationship>
+						</encounter>
+					</entry>
+					<entry typeCode="COMP">
+						<encounter classCode="ENC" moodCode="EVN">
+							<code code="NXT" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.2" codeSystemName="Ravil viibimine" displayName="järgnev, suunatud asutus"/>
+							<statusCode code="completed"/>
+							<performer typeCode="PRF">
+								<modeCode code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.2" codeSystemName="Tervishoiutöötaja roll" displayName="suunatud asutus"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.4" extension="1234567"/>
+									<representedOrganization>
+										<id root="1.3.6.1.4.1.28284.4" extension="1234567"/>
+										<name>SA Tartu Ülikooli Kliinikum</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+						</encounter>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="DRUG" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.5" codeSystemName="Sektsiooni kodeering" displayName="Väljastatud ja välja kirjutatud ravimid"/>
+					<title>Väljastatud ja välja kirjutatud ravimid</title>
+					<text>
+						<list>
+							<item>
+								Väljastamise kuupäev: 10.10.2009
+								Ühekordne annus: 500mg
+								Manustamiskordade arv: 3x päevas
+								Ravimvorm: õhukese polümeerikattega tablett
+								Toimeaine: J01CA04, Amoksitsiliin 
+							</item>
+							<item>
+								Väljastamise kuupäev: 10.10.2009
+								Ühekordne annus: 60mg
+								Manustamiskordade arv: 1x päevas
+								Ravimvorm: õhukese polümeerikattega tablett
+								Toimeaine: M01AH05, Etorikoksiib
+							</item>
+						</list>
+					</text>
+					<entry typeCode="COMP">
+						<substanceAdministration classCode="SBADM" moodCode="EVN">
+							<code code="CURE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.2" codeSystemName="Ravimi andmete tüüp" displayName="Tervishoiutöötaja poolt patsiendile väljastatud"/>
+							<effectiveTime value="20091010"/>
+							<doseQuantity value="500" unit="mg"/>
+							<rateQuantity value="3" unit="p"/>
+							<administrationUnitCode code="1256" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.15" codeSystemName="Ravimvormid" displayName="õhukese polümeerikattega tablett"/>
+							<consumable typeCode="CSM">
+								<manufacturedProduct classCode="MANU">
+									<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+										<code code="J01CA04" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC" displayName="Amoksitsilliin"/>
+									</manufacturedMaterial>
+								</manufacturedProduct>
+							</consumable>
+						</substanceAdministration>
+					</entry>
+					<entry typeCode="COMP">
+						<substanceAdministration classCode="SBADM" moodCode="EVN">
+							<code code="CURE" codeSystem="1.3.6.1.4.1.28284.6.2.2.25.2" codeSystemName="Ravimi andmete tüüp" displayName="Tervishoiutöötaja poolt patsiendile väljastatud"/>
+							<effectiveTime value="20091010"/>
+							<doseQuantity value="60" unit="mg"/>
+							<rateQuantity value="1" unit="p"/>
+							<administrationUnitCode code="1256" codeSystem="1.3.6.1.4.1.28284.6.2.1.12.15" codeSystemName="Ravimvormid" displayName="õhukese polümeerikattega tablett"/>
+							<consumable typeCode="CSM">
+								<manufacturedProduct classCode="MANU">
+									<manufacturedMaterial classCode="MMAT" determinerCode="KIND">
+										<code code="M01AH05" codeSystem="2.16.840.1.113883.6.73" codeSystemName="ATC" displayName="Etorikoksiib"/>
+									</manufacturedMaterial>
+								</manufacturedProduct>
+							</consumable>
+						</substanceAdministration>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="DENTCLINOBS" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.5" codeSystemName="Sektsiooni kodeering" displayName="Hambaravi kliiniline vaatlus"/>
+					<title>Hambaravi kliiniline vaatlus</title>
+					<text>
+						<list>
+							<item>
+								dmft - Piimahambumus
+								15.6
+							</item>
+							<item>
+								DMFT - Jäävhambumus
+								20.6
+							</item>
+							<item>
+								HI
+								66
+							</item>
+							<item>
+								BOP
+								33.8
+							</item>
+							<item>
+								VPI
+								33.1
+							</item>
+							<item>
+								CPI
+								<list>
+									<item>
+										CPI määramise segment - 1
+										CPI
+										Väärtus: 1
+									</item>
+									<item>
+										CPI määramise segment - 2
+										CPI
+										Väärtus: 2
+									</item>
+									<item>
+										CPI määramise segment - 3
+										CPI
+										Väärtus: 3
+									</item>
+									<item>
+										CPI määramise segment - 4
+										CPI
+										Väärtus: 4
+									</item>
+									<item>
+										CPI määramise segment - 5
+										CPI
+										Väärtus: X
+									</item>
+									<item>
+										CPI määramise segment - 6
+										CPI
+										Väärtus: 9
+									</item>
+								</list>
+							</item>
+							<item>
+								Üldine parodontoloogiline diagnoos
+								RHK-10 Nimetu - RHK10Kood
+								Arsti sõnaline diagnoos
+							</item>	
+							<item>
+							Täpsustatud hambastaatus
+							Intaktne hammaskond : ei
+							Kõrge kaariese risk : jah
+							Radioloogiline staatus: on määratud
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 51
+							<list>
+									<item>
+									Hambavalem - 51
+									Hamba staatus
+									X - Eemaldatud hammas
+									</item>
+							</list>
+							</item>
+							<item>
+								Hamba staatus
+								Hambavalem - 11
+								<list>
+									<item>
+										Hambavalem - 11
+										Hamba staatus
+										O - Suhu lõikuv hammas
+									</item>
+								</list>
+							</item>
+							<item>
+								Hamba staatus
+								Hambavalem - 52
+								<list>
+									<item>
+										Hambavalem - 52
+										Hamba staatus
+										- - Suhu lõikumata hammas(näha röntgenülevõttel)
+									</item>
+								</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 61
+							<list>
+									<item>
+									Hambavalem - 61
+									Hamba staatus
+									T - Terve hammas
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 36
+							<list>
+									<item>
+									Hambavalem - 36
+									Hamba staatus
+									T - Terve hammas
+									</item>
+							</list>
+							</item>
+							<item>
+								Hamba staatus
+								Hambavalem - L36
+								<list>
+									<item>
+										Hambavalem - L36
+										Hamba staatus
+										O - Suhu lõikuv hammas
+									</item>
+								</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - L37
+							<list>
+									<item>
+									Hambavalem - L37
+									Hamba staatus
+									X - Eemaldatud hammas
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - L28
+							<list>
+									<item>
+									Hambavalem - L28 pind:1
+									Kaaries
+									Ce - Emailkaaries
+									RHK10Kood - RHK-10 Nimetus 
+									Arsti sõnaline diagnoos
+									</item>
+							</list>
+							</item>							
+							<item>
+							Hamba staatus
+							Hambavalem - 15
+							<list>
+									<item>
+									Hambavalem - 15
+									Kaaries
+									Cs - Sekundaarne kaaries
+									RHK10Kood - RHK-10 Nimetus 
+									Arsti sõnaline diagnoos
+									</item>
+									<item>
+									Hambavalem - 15
+									Gingiviit ulatus
+									Kood - lokaalne
+									RHK10Kood - RHK-10 Nimetus 
+									Arsti sõnaline diagnoos
+									Gingiviidi staadium: 1
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 14
+							<list>
+									<item>
+									Hambavalem - 14 pind:1 pind:2
+									Kaaries
+									Ce - Emailkaaries
+									RHK10Kood - RHK-10 Nimetus 
+									Arsti sõnaline diagnoos
+									</item>
+									<item>
+									Hambavalem - 14
+									Juur
+									Pt - Juurepõletik
+									RHK10Kood - RHK-10 Nimetus 
+									Arsti sõnaline diagnoos
+									</item>
+									<item>
+									Hambavalem - 14
+									JT
+									Juuretäidis
+									Osaline
+									Põhjus: uure resorbtsioon
+									Tüüp: Jääv
+									JT - SNOMEDKood 
+									Täidise nimetus
+									</item>
+									<item>
+									Hambavalem - 14 pind:4 pind:5
+									Mittekarioosne diagnoos
+									Arsti sõnaline diagnoos
+									Atr - Vastashamba põhjustatud kulumine
+									K3 - hamba 3 kulumisaste
+									</item>
+									<item>
+									Hambavalem - 14
+									Mittekarioosne diagnoos
+									Arsti sõnaline diagnoos
+									AH - Hamba arenguhäire
+									</item>
+									<item>
+									Hambavalem - 14
+									Igemetasku sügavus
+									Igemetasku sügavus 4 pind:B1
+									Igemetasku sügavus 5 pind:B2
+									Igemetasku sügavus 3 pind:B3
+									Igemetasku sügavus 5 pind:L1
+									Igemetasku sügavus 4 pind:L2
+									Igemetasku sügavus 5 pind:L3
+									</item>
+									<item>
+									Hambavalem - 14
+									Igeme taandumine
+									Igeme taandumine 4 pind:B1
+									Igeme taandumine 5 pind:B2
+									Igeme taandumine 3 pind:B3
+									Igeme taandumine 5 pind:L1
+									Igeme taandumine 4 pind:L2
+									Igeme taandumine 5 pind:L3
+									</item>
+									<item>
+									Hambavalem - 14
+									Hamba liikuvu
+									Li - Hamba liikumine
+									L1 - 1 aste
+									</item>
+									<item>
+									Hambavalem - 14
+									Gingiviit ulatus
+									Kood - lokaalne
+									RHK10Kood - RHK-10 Nimetus 
+									Arsti sõnaline diagnoos
+									Gingiviidi staadium: 3
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 17
+							<list>
+									<item>
+									Hambavalem - 17 pind:1 pind:2 pind:3
+									Täidis
+									A - Amalgaam
+									Tüüp: Jääv
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 35
+							<list>
+									<item>
+									Hambavalem - 35 pind:1
+									Täidis
+									A - Amalgaam
+									Tüüp: Jääv
+									</item>
+							</list>
+							</item>
+							<item>
+								Hamba staatus
+								Hambavalem - 38
+								<list>
+									<item>
+										Hambavalem - 38
+										Ladestus
+										HKR - Katu retentsioon
+										Katu retentsioon - 2
+									</item>
+								</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 33
+							<list>
+									<item>
+									Hambavalem - 33
+									Proteesid
+									TKP - Tihvtköntpanus
+									</item>
+									<item>
+									Hambavalem - 33
+									FU
+									Furkatsioon
+									FU - Furkatsioon
+									1 - I klass
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 44
+							<list>
+									<item>
+									Hambavalem - 44
+									Ladestus
+									HKS - Igemealune hambakivi
+									</item>
+									<item>
+									Hambavalem - 44
+									Ladestus
+									IV - Igeme veritsus
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 22
+							<list>
+									<item>
+									Hambavalem - 22
+									Proteesid
+									JA - Juurdeankur
+									Pikkus 16 mm
+									Partii number: 234ABC
+									Tootja nimetus: Tootja nimetus
+									</item>
+									<item>
+									Hambavalem - 22
+									Proteesid
+									Kr - Kroon
+									Tüüp:Jääv
+									Materjal: MkKr - Metallokeraamika
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 43
+							<list>
+									<item>
+									Hambavalem - 43
+									Proteesid
+									TKP - Tihvtköntpanus
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 34
+							<list>
+									<item>
+									Hambavalem - 34
+									Proteesid
+									IMP - Implantaat
+									Pikkus 16 mm
+									Diameeter 5 mm
+									Partii number: 123ABC
+									Tootja nimetus: Tootja nimetus
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 26
+							<list>
+									<item>
+									Hambavalem - 26
+									Proteesid
+									RH - Ripphammas
+									Tüüp: Jääv
+									Materjal: MkKr- Metallokeraamika
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 25
+							<list>
+									<item>
+									Hambavalem - 25
+									Proteesid
+									Kr - Kroon
+									Tüüp: Ajutine
+									Materjal: MkKr- Metallokeraamika
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 31
+							<list>
+									<item>
+									Hambavalem - 31
+									Proteesid
+									TP - Totaalprotees
+									Materjal: MkKr- Metallokeraamika
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 32
+							<list>
+									<item>
+									Hambavalem - 32
+									Proteesid
+									TP - Totaalprotees
+									Materjal: MkKr- Metallokeraamika
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 41
+							<list>
+									<item>
+									Hambavalem - 41
+									Proteesid
+									TP - Totaalprotees
+									Materjal: MkKr- Metallokeraamika
+									</item>
+							</list>
+							</item>
+							<item>
+							Hamba staatus
+							Hambavalem - 42
+							<list>
+									<item>
+									Hambavalem - 42
+									Proteesid
+									TP - Totaalprotees
+									Materjal: MkKr- Metallokeraamika
+									</item>
+							</list>
+							</item>
+						</list>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="15253005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Näo asümmeetria"/>
+							<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.101.1" codeSystemName="Näo asümeetria" displayName="parem" xsi:type="CD"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="301855007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lümfisõlmed"/>
+							<text>Lümfisõlmede kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="271612000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Süljenäärmed"/>
+							<text>Süljenäärmete kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="106030000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Lihased"/>
+							<text>Lihaste kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="118952005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Liigesed"/>
+							<text>Liigeste kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="225545000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Nahamuutused"/>
+							<text>Nahamuutuste kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="110298001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Suuõõne hügieen"/>
+							<text>Suuõõne hügieen kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="249400000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Limaskestad"/>
+							<text>Limaskestade kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="48947008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kulumine"/>
+							<text>Kulumine kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="163158008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igememuutused"/>
+							<text>Igememuutused kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hambumus"/>
+							<text>Hambumus kirjeldus</text>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="251314005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="dmft">
+								<qualifier>
+									<value code="39151000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Piimahambumus"/>
+								</qualifier>
+							</code>
+							<value value="15.6" xsi:type="REAL"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="251314005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="DMFT">
+								<qualifier>
+									<value code="9379006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Jäävhambumus"/>
+								</qualifier>
+							</code>
+							<value value="20.6" xsi:type="REAL"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="364126007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="HI"/>
+							<value value="66" xsi:type="REAL"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="249420004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="BOP"/>
+							<value value="33.8" xsi:type="REAL"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="251311002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="VPI"/>
+							<value value="33.1" xsi:type="REAL"/>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="251309006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="CPI"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="251309006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="CPI"/>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.226.1" codeSystemName="CPI indeks" xsi:type="CD" displayName="kerge veritsus pärast sondeerimist, mis on sedastatav otseselt või suupeegliga"/>
+									<targetSiteCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.119.1" codeSystemName="CPI määramise segment" displayName="1. sekstant"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="251309006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="CPI"/>
+									<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.226.1" codeSystemName="CPI indeks" xsi:type="CD" displayName="esineb subgingivaalset kivi, igemetasku sügavus on alla 3,5 mm"/>
+									<targetSiteCode code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.119.1" codeSystemName="CPI määramise segment" displayName="2. sekstant"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="251309006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="CPI"/>
+									<value code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.226.1" codeSystemName="CPI indeks" xsi:type="CD" displayName="igematasku sügavus on 4-5 mm"/>
+									<targetSiteCode code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.119.1" codeSystemName="CPI määramise segment" displayName="3. sekstant"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="251309006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="CPI"/>
+									<value code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.226.1" codeSystemName="CPI indeks" xsi:type="CD" displayName="igemetasku sügavus on üle 6 mm"/>
+									<targetSiteCode code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.119.1" codeSystemName="CPI määramise segment" displayName="4. sekstant"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="251309006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="CPI"/>
+									<value code="X" codeSystem="1.3.6.1.4.1.28284.6.2.1.226.1" codeSystemName="CPI indeks" xsi:type="CD" displayName="sektorit ei olnud võimalik hinnata"/>
+									<targetSiteCode code="5" codeSystem="1.3.6.1.4.1.28284.6.2.1.119.1" codeSystemName="CPI määramise segment" displayName="5. sekstant"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="251309006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="CPI"/>
+									<value code="9" codeSystem="1.3.6.1.4.1.28284.6.2.1.226.1" codeSystemName="CPI indeks" xsi:type="CD" displayName="ei hinnatud"/>
+									<targetSiteCode code="6" codeSystem="1.3.6.1.4.1.28284.6.2.1.119.1" codeSystemName="CPI määramise segment" displayName="6. sekstant"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="2556008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Üldine parodontoloogiline diagnoos"/>
+							<value code="K04.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="krooniline apikaalne periodontiit" xsi:type="CD">
+								<originalText>Üldine parodontoloogiline diagnoosi srsti sõnaline diagnoos</originalText>
+							</value>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="34043003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Täpsustatud hambastaatus"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN" negationInd="true">
+									<code code="163151002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Intaktne hammaskond"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN" negationInd="false">
+									<code code="251333000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kõrge kaariese risk"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="22891007" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Radioloogiline staatus">
+										<qualifier>
+											<value code="398166005" codeSystem="1.3.6.1.4.1.28284.6.2.1.227.1" codeSystemName="Radioloogiline staatus" displayName="on määratud"/>
+										</qualifier>
+									</code>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="51" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+									<value code="X" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Eemaldatud hammas" xsi:type="CD"/>
+									<targetSiteCode code="51" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="11" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+									<value code="O" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Suhu lõikuv hammas" xsi:type="CD"/>
+									<targetSiteCode code="11" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="52" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+									<value code="-" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Suhu lõikumata hammas(näha röntgenülevõttel)" xsi:type="CD"/>
+									<targetSiteCode code="52" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="61" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+									<value code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Terve hammas" xsi:type="CD"/>
+									<targetSiteCode code="61" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="36" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+									<value code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Terve hammas" xsi:type="CD"/>
+									<targetSiteCode code="36" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="L36" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+									<value code="O" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Suhu lõikuv hammas (osaliselt suhu lõikunud hammas)" xsi:type="CD"/>
+									<targetSiteCode code="L36" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="L37" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+									<value code="X" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Eemaldatud hammas" xsi:type="CD"/>
+									<targetSiteCode code="L37" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="L28" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="80967001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kaaries"/>
+									<value code="Ce" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Emailikaaries (mittepeetunud) Caries enameli" xsi:type="CD">
+										<qualifier>
+											<value code="RHK10Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="RHK-10 Nimetus">
+												<originalText>Arsti sõnaline diagnoos</originalText>
+											</value>
+										</qualifier>
+									</value>
+									<targetSiteCode code="L28" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+									</targetSiteCode>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="15" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="80967001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kaaries"/>
+									<value code="Cs" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Sekundaarne kaaries Caries secundaris" xsi:type="CD">
+										<qualifier>
+											<value code="RHK10Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="RHK-10 Nimetus">
+												<originalText>Arsti sõnaline diagnoos</originalText>
+											</value>
+										</qualifier>
+									</value>
+									<targetSiteCode code="15" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="66383009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Gingiviit"/>
+									<value code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.91.1" codeSystemName="Gingiviidi ulatus" displayName="lokaalne" xsi:type="CD">
+										<qualifier>
+											<value code="RHK10Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="RHK-10 Nimetus" xsi:type="CD">
+												<originalText>Arsti sõnaline diagnoos</originalText>
+											</value>
+										</qualifier>
+									</value>
+									<targetSiteCode code="15" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="66383009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Gingiviit"/>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.225.1" codeSystemName="Gingiviidi staadium"  displayName="1" xsi:type="CD"/>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="80967001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Kaaries"/>
+									<value code="Ce" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Emailikaaries (mittepeetunud) Caries enameli" xsi:type="CD">
+										<qualifier>
+											<value code="RHK10Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="RHK-10 Nimetus">
+												<originalText>Arsti sõnaline diagnoos</originalText>
+											</value>
+										</qualifier>
+									</value>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+										<qualifier>
+											<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+									</targetSiteCode>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="245728004" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Juur"/>
+									<value code="Pt" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Juurepõletik" xsi:type="CD">
+										<qualifier>
+											<value code="RHK10Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="RHK-10 Nimetus">
+												<originalText>Arsti sõnaline diagnoos</originalText>
+											</value>
+										</qualifier>
+									</value>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="256532008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Juuretäidis">
+										<qualifier>
+											<value code="O" codeSystem="1.3.6.1.4.1.28284.6.2.1.221.1" codeSystemName="Juure täitmise ulatus" displayName="osaline täitmine" xsi:type="CD"/>
+										</qualifier>
+									</code>
+									<reasonCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.223.1" codeSystemName="Hambajuure kahjustus" displayName="juure resorbtsioon"/>
+									<value code="JT" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Juuretäidis" xsi:type="CD">
+										<originalText>Täidise nimetus</originalText>
+									</value>
+									<interpretationCode code="6934004" codeSystem="1.3.6.1.4.1.28284.6.2.1.222.1" codeSystemName="Materjali tüüp" displayName="Jääv"/>	
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278651003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Mittekarioosne diagnoos"/>
+									<text>Arsti sõnaline diagnoos</text>
+									<value code="Atr" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Atritsioon (vastashamba põhjustatud kulumine)" xsi:type="CD">
+										<qualifier>
+											<value code="K3" codeSystem="1.3.6.1.4.1.28284.6.2.1.111.1" codeSystemName="Hamba kulumisaste" displayName="hamba 3 kulumisaste"/>
+										</qualifier>
+									</value>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+										<qualifier>
+											<value code="4" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+										<qualifier>
+											<value code="5" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+									</targetSiteCode>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278651003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Mittekarioosne diagnoos"/>
+									<text>Arsti sõnaline diagnoos</text>
+									<value code="AH" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Hamba arenguhäire" xsi:type="CD"/>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="286546002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igemetasku sügavus"/>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="286546002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igemetasku sügavus"/>
+											<value xsi:type="PQ" value="4"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="B1" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Bukaalne 1. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="286546002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igemetasku sügavus"/>
+											<value xsi:type="PQ" value="5"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="B2" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Bukaalne 2. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="286546002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igemetasku sügavus"/>
+											<value xsi:type="PQ" value="3"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="B3" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Bukaalne 3. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="286546002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igemetasku sügavus"/>
+											<value xsi:type="PQ" value="3"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="L1" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Lingvaalne 1. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="286546002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igemetasku sügavus"/>
+											<value xsi:type="PQ" value="4"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="L2" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Lingvaalne 2. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="286546002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igemetasku sügavus"/>
+											<value xsi:type="PQ" value="5"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="L3" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Lingvaalne 3. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="4356008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igeme taandumine"/>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="4356008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igeme taandumine"/>
+											<value xsi:type="PQ" value="4"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="B1" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Bukaalne 1. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="4356008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igeme taandumine"/>
+											<value xsi:type="PQ" value="5"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="B2" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Bukaalne 2. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="4356008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igeme taandumine"/>
+											<value xsi:type="PQ" value="3"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="B3" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Bukaalne 3. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="4356008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igeme taandumine"/>
+											<value xsi:type="PQ" value="3"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="L1" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Lingvaalne 1. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="4356008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igeme taandumine"/>
+											<value xsi:type="PQ" value="4"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="L2" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Lingvaalne 2. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="4356008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Igeme taandumine"/>
+											<value xsi:type="PQ" value="5"/>
+											<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+												<qualifier>
+													<value code="L3" codeSystem="1.3.6.1.4.1.28284.6.2.1.228.1" codeSystemName="Igemetasku mõõtepunktid" displayName="Lingvaalne 3. pind"/>
+												</qualifier>
+											</targetSiteCode>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="283021003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba liikuvus"/>
+									<value code="Li" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Hamba liikumine" xsi:type="CD">
+										<qualifier>
+											<value code="L1" codeSystem="1.3.6.1.4.1.28284.6.2.1.112.1" codeSystemName="Hamba liikuvusaste" displayName="1 aste"/>
+										</qualifier>
+									</value>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="66383009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Gingiviit"/>
+									<value code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.91.1" codeSystemName="Gingiviidi ulatus" displayName="lokaalne" xsi:type="CD">
+										<qualifier>
+											<value code="RHK10Kood" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="RHK-10 Nimetus" xsi:type="CD">
+												<originalText>Arsti sõnaline diagnoos</originalText>
+											</value>
+										</qualifier>
+									</value>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="66383009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Gingiviit"/>
+											<value code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.225.1" codeSystemName="Gingiviidi staadium"  displayName="3" xsi:type="CD"/>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="17" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="287451003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Täidis"/>
+									<value code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Amalgaam" xsi:type="CD"/>
+									<interpretationCode code="6934004" codeSystem="1.3.6.1.4.1.28284.6.2.1.222.1" codeSystemName="Materjali tüüp" displayName="Jääv"/>
+									<targetSiteCode code="17" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+										<qualifier>
+											<value code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+										<qualifier>
+											<value code="3" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+									</targetSiteCode>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="33" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="TKP" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Tihvtköntpanus" xsi:type="CD"/>
+									<targetSiteCode code="33" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="110585009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Furkatsioon"/>
+									<value code="FU" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Furkatsioon" xsi:type="CD">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.118.1" codeSystemName="Furkatsiooni kahjustuse aste" displayName="I klass"/>
+										</qualifier>
+									</value>
+									<targetSiteCode code="33" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="35" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="287451003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Täidis"/>
+									<value code="A" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Amalgaam" xsi:type="CD"/>
+									<interpretationCode code="276208004" codeSystem="1.3.6.1.4.1.28284.6.2.1.222.1" codeSystemName="Materjali tüüp" displayName="Ajutine"/>
+									<targetSiteCode code="35" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.220.1" codeSystemName="Hambapind"/>
+										</qualifier>
+									</targetSiteCode>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="38" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="6288001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ladestus"/>
+									<value code="HKR" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Katu retentsioon" xsi:type="CD">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.115.1" codeSystemName="Katu retentsioon" displayName="on"/>
+										</qualifier>
+									</value>
+									<targetSiteCode code="38" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="44" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="6288001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ladestus"/>
+									<value code="HKS" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Igemealune hambakivi" xsi:type="CD">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.116.1" codeSystemName="Hambakivi" displayName="kerge"/>
+										</qualifier>
+									</value>
+									<targetSiteCode code="44" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="6288001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ladestus"/>
+									<value code="IV" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Igeme veritsus" xsi:type="CD"/>
+									<targetSiteCode code="44" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="6288001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Ladestus"/>
+									<value code="HKA" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Hambakatt" xsi:type="CD">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.114.1" codeSystemName="Hambakatu aste" displayName="kerge"/>
+										</qualifier>
+									</value>
+									<targetSiteCode code="44" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="22" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="JA" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Juureankur" xsi:type="CD"/>	
+									<targetSiteCode code="22" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="410668003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pikkus"/>
+											<value xsi:type="PQ" value="16" unit="mm"/>
+										</observation>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="Kr" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Kroon" xsi:type="CD"/>
+									<interpretationCode code="6934004" codeSystem="1.3.6.1.4.1.28284.6.2.1.222.1" codeSystemName="Materjali tüüp" displayName="Jääv"/>
+									<targetSiteCode code="22" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="REFR">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedMaterial>
+														<code code="MkKr" codeSystem="1.3.6.1.4.1.28284.6.2.1.224.1" codeSystemName="Hambaravis kasutatav materjal" displayName="Metallokeraamika"/>
+													</manufacturedMaterial>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="43" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="TKP" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Tihvtköntpanus" xsi:type="CD"/>								
+									<targetSiteCode code="43" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="34" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="IMP" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Implantaat" xsi:type="CD"/>
+									<targetSiteCode code="34" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="410668003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Pikkus"/>
+											<value xsi:type="PQ" value="16" unit="mm"/>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<observation classCode="OBS" moodCode="EVN">
+											<code code="81827009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diameeter"/>
+											<value xsi:type="PQ" value="5" unit="mm"/>
+										</observation>
+									</entryRelationship>
+									<entryRelationship typeCode="COMP">
+										<supply classCode="SPLY" moodCode="EVN">
+											<product>
+												<manufacturedProduct>
+													<manufacturedMaterial>
+														<lotNumberText>123ABC</lotNumberText>
+													</manufacturedMaterial>
+													<manufacturerOrganization>
+														<name>Tootja nimetus</name>
+													</manufacturerOrganization>
+												</manufacturedProduct>
+											</product>
+										</supply>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="26" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="RH" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Ripphammas" xsi:type="CD"/>
+									<interpretationCode code="6934004" codeSystem="1.3.6.1.4.1.28284.6.2.1.222.1" codeSystemName="Materjali tüüp" displayName="Jääv"/>
+									<targetSiteCode code="26" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="REFR">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedMaterial>
+														<code code="MkKr" codeSystem="1.3.6.1.4.1.28284.6.2.1.224.1" codeSystemName="Hambaravis kasutatav materjal" displayName="Metallokeraamika"/>
+													</manufacturedMaterial>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="25" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="Kr" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Kroon" xsi:type="CD"/>
+									<interpretationCode code="276208004" codeSystem="1.3.6.1.4.1.28284.6.2.1.222.1" codeSystemName="Materjali tüüp" displayName="Ajutine"/>
+									<targetSiteCode code="25" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="REFR">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedMaterial>
+														<code code="P" codeSystem="1.3.6.1.4.1.28284.6.2.1.224.1" codeSystemName="Hambaravis kasutatav materjal" displayName="Plastmass"/>
+													</manufacturedMaterial>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="31" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="TP" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Totaalprotees" xsi:type="CD"/>
+									<targetSiteCode code="31" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="REFR">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedMaterial>
+														<code code="MkKr" codeSystem="1.3.6.1.4.1.28284.6.2.1.224.1" codeSystemName="Hambaravis kasutatav materjal" displayName="Metallokeraamika"/>
+													</manufacturedMaterial>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="32" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="TP" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Totaalprotees" xsi:type="CD"/>
+									<targetSiteCode code="32" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="REFR">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedMaterial>
+														<code code="MkKr" codeSystem="1.3.6.1.4.1.28284.6.2.1.224.1" codeSystemName="Hambaravis kasutatav materjal" displayName="Metallokeraamika"/>
+													</manufacturedMaterial>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="41" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="TP" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Totaalprotees" xsi:type="CD"/>
+									<targetSiteCode code="41" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="REFR">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedMaterial>
+														<code code="MkKr" codeSystem="1.3.6.1.4.1.28284.6.2.1.224.1" codeSystemName="Hambaravis kasutatav materjal" displayName="Metallokeraamika"/>
+													</manufacturedMaterial>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="270479002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Hamba staatus"/>
+							<targetSiteCode code="42" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+							<entryRelationship typeCode="COMP">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="278615005" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Proteesid"/>
+									<value code="TP" codeSystem="1.3.6.1.4.1.28284.6.2.1.188.1" codeSystemName="Hamba staatus" displayName="Totaalprotees" xsi:type="CD"/>
+									<targetSiteCode code="42" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+									<entryRelationship typeCode="REFR">
+										<substanceAdministration classCode="SBADM" moodCode="EVN">
+											<consumable>
+												<manufacturedProduct>
+													<manufacturedMaterial>
+														<code code="MkKr" codeSystem="1.3.6.1.4.1.28284.6.2.1.224.1" codeSystemName="Hambaravis kasutatav materjal" displayName="Metallokeraamika"/>
+													</manufacturedMaterial>
+												</manufacturedProduct>
+											</consumable>
+										</substanceAdministration>
+									</entryRelationship>
+								</observation>
+							</entryRelationship>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="SUM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.5" codeSystemName="Sektsiooni kodeering" displayName="Kokkuvõte patsiendi ravist"/>
+					<title>Kokkuvõte patsiendi ravist</title>
+					<text>
+						Ravi lõpetamise põhjus: planeeritud ravi lõpetatud
+						Saneeritud: saneeritud
+						<paragraph ID="SUMSUM">
+							<content>
+								Tulemuse kirjeldus
+							</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<code code="STOPTREAT" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.3" codeSystemName="Sündmuse liik " displayName="Ravi lõpetamine"/>
+							<reasonCode code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.102.1" codeSystemName="Ortodontilise või hambaravi lõpetamise põhjus" displayName="planeeritud ravi lõpetatud"/>
+						</act>
+					</entry>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN" negationInd="false">
+							<code code="90910008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Saneeritud"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="DOC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.5" codeSystemName="Sektsiooni kodeering" displayName="Väljastatud dokumendid"/>
+					<title>VÄLJASTATUD DOKUMENDID</title>
+					<text>
+						<list>
+							<item>Töövõimetuslehed: 
+								haigusleht nr 0089076 perioodil 17.10.2009 kuni 25.10.2009, 1.11.2009 kuni 5.11.2009
+							</item>
+							<item>17.10.2009 Teatis: Teatise liik nr 12322313 Asutuse nimetus</item>
+							<item>18.10.2009 Teatis: Teatise liik nr 44443333 Asutuse nimetus</item>
+							<item>Terviseseisundi kirjeldus</item>
+						</list>
+					</text>
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<code code="CIW" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.2" codeSystemName="Sündmuse liik" displayName="TVL väljastamine"/>
+							<entryRelationship typeCode="COMP">
+								<act moodCode="EVN" classCode="ACT">
+									<code code="CIWPER" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.2" codeSystemName="Sündmuse liik" displayName="TVL vabastamise periood"/>
+									<effectiveTime>
+										<low value="20091017"/>
+										<high value="20091025"/>
+									</effectiveTime>
+								</act>
+							</entryRelationship>
+							<entryRelationship typeCode="COMP">
+								<act moodCode="EVN" classCode="ACT">
+									<code code="CIWPER" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.2" codeSystemName="Sündmuse liik" displayName="TVL vabastamise periood"/>
+									<effectiveTime>
+										<low value="20091101"/>
+										<high value="20091105"/>
+									</effectiveTime>
+								</act>
+							</entryRelationship>
+							<reference typeCode="REFR">
+								<externalDocument classCode="DOC" moodCode="EVN">
+									<id root="1.3.6.1.4.1.28284.6.2.4.8" extension="0089076"/>
+									<code code="CIW" codeSystem="1.3.6.1.4.1.28284.6.2.2.2.1" codeSystemName="Dokumendi tüüp (DL väline)" displayName="Töövõimetuseht">
+										<qualifier>
+											<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.14.1" codeSystemName="Töövõimetuslehe liik" displayName="haigusleht"/>
+										</qualifier>
+									</code>
+								</externalDocument>
+							</reference>
+						</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<code code="INFO" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.2" codeSystemName="Sündmuse liik" displayName="Teatise väljastamine"/>
+							<effectiveTime value="20091017"/>
+							<participant typeCode="TRC">
+								<participantRole classCode="ROL">
+									<playingEntity classCode="ENT" determinerCode="INSTANCE">
+										<name>
+											Asutuse nimetus
+										</name>
+									</playingEntity>
+								</participantRole>
+							</participant>
+							<reference typeCode="REFR">
+								<externalDocument classCode="DOC" moodCode="EVN">
+									<id root="1.3.6.1.4.1.28284.6.2.4.6" extension="12322313"/>
+									<code code="INFO" codeSystem="1.3.6.1.4.1.28284.6.2.2.2.1" codeSystemName="Dokumendi tüüp (DL väline)" displayName="Teatis">
+										<originalText>
+											Teatise nimetus
+										</originalText>
+									</code>
+								</externalDocument>
+							</reference>
+						</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<code code="INFO" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.2" codeSystemName="Sündmuse liik" displayName="Teatise väljastamine"/>
+							<effectiveTime value="20091018"/>
+							<participant typeCode="TRC">
+								<participantRole classCode="ROL">
+									<playingEntity classCode="ENT" determinerCode="INSTANCE">
+										<name>
+											Asutuse nimetus
+										</name>
+									</playingEntity>
+								</participantRole>
+							</participant>
+							<reference typeCode="REFR">
+								<externalDocument classCode="DOC" moodCode="EVN">
+									<id root="1.3.6.1.4.1.28284.6.2.4.6" extension="44443333"/>
+									<code code="INFO" codeSystem="1.3.6.1.4.1.28284.6.2.2.2.1" codeSystemName="Dokumendi tüüp (DL väline)" displayName="Teatis">
+										<originalText>
+											Teatise nimetus
+										</originalText>
+									</code>
+								</externalDocument>
+							</reference>
+						</act>
+					</entry>
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<code code="HEALTH" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.2" codeSystemName="Sündmuse liik" displayName="Terviseseisundi kirjelduse väljastamine"/>
+							<text>Terviseseisundi kirjeldus</text>
+						</act>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="REGIME" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.5" codeSystemName="Sektsiooni kodeering" displayName="Režiimi ja ravialased soovitused"/>
+					<title>Ravijärgsed soovitused</title>
+					<text>
+						<paragraph ID="REGSUM">
+							<content>
+								Ravijärgsed soovitused
+							</content>
+						</paragraph>
+					</text>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="DIR" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.5" codeSystemName="Sektsiooni kodeering" displayName="Vastuvõtule pöördumine"/>
+					<title>Vastuvõtule pöördumine</title>
+					<text>
+						<paragraph ID="REC">
+							<content>september-oktoober 2010</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<encounter classCode="ENC" moodCode="EVN">
+							<effectiveTime value="20100901"/>
+						</encounter>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="REM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.5" codeSystemName="Sektsiooni kodeering" displayName="Märkused"/>
+					<title>MÄRKUSED</title>
+					<text>
+						<paragraph ID="REM">
+							<content>Märkused vabas vormis</content>
+						</paragraph>
+					</text>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>

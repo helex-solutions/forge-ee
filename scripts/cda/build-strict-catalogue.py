@@ -52,7 +52,9 @@ The catalogue also lists, per entry, the ids its page acts on ('select ENTRY id 
 ids a template or script builds ('select ENTRY id-prefix TOKEN'): every #id its CSS selects, every #id or
 getElementById its scripts name, and every id its own markup writes. A document carrying one fails the render.
 """
+import functools
 import hashlib
+import importlib.util
 import json
 import posixpath
 import re
@@ -232,6 +234,19 @@ LINKED_CSS = {
 }
 
 
+@functools.lru_cache(None)
+def module_bytes(name):
+    """The bytes of a stylesheet, or None. The pictures of the teeth are not in the repository: the build makes that
+    module from the published stylesheets, and so does this."""
+    if name == 'strict/teeth.xsl':
+        spec = importlib.util.spec_from_file_location('teeth', Path(__file__).with_name('make-teeth.py'))
+        teeth = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(teeth)
+        return teeth.module(teeth.read()).encode('utf-8')
+    path = XSL_ROOT / name
+    return path.read_bytes() if path.is_file() else None
+
+
 def linked_css(place, address):
     if address not in LINKED_CSS:
         raise ValueError(f'{place}: the page loads CSS that is not published with it')
@@ -355,7 +370,7 @@ def selected_ids(files):
     render, since the page's CSS or script would act on the document's element."""
     exact, prefixes = set(), set()
     for f in files:
-        text = (XSL_ROOT / f).read_text(encoding='utf-8')
+        text = module_bytes(f).decode('utf-8')
         css = text if '/css/' in f else ''.join(re.findall(r'<style[^>]*>(.*?)</style>', text, re.S))
         css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
         css = re.sub(r'\{[^{}]*\}', ' ', css)
@@ -659,11 +674,10 @@ def build():
             trees[file] = parse(data)
         pins = dict(spec['compile_files'])
         for module in modules:
-            path = XSL_ROOT / module
-            if module in pins or not path.is_file():
+            data = module_bytes(module)
+            if module in pins or data is None:
                 errors.append(f'{source.name}: module {module} is missing or already in the closure')
                 continue
-            data = path.read_bytes()
             pins[module] = hashlib.sha256(data).hexdigest()
             out.append('\t'.join(['resource', name, module, pins[module]]))
             trees[module] = parse(data)
@@ -677,10 +691,10 @@ def build():
                 imported = posixpath.normpath(posixpath.join(posixpath.dirname(importing), element.attrs['href']))
                 if imported.startswith('strict/') and imported in pins:
                     continue
-                if not imported.startswith('strict/') or not (XSL_ROOT / imported).is_file():
+                if not imported.startswith('strict/') or module_bytes(imported) is None:
                     errors.append(f'{source.name}: {importing} imports {imported}, which cannot be pinned')
                     continue
-                data = (XSL_ROOT / imported).read_bytes()
+                data = module_bytes(imported)
                 pins[imported] = hashlib.sha256(data).hexdigest()
                 out.append('\t'.join(['resource', name, imported, pins[imported]]))
                 trees[imported] = parse(data)

@@ -22,7 +22,7 @@ import org.jsoup.parser.Parser;
 import org.junit.jupiter.api.Test;
 
 /**
- * HTML policy rule 30, over every entry of every document of main.xsl: one entry is denied, unknown, cancelled or in a
+ * HTML policy rule 30, over every entry of every document of main.xsl and of the dental pages: one entry is denied, unknown, cancelled or in a
  * denied relation. Then it is named once with the words, nothing else of it is shown, and the rest of the page is what
  * it was, each cell in its own column.
  */
@@ -40,7 +40,7 @@ class StrictMainEntriesTest {
     /** A question whose yes or no is its negationInd; the lists of the published samples, read one by one. */
     private static final String ANSWERS = "SNOR|TIRED|BRHALTS|VMR|REACH_CECUM|168395004|163151002|278651003|251333000"
             + "|228366006|432415000|762988003|18629005|51481005|278430006|159828007|129429009|69840006|289908002"
-            + "|427314002|171074006|416234007";
+            + "|427314002|171074006|416234007|90910008";
 
     static Document parsed(byte[] cda) {
         var document = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", Parser.xmlParser());
@@ -107,6 +107,7 @@ class StrictMainEntriesTest {
     private static Map<String, Integer> cells(Document page, boolean signed) {
         Document drawn = page.clone();
         drawn.select("div:has(> h3:containsOwn(Dokumendi ülejäänud andmed))").remove();
+        chart(drawn).forEach(Element::empty);
         var found = new HashMap<String, Integer>();
         for (Element table : drawn.select("table")) {
             var top = new HashMap<Integer, String>();
@@ -142,6 +143,33 @@ class StrictMainEntriesTest {
             }
         }
         return found;
+    }
+
+    /** The 32 places of the chart of the teeth on a dental page, which has the words in the place of a tooth too. */
+    private static List<Element> chart(Document page) {
+        return page.select("table").stream()
+                .filter(table -> table.select("> tbody > tr").size() == 2
+                        && table.select("> tbody > tr > td").size() == 32)
+                .flatMap(table -> table.select("> tbody > tr > td").stream())
+                .toList();
+    }
+
+    /** What the chart loses without the words, and whether it has the words for a tooth that the entry names. */
+    private static String chart(Document whole, Document page, Element entry) {
+        var before = chart(whole);
+        var after = chart(page);
+        if (before.size() != after.size()) return "a chart of " + after.size();
+        Element named = entry;
+        while (named != null && named.selectFirst("> targetSiteCode[code~=^L?[1-8][1-8]$]") == null)
+            named = named.parent();
+        boolean marked = after.isEmpty() || named == null;
+        for (int i = 0; i < after.size(); i++) {
+            String was = before.get(i).html(), is = after.get(i).html();
+            if (!was.equals(is) && !after.get(i).text().contains(WORDS))
+                return "the place " + after.get(i).text();
+            marked |= !was.equals(is);
+        }
+        return marked ? "" : "no place for " + named.select("> targetSiteCode").eachAttr("code");
     }
 
     private static int number(String span) {
@@ -269,6 +297,8 @@ class StrictMainEntriesTest {
                             while (shown.find())
                                 if (!(vaccination && shown.group().contains("17.11.1937: [")))
                                     wrong.add(where + "shown: " + shown.group());
+                            String place = chart(whole, page, e);
+                            if (!place.isEmpty()) wrong.add(where + "in the chart: " + place);
                             var names = named(page);
                             var old = named(whole);
                             int
@@ -346,7 +376,7 @@ class StrictMainEntriesTest {
         // Each document once, with the last version that draws it.
         var documents = new LinkedHashMap<String, StrictPages.Page>();
         for (var page : new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root).pages)
-            if (page.entry().matches("(1\\.0/[\\d.]+|[2-9]\\.\\d)/main\\.xsl"))
+            if (page.entry().matches("(1\\.0/[\\d.]+|[2-9]\\.\\d)/(main|hambakaart|hambastaatus)\\.xsl"))
                 documents.put(page.document().toString(), page);
         assertTrue(documents.size() > 12, "documents: " + documents.size());
         // A consent has rules of its own, in StrictMainTest.

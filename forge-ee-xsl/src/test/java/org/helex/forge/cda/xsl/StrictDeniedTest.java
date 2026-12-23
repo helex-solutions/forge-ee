@@ -103,7 +103,72 @@ class StrictDeniedTest {
     /** The modules of these pages place the words themselves, and have tests of their own. */
     private static boolean ownWay(String entry) {
         return OWN_WAY.contains(entry.substring(entry.indexOf('/') + 1))
-                || StrictCatalogue.pinned().entry(entry).modules().stream().anyMatch(m -> m.contains("controls-main"));
+                || StrictCatalogue.pinned().entry(entry).modules().stream()
+                        .anyMatch(m -> m.contains("controls-main") || m.equals("strict/dental.xsl"));
+    }
+
+    /** What the marking writes into a stylesheet must be read by its prefixes, which are not the same everywhere. */
+    @Test
+    void theMarkingFitsEveryPrefixOfTheStylesheets() throws Exception {
+        Map<String, List<String>> entries = new java.util.TreeMap<>();
+        for (Path file : documents()) {
+            byte[] cda = Files.readAllBytes(file);
+            String entry;
+            try {
+                entry = CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).entry();
+            } catch (org.helex.forge.cda.CdaXmlException refused) {
+                assertTrue(!String.valueOf(refused).contains("RENDER_FAILED"), file + ": " + refused);
+                continue;
+            }
+            String sheet = new String(
+                    CdaStylesheets.class
+                            .getResourceAsStream(CdaStylesheets.XSL_ROOT + entry)
+                            .readAllBytes(),
+                    StandardCharsets.UTF_8);
+            var bound = java.util.regex.Pattern.compile("xmlns:(\\w+)=[\"']urn:hl7-org:v3[\"']")
+                    .matcher(sheet);
+            var prefixes = new java.util.TreeSet<String>();
+            while (bound.find()) prefixes.add(bound.group(1));
+            entries.computeIfAbsent(prefixes.toString(), p -> new ArrayList<>()).add(entry);
+        }
+        assertTrue(
+                entries.containsKey("[ns]") && entries.containsKey("[urn]"),
+                entries.keySet().toString());
+        assertTrue(
+                entries.get("[ns]").contains("8.0/hambakaart.xsl"),
+                entries.get("[ns]").toString());
+    }
+
+    /** The laboratory table of tsk_t.xsl is the shared one, so this definition decides there and nowhere else on the page. */
+    @Test
+    void aDeniedLabResultGivesWayOnThePageForAHealthProfessional() throws Exception {
+        var seen = new java.util.TreeSet<String>();
+        for (Path file : documents()) {
+            if (!file.toString().contains("strict-tsk-t") && !file.toString().contains("Tervishoiutootaja")) continue;
+            for (String mark : List.of("denied", "UNK", "cancelled", "nullified")) {
+                Document cda = parse(Files.readAllBytes(file));
+                var results = new ArrayList<Element>();
+                for (Element result : cda.select("section:has(> code[code=ANA]) observation:has(> value[value])")) {
+                    result.selectFirst("> value").attr("value", "" + (70001 + results.size()));
+                    results.add(result);
+                }
+                if (results.isEmpty()) continue;
+                var page = CdaStylesheets.renderStrict(
+                        cda.outerHtml().getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS);
+                if (!page.entry().endsWith("/tsk_t.xsl") || !page.html().contains("70001")) continue;
+                Element result = results.get(0);
+                if (mark.equals("denied")) result.attr("negationInd", "true");
+                else if (mark.equals("UNK")) result.attr("nullFlavor", "UNK");
+                else status(result, mark);
+                String html = page(cda).html();
+                assertTrue(!html.contains("70001"), file.getFileName() + " " + mark);
+                if (results.size() > 1)
+                    assertEquals(
+                            page.html().contains("70002"), html.contains("70002"), file.getFileName() + " " + mark);
+                seen.add(page.entry() + " " + mark);
+            }
+        }
+        assertTrue(seen.size() >= 8, seen.toString());
     }
 
     private interface Drawn {

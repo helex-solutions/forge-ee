@@ -314,6 +314,10 @@ final class StrictEvidence {
                 for (var value : pathologyValues(strict, heading)) value.empty();
                 pathologyHeading(strict, heading).forEach(Element::empty);
             }
+        if (entry.modules().contains("strict/dental.xsl")) {
+            removeChart(strict, name);
+            removeToothWithoutWork(strict);
+        }
         if (name.equals("4.0/epikriis.xsl")) removeAddedResults(page, strict);
         number(page);
         number(strict);
@@ -335,6 +339,32 @@ final class StrictEvidence {
                             + "\" stands under \"" + (heading == null ? "" : heading.text())
                             + "\", on the screen under \""
                             + (cell.getValue() == null ? "" : cell.getValue().text()) + "\"");
+        }
+    }
+
+    /**
+     * The chart of the teeth is a table on the strict page alone (HTML policy rule 7): the published page sets the same
+     * places by coordinates, so it has no cells to compare. {@code StrictDentalTest} checks what stands in each place.
+     */
+    private static void removeChart(Document strict, String name) {
+        var charts = strict.select("table").stream()
+                .filter(table -> table.select("> tbody > tr").size() == 2
+                        && table.select("> tbody > tr").stream()
+                                .allMatch(row -> row.select("> td").size() == 16))
+                .toList();
+        assertEquals(1, charts.size(), name + ": charts");
+        charts.get(0).remove();
+    }
+
+    /**
+     * The published page gives a diagnosis without work the picture of the whole mouth, also when it names a tooth. The
+     * strict page has the number of the tooth there, so that cell alone has no counterpart.
+     */
+    private static void removeToothWithoutWork(Document strict) {
+        for (var row : strict.select("table:has(> tbody > tr > th:containsOwn(Visiidi kuupäev)) > tbody > tr")) {
+            var cells = row.select("> td");
+            int work = cells.size() - 2;
+            if (work >= 2 && !cells.get(work).hasText()) cells.get(work - 2).empty();
         }
     }
 

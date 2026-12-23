@@ -1428,11 +1428,10 @@ final class StrictInstrumenter {
         parts.getParentNode().insertBefore(choose, parts);
     }
 
-    /** What the document does not record, in its language. */
-    private static final String NOT_RECORDED =
-            "for $l in upper-case(string(/urn:ClinicalDocument/urn:languageCode/@code))"
-                    + " return if ($l = 'RUS') then '[не указано]' else if ($l = 'ENG') then '[not recorded]'"
-                    + " else '[ei ole märgitud]'";
+    /** What the document does not record, in its language. Without a prefix: the dental stylesheets have another one. */
+    private static final String NOT_RECORDED = "for $l in upper-case(string(/*:ClinicalDocument/*:languageCode/@code))"
+            + " return if ($l = 'RUS') then '[не указано]' else if ($l = 'ENG') then '[not recorded]'"
+            + " else '[ei ole märgitud]'";
 
     /** Writes this before the first answer when the test holds, in a cell when the answers are cells. */
     private static void answer(Element choose, Element first, String test, Element written) {
