@@ -1045,7 +1045,8 @@ class StrictCertificatemainTest {
     }
 
     /**
-     * Every pair of decisions: a consent stands only for one that is clear, beside no refusal that may be about the same. A
+     * Every pair of decisions: a consent stands only for one that is clear, beside no refusal that may be about the same, a
+     * stopped one included. A
      * refusal written as "1" is one too, and a name in other letters or with another kind of space is the same name.
      */
     @ParameterizedTest
@@ -1062,7 +1063,8 @@ class StrictCertificatemainTest {
             }
 
             boolean opposes(One other) {
-                return valid
+                // A refusal that was stopped may still hold (product owner, 2026-12-23).
+                return (valid || !consent())
                         && consent() != other.consent()
                         && (name.isEmpty() || other.name.isEmpty() || same().equals(other.same()));
             }
@@ -1088,6 +1090,86 @@ class StrictCertificatemainTest {
                 String lines = "Tervishoiuteenuse tahteavalduse otsus " + one.line(two) + two.line(one);
                 assertTrue(page.contains(lines), one + " " + two + ": " + page);
             }
+    }
+
+    /** A refusal in each form that leaves open whether it still holds, by what is unclear in it. */
+    private static java.util.Map<String, String> doubtful(String refusal) {
+        String open = refusal.replaceAll("<statusCode[^>]*/>|(?s)<effectiveTime\\b.*?</effectiveTime>", "");
+        var out = new java.util.LinkedHashMap<String, String>();
+        for (String status : List.of("held", "suspended", "aborted", " Held\u00a0"))
+            out.put(status, open.replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode code=\"" + status + "\"/>"));
+        for (String end : List.of("value=\"2025\"", "value=\"\"", "nullFlavor=\"UNK\"", "value=\"20251399\""))
+            out.put(
+                    end,
+                    open.replaceFirst(
+                            "(</code>|<code [^>]*/>)", "$1<effectiveTime><high " + end + "/></effectiveTime>"));
+        out.put("nullFlavor", open.replaceFirst("negationInd=", "nullFlavor=\"UNK\" negationInd="));
+        out.put("mood", open.replaceFirst("moodCode=\"EVN\"", "moodCode=\"RQO\""));
+        out.put("mark", open.replaceFirst("negationInd=\"true\"", "negationInd=\"jah\""));
+        out.values().forEach(one -> assertFalse(one.equals(open), one));
+        return out;
+    }
+
+    private static List<String> withdrawn(String refusal) {
+        return java.util.stream.Stream.of("cancelled", "nullified", "obsolete", "\u00a0Obsolete")
+                .map(status -> refusal.replaceAll("<statusCode[^>]*/>", "")
+                        .replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode code=\"" + status + "\"/>"))
+                .toList();
+    }
+
+    /**
+     * Beside a refusal that is paused, or that nobody can read, a consent for the same has the words too; beside one that was
+     * cancelled or replaced it stands (product owner, 2026-12-23).
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aConsentGivesWayToARefusalInDoubt(String version) throws Exception {
+        var samples = new ArrayList<>(List.of(ORGANS));
+        if (before(version, "7.0")) samples.add(SHARING + "valisriigis-4.0");
+        if (!before(version, "7.0")) samples.add(SHARING + "valisriigis_jah-7.0");
+        if (!before(version, "6.1")) samples.add(SHARING + "KM_jah-7.0");
+        for (String name : samples) {
+            // The text of the cross-border sample repeats the countries and dates, and stays as it is.
+            String xml = new String(sample(version, name), StandardCharsets.UTF_8);
+            if (name.endsWith("valisriigis-4.0")) xml = xml.replaceAll("(?s)<list>.*</list>", "");
+            var entry = java.util.regex.Pattern.compile(
+                            "(?s)<entry\\b(?:(?!</entry>).)*?negationInd=\"false\".*?</entry>")
+                    .matcher(xml);
+            assertTrue(entry.find(), name);
+            String consent = entry.group(), refusal = consent.replace("negationInd=\"false\"", "negationInd=\"true\"");
+            for (var other : doubtful(refusal).entrySet())
+                for (String both : List.of(consent + other.getValue(), other.getValue() + consent)) {
+                    String page = squeezed(strict(xml.replace(consent, both).getBytes(StandardCharsets.UTF_8))
+                            .body()
+                            .text());
+                    String what = version + " " + name + " " + other.getKey() + ": " + page;
+                    if (textOnly(name)) assertTrue(page.endsWith(WORDS), what);
+                    else {
+                        String line = (name.equals(ORGANS) ? ORGANS_NAME + ": " : "Riik: Austria ") + WORDS;
+                        assertEquals(2, count(page, line), what);
+                        assertFalse(page.contains("Riik: Austria Kehtivuse"), what);
+                    }
+                }
+            for (String other : withdrawn(refusal)) {
+                String page =
+                        squeezed(strict(xml.replace(consent, consent + other).getBytes(StandardCharsets.UTF_8))
+                                .body()
+                                .text());
+                String what = version + " " + name + ": " + page;
+                // These pages have no line for a decision, so any refusal withholds the whole.
+                if (textOnly(name)) assertTrue(page.endsWith(WORDS), what);
+                else if (name.equals(ORGANS))
+                    assertTrue(page.contains(ORGANS_NAME + ": nõusolek " + ORGANS_NAME + ": " + WORDS), what);
+                else {
+                    assertEquals(1, count(page, "Riik: Austria " + WORDS), what);
+                    assertEquals(1, count(page, "Riik: Austria Kehtivuse algus:"), what);
+                }
+            }
+        }
+    }
+
+    private static boolean textOnly(String name) {
+        return name.endsWith("jah-7.0") && !name.equals(ORGANS);
     }
 
     /** A refusal that has no line of its own still contradicts a consent under its name, wherever it stands. */
@@ -1552,7 +1634,7 @@ class StrictCertificatemainTest {
 
     /**
      * A country with a consent in one entry and a refusal in another has the words for both, and no box of a consent. One that is
-     * cancelled or unclear by itself contradicts nothing.
+     * cancelled contradicts nothing.
      */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
@@ -1573,7 +1655,7 @@ class StrictCertificatemainTest {
         String nowhere = refusal.replaceAll("(?s)<participant\\b.*?</participant>", "");
         for (String other : List.of(refusal, cancelled, unknown, written, nowhere)) {
             assertFalse(other.equals(consent));
-            boolean clear = other.equals(cancelled) || other.equals(unknown);
+            boolean clear = other.equals(cancelled);
             for (String both : List.of(consent + other, other + consent)) {
                 String page = strict(xml.replace(consent, both).getBytes(StandardCharsets.UTF_8))
                         .body()

@@ -25,9 +25,6 @@ class StrictStatusTest {
             List.of("completed", "cancelled"),
             List.of("nullified\u00a0", "active"));
 
-    /** These read a status with ordinary white space alone; {@code strict/status.xsl} is there for them too. */
-    private static final String NOT_YET = ".*/(elustamine|tsk_t)\\.xsl";
-
     @Test
     void aCancelledDiagnosisIsNotShownHoweverItsStatusIsWritten() throws Exception {
         Path root = Path.of(StrictStatusTest.class
@@ -36,7 +33,7 @@ class StrictStatusTest {
         var seen = new ConcurrentSkipListSet<String>();
         var wrong = new ConcurrentSkipListSet<String>();
         new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root)
-                .pages.parallelStream().filter(page -> !page.entry().matches(NOT_YET)).forEach(page -> {
+                .pages.parallelStream().forEach(page -> {
                     try {
                         check(page.entry(), page.cda(), seen, wrong);
                     } catch (Exception failure) {
@@ -46,6 +43,8 @@ class StrictStatusTest {
         assertEquals("", String.join("\n", wrong));
         for (String entry : List.of(
                 "9.0/main.xsl",
+                "9.0/elustamine.xsl",
+                "9.0/tsk_t.xsl",
                 "9.0/hambakaart.xsl",
                 "9.0/synniepikriis.xsl",
                 "9.0/vastusSaatekirjale.xsl",

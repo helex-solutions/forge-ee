@@ -42,9 +42,9 @@
     xmlns:map="http://www.w3.org/2005/xpath-functions/map"
     xmlns:ns="urn:hl7-org:v3"
     xmlns:fr="urn:forge-strict:resuscitation"
-    xmlns:forge="urn:forge-strict"
+    xmlns:forge="urn:forge-strict" xmlns:fs="urn:forge-strict:status"
     exclude-result-prefixes="#all">
-
+  <xsl:import href="status.xsl"/>
   <xsl:mode name="fr:tag" on-no-match="shallow-copy"/>
   <xsl:mode name="fr:page" on-no-match="shallow-copy"/>
   <xsl:mode name="fr:join" on-no-match="shallow-copy"/>
@@ -168,7 +168,7 @@
 
   <xsl:function name="fr:status" as="xs:string*">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="$e/ns:statusCode/@code ! lower-case(replace(., '^[\s\p{Z}]+|[\s\p{Z}]+$', ''))"/>
+    <xsl:sequence select="$e/fs:status(.)"/>
   </xsl:function>
 
   <!--
@@ -1119,7 +1119,7 @@
               and not($names/@code = ('12.14', '12.16') and $s/ancestor::ns:section[1]/ns:code/@code = 'CPR')
               and (self::ns:procedure or empty(($facts, .//*[fr:is-statement(.)])))
               or exists(($names, ns:code)/ns:originalText[normalize-space(.)][not($shown(@fr-id || 't'))])"/>
-          <xsl:variable name="other" select="ns:statusCode/@code[not(lower-case(replace(., '^[\s\p{Z}]+|[\s\p{Z}]+$', '')) = ('', 'active', 'completed', 'new', 'normal', 'aborted'))]/string()"/>
+          <xsl:variable name="other" select="ns:statusCode/@code[not(lower-case(replace(., '[\s\p{Z}\p{Cf}]', '')) = ('', 'active', 'completed', 'new', 'normal', 'aborted'))]/string()"/>
           <xsl:if test="exists(($lost, $below, $other)) or $unnamed or ($failure and not($shown($names/@fr-id || 'n'))) or fr:unknown(.) and not($named-there)">
             <li>
               <xsl:if test="normalize-space($name)"><b><xsl:value-of select="$name"/></b></xsl:if>

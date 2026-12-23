@@ -28,9 +28,9 @@
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema"
-    xmlns:urn="urn:hl7-org:v3" xmlns:forge="urn:forge-strict"
+    xmlns:urn="urn:hl7-org:v3" xmlns:forge="urn:forge-strict" xmlns:fs="urn:forge-strict:status"
     exclude-result-prefixes="#all">
-
+  <xsl:import href="status.xsl"/>
   <!-- Set by the renderer for each render: the place of the unprocessable words needs it. -->
   <xsl:param name="forge-strict-nonce"/>
 
@@ -429,7 +429,7 @@
   </xsl:function>
   <xsl:function name="forge:void" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="exists($act[@nullFlavor or urn:statusCode/lower-case(replace(string(@code), '^[\s\p{Z}]+|[\s\p{Z}]+$', '')) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete')
+    <xsl:sequence select="exists($act[@nullFlavor or fs:status(.) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete')
             or @moodCode[upper-case(normalize-space(.)) != 'EVN'] or forge:unread-end(.)])"/>
   </xsl:function>
 
@@ -537,25 +537,25 @@
   </xsl:function>
 
   <!-- Whether a line can say its decision. Of a consent and a refusal under one name, or
-       of which one has no name, nobody can say which holds for what. That goes for a decision anywhere in the document that
-       is not in doubt by itself, also one that has no line of its own; and for a refusal written in another way (1, TRUE). -->
+       of which one has no name, nobody can say which holds for what. That goes for a decision anywhere in the document, also
+       one that has no line of its own, and for a refusal in doubt or written in another way (1, TRUE); not for a consent in doubt. -->
   <xsl:function name="forge:clear" as="xs:boolean">
     <xsl:param name="line" as="element()"/>
     <xsl:sequence select="exists($line/self::urn:act[@negationInd = ('true', 'false')][not(forge:void(.))])
-        and (every $other in $line/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[@negationInd][not(forge:void(.))]
-              [if ($line/@negationInd = 'false') then lower-case(normalize-space(@negationInd)) = ('true', '1') else @negationInd = 'false']
+        and (every $other in $line/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[@negationInd]
+              [if ($line/@negationInd = 'false') then forge:may-refuse(.) and not(forge:gone(.)) else @negationInd = 'false' and not(forge:void(.))]
               /forge:same(string(urn:code[1]/@displayName))
             satisfies not($other = '' or forge:same(forge:matter($line)) = ($other, '')))"/>
   </xsl:function>
 
   <!-- Whether a consent of a cross-border declaration and a refusal in another entry are for one country, or one of them names
        none. Nobody can say which holds, as for one name in forge:clear. A consent in an entry that is denied is a refusal here.
-       A refusal that is itself in doubt contradicts nothing. -->
+       A refusal that is itself in doubt may still hold; one that is withdrawn or replaced does not (product owner, 2026-12-23). -->
   <xsl:function name="forge:contradicted" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
     <xsl:sequence select="$act/@negationInd = 'false' and (some $other in
-        $act/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[lower-case(normalize-space(@negationInd)) = ('true', '1')
-            or forge:denied-entry(ancestor::urn:entry[1])][not(forge:void(.))]
+        $act/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[forge:may-refuse(.)
+            or forge:denied-entry(ancestor::urn:entry[1])][not(forge:gone(.))]
         satisfies forge:one-place(forge:places($act), forge:places($other)))"/>
   </xsl:function>
   <!-- One that has its code alone and one that has its name alone may be the same: the page has no list to tell. -->
@@ -991,5 +991,16 @@
   <xsl:function name="forge:said" as="xs:string">
     <xsl:param name="node" as="node()"/>
     <xsl:sequence select="string-join($node//text()[not(forge:between(.))])"/>
+  </xsl:function>
+
+  <!-- Whether a decision was withdrawn or replaced by another. One that is paused, stopped or cannot be read may still hold. -->
+  <xsl:function name="forge:gone" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="fs:status($act) = ('cancelled', 'nullified', 'obsolete')"/>
+  </xsl:function>
+  <!-- Whether an act has a mark that refuses, or one that nobody can read. -->
+  <xsl:function name="forge:may-refuse" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="exists($act/@negationInd[not(lower-case(normalize-space(.)) = ('false', '0'))])"/>
   </xsl:function>
 </xsl:stylesheet>

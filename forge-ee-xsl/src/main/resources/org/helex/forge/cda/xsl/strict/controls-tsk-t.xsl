@@ -52,10 +52,10 @@
     xmlns:ext="urn:hl7-EE-DL-Ext:v1"
     xmlns:fl="urn:forge-strict:labs"
     xmlns:ft="urn:forge-strict:tsk-t"
-    xmlns:forge="urn:forge-strict"
+    xmlns:forge="urn:forge-strict" xmlns:fs="urn:forge-strict:status"
     xpath-default-namespace="urn:hl7-org:v3"
     exclude-result-prefixes="#all">
-
+  <xsl:import href="status.xsl"/>
   <!-- The published stylesheet strips white space everywhere, which would join the words of two marked runs. -->
   <xsl:preserve-space elements="urn:paragraph urn:content urn:caption urn:item urn:td urn:th"/>
 
@@ -1442,7 +1442,7 @@
 
   <xsl:function name="ft:status" as="xs:string*">
     <xsl:param name="e" as="element()*"/>
-    <xsl:sequence select="$e/statusCode/@code/lower-case(replace(., '^[\s\p{Z}]+|[\s\p{Z}]+$', ''))"/>
+    <xsl:sequence select="$e/fs:status(.)"/>
   </xsl:function>
 
   <!-- A booking, a referral or the next vaccination that does not take place as it stands. -->
