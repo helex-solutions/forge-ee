@@ -327,6 +327,7 @@ class StrictCertificatemainTest {
                         "forge-will",
                         "forge-whole-will",
                         "forge-decision",
+                        "forge-lines",
                         "node() mode forge:decided priority ",
                         "forge-refused",
                         "forge-words",
@@ -334,11 +335,11 @@ class StrictCertificatemainTest {
                         "radio",
                         "radiobutton",
                         "subdata",
-                        will + " willhealthcare_epSOS priority 5",
-                        will + " willhealthcare_epSOS priority 6",
+                        will + "_epSOS priority 5",
+                        will + "_epSOS priority 6",
                         will + " willhealthcare_epSOS willhealthcare_record_sharing priority 2",
-                        will + " willhealthcare_epSOS willhealthcare_record_sharing priority 3",
-                        will + " priority 1",
+                        will + "_epSOS willhealthcare_record_sharing priority 3",
+                        will + " priority 7",
                         will + "_record_sharing priority 1",
                         will + "_epSOS priority 1",
                         will + "_epSOS priority 4",
@@ -900,8 +901,9 @@ class StrictCertificatemainTest {
                 consent,
                 "(?s)(<entry\\b.*?</entry>)",
                 "$1<entry><act negationInd=\"true\"><code code=\"x\"/></act></entry>");
-        String shown = marked(both, 1, version);
-        assertFalse(shown.contains("Otsus: "), shown);
+        // Nobody can say what a refusal without a name is about.
+        String shown = marked(both, 2, version);
+        assertFalse(shown.contains(": nõusolek") || shown.contains(": keeldumine"), shown);
     }
 
     /** No line stands above a consent when another decision, or something about this one, says that it is none. */
@@ -952,7 +954,137 @@ class StrictCertificatemainTest {
                 var rendered = CdaStylesheets.renderStrict(shape.getValue(), StrictEvidence.OPTIONS);
                 String page = squeezed(Jsoup.parse(rendered.html()).body().text());
                 assertTrue(rendered.unprocessedParts() > 0, what + ": " + page);
-                assertFalse(page.contains("Otsus: "), what + ": " + page);
+                if (!name.startsWith(WILL)) {
+                    assertFalse(page.contains("Otsus: "), what + ": " + page);
+                    continue;
+                }
+                // On organs, the body or blood the words stand in the place of the decision, and hide no other.
+                boolean other = List.of("nested refusal", "no act").contains(shape.getKey());
+                assertEquals(1, count(page, "Otsus: " + WORDS), what + ": " + page);
+                assertEquals(other ? 1 : 0, count(page, ": nõusolek"), what + ": " + page);
+            }
+        }
+    }
+
+    private static final String ORGANS_NAME = "Nõusolek loovutada surmajärgselt elundeid või kudesid siirdamiseks";
+
+    private static String decision(String negation, String name, String content) {
+        return "<entry><act classCode=\"ACT\" moodCode=\"EVN\" negationInd=\"" + negation + "\"><code code=\"9\""
+                + (name.isEmpty() ? "" : " displayName=\"" + name + "\"") + "/>" + content + "</act></entry>";
+    }
+
+    /** Rule 9f: several decisions have a line each, with the name of each, in the order of the document. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void severalDecisionsHaveALineEach(String version) throws Exception {
+        byte[] consent = sample(version, ORGANS);
+        String heading = "Tervishoiuteenuse tahteavalduse otsus ";
+        String own = ORGANS_NAME + ": nõusolek ";
+        String entry = "(?s)(<entry\\b.*?</entry>)";
+        String body = "Nõusolek surnukeha üleandmiseks õppe- ja teadustööks";
+        // Also when they agree, and the text stands once.
+        String page = page(replaced(consent, entry, "$1" + decision("false", body, "")));
+        assertTrue(page.contains(heading + own + body + ": nõusolek "), page);
+        assertEquals(1, count(page, "annan oma nõusoleku"), page);
+        page = page(replaced(consent, entry, "$1" + decision("true", body, "")));
+        assertTrue(page.contains(heading + own + body + ": keeldumine "), page);
+        page = page(replaced(consent, entry, decision("true", body, "") + "$1"));
+        assertTrue(page.contains(heading + body + ": keeldumine " + own), page);
+        // Two acts of one entry that agree too.
+        page = page(replaced(
+                consent,
+                entry,
+                "$1" + decision("false", "A", "</act><act negationInd=\"false\"><code displayName=\"B\"/>")));
+        assertTrue(page.contains(heading + own + "A: nõusolek B: nõusolek "), page);
+        // One in doubt has the words on its own line, and the others stay.
+        for (String doubt : List.of(
+                decision("true", body, "<statusCode code=\"cancelled\"/>"),
+                decision("false", body, "<statusCode code=\"obsolete\"/>"),
+                decision("false", body, "").replace("EVN", "INT"),
+                decision("false", body, "").replace("<act ", "<act nullFlavor=\"UNK\" "),
+                decision("false", body, "").replace("negationInd=\"false\"", ""),
+                decision("1", body, ""),
+                decision("false", body, "</act><act negationInd=\"true\"><code displayName=\"" + body + "\"/>"),
+                decision("false", body, "<effectiveTime><high value=\"2025\"/></effectiveTime>"))) {
+            page = marked(replaced(consent, entry, "$1" + doubt), 1, version + doubt);
+            assertTrue(page.contains(heading + own + body + ": " + WORDS), page);
+            page = marked(replaced(consent, entry, doubt + "$1"), 1, version + doubt);
+            assertTrue(page.contains(heading + body + ": " + WORDS + " " + own), page);
+        }
+        // Of a consent and a refusal under one name nobody can say which holds.
+        page = marked(replaced(consent, entry, "$1" + decision("true", ORGANS_NAME, "")), 2, version);
+        assertTrue(page.contains(heading + ORGANS_NAME + ": " + WORDS + " " + ORGANS_NAME + ": " + WORDS), page);
+        // A cancelled refusal contradicts nothing.
+        page = marked(
+                replaced(consent, entry, "$1" + decision("true", ORGANS_NAME, "<statusCode code=\"cancelled\"/>")),
+                1,
+                version);
+        assertTrue(page.contains(heading + own + ORGANS_NAME + ": " + WORDS), page);
+    }
+
+    /** Every pair of decisions: a consent stands only for one that is clear, beside no refusal that may be about the same. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "9.0"})
+    void noPairOfDecisionsSaysMoreThanItsRecord(String version) throws Exception {
+        byte[] sample = sample(version, ORGANS);
+        record One(boolean consent, String name, boolean valid) {
+            boolean opposes(One other) {
+                return valid
+                        && consent != other.consent
+                        && (name.isEmpty() || other.name.isEmpty() || name.equals(other.name));
+            }
+
+            String line(One other) {
+                String said = !valid || other.opposes(this) ? WORDS : consent ? "nõusolek" : "keeldumine";
+                return (name.isEmpty() ? "Otsus" : name) + ": " + said + " ";
+            }
+
+            String entry() {
+                return decision(consent ? "false" : "true", name, valid ? "" : "<statusCode code=\"aborted\"/>");
+            }
+        }
+        var ones = new ArrayList<One>();
+        for (boolean consent : List.of(true, false))
+            for (String name : List.of("Asi", "Muu", ""))
+                for (boolean valid : List.of(true, false)) ones.add(new One(consent, name, valid));
+        for (One one : ones)
+            for (One two : ones) {
+                String page = page(replaced(sample, "(?s)<entry\\b.*</entry>", one.entry() + two.entry()));
+                String lines = "Tervishoiuteenuse tahteavalduse otsus " + one.line(two) + two.line(one);
+                assertTrue(page.contains(lines), one + " " + two + ": " + page);
+            }
+    }
+
+    /** The words of a decision and of its end are in the language of the document, also of a cross-border one. */
+    @ParameterizedTest
+    @CsvSource({
+        "RUS,согласие,отказ,срок действия истёк,срок действия до",
+        "ENG,consent,refusal,was valid until,valid until"
+    })
+    void theDecisionIsInTheLanguageOfTheDocument(
+            String language, String consent, String refusal, String held, String holds) throws Exception {
+        for (String version : List.of("4.0", "6.1", "7.0", "9.0")) {
+            var wills = new ArrayList<>(List.of(ORGANS));
+            if (before(version, "7.0")) wills.add(SHARING + "valisriigis-4.0");
+            for (String name : wills) {
+                byte[] cda = replaced(
+                        written(sample(version, name), "value=\"20250601120000\"/>"),
+                        "languageCode code=\"[^\"]*\"",
+                        "languageCode code=\"" + language + "\"");
+                assertTrue(page(cda).contains("Otsus: " + consent + " "), version + page(cda));
+                assertTrue(
+                        page(ending(cda, "false", "20250401"))
+                                .contains("Otsus: " + consent + " (" + held + " 01.04.2025)"),
+                        version);
+                assertTrue(
+                        page(ending(cda, "false", "20260401"))
+                                .contains("Otsus: " + consent + " (" + holds + " 01.04.2026)"),
+                        version);
+                if (name.equals(ORGANS))
+                    assertTrue(
+                            page(all(cda, " negationInd=\"false\"", " negationInd=\"true\""))
+                                    .contains("Otsus: " + refusal + " "),
+                            version);
             }
         }
     }
@@ -1093,16 +1225,12 @@ class StrictCertificatemainTest {
                 page(ending(written(sample(version, blood), period.formatted("20300101")), "false", "20250401"))
                         .contains("Otsus: nõusolek (kehtis kuni 01.04.2025)"),
                 version);
-        // Two acts on one matter that end on different days, or of which one has no end, have the words.
+        // Each decision has its own end.
         byte[] first = written(ending(sample(version, ORGANS), "false", "20050401"), "value=\"20250601120000\"/>");
-        String entry = "$1<entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\">%s</act></entry>";
-        String high = "<effectiveTime><high value=\"%s\"/></effectiveTime>";
-        for (String other : List.of(high.formatted("20060401"), "")) {
-            String shown = marked(replaced(first, "(?s)(<entry\\b.*?</entry>)", entry.formatted(other)), 1, version);
-            assertFalse(shown.contains("Otsus: "), shown);
-        }
-        String same = page(replaced(first, "(?s)(<entry\\b.*?</entry>)", entry.formatted(high.formatted("20050401"))));
-        assertEquals(1, count(same, "Otsus: nõusolek (kehtis kuni 01.04.2005)"), same);
+        byte[] second = replaced(first, "(?s)(<entry\\b.*?</entry>)", "$1" + decision("false", "Teine asi", ""));
+        assertTrue(
+                page(second).contains(ORGANS_NAME + ": nõusolek (kehtis kuni 01.04.2005) Teine asi: nõusolek "),
+                page(second));
     }
 
     /** Countries whose decisions end on different days have each end beside the country, and none beside the decision. */
@@ -1628,7 +1756,7 @@ class StrictCertificatemainTest {
                             "<component><section><title>Teine</title><text>Teine tekst</text></section></component></structuredBody>"));
             for (var shape : shapes.entrySet()) {
                 String what = version + " " + organs + " " + shape.getKey();
-                String page = marked(shape.getValue(), 1, what);
+                String page = marked(shape.getValue(), shape.getKey().equals("contradiction") ? 2 : 1, what);
                 String text = organs ? "Nõusolek rakkude" : "Annan nõusoleku juurdepääsuks minu elektroonilisele";
                 assertEquals(1, count(page, text), what + ": " + page);
                 if (!shape.getKey().equals("a second section"))
