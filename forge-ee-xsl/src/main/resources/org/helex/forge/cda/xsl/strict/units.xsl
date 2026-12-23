@@ -10,7 +10,7 @@
 
   The functions on rows say which results share one, and which have no place in the table at all (rules 26 and 28).
 
-  The module has functions only. It writes no element and replaces no template.
+  The module has functions, and one mode of its own for fu:dated. It writes nothing on a page and replaces no template.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -414,6 +414,61 @@
     <xsl:param name="time" as="xs:string"/>
     <xsl:variable name="day" select="substring(normalize-space($time), 1, 8)"/>
     <xsl:sequence select="matches($day, '^[0-9]{8}$') and not(replace($day, '^(....)(..)(..)$', '$1-$2-$3') castable as xs:date)"/>
+  </xsl:function>
+
+  <!--
+    The document that a table for the oldest documents or answers is drawn from (rule 26; decided by the owner,
+    2026-12-23). A result without any time has the date of the document there, because such a table has no place for one
+    without a time. 'result' says that the table goes by the time of the result, else by that of the analysis. The
+    document itself, when every result has a time or when the document has no date that a calendar has.
+  -->
+  <xsl:function name="fu:dated" as="element()">
+    <xsl:param name="document" as="element()"/>
+    <xsl:param name="result" as="xs:boolean"/>
+    <xsl:variable name="day" select="substring(fu:trim(string($document/urn:effectiveTime[1]/@value)), 1, 8)"/>
+    <xsl:variable name="holders" select="$document//urn:entry//urn:observation[urn:value[fu:says(.)]][ancestor::urn:procedure]"/>
+    <xsl:variable name="timeless" as="element()*" select="if (not(matches($day, '^[0-9]{8}$')) or fu:impossible($day)) then ()
+        else if ($result) then $holders[not(fu:timed(.))]
+        else $holders/ancestor::urn:procedure[parent::urn:entry][empty(.//(urn:effectiveTime | ext:effectiveTime)[fu:has-time(.)])]"/>
+    <xsl:choose>
+      <xsl:when test="empty($timeless)"><xsl:sequence select="$document"/></xsl:when>
+      <xsl:otherwise>
+        <xsl:variable name="copy" as="document-node()">
+          <xsl:document>
+            <xsl:apply-templates select="$document" mode="fu:dated">
+              <xsl:with-param name="fu:timeless" select="$timeless" tunnel="yes"/>
+              <xsl:with-param name="fu:day" select="$day" tunnel="yes"/>
+            </xsl:apply-templates>
+          </xsl:document>
+        </xsl:variable>
+        <xsl:sequence select="$copy/*"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
+
+  <xsl:mode name="fu:dated" on-no-match="shallow-copy"/>
+
+  <xsl:template match="urn:observation | urn:procedure" mode="fu:dated">
+    <xsl:param name="fu:timeless" as="element()*" tunnel="yes"/>
+    <xsl:param name="fu:day" as="xs:string" tunnel="yes"/>
+    <xsl:variable name="dated" select="exists(. intersect $fu:timeless)"/>
+    <xsl:copy>
+      <xsl:apply-templates select="@*" mode="#current"/>
+      <xsl:if test="$dated"><effectiveTime xmlns="urn:hl7-org:v3" value="{$fu:day}"/></xsl:if>
+      <xsl:apply-templates select="node()[not($dated and self::urn:effectiveTime)]" mode="#current"/>
+    </xsl:copy>
+  </xsl:template>
+
+  <!-- Whether a result has a time: its own, or that of an analysis round it or of a sample of one of these. -->
+  <xsl:function name="fu:timed" as="xs:boolean">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:sequence select="exists($holder/ancestor-or-self::*[ancestor::urn:entry]
+        /(urn:effectiveTime | (urn:specimen | ext:specimen)//(urn:effectiveTime | ext:effectiveTime))[fu:has-time(.)])"/>
+  </xsl:function>
+
+  <xsl:function name="fu:has-time" as="xs:boolean">
+    <xsl:param name="time" as="element()"/>
+    <xsl:sequence select="$time/descendant-or-self::*/@value ! fu:trim(.) != ''"/>
   </xsl:function>
 
   <!-- Whether a sample of an analysis or of a part has a time and nobody can tell its day. -->
