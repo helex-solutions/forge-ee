@@ -439,6 +439,28 @@
     <xsl:sequence select="($v/descendant-or-self::*/(@value, @code, @displayName), $v) ! normalize-space(.) != ''"/>
   </xsl:function>
 
+  <!--
+    The reference of a row in the table for the first versions of an answer, which shows all the results of an analysis, or of its
+    parameter, beside one reference: the texts of the reference, or its bounds. '' when no result has one, and nothing when it is not that
+    of each result: when two differ, when one result has none, when one has a text and bounds apart, or a kind without a form here.
+    5 and 5.0 are the same. A result without a value lends its reference only when none of them has a value.
+  -->
+  <xsl:function name="fu:row-reference" as="xs:string?">
+    <xsl:param name="observations" as="element()*"/>
+    <xsl:variable name="results" select="$observations[some $value in urn:value satisfies fu:says($value)]"/>
+    <xsl:variable name="each" as="xs:string*">
+      <xsl:for-each select="if (exists($results)) then $results else $observations">
+        <xsl:variable name="ranges" select="urn:referenceRange/urn:observationRange"/>
+        <xsl:variable name="texts" select="distinct-values($ranges/urn:text ! normalize-space(fu:trim(string(.)))[. != ''])"/>
+        <xsl:variable name="bounds" select="fu:bounds-shown($ranges[not(urn:text ! fu:trim(string(.)) != '')]/urn:value)"/>
+        <xsl:sequence select="if (empty($bounds) or exists($texts) and $bounds != '') then '&#xFFFD;' else string-join(($texts, $bounds[. != '']), '; ')"/>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:variable name="numbers" select="function($one as xs:string) as xs:string {
+        string-join(tokenize($one, ' ') ! (if (. castable as xs:decimal) then string(xs:decimal(.)) else .), ' ')}"/>
+    <xsl:sequence select="if (empty($each)) then '' else if ($each = '&#xFFFD;' or count(distinct-values($each ! $numbers(.))) gt 1) then () else $each[1]"/>
+  </xsl:function>
+
   <!-- A reference that its table leaves empty: a ratio, a name or a number without bounds. -->
   <xsl:function name="fu:reference-shown" as="xs:string">
     <xsl:param name="ref" as="element()*"/>
