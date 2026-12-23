@@ -56,30 +56,32 @@ class StrictRunTogetherTest {
             5.2/vastusSaatekirjale.xsl APART=2 COMPARED=1 DATED=1 REFERENCE=1 SINGLE=4 UNITS=3
             6.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
             6.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
-            6.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
+            6.0/saatekiri.xsl          APART=4 DATED=1 NARRATIVE=1 REFERENCE=3 SINGLE=1 UNITS=3
             6.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=5 UNITS=5
-            6.1/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
+            6.1/saatekiri.xsl          APART=4 DATED=1 NARRATIVE=1 REFERENCE=3 SINGLE=1 UNITS=3
             7.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
             7.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
-            7.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
+            7.0/saatekiri.xsl          APART=4 DATED=1 NARRATIVE=1 REFERENCE=3 SINGLE=1 UNITS=3
             7.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=5 UNITS=5
+            8.0/ambulatoorne.xsl       NARRATIVE=1
+            8.0/epikriis.xsl           NARRATIVE=1
             8.0/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
-            8.0/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
+            8.0/saatekiri.xsl          APART=13 NARRATIVE=1 SINGLE=1 SPACE=6
             8.0/vastusSaatekirjale.xsl DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
-            8.1/ambulatoorne.xsl       DATED=1
-            8.1/epikriis.xsl           DATED=1
+            8.1/ambulatoorne.xsl       DATED=1 NARRATIVE=1
+            8.1/epikriis.xsl           DATED=1 NARRATIVE=1
             8.1/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
-            8.1/paevaravi.xsl          DATED=1
-            8.1/saatekiri.xsl          APART=13 DATED=1 SINGLE=1 SPACE=6
+            8.1/paevaravi.xsl          DATED=1 NARRATIVE=1
+            8.1/saatekiri.xsl          APART=13 DATED=1 NARRATIVE=1 SINGLE=1 SPACE=6
             8.1/synniepikriis.xsl      DATED=1 SPACE=4
             8.1/vastusSaatekirjale.xsl DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
             8.2/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
-            8.2/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
-            9.0/ambulatoorne.xsl       DATED=1
-            9.0/epikriis.xsl           DATED=1
+            8.2/saatekiri.xsl          APART=13 NARRATIVE=1 SINGLE=1 SPACE=6
+            9.0/ambulatoorne.xsl       DATED=1 NARRATIVE=1
+            9.0/epikriis.xsl           DATED=1 NARRATIVE=1
             9.0/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
-            9.0/paevaravi.xsl          DATED=1
-            9.0/saatekiri.xsl          APART=13 DATED=1 SINGLE=1 SPACE=6
+            9.0/paevaravi.xsl          DATED=1 NARRATIVE=1
+            9.0/saatekiri.xsl          APART=13 DATED=1 NARRATIVE=1 SINGLE=1 SPACE=6
             9.0/synniepikriis.xsl      DATED=1 SPACE=4
             9.0/vastusSaatekirjale.xsl DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
             """;

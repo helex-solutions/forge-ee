@@ -327,7 +327,12 @@ class StrictLabRowsTest {
     @MethodSource("shared")
     void theResultsBelowANullifiedAnalysisAreNullified(String entry) throws Exception {
         for (String status : new String[] {
-            "nullified", " NULLIFIED ", "\u00a0nullified\u202f", "completed\"/><statusCode code=\"nullified"
+            "nullified",
+            " NULLIFIED ",
+            "\u00a0nullified\u202f",
+            "nullified\u200b",
+            "nulli\u00adfied",
+            "completed\"/><statusCode code=\"nullified"
         }) {
             String withdrawn = "<statusCode code=\"" + status + "\"/>";
             String parts = part(code("H", "Hemoglobiin"), range("1", "9", "g/L"), value("777", "g/L"))

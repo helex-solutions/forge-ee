@@ -242,6 +242,8 @@ final class StrictInstrumenter {
                     && "variable".equals(site.getLocalName())
                     && text(site)) {
                 texts.add(site);
+            } else if (record.action() == StrictCatalogue.Action.NARRATIVE) {
+                narrative(site, record);
             } else if (!record.action().guarded().isEmpty()) {
                 guard(site, record);
             } else if (XSL.equals(site.getNamespaceURI())) {
@@ -925,6 +927,30 @@ final class StrictInstrumenter {
         for (Node n = in.getFirstChild(); n != null; n = n.getNextSibling())
             if (n instanceof Element e && firstTable(e) instanceof Element table) return table;
         return null;
+    }
+
+    /**
+     * After the table of the narrative, a line for each analysis with results that the narrative does not have, and one
+     * more when nobody can tell whether it has them (rule 21). The page reads the narrative alone.
+     */
+    private static void narrative(Element site, StrictCatalogue.Record record) {
+        if (!XSL.equals(site.getNamespaceURI())
+                || !"data".equals(site.getAttribute("name"))
+                || !LAB_SECTION.equals(site.getAttribute("select")))
+            throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
+        Element table = table(site);
+        if (!writes(table, "$data/urn:text/urn:table/urn:tbody/urn:tr"))
+            throw new IllegalStateException("catalogue record " + record.id() + " names another table");
+        Document doc = site.getOwnerDocument();
+        Element more = doc.createElementNS(XSL, "xsl:if");
+        more.setAttribute("test", UNITS + "narrative-unsure($data)");
+        Element line = doc.createElementNS(null, "p");
+        Element text = doc.createElementNS(XSL, "xsl:value-of");
+        text.setAttribute("select", UNITS + "narrative-line($data[1])");
+        line.appendChild(text);
+        more.appendChild(line);
+        table.getParentNode().insertBefore(more, table.getNextSibling());
+        writeAfterTable(table, UNITS + "narrative-lost($data)");
     }
 
     private static void writeUnplaced(Element table, String sections, String by) {
