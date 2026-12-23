@@ -341,9 +341,9 @@ MT255 uuendatud süsteemsete klassifikaatorite OID-d:
 			<associatedPerson classCode="PSN" determinerCode="INSTANCE">
 				<name>
 					<!-- perenimi -->
-					<family>Kurg</family>
+					<family>Mets</family>
 					<!-- eesnimi -->
-					<given>Reelika</given>
+					<given>Liis</given>
 				</name>
 			</associatedPerson>
 		</associatedEntity>
@@ -365,9 +365,9 @@ MT255 uuendatud süsteemsete klassifikaatorite OID-d:
 			<associatedPerson classCode="PSN" determinerCode="INSTANCE">
 				<name>
 					<!-- perenimi -->
-					<family>Rebane</family>
+					<family>Saar</family>
 					<!-- eesnimi -->
-					<given>Juhani</given>
+					<given>Jaan</given>
 				</name>
 			</associatedPerson>
 		</associatedEntity>
@@ -6095,7 +6095,7 @@ Välispõhjus X79 - Tahtlik enesekahjustus tömbi esemega
 							<content>
 Visiidi tulemus hospitaliseeriti; Muu valik täpsutus 
 Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15 Edasi suunamise põhjus põhjuse kirjeldus 
-  Valve Rebasmäe; D90014; SA Tartu Ülikooli Kliinikum; 90006399; EMO 
+  Kati Kask; D90014; SA Tartu Ülikooli Kliinikum; 90006399; EMO 
  Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15 
   Mari Kuusk; D90017; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus  
  Patsiendi üleandmine politseile, aeg 16.02.2007 02:39:15 
@@ -6148,8 +6148,8 @@ Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15 Edasi suunamise põhjus 
 											<!-- 21.2.3.2.	Nimi -->
 											<assignedPerson classCode="PSN" determinerCode="INSTANCE">
 												<name>
-													<given>Valve</given>
-													<family>Rebasmäe</family>
+													<given>Kati</given>
+													<family>Kask</family>
 												</name>
 											</assignedPerson>
 											<representedOrganization classCode="ORG" determinerCode="INSTANCE">
@@ -6270,8 +6270,8 @@ Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15 Edasi suunamise põhjus 
 											<!-- 21.5.1.	Nimi MT176: eemaldatud 
 											<assignedPerson classCode="PSN" determinerCode="INSTANCE">
 												<name>
-													<given>Jüri</given>
-													<family>Tammeleht</family>
+													<given>Peeter</given>
+													<family>Pärn</family>
 												</name>
 											</assignedPerson>-->
 										</assignedEntity>
@@ -6310,8 +6310,8 @@ Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15 Edasi suunamise põhjus 
 											<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="36905059995"/>
 											<assignedPerson classCode="PSN" determinerCode="INSTANCE">
 												<name>
-													<given>Jüri</given>
-													<family>Tammeleht</family>
+													<given>Peeter</given>
+													<family>Pärn</family>
 												</name>
 											</assignedPerson>
 										</assignedEntity>
