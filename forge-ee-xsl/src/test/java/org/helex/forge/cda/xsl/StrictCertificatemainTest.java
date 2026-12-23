@@ -327,6 +327,8 @@ class StrictCertificatemainTest {
                         "forge-will",
                         "forge-whole-will",
                         "forge-decision",
+                        "forge-ends",
+                        "forge-lines",
                         "node() mode forge:decided priority ",
                         "forge-refused",
                         "forge-words",
@@ -334,11 +336,11 @@ class StrictCertificatemainTest {
                         "radio",
                         "radiobutton",
                         "subdata",
-                        will + " willhealthcare_epSOS priority 5",
-                        will + " willhealthcare_epSOS priority 6",
+                        will + "_epSOS priority 5",
+                        will + "_epSOS priority 6",
                         will + " willhealthcare_epSOS willhealthcare_record_sharing priority 2",
-                        will + " willhealthcare_epSOS willhealthcare_record_sharing priority 3",
-                        will + " priority 1",
+                        will + "_epSOS willhealthcare_record_sharing priority 3",
+                        will + " priority 7",
                         will + "_record_sharing priority 1",
                         will + "_epSOS priority 1",
                         will + "_epSOS priority 4",
@@ -721,12 +723,13 @@ class StrictCertificatemainTest {
         for (var will : wills.entrySet()) {
             byte[] cda = sample(version, will.getKey());
             assertFalse(strict(cda).body().text().contains("märgitud"), "a decision is recorded");
-            // Where the page never says that it is a refusal, any value but "false" is taken for one.
-            boolean fromText =
-                    will.getKey().startsWith(SHARING) && !will.getKey().contains("valisriigis-4.0");
-            for (String decision :
-                    fromText ? new String[] {""} : new String[] {"", " negationInd=\"\"", " negationInd=\"vahel\""})
-                assertUndecided(all(cda, "(<act\\b[^>]*?) negationInd=\"[^\"]*\"", "$1" + decision), will.getValue());
+            assertUndecided(all(cda, "(<act\\b[^>]*?) negationInd=\"[^\"]*\"", "$1"), will.getValue());
+            // A value that nobody can read is a record too, so nothing says "not recorded".
+            for (String value : List.of("", "vahel")) {
+                String page = page(all(cda, "(<act\\b[^>]*? negationInd=)\"[^\"]*\"", "$1\"" + value + "\""));
+                assertTrue(page.contains(WORDS) && !page.contains("märgitud]"), page);
+                assertFalse(page.contains(": nõusolek"), page);
+            }
             assertUndecided(all(cda, "(?s)<entry\\b.*?</entry>", ""), will.getValue());
         }
         assertTrue(strict(all(
@@ -900,8 +903,9 @@ class StrictCertificatemainTest {
                 consent,
                 "(?s)(<entry\\b.*?</entry>)",
                 "$1<entry><act negationInd=\"true\"><code code=\"x\"/></act></entry>");
-        String shown = marked(both, 1, version);
-        assertFalse(shown.contains("Otsus: "), shown);
+        // Nobody can say what a refusal without a name is about.
+        String shown = marked(both, 2, version);
+        assertFalse(shown.contains(": nõusolek") || shown.contains(": keeldumine"), shown);
     }
 
     /** No line stands above a consent when another decision, or something about this one, says that it is none. */
@@ -936,7 +940,11 @@ class StrictCertificatemainTest {
             // Planned or asked for, not given.
             for (String mood : List.of("INT", "RQO"))
                 shapes.put(mood, replaced(consent, act, "<act moodCode=\"" + mood + "\" negationInd=\"false\">"));
-            shapes.put("an end that nobody can read", ending(consent, "false", "2025"));
+            for (String end : List.of("2025", "", "20251399", "20250401abc", "202504019999"))
+                shapes.put("an end that nobody can read: " + end, ending(consent, "false", end));
+            shapes.put(
+                    "an end that is unknown",
+                    all(ending(consent, "false", "UNK"), "<high value=\"UNK\"/>", "<high nullFlavor=\"UNK\"/>"));
             // Two acts in one entry, the refusal second.
             shapes.put(
                     "two acts",
@@ -952,7 +960,287 @@ class StrictCertificatemainTest {
                 var rendered = CdaStylesheets.renderStrict(shape.getValue(), StrictEvidence.OPTIONS);
                 String page = squeezed(Jsoup.parse(rendered.html()).body().text());
                 assertTrue(rendered.unprocessedParts() > 0, what + ": " + page);
-                assertFalse(page.contains("Otsus: "), what + ": " + page);
+                if (!name.startsWith(WILL)) {
+                    assertFalse(page.contains("Otsus: "), what + ": " + page);
+                    continue;
+                }
+                // On organs, the body or blood the words stand in the place of the decision, and hide no other.
+                boolean other = shape.getKey().equals("no act");
+                assertEquals(1, count(page, "Otsus: " + WORDS), what + ": " + page);
+                assertEquals(other ? 1 : 0, count(page, ": nõusolek"), what + ": " + page);
+            }
+        }
+    }
+
+    private static final String ORGANS_NAME = "Nõusolek loovutada surmajärgselt elundeid või kudesid siirdamiseks";
+
+    private static String decision(String negation, String name, String content) {
+        return "<entry><act classCode=\"ACT\" moodCode=\"EVN\" negationInd=\"" + negation + "\"><code code=\"9\""
+                + (name.isEmpty() ? "" : " displayName=\"" + name + "\"") + "/>" + content + "</act></entry>";
+    }
+
+    /** Rule 9f: several decisions have a line each, with the name of each, in the order of the document. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void severalDecisionsHaveALineEach(String version) throws Exception {
+        byte[] consent = sample(version, ORGANS);
+        String heading = "Tervishoiuteenuse tahteavalduse otsus ";
+        String own = ORGANS_NAME + ": nõusolek ";
+        String entry = "(?s)(<entry\\b.*?</entry>)";
+        String body = "Nõusolek surnukeha üleandmiseks õppe- ja teadustööks";
+        // Also when they agree, and the text stands once.
+        String page = page(replaced(consent, entry, "$1" + decision("false", body, "")));
+        assertTrue(page.contains(heading + own + body + ": nõusolek "), page);
+        assertEquals(1, count(page, "annan oma nõusoleku"), page);
+        page = page(replaced(consent, entry, "$1" + decision("true", body, "")));
+        assertTrue(page.contains(heading + own + body + ": keeldumine "), page);
+        page = page(replaced(consent, entry, decision("true", body, "") + "$1"));
+        assertTrue(page.contains(heading + body + ": keeldumine " + own), page);
+        // Two acts of one entry that agree too.
+        page = page(replaced(
+                consent,
+                entry,
+                "$1" + decision("false", "A", "</act><act negationInd=\"false\"><code displayName=\"B\"/>")));
+        assertTrue(page.contains(heading + own + "A: nõusolek B: nõusolek "), page);
+        // One in doubt has the words on its own line, and the others stay.
+        for (String doubt : List.of(
+                decision("true", body, "<statusCode code=\"cancelled\"/>"),
+                decision("false", body, "<statusCode code=\"obsolete\"/>"),
+                decision("false", body, "").replace("EVN", "INT"),
+                decision("false", body, "").replace("<act ", "<act nullFlavor=\"UNK\" "),
+                decision("false", body, "").replace("negationInd=\"false\"", ""),
+                decision("1", body, ""),
+                decision("false", body, "</act><act negationInd=\"true\"><code displayName=\"" + body + "\"/>"),
+                decision("false", body, "<effectiveTime><high value=\"2025\"/></effectiveTime>"))) {
+            page = marked(replaced(consent, entry, "$1" + doubt), 1, version + doubt);
+            assertTrue(page.contains(heading + own + body + ": " + WORDS), page);
+            page = marked(replaced(consent, entry, doubt + "$1"), 1, version + doubt);
+            assertTrue(page.contains(heading + body + ": " + WORDS + " " + own), page);
+        }
+        // Of a consent and a refusal under one name nobody can say which holds.
+        page = marked(replaced(consent, entry, "$1" + decision("true", ORGANS_NAME, "")), 2, version);
+        assertTrue(page.contains(heading + ORGANS_NAME + ": " + WORDS + " " + ORGANS_NAME + ": " + WORDS), page);
+        // A cancelled refusal contradicts nothing.
+        page = marked(
+                replaced(consent, entry, "$1" + decision("true", ORGANS_NAME, "<statusCode code=\"cancelled\"/>")),
+                1,
+                version);
+        assertTrue(page.contains(heading + own + ORGANS_NAME + ": " + WORDS), page);
+    }
+
+    /**
+     * Every pair of decisions: a consent stands only for one that is clear, beside no refusal that may be about the same. A
+     * refusal written as "1" is one too, and a name in other letters or with another kind of space is the same name.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "9.0"})
+    void noPairOfDecisionsSaysMoreThanItsRecord(String version) throws Exception {
+        byte[] sample = sample(version, ORGANS);
+        record One(String negation, String name, boolean valid) {
+            boolean consent() {
+                return negation.equals("false");
+            }
+
+            String same() {
+                return squeezed(name).toLowerCase(java.util.Locale.ROOT);
+            }
+
+            boolean opposes(One other) {
+                return valid
+                        && consent() != other.consent()
+                        && (name.isEmpty() || other.name.isEmpty() || same().equals(other.same()));
+            }
+
+            String line(One other) {
+                String said = !valid || negation.equals("1") || other.opposes(this)
+                        ? WORDS
+                        : consent() ? "nõusolek" : "keeldumine";
+                return squeezed(name.isEmpty() ? "Otsus" : name) + ": " + said + " ";
+            }
+
+            String entry() {
+                return decision(negation, name, valid ? "" : "<statusCode code=\"aborted\"/>");
+            }
+        }
+        var ones = new ArrayList<One>();
+        for (String negation : List.of("false", "true", "1"))
+            for (String name : List.of("Asi x", "ASI\u00a0X", "Muu", ""))
+                for (boolean valid : List.of(true, false)) ones.add(new One(negation, name, valid));
+        for (One one : ones)
+            for (One two : ones) {
+                String page = page(replaced(sample, "(?s)<entry\\b.*</entry>", one.entry() + two.entry()));
+                String lines = "Tervishoiuteenuse tahteavalduse otsus " + one.line(two) + two.line(one);
+                assertTrue(page.contains(lines), one + " " + two + ": " + page);
+            }
+    }
+
+    /** A refusal that has no line of its own still contradicts a consent under its name, wherever it stands. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "6.1", "7.0", "9.0"})
+    void aConsentGivesWayToARefusalAnywhere(String version) throws Exception {
+        String refusal = decision("true", "Asi", ""), act = refusal.replaceAll("</?entry>", "");
+        String deeper = "<entryRelationship typeCode=\"COMP\">" + act + "</entryRelationship>";
+        for (String other : List.of(
+                decision("true", "Asi", "</act>" + act.replace("true", "false").replace("</act>", "")),
+                decision("false", "Muu", deeper),
+                refusal.replace("<act ", "<observation ").replace("</act>", "</observation>"),
+                "</section></component><component><section>" + refusal,
+                "<component><section>" + refusal + "</section></component>")) {
+            for (String name : List.of("Asi", "Teine")) {
+                String own = decision("false", name, "");
+                byte[] cda = replaced(sample(version, ORGANS), "(?s)<entry\\b.*</entry>", own + other);
+                String page = page(cda);
+                // One of another name keeps its line.
+                String line = name.equals("Asi") ? "Asi: " + WORDS + " " : "Teine: nõusolek ";
+                assertTrue(page.contains("Tervishoiuteenuse tahteavalduse otsus " + line), other + ": " + page);
+                assertFalse(page.contains("Asi: nõusolek"), page);
+            }
+        }
+    }
+
+    /** An act that records no decision and is in doubt has the words; without a doubt nothing is recorded (BT-79). */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "6.1", "7.0", "9.0"})
+    void anActInDoubtWithoutADecisionIsNotUnrecorded(String version) throws Exception {
+        byte[] none = all(sample(version, ORGANS), " negationInd=\"false\"", "");
+        assertTrue(page(none).contains("Otsus: [ei ole märgitud]"), page(none));
+        for (byte[] cda : List.of(
+                replaced(none, "<act ", "<act nullFlavor=\"NI\" "),
+                replaced(none, "</act>", "<statusCode code=\"cancelled\"/></act>")))
+            assertTrue(marked(cda, 1, version).contains("Otsus: " + WORDS), version);
+        // Any negationInd on any statement is a record that nobody can read, so it is not "not recorded".
+        for (String odd : List.of("yes", "", " TRUE", "0"))
+            assertTrue(
+                    marked(all(sample(version, ORGANS), "negationInd=\"false\"", "negationInd=\"" + odd + "\""), 1, odd)
+                            .contains("Otsus: " + WORDS),
+                    version + odd);
+        for (String entry : List.of(
+                "<entry><observation negationInd=\"true\"><code displayName=\"Asi\"/></observation></entry>",
+                "<entry><act><code/><entryRelationship><observation negationInd=\"true\"/></entryRelationship></act></entry>"))
+            assertTrue(
+                    marked(replaced(none, "(?s)<entry\\b.*</entry>", entry), 1, version)
+                            .contains("Otsus: " + WORDS),
+                    version + entry);
+        // An act that says it has none leaves that of the document.
+        for (String open : List.of("NA", "NI", "PINF")) {
+            byte[] cda = all(
+                    ending(
+                            written(
+                                    sample(version, ORGANS),
+                                    "><low value=\"20250601\"/><high value=\"20270401\"/></effectiveTime>"),
+                            "false",
+                            "X"),
+                    "<high value=\"X\"/>",
+                    "<high nullFlavor=\"" + open + "\"/>");
+            assertTrue(page(cda).contains("Otsus: nõusolek (kehtiv kuni 01.04.2027)"), page(cda));
+            byte[] endless = all(cda, "<high value=\"20270401\"/>", "");
+            assertTrue(
+                    page(endless).contains("Otsus: nõusolek ") && !page(endless).contains("nõusolek ("), page(endless));
+        }
+    }
+
+    /** A declaration that the page draws from its text alone has no line with the decision, so its end has one (BT-92). */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.2", "9.0"})
+    void theEndOfAConsentWithoutADecisionLineStandsUnderTheTitle(String version) throws Exception {
+        var wills = new ArrayList<>(List.of(SHARING + "KM_jah-7.0"));
+        if (!before(version, "7.0")) wills.add(SHARING + "valisriigis_jah-7.0");
+        for (String name : wills) {
+            byte[] cda = written(sample(version, name), "value=\"20260301120000\"/>");
+            String title = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser())
+                    .select("structuredBody section > title")
+                    .text();
+            assertFalse(page(cda).matches(".*[Kk]eht(is|iv) kuni.*"), page(cda));
+            for (var end : List.of(
+                    List.of("20250401", "Kehtis kuni: 01.04.2025"),
+                    List.of("20260301", "Kehtiv kuni: 01.03.2026"),
+                    List.of("20270401", "Kehtiv kuni: 01.04.2027"))) {
+                byte[] ended = ending(cda, "false", end.get(0));
+                assertEquals(1, count(page(ended), title + " " + end.get(1) + " "), page(ended));
+                assertEquals(1, count(page(ended), end.get(1)), page(ended));
+                assertWholeText(ended, version + name);
+                // Also when the page leaves a part of the text out, and the module draws all of it.
+                byte[] whole = replaced(ended, "</text>", "<paragraph>lisatingimus</paragraph></text>");
+                assertTrue(page(whole).contains(title + " " + end.get(1) + " "), page(whole));
+                assertTrue(page(whole).contains("lisatingimus"), page(whole));
+            }
+            // The end of the document is not that of the decision here.
+            byte[] document = written(cda, "><low value=\"20260301\"/><high value=\"20270401\"/></effectiveTime>");
+            assertFalse(page(document).contains("01.04.2027"), page(document));
+            // In a refusal the words stand alone, without a date.
+            byte[] refused = all(ending(cda, "false", "20250401"), " negationInd=\"false\"", " negationInd=\"true\"");
+            assertFalse(page(refused).contains("01.04.2025"), page(refused));
+            // Different ends: each with its country, or the words.
+            boolean abroad = name.contains("valisriigis");
+            String act =
+                    "<entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\"><code code=\"64292-6\"/>%s"
+                            + "<participant typeCode=\"PRCP\"><participantRole><code code=\"X\"%s/></participantRole></participant></act></entry>";
+            String until = "<effectiveTime><high value=\"20250401\"/></effectiveTime>";
+            String france = act.formatted(until, " displayName=\"Prantsusmaa\"");
+            String page = page(
+                    replaced(cda, "(?s)<entry\\b.*</entry>", france + act.formatted("", " displayName=\"Soome\"")));
+            String label = abroad ? "Riik: " : "";
+            assertTrue(
+                    page.contains(title + " " + label + "Prantsusmaa (kehtis kuni 01.04.2025) " + label + "Soome "),
+                    page);
+            page = page(replaced(cda, "(?s)<entry\\b.*</entry>", france + france.replace("Prantsusmaa", "Soome")));
+            assertTrue(page.contains(title + " Kehtis kuni: 01.04.2025 "), page);
+            page = marked(
+                    replaced(cda, "(?s)<entry\\b.*</entry>", act.formatted(until, "") + act.formatted("", "")),
+                    2,
+                    version);
+            assertTrue(page.contains(title + " " + label + WORDS + " " + label + WORDS), page);
+            // Beside one in doubt, a consent that has ended says so.
+            page = page(replaced(
+                    cda,
+                    "(?s)<entry\\b.*</entry>",
+                    france + act.formatted("<statusCode code=\"cancelled\"/>", " displayName=\"Soome\"")));
+            assertTrue(page.contains(label + "Prantsusmaa (kehtis kuni 01.04.2025) "), page);
+            assertEquals(1, count(page, "01.04.2025"), page);
+            // One without an end, too; and without a country nobody can say which of the two holds.
+            String cancelled = act.formatted("<statusCode code=\"cancelled\"/>", " displayName=\"Soome\"");
+            page = marked(
+                    replaced(cda, "(?s)<entry\\b.*</entry>", cancelled + act.formatted("", " displayName=\"Eesti\"")),
+                    1,
+                    version);
+            assertTrue(
+                    page.contains(title + " " + label + (abroad ? "Soome " : "") + WORDS + " " + label + "Eesti "),
+                    page);
+            page = marked(replaced(cda, "(?s)<entry\\b.*</entry>", cancelled + act.formatted(until, "")), 2, version);
+            assertFalse(page.contains("01.04.2025"), page);
+        }
+    }
+
+    /** The words of a decision and of its end are in the language of the document, also of a cross-border one. */
+    @ParameterizedTest
+    @CsvSource({
+        "RUS,согласие,отказ,срок действия истёк,срок действия до",
+        "ENG,consent,refusal,was valid until,valid until"
+    })
+    void theDecisionIsInTheLanguageOfTheDocument(
+            String language, String consent, String refusal, String held, String holds) throws Exception {
+        for (String version : List.of("4.0", "6.1", "7.0", "9.0")) {
+            var wills = new ArrayList<>(List.of(ORGANS));
+            if (before(version, "7.0")) wills.add(SHARING + "valisriigis-4.0");
+            for (String name : wills) {
+                byte[] cda = replaced(
+                        written(sample(version, name), "value=\"20250601120000\"/>"),
+                        "languageCode code=\"[^\"]*\"",
+                        "languageCode code=\"" + language + "\"");
+                assertTrue(page(cda).contains("Otsus: " + consent + " "), version + page(cda));
+                assertTrue(
+                        page(ending(cda, "false", "20250401"))
+                                .contains("Otsus: " + consent + " (" + held + " 01.04.2025)"),
+                        version);
+                assertTrue(
+                        page(ending(cda, "false", "20260401"))
+                                .contains("Otsus: " + consent + " (" + holds + " 01.04.2026)"),
+                        version);
+                if (name.equals(ORGANS))
+                    assertTrue(
+                            page(all(cda, " negationInd=\"false\"", " negationInd=\"true\""))
+                                    .contains("Otsus: " + refusal + " "),
+                            version);
             }
         }
     }
@@ -970,8 +1258,9 @@ class StrictCertificatemainTest {
         // Beside an entry with a decision: without any, the page says that none is recorded.
         String second = "</entry><entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\">"
                 + "<code code=\"64292-6\"/></act></entry>";
-        String page = marked(replaced(consent, "(?s)</entry>", second), 1, version);
-        assertTrue(page.contains("Riik: Soome " + WORDS), page);
+        String page = marked(replaced(consent, "(?s)</entry>", second), 2, version);
+        // The valid one names no country, so nobody can say which of the two holds (rule 9j).
+        assertTrue(page.contains("Riik: Soome " + WORDS + " Riik: " + WORDS), page);
     }
 
     /** Up to 6.1 the published page of a cross-border refusal has its whole text, which can read as a consent. */
@@ -1093,16 +1382,25 @@ class StrictCertificatemainTest {
                 page(ending(written(sample(version, blood), period.formatted("20300101")), "false", "20250401"))
                         .contains("Otsus: nõusolek (kehtis kuni 01.04.2025)"),
                 version);
-        // Two acts on one matter that end on different days, or of which one has no end, have the words.
+        // Each decision has its own end.
         byte[] first = written(ending(sample(version, ORGANS), "false", "20050401"), "value=\"20250601120000\"/>");
-        String entry = "$1<entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\">%s</act></entry>";
-        String high = "<effectiveTime><high value=\"%s\"/></effectiveTime>";
-        for (String other : List.of(high.formatted("20060401"), "")) {
-            String shown = marked(replaced(first, "(?s)(<entry\\b.*?</entry>)", entry.formatted(other)), 1, version);
-            assertFalse(shown.contains("Otsus: "), shown);
-        }
-        String same = page(replaced(first, "(?s)(<entry\\b.*?</entry>)", entry.formatted(high.formatted("20050401"))));
-        assertEquals(1, count(same, "Otsus: nõusolek (kehtis kuni 01.04.2005)"), same);
+        byte[] second = replaced(
+                first,
+                "(?s)(<entry\\b.*?</entry>)",
+                "$1"
+                        + decision("false", "Teine asi", "<effectiveTime><high value=\"20300101\"/></effectiveTime>")
+                        + decision("false", "Kolmas asi", ""));
+        assertTrue(
+                page(second)
+                        .contains(ORGANS_NAME + ": nõusolek (kehtis kuni 01.04.2005) Teine asi: nõusolek (kehtiv kuni"
+                                + " 01.01.2030) Kolmas asi: nõusolek Nõusolek rakkude"),
+                page(second));
+        // An end with an hour has one of the clock, also without its minutes.
+        for (String hour : List.of("2025040123", "2025040199", "202504012361"))
+            assertEquals(
+                    hour.endsWith("23"),
+                    page(ending(first, "false", hour)).contains("Otsus: nõusolek (kehtis kuni 01.04.2025"),
+                    hour);
     }
 
     /** Countries whose decisions end on different days have each end beside the country, and none beside the decision. */
@@ -1135,9 +1433,14 @@ class StrictCertificatemainTest {
         assertTrue(page.contains("Otsus: keeldumine Riik: "), page);
         assertEquals(1, count(page, "Riik: Prantsusmaa (kehtis kuni 01.04.2025)"), page);
         assertEquals(1, count(page, "Riik: Austria (kehtiv kuni 01.01.2030)"), page);
+        // One that still holds, without an end, is named too.
+        page = page(nth(refusal, 1, high.formatted("20250401"), ""));
+        assertTrue(page.matches(".*Riik: Prantsusmaa (Riik|Kehtivuse|Tekst).*"), page);
+        assertEquals(1, count(page, "Riik: Austria (kehtiv kuni 01.01.2030)"), page);
         // Without a country nobody can say whose end it is.
         page = marked(all(refusal, "(?s)<participant\\b.*?</participant>", ""), 3, version);
-        assertEquals(1, count(page, "Riik: " + WORDS + " (kehtis kuni 01.04.2025)"), page);
+        assertEquals(3, count(page, "Riik: " + WORDS), page);
+        assertFalse(page.contains("(keht"), page);
     }
 
     private static String page(byte[] cda) {
@@ -1240,7 +1543,9 @@ class StrictCertificatemainTest {
                         replaced(organs, "(<act [^>]*?negationInd=)\"[^\"]*\"", "$1\"" + other + "\""));
             for (var will : unclear.entrySet()) {
                 String what = version + " " + will.getKey();
-                String text = marked(will.getValue(), 1, what);
+                // The three valid ones of the sample from 7.0 on name no institution, so they have the words as well.
+                int parts = will.getKey().equals("sharing") && !before(version, "7.0") ? 4 : 1;
+                String text = marked(will.getValue(), parts, what);
                 assertWholeText(will.getValue(), what);
                 String own = Jsoup.parse(
                                 new String(will.getValue(), StandardCharsets.UTF_8),
@@ -1628,7 +1933,9 @@ class StrictCertificatemainTest {
                             "<component><section><title>Teine</title><text>Teine tekst</text></section></component></structuredBody>"));
             for (var shape : shapes.entrySet()) {
                 String what = version + " " + organs + " " + shape.getKey();
-                String page = marked(shape.getValue(), 1, what);
+                // A refusal without a name may be about the same as the consent.
+                boolean both = organs && List.of("beside", "contradiction").contains(shape.getKey());
+                String page = marked(shape.getValue(), both ? 2 : 1, what);
                 String text = organs ? "Nõusolek rakkude" : "Annan nõusoleku juurdepääsuks minu elektroonilisele";
                 assertEquals(1, count(page, text), what + ": " + page);
                 if (!shape.getKey().equals("a second section"))

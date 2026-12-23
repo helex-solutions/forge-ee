@@ -176,14 +176,35 @@
   -->
   <xsl:function name="fr:refuses" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="$act/ns:code/@code = 'REJECT' and not($act/ancestor-or-self::*[fr:denied(.)] or $act/@nullFlavor
-        or fr:status($act) = ('aborted', 'held', 'suspended'))"/>
+    <xsl:sequence select="$act/ns:code/@code ! upper-case(normalize-space(.)) = 'REJECT' and fr:stands($act)"/>
+  </xsl:function>
+  <!-- Whether nothing says that a statement does not hold: that it was denied, taken back, broken off or replaced, or is unknown. -->
+  <xsl:function name="fr:stands" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="empty($e/ancestor-or-self::*[fr:denied(.) or fr:is-statement(.) and (@nullFlavor or fr:status(.) = ('aborted', 'held', 'suspended', 'obsolete'))])"/>
+  </xsl:function>
+  <!-- A section that has no refusal in the usual form, but a statement that may be one. The page would say nothing of it. -->
+  <xsl:function name="fr:may-refuse" as="xs:boolean">
+    <xsl:param name="section" as="element()"/>
+    <xsl:sequence select="fr:no-refusal($section) and exists($section/ns:entry//*[fr:is-statement(.)][not(self::ns:organizer and .//*[fr:is-statement(.)])][fr:stands(.)])"/>
   </xsl:function>
   <xsl:function name="fr:no-refusal" as="xs:boolean">
     <xsl:param name="section" as="element()"/>
     <xsl:sequence select="$section/ns:code/@code = 'REJECT' and not($section/ns:entry/ns:act/fr:refuses(.) = true())"/>
   </xsl:function>
   <xsl:template match="ns:section[fr:no-refusal(.)] | ns:section[ns:code/@code = 'REJECT']/ns:entry[ns:act[not(fr:refuses(.))]]" mode="fr:page" priority="5"/>
+
+  <xsl:template match="div[contains-token(@class, 'print-visiidi-tulemus')]//td" mode="fr:clean">
+    <xsl:param name="may-refuse" as="xs:boolean" tunnel="yes"/>
+    <xsl:copy>
+      <xsl:apply-templates select="@*, node()" mode="#current"/>
+      <xsl:if test="$may-refuse">
+        <xsl:value-of select="if (node()[not(self::span)][normalize-space(.)]) then '; ' else ' '"/>
+        <b><xsl:value-of select="$fr:REFUSAL || ': ' || $fr:UNREADABLE"/></b>
+      </xsl:if>
+    </xsl:copy>
+  </xsl:template>
+  <xsl:variable name="fr:REFUSAL" as="xs:string" select="'Edasisest abist keeldumine'"/>
 
   <!-- What the name of a procedure or a medicine would not say: that it did not succeed or was broken off. -->
   <xsl:function name="fr:failure" as="xs:string?">
@@ -346,6 +367,16 @@
     <xsl:variable name="scope" select="ancestor::ns:observation[ns:interpretationCode/@code = ('12.24', '12.25', '13.3')][1]"/>
     <xsl:attribute name="code" select="if ($scope and not(fr:pressure($scope) intersect ../..)) then 'other' else ."/>
   </xsl:template>
+  <!-- A denied diastolic one has the words in its place, beside the systolic one of the same measuring: "130/" looks cut off. -->
+  <xsl:template match="ns:structuredBody//ns:observation[fr:denied(.)][ns:interpretationCode/@code = '12.24.8.2']" mode="fr:page" priority="4">
+    <xsl:variable name="pressure" select="fr:pressure(ancestor::ns:observation[ns:interpretationCode/@code = ('12.24', '12.25', '13.3')][1])"/>
+    <xsl:if test="$pressure and not($pressure/ns:interpretationCode/@code = '12.24.8.2') and fr:battery($pressure[1]) = fr:battery(.)">
+      <xsl:copy>
+        <xsl:for-each select="ns:interpretationCode[1]"><xsl:copy><xsl:copy-of select="@code"/></xsl:copy></xsl:for-each>
+        <xsl:for-each select="ns:value[1]"><xsl:copy><xsl:attribute name="value" select="$fr:UNREADABLE"/></xsl:copy></xsl:for-each>
+      </xsl:copy>
+    </xsl:if>
+  </xsl:template>
   <!-- The page writes the number alone, and nothing for one that is unknown. -->
   <xsl:template match="ns:observation[ns:interpretationCode/@code = $fr:pressures]/ns:value[not(normalize-space(@value))]" mode="fr:page">
     <xsl:copy>
@@ -456,6 +487,7 @@
     <xsl:variable name="clean">
       <xsl:apply-templates select="$page" mode="fr:clean">
         <xsl:with-param name="rest" select="$rest" tunnel="yes"/>
+        <xsl:with-param name="may-refuse" select="$tagged//ns:structuredBody//ns:section/fr:may-refuse(.) = true()" tunnel="yes"/>
       </xsl:apply-templates>
     </xsl:variable>
     <xsl:apply-templates select="$clean" mode="fr:place"/>
@@ -920,7 +952,7 @@
       <xsl:variable name="text" select="ns:text[normalize-space(.) or .//ns:renderMultiMedia]"/>
       <xsl:if test="$items or $text or fr:no-refusal(.)">
         <!-- The title of a refusal says that the patient refuses, so without a valid one it is not the heading. -->
-        <h4><xsl:value-of select="('Edasisest abist keeldumine'[fr:no-refusal(current())], ns:title/normalize-space(.), ns:code/@displayName/string(), ns:code/@code/string())[normalize-space(.)][1]"/></h4>
+        <h4><xsl:value-of select="($fr:REFUSAL[fr:no-refusal(current())], ns:title/normalize-space(.), ns:code/@displayName/string(), ns:code/@code/string())[normalize-space(.)][1]"/></h4>
         <xsl:if test="$items"><ul><xsl:copy-of select="$items"/></ul></xsl:if>
         <xsl:if test="not($items) and fr:no-refusal(.)"><p><xsl:value-of select="$fr:NONE"/></p></xsl:if>
         <xsl:if test="$text">

@@ -44,7 +44,7 @@ class LabTskViewTest {
             "sample-dates",
             "sample-day-in-two-groups",
             "own-days-differ",
-            "refused-two-specimens",
+            "two-specimens",
             "result-not-given",
             "note-main",
             "note-sub",
@@ -73,7 +73,7 @@ class LabTskViewTest {
                 .resolve(name);
     }
 
-    private static byte[] document(String version, String name) throws Exception {
+    static byte[] document(String version, String name) throws Exception {
         return Files.readAllBytes(path("cases/" + version + "/" + name + ".xml"));
     }
 
@@ -99,6 +99,19 @@ class LabTskViewTest {
     void theSameTableAsThePage() throws Exception {
         for (String version : VERSIONS) {
             for (String name : SAME) {
+                // One of its analyses has no time at all, where the page writes nothing.
+                if (name.equals("groups")) {
+                    List<String> lines = LabTskTable.lines(baseline("case__" + version + "_" + name)).stream()
+                            .map(line -> line.replaceFirst("^# +\\|", "# [ei ole märgitud] |"))
+                            .toList();
+                    assertEquals(
+                            1,
+                            lines.stream()
+                                    .filter(line -> line.contains("märgitud"))
+                                    .count());
+                    assertEquals(lines, strict(version, name));
+                    continue;
+                }
                 assertNull(
                         LabTable.difference(
                                 baseline("case__" + version + "_" + name),
@@ -210,7 +223,7 @@ class LabTskViewTest {
                 strict(version, "own-days-differ"));
         assertEquals(
                 List.of(first, "1 sampled twice: 1, mmol/L", "1 sampled on the third: 2, mmol/L"),
-                published(version, "refused-two-specimens"));
+                published(version, "two-specimens"));
     }
 
     /** HTML policy rule 12: a mark alone would call a missing result abnormal. */
@@ -557,36 +570,102 @@ class LabTskViewTest {
         }
     }
 
-    /** One analysis with samples of two days has no one date to stand under, and one time of day more is the same day. */
+    /** Nobody can say of which day a result is; one time of day more is the same day. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
-    void anAnalysisWithSamplesOfTwoDaysIsRefused(String version) throws Exception {
-        String end = "</ext:productOf></ext:specimen>";
+    void anAnalysisWithSamplesOfTwoDaysHasTheWordsForItsDate(String version) throws Exception {
+        List<String> parted = List.of(
+                "# 03.04.2014 | VERI",
+                "1 sampled on the third: 2, mmol/L",
+                "# " + WORDS + " | VERI",
+                "1 sampled twice: 1, mmol/L");
+        assertEquals(parted, words(document(version, "two-specimens"), 1));
+        // In the other order of the samples the page is the same.
+        assertEquals(
+                parted,
+                words(
+                        bytes(string(document(version, "two-specimens"))
+                                .replace("201404010800", "FIRST")
+                                .replaceFirst("201404030800", "201404010800")
+                                .replace("FIRST", "201404030800")),
+                        1));
+        // Two such analyses are two groups, in the order of the document.
+        String twice = string(document(version, "two-specimens"));
+        int start = twice.lastIndexOf("<entry", twice.indexOf("sampled twice"));
+        int end = twice.indexOf("</entry>", start) + "</entry>".length();
+        String other = twice.substring(start, end).replace("sampled twice", "sampled again");
+        assertEquals(
+                List.of(
+                        "# 03.04.2014 | VERI",
+                        "1 sampled on the third: 2, mmol/L",
+                        "# " + WORDS + " | VERI",
+                        "1 sampled twice: 1, mmol/L",
+                        "# " + WORDS + " | VERI",
+                        "1 sampled again: 1, mmol/L"),
+                words(bytes(twice.substring(0, end) + other + twice.substring(end)), 2));
         String more = "</ext:productOf><ext:productOf><ext:process moodCode=\"EVN\"><ext:effectiveTime value=\"%s\"/>"
                 + "</ext:process></ext:productOf></ext:specimen>";
-        assertEquals(
-                strict(version, "unit-first"),
-                LabTskTable.lines(
-                        LabTskTable.strict(page(changed(version, "unit-first", end, more.formatted("201405161700"))))));
-        assertUnsafe(changed(version, "unit-first", end, more.formatted("201405170900")));
+        String last = "</ext:productOf></ext:specimen>";
+        List<String> one = strict(version, "unit-first");
+        assertEquals(one, words(changed(version, "unit-first", last, more.formatted("201405161700")), 0));
+        List<String> two = words(changed(version, "unit-first", last, more.formatted("201405170900")), 1);
+        assertEquals("# " + WORDS + " | VERI", two.get(0));
+        assertEquals(one.subList(1, one.size()), two.subList(1, two.size()));
     }
 
-    /** An analysis of two materials names both, once each: its result does not say which it comes from. */
+    /** The page takes no notice of a sample below the analysis, so its result stood under another day and material. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
-    void everyMaterialOfAnAnalysisIsNamed(String version) throws Exception {
+    void aSampleBelowTheAnalysisCounts(String version) throws Exception {
+        String at = "</observationRange></referenceRange>";
+        String sample = at + "<ext:specimen><ext:specimenNatural><ext:code code=\"%s\" displayName=\"%s\"/>"
+                + "</ext:specimenNatural><ext:productOf><ext:process moodCode=\"EVN\"><ext:effectiveTime value=\"%s\"/>"
+                + "</ext:process></ext:productOf></ext:specimen>";
+        List<String> one = strict(version, "unit-first");
+        String code =
+                string(document(version, "unit-first")).replaceFirst("(?s).*?<ext:code code=\"([^\"]*)\".*", "$1");
+        assertEquals(one, words(changed(version, "unit-first", at, sample.formatted(code, "Veri", "201405160700")), 0));
+        List<String> day = words(changed(version, "unit-first", at, sample.formatted(code, "Veri", "201405190700")), 0);
+        assertEquals("# 19.05.2014 | VERI", day.get(0));
+        assertEquals(one.subList(1, one.size()), day.subList(1, day.size()));
+        assertEquals(
+                "# 16.05.2014 | URIIN",
+                words(changed(version, "unit-first", at, sample.formatted("U", "Uriin", "")), 0)
+                        .get(0));
+    }
+
+    static String string(byte[] cda) {
+        return new String(cda, StandardCharsets.UTF_8);
+    }
+
+    static byte[] bytes(String cda) {
+        return cda.getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** A sample of two materials: its result does not say which it comes from, so the words stand for them. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void severalMaterialsHaveTheWords(String version) throws Exception {
         String end = "</ext:productOf></ext:specimen>";
         String more = end + "<ext:specimen><ext:specimenNatural><ext:code code=\"U\" displayName=\"%s\"/>"
                 + "</ext:specimenNatural></ext:specimen>";
         List<String> one = strict(version, "unit-first");
         assertEquals("# 16.05.2014 | VERI", one.get(0));
-        assertEquals(one, words(changed(version, "unit-first", end, more.formatted("veri")), 0));
-        List<String> both = words(changed(version, "unit-first", end, more.formatted("Uriin")), 0);
-        assertEquals("# 16.05.2014 | VERI, URIIN", both.get(0));
+        // The same one twice is one. Another code is another material, also under the same name.
+        String code =
+                string(document(version, "unit-first")).replaceFirst("(?s).*?<ext:code code=\"([^\"]*)\".*", "$1");
+        String same = more.replace("code=\"U\"", "code=\"" + code + "\"").formatted("veri");
+        assertEquals(one, words(changed(version, "unit-first", end, same), 0));
+        assertEquals(
+                "# 16.05.2014 | " + WORDS,
+                words(changed(version, "unit-first", end, more.formatted("veri")), 1)
+                        .get(0));
+        List<String> both = words(changed(version, "unit-first", end, more.formatted("Uriin")), 1);
+        assertEquals("# 16.05.2014 | " + WORDS, both.get(0));
         assertEquals(one.subList(1, one.size()), both.subList(1, both.size()));
-        // One with a code but no name has the words, beside the other and alone.
+        // One with a code but no name has them too, beside the other and alone.
         List<String> nameless = words(changed(version, "unit-first", end, more.replace(" displayName=\"%s\"", "")), 1);
-        assertEquals("# 16.05.2014 | VERI, " + WORDS, nameless.get(0));
+        assertEquals("# 16.05.2014 | " + WORDS, nameless.get(0));
         assertEquals(one.subList(1, one.size()), nameless.subList(1, nameless.size()));
         List<String> alone = words(changed(version, "unit-first", "displayName=\"Veri\"", ""), 1);
         assertEquals("# 16.05.2014 | " + WORDS, alone.get(0));
@@ -707,7 +786,7 @@ class LabTskViewTest {
     private static final String WORDS = StrictParts.Words.EST.part;
 
     /** The lines of the lab table of a page with this many parts that give way, the same on both descriptions. */
-    private static List<String> words(byte[] cda, int parts) {
+    static List<String> words(byte[] cda, int parts) {
         String xml = new String(cda, StandardCharsets.UTF_8);
         String version = xml.replaceFirst("(?s).*?Standards/([0-9.]+)/XSL/tsk.*", "$1");
         List<String> lines = null;
@@ -743,8 +822,8 @@ class LabTskViewTest {
     }
 
     /**
-     * The page shows "NaN.NaN.NaN" for the date, and joins the two numbers of "5, line break, 10" to 510. An analysis
-     * with samples of two days, and a number that the script reads in part, still refuse the document.
+     * The page shows "NaN.NaN.NaN" for the date, and joins the two numbers of "5, line break, 10" to 510. A number
+     * that the script reads in part still refuses the document.
      */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
@@ -753,7 +832,6 @@ class LabTskViewTest {
                 "# NaN.NaN.NaN | VERI", published(version, "refused-short-date").get(0));
         assertEquals(
                 "1 markup: 510", published(version, "refused-markup-in-result").get(1));
-        assertUnsafe(document(version, "refused-two-specimens"));
         String value = " value=\"4\" unit=\"mmol/L\"";
         for (String number : List.of("3,5", "1 000"))
             assertUnsafe(changed(version, "several-results", value, value.replace("4", number)));

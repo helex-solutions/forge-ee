@@ -271,12 +271,12 @@
   </xsl:template>
 
   <!--
-    A declaration of will without any decision: no act has a negationInd that is true or false. The published page then
+    A declaration of will without any decision: no act has a negationInd, of whatever value. The published page then
     shows nothing of it, or its text alone, which may read as a consent. The product owner decided on 2026-12-22 that
     the page says "Otsus: [ei ole märgitud]" under the heading and shows the text of the document below. A declaration
     with its decision is left to the template after this one.
   -->
-  <xsl:template match="urn:structuredBody[not(urn:component/urn:section/urn:entry//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')])]"
+  <xsl:template match="urn:structuredBody[not(urn:component/urn:section/urn:entry//urn:act[@negationInd])]"
       mode="willhealthcare willhealthcare_epSOS willhealthcare_record_sharing" priority="2">
     <xsl:call-template name="forge-will">
       <xsl:with-param name="undecided" select="true()"/>
@@ -308,31 +308,26 @@
     A declaration of will of whose decisions some are missing, stand where the page does not look, or are written in another
     way than true or false: the words in place of each of these, with its country and dates, and the whole text below.
   -->
-  <xsl:template match="urn:structuredBody[urn:component/urn:section/urn:entry//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')]
+  <xsl:template match="urn:structuredBody[urn:component/urn:section/urn:entry//urn:act[@negationInd]
         and (not(urn:component/urn:section/urn:entry/urn:act) or urn:component/urn:section/urn:entry/urn:act[not(@negationInd = ('true', 'false'))])]"
-      mode="willhealthcare willhealthcare_epSOS willhealthcare_record_sharing" priority="3">
+      mode="willhealthcare_epSOS willhealthcare_record_sharing" priority="3">
     <xsl:call-template name="forge-will">
       <xsl:with-param name="unclear" select="true()"/>
     </xsl:call-template>
   </xsl:template>
 
   <!--
-    Whether a section has a decision that the page does not read, or two that contradict each other: below or beside the
-    act of an entry, or of a declaration on one matter (265 to 267) one that agrees and one that refuses, or two that do not
-    end on the same day: with one end beside the decision, nobody would see that a part of it ended on another.
+    Whether a section has a decision that the page does not read: below or beside the act of an entry.
   -->
   <xsl:function name="forge:astray" as="xs:boolean">
     <xsl:param name="section" as="element()"/>
-    <xsl:sequence select="exists($section/urn:entry//@negationInd except $section/urn:entry/urn:act/@negationInd)
-        or matches(forge:type($section), '\.26[567]$') and exists($section/urn:entry/urn:act/@negationInd)
-          and (count(distinct-values($section/../../urn:component/urn:section/urn:entry/urn:act/@negationInd)) gt 1
-            or count(distinct-values($section/../../urn:component/urn:section/urn:entry/urn:act/forge:end(.))) gt 1)"/>
+    <xsl:sequence select="exists($section/urn:entry//@negationInd except $section/urn:entry/urn:act/@negationInd)"/>
   </xsl:function>
 
   <!-- Then the words stand above the text, and so in a second section without a decision of its own. -->
   <xsl:template match="urn:structuredBody[urn:component/urn:section/forge:astray(.) = true()
         or urn:component/urn:section/urn:entry//@negationInd and urn:component/urn:section[not(urn:entry//@negationInd)]]"
-      mode="willhealthcare willhealthcare_epSOS" priority="5">
+      mode="willhealthcare_epSOS" priority="5">
     <xsl:call-template name="forge-will">
       <xsl:with-param name="unclear" select="true()"/>
     </xsl:call-template>
@@ -342,7 +337,7 @@
     The same for an entry of a cross-border declaration up to 6.1 that holds no act of the consent to release data
     (64292-6). The published page takes it for a consent, also when its act is a refusal.
   -->
-  <xsl:template match="urn:structuredBody[urn:component/urn:section/urn:entry//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')]
+  <xsl:template match="urn:structuredBody[urn:component/urn:section/urn:entry//urn:act[@negationInd]
         and urn:component/urn:section/urn:entry[not(urn:act/urn:code/@code = '64292-6')]]"
       mode="willhealthcare_epSOS" priority="4">
     <xsl:call-template name="forge-will">
@@ -357,9 +352,12 @@
   -->
   <xsl:function name="forge:doubtful" as="xs:boolean">
     <xsl:param name="entry" as="element()"/>
-    <xsl:sequence select="count($entry/urn:act) != 1 or count($entry//urn:act) != 1
-        or exists($entry/urn:act[@nullFlavor or urn:statusCode/lower-case(normalize-space(@code)) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete')
-            or @moodCode[upper-case(normalize-space(.)) != 'EVN'] or string(forge:end(.))[. != '' and not(matches(., '^\d{8}'))]])"/>
+    <xsl:sequence select="count($entry/urn:act) != 1 or count($entry//urn:act) != 1 or $entry/urn:act/forge:void(.) = true()"/>
+  </xsl:function>
+  <xsl:function name="forge:void" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="exists($act[@nullFlavor or urn:statusCode/lower-case(normalize-space(@code)) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete')
+            or @moodCode[upper-case(normalize-space(.)) != 'EVN'] or forge:unread-end(.)])"/>
   </xsl:function>
 
   <!--
@@ -367,14 +365,14 @@
     words for each, and the whole text of the others. So "Otsus: nõusolek" never stands over a decision that says something
     else. Where a refusal has the words alone, that rule comes first.
   -->
-  <xsl:template match="urn:structuredBody[.//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')]]
+  <xsl:template match="urn:structuredBody[.//urn:act[@negationInd]]
         [urn:component/urn:section[urn:component/urn:section or urn:entry/forge:doubtful(.) = true()]]"
-      mode="willhealthcare willhealthcare_epSOS" priority="6">
+      mode="willhealthcare_epSOS" priority="6">
     <xsl:call-template name="forge-will">
       <xsl:with-param name="unclear" select="true()"/>
     </xsl:call-template>
   </xsl:template>
-  <xsl:template match="urn:structuredBody[.//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')]]
+  <xsl:template match="urn:structuredBody[.//urn:act[@negationInd]]
         [urn:component/urn:section[urn:component/urn:section or urn:entry/forge:doubtful(.) = true()]]"
       mode="willhealthcare_record_sharing" priority="3.5">
     <xsl:call-template name="forge-will">
@@ -397,34 +395,100 @@
         <xsl:call-template name="forge-will"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:next-match/>
+        <xsl:apply-templates select="$published" mode="forge:decided">
+          <xsl:with-param name="heading" select="$published/tr/td/table/tr[1]" tunnel="yes"/>
+          <xsl:with-param name="ending" select="urn:component/urn:section/urn:entry/urn:act" tunnel="yes"/>
+        </xsl:apply-templates>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
 
   <!--
-    The same for a declaration on organs, the body or blood (265 to 267), with the recorded decision under the heading: the
-    text of a refusal can read as a consent, and the page says nothing of the decision (product owner, 2026-12-22). Acts
-    that do not agree do not come here.
+    A declaration on organs, the body or blood (265 to 267), with the recorded decision under the heading: the text of a
+    refusal can read as a consent, and the page says nothing of the decision (product owner, 2026-12-22). Several decisions
+    have a line each, in the order of the document. The published page stays when it has one clear decision and the whole
+    text; it repeats the text for each act, so with several the text stands once below the lines. A negationInd of any value
+    and on any statement counts as something recorded, so that a refusal written in an unusual place is not "not recorded".
   -->
-  <xsl:template match="urn:structuredBody" mode="willhealthcare" priority="1">
+  <xsl:template match="urn:structuredBody[.//@negationInd or urn:component/urn:section/urn:entry/urn:act/forge:void(.) = true()]"
+      mode="willhealthcare" priority="7">
     <xsl:variable name="published">
       <xsl:next-match/>
     </xsl:variable>
+    <xsl:variable name="lines" select="forge:lines(.)"/>
     <xsl:choose>
-      <xsl:when test="some $text in urn:component/urn:section/urn:text satisfies not(forge:holds(string($published), $text))">
-        <xsl:call-template name="forge-will">
-          <xsl:with-param name="decided" select="true()"/>
-        </xsl:call-template>
-      </xsl:when>
-      <xsl:otherwise>
+      <xsl:when test="count($lines) = 1 and $lines/forge:clear(.) = true()
+          and (every $text in urn:component/urn:section/urn:text satisfies forge:holds(string($published), $text))">
         <xsl:apply-templates select="$published" mode="forge:decided">
           <xsl:with-param name="heading" select="$published/tr/td/table/tr[1]" tunnel="yes"/>
-          <xsl:with-param name="decision" select="distinct-values(urn:component/urn:section/urn:entry/urn:act/@negationInd)[1]" tunnel="yes"/>
-          <xsl:with-param name="acts" select="urn:component/urn:section/urn:entry/urn:act" tunnel="yes"/>
+          <xsl:with-param name="lines" select="$lines" tunnel="yes"/>
         </xsl:apply-templates>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:call-template name="forge-will">
+          <xsl:with-param name="lines" select="$lines"/>
+        </xsl:call-template>
       </xsl:otherwise>
     </xsl:choose>
+  </xsl:template>
+
+  <!--
+    What has a line of its own: each act of an entry; or the entry, when it has none, when its acts contradict each other or
+    one of them is in doubt, or when another decision stands deeper in it; a section without an entry; and each section
+    inside a section.
+  -->
+  <xsl:function name="forge:lines" as="element()*">
+    <xsl:param name="body" as="element()"/>
+    <xsl:for-each select="$body/urn:component/urn:section">
+      <xsl:sequence select=".[not(urn:entry)]"/>
+      <xsl:for-each select="urn:entry">
+        <xsl:sequence select="if (count(urn:act) = 1 and count(.//urn:act) = 1 and empty(.//@negationInd except urn:act/@negationInd)
+              or count(urn:act) gt 1 and count(.//@negationInd) = count(urn:act) and count(distinct-values(urn:act/@negationInd)) = 1
+                and count(.//urn:act) = count(urn:act) and not(urn:act/forge:void(.) = true()))
+            then urn:act else ."/>
+      </xsl:for-each>
+      <xsl:sequence select="urn:component//urn:section"/>
+    </xsl:for-each>
+  </xsl:function>
+
+  <!-- What a decision is about, as the document names it. -->
+  <xsl:function name="forge:matter" as="xs:string">
+    <xsl:param name="line" as="element()"/>
+    <xsl:sequence select="normalize-space(string-join(distinct-values($line[not(self::urn:section)]/descendant-or-self::urn:act/urn:code/@displayName), ', '))"/>
+  </xsl:function>
+
+  <!-- A name as a reader sees it: capitals, kinds of space and marks that do not show make no other name. -->
+  <xsl:function name="forge:same" as="xs:string">
+    <xsl:param name="name" as="xs:string"/>
+    <xsl:sequence select="lower-case(normalize-space(replace(normalize-unicode($name, 'NFKC'), '\p{Cf}', '')))"/>
+  </xsl:function>
+
+  <!-- Whether a line can say its decision. Of a consent and a refusal under one name, or
+       of which one has no name, nobody can say which holds for what. That goes for a decision anywhere in the document that
+       is not in doubt by itself, also one that has no line of its own; and for a refusal written in another way (1, TRUE). -->
+  <xsl:function name="forge:clear" as="xs:boolean">
+    <xsl:param name="line" as="element()"/>
+    <xsl:sequence select="exists($line/self::urn:act[@negationInd = ('true', 'false')][not(forge:void(.))])
+        and (every $other in $line/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[@negationInd][not(forge:void(.))]
+              [if ($line/@negationInd = 'false') then lower-case(normalize-space(@negationInd)) = ('true', '1') else @negationInd = 'false']
+              /forge:same(string(urn:code[1]/@displayName))
+            satisfies not($other = '' or forge:same(forge:matter($line)) = ($other, '')))"/>
+  </xsl:function>
+
+  <xsl:template name="forge-lines">
+    <xsl:param name="lines" as="element()*"/>
+    <xsl:param name="all" as="element()*"/>
+    <xsl:for-each select="$lines">
+      <tr>
+        <td>
+          <xsl:value-of select="(forge:matter(.)[forge:same(.) != ''][count($all) gt 1], 'Otsus')[1] || ': '"/>
+          <xsl:choose>
+            <xsl:when test="forge:clear(.)"><xsl:value-of select="forge:decision(.) || forge:until(.)"/></xsl:when>
+            <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>
+          </xsl:choose>
+        </td>
+      </tr>
+    </xsl:for-each>
   </xsl:template>
 
   <!--
@@ -434,9 +498,24 @@
     says so of the declarations on organs, the body and blood alone (code 18); of a cross-border one it does not show the
     end of the document, which may mean something else there, so it is not read.
   -->
+  <xsl:function name="forge:high" as="element()?">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="($act/urn:effectiveTime/urn:high[@value or not(@nullFlavor = ('NA', 'NI', 'PINF'))], root($act)/urn:ClinicalDocument[starts-with(urn:code/@code, '18')]/urn:effectiveTime/urn:high)[1]"/>
+  </xsl:function>
   <xsl:function name="forge:end" as="xs:string">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="string(($act/urn:effectiveTime/urn:high/@value, root($act)/urn:ClinicalDocument[starts-with(urn:code/@code, '18')]/urn:effectiveTime/urn:high/@value)[1])"/>
+    <xsl:sequence select="string(forge:high($act)/@value)"/>
+  </xsl:function>
+
+  <!-- Whether an end is there that nobody can read: one said to be unknown, an empty one, or no date of the calendar. NA, NI
+       and PINF say that the act has none, so that of the document counts where it is read. -->
+  <xsl:function name="forge:unread-end" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:variable name="end" select="forge:end($act)"/>
+    <xsl:sequence select="if ($end = '') then exists(forge:high($act)[@value or not(@nullFlavor = ('NA', 'NI', 'PINF'))])
+        else not(matches($end, '^\d{8}(\d\d){0,3}(\.\d+)?([+\-]\d{4})?$')
+          and replace($end, '^(\d{4})(\d\d)(\d\d).*$', '$1-$2-$3') castable as xs:date
+          and replace(replace($end, '\D.*$', '') || '0000', '^\d{8}(\d\d)(\d\d).*$', '$1:$2:00') castable as xs:time)"/>
   </xsl:function>
 
   <!--
@@ -447,19 +526,40 @@
   <xsl:function name="forge:until" as="xs:string">
     <xsl:param name="act" as="element()"/>
     <xsl:variable name="end" select="forge:end($act)"/>
+    <xsl:variable name="date" select="forge:date($end)"/>
+    <xsl:sequence select="if ($end = '') then ''
+        else concat(' (', lower-case(forge:until-label($act)), ' ', $date, ')')"/>
+  </xsl:function>
+  <xsl:function name="forge:date" as="xs:string">
+    <xsl:param name="value" as="xs:string"/>
     <xsl:variable name="date">
       <xsl:call-template name="dateFormat">
-        <xsl:with-param name="date" select="$end"/>
+        <xsl:with-param name="date" select="$value"/>
         <xsl:with-param name="format" select="'time'"/>
       </xsl:call-template>
     </xsl:variable>
+    <xsl:sequence select="string($date)"/>
+  </xsl:function>
+  <xsl:function name="forge:until-label" as="xs:string">
+    <xsl:param name="act" as="element()"/>
     <xsl:variable name="written" select="substring(string((root($act)/urn:ClinicalDocument/urn:effectiveTime/(@value, urn:low/@value))[1]), 1, 8)"/>
-    <xsl:sequence select="if ($end = '') then ''
-        else concat(if (substring($end, 1, 8) lt $written) then ' (kehtis kuni ' else ' (kehtiv kuni ', $date, ')')"/>
+    <xsl:sequence select="forge:in-language($act, if (substring(forge:end($act), 1, 8) lt $written) then ('Kehtis kuni', 'Срок действия истёк', 'Was valid until')
+        else ('Kehtiv kuni', 'Срок действия до', 'Valid until'))"/>
   </xsl:function>
 
-  <!-- The words of a decision by its negationInd: in all published declarations false is the consent and true the refusal. -->
-  <xsl:variable name="forge-decisions" as="map(xs:string, xs:string)" select="map{'false': 'nõusolek', 'true': 'keeldumine'}"/>
+  <!-- The words of a decision, in the language of the document: in all published declarations false is the consent and true
+       the refusal. -->
+  <xsl:function name="forge:decision" as="xs:string">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="forge:in-language($act, if ($act/@negationInd = 'false') then ('nõusolek', 'согласие', 'consent') else ('keeldumine', 'отказ', 'refusal'))"/>
+  </xsl:function>
+  <xsl:function name="forge:in-language" as="xs:string">
+    <xsl:param name="node" as="node()"/>
+    <!-- Estonian, Russian and English. -->
+    <xsl:param name="words" as="xs:string+"/>
+    <xsl:variable name="language" select="upper-case(string((root($node)/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
+    <xsl:sequence select="$words[if ($language = 'RUS') then 2 else if ($language = 'ENG') then 3 else 1]"/>
+  </xsl:function>
 
   <!--
     The page of a cross-border declaration up to 6.1 shows the paragraphs of the text, and countries and dates from the
@@ -489,7 +589,6 @@
       <xsl:when test="count($decision) = 1">
         <xsl:apply-templates select="$published" mode="forge:decided">
           <xsl:with-param name="heading" select="$published/tr/td/table/tr[1]" tunnel="yes"/>
-          <xsl:with-param name="decision" select="$decision" tunnel="yes"/>
           <xsl:with-param name="acts" select="urn:component/urn:section/urn:entry/urn:act" tunnel="yes"/>
         </xsl:apply-templates>
       </xsl:when>
@@ -500,42 +599,85 @@
   </xsl:template>
   <xsl:template match="node()" mode="forge:decided">
     <xsl:param name="heading" as="element()*" tunnel="yes"/>
-    <xsl:param name="decision" as="xs:string?" tunnel="yes"/>
     <xsl:param name="acts" as="element()*" tunnel="yes"/>
+    <xsl:param name="lines" as="element()*" tunnel="yes"/>
+    <xsl:param name="ending" as="element()*" tunnel="yes"/>
     <xsl:copy>
       <xsl:copy-of select="@*"/>
       <xsl:apply-templates mode="#current"/>
     </xsl:copy>
+    <xsl:if test="exists(. intersect $heading) and exists($lines)">
+      <xsl:call-template name="forge-lines">
+        <xsl:with-param name="lines" select="$lines"/>
+        <xsl:with-param name="all" select="$lines"/>
+      </xsl:call-template>
+    </xsl:if>
     <xsl:if test="exists(. intersect $heading)">
+      <xsl:call-template name="forge-ends">
+        <xsl:with-param name="acts" select="$ending"/>
+      </xsl:call-template>
+    </xsl:if>
+    <xsl:if test="exists(. intersect $heading) and exists($acts)">
       <xsl:call-template name="forge-decision">
-        <xsl:with-param name="decision" select="$decision"/>
         <xsl:with-param name="acts" select="$acts"/>
       </xsl:call-template>
     </xsl:if>
   </xsl:template>
   <!--
-    The decision, with its end when all acts have the same. Acts on one matter with other ends do not come here (forge:astray).
-    Of countries, the page has the end of a consent beside its country; that of a refusal stands here, a line each.
+    The end of the consents of a declaration that the page draws from its text alone, which has no line with the decision: a
+    consent that has ended reads as one that holds. When not all have the same end each has a line, with its country; one
+    without a country has the words, since nobody can say whose end it is.
+  -->
+  <xsl:template name="forge-ends">
+    <xsl:param name="acts" as="element()*"/>
+    <!-- Beside one in doubt each has a line in any case: one without a country would speak for both. -->
+    <xsl:param name="each" as="xs:boolean" select="false()"/>
+    <xsl:choose>
+      <xsl:when test="$each or count(distinct-values($acts/forge:end(.))) gt 1">
+        <xsl:for-each select="$acts">
+          <tr>
+            <td>
+              <xsl:value-of select="if (ends-with(forge:type(.), '.270')) then 'Riik: ' else ''"/>
+              <xsl:choose>
+                <xsl:when test="normalize-space(forge:country(.))"><xsl:value-of select="forge:country(.) || forge:until(.)"/></xsl:when>
+                <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>
+              </xsl:choose>
+            </td>
+          </tr>
+        </xsl:for-each>
+      </xsl:when>
+      <xsl:when test="$acts[1]/forge:end(.) != ''">
+        <tr>
+          <td>
+            <xsl:value-of select="forge:until-label($acts[1]) || ': ' || forge:date(forge:end($acts[1]))"/>
+          </td>
+        </tr>
+      </xsl:when>
+    </xsl:choose>
+  </xsl:template>
+
+  <!--
+    The decision of a cross-border declaration, with its end when all acts have the same. Else the page has the end of a
+    consent beside its country. Each refusal has a line here, also one without an end, so that none that still holds is left out.
   -->
   <xsl:template name="forge-decision">
-    <xsl:param name="decision" as="xs:string?"/>
     <xsl:param name="acts" as="element()*"/>
     <xsl:variable name="agree" select="count(distinct-values($acts/forge:end(.))) = 1"/>
     <tr>
       <td>
         <xsl:text>Otsus: </xsl:text>
-        <xsl:value-of select="$forge-decisions($decision) || (if ($agree) then forge:until($acts[1]) else '')"/>
+        <xsl:value-of select="forge:decision($acts[1]) || (if ($agree) then forge:until($acts[1]) else '')"/>
       </td>
     </tr>
-    <xsl:for-each select="$acts[not($agree)][forge:end(.) != ''][$decision = 'true']">
+    <xsl:for-each select="$acts[not($agree)][@negationInd = 'true']">
       <tr>
         <td>
           <xsl:text>Riik: </xsl:text>
           <xsl:choose>
-            <xsl:when test="normalize-space(forge:country(.))"><xsl:value-of select="forge:country(.)"/></xsl:when>
+            <xsl:when test="normalize-space(forge:country(.))"><xsl:value-of select="forge:country(.) || forge:until(.)"/></xsl:when>
+            <!-- Nobody can say whose end it is, so it has none. -->
             <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>
           </xsl:choose>
-          <xsl:value-of select="forge:until(.)"/>
         </td>
       </tr>
     </xsl:for-each>
@@ -599,6 +741,7 @@
     <xsl:param name="unclear" select="false()"/>
     <xsl:param name="decided" select="false()"/>
     <xsl:param name="entries" select="$undecided or $unclear"/>
+    <xsl:param name="lines" as="element()*"/>
     <xsl:choose>
       <xsl:when test="not($undecided) and ends-with(forge:type(.), '.270') and not(forge:type(.) = $forge-from-text)
           and not(.//@negationInd = 'false') and not(urn:component/urn:section/urn:entry[not(.//@negationInd)])">
@@ -610,6 +753,7 @@
           <xsl:with-param name="unclear" select="$unclear"/>
           <xsl:with-param name="decided" select="$decided"/>
           <xsl:with-param name="entries" select="$entries"/>
+          <xsl:with-param name="lines" select="$lines"/>
         </xsl:call-template>
       </xsl:otherwise>
     </xsl:choose>
@@ -619,6 +763,7 @@
     <xsl:param name="unclear" select="false()"/>
     <xsl:param name="decided" select="false()"/>
     <xsl:param name="entries" select="$undecided or $unclear"/>
+    <xsl:param name="lines" as="element()*"/>
     <!-- What the templates of a free text still leave out, such as an element within a superscript. -->
     <xsl:variable name="drawn">
       <xsl:apply-templates select="urn:component/urn:section/urn:text" mode="text"/>
@@ -647,11 +792,11 @@
             </xsl:if>
             <!-- What the words stand for: each decision that is not clear, else the section; and each section inside it. -->
             <xsl:variable name="marked" select="
-                (if ($undecided) then ()
+                (if ($undecided or exists($lines)) then ()
                  else if ($cross-border) then (urn:entry[not(urn:act[urn:code/@code = '64292-6']/@negationInd = 'false') or .//@negationInd != 'false' or forge:doubtful(.)], .[not(urn:entry)][$unclear])
                  else if ($unclear) then (urn:entry/urn:act[not(@negationInd = ('true', 'false'))], .[not(urn:entry/urn:act)],
                      .[urn:entry/urn:act]/urn:entry[not(urn:act[not(@negationInd = ('true', 'false'))])][forge:doubtful(.)])
-                 else ()), urn:component//urn:section"/>
+                 else ()), urn:component//urn:section[empty($lines)]"/>
             <xsl:for-each select="$marked, .[empty($marked) and $unclear and forge:astray(.)]">
               <xsl:variable name="country" select="if (ends-with(forge:type(.), '.270')) then forge:country(.) else ''"/>
               <tr>
@@ -661,9 +806,19 @@
                 </td>
               </tr>
             </xsl:for-each>
+            <xsl:call-template name="forge-lines">
+              <xsl:with-param name="lines" select="$lines[ancestor-or-self::urn:section intersect current()]"/>
+              <xsl:with-param name="all" select="$lines"/>
+            </xsl:call-template>
+            <xsl:variable name="ends" select="forge:type(.) = $forge-from-text and not($undecided)"/>
+            <xsl:if test="$ends">
+              <xsl:call-template name="forge-ends">
+                <xsl:with-param name="each" select="exists($marked)"/>
+                <xsl:with-param name="acts" select="urn:entry[not(forge:doubtful(.))]/urn:act[@negationInd = 'false']"/>
+              </xsl:call-template>
+            </xsl:if>
             <xsl:if test="$decided">
               <xsl:call-template name="forge-decision">
-                <xsl:with-param name="decision" select="distinct-values(urn:entry/urn:act/@negationInd)[1]"/>
                 <xsl:with-param name="acts" select="../../urn:component/urn:section/urn:entry/urn:act"/>
               </xsl:call-template>
             </xsl:if>
@@ -689,7 +844,8 @@
                 </xsl:if>
               </xsl:variable>
               <xsl:variable name="until">
-                <xsl:if test="urn:effectiveTime/urn:high/@value">
+                <!-- One that has its end above the text has none here. -->
+                <xsl:if test="urn:effectiveTime/urn:high/@value and not($ends)">
                   <xsl:call-template name="dateFormat">
                     <xsl:with-param name="date" select="urn:effectiveTime/urn:high/@value"/>
                     <xsl:with-param name="format" select="'time'"/>
