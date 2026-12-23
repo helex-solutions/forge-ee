@@ -251,7 +251,8 @@ class StrictCertificatemainTest {
     private static void assertPublishedButForTheDecision(byte[] cda, String what) {
         String published = published(cda);
         String shown = squeezed(strict(cda).body().text());
-        var decision = java.util.regex.Pattern.compile("(tahteavalduse otsus|välisriigis) Otsus: (nõusolek|keeldumine)")
+        var decision = java.util.regex.Pattern.compile(
+                        "(tahteavalduse otsus|välisriigis) Otsus: (nõusolek|keeldumine)( \\(kehtiv kuni [0-9.]+\\))?")
                 .matcher(shown);
         assertTrue(decision.find(), what + ": " + shown);
         assertEquals(published, decision.replaceFirst("$1"), what);
@@ -929,8 +930,13 @@ class StrictCertificatemainTest {
                                     + " moodCode=\"EVN\" negationInd=\"true\"><code code=\"64292-6\"/></act></entry>"
                                     + "</section></component></section>"));
             shapes.put("nullFlavor", replaced(consent, act, "<act nullFlavor=\"UNK\" negationInd=\"false\">"));
-            for (String status : List.of("cancelled", "nullified", "aborted", "held", "suspended", " CANCELLED "))
+            for (String status :
+                    List.of("cancelled", "nullified", "aborted", "held", "suspended", "obsolete", " CANCELLED "))
                 shapes.put(status, replaced(bare, act, "$1<statusCode code=\"" + status + "\"/>"));
+            // Planned or asked for, not given.
+            for (String mood : List.of("INT", "RQO"))
+                shapes.put(mood, replaced(consent, act, "<act moodCode=\"" + mood + "\" negationInd=\"false\">"));
+            shapes.put("an end that nobody can read", ending(consent, "false", "2025"));
             // Two acts in one entry, the refusal second.
             shapes.put(
                     "two acts",
@@ -1001,6 +1007,138 @@ class StrictCertificatemainTest {
             assertFalse(shown.contains("Otsus: "), shown);
             assertTrue(shown.contains("Riik: Prantsusmaa " + WORDS) || shown.contains("Riik: Austria " + WORDS), shown);
         }
+    }
+
+    /** An act that is in doubt has its country once, beside the words, and no dates like a consent. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aConsentThatIsInDoubtIsNotListedAsOne(String version) throws Exception {
+        byte[] consent = replaced(
+                sample(version, SHARING + "valisriigis-4.0"),
+                "(?s)<text\\b.*?</text>",
+                "<text><paragraph><content>Tekst</content></paragraph></text>");
+        // An entry that is in doubt anyway, so that the page lists the valid ones itself.
+        byte[] three = replaced(consent, "(?s)</entry>(?!.*</entry>)", "</entry><entry nullFlavor=\"UNK\"/>");
+        String page = marked(three, 1, version);
+        assertEquals(1, count(page, "Prantsusmaa"), page);
+        int starts = count(page, "Kehtivuse algus: ");
+        assertTrue(starts > 1, page);
+        for (String to : List.of(
+                "$1<statusCode code=\"cancelled\"/>",
+                "<act moodCode=\"INT\" negationInd=\"false\">",
+                "<act nullFlavor=\"UNK\" negationInd=\"false\">")) {
+            byte[] bare = new String(three, StandardCharsets.UTF_8)
+                    .replace("<statusCode code=\"completed\"/>", "")
+                    .getBytes(StandardCharsets.UTF_8);
+            page = marked(nth(bare, 2, "(<act\\b[^>]*?negationInd=\"false\"[^>]*>)", to), 2, version + to);
+            assertEquals(1, count(page, "Prantsusmaa"), page);
+            assertTrue(page.contains("Riik: Prantsusmaa " + WORDS), page);
+            assertEquals(starts - 1, count(page, "Kehtivuse algus: "), page);
+        }
+        // Two acts on one country in one entry name it once.
+        String twice = new String(three, StandardCharsets.UTF_8);
+        int from = twice.indexOf("<act", twice.indexOf("<entry", twice.indexOf("<entry") + 1));
+        int to = twice.indexOf("</act>", from) + "</act>".length();
+        twice = twice.substring(0, to) + twice.substring(from, to) + twice.substring(to);
+        page = marked(twice.getBytes(StandardCharsets.UTF_8), 2, version);
+        assertTrue(page.contains("Riik: Prantsusmaa " + WORDS), page);
+        assertEquals(1, count(page, "Prantsusmaa"), page);
+    }
+
+    /** The day of the document is that of its own time; the page may be read on any day. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void theEndOfADecisionStandsBesideIt(String version) throws Exception {
+        var wills = new java.util.LinkedHashMap<String, String>();
+        wills.put(ORGANS, "Otsus: nõusolek");
+        wills.put(WILL + "keha_yleandmine_oppetooks_EI-7.0", "Otsus: keeldumine");
+        if (before(version, "7.0")) {
+            wills.put(SHARING + "valisriigis-4.0", "Otsus: nõusolek");
+            wills.put(SHARING + "valisriigis_tyhistamine-4.0", "Otsus: keeldumine");
+        }
+        for (var will : wills.entrySet()) {
+            byte[] cda = written(sample(version, will.getKey()), "value=\"20250601120000\"/>");
+            // Where the table of the text says another thing than the act, the text of a refusal does not stand at all.
+            if (will.getKey().contains("tyhistamine"))
+                cda = replaced(
+                        cda, "(?s)<text\\b.*?</text>", "<text><paragraph><content>Tekst</content></paragraph></text>");
+            String line = will.getValue();
+            String negation = line.endsWith("nõusolek") ? "false" : "true";
+            assertEquals(1, count(page(cda), line + " "), version);
+            assertFalse(page(cda).contains(line + " ("), version);
+            for (var end : List.of(
+                    List.of("20250401", " (kehtis kuni 01.04.2025)"),
+                    List.of("20250531235959", " (kehtis kuni 31.05.2025 23:59:59)"),
+                    List.of("20250601", " (kehtiv kuni 01.06.2025)"),
+                    List.of("20300101", " (kehtiv kuni 01.01.2030)"))) {
+                String shown = page(ending(cda, negation, end.get(0)));
+                assertEquals(1, count(shown, line + end.get(1)), version + " " + will.getKey() + ": " + shown);
+                assertEquals(1, count(shown, "Otsus: "), shown);
+            }
+        }
+        // The published declaration on blood has its end at the document, beside the day it was written.
+        String blood = WILL + "vere_ylekandmine_JAH_kehtuvusajaga-7.0";
+        assertTrue(page(sample(version, blood)).contains("Otsus: nõusolek (kehtiv kuni 30.08.2025)"), version);
+        String period = "><low value=\"20250601\"/><high value=\"%s\"/></effectiveTime>";
+        for (var end : List.of(
+                List.of("20250401", "Otsus: nõusolek (kehtis kuni 01.04.2025)"),
+                List.of("20300101", "Otsus: nõusolek (kehtiv kuni 01.01.2030)"),
+                List.of("2030", WORDS)))
+            assertTrue(
+                    page(written(sample(version, blood), period.formatted(end.get(0))))
+                            .contains(end.get(1)),
+                    version);
+        // The end of the act itself goes before it.
+        assertTrue(
+                page(ending(written(sample(version, blood), period.formatted("20300101")), "false", "20250401"))
+                        .contains("Otsus: nõusolek (kehtis kuni 01.04.2025)"),
+                version);
+        // Two acts on one matter hold until the last one ends, or on.
+        byte[] first = written(ending(sample(version, ORGANS), "false", "20050401"), "value=\"20250601120000\"/>");
+        String entry = "$1<entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\">%s</act></entry>";
+        String later = entry.formatted("<effectiveTime><high value=\"20060401\"/></effectiveTime>");
+        String shown = page(replaced(first, "(?s)(<entry\\b.*?</entry>)", later));
+        assertTrue(shown.contains("Otsus: nõusolek (kehtis kuni 01.04.2006)"), shown);
+        shown = page(replaced(first, "(?s)(<entry\\b.*?</entry>)", entry.formatted("")));
+        assertTrue(shown.contains("Otsus: nõusolek") && !shown.contains("Otsus: nõusolek ("), shown);
+        if (!before(version, "7.0")) return;
+        // The ends of different countries stand beside them.
+        byte[] countries = ending(sample(version, SHARING + "valisriigis-4.0"), "false", "20300101");
+        shown = page(nth(countries, 1, "<high value=\"20300101\"/>", "<high value=\"20050401\"/>"));
+        assertTrue(shown.contains("Otsus: nõusolek") && !shown.contains("Otsus: nõusolek ("), shown);
+        assertTrue(shown.contains("01.04.2005") && shown.contains("01.01.2030"), shown);
+    }
+
+    private static String page(byte[] cda) {
+        return squeezed(strict(cda).body().text());
+    }
+
+    /** The document with this in its own time. */
+    private static byte[] written(byte[] cda, String time) {
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        int start = xml.indexOf("<effectiveTime");
+        int own = xml.indexOf('>', start);
+        int end = xml.charAt(own - 1) == '/' ? own + 1 : xml.indexOf("</effectiveTime>") + "</effectiveTime>".length();
+        return (xml.substring(0, start) + "<effectiveTime " + time + xml.substring(end))
+                .getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The document whose acts with this decision all end at this time. */
+    private static byte[] ending(byte[] cda, String negation, String end) {
+        String bare = new String(cda, StandardCharsets.UTF_8);
+        String acts = java.util.regex.Pattern.compile(
+                        "(?s)<act\\b[^>]*?negationInd=\"" + negation + "\"[^>]*>.*?</act>")
+                .matcher(bare)
+                .replaceAll(found -> {
+                    String act = found.group().replaceAll("<high\\b[^>]*/>", "");
+                    String high = "<high value=\"" + end + "\"/></effectiveTime>";
+                    act = act.contains("</effectiveTime>")
+                            ? act.replaceFirst("</effectiveTime>", high)
+                            : act.replaceFirst("</act>", "<effectiveTime>" + high + "</act>");
+                    return java.util.regex.Matcher.quoteReplacement(act);
+                });
+        assertFalse(acts.equals(bare), negation);
+        return acts.getBytes(StandardCharsets.UTF_8);
     }
 
     /** What the rules for a refused country must leave alone. */
