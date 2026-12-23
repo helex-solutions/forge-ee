@@ -297,6 +297,103 @@ class StrictAttributeResultsTest {
         return Jsoup.parse(strict(cda)).body().text();
     }
 
+    /** A template without an extension before the usual one: the stylesheets pass it over, and so must the renderer. */
+    @Test
+    void aTemplateWithoutAnExtensionSaysNothingOfTheVersion() throws Exception {
+        for (var one : laboratories().entrySet())
+            for (int version : new int[] {1, 3, 9}) {
+                String cda = new String(withdrawn(one.getValue(), one.getKey(), version, true), StandardCharsets.UTF_8);
+                String usual = body(cda.getBytes(StandardCharsets.UTF_8));
+                for (String first : List.of("<templateId root=\"1.2.3\"/>", "<templateId/>"))
+                    assertEquals(
+                            usual,
+                            body(cda.replaceFirst("(<templateId\\b)", first + "$1")
+                                    .getBytes(StandardCharsets.UTF_8)),
+                            one.getKey() + " " + version);
+            }
+    }
+
+    /**
+     * What stands beside a result in every table of 4.0 to 7.0: a unit in a value of its own, and the words where the
+     * result has another reference than its parameter, which is the one that the table reads (rules 21 and 28).
+     */
+    @Test
+    void aUnitApartAndAReferenceOfItsOwnAreNotPassedOver() throws Exception {
+        String number = "<value xsi:type=\"PQ\" value=\"5\" unit=\"g/L\"/>",
+                text = "<value xsi:type=\"ST\">81002</value>",
+                unit = "<value xsi:type=\"PQ\" unit=\"%s\"/>",
+                range =
+                        reference(
+                                "<value xsi:type=\"IVL_PQ\"><low value=\"100\" inclusive=\"true\"/><high value=\"200\" inclusive=\"true\"/></value>");
+        String uncompared = "5 g/L [võrdlemata]";
+        var seen = new TreeSet<String>();
+        for (var one : laboratories().entrySet()) {
+            String entry = one.getKey();
+            boolean oldest = OLDEST.containsKey(entry);
+            for (int version : new int[] {1, 6}) {
+                // The referrals print the narrative, and the first answers have another table.
+                if (entry.contains("main") || !(version == 1 ? oldest : entry.compareTo("8") < 0)) continue;
+                seen.add(entry + " " + version);
+                String where = entry + " " + version + ": ";
+                var pages = new LinkedHashMap<String, String>();
+                for (String content : List.of(
+                        text + unit.formatted("mmol/L"),
+                        unit.formatted("mg") + text + unit.formatted("kg"),
+                        number + reference("<value xsi:type=\"ST\">kuni 9</value>"),
+                        number + reference("<text>kuni 9</text>"),
+                        number + reference("<value xsi:type=\"ST\">100 - 200,0</value>"),
+                        number))
+                    pages.put(
+                            content,
+                            sampled(
+                                    one.getValue(),
+                                    parameter(
+                                            "Naatrium",
+                                            TIME
+                                                    + observation(TIME + content)
+                                                    + (content.startsWith(number) ? range : "")),
+                                    entry,
+                                    version));
+                var page = new ArrayList<>(pages.values());
+                assertTrue(page.get(0).contains("81002 mmol/L"), where + page.get(0));
+                assertTrue(page.get(1).contains(WORDS) && !page.get(1).contains("81002"), where + page.get(1));
+                // The first page has no reference for this result, so no mark either.
+                for (int i : new int[] {2, 3})
+                    assertTrue(
+                            page.get(i).contains(uncompared) && marks(page.get(i)) == marks(page.get(0)),
+                            where + page.get(i));
+                boolean marked = version == 6 && entry.compareTo("6") < 0;
+                assertEquals(marks(page.get(0)) + (marked ? 1 : 0), marks(page.get(5)), where + page.get(5));
+                // The same reference, written as a text: as if the result had none of its own.
+                assertEquals(page.get(5), page.get(4), where);
+                assertTrue(page.get(5).contains("5 g/L") && !page.get(5).contains(uncompared), where + page.get(5));
+            }
+            // In the first answers the reference of the result is the one that the table reads.
+            if (entry.matches("[67].0/vastusSaatekirjale.xsl"))
+                assertTrue(
+                        answer(one.getValue(), observation(TIME + number + reference("<text>kuni 9</text>")), entry, 1)
+                                .contains("5 g/L"));
+        }
+        assertTrue(
+                seen.contains("4.0/epikriis.xsl 6") && seen.contains("9.0/paevaravi.xsl 1") && seen.size() > 28,
+                seen + "");
+    }
+
+    private static int marks(String page) {
+        return page.split("\\(!\\)", -1).length;
+    }
+
+    private static String reference(String content) {
+        return "<referenceRange><observationRange>" + content + "</observationRange></referenceRange>";
+    }
+
+    /** The page of a document whose analysis has a sample, by whose time some tables go. */
+    private static String sampled(Document document, String content, String entry, int version) {
+        String sample = "<ext:specimen xmlns:ext=\"urn:hl7-EE-DL-Ext:v1\"><ext:productOf><ext:process>"
+                + "<ext:effectiveTime value=\"201405091030\"/></ext:process></ext:productOf></ext:specimen>";
+        return body(versioned(document, sample + content, entry, version));
+    }
+
     /** The answers of the first versions: a second result of one analysis or parameter is not lost (rule 22). */
     @Test
     void aSecondResultInAnAnswerHasTheWords() throws Exception {

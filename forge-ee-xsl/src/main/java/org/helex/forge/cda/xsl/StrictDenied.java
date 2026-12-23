@@ -222,7 +222,9 @@ final class StrictDenied {
         }
         if (open.size() == 1 && one.name.equals("templateId")) {
             String type = value(attributes, "extension");
-            if (version == null) version = type.isEmpty() ? "" : type.substring(type.length() - 1);
+            // The stylesheets read the first extension that there is, also when an earlier template has none.
+            if (version == null && attributes.getValue("", "extension") != null)
+                version = type.isEmpty() ? "" : type.substring(type.length() - 1);
             if (type.startsWith(TYPE) && type.length() >= TYPE.length() + 3) {
                 type = type.substring(TYPE.length(), TYPE.length() + 3);
                 consent |= CONSENTS.contains(type);
@@ -458,7 +460,7 @@ final class StrictDenied {
     /** The referrals for which {@code saatekiri.xsl} 9.0 draws the table of the narrative, by the code of the document. */
     private static final Set<String> NARRATIVE_TABLE = Set.of("63.5", "63.6", "63.7");
 
-    /** The last character of the document's first template. */
+    /** The last character of the document's first template that has an extension. */
     private String version;
 
     /** The codes of the document itself. */

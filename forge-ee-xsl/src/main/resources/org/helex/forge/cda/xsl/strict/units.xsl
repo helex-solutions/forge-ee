@@ -59,7 +59,7 @@
         if ($unit != '' and ($apart or fu:gives-way(if (exists($results)) then $shown else $own)
             or $unit != fu:trim(if (exists($results)) then fu:reference-unit($shown, $results) else fu:reference-unit($own, $v)))) then ' ' || $unit else (),
         if ($apart) then ' ' || fu:words($v, $fu:WORDS)
-        else if ($in-words or fu:unread($v) and fu:measured($read[1])) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
+        else if ($in-words or fu:unread($v) and fu:measured($read[1]) or fu:other-reference($v)) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
   </xsl:function>
 
   <!--
@@ -75,7 +75,52 @@
     <xsl:variable name="apart" select="fu:other-units($shown[1], $v)"/>
     <xsl:sequence select="string-join((
         if ($unit != '' and ($apart or fu:gives-way($shown) or $unit != fu:trim(fu:reference-unit($shown, $results)))) then ' ' || $unit else (),
-        if ($apart) then ' ' || fu:words($v, $fu:WORDS) else ()))"/>
+        if ($apart) then ' ' || fu:words($v, $fu:WORDS)
+        else if (fu:other-reference($v)) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
+  </xsl:function>
+
+  <!-- The same in the oldest tables, whose row has the reference of its parameter as it stands: the unit always. -->
+  <xsl:function name="fu:beside-alone" as="xs:string">
+    <xsl:param name="v" as="element()"/>
+    <!-- A text beside a value in attributes can name its unit itself. -->
+    <xsl:variable name="unit" select="if (fu:written($v) or normalize-space($v) = '') then fu:counted-unit($v) else ''"/>
+    <!-- Another kind of result has the unprocessable words, and nothing beside them. -->
+    <xsl:sequence select="if (normalize-space($v) = '' and fu:trim($v/@value) = '') then '' else (if ($unit != '') then ' ' || $unit else '')
+        || (if (fu:other-reference($v)) then ' ' || fu:words($v, $fu:UNCOMPARED) else '')"/>
+  </xsl:function>
+
+  <!--
+    Whether a result has a reference of its own that says something else than that of its parameter. These tables read
+    only the latter, so the result is not compared with it and has no mark. Bounds written as a text are the same as
+    bounds, two bounds that do not say so are inside, 3.50 is 3.5, and a unit that only one of the two has is no difference.
+    A "text" counts only where there is no value, and with a digit in it; else it is a remark.
+  -->
+  <xsl:function name="fu:other-reference" as="xs:boolean">
+    <xsl:param name="values" as="element()*"/>
+    <xsl:variable name="result" select="fu:result($values)/.."/>
+    <xsl:variable name="own" select="fu:said-reference($result)"/>
+    <xsl:variable name="read" select="fu:said-reference($result/../../self::urn:observation)"/>
+    <xsl:variable name="units" select="($own, $read) ! string-join(distinct-values(.//@unit[not(fu:no-unit(.))] ! fu:spelled(.)), '|')"/>
+    <xsl:sequence select="exists($result/../../self::urn:observation) and exists($own) and fu:says($result/urn:value[fu:says(.)][1])
+        and (string-join($own ! fu:reference-key(.), '|') != string-join($read ! fu:reference-key(.), '|')
+          or count(distinct-values($units[. != ''])) gt 1)"/>
+  </xsl:function>
+
+  <xsl:function name="fu:said-reference" as="element()*">
+    <xsl:param name="holder" as="element()?"/>
+    <xsl:variable name="ranges" select="$holder/urn:referenceRange/urn:observationRange"/>
+    <xsl:sequence select="if (exists($ranges/urn:value[fu:says(.)])) then $ranges/urn:value[fu:says(.)] else $ranges/urn:text[matches(., '[0-9]')]"/>
+  </xsl:function>
+
+  <xsl:function name="fu:reference-key" as="xs:string">
+    <xsl:param name="reference" as="element()"/>
+    <xsl:variable name="bounds" select="fu:bounds($reference)"/>
+    <xsl:sequence select="string-join(((if ($bounds) then $bounds else $reference/descendant-or-self::*)
+        ! (let $n := fu:trim(@value) return (
+          if ($n != '') then (if (. is $reference) then '' else local-name()) || (if ((@inclusive, if (../urn:low and ../urn:high) then 'true' else 'false')[1] = 'true') then '=' else ' ')
+            || (if (fu:number($n)) then string(fu:decimal($n)) else $n) else (),
+          (@code, @displayName) ! fu:trim(.))),
+        if ($bounds) then () else lower-case(normalize-space($reference)))[. != ''], ';')"/>
   </xsl:function>
 
   <!--
@@ -100,7 +145,8 @@
     <xsl:try select="string-join(sort(distinct-values($results !
         (if (fu:other-units($ref, .)) then 'other ' || fu:spelled(fu:counted-unit(.))
         else if (fu:unit-of($ref) = '') then fu:spelled(fu:counted-unit(.)) else ''))), '|')">
-      <xsl:catch errors="*:UNSAFE_FIDELITY" select="generate-id($analysis)"/>
+      <!-- By what it says: 4.0 compares an analysis with a copy of it, which is another node. -->
+      <xsl:catch errors="*:UNSAFE_FIDELITY" select="string-join($analysis/descendant::*/(@* | text()), '|')"/>
     </xsl:try>
   </xsl:function>
 
@@ -467,8 +513,8 @@
     <xsl:variable name="beside" select="fu:beside($values, $shown, $results)"/>
     <xsl:variable name="v" select="fu:result($values)"/>
     <xsl:variable name="ref" select="fu:read-reference($v/../../../urn:referenceRange/urn:observationRange/urn:value, $v)[1]"/>
-    <xsl:sequence select="$beside || (if (not(fu:other-units($ref, $v)) and fu:no-comparison($ref, $v))
-        then ' ' || fu:words($v, $fu:UNCOMPARED) else '')"/>
+    <xsl:sequence select="$beside || (if (not(fu:other-units($ref, $v)) and fu:no-comparison($ref, $v)
+        and not(ends-with($beside, fu:words($v, $fu:UNCOMPARED)))) then ' ' || fu:words($v, $fu:UNCOMPARED) else '')"/>
   </xsl:function>
 
   <!-- Whether a result is a text without a digit, such as "negatiivne": no words say that it was not compared. -->
