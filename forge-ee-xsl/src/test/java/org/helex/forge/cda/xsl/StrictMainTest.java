@@ -881,8 +881,7 @@ class StrictMainTest {
             for (String doubtful : doubtful("64292-6", austria, dates))
                 for (String both : List.of(at + fr + doubtful, doubtful + fr + at)) {
                     page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", both));
-                    assertEquals(
-                            List.of("Riik: Austria " + WORDS, "Riik: Austria " + WORDS), decisions(page), both);
+                    assertEquals(List.of("Riik: Austria " + WORDS, "Riik: Austria " + WORDS), decisions(page), both);
                     assertFalse(page.page().contains("Riik: Austria Kehtivuse algus"), both + page.page());
                     assertTrue(page.page().contains("Riik: Prantsusmaa Kehtivuse algus"), both + page.page());
                 }

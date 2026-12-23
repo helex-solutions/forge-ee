@@ -1106,6 +1106,17 @@ class StrictCertificatemainTest {
         out.put("nullFlavor", open.replaceFirst("negationInd=", "nullFlavor=\"UNK\" negationInd="));
         out.put("mood", open.replaceFirst("moodCode=\"EVN\"", "moodCode=\"RQO\""));
         out.put("mark", open.replaceFirst("negationInd=\"true\"", "negationInd=\"jah\""));
+        out.put("no mark", open.replaceFirst(" negationInd=\"true\"", ""));
+        out.put(
+                "statuses that do not agree",
+                open.replaceFirst(
+                        "(</code>|<code [^>]*/>)", "$1<statusCode code=\"cancelled\"/><statusCode code=\"active\"/>"));
+        // What is cancelled below it does not withdraw the refusal itself.
+        out.put(
+                "cancelled below",
+                open.replaceFirst(
+                        "</act>",
+                        "<entryRelationship><observation><statusCode code=\"cancelled\"/></observation></entryRelationship></act>"));
         out.values().forEach(one -> assertFalse(one.equals(open), one));
         return out;
     }
@@ -1649,7 +1660,7 @@ class StrictCertificatemainTest {
         assertTrue(entry.find());
         String consent = entry.group(), refusal = consent.replace("negationInd=\"false\"", "negationInd=\"true\"");
         assertFalse(consent.equals(refusal));
-        String cancelled = refusal.replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode code=\"cancelled\"/>");
+        String cancelled = withdrawn(refusal).getFirst();
         String unknown = refusal.replace("negationInd=", "nullFlavor=\"UNK\" negationInd=");
         String written = consent.replace("negationInd=\"false\"", "negationInd=\"1\"");
         String nowhere = refusal.replaceAll("(?s)<participant\\b.*?</participant>", "");
@@ -1792,7 +1803,11 @@ class StrictCertificatemainTest {
                         replaced(organs, "(<act [^>]*?negationInd=)\"[^\"]*\"", "$1\"" + other + "\""));
             for (var will : unclear.entrySet()) {
                 String what = version + " " + will.getKey();
-                String text = marked(will.getValue(), 1, what);
+                // An act without a mark and a name may refuse any of them: the one consent, or those for three
+                // countries.
+                boolean open = will.getKey().equals("sharing") && before(version, "7.0");
+                int words = open ? 4 : will.getKey().equals("organs") ? 2 : 1;
+                String text = marked(will.getValue(), words, what);
                 assertWholeText(will.getValue(), what);
                 String own = Jsoup.parse(
                                 new String(will.getValue(), StandardCharsets.UTF_8),

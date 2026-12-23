@@ -542,7 +542,7 @@
   <xsl:function name="forge:clear" as="xs:boolean">
     <xsl:param name="line" as="element()"/>
     <xsl:sequence select="exists($line/self::urn:act[@negationInd = ('true', 'false')][not(forge:void(.))])
-        and (every $other in $line/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[@negationInd]
+        and (every $other in $line/ancestor::urn:structuredBody//(urn:act | urn:entry/*)
               [if ($line/@negationInd = 'false') then forge:may-refuse(.) and not(forge:gone(.)) else @negationInd = 'false' and not(forge:void(.))]
               /forge:same(string(urn:code[1]/@displayName))
             satisfies not($other = '' or forge:same(forge:matter($line)) = ($other, '')))"/>
@@ -993,14 +993,15 @@
     <xsl:sequence select="string-join($node//text()[not(forge:between(.))])"/>
   </xsl:function>
 
-  <!-- Whether a decision was withdrawn or replaced by another. One that is paused, stopped or cannot be read may still hold. -->
+  <!-- Whether a decision was withdrawn or replaced by another. One that is paused, stopped or cannot be read may still hold,
+       and so may one of whose statuses only some say it. -->
   <xsl:function name="forge:gone" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="fs:status($act) = ('cancelled', 'nullified', 'obsolete')"/>
+    <xsl:sequence select="exists(fs:status($act)) and (every $status in fs:status($act) satisfies $status = ('cancelled', 'nullified', 'obsolete'))"/>
   </xsl:function>
-  <!-- Whether an act has a mark that refuses, or one that nobody can read. -->
+  <!-- Whether an act has a mark that refuses or that nobody can read, or is the act of an entry and has none. -->
   <xsl:function name="forge:may-refuse" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="exists($act/@negationInd[not(lower-case(normalize-space(.)) = ('false', '0'))])"/>
+    <xsl:sequence select="if ($act/@negationInd) then not(lower-case(normalize-space($act/@negationInd)) = ('false', '0')) else exists($act/parent::urn:entry)"/>
   </xsl:function>
 </xsl:stylesheet>
