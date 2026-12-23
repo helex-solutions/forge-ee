@@ -3503,8 +3503,8 @@
        "results": [
         {
          "value": {
-          "text": "5.0 [võrdlemata]",
-          "raw": "5.0 [võrdlemata]"
+          "text": "5.0",
+          "raw": "5.0"
          },
          "abnormal": false,
          "bold": false
@@ -3548,8 +3548,8 @@
        "results": [
         {
          "value": {
-          "text": "5.0 [võrdlemata]",
-          "raw": "5.0 [võrdlemata]"
+          "text": "5.0",
+          "raw": "5.0"
          },
          "abnormal": false,
          "bold": false
@@ -3608,8 +3608,8 @@
        "results": [
         {
          "value": {
-          "text": "5.0 [võrdlemata]",
-          "raw": "5.0 [võrdlemata]"
+          "text": "5.0",
+          "raw": "5.0"
          },
          "abnormal": false,
          "bold": false
@@ -3630,6 +3630,141 @@
       },
       {
        "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "sõnades väljas",
+        "raw": "sõnades väljas"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9.5",
+          "raw": "9.5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "sõnades väljas",
+        "raw": "sõnades väljas"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9.5",
+          "raw": "9.5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "sõnades väljas",
+        "raw": "sõnades väljas"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9.5",
+          "raw": "9.5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
        "shape": 2,
        "name": {
         "text": "sõnades tekst",
@@ -3638,8 +3773,539 @@
        "results": [
         {
          "value": {
-          "text": "9.5 [võrdlemata]",
-          "raw": "9.5 [võrdlemata]"
+          "text": "9.5",
+          "raw": "9.5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "sõnades tekst",
+        "raw": "sõnades tekst"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9.5",
+          "raw": "9.5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "sõnades tekst",
+        "raw": "sõnades tekst"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9.5",
+          "raw": "9.5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "sõnades alla",
+        "raw": "sõnades alla"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5.0",
+          "raw": "5.0"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "alla 5,0",
+        "raw": "alla 5,0\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "sõnades alla",
+        "raw": "sõnades alla"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5.0",
+          "raw": "5.0"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "alla 5,0",
+        "raw": "alla 5,0\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "sõnades alla",
+        "raw": "sõnades alla"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5.0",
+          "raw": "5.0"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "alla 5,0",
+        "raw": "alla 5,0\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "sõnades kuni",
+        "raw": "sõnades kuni"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5.0 [võrdlemata]",
+          "raw": "5.0 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "kuni 5",
+        "raw": "kuni 5"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "sõnades kuni",
+        "raw": "sõnades kuni"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5.0 [võrdlemata]",
+          "raw": "5.0 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "kuni 5",
+        "raw": "kuni 5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "sõnades kuni",
+        "raw": "sõnades kuni"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5.0 [võrdlemata]",
+          "raw": "5.0 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "kuni 5",
+        "raw": "kuni 5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "sõnades vanusega",
+        "raw": "sõnades vanusega"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5.0 [võrdlemata]",
+          "raw": "5.0 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "82..98 (18a ..)",
+        "raw": "82..98 (18a ..)"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "sõnades vanusega",
+        "raw": "sõnades vanusega"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5.0 [võrdlemata]",
+          "raw": "5.0 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "82..98 (18a ..)",
+        "raw": "82..98 (18a ..)"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "sõnades vanusega",
+        "raw": "sõnades vanusega"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5.0 [võrdlemata]",
+          "raw": "5.0 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "82..98 (18a ..)",
+        "raw": "82..98 (18a ..)"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "sõnades ja alla",
+        "raw": "sõnades ja alla"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5 [võrdlemata]",
+          "raw": "<5 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -3674,14 +4340,14 @@
        "level": 2,
        "shape": 2,
        "name": {
-        "text": "sõnades tekst",
-        "raw": "sõnades tekst"
+        "text": "sõnades ja alla",
+        "raw": "sõnades ja alla"
        },
        "results": [
         {
          "value": {
-          "text": "9.5 [võrdlemata]",
-          "raw": "9.5 [võrdlemata]"
+          "text": "<5 [võrdlemata]",
+          "raw": "<5 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -3731,14 +4397,14 @@
        "level": 3,
        "shape": 2,
        "name": {
-        "text": "sõnades tekst",
-        "raw": "sõnades tekst"
+        "text": "sõnades ja alla",
+        "raw": "sõnades ja alla"
        },
        "results": [
         {
          "value": {
-          "text": "9.5 [võrdlemata]",
-          "raw": "9.5 [võrdlemata]"
+          "text": "<5 [võrdlemata]",
+          "raw": "<5 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false

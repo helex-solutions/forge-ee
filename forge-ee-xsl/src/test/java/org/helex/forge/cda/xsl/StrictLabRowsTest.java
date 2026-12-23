@@ -364,6 +364,119 @@ class StrictLabRowsTest {
         }
     }
 
+    /** The tables that mark a result; those of the certificates have the comparison of the shared one. */
+    static Stream<String> comparing() {
+        return Stream.concat(StrictUnitsTest.tables().filter(e -> e.compareTo("6") < 0), shared());
+    }
+
+    /** What a reference written as text means is read when it is certain, and else nothing is compared with it. */
+    @ParameterizedTest
+    @MethodSource("comparing")
+    void aReferenceWrittenAsTextIsReadWhenItIsCertain(String entry) throws Exception {
+        String inside = "", outside = " (!)", not = " [võrdlemata]";
+        String ratio = "<value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator value=\"80\"/></value>";
+        String[][] cases = {
+            {"3.5 - 7.5", "5.0", inside},
+            {"3.5 - 7.5", "9.5", outside},
+            {"3.5 - 7.5", "3.5", inside},
+            {"3.5 - 7.5", "7.5", inside},
+            {"3.5 - 7.5", "3.4", outside},
+            {"3.5 - 7.5", "T9.5", outside},
+            {"3.5 - 7.5", "T5,0", inside},
+            {"3.5 - 7.5", "T&lt;5", not},
+            {"3.5 - 7.5", "Tnegatiivne", inside},
+            {"3,5–7,5", "5.0", inside},
+            {" 3.5 ..\u00A07.5 ", "8", outside},
+            {"-7.5 - -3.5", "-5", inside},
+            {"-7.5 - -3.5", "5", outside},
+            {"0,125 - 1", "0.1", outside},
+            {"alla 5.0", "4.8", inside},
+            {"alla 5.0", "5.0", outside},
+            {"alla 5.0", "5.6", outside},
+            {"Alla 5,0", "4.8", inside},
+            {"ALLA 5,0", "5.0", outside},
+            {"&lt; 5,0", "4.8", inside},
+            {"&lt;5,0", "5.0", outside},
+            {"&lt; 5,0", "5.6", outside},
+            {"&lt;= 5.0", "5.0", inside},
+            {"≤5", "5.1", outside},
+            {"üle 60", "60", outside},
+            {"ÜLE 60", "61", inside},
+            {"&gt; 60", "59", outside},
+            {"&gt;=60", "60", inside},
+            {"≥ 60", "59.9", outside},
+            {"N: 4,1-9,4", "5.0", not},
+            {"82..98 (18a ..)", "5.0", not},
+            {"20 %", "5.0", not},
+            {"120-170 g/L", "5.0", not},
+            {"kuni 5", "5.0", not},
+            {"7.5 - 3.5", "5.0", not},
+            {"alla5", "5.0", not},
+            {"1,234 - 2", "5.0", not},
+            {"alla 1,234", "5.0", not},
+            {"3.5 - 7.5 - 9", "5.0", not},
+            {"5", "5.0", not},
+            {"&lt; 40", ratio, not},
+            {"40 - 80", ratio, not},
+        };
+        var analyses = new String[cases.length];
+        for (int i = 0; i < cases.length; i++) {
+            String said = cases[i][1];
+            analyses[i] = analysis(
+                    "A" + i,
+                    "Nimi" + i,
+                    ONE,
+                    part(
+                            OWN,
+                            "<value xsi:type=\"ED\">" + cases[i][0] + "</value>",
+                            said.startsWith("T")
+                                    ? "<value xsi:type=\"ED\">" + said.substring(1) + "</value>"
+                                    : said.startsWith("<") ? said : value(said, null)));
+        }
+        var rows = page(entry, analyses).select("tr").stream()
+                .filter(row -> row.select("tr").size() == 1)
+                .map(row -> row.select("> td").stream().map(Element::text).toList())
+                .toList();
+        var wrong = new ArrayList<String>();
+        for (int i = 0; i < cases.length; i++) {
+            String name = "Nimi" + i, said = cases[i][1].startsWith("<") ? "1:80" : cases[i][1].replaceFirst("^T", "");
+            var row = rows.stream()
+                    .filter(cells -> cells.stream().anyMatch(c -> c.strip().endsWith(name)))
+                    .findFirst()
+                    .orElse(List.of());
+            String result = Jsoup.parse(said).text() + cases[i][2];
+            String reference = Jsoup.parse(cases[i][0]).text().strip();
+            if (!row.contains(result) || row.stream().noneMatch(c -> c.strip().equals(reference)))
+                wrong.add(reference + " | " + result + " reads " + row);
+        }
+        assertEquals(List.of(), wrong, entry);
+    }
+
+    /** The reference is its value; a text beside that can say something else, as in a published sample. */
+    @ParameterizedTest
+    @MethodSource("comparing")
+    void aTextBesideTheReferenceIsNotCompared(String entry) throws Exception {
+        String reference = range("25", "125", "mmol/d");
+        String text = page(
+                        entry,
+                        analysis(
+                                "A",
+                                "Naatrium",
+                                ONE,
+                                part(OWN, reference, value("130", "mmol/d"))
+                                        .replace(
+                                                "<observationRange>", "<observationRange><text>&lt;=150 ng/mL</text>")),
+                        analysis(
+                                "B",
+                                "Kaalium",
+                                ONE,
+                                part(OWN, reference, value("100", "mmol/d"))
+                                        .replace("<observationRange>", "<observationRange><text>&lt;=90 ng/mL</text>")))
+                .text();
+        assertTrue(text.contains("130 (!)"), entry + text);
+        assertTrue(text.contains("100") && !text.contains("100 (!)") && !text.contains("[võrdlemata"), entry + text);
+    }
+
     /** A document entry with two analyses is against the format, and the table could write one below the other. */
     @ParameterizedTest
     @MethodSource("grids")

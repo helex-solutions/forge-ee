@@ -35,6 +35,7 @@
     the page); the unit of the reference stands beside it;
   - a result written as text is compared when it is a number (never on the page), and says that it is not compared when
     it is another text with a digit in it, such as "<5", beside a reference in numbers;
+  - a result is compared with a reference written as text when that is certain, such as "3.5 - 7.5" (as text on the page);
   - each analysis stands under its own date (under that of the first one of its group on the page);
   - a plain ratio result at an inclusive reference ratio bound compares its denominator as a number (as text on the
     page).
@@ -52,9 +53,13 @@
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:urn="urn:hl7-org:v3"
     xmlns:fl="urn:forge-strict:labs"
+    xmlns:fu="urn:forge-strict:units"
     xmlns:forge="urn:forge-strict"
     xmlns:map="http://www.w3.org/2005/xpath-functions/map"
-    exclude-result-prefixes="xs urn fl forge map">
+    exclude-result-prefixes="xs urn fl fu forge map">
+
+  <!-- For fu:read-reference: what a reference written as text means is decided once for all lab tables. -->
+  <xsl:import href="units.xsl"/>
 
   <!-- Set by the renderer for each render: the place of the unprocessable words needs it. -->
   <xsl:param name="forge-strict-nonce"/>
@@ -459,7 +464,7 @@
       </xsl:when>
       <xsl:when test="exists(fl:attr($r, 'displayName'))"><xsl:sequence select="fl:attr($r, 'displayName')"/></xsl:when>
       <xsl:when test="exists(fl:kids($r, 'text'))"><xsl:sequence select="fl:first-text(fl:kids($r, 'text'))"/></xsl:when>
-      <xsl:when test="fl:type-is($r, 'ED')"><xsl:sequence select="fl:text($r)"/></xsl:when>
+      <xsl:when test="fl:type-is($r, 'ED') or fl:in-words($r)"><xsl:sequence select="fl:text($r)"/></xsl:when>
       <xsl:otherwise><xsl:sequence select="''"/></xsl:otherwise>
     </xsl:choose>
   </xsl:function>
@@ -480,7 +485,8 @@
   <xsl:function name="fl:normal" as="xs:boolean">
     <xsl:param name="refs" as="element()*"/>
     <xsl:param name="v" as="element()?"/>
-    <xsl:variable name="ref" select="fl:single($refs, 'reference values')"/>
+    <!-- "3.5 - 7.5" in one text has bounds like any other reference (HTML policy rule 28). -->
+    <xsl:variable name="ref" as="element()?" select="fu:read-reference(fl:single($refs, 'reference values'), $v)"/>
     <xsl:variable name="low" select="fl:kids($ref, 'low')"/>
     <xsl:variable name="high" select="fl:kids($ref, 'high')"/>
     <xsl:variable name="rnum" select="fl:kids($ref, 'numerator')"/>
@@ -498,7 +504,7 @@
         <xsl:choose>
           <xsl:when test="fl:type-is($v, 'ED') and not($plain)"><xsl:sequence select="true()"/></xsl:when>
           <!-- Correction row 15: the page compares the bare numbers of two units. -->
-          <xsl:when test="fl:beside($ref, $v) != ''"><xsl:sequence select="true()"/></xsl:when>
+          <xsl:when test="fl:in-words($ref) and fl:says($v) or fl:beside($ref, $v) != ''"><xsl:sequence select="true()"/></xsl:when>
           <xsl:when test="exists($low) and exists($high)">
             <xsl:variable name="lo" select="(fl:first-attr($low, 'value'), '')[1]"/>
             <xsl:variable name="hi" select="(fl:first-attr($high, 'value'), '')[1]"/>
@@ -700,13 +706,17 @@
 
   <!-- What stands after a result that is not compared with this reference, or '' for one that is. -->
   <xsl:function name="fl:beside" as="xs:string">
-    <xsl:param name="ref" as="element()?"/>
+    <xsl:param name="reference" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="ref" as="element()?" select="fu:read-reference($reference, $v)"/>
     <xsl:sequence select="if (fl:other-units($ref, $v)) then $fl:other-unit
-        else if (fl:says($v) and fl:in-words($ref) or fl:inexact($v) and exists($ref) and fl:measured($ref)) then $fl:uncompared else ''"/>
+        else if (fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)) then $fl:uncompared else ''"/>
   </xsl:function>
 
-  <!-- Whether a reference is written as text and holds a number, such as "3.5 - 7.5": nothing is compared with it. -->
+  <!--
+    Whether a reference is written as text and holds a number. When fu:read-reference has left it so, because it is not
+    certain what it means, nothing is compared with it.
+  -->
   <xsl:function name="fl:in-words" as="xs:boolean">
     <xsl:param name="ref" as="element()?"/>
     <xsl:sequence select="exists($ref) and not(fl:measured($ref)) and matches($ref, '[0-9]')"/>
@@ -908,7 +918,8 @@
     <xsl:param name="range" as="element()"/>
     <xsl:param name="results" as="element()*"/>
     <xsl:sequence select="some $v in fl:said($range)[not(@nullFlavor)] satisfies
-        (fl:has-number($v) or not(some $result in $results satisfies (fl:has-number($result) or fl:plain($result))))"/>
+        (fl:has-number($v) or not(some $result in $results satisfies
+            (fl:has-number($result) or fl:plain($result)) and not(fl:measured(fu:read-reference($v, $result)))))"/>
   </xsl:function>
 
   <!--

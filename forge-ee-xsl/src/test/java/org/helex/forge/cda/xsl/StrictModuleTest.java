@@ -93,8 +93,12 @@ class StrictModuleTest {
         var module = org.jsoup.Jsoup.parse(Files.readString(file), "", org.jsoup.parser.Parser.xmlParser());
         for (var e : module.firstElementChild().children())
             assertTrue(e.normalName().matches("xsl:(function|variable)"), file + " " + e.normalName());
+        // A small copy of the document that a function reads itself is no element of a page.
         for (var e : module.getAllElements())
-            if (e != module && !e.normalName().startsWith("xsl:"))
+            if (e != module
+                    && !e.normalName().startsWith("xsl:")
+                    && !e.parents().is("[xmlns=urn:hl7-org:v3]")
+                    && !e.attr("xmlns").equals("urn:hl7-org:v3"))
                 throw new AssertionError(file + " writes " + e.normalName());
         for (var e : module.select("xsl|element, xsl|attribute, xsl|copy, xsl|copy-of, xsl|result-document"))
             throw new AssertionError(file + " writes with " + e.normalName());

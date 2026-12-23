@@ -459,6 +459,11 @@ final class StrictInstrumenter {
         // The table of 4.0 knows a number and a text, and no other kind of result.
         boolean numbers = instructions(site.getOwnerDocument().getDocumentElement(), "value-of").stream()
                 .noneMatch(e -> e.getAttribute("select").equals("$andmed/@code"));
+        // A reference such as "3.5 - 7.5" in one text has bounds, where the text is certain (rule 28).
+        Element bounds = site.getOwnerDocument().createElementNS(XSL, "xsl:variable");
+        bounds.setAttribute("name", "referents");
+        bounds.setAttribute("select", UNITS + "read-reference($referents, $andmed)");
+        site.getParentNode().insertBefore(bounds, choose);
         // A text such as "3,5" is a number, which number(..) cannot read (rule 28).
         Element read = site.getOwnerDocument().createElementNS(XSL, "xsl:variable");
         read.setAttribute("name", "väärtus");

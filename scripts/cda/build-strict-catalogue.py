@@ -657,20 +657,24 @@ def build():
             pins[module] = hashlib.sha256(data).hexdigest()
             out.append('\t'.join(['resource', name, module, pins[module]]))
             trees[module] = parse(data)
-            # A module may import another forge module; both are pinned, and only the named one is compiled over the entry.
-            for element in walk(trees[module]):
+            # A module may import other forge modules, and these further ones; all are pinned, and only the named one is
+            # compiled over the entry.
+            imports = [(module, element) for element in walk(trees[module])]
+            while imports:
+                importing, element = imports.pop(0)
                 if not (element.is_xsl and element.local in ('import', 'include')):
                     continue
-                imported = posixpath.normpath(posixpath.join(posixpath.dirname(module), element.attrs['href']))
-                if not imported.startswith('strict/') or imported in pins or not (XSL_ROOT / imported).is_file():
-                    errors.append(f'{source.name}: {module} imports {imported}, which cannot be pinned')
+                imported = posixpath.normpath(posixpath.join(posixpath.dirname(importing), element.attrs['href']))
+                if imported.startswith('strict/') and imported in pins:
+                    continue
+                if not imported.startswith('strict/') or not (XSL_ROOT / imported).is_file():
+                    errors.append(f'{source.name}: {importing} imports {imported}, which cannot be pinned')
                     continue
                 data = (XSL_ROOT / imported).read_bytes()
                 pins[imported] = hashlib.sha256(data).hexdigest()
                 out.append('\t'.join(['resource', name, imported, pins[imported]]))
                 trees[imported] = parse(data)
-                if any(e.is_xsl and e.local in ('import', 'include') for e in walk(trees[imported])):
-                    errors.append(f'{source.name}: {imported} imports further; only one level is pinned')
+                imports += [(imported, further) for further in walk(trees[imported])]
         compiled = [file for file in trees if file in spec['compile_files']]
         errors += lookup_problems(name, trees, compiled, [m for m in trees if m not in compiled], pins, out)
         hidden_classes = {t for k, t in hides_declared if k == 'class'}

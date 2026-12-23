@@ -255,12 +255,18 @@ UNITS += [
     ('kood', ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', NA),
      ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', rng('<value xsi:type="CD" code="N" displayName="136 - 145"/>'))),
 ]
-IN_WORDS = rng('<value xsi:type="ED">3.5 - 7.5</value>')
 
 
-def beside_words(v, unit=''):
+def in_words(said):
+    return rng(f'<value xsi:type="ED">{said}</value>')
+
+
+IN_WORDS = in_words('3.5 - 7.5')
+
+
+def beside_words(v, unit='', said='3.5 - 7.5'):
     """Drawn with the words for a result that is not compared, beside a reference written as text."""
-    return ana(text(v + ' [võrdlemata]', unit), rng(text='3.5 - 7.5'))
+    return ana(text(v + ' [võrdlemata]', unit), rng(text=said))
 
 
 TEXTS = [
@@ -294,8 +300,14 @@ TEXTS = [
     ('kitsas tühik', ana(text('4&#x2009;5'), FIO2), unread('4&#x2009;5')),
     ('nähtamatu', ana(text('4&#x200B;5'), FIO2), unread('4&#x200B;5')),
     ('lõpmatus', ana(text('INF'), FIO2), unmarked('INF', '', '3.5 - 7.5')),
-    ('sõnades', ana(pq('5.0', '%'), IN_WORDS), beside_words('5.0', '%')),
-    ('sõnades tekst', ana(text('9.5'), IN_WORDS), beside_words('9.5')),
+    # A reference written as text is compared when it is certain what it means, and else says that it is not.
+    ('sõnades', ana(pq('5.0', '%'), IN_WORDS), unmarked('5.0', '%', '3.5 - 7.5')),
+    ('sõnades väljas', ana(pq('9.5', '%'), IN_WORDS), marked('9.5', '%', '3.5 - 7.5')),
+    ('sõnades tekst', ana(text('9.5'), IN_WORDS), marked('9.5', '', '3.5 - 7.5')),
+    ('sõnades alla', ana(pq('5.0', '%'), in_words('alla 5,0')), marked('5.0', '%', 'alla 5,0')),
+    ('sõnades kuni', ana(pq('5.0', '%'), in_words('kuni 5')), beside_words('5.0', '%', 'kuni 5')),
+    ('sõnades vanusega', ana(pq('5.0', '%'), in_words('82..98 (18a ..)')), beside_words('5.0', '%', '82..98 (18a ..)')),
+    ('sõnades ja alla', ana(text('&lt;5'), IN_WORDS), beside_words('&lt;5')),
     ('sõnades tulemuseta', ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS), ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS)),
     ('alla tekstväärtusega', ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>')),
      ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>'))),
