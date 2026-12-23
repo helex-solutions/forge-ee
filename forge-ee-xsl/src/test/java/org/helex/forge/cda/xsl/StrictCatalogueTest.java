@@ -34,7 +34,7 @@ class StrictCatalogueTest {
         assertEquals(java.util.List.of("strict/labs.xsl"), pilot.modules());
         assertTrue(pilot.resources().containsKey("strict/labs.xsl"));
         assertEquals(
-                java.util.List.of("strict/labs.xsl", "strict/controls-remarks.xsl"),
+                java.util.List.of("strict/units.xsl", "strict/labs.xsl", "strict/controls-remarks.xsl"),
                 pinned.entry("9.0/saatekiri.xsl").modules());
         assertTrue(pinned.entry("9.0/saatekiri.xsl").prelineClasses().contains("analyse-remark"));
         assertFalse(pilot.prelineClasses().contains("analyse-remark"), "8.1 CSS keeps no line breaks in lab cells");
@@ -193,7 +193,8 @@ class StrictCatalogueTest {
             "variable\tCOMPARED\tx",
             "for-each\tSPACE\tx",
             "value-of\tSPACE\tx",
-            "variable\tDATED\tx"
+            "variable\tDATED\tx",
+            "variable\tNARRATIVE\tx"
         }) parse(entry, self, record + good);
         for (String bad : new String[] {
             "td\tSINGLE\tx",
@@ -204,6 +205,7 @@ class StrictCatalogueTest {
             "variable\tSPACE\tx",
             "td\tSPACE\tx",
             "for-each\tDATED\tx",
+            "table\tNARRATIVE\tx",
             "if\tAPART\tx",
             "for-each\tKEEP\tx",
             "for-each\tDROP\tx"

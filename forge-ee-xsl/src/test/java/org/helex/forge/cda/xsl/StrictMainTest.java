@@ -641,14 +641,17 @@ class StrictMainTest {
     @Test
     void theTextOfAnUnclearConsentIsSaidToBeThatOfTheDocument() throws Exception {
         String line = "Tekst on esitatud nii, nagu see on dokumendis.";
-        String cancelled = changed(CONSENT, "completed(\"/>(?:(?!completed).)*?displayName=\"Austria\")", "cancelled$1");
+        String cancelled =
+                changed(CONSENT, "completed(\"/>(?:(?!completed).)*?displayName=\"Austria\")", "cancelled$1");
         for (String version : List.of("5.1", "5.2", "6.0", "7.0", "8.0", "9.0")) {
             String page = render(version + "/main.xsl", cancelled).page();
             assertTrue(page.contains("Riik: Austria " + WORDS + " " + line + " "), version + page);
             assertTrue(page.indexOf(line) < page.indexOf("Annan nõusoleku"), version + page);
             assertEquals(page.indexOf(line), page.lastIndexOf(line), version + page);
             // Also when the page would cut the text, which then stands there as a whole.
-            page = render(version + "/main.xsl", cancelled.replace("Annan nõusoleku", "Annan <content>oma</content> nõusoleku"))
+            page = render(
+                            version + "/main.xsl",
+                            cancelled.replace("Annan nõusoleku", "Annan <content>oma</content> nõusoleku"))
                     .page();
             assertTrue(page.contains(line + " Annan oma nõusoleku"), version + page);
             // None above a consent that is clear, nor a refusal.
@@ -659,7 +662,8 @@ class StrictMainTest {
                 assertFalse((clear.page() + clear.rest()).contains(line), version + clear.page());
             }
         }
-        // The oldest pages have no layout for it, and the text stands in the list after the page, whose own sentence ends so.
+        // The oldest pages have no layout for it, and the text stands in the list after the page, whose own sentence
+        // ends so.
         for (String version : List.of("2.0", "3.0", "4.0")) {
             String rest = render(version + "/main.xsl", cancelled).rest();
             assertTrue(rest.contains(line) && rest.indexOf(line) < rest.indexOf("Annan nõusoleku"), version + rest);

@@ -171,3 +171,4 @@ site	6.0/saatekiri.xsl	4818	variable	DATED	its table has a column for each sampl
 site	6.0/saatekiri.xsl	4897	call-template	UNITS	the unit of a result that the reference of its row does not show, and that the two are in different units (HTML policy rule 28)
 site	6.0/saatekiri.xsl	4953	call-template	UNITS	the unit of a result that the reference of its row does not show, and that the two are in different units (HTML policy rule 28)
 site	6.0/saatekiri.xsl	5112	value-of	UNITS	the unit of a reference, which the page does not show when it stands on the bounds (HTML policy rule 28)
+site	6.0/saatekiri.xsl	4755	variable	NARRATIVE	its table is that of the narrative, and a result that only the entries have would be missing without a word; it is named after the table (HTML policy rule 21)

@@ -334,7 +334,8 @@ class StrictLostMarksTest {
     /** What the page draws whole stays as it draws it, to the byte. */
     @Test
     void aPurposeThatThePageDrawsWholeIsItsOwn() throws Exception {
-        String text = "<footnote><paragraph>ESIMENE</paragraph><table><tbody><tr><td>TEINE</td></tr></tbody></table></footnote>";
+        String text =
+                "<footnote><paragraph>ESIMENE</paragraph><table><tbody><tr><td>TEINE</td></tr></tbody></table></footnote>";
         for (String version : List.of("6.0", "7.0", "8.2", "9.0")) {
             var strict = page(CdaStylesheets.renderStrict(purpose(version, text), StrictEvidence.OPTIONS)
                             .html())
@@ -359,7 +360,8 @@ class StrictLostMarksTest {
                         version.equals("9.0") ? "DIR_PURPOSE" : "DIR",
                         "<paragraph><content ID='REFCAUSE'>" + text + "</content></paragraph>"),
                 StandardCharsets.UTF_8);
-        if (version.startsWith("8")) xml = xml.replaceFirst("(<templateId [^>]*?extension=\"[^\"]*)\\d\"", "$1" + "\\2\"");
+        if (version.startsWith("8"))
+            xml = xml.replaceFirst("(<templateId [^>]*?extension=\"[^\"]*)\\d\"", "$1" + "\\2\"");
         if (version.equals("9.0"))
             xml = xml.replaceFirst("(<ClinicalDocument.*?<code [^>]*?code=\")[^\"]*", "$1\\63.5");
         return xml.getBytes(StandardCharsets.UTF_8);

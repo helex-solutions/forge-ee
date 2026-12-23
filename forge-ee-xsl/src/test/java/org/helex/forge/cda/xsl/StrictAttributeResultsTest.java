@@ -379,6 +379,52 @@ class StrictAttributeResultsTest {
                 seen + "");
     }
 
+    /**
+     * The tables of 8.0 to 9.0 read the reference of the result, but not one that is a text alone. That of the parameter
+     * then decided on the mark of a result which has another (HTML policy rule 28).
+     */
+    @Test
+    void aReferenceOfItsOwnAsATextIsNotPassedOver() throws Exception {
+        String number = "<value xsi:type=\"PQ\" value=\"5\" unit=\"g/L\"/>",
+                range =
+                        reference("<value xsi:type=\"IVL_PQ\"><low value=\"100\" inclusive=\"true\"/>"
+                                + "<high value=\"200\" inclusive=\"true\"/></value>");
+        var seen = new TreeSet<String>();
+        for (var one : laboratories().entrySet()) {
+            String entry = one.getKey();
+            if (!entry.matches("[89].*/(epikriis|ambulatoorne|saatekiri|paevaravi).xsl")) continue;
+            seen.add(entry);
+            // A referral to an analysis has the table of the narrative.
+            Document document = one.getValue().clone();
+            if (entry.contains("saatekiri"))
+                document.selectFirst("ClinicalDocument > code").attr("code", "63.1");
+            var pages = new ArrayList<String>();
+            for (String own : List.of(
+                    "",
+                    "<text>kuni 9</text>",
+                    "<text>100 - 200,0</text>",
+                    "<text>Vt lisa</text>",
+                    "<value/><text>kuni 9</text>"))
+                pages.add(sampled(
+                        document,
+                        parameter(
+                                "Naatrium",
+                                TIME + observation(TIME + number + (own.isEmpty() ? "" : reference(own))) + range),
+                        entry,
+                        9));
+            for (int i = 0; i < pages.size(); i++) {
+                String page = pages.get(i), where = entry + " " + i + ": " + page;
+                // A text that says the same, or has no number, leaves the reference of the parameter as it is.
+                boolean other = i == 1 || i == 4;
+                assertEquals(other, page.contains("[võrdlemata]"), where);
+                assertEquals(marks(pages.get(0)) - (other ? 1 : 0), marks(page), where);
+                assertTrue(page.contains("100 - 200") && page.contains("kuni 9") == other, where);
+            }
+            assertTrue(marks(pages.get(0)) > 1, entry + pages.get(0));
+        }
+        assertEquals(12, seen.size(), seen + "");
+    }
+
     private static int marks(String page) {
         return page.split("\\(!\\)", -1).length;
     }

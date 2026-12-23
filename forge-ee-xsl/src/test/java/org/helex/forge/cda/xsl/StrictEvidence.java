@@ -132,6 +132,7 @@ final class StrictEvidence {
         // The lines after a lab table for the results that the page leaves out (rule 26): StrictLabRowsTest reads them.
         page.select("p:has(> [" + StrictInstrumenter.MARKER + "=" + nonce + ":" + StrictParts.PLACE + "])")
                 .remove();
+        removeLineOfTheNarrative(page);
         return page;
     }
 
@@ -145,8 +146,16 @@ final class StrictEvidence {
         return !places.isEmpty() || !cells.isEmpty();
     }
 
+    /** The line for results that the table of the narrative may lack (rule 21): StrictNarrativeResultsTest reads it. */
+    private static void removeLineOfTheNarrative(Document page) {
+        page.select("p:containsOwn(" + MORE + ")").remove();
+    }
+
+    static final String MORE = "Dokumendis võib olla laborianalüüside tulemusi, mida see tabel ei näita.";
+
     /** Takes these lines from the strict page, with the line at the top that tells of them. */
     private static void removeLinesOfResults(Document strict) {
+        removeLineOfTheNarrative(strict);
         for (var words : StrictParts.Words.values()) {
             var lines = strict.select("p").stream()
                     .filter(p -> p.childrenSize() == 0 && p.text().endsWith(": " + words.part))
