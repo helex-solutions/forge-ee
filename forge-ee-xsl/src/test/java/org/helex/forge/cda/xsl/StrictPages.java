@@ -19,9 +19,9 @@ import org.jsoup.Jsoup;
  *                                    is made to name ENTRY
  * missing   ENTRY  TEXT    REASON    a piece of the page's text the strict page leaves out; one ending in * is every
  *                                    piece that starts so
- * spaced    ENTRY  TEXT    WITH      a piece where the strict page puts a space between a number and its unit, or a
- *                                    semicolon between two values the page writes together, and the same with these
- *                                    (HTML policy rules 25 and 30)
+ * spaced    ENTRY  TEXT    WITH      a piece where the strict page puts a space between a number and its unit or
+ *                                    before a footnote, or a semicolon between two values the page writes together, and
+ *                                    the same with these (HTML policy rules 25, 30 and 33)
  * unreached ENTRY  RECORD  REASON    a KEEP or CONTROL site no document of the entry reaches, by its catalogue id and
  *                                    reason
  * </pre>

@@ -39,3 +39,8 @@ unreached	1.0/0.9/main.xsl	R8e667784913f	text of the document; its id comes from
 unreached	1.0/0.9/main.xsl	R9eccc59ab742	text of the document; its id comes from the document, and this page gives no id a meaning
 unreached	1.0/0.91/main.xsl	R4491313f118d	text of the document; its id comes from the document, and this page gives no id a meaning
 unreached	1.0/0.91/main.xsl	Re4a2ce62630a	text of the document; its id comes from the document, and this page gives no id a meaning
+
+# A footnote is set apart from the word it follows (HTML policy rule 33).
+spaced	1.0/0.9/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	1.0/0.91/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	1.0/1.0/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus

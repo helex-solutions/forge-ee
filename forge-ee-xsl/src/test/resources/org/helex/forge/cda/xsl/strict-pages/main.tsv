@@ -118,3 +118,15 @@ unreached	8.0/main.xsl	Re10b96ead3d4	text of the document; its id comes from the
 unreached	8.0/main.xsl	Red37eade67a2	text of the document; its id comes from the document, and this page gives no id a meaning
 unreached	9.0/main.xsl	R4a4aaba76870	text of the document; its id comes from the document, and this page gives no id a meaning
 unreached	9.0/main.xsl	R81cd3c0731cf	text of the document; its id comes from the document, and this page gives no id a meaning
+
+# A footnote is set apart from the word it follows (HTML policy rule 33).
+spaced	2.0/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	3.0/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	4.0/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	5.0/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	5.1/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	5.2/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	6.0/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	7.0/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	8.0/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus
+spaced	9.0/main.xsl	Lõik sisu H2O ja m2 viidejoonealune märkus	Lõik sisu H2O ja m2 viide joonealune märkus

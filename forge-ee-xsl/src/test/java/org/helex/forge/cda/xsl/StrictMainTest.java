@@ -419,7 +419,7 @@ class StrictMainTest {
     @ParameterizedTest
     @ValueSource(strings = {"2.0", "5.0", "9.0"})
     void aLineOfTheTextStandsAsItIsWritten(String version) throws Exception {
-        String line = "Lõik sisu H₂O ja m² viidejoonealune märkus";
+        String line = "Lõik sisu H₂O ja m² viide joonealune märkus";
         assertTrue(render(version + "/main.xsl", sample(TEXT)).page().contains(line));
     }
 
@@ -428,7 +428,7 @@ class StrictMainTest {
     void aLineOfTheTextStandsInTheListAsItIsWritten() throws Exception {
         Page page = render(
                 "2.0/main.xsl", changed(TEXT, "(<ClinicalDocument(?:(?!<code ).)*<code [^>]*?code=\")[^\"]+", "$1999"));
-        assertTrue(page.rest().contains("Lõik sisu H₂O ja m² viidejoonealune märkus"), page.rest());
+        assertTrue(page.rest().contains("Lõik sisu H₂O ja m² viide joonealune märkus"), page.rest());
     }
 
     @Test
