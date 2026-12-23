@@ -110,11 +110,11 @@ missing	9.0/vastusSaatekirjale.xsl	Vaata täpsustust	link that opens content the
 missing	9.0/vastusSaatekirjale.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
 missing	8.1/vastusSaatekirjale.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling
 missing	9.0/vastusSaatekirjale.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling
-missing	8.0/vastusSaatekirjale.xsl	Vastus (25.11.2013 13:00)	the one result of this column is nullified; the analysis is named after the page (HTML policy rule 31)
-missing	8.1/vastusSaatekirjale.xsl	Vastus (25.11.2013 13:00)	the one result of this column is nullified; the analysis is named after the page (HTML policy rule 31)
-missing	9.0/vastusSaatekirjale.xsl	Vastus (25.11.2013 13:00)	the one result of this column is nullified; the analysis is named after the page (HTML policy rule 31)
 unreached	8.0/vastusSaatekirjale.xsl	Rb4ee3bf30570	a result of the lab table; the note before the table is about it
 unreached	8.1/vastusSaatekirjale.xsl	Rcb023b9e75d1	a result of the lab table; the note before the table is about it
 unreached	9.0/vastusSaatekirjale.xsl	Rff1cc4765ffb	a result of the lab table; the note before the table is about it
+unreached	8.0/vastusSaatekirjale.xsl	R49939e3ccf87	a result of the lab table; the note before the table is about it
+unreached	8.1/vastusSaatekirjale.xsl	R9077f64c7000	a result of the lab table; the note before the table is about it
+unreached	9.0/vastusSaatekirjale.xsl	Rf1c56db2dd5c	a result of the lab table; the note before the table is about it
 unreached	6.0/vastusSaatekirjale.xsl	R6e322da2d1fb	a result of the lab table; the note before the table is about it
 unreached	7.0/vastusSaatekirjale.xsl	R0db546e21bf2	a result of the lab table; the note before the table is about it

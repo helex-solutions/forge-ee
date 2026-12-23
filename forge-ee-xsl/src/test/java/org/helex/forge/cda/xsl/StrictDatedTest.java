@@ -74,9 +74,12 @@ class StrictDatedTest {
             throws Exception {
         boolean birth = entry.contains("synniepikriis");
         Consumer<Element> two = value -> {
-            // The sample has results of the mother without a time.
-            if (birth) date(value.ownerDocument());
             Element first = value.closest("entry");
+            // The sample has results of the mother too, some of them deeper than the oldest table reads.
+            if (birth)
+                for (Element other :
+                        List.copyOf(value.ownerDocument().select("section:has(> code[code~=^[MB]ANA$]) > entry")))
+                    if (other != first) other.remove();
             first.siblingElements()
                     .select("> procedure")
                     .forEach(p -> p.parent().remove());
