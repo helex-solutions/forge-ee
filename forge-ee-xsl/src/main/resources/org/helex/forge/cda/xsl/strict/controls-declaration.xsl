@@ -798,10 +798,11 @@
                      .[urn:entry/urn:act]/urn:entry[not(urn:act[not(@negationInd = ('true', 'false'))])][forge:doubtful(.)])
                  else ()), urn:component//urn:section[empty($lines)]"/>
             <xsl:for-each select="$marked, .[empty($marked) and $unclear and forge:astray(.)]">
-              <xsl:variable name="country" select="if (ends-with(forge:type(.), '.270')) then forge:country(.) else ''"/>
+              <!-- An institution (298) has its name alone. -->
+              <xsl:variable name="place" select="if (matches(forge:type(.), '\.(270|298)$')) then forge:country(.) else ''"/>
               <tr>
                 <td>
-                  <xsl:value-of select="if ($country) then concat('Riik: ', $country, ' ') else ''"/>
+                  <xsl:value-of select="if (normalize-space($place)) then concat(if (ends-with(forge:type(.), '.270')) then 'Riik: ' else '', $place, ' ') else ''"/>
                   <xsl:call-template name="forge-words"/>
                 </td>
               </tr>
