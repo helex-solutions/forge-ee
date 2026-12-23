@@ -847,6 +847,19 @@ class StrictCertificatesTest {
                 .parent()
                 .text();
         assertTrue(text.endsWith(" Kaalium: " + words + " " + words), text);
+        // Nor does it look into a section inside this one, not even for an analysis.
+        String inside =
+                "<component><section><code code=\"ANA\"/><entry><procedure><code code=\"P\" displayName=\"Paneel\"/>"
+                        + "<entryRelationship><observation><code code=\"K\" displayName=\"Kaalium\"/>"
+                        + value("4", "mmol/L")
+                        + "</observation></entryRelationship></procedure></entry><entry><observation><code code=\"N\" displayName=\"Naatrium\"/>"
+                        + value("5", "mmol/L") + "</observation></entry></section></component>";
+        page = strict(utf8(cda.substring(0, end) + inside + cda.substring(end)));
+        assertEquals(cells(labTable(before)), cells(labTable(page)));
+        text = page.selectFirst("h2:containsOwn(Laboratoorsed uuringud)")
+                .parent()
+                .text();
+        assertTrue(text.endsWith(" Paneel: Kaalium: " + words + " Naatrium: " + words), text);
     }
 
     /** The page writes a pulse of 65 with the unit 1/min as 651/min, on the published sample itself. */

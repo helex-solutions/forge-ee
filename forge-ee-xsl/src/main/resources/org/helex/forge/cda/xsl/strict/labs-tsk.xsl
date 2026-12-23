@@ -105,6 +105,12 @@
         'undated'[exists($p) and fl:undated($holder, $p) and exists(fl:part-times($p))])[. != ''], '&#10;')"/>
   </xsl:function>
 
+  <!-- The results of an analysis that no row reads have a line each after the table: a row would need a day and a material. -->
+  <xsl:function name="fl:unread" as="element()*">
+    <xsl:param name="p" as="element()"/>
+    <xsl:sequence select="fl:elsewhere($p)"/>
+  </xsl:function>
+
   <!-- As in labs.xsl. Each row is told which observation of the analysis it is of. -->
   <xsl:template name="fl:level1">
     <xsl:param name="p" as="element()"/>

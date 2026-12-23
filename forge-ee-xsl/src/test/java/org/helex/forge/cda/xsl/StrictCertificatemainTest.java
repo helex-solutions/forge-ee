@@ -2,6 +2,7 @@ package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -1903,7 +1904,10 @@ class StrictCertificatemainTest {
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
     void theDecisionOfAHealthCertificateIsNeverEmpty(String version) throws Exception {
-        String cda = new String(sample(version, "CDA_Tervisetoend_otsus-7.0"), StandardCharsets.UTF_8);
+        String whole = new String(sample(version, "CDA_Tervisetoend_otsus-7.0"), StandardCharsets.UTF_8);
+        // The text of the section states the decision in the sample; without it nothing does.
+        String cda = whole.replaceFirst("(?s)(\"TTDEC\"(?:(?!<entry\\b|</section>).)*?)<text\\b.*?</text>", "$1");
+        assertNotEquals(whole, cda);
         String next = " Mootorsõidukijuhi";
         var code = java.util.regex.Pattern.compile("(?s)(TTDEC.*?<act [^>]*>\\s*(?:<!--.*?-->\\s*)*)(<code [^>]*/>)")
                 .matcher(cda);
@@ -1930,6 +1934,18 @@ class StrictCertificatemainTest {
                         "<code><originalText>Jah</originalText></code>",
                         WORDS)
                 .entrySet()) {
+            // With the text the document has a decision, though not where the page looks for it.
+            if (one.getValue().equals("[ei ole märgitud]")) {
+                var stated = java.util.regex.Pattern.compile(code.pattern().pattern())
+                        .matcher(whole);
+                assertTrue(stated.find());
+                assertTrue(marked(
+                                (whole.substring(0, stated.start(2)) + one.getKey() + whole.substring(stated.end(2)))
+                                        .getBytes(StandardCharsets.UTF_8),
+                                1,
+                                version)
+                        .contains("Otsus : " + WORDS + next));
+            }
             byte[] changed = (cda.substring(0, code.start(2)) + one.getKey() + cda.substring(code.end(2)))
                     .getBytes(StandardCharsets.UTF_8);
             String page = squeezed(
@@ -1968,6 +1984,23 @@ class StrictCertificatemainTest {
         String none = cda.substring(0, code.start(2)).replaceFirst("(?s)(.*)<entry\\b.*", "$1") + cda.substring(end);
         assertTrue(squeezed(strict(none.getBytes(StandardCharsets.UTF_8)).body().text())
                 .contains("Otsus : [ei ole märgitud]"));
+        String said = none.replaceFirst("(\"TTDEC\"[^>]*>)", "$1<text>Jah</text>");
+        assertTrue(marked(said.getBytes(StandardCharsets.UTF_8), 1, version).contains("Otsus : " + WORDS));
+        // What an act without a named code holds may be the decision.
+        for (String held : List.of(
+                "<code/><text>Jah</text>",
+                "<code/><value displayName=\"Jah\"/>",
+                "<code/><reference/>",
+                "<code/><component/>",
+                "<code><qualifier/></code>"))
+            assertTrue(
+                    marked(
+                                    (cda.substring(0, code.start(2)) + held + cda.substring(code.end(2)))
+                                            .getBytes(StandardCharsets.UTF_8),
+                                    1,
+                                    version)
+                            .contains("Otsus : " + WORDS),
+                    held);
         assertTrue(squeezed(strict(cda.getBytes(StandardCharsets.UTF_8)).body().text())
                 .contains("Otsus : Jah tingimustega" + next));
     }

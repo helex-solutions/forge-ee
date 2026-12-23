@@ -413,6 +413,68 @@ class LabTskSampleTest {
         }
     }
 
+    /** Whatever the table does not read has a line below it with its names: on a procedure, in an analysis, in a section inside. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0/tsk", "9.0/tsk", "8.0/tsk_t", "9.0/tsk_t"})
+    void noResultIsLostWithoutASign(String entry) throws Exception {
+        String version = entry.substring(0, entry.indexOf('/'));
+        String on = "<code code=\"K\" displayName=\"Kaalium\"/><value xsi:type=\"PQ\" value=\"71\" unit=\"mmol/L\"/>";
+        String procedure = "<procedure>" + on + "</procedure>", observation = "<observation>" + on + "</observation>";
+        String organizer = "<organizer><component>%s</component></organizer>";
+        String good = analysis("main", FIRST + result("5", ""));
+        String kaalium = "Kaalium: " + WORDS, own = "main: " + kaalium;
+        String section = "</section></component>";
+        String inner = "<component><section><code code=\"%s\"/>%s</section></component>";
+        Map<String, String> cases = new java.util.LinkedHashMap<>();
+        // On a procedure outside an analysis.
+        cases.put(good + "<entry>" + organizer.formatted(procedure) + "</entry>", kaalium);
+        cases.put(
+                good + "<entry>"
+                        + organizer.formatted(
+                                "<procedure><entryRelationship>" + procedure + "</entryRelationship></procedure>")
+                        + "</entry>",
+                kaalium);
+        cases.put(good + "<entry><act><entryRelationship>" + procedure + "</entryRelationship></act></entry>", kaalium);
+        cases.put(
+                good + "<entry><observation><entryRelationship>" + procedure
+                        + "</entryRelationship></observation></entry>",
+                kaalium);
+        // Inside an analysis, where no row reads.
+        for (String deep : List.of(
+                organizer.formatted(observation),
+                "<act><entryRelationship>" + observation + "</entryRelationship></act>",
+                organizer.formatted(procedure)))
+            cases.put(analysis("main", FIRST + "<entryRelationship>" + deep + "</entryRelationship>"), own);
+        cases.put(analysis("main", FIRST + "<value xsi:type=\"PQ\" value=\"71\"/>"), "main: " + WORDS);
+        cases.put(
+                analysis("main", FIRST + sub("a", "<entryRelationship>" + procedure + "</entryRelationship>")),
+                "main: a: " + kaalium);
+        // In a section inside: the table reads an analysis there when it is a laboratory section.
+        cases.put(good + inner.formatted("ANA", "<entry>" + observation + "</entry>"), kaalium);
+        cases.put(good + inner.formatted("OTHER", "<entry>" + observation + "</entry>"), kaalium);
+        cases.put(good + inner.formatted("OTHER", good), "main: " + WORDS);
+        cases.put(good + inner.formatted("ANA", good), "");
+        // A laboratory section inside another one of the document has its lines after the first table.
+        String elsewhere =
+                inner.formatted("OTHER", inner.formatted("ANA", good + "<entry>" + observation + "</entry>"));
+        cases.put(good + section + elsewhere.substring(0, elsewhere.length() - section.length()), kaalium);
+        for (var one : cases.entrySet()) {
+            var page = CdaStylesheets.renderStrict(
+                    StrictEvidence.naming(document(version, one.getKey()), entry + ".xsl"), StrictEvidence.OPTIONS);
+            String text = org.jsoup.Jsoup.parse(page.html())
+                    .selectFirst("h2:containsOwn(Laboratoorsed uuringud)")
+                    .parent()
+                    .text();
+            if (one.getValue().isEmpty()) assertTrue(!text.contains(WORDS), one.getKey() + text);
+            else {
+                assertTrue(text.endsWith(" " + one.getValue()), one.getKey() + text);
+                assertEquals(1, text.split(java.util.regex.Pattern.quote(WORDS), -1).length - 1, one.getKey() + text);
+            }
+            // The table draws all of the section inside, so nothing more is said of it.
+            if (one.getValue().isEmpty()) assertEquals(0, page.unprocessedParts(), one.getKey());
+        }
+    }
+
     /** The heading of an analysis without any time says so, in the language of the document; a material stays beside it. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})

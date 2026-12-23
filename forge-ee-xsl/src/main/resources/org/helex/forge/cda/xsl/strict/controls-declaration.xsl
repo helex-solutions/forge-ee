@@ -135,7 +135,8 @@
   <!--
     Its name, as published. Else its code with the words: the published samples give the codes 2 and 3 the same name, so a
     number does not tell a reader anything certain. Else the words where the document has something in its place: a text, a
-    translation, a statement below it, or no act at all. Else the sign for "not recorded".
+    translation, a statement below it, or no act at all, or where its section has a text, which may state the decision. Else the
+    sign for "not recorded".
   -->
   <xsl:template name="forge-health-decision">
     <xsl:param name="decisions" as="element()*"/>
@@ -149,8 +150,10 @@
       <xsl:choose>
         <xsl:when test="$names"><xsl:value-of select="$names"/></xsl:when>
         <xsl:when test="$numbers"><xsl:value-of select="$numbers"/><xsl:text> </xsl:text><xsl:call-template name="forge-words"/></xsl:when>
-        <xsl:when test="self::urn:act and not($code/urn:translation or $code[forge:bare(.) != ''] or urn:entryRelationship)
-            or self::urn:section[urn:code/@code = 'TTDEC'][parent::urn:component/parent::urn:structuredBody]">
+        <xsl:when test="(self::urn:act and not($code/(urn:translation, urn:qualifier) or $code[forge:bare(.) != '']
+                or urn:text[forge:bare(.) != ''] or urn:value or urn:component or urn:entryRelationship or urn:reference)
+              or self::urn:section[urn:code/@code = 'TTDEC'][parent::urn:component/parent::urn:structuredBody])
+            and not(ancestor-or-self::urn:section[1]/urn:text[forge:bare(.) != '' or .//urn:renderMultiMedia])">
           <xsl:call-template name="forge-not-recorded"/>
         </xsl:when>
         <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>

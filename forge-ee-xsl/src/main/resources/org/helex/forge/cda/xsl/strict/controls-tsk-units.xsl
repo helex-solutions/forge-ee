@@ -280,7 +280,8 @@
           </xsl:for-each>
         </table>
         <!-- The page looks for results in the analyses alone. Any other has its names and the unprocessable words, a line each. -->
-        <xsl:for-each select="urn:entry//(urn:observation | urn:procedure)[urn:value[ft:says(.)]] except urn:entry/urn:procedure/descendant-or-self::*">
+        <!-- It does not look into a section inside this one either, not even for an analysis. -->
+        <xsl:for-each select="(urn:entry | urn:component//urn:section/urn:entry)//(urn:observation | urn:procedure)[urn:value[ft:says(.)]] except urn:entry/urn:procedure/descendant-or-self::*">
           <p>
             <xsl:value-of select="distinct-values(ancestor-or-self::*[ancestor::urn:entry]/urn:code[1][not(@code = 'ANA')]/@displayName[normalize-space(.)]) ! (. || ': ')" separator=""/>
             <span data-forge-strict="{$forge-strict-nonce}:part"/>

@@ -35,15 +35,15 @@ site	5.0/narrativeBlocks.xsl	409	thead	KEEP	text of the document; its id comes f
 site	5.0/narrativeBlocks.xsl	430	tr	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
 site	5.0/narrativeBlocks.xsl	196	element	KEEP	list of the document, ul or ol
 site	5.0/formatting.xsl	557	td	KEEP	empty cell that indents a line	width: 15px;
-site	strict/controls-declaration.xsl	183	input	CONTROL	answer of the health declaration
-site	strict/controls-declaration.xsl	187	input	CONTROL	answer of the health declaration
-site	strict/controls-declaration.xsl	192	input	CONTROL	answer of the health declaration
-site	strict/controls-declaration.xsl	196	input	CONTROL	answer of the health declaration
-site	strict/controls-declaration.xsl	292	input	CONTROL	answer of the health declaration
-site	strict/controls-declaration.xsl	296	input	CONTROL	answer of the health declaration
-site	strict/controls-declaration.xsl	313	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	186	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	190	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	195	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	199	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	295	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	299	input	CONTROL	answer of the health declaration
 site	strict/controls-declaration.xsl	316	input	CONTROL	answer of the health declaration
-site	strict/controls-declaration.xsl	326	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	319	input	CONTROL	answer of the health declaration
+site	strict/controls-declaration.xsl	329	input	CONTROL	answer of the health declaration
 site	strict/controls-health-certificate.xsl	226	table	KEEP	clinical blood count of a health certificate; the page marks no abnormal result, which a note before the table says (HTML policy rule 14)
 site	strict/controls-health-certificate.xsl	246	td	KEEP	a result of the clinical blood count; the note before the table is about it
 note	strict/controls-health-certificate.xsl	226	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	246
