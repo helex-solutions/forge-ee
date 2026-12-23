@@ -609,26 +609,67 @@ class LabViewEquivalenceTest {
 
     /** The heading of a group has one date, and every result below it is of that day. */
     @Test
-    void aResultOfAnotherDayThanItsHeadingIsRefused() throws Exception {
-        List<List<String>> refused = List.of(List.of("lab view: an analysis with samples of different days"));
+    void aResultOfAnotherDayThanItsHeadingHasTheWordsForADate() throws Exception {
         String own = sampled("20140516");
         for (String[] analysis : new String[][] {
             // Samples below: of another day than the analysis, or of two days.
             {own, sampled("20140514"), sampled("20140516")},
             {DAY, sampled("20140514"), ""},
             {"", sampled("20140514"), sampled("20140516")},
-            {"", sampled("20140514"), ""}
-        }) assertEquals(refused, rows(days(analysis)), String.join(" ", analysis));
+            {"", sampled("20140514"), ""},
+            // No sample at all: parts of two days, by their own times or by those of their results.
+            {"", time("20140514"), time("20140516")}
+        }) {
+            // The heading says nothing, and both results stay. Another analysis keeps its own date, before this one.
+            String both = days(analysis)
+                    + "</entry><entry typeCode=\"COMP\">"
+                    + procedure("muu", sampled("20140514") + observation("muu tulemus", number("94.4")));
+            var page = Jsoup.parse(run(withEntry("<entry typeCode=\"COMP\">" + both + "</entry>"))
+                            .html())
+                    .body();
+            var groups = LabTable.fromStrict(page, List.of()).get(0).groups();
+            assertEquals(
+                    List.of("14.05.2014", LabTable.WORDS),
+                    groups.stream().map(LabTable.Group::date).toList(),
+                    String.join(" ", analysis));
+            assertTrue(groups.get(0).rows().toString().contains("94.4"), groups.toString());
+            String unsure = groups.get(1).rows().toString();
+            assertTrue(unsure.contains("92.2") && unsure.contains("93.3") && !unsure.contains("94.4"), unsure);
+        }
         for (String[] analysis : new String[][] {
             {own, sampled("20140516").replace("0900", "1200"), ""},
             {own, "<effectiveTime value=\"201405170900\"/>", ""},
             {DAY, sampled("20140516"), sampled("20140516")},
-            // Without a sample the time of a result does not count: the heading is the last one, as published.
-            {"", "<effectiveTime value=\"201405140900\"/>", "<effectiveTime value=\"201405160900\"/>"}
+            // One day of samples below is the day, whatever the analysis or its results say.
+            {"", sampled("20140516"), sampled("20140516")},
+            {time("20140513"), sampled("20140516"), sampled("20140516")},
+            {"", sampled("20140516") + time("20140517"), sampled("20140516") + time("20140518")},
+            // Without a sample the time of the analysis is the heading, else the one day of its parts.
+            {DAY, time("20140514"), time("20140515")},
+            {"", time("20140516"), time("20140516")},
+            {"", "", time("20140516")}
         }) {
-            String page = rows(days(analysis)).toString();
+            String html = run(withEntry("<entry typeCode=\"COMP\">" + days(analysis) + "</entry>"))
+                    .html();
+            var group = LabTable.fromStrict(Jsoup.parse(html).body(), List.of())
+                    .get(0)
+                    .groups();
+            assertEquals(1, group.size());
+            assertEquals("16.05.2014", group.get(0).date(), String.join(" ", analysis));
+            String page = group.get(0).rows().toString();
             assertTrue(page.contains("92.2") && page.contains("93.3"), page);
         }
+        // Two such analyses have a group each: nothing says that their results are of one day.
+        String unsure = days(new String[] {"", sampled("20140514"), sampled("20140516")});
+        String two = run(withEntry("<entry typeCode=\"COMP\">" + unsure + "</entry><entry typeCode=\"COMP\">"
+                        + unsure.replace("92.2", "94.4") + "</entry>"))
+                .html();
+        var groups =
+                LabTable.fromStrict(Jsoup.parse(two).body(), List.of()).get(0).groups();
+        assertEquals(
+                List.of(LabTable.WORDS, LabTable.WORDS),
+                groups.stream().map(LabTable.Group::date).toList());
+        assertTrue(groups.get(0).rows().toString().contains("92.2"), "in the order of the document");
         // The nearest sample is the result's own, whatever the step between says.
         String between = procedure(
                 "paneel",
@@ -641,12 +682,25 @@ class LabViewEquivalenceTest {
                                         + "</entryRelationship>")
                         + "</entryRelationship>");
         assertTrue(rows(between).toString().contains("92.2"), rows(between).toString());
-        assertEquals(refused, rows(between.replaceFirst("(?s)(?<step>aine.*?)20140516", "${step}20140514")));
+        String apart = run(withEntry("<entry typeCode=\"COMP\">"
+                        + between.replaceFirst("(?s)(?<step>aine.*?)20140516", "${step}20140514") + "</entry>"))
+                .html();
+        assertEquals(
+                "14.05.2014",
+                LabTable.fromStrict(Jsoup.parse(apart).body(), List.of())
+                        .get(0)
+                        .groups()
+                        .get(0)
+                        .date());
         // One without a result has none that could stand under a wrong date.
         String page = rows(procedure(
                         "paneel", own + observation("hea", number("92.2")) + observation("tühi", sampled("20140514"))))
                 .toString();
         assertTrue(page.contains("92.2"), page);
+    }
+
+    private static String time(String day) {
+        return "<effectiveTime value=\"" + day + "0900\"/>";
     }
 
     private static String days(String[] of) {

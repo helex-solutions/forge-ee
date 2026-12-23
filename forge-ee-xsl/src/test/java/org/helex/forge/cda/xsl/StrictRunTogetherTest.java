@@ -56,14 +56,14 @@ class StrictRunTogetherTest {
             5.2/ambulatoorne.xsl       COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 SPACE=2 UNITS=3
             5.2/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
             5.2/vastusSaatekirjale.xsl APART=2 COMPARED=1 DATED=1 REFERENCE=1 SINGLE=4 UNITS=3
-            6.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2
-            6.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2
-            6.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1
+            6.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            6.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            6.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
             6.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=4
-            6.1/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1
-            7.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2
-            7.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2
-            7.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1
+            6.1/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
+            7.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            7.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            7.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
             7.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=4
             8.0/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
             8.0/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
@@ -209,13 +209,12 @@ class StrictRunTogetherTest {
                         value -> value.closest("entry").select("referenceRange").remove()),
                 "777",
                 "888");
-        // In the order of the document where the row marks, else in that of the first day.
+        // In the order of the first day.
         Consumer<Element> earlier = later.andThen(value -> {
             for (Element e : value.closest("entry").nextElementSibling().getAllElements())
                 if (e.normalName().endsWith("effectivetime") && e.hasAttr("value")) e.attr("value", "19990102");
         });
-        if (showsUnits(entry)) ownRow(entry, earlier, "777", "888");
-        else ownRow(entry, earlier, "888", "777");
+        ownRow(entry, earlier, "888", "777");
     }
 
     /** Two results of one entry without a parameter, which the page reads as one cell of its day. */

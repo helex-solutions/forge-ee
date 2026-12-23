@@ -1,6 +1,7 @@
 # 6.0/ambulatoorne.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
 entry	6.0/ambulatoorne.xsl	pilot	single-file version; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; from document version 8 the page leaves out the coded result of a pathology examination, and strict shows it (HTML policy rule 17): the published sample says that it repeats the pathology diagnosis, which the national health IT centre is asked to confirm; the coded pathology result, the name of its examination are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); where one immunisation entry holds several vaccines the page shows the name, batch and dose of the first alone and says nothing of the others, and so does strict until it marks such a place (HTML policy rule 22, known limits)
+module	strict/units.xsl	forge-owned: functions for the units of a result and its reference in the lab table (HTML policy rule 28); it writes no element and replaces no template
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -170,3 +171,6 @@ site	6.0/ambulatoorne.xsl	4780	variable	REFERENCE	the row shows several results 
 site	6.0/ambulatoorne.xsl	4918	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)
 site	6.0/ambulatoorne.xsl	4546	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
 site	6.0/ambulatoorne.xsl	4682	variable	DATED	its table has a column for each sample time or time of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
+site	6.0/ambulatoorne.xsl	4761	call-template	UNITS	the unit of a result that the reference of its row does not show, and that the two are in different units (HTML policy rule 28)
+site	6.0/ambulatoorne.xsl	4817	call-template	UNITS	the unit of a result that the reference of its row does not show, and that the two are in different units (HTML policy rule 28)
+site	6.0/ambulatoorne.xsl	4966	value-of	UNITS	the unit of a reference, which the page does not show when it stands on the bounds (HTML policy rule 28)

@@ -300,8 +300,8 @@ final class StrictInstrumenter {
                     shown = OF_ITS_ANALYSIS;
                 }
                 String reference = row + "/" + (text(site) ? REFERENCE_TEXT : REFERENCE);
-                if (!text(site) && marksByComparing(site)) {
-                    // Each result is compared with its own reference, so the row must show that one (rule 28).
+                if (!text(site) && (shown != null || marksByComparing(site))) {
+                    // Each result has its own reference, so the row must show that one (rule 28).
                     test = "count(distinct-values(" + row + "/" + REFERENCE_OR_NONE + ")) > 1";
                     declareRow(site, shown, row + "/" + RESULT);
                 } else {
@@ -348,29 +348,34 @@ final class StrictInstrumenter {
 
     /**
      * Puts the row of this variable in a loop, so that each reference has a row of its own (rule 7a of the specification,
-     * rule 28 here): first the one that the page shows, then the others in the order of the document, or all in the order of their first day. One without a result
-     * is left out, unless the row has none at all. Returns the analyses of the row.
+     * rule 28 here), in the order of their first day. One without a result is left out, unless the row has none at all.
+     * Returns the analyses of the row.
      */
     private static String rowForEachReference(Element site, String shown, String row) {
         String page =
                 shown.substring(0, shown.length() - OF_ITS_ANALYSIS.length()).replaceFirst("/$", "");
-        String key = REFERENCE_OR_NONE;
-        // Where nothing is compared, the rows stand in the order of their first day.
-        boolean byDay = !marksByComparing(site);
-        String order = byDay ? "sort(" : "";
-        String end = byDay
-                ? ", (), function($forge-row) { min($forge-all[" + key + " = $forge-row/" + key
-                        + "]/ancestor::urn:procedure[1]/urn:effectiveTime/@value/string()) })"
-                : "";
+        // A table that compares nothing has no other place for a unit that the reference of the row does not show.
+        String key = marksByComparing(site)
+                ? REFERENCE_OR_NONE
+                : "concat(" + REFERENCE_OR_NONE + ", '#', " + UNITS + "own-row(.))";
+        // The time by which the page chooses the column of a result.
+        String day = instructions((Element) site.getParentNode(), "variable").stream()
+                .filter(v -> "ThisTime".equals(v.getAttribute("name")))
+                .map(v -> v.getAttribute("select"))
+                .findFirst()
+                .orElseThrow()
+                .replaceFirst("^urn:procedure/", "urn:procedure[1]/");
         Element loop = site.getOwnerDocument().createElementNS(XSL, "xsl:for-each");
         loop.setAttribute(
                 "select",
                 "let $forge-all := " + row + "[" + RESULT + "[" + SAYS + "]], $forge-list := (("
                         + (page.isEmpty() ? "." : page) + ")[1], $forge-all), $forge-keys := $forge-list ! " + key
-                        + " return if (empty($forge-all)) then $forge-list else " + order
+                        + " return if (empty($forge-all)) then $forge-list else sort("
                         + "for $forge-i in 1 to count($forge-list)"
                         + " return $forge-list[$forge-i][index-of($forge-keys, $forge-keys[$forge-i])[1] = $forge-i"
-                        + " and $forge-keys[$forge-i] = subsequence($forge-keys, 2)]" + end);
+                        + " and $forge-keys[$forge-i] = subsequence($forge-keys, 2)], (), function($forge-row) { min($forge-all["
+                        + key
+                        + " = $forge-row/" + key + "]/ancestor::" + day + "/string()) })");
         Node parent = site.getParentNode();
         parent.insertBefore(loop, site);
         Element own = site.getOwnerDocument().createElementNS(XSL, "xsl:variable");
@@ -462,7 +467,11 @@ final class StrictInstrumenter {
         Element unmarked = site.getOwnerDocument().createElementNS(XSL, "xsl:when");
         unmarked.setAttribute("test", otherUnits);
         choose.insertBefore(unmarked, choose.getFirstChild());
-        // The unit of a result written as text stands in a value of its own, which can be the first.
+        writeTheResult(site);
+    }
+
+    /** The unit of a result written as text stands in a value of its own, which can be the first. */
+    private static void writeTheResult(Element site) {
         for (Element written : instructions(site.getOwnerDocument().getDocumentElement(), "value-of"))
             if (written.getAttribute("select").equals("$andmed"))
                 written.setAttribute("select", UNITS + "result($andmed)");
@@ -542,8 +551,8 @@ final class StrictInstrumenter {
     private static void units(Element site, StrictCatalogue.Record record) {
         String select = site.getAttribute("select");
         boolean call = "call-template".equals(site.getLocalName());
-        if (!XSL.equals(site.getNamespaceURI()) || !marksByComparing(site))
-            throw new IllegalStateException("catalogue record " + record.id() + " is in no table that marks results");
+        if (!XSL.equals(site.getNamespaceURI()))
+            throw new IllegalStateException("catalogue record " + record.id() + " names another instruction");
         if (!call && select.equals("$ref/@unit")) {
             Element template = (Element) site.getParentNode();
             Element ref = instructions(template, "param").stream()
@@ -572,6 +581,14 @@ final class StrictInstrumenter {
             throw new IllegalStateException("catalogue record " + record.id() + " writes no result and no unit");
         if (!call) showEveryKind(site, values, record);
         values = values.replace(SAME_BOUNDS_40, SAME_ROW);
+        if (!marksByComparing(site)) {
+            if (!inARow(site))
+                throw new IllegalStateException(
+                        "catalogue record " + record.id() + " stands in no row with a reference");
+            writeTheResult(site);
+            writeAfter(site, UNITS + "unit-beside(" + values + ", $" + SHOWN + ", $" + OF_THE_ROW + ")");
+            return;
+        }
         writeAfter(
                 site,
                 UNITS + (call ? "beside(" : "beside-any(") + values + ", "
@@ -597,6 +614,18 @@ final class StrictInstrumenter {
         first.setAttribute("test", "$param is $paramNodeList" + SAME_ROW + "[1]");
         while (!"template".equals(template.getLocalName())) template = (Element) template.getParentNode();
         replaceIn(template, SAME_BOUNDS_40, SAME_ROW);
+        // The rows of one analysis in the order of their first day; the list has them by name.
+        Element list = (Element) first.getParentNode();
+        for (String order : new String[] {
+            "index-of($paramNodeList/urn:code/@code/string(), string(urn:code/@code))[1]",
+            "min($data/urn:entry/urn:procedure[urn:code/@code = $procedure/urn:code/@code][urn:entryRelationship/urn:observation"
+                    + SAME_ROW.replace("$param", "current()") + "/" + RESULT + "[" + SAYS
+                    + "]]/urn:effectiveTime/@value/string())"
+        }) {
+            Element sort = site.getOwnerDocument().createElementNS(XSL, "xsl:sort");
+            sort.setAttribute("select", order);
+            list.insertBefore(sort, instructions(list, "variable").get(0));
+        }
     }
 
     private static void replaceIn(Element in, String old, String by) {

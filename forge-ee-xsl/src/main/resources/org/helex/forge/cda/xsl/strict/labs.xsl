@@ -1450,17 +1450,24 @@
   <!-- ===== Groups ===== -->
 
   <!--
-    Whether a result of an analysis is of another day than its heading. The nearest sample with a time decides, looked
-    for from the observation of the result outwards; the time of a result does not count.
+    The sample time of each result of an analysis: that of the nearest sample with one, looked for from the observation of
+    the result outwards, and '' without any. The time of a result does not count.
   -->
-  <xsl:function name="fl:other-day" as="xs:boolean">
+  <xsl:function name="fl:sampled" as="xs:string*">
     <xsl:param name="p" as="element()"/>
-    <xsl:param name="time" as="xs:string"/>
-    <xsl:variable name="sampled" select="function($e as element()) as xs:string* {
-        fl:attr-list(fl:path($e, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime'), 'value')[normalize-space(.) != ''] ! substring(., 1, 8)}"/>
+    <xsl:variable name="times" select="function($e as element()) as xs:string* {
+        fl:attr-list(fl:path($e, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime'), 'value')[normalize-space(.) != '']}"/>
     <xsl:variable name="results" select="$p/descendant::*[fl:is(., 'observation')][fl:said(.)]"/>
-    <xsl:variable name="nearest" select="$results ! (ancestor-or-self::*[. is $p or ancestor::*[. is $p]][exists($sampled(.))][1] ! $sampled(.))"/>
-    <xsl:sequence select="$nearest != substring($time, 1, 8)"/>
+    <xsl:sequence select="$results ! (let $near := ancestor-or-self::*[. is $p or ancestor::*[. is $p]][exists($times(.))][1]
+        return if (exists($near)) then $times($near) else '')"/>
+  </xsl:function>
+
+  <!-- The days of the parts of an analysis that have a result: of each its own time, else those of the results below it. -->
+  <xsl:function name="fl:days-below" as="xs:string*">
+    <xsl:param name="p" as="element()"/>
+    <xsl:variable name="time" select="function($e as element()*) as xs:string* { fl:attr-list(fl:kids($e, 'effectiveTime'), 'value')[normalize-space(.) != ''] }"/>
+    <xsl:sequence select="distinct-values(fl:path($p, 'entryRelationship/*')[some $o in descendant-or-self::*[fl:is(., 'observation')] satisfies fl:said($o)]
+        ! (if (exists($time(.))) then $time(.) else $time(fl:path(., 'entryRelationship/*'))) ! substring(., 1, 8))"/>
   </xsl:function>
 
   <xsl:template name="fl:groups" as="element(fl:group)*">
@@ -1481,31 +1488,47 @@
         -->
         <xsl:variable name="t1" select="(fl:first-attr($specimen, 'value'), fl:first-attr(fl:kids($p, 'effectiveTime'), 'value'), '')[1]"/>
         <xsl:variable name="t2" select="if ($t1 != '') then $t1 else (fl:attr-list(fl:path($p, 'entryRelationship/*/effectiveTime'), 'value')[last()], '')[1]"/>
-        <xsl:variable name="time" select="fl:bmp(if ($t2 != '') then $t2
+        <xsl:variable name="published" select="fl:bmp(if ($t2 != '') then $t2
             else (fl:attr-list(fl:path($p, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value')[last()], '')[1])"/>
-        <xsl:if test="count(distinct-values(fl:attr-list($specimen, 'value')[. != ''] ! substring(., 1, 8))) gt 1
-            or fl:other-day($p, $time)">
-          <xsl:sequence select="fl:refuse-document('an analysis with samples of different days')"/>
-        </xsl:if>
+        <!-- Samples below the analysis alone, all of one day and one for each result: that is the day. -->
+        <xsl:variable name="samples" select="fl:sampled($p)"/>
+        <xsl:variable name="one" select="count(distinct-values($samples ! substring(., 1, 8))) = 1 and $samples[1] != ''"/>
+        <xsl:variable name="time" select="if ($one and not($samples ! substring(., 1, 8) = substring($published, 1, 8))) then fl:bmp($samples[1]) else $published"/>
+        <!--
+          Results of different days, by the samples or, where there is none and the analysis has no time, by the times of its
+          parts: a group of its own, with the words in the place of the date.
+        -->
+        <xsl:variable name="days" select="empty($samples) and count(distinct-values(fl:attr-list($specimen, 'value')[. != ''] ! substring(., 1, 8))) gt 1
+            or $samples[. != ''] ! substring(., 1, 8) != substring($time, 1, 8)
+            or $t1 = '' and not($samples != '') and count(fl:days-below($p)) gt 1"/>
         <xsl:variable name="id2" select="(fl:first-attr(fl:path($p, 'reference/externalDocument/id'), 'extension'), '')[1]"/>
-        <fl:p key="{substring($time, 1, 8)};{$id2};;" time="{$time}" index="{position()}"/>
+        <fl:p key="{if ($days) then 'days ' || position() else substring($time, 1, 8)};{$id2};;" days="{$days}" time="{$time}" index="{position()}"/>
       </xsl:for-each>
     </xsl:variable>
     <xsl:variable name="groups" as="element(fl:group)*">
       <xsl:for-each-group select="$keyed" group-by="@key" collation="http://www.w3.org/2005/xpath-functions/collation/codepoint">
         <xsl:variable name="time" select="string(current-group()[1]/@time)"/>
-        <fl:group time="{$time}" order="{position()}" date="{fl:date($time, false())}">
+        <xsl:variable name="date" select="if (current-group()[1]/@days = 'true') then () else fl:date($time, false())"/>
+        <xsl:variable name="one-day" as="xs:string?">
+          <xsl:try select="if (empty($date)) then fl:refuse('an analysis of different days') else $date">
+            <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
+          </xsl:try>
+        </xsl:variable>
+        <fl:group time="{$time}" order="{position()}">
+          <xsl:if test="exists($one-day)"><xsl:attribute name="date" select="$one-day"/></xsl:if>
           <xsl:for-each select="current-group()">
             <xsl:call-template name="fl:level1"><xsl:with-param name="p" select="$procedures[xs:integer(current()/@index)]"/></xsl:call-template>
           </xsl:for-each>
         </fl:group>
       </xsl:for-each-group>
     </xsl:variable>
-    <!-- sort((a, b) => a.time < b.time ? 1 : -1): newest first by text; V8 puts ties in reverse insertion order. -->
-    <xsl:perform-sort select="$groups">
+    <!-- sort((a, b) => a.time < b.time ? 1 : -1): newest first by text; V8 puts ties in reverse insertion order.
+         Those without one date come last, in the order of the document. -->
+    <xsl:perform-sort select="$groups[@date]">
       <xsl:sort select="@time" order="descending" collation="http://www.w3.org/2005/xpath-functions/collation/codepoint"/>
       <xsl:sort select="xs:integer(@order)" order="descending"/>
     </xsl:perform-sort>
+    <xsl:sequence select="$groups[not(@date)]"/>
   </xsl:template>
 
   <!-- ===== The view ===== -->
@@ -1534,7 +1557,7 @@
                 </thead>
                 <xsl:for-each select="$groups">
                   <tbody>
-                    <tr><th colspan="5"><xsl:value-of select="'Proovi kuupäev: ' || fl:out(@date)"/></th></tr>
+                    <tr><th colspan="5"><xsl:value-of select="'Proovi kuupäev: ' || @date/fl:out(.)"/><xsl:if test="not(@date)"><xsl:call-template name="fl:words"/></xsl:if></th></tr>
                     <xsl:apply-templates select="fl:row" mode="fl:row"/>
                   </tbody>
                 </xsl:for-each>

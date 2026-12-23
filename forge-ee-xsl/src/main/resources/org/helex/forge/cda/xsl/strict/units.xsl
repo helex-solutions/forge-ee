@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Units in the lab tables that epikriis.xsl 4.0 to 5.2, ambulatoorne.xsl 5.1 and 5.2 and vastusSaatekirjale.xsl 5.0 to 5.2
-  draw themselves (HTML-POLICY.md rule 28).
+  Units in the lab tables that epikriis.xsl 4.0 to 7.0, ambulatoorne.xsl 5.1 to 7.0, saatekiri.xsl 6.0 to 7.0 and
+  vastusSaatekirjale.xsl 5.0 to 5.2 draw themselves (HTML-POLICY.md rule 28).
 
-  These tables compare the bare numbers of a result and its reference, and show the unit of the reference alone. So
+  Those of 4.0 to 5.2 compare the bare numbers of a result and its reference, and show the unit of the reference alone. So
   4.0 g/L beside 136 - 145 mmol/L is marked as abnormal and reads as 4.0 mmol/L. The renderer calls these functions at the
   catalogued places: where the page decides on the mark, after a result, and where it writes the unit of a reference.
+  Those of 6.0 to 7.0 compare nothing, and show the unit of the reference alone in the same way.
 
   The module has functions only. It writes no element and replaces no template.
 -->
@@ -47,7 +48,7 @@
     <xsl:param name="results" as="element()*"/>
     <xsl:variable name="v" select="fu:result($values)"/>
     <xsl:variable name="own" select="$v/../../../urn:referenceRange/urn:observationRange/urn:value"/>
-    <xsl:variable name="unit" select="if (fu:measured($v) or fu:plain($v) or fu:unread($v)) then fu:unit-of($v) else ''"/>
+    <xsl:variable name="unit" select="fu:counted-unit($v)"/>
     <xsl:variable name="others" select="($own | $shown) ! fu:unit-of(.)[. != '']"/>
     <xsl:variable name="in-words" select="fu:in-words($own[1]) and fu:says($v)"/>
     <xsl:variable name="several" select="empty($others) and count(distinct-values($results ! fu:unit-of(.)[. != ''])) gt 1"/>
@@ -56,6 +57,38 @@
         if ($unit != '' and ($several or $apart or $in-words or $others != $unit)) then ' ' || $unit else (),
         if ($apart) then ' ' || fu:words($v, $fu:WORDS)
         else if ($in-words or fu:unread($v) and fu:measured($own[1])) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
+  </xsl:function>
+
+  <!--
+    The same in a table that compares nothing (6.0 to 7.0): the unit of a result where the reference of its row does not
+    show the same, and the words where the two are in different units.
+  -->
+  <xsl:function name="fu:unit-beside" as="xs:string">
+    <xsl:param name="values" as="element()*"/>
+    <xsl:param name="shown" as="element()*"/>
+    <xsl:param name="results" as="element()*"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:variable name="unit" select="fu:counted-unit($v)"/>
+    <xsl:variable name="apart" select="fu:other-units($shown[1], $v)"/>
+    <xsl:sequence select="string-join((
+        if ($unit != '' and ($apart or $unit != fu:trim(fu:reference-unit($shown, $results)))) then ' ' || $unit else (),
+        if ($apart) then ' ' || fu:words($v, $fu:WORDS) else ()))"/>
+  </xsl:function>
+
+  <!-- What sets a result of such a table apart from others with its reference: a unit that the reference does not have. -->
+  <xsl:function name="fu:own-row" as="xs:string">
+    <xsl:param name="analysis" as="element()"/>
+    <xsl:variable name="ref" select="($analysis/urn:referenceRange/urn:observationRange/urn:value)[1]"/>
+    <xsl:variable name="results" select="$analysis/urn:entryRelationship/urn:observation ! fu:result(urn:value)[fu:says(.)]"/>
+    <xsl:sequence select="string-join(sort(distinct-values($results !
+        (if (fu:other-units($ref, .)) then 'other ' || fu:spelled(fu:counted-unit(.))
+        else if (fu:unit-of($ref) = '') then fu:spelled(fu:counted-unit(.)) else ''))), '|')"/>
+  </xsl:function>
+
+  <!-- The unit of a result that holds a number; a name or a word has none to show. -->
+  <xsl:function name="fu:counted-unit" as="xs:string">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="if (fu:measured($v) or fu:plain($v) or fu:unread($v)) then fu:unit-of($v) else ''"/>
   </xsl:function>
 
   <xsl:function name="fu:words" as="xs:string">

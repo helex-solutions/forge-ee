@@ -221,8 +221,33 @@ class StrictUnitsTest {
                 .eachText();
     }
 
-    private static List<String> wrong(String entry, List<Case> cases) throws Exception {
+    /** The tables of 6.0 to 7.0 compare nothing. */
+    private static boolean marks(String entry) {
+        return entry.compareTo("6") < 0;
+    }
+
+    /** The result as such a table reads it: no mark, and its unit unless the reference shows the same. */
+    private static String unmarked(String result, String shown, String unit) {
+        String bare = result.replace(" (!)", "").replace(UNCOMPARED, "");
+        return result.equals(REFUSED) || unit.isEmpty() || bare.contains(unit) || shown.endsWith(" " + unit)
+                ? bare
+                : bare + " " + unit;
+    }
+
+    private static List<String> wrong(String entry, List<Case> all) throws Exception {
         var wrong = new ArrayList<String>();
+        List<Case> cases = marks(entry)
+                ? all
+                : all.stream()
+                        .map(c -> new Case(
+                                c.values(),
+                                c.reference(),
+                                unmarked(
+                                        c.result(),
+                                        c.shown(),
+                                        c.values().contains("\"150\" unit=\"mmol/L\"") ? "mmol/L" : ""),
+                                c.shown()))
+                        .toList();
         for (Case c : cases) {
             byte[] cda = only(entry, c.values(), c.reference());
             try {
@@ -378,6 +403,11 @@ class StrictUnitsTest {
         for (String[] c : cases) {
             byte[] cda = twoDays(entry, c);
             List<String> cells = cells(cda);
+            if (!marks(entry)) {
+                // Without a reference nothing else shows the unit.
+                String unit = c[2] == null && !c[4].contains("mmol/L") ? " mmol/L" : "";
+                for (int k : new int[] {4, 5}) c[k] = c[k].replace(" (!)", "") + unit;
+            }
             assertTrue(cells.contains(c[4]) && cells.contains(c[5]), entry + " " + c[4] + " | " + c[5] + ": " + cells);
         }
     }
@@ -398,6 +428,43 @@ class StrictUnitsTest {
         for (String[] c : cases) {
             byte[] cda = twoDays(entry, c);
             ownRows(cda, c);
+        }
+    }
+
+    /** A table that compares nothing has no other sign that two results of a row are in different units. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void whereNothingIsComparedAnotherUnitHasARowOfItsOwn(String entry) throws Exception {
+        String sodium = range("136", "145", "mmol/L");
+        String[][] cases = {
+            // The first result, the second, the reference of both, the rows, and what the second cell reads.
+            {number("150", "mmol/L"), number("4.0", "g/L"), sodium, "2", "4.0 g/L" + DIFFERENT},
+            {number("150", "mmol/L"), number("4.0", "1"), sodium, "2", "4.0" + DIFFERENT},
+            {number("150", "mmol/L"), number("4.0", "g/L"), null, "2", "4.0 g/L"},
+            {number("150", "mmol/L"), number("4.0", ""), null, "2", "4.0"},
+            {number("150", "mmol/L"), number("4.0", "mmol/L"), sodium, "1", "4.0"},
+            {number("150", "mmol/L"), number("4.0", "mmol/l"), sodium, "1", "4.0 mmol/l"},
+            {number("150", "mmol/L"), number("4.0", ""), sodium, "1", "4.0"},
+            {number("150", "mmol/L"), number("4.0", "mmol/L"), null, "1", "4.0 mmol/L"},
+        };
+        for (String[] c : cases) {
+            byte[] cda = twoDays(entry, new String[] {c[0], c[1], c[2], c[2]});
+            var rows = new java.util.LinkedHashSet<>(resultRows(cda, "150"));
+            assertEquals(1, rows.size());
+            String where = entry + " " + c[1] + " " + c[2] + " " + rows;
+            assertEquals(
+                    marks(entry) || c[3].equals("1"),
+                    rows.iterator().next().select("> td:gt(3)").eachText().stream()
+                            .anyMatch(t -> t.startsWith("4.0")),
+                    where);
+            if (!marks(entry)) {
+                Element own = resultRows(cda, "4.0").get(0);
+                assertTrue(own.select("> td").eachText().contains(c[4]), where + own);
+                assertEquals(
+                        c[2] == null ? "" : "136 - 145 mmol/L",
+                        own.select("> td").get(3).text(),
+                        where);
+            }
         }
     }
 
@@ -544,7 +611,8 @@ class StrictUnitsTest {
         String reference = bounds("136", "mmol/L", "145", "mmol/L");
         List<String> cells = cells(
                 twoDays(entry, new String[] {number("150", "mmol/L"), number("151", "mmol/l"), reference, reference}));
-        assertTrue(cells.containsAll(List.of("150 (!)", "151 mmol/l (!)", "136 - 145 mmol/L")), entry + cells);
+        String mark = marks(entry) ? " (!)" : "";
+        assertTrue(cells.containsAll(List.of("150" + mark, "151 mmol/l" + mark, "136 - 145 mmol/L")), entry + cells);
         assertTrue(!cells.contains("136 - 145"), "a reference without its unit " + entry);
     }
 }

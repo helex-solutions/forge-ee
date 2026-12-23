@@ -120,7 +120,8 @@ class StrictDatedTest {
             var cells = page.select("td").eachText();
             var shown = new ArrayList<String>();
             for (String result : List.of("777", "888"))
-                if (cells.stream().anyMatch(cell -> cell.replace(" (!)", "").equals(result))) shown.add(result);
+                if (cells.stream().anyMatch(cell -> cell.replace(" (!)", "").matches(result + "( \\S+/\\S+)?")))
+                    shown.add(result);
             return String.join(" ", shown);
         } catch (CdaXmlException refusal) {
             return refusal.getMessage();
