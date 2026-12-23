@@ -288,6 +288,8 @@ class StrictLostMarksTest {
                 "<paragraph>ESIMENE <content>TEINE</content> rida</paragraph><paragraph>KOLMAS</paragraph> | ESIMENE TEINE rida~KOLMAS",
                 "<list><item>ESIMENE</item><item>TEINE</item></list> | ESIMENE~TEINE",
                 "<paragraph><content>10<sup>9</sup>/L</content></paragraph> | 10⁹/L",
+                "<paragraph><content>annus 10<footnote>5 korda</footnote> mg</content></paragraph> | annus 10~5 korda mg",
+                "<paragraph><content>ESIMENE <content revised='delete'>TEINE</content></content></paragraph> | ESIMENE [ei saa töödelda]",
                 "<paragraph><content>ESIMENE</content></paragraph><renderMultiMedia referencedObject='x'/> | ESIMENE [ei saa töödelda]"
             })
     void theSpecialInstructionsOfABirthAreWhole(String text, String shown) throws Exception {
@@ -309,6 +311,16 @@ class StrictLostMarksTest {
                 "<footnote><paragraph>ESIMENE</paragraph><paragraph>TEINE</paragraph></footnote> | ESIMENE TEINE",
                 "<footnote><paragraph>ESIMENE <content>TEINE</content> kolmas</paragraph></footnote> | ESIMENE TEINE kolmas",
                 "<footnote><paragraph>1<br/>0</paragraph></footnote> | 1 0",
+                "annus 10<footnote>5 korda</footnote>20 mg | annus 10 5 korda 20 mg",
+                "ESIMENE <content revised='delete'>TEINE</content> KOLMAS | ESIMENE [ei saa töödelda] KOLMAS",
+                "<content revised=' Delete '>ESIMENE</content> | [ei saa töödelda]",
+                "<content revised='insert'>ESIMENE</content> | ESIMENE",
+                "<content>ESIMENE <content revised='delete'>TEINE</content></content><footnote>KOLMAS</footnote> | ESIMENE [ei saa töödelda] KOLMAS",
+                "<footnote><paragraph>ESIMENE <content styleCode='bold'>x <content revised='delete'>TEINE</content></content></paragraph></footnote> | ESIMENE x [ei saa töödelda]",
+                "<footnote><list><item>ESIMENE</item><item><content revised='delete'>TEINE</content></item></list></footnote> | ESIMENE [ei saa töödelda]",
+                "<footnote><table><tbody><tr><td>ESIMENE <content revised='delete'>TEINE</content></td></tr></tbody></table></footnote> | ESIMENE [ei saa töödelda]",
+                "annus 10<footnote><paragraph>5 korda</paragraph></footnote>20 mg | annus 10 5 korda 20 mg",
+                "<footnote><paragraph>annus 10<footnote>5 korda</footnote>20 mg</paragraph></footnote> | annus 10 5 korda 20 mg",
                 "<footnote><paragraph><content styleCode='bold'>1<br/>0 ja 10<sup>9</sup></content></paragraph></footnote> | 1 0 ja 10^9",
                 "<footnote>ESIMENE<paragraph>10<sup>9</sup>/L</paragraph></footnote> | ESIMENE 10^9/L",
                 "<footnote><paragraph>10<sup>9</sup>/L</paragraph></footnote> | 10^9/L",
@@ -333,6 +345,23 @@ class StrictLostMarksTest {
             part.select("sup").forEach(e -> e.prependText("^"));
             assertEquals("Eesmärk: " + shown, part.text(), version);
         }
+    }
+
+    /** The whole purpose can be deleted, in every version and in both places that a page has for it. */
+    @Test
+    void aDeletedPurposeHasTheWords() throws Exception {
+        for (String version : List.of("6.0", "6.1", "7.0", "8.0", "8.1", "8.2", "9.0"))
+            for (String text : List.of("ESIMENE", "<footnote><paragraph>ESIMENE</paragraph></footnote>")) {
+                String cda = new String(purpose(version, text), StandardCharsets.UTF_8);
+                String deleted = cda.replaceAll("(<content\\b[^>]*\"REFCAUSE\")", "$1 revised=\"delete\"");
+                assertTrue(!deleted.equals(cda), version);
+                var purposes = page(CdaStylesheets.renderStrict(
+                                        deleted.getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS)
+                                .html())
+                        .select("b:containsOwn(Eesmärk:)");
+                assertEquals(
+                        "Eesmärk: [ei saa töödelda]", purposes.first().parent().text(), version);
+            }
     }
 
     /** What the page draws whole stays as it draws it, to the byte. */

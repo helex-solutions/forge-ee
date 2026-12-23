@@ -697,6 +697,32 @@ class StrictCertificatemainTest {
         }
     }
 
+    /** Deleted text would read as valid, and in a declaration it can be the decision itself. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void deletedTextOfADeclarationHasTheWords(String version) throws Exception {
+        var wills = new ArrayList<>(List.of(ORGANS, WILL + "keha_yleandmine_oppetooks_EI-7.0"));
+        wills.add(SHARING + (before(version, "7.0") ? "valisriigis-4.0" : "valisriigis_jah-7.0"));
+        if (!before(version, "6.1")) wills.add(SHARING + "KM_jah-7.0");
+        for (String will : wills) {
+            // Some samples have no list, and a page may draw no other text by itself.
+            for (String text : List.of(
+                    "<list><item><caption>PEALKIRI</caption><content>ESIMENE <content revised=\"delete\">AAA</content> KOLMAS</content></item></list>",
+                    "<paragraph>ESIMENE <content revised=\"delete\">AAA <content>BBB</content></content> KOLMAS</paragraph>",
+                    "<list><item><content>ESIMENE KOLMAS</content><content revised=\"delete\">AAA</content></item></list>")) {
+                String page = squeezed(strict(replaced(
+                                sample(version, will), "(?s)(<text\\b[^>]*>).*?</text>", "$1" + text + "</text>"))
+                        .body()
+                        .text());
+                String what = version + " " + will + " " + text + ": " + page;
+                assertFalse(page.contains("AAA") || page.contains("BBB"), what);
+                assertTrue(
+                        page.contains("ESIMENE " + WORDS + " KOLMAS") || page.contains("ESIMENE KOLMAS " + WORDS),
+                        what);
+            }
+        }
+    }
+
     private static void assertWholeText(byte[] cda, String what) {
         var text = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser())
                 .select("structuredBody section > text")

@@ -1667,18 +1667,36 @@ final class StrictInstrumenter {
     }
 
     /**
-     * The purpose of a referral in a footnote. The page draws some parts of it and leaves others out without a word, so
-     * what it draws goes to {@code forge-purpose} in {@code strict/controls-remarks.xsl}, which has the whole (rule 33).
+     * The purpose of a referral. In a footnote the page draws some parts of it and leaves others out without a word, and
+     * elsewhere it copies deleted text like any other. So what it draws goes to {@code forge-purpose} in {@code
+     * strict/controls-remarks.xsl}, which has the whole and gives the words for a deleted part (rule 33).
      */
     private static void wholePurpose(Element root) {
-        for (Element drawn : instructions(root, "for-each")) {
-            if (!drawn.getAttribute("select").equals("urn:footnote/urn:*")) continue;
+        List<Element> all = new java.util.ArrayList<>(instructions(root, "for-each"));
+        all.addAll(instructions(root, "copy-of"));
+        for (Element drawn : all) {
+            boolean copied = drawn.getLocalName().equals("copy-of") && ofPurpose(drawn);
+            if (!copied && !drawn.getAttribute("select").equals("urn:footnote/urn:*")) continue;
             Element call = instruction(drawn, "call-template", "name", "forge-purpose");
+            if (copied) {
+                Element whole = instruction(drawn, "with-param", "name", "copied");
+                whole.setAttribute("select", "true()");
+                call.appendChild(whole);
+            }
             Element given = instruction(drawn, "with-param", "name", "drawn");
             drawn.getParentNode().replaceChild(call, drawn);
             given.appendChild(drawn);
             call.appendChild(given);
         }
+    }
+
+    /** Whether a copy is that of a purpose, or of all in it, in the loop over it. */
+    private static boolean ofPurpose(Element copy) {
+        if (!List.of(".", "./node()").contains(copy.getAttribute("select"))) return false;
+        for (Node n = copy.getParentNode(); n instanceof Element e; n = n.getParentNode())
+            if (e.getLocalName().equals("for-each"))
+                return e.getAttribute("select").endsWith("[@ID='REFCAUSE']");
+        return false;
     }
 
     private static List<Element> cellsAfter(Element variable) {

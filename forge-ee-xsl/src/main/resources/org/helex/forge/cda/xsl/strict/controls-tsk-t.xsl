@@ -1689,6 +1689,8 @@
     </xsl:for-each>
   </xsl:template>
   <xsl:template match="content" mode="ft:lines"><xsl:apply-templates mode="ft:lines"/><xsl:if test="following-sibling::*[1][self::content]"><xsl:text> </xsl:text></xsl:if></xsl:template>
+  <!-- Deleted text would read as valid. -->
+  <xsl:template match="content[lower-case(normalize-space(@revised)) = 'delete']" mode="ft:lines ft:inline" priority="2"><xsl:value-of select="' ' || $ft:UNREADABLE || ' '"/></xsl:template>
   <xsl:template match="br" mode="ft:lines"><br/></xsl:template>
   <xsl:template match="sub | sup" mode="ft:lines"><xsl:apply-templates select="." mode="ft:inline"/></xsl:template>
   <xsl:template match="renderMultiMedia" mode="ft:lines"><xsl:apply-templates select="." mode="ft:inline"/></xsl:template>

@@ -51,6 +51,23 @@ class StrictTskTStatesTest {
                 .html());
     }
 
+    /** Deleted text would read as valid: in a line, in a cell and as a whole. */
+    @Test
+    void deletedTextHasTheWords() throws Exception {
+        for (String version : List.of("8.0", "9.0")) {
+            String cda = document("8.0", "other-section")
+                    .replace("/8.0/", "/" + version + "/")
+                    .replaceFirst(
+                            "(?s)(<text\\b[^>]*>).*?</text>",
+                            "$1<paragraph>ESIMENE <content revised=\"delete\">AAA</content> KOLMAS</paragraph><paragraph><content"
+                                    + " revised=\"delete\">AAA</content></paragraph><table><tbody><tr><td>NELJAS <content"
+                                    + " revised=\"delete\">AAA</content></td></tr></tbody></table></text>");
+            String page = page(cda).body().text();
+            assertFalse(page.contains("AAA"), page);
+            assertTrue(page.contains("ESIMENE " + WORDS + " KOLMAS " + WORDS + " NELJAS " + WORDS), page);
+        }
+    }
+
     /** The cells of the rows of a table, by the heading of its first column. */
     private static List<List<String>> rows(String cda, String heading) {
         List<List<String>> out = new ArrayList<>();

@@ -464,7 +464,7 @@
       <xsl:next-match/>
     </xsl:variable>
     <xsl:choose>
-      <xsl:when test="some $text in urn:component/urn:section/urn:text satisfies not(forge:holds(forge:said($published), $text))">
+      <xsl:when test="some $text in urn:component/urn:section/urn:text satisfies $text//urn:content/forge:deleted(.) = true() or not(forge:holds(forge:said($published), $text))">
         <xsl:call-template name="forge-will"/>
       </xsl:when>
       <xsl:otherwise>
@@ -491,7 +491,7 @@
     <xsl:variable name="lines" select="forge:lines(.)"/>
     <xsl:choose>
       <xsl:when test="count($lines) = 1 and $lines/forge:clear(.) = true()
-          and (every $text in urn:component/urn:section/urn:text satisfies forge:holds(forge:said($published), $text))">
+          and (every $text in urn:component/urn:section/urn:text satisfies not($text//urn:content/forge:deleted(.) = true()) and forge:holds(forge:said($published), $text))">
         <xsl:apply-templates select="$published" mode="forge:decided">
           <xsl:with-param name="heading" select="$published/tr/td/table/tr[1]" tunnel="yes"/>
           <xsl:with-param name="lines" select="$lines" tunnel="yes"/>
@@ -787,6 +787,17 @@
     <xsl:text> </xsl:text>
   </xsl:template>
 
+  <!-- What the document marks as deleted, which would read as valid. It is no word of the text (forge:said, forge:drawn). -->
+  <xsl:template match="urn:content[forge:deleted(.)][matches(forge:type(.), '\.(265|266|267|270|298)$')]" mode="text" priority="2">
+    <xsl:text> </xsl:text>
+    <xsl:call-template name="forge-words"/>
+    <xsl:text> </xsl:text>
+  </xsl:template>
+  <xsl:function name="forge:deleted" as="xs:boolean">
+    <xsl:param name="content" as="element()"/>
+    <xsl:sequence select="lower-case(normalize-space($content/self::urn:content/@revised)) = 'delete'"/>
+  </xsl:function>
+
   <!-- A superscript or subscript with markup in it, of which the published templates draw the text outside that markup alone. -->
   <xsl:template match="(urn:sub | urn:sup)[*][matches(forge:type(.), '\.(265|266|267|270|298)$')]" mode="text" priority="1">
     <span class="{if (self::urn:sub) then 'text_sub' else 'text_sup'}">
@@ -813,7 +824,7 @@
   <xsl:function name="forge:drawn" as="xs:string">
     <xsl:param name="node" as="node()"/>
     <xsl:sequence select="
-        if ($node[self::comment() or self::processing-instruction()]) then ''
+        if ($node[self::comment() or self::processing-instruction()] or $node/self::urn:content/forge:deleted(.)) then ''
         else if ($node[self::text()]) then string($node[not(forge:between(.))])
         else string-join((
             $node/self::urn:list/urn:caption/forge:drawn(.),
@@ -990,7 +1001,7 @@
   <!-- The words of a text or of a page, without these signs. -->
   <xsl:function name="forge:said" as="xs:string">
     <xsl:param name="node" as="node()"/>
-    <xsl:sequence select="string-join($node//text()[not(forge:between(.))])"/>
+    <xsl:sequence select="string-join($node//text()[not(forge:between(.) or ancestor::urn:content/forge:deleted(.) = true())])"/>
   </xsl:function>
 
   <!-- Whether a decision was withdrawn or replaced by another. One that is paused, stopped or cannot be read may still hold,

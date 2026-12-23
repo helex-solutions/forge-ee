@@ -25,6 +25,7 @@
   <xsl:import href="nonce.xsl"/>
 
   <xsl:mode name="forge-remarks" on-no-match="text-only-copy"/>
+  <xsl:mode name="forge-copy" on-no-match="shallow-copy"/>
 
   <xsl:template name="Remarks">
     <div class="data-block print-toggle">
@@ -54,7 +55,7 @@
     <xsl:apply-templates select="node()" mode="forge-remarks"/>
   </xsl:template>
 
-  <xsl:template match="urn:content[lower-case(normalize-space(@revised)) = 'delete']" mode="forge-remarks" priority="2">
+  <xsl:template match="urn:content[lower-case(normalize-space(@revised)) = 'delete']" mode="forge-remarks forge-line forge-copy" priority="2">
     <xsl:text> </xsl:text>
     <span data-forge-strict="{$forge-strict-nonce}:part"/>
     <xsl:text> </xsl:text>
@@ -76,13 +77,25 @@
   <!-- ===== The purpose of a referral ===== -->
 
   <!--
-    In the content element of the purpose. The page's own drawing stands when it has every word, in the order of the document, and no
+    In the content element of the purpose. A deleted part has the words. Where the page copies the purpose as it is (copied), nothing
+    else can be missing. In a footnote the page's own drawing stands when it has every word, in the order of the document, and no
     block within another one, whose text would run on after the text before it. The renderer has set lines apart by then.
   -->
   <xsl:template name="forge-purpose">
     <xsl:param name="drawn"/>
+    <xsl:param name="copied" select="false()"/>
+    <xsl:variable name="deleted" select="descendant-or-self::urn:content[lower-case(normalize-space(@revised)) = 'delete']"/>
     <xsl:choose>
-      <xsl:when test="replace(string($drawn), '\s', '') = replace(string(.), '\s', '')
+      <xsl:when test="$deleted intersect .">
+        <xsl:apply-templates select="." mode="forge-line"/>
+      </xsl:when>
+      <xsl:when test="$copied">
+        <xsl:choose>
+          <xsl:when test="$deleted"><xsl:apply-templates select="node()" mode="forge-copy"/></xsl:when>
+          <xsl:otherwise><xsl:copy-of select="$drawn"/></xsl:otherwise>
+        </xsl:choose>
+      </xsl:when>
+      <xsl:when test="empty($deleted) and replace(string($drawn), '\s', '') = replace(string(.), '\s', '')
           and not(.//urn:renderMultiMedia or urn:footnote/*[not(self::urn:table)]//(urn:footnote | urn:paragraph | urn:list | urn:table))">
         <xsl:copy-of select="$drawn"/>
       </xsl:when>
@@ -121,7 +134,7 @@
   </xsl:template>
 
   <xsl:template match="urn:table" mode="forge-block">
-    <div class="table-list-padding"><xsl:copy-of select="."/></div>
+    <div class="table-list-padding"><xsl:apply-templates select="." mode="forge-copy"/></div>
   </xsl:template>
 
   <!-- The words of a link and its address, since a page without links shows only one of them. -->
@@ -141,7 +154,7 @@
     <xsl:variable name="inside">
       <xsl:choose>
         <xsl:when test=".//urn:linkHtml or .//urn:renderMultiMedia"><xsl:apply-templates select="node()" mode="forge-line"/></xsl:when>
-        <xsl:otherwise><xsl:copy-of select="node()"/></xsl:otherwise>
+        <xsl:otherwise><xsl:apply-templates select="node()" mode="forge-copy"/></xsl:otherwise>
       </xsl:choose>
     </xsl:variable>
     <xsl:choose>
@@ -153,7 +166,7 @@
   </xsl:template>
 
   <xsl:template match="node()" mode="forge-line" priority="-1">
-    <xsl:copy-of select="."/>
+    <xsl:apply-templates select="." mode="forge-copy"/>
   </xsl:template>
 
 </xsl:stylesheet>

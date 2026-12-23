@@ -132,7 +132,7 @@ resource	4.0/certificatemain.xsl	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	4.0/certificatemain.xsl	4.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	4.0/certificatemain.xsl	4.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	4.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	4.0/certificatemain.xsl	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee
+resource	4.0/certificatemain.xsl	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f
 resource	4.0/certificatemain.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 resource	4.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	4.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
@@ -299,7 +299,7 @@ resource	5.0/certificatemain.xsl	5.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.0/certificatemain.xsl	5.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.0/certificatemain.xsl	5.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.0/certificatemain.xsl	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee
+resource	5.0/certificatemain.xsl	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f
 resource	5.0/certificatemain.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 resource	5.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	5.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
@@ -604,7 +604,7 @@ resource	5.1/certificatemain.xsl	5.1/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.1/certificatemain.xsl	5.1/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.1/certificatemain.xsl	5.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.1/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.1/certificatemain.xsl	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee
+resource	5.1/certificatemain.xsl	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f
 resource	5.1/certificatemain.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 resource	5.1/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	5.1/certificatemain.xsl	strict/controls-declaration-4.0.xsl
@@ -1055,7 +1055,7 @@ resource	5.2/certificatemain.xsl	5.2/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	5.2/certificatemain.xsl	5.2/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	5.2/certificatemain.xsl	5.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	5.2/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	5.2/certificatemain.xsl	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee
+resource	5.2/certificatemain.xsl	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f
 resource	5.2/certificatemain.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 resource	5.2/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	5.2/certificatemain.xsl	strict/controls-declaration-4.0.xsl
@@ -1376,7 +1376,7 @@ resource	6.0/certificatemain.xsl	6.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	6.0/certificatemain.xsl	6.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	6.0/certificatemain.xsl	6.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	6.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl	93a7ba254cdfd249860cd1b1e4a326036f54d5004904b1b980f1cc72ad6d1bc6
-resource	6.0/certificatemain.xsl	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee
+resource	6.0/certificatemain.xsl	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f
 resource	6.0/certificatemain.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 resource	6.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	6.0/certificatemain.xsl	strict/controls-declaration-4.0.xsl
@@ -1619,7 +1619,7 @@ select	6.0/hambastaatus.xsl	id-prefix	print-
 select	6.0/hambastaatus.xsl	id-prefix	status-tooth-
 entry	6.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); the whole text of the remarks, where the published page writes its first part alone (HTML policy rule 33); PROPOSED 2026-12-22 for the clinical owner's approval
 resource	6.0/immuniseerimiseTeatis.xsl	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d
-resource	6.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	6.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	6.0/immuniseerimiseTeatis.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	6.0/immuniseerimiseTeatis.xsl	id	print-select
 hide	6.0/immuniseerimiseTeatis.xsl	class	show-in-print
@@ -1767,7 +1767,7 @@ select	6.0/main.xsl	id	mainTable
 entry	6.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result has its unit after its number where its reference does not show the same, and says when its reference is in another one (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; changed 2026-12-23: the whole purpose of the referral from a footnote, where the published page leaves parts out (HTML policy rule 33)
 resource	6.0/saatekiri.xsl	6.0/saatekiri.xsl	37cda497a4f5fd87d5369a0dddc667c8922868c085146e9941677577cdfda4e1
 resource	6.0/saatekiri.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
-resource	6.0/saatekiri.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	6.0/saatekiri.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	6.0/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	6.0/saatekiri.xsl	id	print-select
 hide	6.0/saatekiri.xsl	class	show-in-print
@@ -1950,7 +1950,7 @@ resource	6.1/certificatemain.xsl	6.1/willhealthcare.xsl	9d560234d0e43cec93eabde3
 resource	6.1/certificatemain.xsl	6.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	6.1/certificatemain.xsl	6.1/willhealthcare_record_sharing.xsl	a2e9c9174eee7fa60c859710235feb42741a6e2701f1b8832b1235d117e8cb87
 resource	6.1/certificatemain.xsl	strict/controls-declaration-6.1.xsl	a5ef826cee32af33b3fc2a2ecf0fbc7c903878fbdda9738766b0fccdf2fcc47e
-resource	6.1/certificatemain.xsl	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee
+resource	6.1/certificatemain.xsl	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f
 resource	6.1/certificatemain.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 resource	6.1/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	6.1/certificatemain.xsl	strict/controls-declaration-6.1.xsl
@@ -1965,7 +1965,7 @@ select	6.1/elustamine.xsl	id	print-valjaprindi-aeg
 entry	6.1/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result has its unit after its number where its reference does not show the same, and says when its reference is in another one (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; changed 2026-12-23: the whole purpose of the referral from a footnote, where the published page leaves parts out (HTML policy rule 33)
 resource	6.1/saatekiri.xsl	6.1/saatekiri.xsl	d216dd21929014a9148669c0b66a535a83a8239f91350a318024c9bd132f1551
 resource	6.1/saatekiri.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
-resource	6.1/saatekiri.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	6.1/saatekiri.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	6.1/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	6.1/saatekiri.xsl	id	print-select
 hide	6.1/saatekiri.xsl	class	show-in-print
@@ -2274,7 +2274,7 @@ resource	7.0/certificatemain.xsl	7.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	7.0/certificatemain.xsl	7.0/willhealthcare.xsl	9d560234d0e43cec93eabde31b8f9acac0386e9b36dabcfcbff0e208bd5051ab
 resource	7.0/certificatemain.xsl	7.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	7.0/certificatemain.xsl	7.0/willhealthcare_record_sharing.xsl	a2e9c9174eee7fa60c859710235feb42741a6e2701f1b8832b1235d117e8cb87
-resource	7.0/certificatemain.xsl	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee
+resource	7.0/certificatemain.xsl	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f
 resource	7.0/certificatemain.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 resource	7.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	7.0/certificatemain.xsl	strict/controls-declaration.xsl
@@ -2524,7 +2524,7 @@ select	7.0/hambastaatus.xsl	id-prefix	print-
 select	7.0/hambastaatus.xsl	id-prefix	status-tooth-
 entry	7.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); the whole text of the remarks, where the published page writes its first part alone (HTML policy rule 33); PROPOSED 2026-12-22 for the clinical owner's approval
 resource	7.0/immuniseerimiseTeatis.xsl	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06
-resource	7.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	7.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	7.0/immuniseerimiseTeatis.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	7.0/immuniseerimiseTeatis.xsl	id	print-select
 hide	7.0/immuniseerimiseTeatis.xsl	class	show-in-print
@@ -2673,7 +2673,7 @@ select	7.0/main.xsl	id	mainTable
 entry	7.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19); a lab result has its unit after its number where its reference does not show the same, and says when its reference is in another one (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28), for the clinical owner's approval; changed 2026-12-23: the whole purpose of the referral from a footnote, where the published page leaves parts out (HTML policy rule 33)
 resource	7.0/saatekiri.xsl	7.0/saatekiri.xsl	76a8b822e09ab05e1d1b292f9ed19043f12f903cfda6290fb6b73da7e6bc9b55
 resource	7.0/saatekiri.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
-resource	7.0/saatekiri.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	7.0/saatekiri.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	7.0/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	7.0/saatekiri.xsl	id	print-select
 hide	7.0/saatekiri.xsl	class	show-in-print
@@ -3097,7 +3097,7 @@ resource	8.0/certificatemain.xsl	8.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	8.0/certificatemain.xsl	8.0/willhealthcare.xsl	85ca07ddd31a0385c434b50d13020e8a3773bb01594eb3cea426b46c64000cc9
 resource	8.0/certificatemain.xsl	8.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.0/certificatemain.xsl	8.0/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	8.0/certificatemain.xsl	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee
+resource	8.0/certificatemain.xsl	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f
 resource	8.0/certificatemain.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 resource	8.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	8.0/certificatemain.xsl	strict/controls-declaration.xsl
@@ -3364,7 +3364,7 @@ select	8.0/hambastaatus.xsl	id-prefix	print-
 select	8.0/hambastaatus.xsl	id-prefix	status-tooth-
 entry	8.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); the whole text of the remarks, where the published page writes its first part alone (HTML policy rule 33); PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/immuniseerimiseTeatis.xsl	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d
-resource	8.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	8.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	8.0/immuniseerimiseTeatis.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	8.0/immuniseerimiseTeatis.xsl	id	print-select
 hide	8.0/immuniseerimiseTeatis.xsl	class	show-in-print
@@ -3629,7 +3629,7 @@ resource	8.0/saatekiri.xsl	8.0/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ec
 resource	8.0/saatekiri.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
 resource	8.0/saatekiri.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
 resource	8.0/saatekiri.xsl	strict/labs.xsl	00584813ce58245be3db00e838ff7fa37c125cdcf6b54267a22aec7ffbcdb426
-resource	8.0/saatekiri.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	8.0/saatekiri.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	8.0/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	8.0/saatekiri.xsl	class	show-in-print
 hide	8.0/saatekiri.xsl	class	show-text-in-print
@@ -3892,7 +3892,7 @@ resource	8.0/tsk_t.xsl	strict/labs.xsl	00584813ce58245be3db00e838ff7fa37c125cdcf
 resource	8.0/tsk_t.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
 resource	8.0/tsk_t.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
 resource	8.0/tsk_t.xsl	strict/controls-tsk-t-8.0.xsl	cb5e557e8dffb11cab5d045c6129e4e0c9325b9bd0837d1fd0e948aaf27dad01
-resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	fd8519bfb3af29f35983ce3d83159af743905cd275e26ba2603df0c85acea4c7
+resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
 resource	8.0/tsk_t.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 hide	8.0/tsk_t.xsl	id	print-select
 hide	8.0/tsk_t.xsl	class	show-in-print
@@ -4500,7 +4500,7 @@ resource	8.1/saatekiri.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc2859
 resource	8.1/saatekiri.xsl	8.1/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
 resource	8.1/saatekiri.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
 resource	8.1/saatekiri.xsl	strict/labs.xsl	00584813ce58245be3db00e838ff7fa37c125cdcf6b54267a22aec7ffbcdb426
-resource	8.1/saatekiri.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	8.1/saatekiri.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	8.1/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	8.1/saatekiri.xsl	class	show-in-print
 hide	8.1/saatekiri.xsl	class	show-text-in-print
@@ -4646,7 +4646,7 @@ resource	8.1/synniepikriis.xsl	strict/labs-birth.xsl	63aa4b93fac0b66999531cf3686
 resource	8.1/synniepikriis.xsl	strict/labs.xsl	00584813ce58245be3db00e838ff7fa37c125cdcf6b54267a22aec7ffbcdb426
 resource	8.1/synniepikriis.xsl	strict/controls-withheld.xsl	a9d9876f7dd7fc8597383fcbfdb9b89acf3d6e204041ef85abb42336a53b2082
 resource	8.1/synniepikriis.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
-resource	8.1/synniepikriis.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	8.1/synniepikriis.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	8.1/synniepikriis.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	8.1/synniepikriis.xsl	class	show-in-print
 hide	8.1/synniepikriis.xsl	class	show-text-in-print
@@ -4838,7 +4838,7 @@ resource	8.1/tsk_t.xsl	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929f
 resource	8.1/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	8.1/tsk_t.xsl	strict/labs.xsl	00584813ce58245be3db00e838ff7fa37c125cdcf6b54267a22aec7ffbcdb426
 resource	8.1/tsk_t.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
-resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	fd8519bfb3af29f35983ce3d83159af743905cd275e26ba2603df0c85acea4c7
+resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
 resource	8.1/tsk_t.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 hide	8.1/tsk_t.xsl	id	print-select
 hide	8.1/tsk_t.xsl	class	show-in-print
@@ -5009,7 +5009,7 @@ resource	8.2/certificatemain.xsl	8.2/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	8.2/certificatemain.xsl	8.2/willhealthcare.xsl	85ca07ddd31a0385c434b50d13020e8a3773bb01594eb3cea426b46c64000cc9
 resource	8.2/certificatemain.xsl	8.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.2/certificatemain.xsl	8.2/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	8.2/certificatemain.xsl	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee
+resource	8.2/certificatemain.xsl	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f
 resource	8.2/certificatemain.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 resource	8.2/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	8.2/certificatemain.xsl	strict/controls-declaration.xsl
@@ -5133,7 +5133,7 @@ resource	8.2/saatekiri.xsl	8.2/common/templates/tools-template.xsl	f4c83a0dc2859
 resource	8.2/saatekiri.xsl	8.2/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
 resource	8.2/saatekiri.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
 resource	8.2/saatekiri.xsl	strict/labs.xsl	00584813ce58245be3db00e838ff7fa37c125cdcf6b54267a22aec7ffbcdb426
-resource	8.2/saatekiri.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	8.2/saatekiri.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	8.2/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	8.2/saatekiri.xsl	class	show-in-print
 hide	8.2/saatekiri.xsl	class	show-text-in-print
@@ -5367,7 +5367,7 @@ resource	8.2/tsk_t.xsl	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929f
 resource	8.2/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	8.2/tsk_t.xsl	strict/labs.xsl	00584813ce58245be3db00e838ff7fa37c125cdcf6b54267a22aec7ffbcdb426
 resource	8.2/tsk_t.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
-resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	fd8519bfb3af29f35983ce3d83159af743905cd275e26ba2603df0c85acea4c7
+resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
 resource	8.2/tsk_t.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 hide	8.2/tsk_t.xsl	id	print-select
 hide	8.2/tsk_t.xsl	class	show-in-print
@@ -5583,7 +5583,7 @@ resource	9.0/certificatemain.xsl	9.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1
 resource	9.0/certificatemain.xsl	9.0/willhealthcare.xsl	b4dea38f920f29d5f3192ae7f259872feb6057c323408bbe5694ef40ca373a8b
 resource	9.0/certificatemain.xsl	9.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	9.0/certificatemain.xsl	9.0/willhealthcare_record_sharing.xsl	0b668b8afb585bcedde0826489a1a44a4799db3a6832d32c0b41af454bac435a
-resource	9.0/certificatemain.xsl	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee
+resource	9.0/certificatemain.xsl	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f
 resource	9.0/certificatemain.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 resource	9.0/certificatemain.xsl	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce
 module	9.0/certificatemain.xsl	strict/controls-declaration.xsl
@@ -5851,7 +5851,7 @@ select	9.0/hambastaatus.xsl	id-prefix	print-
 select	9.0/hambastaatus.xsl	id-prefix	status-tooth-
 entry	9.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); the whole text of the remarks, where the published page writes its first part alone (HTML policy rule 33); PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/immuniseerimiseTeatis.xsl	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d
-resource	9.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	9.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	9.0/immuniseerimiseTeatis.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	9.0/immuniseerimiseTeatis.xsl	id	print-select
 hide	9.0/immuniseerimiseTeatis.xsl	class	show-in-print
@@ -6224,7 +6224,7 @@ resource	9.0/saatekiri.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc2859
 resource	9.0/saatekiri.xsl	9.0/saatekiri.xsl	56bdc9e792b088141a166d2a710a48cfca74780772e8fcba9129b81d0a89d1eb
 resource	9.0/saatekiri.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
 resource	9.0/saatekiri.xsl	strict/labs.xsl	00584813ce58245be3db00e838ff7fa37c125cdcf6b54267a22aec7ffbcdb426
-resource	9.0/saatekiri.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	9.0/saatekiri.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	9.0/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	9.0/saatekiri.xsl	class	show-in-print
 hide	9.0/saatekiri.xsl	class	show-text-in-print
@@ -6400,7 +6400,7 @@ resource	9.0/synniepikriis.xsl	strict/labs-birth.xsl	63aa4b93fac0b66999531cf3686
 resource	9.0/synniepikriis.xsl	strict/labs.xsl	00584813ce58245be3db00e838ff7fa37c125cdcf6b54267a22aec7ffbcdb426
 resource	9.0/synniepikriis.xsl	strict/controls-withheld.xsl	a9d9876f7dd7fc8597383fcbfdb9b89acf3d6e204041ef85abb42336a53b2082
 resource	9.0/synniepikriis.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
-resource	9.0/synniepikriis.xsl	strict/controls-remarks.xsl	8b38943450d49b29ac5b50bd77c50214ed328f295ee5485ae32037a4c92718b1
+resource	9.0/synniepikriis.xsl	strict/controls-remarks.xsl	4120b04d4afea177297ec0f3e51326f243ed200c6f07db456eeb0407208f2cb2
 resource	9.0/synniepikriis.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	9.0/synniepikriis.xsl	class	show-in-print
 hide	9.0/synniepikriis.xsl	class	show-text-in-print
@@ -6594,7 +6594,7 @@ resource	9.0/tsk_t.xsl	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929f
 resource	9.0/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
 resource	9.0/tsk_t.xsl	strict/labs.xsl	00584813ce58245be3db00e838ff7fa37c125cdcf6b54267a22aec7ffbcdb426
 resource	9.0/tsk_t.xsl	strict/units.xsl	06c9cd6f561632d923a8827fd424ae6c868b17a9a480c226a8c2676bf6589f7e
-resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	fd8519bfb3af29f35983ce3d83159af743905cd275e26ba2603df0c85acea4c7
+resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
 resource	9.0/tsk_t.xsl	strict/status.xsl	8694aa90446c809f44ef5586a1c46c9830b07d9afdb6caf30374e4310b187f69
 hide	9.0/tsk_t.xsl	id	print-select
 hide	9.0/tsk_t.xsl	class	show-in-print
@@ -6886,15 +6886,15 @@ record	R9431a7504741	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4
 record	R0f4fc0830900	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[23]/th[1]	th	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
 record	Rf6a5e378d861	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/thead[1]	thead	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
 record	R859274d1cda5	4.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96d868b8ee4ca34a99853e43bc2fdb40c870015f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/tr[1]	tr	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
-record	Rf0aad9066a00	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
-record	Rabf666577912	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[2]	input	CONTROL	answer of the health declaration
-record	R17dd55a6c886	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
-record	Rd6b4fffaae15	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[2]	input	CONTROL	answer of the health declaration
-record	R2be014eaa916	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/input[1]	input	CONTROL	answer of the health declaration
-record	R31fcf9ce431f	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/input[2]	input	CONTROL	answer of the health declaration
-record	R5039dccb0f57	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
-record	Rc20f1f7848a6	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
-record	Rfb79d40f2ff9	strict/controls-declaration.xsl	877646eb7f80a1cb3423ac9c5e2062e3ca01f09b496431b5a7b85f822c68b9ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/input[1]	input	CONTROL	answer of the health declaration
+record	Rf0aad9066a00	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
+record	Rabf666577912	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[2]	input	CONTROL	answer of the health declaration
+record	R17dd55a6c886	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
+record	Rd6b4fffaae15	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[6]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[2]	input	CONTROL	answer of the health declaration
+record	R2be014eaa916	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/input[1]	input	CONTROL	answer of the health declaration
+record	R31fcf9ce431f	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[10]/input[2]	input	CONTROL	answer of the health declaration
+record	R5039dccb0f57	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/input[1]	input	CONTROL	answer of the health declaration
+record	Rc20f1f7848a6	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[3]/input[1]	input	CONTROL	answer of the health declaration
+record	Rfb79d40f2ff9	strict/controls-declaration.xsl	9651d644868ab46bc9065bd2738cf2216ad1a1e08a0b5f65374b3da69683fc9f	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[11]/tr[1]/td[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/input[1]	input	CONTROL	answer of the health declaration
 record	R6e44935cc314	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/table[1]	table	KEEP	clinical blood count of a health certificate; the page marks no abnormal result, which a note before the table says (HTML policy rule 14)
 record	R04fa11a2695d	strict/controls-health-certificate.xsl	f1cd3700bdb0cafec1c37d406c0501a1cfa86746d30cd385d490613454bd94ce	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[8]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/td[2]	td	KEEP	a result of the clinical blood count; the note before the table is about it
 record	Re3cc6ff2e331	4.0/epikriis.xsl	c7154f898e7f980854039e8b7f60abc4e634d4e78affc24fcd1cda07b8b59f3e	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
