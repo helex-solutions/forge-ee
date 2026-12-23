@@ -75,6 +75,6 @@ site	6.0/hambastaatus.xsl	1981	div	KEEP	content the screen view shows only in pr
 site	6.0/hambastaatus.xsl	1998	div	KEEP	content the screen view shows only in print or on click
 site	6.0/hambastaatus.xsl	2021	tr	KEEP	content the screen view shows only in print or on click
 site	6.0/hambastaatus.xsl	2076	div	KEEP	content the screen view shows only in print or on click
-site	strict/dental.xsl	54	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
-site	strict/dental.xsl	220	img	IMAGE	place of the picture of the whole mouth beside work
-site	strict/dental.xsl	223	img	IMAGE	place of the picture of a tooth beside its work
+site	strict/dental.xsl	57	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
+site	strict/dental.xsl	253	img	IMAGE	place of the picture of the whole mouth beside work
+site	strict/dental.xsl	256	img	IMAGE	place of the picture of a tooth beside its work

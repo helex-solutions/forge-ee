@@ -67,6 +67,6 @@ site	7.0/hambakaart.xsl	2094	tr	KEEP	content the screen view shows only in print
 site	7.0/hambakaart.xsl	2099	tr	KEEP	content the screen view shows only in print or on click
 site	7.0/hambakaart.xsl	2131	tr	KEEP	content the screen view shows only in print or on click
 site	7.0/hambakaart.xsl	2186	div	KEEP	content the screen view shows only in print or on click
-site	strict/dental.xsl	54	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
-site	strict/dental.xsl	220	img	IMAGE	place of the picture of the whole mouth beside work
-site	strict/dental.xsl	223	img	IMAGE	place of the picture of a tooth beside its work
+site	strict/dental.xsl	57	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
+site	strict/dental.xsl	253	img	IMAGE	place of the picture of the whole mouth beside work
+site	strict/dental.xsl	256	img	IMAGE	place of the picture of a tooth beside its work

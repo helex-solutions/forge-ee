@@ -7,15 +7,16 @@
   - The pictures. A script gives each picture its source by the class of its place. Here the class must be exactly one that
     the published script knows. Work on anything that is no tooth, such as a quarter of the mouth, has the words for a part that
     cannot be shown in the place of the picture, beside its code.
-  - A status of something that is no tooth (l18, 19) refuses the document: the chart would show the tooth that was meant grey.
+  - A status of something that is no tooth (l18, 19), or of two teeth, is in no place of the chart. Its codes stand below the chart with
+    the words for a part that cannot be shown, and so does each tooth that they may mean, in its place.
   - The places. The CSS sets 32 boxes in two rows of 16. Here they are a table: the upper teeth 18 to 28, the lower 48 to 38.
   - What the chart cannot say. A tooth whose status is denied, cancelled or not known would be grey, as one of which nothing is
     recorded; a finding without a usable code would look like a healthy tooth; of three teeth in one place the page draws two; a
-    finding can name another tooth than its status. Such a tooth has its number and the words for a part that cannot be shown. A
+    finding can name another tooth than its status, or stand below another finding. Such a tooth has its number and the words for a part that cannot be shown. A
     tooth that only a diagnosis or work names has its number and says that no status is recorded.
   - The work of the visits. The page finds it by the time of the visit and by its code, so two visits at one time would share their
     work, and of two equal works each would have the texts of both. It calls a diagnosis of one tooth without work one of the whole
-    mouth, leaves out the surfaces of work without a diagnosis, and does not say that work is planned. Here the table is drawn from
+    mouth, leaves out the surfaces of work without a diagnosis, and does not say that work is planned or was stopped. Here the table is drawn from
     each visit itself.
   - The dates. The page cuts the characters of any text into a date; what is no date has the words.
   - The colour. A tooth with something recorded is blue, the others are grey. The text of a picture says it in words.
@@ -42,13 +43,15 @@
 
   <xsl:template match="img[tokenize(@class) = ('tooth-image', 'table-tooth-image')]" mode="fm:clean" priority="5">
     <xsl:param name="document" as="element()" tunnel="yes"/>
-    <xsl:variable name="place" select="fd:place(.)"/>
+    <!-- The number beside a picture is the code of the document; the page finds the picture without any L in it. -->
+    <xsl:variable name="number" select="preceding-sibling::p[tokenize(@class) = 'table-tooth-number']/fm:untagged(normalize-space(.))"/>
+    <xsl:variable name="place" select="fd:place(.)[every $n in $number satisfies $n = (1 to 32) ! fd:codes(.)]"/>
     <xsl:choose>
       <xsl:when test="empty($place)"><xsl:copy-of select="$fm:UNREADABLE"/></xsl:when>
       <xsl:otherwise>
         <xsl:variable name="words" select="
             if ($place = 'tooth-image-full') then 'Kogu hammaskond'
-            else let $tooth := (fd:tooth(ancestor::div[@id][1]), preceding-sibling::p[tokenize(@class) = 'table-tooth-number']/fm:untagged(normalize-space(.)), replace($place, '^.*-', ''))[1]
+            else let $tooth := (fd:tooth(ancestor::div[@id][1]), $number, replace($place, '^.*-', ''))[1]
                  return 'Hammas ' || $tooth || (if (starts-with($place, 'active-')) then ', andmed olemas' else if (fd:is-missing($tooth, $document, ())) then ', andmeid ei saa näidata'
                     else if (exists(fd:about($tooth, $document))) then ', staatus märkimata' else ', andmeteta')"/>
         <img src="{$fd:pictures($place)}" alt="{$words}"/>
@@ -63,9 +66,6 @@
     <xsl:variable name="teeth" select="div[tokenize(@class) = 'tooth-container']"/>
     <xsl:variable name="status" select="$document//ns:section[ns:code/@code = 'DENTCLINOBS']/ns:entry/ns:observation[ns:code/@code = '270479002'][ns:targetSiteCode or ns:entryRelationship]"/>
     <xsl:choose>
-      <xsl:when test="exists($status[not(count(ns:targetSiteCode) = 1 and ns:targetSiteCode/@code = (1 to 32) ! fd:codes(.))])">
-        <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'the status of something that is no tooth')"/>
-      </xsl:when>
       <xsl:when test="count($teeth) = 32 and empty(text()[normalize-space(.)])
           and (every $i in 1 to 32 satisfies fm:untagged(normalize-space($teeth[$i]/div[starts-with(@class, 'number-container')])) = fd:numbers($i))">
         <xsl:copy>
@@ -78,9 +78,24 @@
               </xsl:for-each>
             </tbody>
           </table>
+          <xsl:for-each select="$status[not(fd:is-of-one-tooth(.))]">
+            <p><b><xsl:value-of select="ns:targetSiteCode/@code" separator=", "/></b><xsl:text> </xsl:text><xsl:copy-of select="$fm:UNREADABLE"/></p>
+          </xsl:for-each>
         </xsl:copy>
       </xsl:when>
-      <xsl:otherwise><xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'a chart of other places')"/></xsl:otherwise>
+      <!-- A chart of other places: nobody can say which tooth is which, so what the document says of the teeth is listed. -->
+      <xsl:otherwise>
+        <xsl:variable name="all" as="element()*">
+          <xsl:for-each select="$status/..">
+            <xsl:call-template name="fm:items">
+              <xsl:with-param name="shown" select="map{}" tunnel="yes"/>
+              <xsl:with-param name="headings" select="map{}" tunnel="yes"/>
+            </xsl:call-template>
+          </xsl:for-each>
+        </xsl:variable>
+        <p><xsl:copy-of select="$fm:UNREADABLE"/></p>
+        <xsl:if test="$all"><ul><xsl:apply-templates select="$all" mode="#current"/></ul></xsl:if>
+      </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
 
@@ -106,6 +121,12 @@
           <xsl:when test="fd:is-missing(., $document, $blue)"><p><b><xsl:value-of select="."/></b><xsl:text> </xsl:text><xsl:copy-of select="$fm:UNREADABLE"/></p></xsl:when>
           <xsl:when test="not(. = $blue) and exists(fd:about(., $document))"><p><b><xsl:value-of select="."/></b> staatus märkimata</p></xsl:when>
         </xsl:choose>
+        <!-- The chart has only the letter of a finding, also of one that was stopped. -->
+        <xsl:variable name="code" select="."/>
+        <xsl:for-each select="fd:about($code, $document)[fd:is-status(.)][not(fm:withheld(.))]/ns:entryRelationship/ns:observation[not(fm:withheld(.))]">
+          <xsl:variable name="state" select="fd:state(.)"/>
+          <xsl:if test="$state"><p><b><xsl:value-of select="$code"/></b><xsl:text> </xsl:text><xsl:value-of select="fm:name((ns:value[not($fd:named-by-code = current()/ns:code/@code)][fm:name(.)], ns:code)[1]) || $state"/></p></xsl:if>
+        </xsl:for-each>
       </xsl:for-each>
     </td>
   </xsl:template>
@@ -125,12 +146,20 @@
     <xsl:sequence select="$codes[1], $codes[3], $codes[position() gt 1] ! ($codes[1] || '(' || . || ')')"/>
   </xsl:function>
 
-  <!-- What the document says of this tooth. -->
+  <!-- What the document says of this tooth. A code that is written in another way (l18, " 17", 16-17) may mean it. -->
   <xsl:function name="fd:about" as="element()*">
     <xsl:param name="code" as="xs:string"/>
     <xsl:param name="document" as="element()"/>
-    <xsl:sequence select="$document//ns:structuredBody//*[fm:is-statement(.)][ns:targetSiteCode/@code = $code]"/>
+    <xsl:sequence select="$document//ns:structuredBody//*[fm:is-statement(.)][ns:targetSiteCode/@code/(replace(upper-case(.), '[^L0-9]', ''), tokenize(upper-case(.), '[^L0-9]+')) = $code]"/>
   </xsl:function>
+  <!-- Whether the chart has a place for this status: that of one tooth. -->
+  <xsl:function name="fd:is-of-one-tooth" as="xs:boolean">
+    <xsl:param name="status" as="element()"/>
+    <xsl:sequence select="count($status/ns:targetSiteCode) = 1 and $status/ns:targetSiteCode/@code = (1 to 32) ! fd:codes(.)"/>
+  </xsl:function>
+  <!-- The findings that the page names by their code, not by their value. All but the first can have measures below them, as a prosthesis can. -->
+  <xsl:variable name="fd:named-by-code" as="xs:string+" select="'256532008', '286546002', '4356008', '66383009'"/>
+  <xsl:variable name="fd:measured" as="xs:string+" select="'278615005', '286546002', '4356008', '66383009'"/>
 
   <!-- The status of a tooth that the chart reads. -->
   <xsl:function name="fd:is-status" as="xs:boolean">
@@ -141,17 +170,21 @@
   <!--
     Whether the chart lacks something that the document says of this tooth: an entry that is held back; a status or a finding that is
     in no blue box of the place, such as one outside a status or in the status of another tooth; a status without a finding, or with
-    one that has no code to write, which would look like that of a healthy tooth. Three findings have a letter of their own.
+    one that has no code to write, which would look like that of a healthy tooth; a finding below another one, or in a group, which the
+    page does not read, unless it is a measure of its own finding; a status of two teeth, or of a code written in another way. Three findings have a letter of their own.
   -->
   <xsl:function name="fd:is-missing" as="xs:boolean">
     <xsl:param name="code" as="xs:string"/>
     <xsl:param name="document" as="element()"/>
     <xsl:param name="blue" as="xs:string*"/>
     <xsl:variable name="about" select="fd:about($code, $document)"/>
-    <xsl:variable name="findings" select="$about[fd:is-status(.)]/ns:entryRelationship/ns:observation"/>
+    <xsl:variable name="statuses" select="$about[fd:is-status(.)]"/>
+    <xsl:variable name="findings" select="$statuses/ns:entryRelationship/ns:observation"/>
     <xsl:sequence select="exists($about/descendant-or-self::*[fm:is-statement(.)][fm:withheld(.)] | $about/ancestor::*[fm:is-statement(.)][fm:withheld(.)])
         or exists($about[self::ns:observation][not(ns:code/@code = 'DGN')][not($code = $blue and ancestor-or-self::*[. intersect $about][fd:is-status(.)])])
-        or exists($about[fd:is-status(.)][not(ns:entryRelationship/ns:observation)])
+        or exists($statuses[not(fd:is-of-one-tooth(.) and ns:targetSiteCode/@code = $code)])
+        or exists($statuses[not(ns:entryRelationship/ns:observation)])
+        or exists(($statuses//*[fm:is-statement(.)] except $findings)[not(ancestor::ns:observation[. intersect $findings]/ns:code/@code = $fd:measured)])
         or exists($findings[ns:targetSiteCode[fm:has(@code)][not(@code = $code)]])
         or exists($findings[not(ns:code/@code = ('286546002', '4356008', '66383009'))][not(ns:value[1][fm:has(@code)]) or ns:value/fm:has(@nullFlavor) = true()])"/>
   </xsl:function>
@@ -210,7 +243,7 @@
                     <xsl:if test="$first-tooth and $first-diagnosis and position() = 1">
                       <td rowspan="{$all}">
                         <xsl:call-template name="fd:visit-time"><xsl:with-param name="time" select="$visit/ns:effectiveTime[1]"/></xsl:call-template>
-                        <xsl:value-of select="fd:planned($visit)"/>
+                        <xsl:value-of select="fm:state($visit)"/>
                       </td>
                     </xsl:if>
                     <xsl:if test="position() = 1">
@@ -220,16 +253,18 @@
                           <xsl:when test="$tooth = ''"><img class="table-tooth-image tooth-image-full" alt="..."/></xsl:when>
                           <xsl:otherwise>
                             <p class="table-tooth-number"><xsl:value-of select="$tooth"/></p>
-                            <img class="table-tooth-image active-tooth-image-{translate($tooth, 'L', '')}" alt="..."/>
+                            <img class="table-tooth-image active-tooth-image-{replace($tooth, '^L', '')}" alt="..."/>
                           </xsl:otherwise>
                         </xsl:choose>
                       </td>
                       <td rowspan="{$rows($tooth)}">
-                        <xsl:for-each select="$diagnosis/ns:value"><b><xsl:value-of select="@code"/><xsl:text> </xsl:text></b> - <xsl:value-of select="@displayName"/><xsl:for-each select="ns:qualifier/ns:value"><xsl:text> (</xsl:text><xsl:value-of select="@displayName"/><xsl:text>)</xsl:text></xsl:for-each></xsl:for-each>
+                        <xsl:for-each select="$diagnosis/ns:value"><xsl:choose><xsl:when test="fm:has(@code) or fm:has(@displayName)"><b><xsl:value-of select="@code"/><xsl:text> </xsl:text></b> - <xsl:value-of select="@displayName"/></xsl:when><xsl:otherwise><xsl:value-of select="$fm:NONE"/></xsl:otherwise></xsl:choose><xsl:for-each select="ns:qualifier/ns:value"><xsl:text> (</xsl:text><xsl:value-of select="@displayName"/><xsl:text>)</xsl:text></xsl:for-each></xsl:for-each>
+                        <xsl:if test="$diagnosis[not(ns:value)]"><xsl:value-of select="$fm:NONE"/></xsl:if>
+                        <xsl:value-of select="$diagnosis ! fm:state(.)"/>
                         <xsl:for-each select="$diagnosis/ns:value/ns:originalText"><br/><xsl:value-of select="."/></xsl:for-each>
                       </td>
                     </xsl:if>
-                    <td><xsl:for-each select="$done/ns:code"><xsl:value-of select="@code"/> - <xsl:value-of select="@displayName"/></xsl:for-each><xsl:value-of select="$done ! fd:planned(.)"/></td>
+                    <td><xsl:for-each select="$done/ns:code"><xsl:choose><xsl:when test="fm:has(@code) or fm:has(@displayName)"><xsl:value-of select="@code"/> - <xsl:value-of select="@displayName"/></xsl:when><xsl:otherwise><xsl:value-of select="$fm:NONE"/></xsl:otherwise></xsl:choose></xsl:for-each><xsl:value-of select="$done ! fm:state(.)"/></td>
                     <td/>
                   </tr>
                   <xsl:if test="$done">
@@ -252,11 +287,16 @@
     </xsl:if>
   </xsl:template>
 
-  <!-- What is not done yet: the page has it under the work done. -->
-  <xsl:function name="fd:planned" as="xs:string?">
-    <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="' (planeeritud)'[$e/@moodCode != 'EVN']"/>
+  <!-- The state of a finding, or that of the status of its tooth. -->
+  <xsl:function name="fd:state" as="xs:string">
+    <xsl:param name="finding" as="element()"/>
+    <xsl:sequence select="string((fm:state($finding), $finding/parent::ns:entryRelationship/parent::ns:observation[fd:is-status(.)] ! fm:state(.))[. != ''][1])"/>
   </xsl:function>
+  <!-- The findings of the table of the teeth, with what the page does not say: that one was stopped, or its whole status. -->
+  <xsl:template match="ns:section[ns:code/@code = 'DENTCLINOBS']/ns:entry/descendant-or-self::*/ns:observation[fd:state(.) != '']/(ns:value[not($fd:named-by-code = ../ns:code/@code)] | ns:code[$fd:named-by-code = @code])/@displayName[normalize-space(.)]" mode="fm:copy" priority="6">
+    <xsl:variable name="named" as="attribute()"><xsl:next-match/></xsl:variable>
+    <xsl:attribute name="displayName" select="$named || fd:state(../..)"/>
+  </xsl:template>
 
   <!-- The time of a visit; the page has none for a visit from one day to another. -->
   <xsl:template name="fd:visit-time">

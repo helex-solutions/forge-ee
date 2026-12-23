@@ -821,6 +821,13 @@
     <xsl:variable name="medicine" select="fm:substance($s)"/>
     <xsl:sequence select="if ($medicine and not($code/(@displayName | ns:originalText)[normalize-space(.)])) then $medicine else fm:name($code)"/>
   </xsl:function>
+  <!-- What the dental pages say of work, a visit or a finding that is planned, or was begun and not finished. -->
+  <xsl:function name="fm:state" as="xs:string">
+    <xsl:param name="e" as="element()"/>
+    <xsl:variable name="status" select="$e/ns:statusCode/@code/lower-case(normalize-space(.))"/>
+    <xsl:variable name="words" select="'planeeritud'[$e/@moodCode != 'EVN'], 'katkestatud'[$status = 'aborted'], 'peatatud'[$status = ('held', 'suspended')]"/>
+    <xsl:sequence select="if ($fm:DENTAL and exists($words)) then ' (' || string-join($words, ', ') || ')' else ''"/>
+  </xsl:function>
   <!-- The name of the medicine or the vaccine in an entry. That of the European summary has a namespace of its own. -->
   <xsl:function name="fm:substance" as="xs:string">
     <xsl:param name="s" as="element()"/>
@@ -1074,9 +1081,10 @@
           <xsl:variable name="kind" select="fm:kind(.)"/>
           <xsl:variable name="unnamed" select="if ($kind) then not(fm:is-of-kind($name, $facts, $headings)) else $name != '' and empty(($facts[not(?label = 'Aeg')], .//*[fm:is-statement(.)])) and not($names ! $shown(.) = true())
               or ns:code[1]/ns:originalText[normalize-space(.)] and not($shown(fm:text-key(ns:code[1]/ns:originalText[1])))"/>
-          <xsl:if test="exists(($lost, $below)) or $unnamed or fm:is-no(.)">
+          <xsl:variable name="state" select="fm:state(.)"/>
+          <xsl:if test="exists(($lost, $below)) or $unnamed or fm:is-no(.) or matches($state, 'katkestatud|peatatud')">
             <li>
-              <xsl:if test="$name"><b><xsl:value-of select="$name"/></b></xsl:if>
+              <xsl:if test="$name or $state"><b><xsl:value-of select="$name || $state"/></b></xsl:if>
               <!-- Over what is listed below it a name has its value, also one that the page shows. -->
               <xsl:for-each select="$answer ! map{'text': .}, if (empty($lost) and ($below or $kind)) then $facts else $facts[?value or subsequence($missing, position(), 1)]">
                 <xsl:value-of select="(if (position() = 1) then (if ($name) then ': ' else '') else '; ') || ?label ! (. || ': ')"/>
