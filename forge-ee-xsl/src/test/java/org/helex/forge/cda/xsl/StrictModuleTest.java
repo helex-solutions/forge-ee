@@ -39,6 +39,8 @@ class StrictModuleTest {
             "controls-withheld.xsl",
             "controls-main.xsl",
             "controls-main-7.0.xsl",
+            "dental.xsl",
+            "teeth.xsl",
             "vocabularies.xsl",
             "vocabularies-4.0.xsl");
 

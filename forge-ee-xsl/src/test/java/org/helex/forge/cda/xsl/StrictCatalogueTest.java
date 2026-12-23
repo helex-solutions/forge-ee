@@ -39,7 +39,7 @@ class StrictCatalogueTest {
         assertTrue(pinned.entry("9.0/saatekiri.xsl").prelineClasses().contains("analyse-remark"));
         assertFalse(pilot.prelineClasses().contains("analyse-remark"), "8.1 CSS keeps no line breaks in lab cells");
         // An entry the catalogue does not list is not supported, however it appears in the research inventory.
-        assertEquals(null, pinned.entry("7.0/hambakaart.xsl"));
+        assertEquals(null, pinned.entry("4.0/hambakaart.xsl"));
     }
 
     @Test

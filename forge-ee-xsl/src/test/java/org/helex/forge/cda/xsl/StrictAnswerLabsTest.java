@@ -77,12 +77,16 @@ class StrictAnswerLabsTest {
             assertTrue(text.contains(said), said);
         // Of two days, nobody can say which one the result is of. The other analyses stay readable.
         Document days = page(
-                entry, analysis(TIME + specimen("P71", "202004030800") + specimen("P72", "202004051000"), result(NUMBER, "")));
+                entry,
+                analysis(TIME + specimen("P71", "202004030800") + specimen("P72", "202004051000"), result(NUMBER, "")));
         for (String said : List.of("P71, Võetud: " + WORDS, "P72, Võetud: " + WORDS))
             assertTrue(days.text().contains(said), days.text());
         assertTrue(cells(days).contains("7497"));
         // One that cannot be read does not take the other with it.
-        text = page(entry, analysis(TIME + specimen("P71", "2020ab") + specimen("P72", "202004051000"), result(NUMBER, "")))
+        text = page(
+                        entry,
+                        analysis(
+                                TIME + specimen("P71", "2020ab") + specimen("P72", "202004051000"), result(NUMBER, "")))
                 .text();
         assertTrue(text.contains("P71, Võetud: " + WORDS) && text.contains("P72, Võetud: 05.04.2020 10:00"), text);
     }
@@ -98,20 +102,25 @@ class StrictAnswerLabsTest {
                 "<entryRelationship><procedure><code code=\"OSA\" displayName=\"Osa\"/>" + result(NUMBER, own)
                         + "</procedure></entryRelationship>")) {
             Document page = page(entry, analysis(TIME + specimen("P71", "202004030800"), below));
-            assertEquals(1, cells(page).stream().filter(cell -> cell.contains(line)).count(), page.text());
+            assertEquals(
+                    1, cells(page).stream().filter(cell -> cell.contains(line)).count(), page.text());
         }
         // Two results in one row, each of another specimen.
         Document two = page(
                 entry,
-                analysis(TIME + specimen("P71", "202004030800"),
+                analysis(
+                        TIME + specimen("P71", "202004030800"),
                         "<entryRelationship><observation><code code=\"ANA\"/>" + result(NUMBER, own)
-                                + result("<value value=\"7498\" unit=\"g/L\"/>", "") + "</observation></entryRelationship>"));
+                                + result("<value value=\"7498\" unit=\"g/L\"/>", "")
+                                + "</observation></entryRelationship>"));
         assertTrue(cells(two).contains(WORDS), two.text());
         // Its time cannot be read.
         Document unread = page(
                 entry,
-                analysis(TIME, "<entryRelationship><procedure><code code=\"OSA\" displayName=\"Osa\"/>"
-                        + specimen("P72", "2020ab") + result(NUMBER, "") + "</procedure></entryRelationship>"));
+                analysis(
+                        TIME,
+                        "<entryRelationship><procedure><code code=\"OSA\" displayName=\"Osa\"/>"
+                                + specimen("P72", "2020ab") + result(NUMBER, "") + "</procedure></entryRelationship>"));
         assertTrue(cells(unread).contains(WORDS), unread.text());
     }
 
@@ -119,9 +128,16 @@ class StrictAnswerLabsTest {
     @MethodSource("answers")
     void aSpecimenThatTookAWhileHasItsDay(String entry) throws Exception {
         String[][] cases = {
-            {"<ext:effectiveTime><ext:low value=\"20200402\"/><ext:high value=\"20200402\"/></ext:effectiveTime>", "02.04.2020"},
-            {"<ext:effectiveTime><ext:low value=\"202004020800\"/><ext:high value=\"202004020900\"/></ext:effectiveTime>", "02.04.2020"},
-            {"<ext:effectiveTime><ext:low value=\"20200402\"/><ext:high value=\"20200403\"/></ext:effectiveTime>", WORDS},
+            {
+                "<ext:effectiveTime><ext:low value=\"20200402\"/><ext:high value=\"20200402\"/></ext:effectiveTime>",
+                "02.04.2020"
+            },
+            {
+                "<ext:effectiveTime><ext:low value=\"202004020800\"/><ext:high value=\"202004020900\"/></ext:effectiveTime>",
+                "02.04.2020"
+            },
+            {"<ext:effectiveTime><ext:low value=\"20200402\"/><ext:high value=\"20200403\"/></ext:effectiveTime>", WORDS
+            },
             {"<ext:effectiveTime value=\"20200402\"/><ext:effectiveTime value=\"20200403\"/>", WORDS},
             {"", "[ei ole märgitud]"},
         };
@@ -138,12 +154,15 @@ class StrictAnswerLabsTest {
         String none = "Analüüsi kinnitamise aeg: [ei ole märgitud]";
         assertTrue(page(entry, analysis("", result(NUMBER, ""))).text().contains(none));
         // The time of the result, when its analysis has none.
-        String own = page(entry, analysis("", result(NUMBER, "<effectiveTime value=\"202004021100\"/>"))).text();
+        String own = page(entry, analysis("", result(NUMBER, "<effectiveTime value=\"202004021100\"/>")))
+                .text();
         assertTrue(own.contains("Analüüsi kinnitamise aeg: 02.04.2020 11:00"), own);
         // One of the specimen or of the analysis round it is enough.
         String part = "<entryRelationship><procedure><code code=\"OSA\" displayName=\"Osa\"/>" + result(NUMBER, "")
                 + "</procedure></entryRelationship>";
-        assertFalse(page(entry, analysis(specimen("P71", "202004030800"), part)).text().contains(none));
+        assertFalse(page(entry, analysis(specimen("P71", "202004030800"), part))
+                .text()
+                .contains(none));
         assertFalse(page(entry, analysis(TIME, part)).text().contains(none));
         assertTrue(page(entry, analysis("", part)).text().contains(none));
     }
@@ -153,17 +172,30 @@ class StrictAnswerLabsTest {
     @MethodSource("answers")
     void aSpecimenOfWhichOnlyACodeIsKnownSaysSo(String entry) throws Exception {
         String unnamed = specimen("P71", "202004030800").replace(" displayName=\"Veri\"", "");
-        assertTrue(page(entry, analysis(TIME + unnamed, result(NUMBER, ""))).text()
+        assertTrue(page(entry, analysis(TIME + unnamed, result(NUMBER, "")))
+                .text()
                 .contains("Proovimaterjal: " + WORDS + ", Proovinõu ID: P71"));
         Document below = page(entry, analysis(TIME, result(NUMBER, unnamed)));
         assertTrue(cells(below).contains(WORDS) && below.text().contains("Proovinõu ID: P71"), below.text());
         String event = "<ext:subjectOf1><ext:specimenObservationEvent><ext:value code=\"1\"%s/>"
                 + "<ext:value code=\"2\" displayName=\"Hemolüüs 7\"/></ext:specimenObservationEvent></ext:subjectOf1></ext:specimen>";
-        String fit = page(entry, analysis(TIME + specimen("P71", "202004030800")
-                        .replace("</ext:specimen>", event.formatted(" displayName=\"Nõuetekohane 7\"")), result(NUMBER, ""))).text();
+        String fit = page(
+                        entry,
+                        analysis(
+                                TIME
+                                        + specimen("P71", "202004030800")
+                                                .replace(
+                                                        "</ext:specimen>",
+                                                        event.formatted(" displayName=\"Nõuetekohane 7\"")),
+                                result(NUMBER, "")))
+                .text();
         assertTrue(fit.contains("Nõuetekohane 7; Hemolüüs 7"), fit);
-        fit = page(entry, analysis(TIME + specimen("P71", "202004030800").replace("</ext:specimen>", event.formatted("")),
-                result(NUMBER, ""))).text();
+        fit = page(
+                        entry,
+                        analysis(
+                                TIME + specimen("P71", "202004030800").replace("</ext:specimen>", event.formatted("")),
+                                result(NUMBER, "")))
+                .text();
         assertTrue(fit.contains("Hemolüüs 7 " + WORDS), fit);
     }
 
@@ -171,8 +203,12 @@ class StrictAnswerLabsTest {
     @ParameterizedTest
     @MethodSource("all")
     void aResultInNoAnalysisIsNamed(String entry) throws Exception {
-        String text = page(entry, analysis(TIME, result(NUMBER, ""))
-                        + "</entry><entry><observation><code code=\"X\" displayName=\"Kreatiniin 7\"/>" + NUMBER + "</observation>").text();
+        String text = page(
+                        entry,
+                        analysis(TIME, result(NUMBER, ""))
+                                + "</entry><entry><observation><code code=\"X\" displayName=\"Kreatiniin 7\"/>" + NUMBER
+                                + "</observation>")
+                .text();
         assertTrue(text.contains("Kreatiniin 7: " + WORDS), text);
     }
 
@@ -193,7 +229,9 @@ class StrictAnswerLabsTest {
     void aResultOfAProcedureItselfIsNotLost(String entry) throws Exception {
         Document page = page(entry, analysis(TIME + NUMBER, result("<value value=\"5\" unit=\"g/L\"/>", "")));
         // What can be read stays, and the analysis has a row for what cannot.
-        assertTrue(cells(page).contains("5") && cells(page).contains(WORDS), cells(page).toString());
+        assertTrue(
+                cells(page).contains("5") && cells(page).contains(WORDS),
+                cells(page).toString());
         assertFalse(page.text().contains("7497"));
     }
 

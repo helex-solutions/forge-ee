@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.0/XSL/hambakaart.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.160.1"/>
+	<id root="DokumendiNumbriOID" extension="DokumendiNumber"/>
+	<code code="34" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.4" codeSystemName="Dokumendi tüüp" displayName="Hambaravikaart"/>
+	<title>Hambaravikaart</title>
+	<effectiveTime value="20091130114723"/>
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<languageCode code="EST"/>
+	<versionNumber value="1"/>
+	<recordTarget typeCode="RCT">
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<addr use="PHYS">
+				<country>EST</country>
+				<county>Harju maakond</county>
+				<city>Tallinn</city>
+				<streetName>Tulika</streetName>
+				<houseNumber>19</houseNumber>
+				<additionalLocator>25</additionalLocator>
+				<unitID>1720</unitID>
+				<postalCode>50706</postalCode>
+			</addr>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Ly</given>
+					<family>Cuusk</family>
+				</name>
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<birthTime value="19890505"/>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<author typeCode="AUT">
+		<time value="20091130114723"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D12345"/>
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E430" assigningAuthorityName="hambaravi"/>
+			</ext:asLicencedEntity>
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<telecom value="tel:+372 5 000 034"/>
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>Aino</given>
+					<family>Näidis</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<id root="1.3.6.1.4.1.28284.4" extension="10630305"/>
+				<id root="1.3.6.1.4.1.28284.1" extension="L01137"/>
+				<name>OÜ P &amp; P Hambaravi</name>
+				<telecom value="tel:+372 5 000 035"/>
+				<telecom value="mailto:kontakt2@example.org"/>
+				<telecom value="fax:+372 5 000 032"/>
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Tartu maakond</county>
+					<city>Tõrvandi, Ülenurme vald</city>
+					<streetName>Ringtee</streetName>
+					<houseNumber>18</houseNumber>
+					<unitID>0784</unitID>
+					<postalCode>61701</postalCode>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.3.6.1.4.1.28284.4" extension="10630305"/>
+				<name>OÜ P &amp; P Hambaravi</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="DENTDISE" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.5" codeSystemName="Sektsiooni kodeering" displayName="Hambaravi haigusjuhtum"/>
+					<title>Hambaravi haigusjuhtum</title>
+					<entry>
+						<encounter classCode="ENC" moodCode="EVN">
+							<code code="DENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.3" codeSystemName="Ravil viibimine" displayName="Hambaravi ravijuhtum"/>
+							<effectiveTime value="20091130"/>
+							<entryRelationship typeCode="CAUS">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<statusCode code="completed"/>
+									<value code="K02.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Dentiinikaaries" xsi:type="CD">
+										<originalText>sügav kaaries</originalText>
+									</value>
+									<targetSiteCode code="14" codeSystem="1.3.6.1.4.1.28284.6.2.1.92.1" codeSystemName="Hambavalem"/>
+								</observation>
+							</entryRelationship>
+							<entryRelationship typeCode="CAUS">
+								<observation classCode="OBS" moodCode="EVN">
+									<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+									<statusCode code="completed"/>
+									<value code="K05.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Krooniline gingiviit" xsi:type="CD">
+										<originalText>igemepõletik</originalText>
+									</value>
+								</observation>
+							</entryRelationship>
+
+						</encounter>
+					</entry>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>

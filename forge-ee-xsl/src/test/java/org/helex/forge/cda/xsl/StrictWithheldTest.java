@@ -168,7 +168,9 @@ class StrictWithheldTest {
                                 + " " + how;
                         // The item of a vaccination names its doses.
                         Document shown = strict.clone();
-                        if (section.equals("IMM")) shown.select("h3:containsOwn(" + REST + ") ~ ul > li").remove();
+                        if (section.equals("IMM"))
+                            shown.select("h3:containsOwn(" + REST + ") ~ ul > li")
+                                    .remove();
                         if (shown.text().contains("Qq7") || shown.text().contains("7497")) wrong.add(where);
                         if (rest(strict).stream().noneMatch(item -> item.contains(WORDS)))
                             wrong.add(where + ": no words");
@@ -198,7 +200,10 @@ class StrictWithheldTest {
         String selector = "section:has(> code[code=IMM]) > entry > procedure";
         String lot = first(entry, selector).selectFirst("lotNumberText").text(),
                 name = first(entry, selector).selectFirst("> code").attr("displayName"),
-                vaccine = first(entry, selector).selectFirst("manufacturedMaterial > name").text();
+                vaccine =
+                        first(entry, selector)
+                                .selectFirst("manufacturedMaterial > name")
+                                .text();
         assertFalse(lot.isBlank() || name.isBlank() || vaccine.isBlank());
         for (int version : new int[] {6, 8})
             assertTrue(changed(entry, version, selector, e -> {}).text().contains(lot));
@@ -216,7 +221,9 @@ class StrictWithheldTest {
         ways.put("denied", e -> e.attr("negationInd", "true"));
         for (String reason : List.of("UNK", "NA", "NI")) {
             ways.put("unknown " + reason, e -> e.attr("nullFlavor", reason));
-            ways.put("dose " + reason, e -> e.selectFirst("substanceAdministration").attr("nullFlavor", reason));
+            ways.put(
+                    "dose " + reason,
+                    e -> e.selectFirst("substanceAdministration").attr("nullFlavor", reason));
         }
         ways.put("denied entry", e -> e.parent().attr("negationInd", "true"));
         ways.put("planned dose", e -> e.selectFirst("substanceAdministration").attr("moodCode", "INT"));
@@ -248,9 +255,14 @@ class StrictWithheldTest {
     @MethodSource("births")
     void aVaccinationNotGivenSaysWhichAndWhy(String entry) throws Exception {
         String selector = "section:has(> code[code=IMM]) > entry > procedure",
-                reason = "<entryRelationship typeCode=\"RSON\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
-                        + "<value code=\"X\" displayName=\"vanem keeldus\"/></observation></entryRelationship>";
-        String vaccine = first(entry, selector).selectFirst("manufacturedMaterial > name").text(),
+                reason =
+                        "<entryRelationship typeCode=\"RSON\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                                + "<value code=\"X\" displayName=\"vanem keeldus\"/></observation></entryRelationship>";
+        String
+                vaccine =
+                        first(entry, selector)
+                                .selectFirst("manufacturedMaterial > name")
+                                .text(),
                 against = first(entry, selector).selectFirst("> methodCode").attr("displayName");
         for (boolean dose : new boolean[] {true, false}) {
             Document page = changed(entry, 8, selector, e -> {
@@ -384,12 +396,14 @@ class StrictWithheldTest {
         answers.put("jah none", e -> e.removeAttr("negationInd"));
         answers.put(NONE + " missing", e -> e.parent().remove());
         for (String reason : List.of("UNK", "NI"))
-            answers.put(NONE + " " + reason.toLowerCase(), e -> e.attr("negationInd", "true").attr("nullFlavor", reason));
+            answers.put(
+                    NONE + " " + reason.toLowerCase(),
+                    e -> e.attr("negationInd", "true").attr("nullFlavor", reason));
         answers.put("jah known", e -> {
             Element other = e.parent().clone();
             e.attr("negationInd", "false");
-            other.selectFirst("observation").attr("negationInd", "true").attr("nullFlavor", "UNK");
             e.parent().after(other);
+            other.selectFirst("observation").attr("negationInd", "true").attr("nullFlavor", "UNK");
         });
         answers.put(WORDS + " groups", e -> {
             Element group = e.parent().parent().parent(), other = group.clone();
@@ -423,7 +437,9 @@ class StrictWithheldTest {
                         answer.getKey());
                 assertEquals(minutes ? "9" : "", row.get(column + 1).text(), answer.getKey());
                 assertEquals(
-                        answer.getKey().matches(".* (unclear|cancelled)") ? 1 : 0, rest(page).size(), answer.getKey());
+                        answer.getKey().matches(".* (unclear|cancelled)") ? 1 : 0,
+                        rest(page).size(),
+                        answer.getKey());
             }
     }
 
@@ -519,7 +535,9 @@ class StrictWithheldTest {
         answers.put(WORDS + " cancelled", e -> status(e.attr("negationInd", "false"), "cancelled"));
         answers.put(WORDS + " unclear", e -> e.attr("negationInd", "ehk"));
         for (String reason : List.of("UNK", "NA"))
-            answers.put(NONE + " " + reason.toLowerCase(), e -> e.attr("negationInd", "true").attr("nullFlavor", reason));
+            answers.put(
+                    NONE + " " + reason.toLowerCase(),
+                    e -> e.attr("negationInd", "true").attr("nullFlavor", reason));
         for (boolean first : new boolean[] {true, false})
             for (String known : List.of("false", "true"))
                 answers.put((known.equals("true") ? "ei" : "jah") + " known" + (first ? 1 : 2), e -> {
@@ -541,14 +559,17 @@ class StrictWithheldTest {
                 answer.getValue().accept(e);
             });
             Element row = page.selectFirst("tr:has(> td:containsOwn(leid 7)), tr:has(> td > b:containsOwn(leid 7))");
-            int column =
-                    row.closest("table").select("thead th").eachText().indexOf("Histoloogia tellimus");
+            int column = row.closest("table").select("thead th").eachText().indexOf("Histoloogia tellimus");
             assertTrue(column > 0, answer.getKey());
             assertEquals("leid 7", row.child(0).text());
             assertEquals(
-                    answer.getKey().replaceAll(" [a-z0-9]+$", ""), row.child(column).text(), answer.getKey());
+                    answer.getKey().replaceAll(" [a-z0-9]+$", ""),
+                    row.child(column).text(),
+                    answer.getKey());
             assertEquals(
-                    answer.getKey().matches(".* (unclear|cancelled)") ? 1 : 0, rest(page).size(), answer.getKey());
+                    answer.getKey().matches(".* (unclear|cancelled)") ? 1 : 0,
+                    rest(page).size(),
+                    answer.getKey());
         }
     }
 
@@ -570,7 +591,8 @@ class StrictWithheldTest {
             other.child(0).attr("negationInd", "true");
             e.attr("negationInd", "false").parent().after(other);
         });
-        String own = first(entry, question).closest("section").selectFirst("> code").attr("code");
+        String own =
+                first(entry, question).closest("section").selectFirst("> code").attr("code");
         for (boolean alone : new boolean[] {false, true})
             for (var answer : answers.entrySet()) {
                 int[] before = new int[1];
@@ -584,9 +606,12 @@ class StrictWithheldTest {
                 });
                 String where = own + " " + alone + " " + answer.getKey();
                 var headings = page.select("th:containsOwn(" + title + ")");
-                assertEquals(1, headings.stream().filter(th -> !cell(th).isEmpty()).count(), where);
-                Element heading =
-                        headings.stream().filter(th -> !cell(th).isEmpty()).findFirst().get();
+                assertEquals(
+                        1, headings.stream().filter(th -> !cell(th).isEmpty()).count(), where);
+                Element heading = headings.stream()
+                        .filter(th -> !cell(th).isEmpty())
+                        .findFirst()
+                        .get();
                 assertEquals(answer.getKey().replaceAll(" [a-z0-9]+$", ""), cell(heading), where);
                 Element table = heading.closest("table");
                 boolean small = table.text().startsWith("Kasvaja andmed");
@@ -608,7 +633,8 @@ class StrictWithheldTest {
         return heading.closest("table").select("tr").stream()
                 .filter(row -> row.select("> td").size() > heading.elementSiblingIndex())
                 .filter(row -> row.selectFirst("> td[colspan]") == null)
-                .map(row -> row.select("> td").get(heading.elementSiblingIndex()).text())
+                .map(row ->
+                        row.select("> td").get(heading.elementSiblingIndex()).text())
                 .filter(text -> !text.isEmpty())
                 .findFirst()
                 .orElse("");
@@ -688,8 +714,9 @@ class StrictWithheldTest {
             Document page = changed(
                     entry,
                     "section:has(> code[code=DGN])",
-                    e -> e.append("<entry><substanceAdministration moodCode=\"INT\"><code code=\"R\" displayName=\"Ravim 7\"/>"
-                            + "<statusCode code=\"" + status + "\"/></substanceAdministration></entry>"));
+                    e -> e.append(
+                            "<entry><substanceAdministration moodCode=\"INT\"><code code=\"R\" displayName=\"Ravim 7\"/>"
+                                    + "<statusCode code=\"" + status + "\"/></substanceAdministration></entry>"));
             assertEquals(status.equals("cancelled") ? List.of("Ravim 7: " + WORDS) : List.of(), words(page), status);
         }
     }
@@ -699,7 +726,8 @@ class StrictWithheldTest {
     @MethodSource("births")
     void theDoseAndTheNextVaccinationAreFoundAnywhere(String entry) throws Exception {
         String selector = "section:has(> code[code=IMM]) > entry > procedure";
-        for (String order : List.of("Bn", "nB", "sB", "sBn", "snB", "ns", "s", "nAB", "AnB", "ABn", "BAn", "BCn", "nBC", "Bnm")) {
+        for (String order :
+                List.of("Bn", "nB", "sB", "sBn", "snB", "ns", "s", "nAB", "AnB", "ABn", "BAn", "BCn", "nBC", "Bnm")) {
             Document page = changed(entry, 8, selector, e -> {
                 Element dose = e.selectFirst("> entryRelationship:has(> substanceAdministration)"),
                         next = e.selectFirst("> entryRelationship:has(> procedure)"),
@@ -707,21 +735,22 @@ class StrictWithheldTest {
                 e.select("> entryRelationship").remove();
                 for (char part : order.toCharArray()) {
                     Element one = (part == 'n' || part == 'm' ? next : part == 's' ? effect : dose).clone();
+                    // Only within the document does an attribute keep its capitals.
+                    e.appendChild(one);
                     if ("ABC".indexOf(part) >= 0) {
                         one.selectFirst("sequenceNumber").attr("value", "" + (part - 'A' + 1));
                         one.selectFirst("lotNumberText").text("PARTII" + part);
                         one.selectFirst("manufacturedMaterial > name").text("Vaktsiin " + part);
-                        if (part == 'A') one.selectFirst("substanceAdministration").attr("negationInd", "true");
+                        if (part == 'A')
+                            one.selectFirst("substanceAdministration").attr("negationInd", "true");
                     } else if (part != 's')
                         one.selectFirst("effectiveTime").attr("value", part == 'n' ? "20310203" : "20320203");
-                    e.appendChild(one);
                 }
             });
-            var cells = page.selectFirst("table:has(th:containsOwn(Partii number)) > tbody > tr")
-                    .select("> td")
-                    .stream()
-                    .map(Element::text)
-                    .toList();
+            var cells =
+                    page.selectFirst("table:has(th:containsOwn(Partii number)) > tbody > tr").select("> td").stream()
+                            .map(Element::text)
+                            .toList();
             boolean dose = order.contains("B");
             assertEquals(dose ? "Vaktsiin B" : "", cells.get(2), order);
             assertEquals(dose ? "PARTIIB" : "", cells.get(3), order);
@@ -740,8 +769,8 @@ class StrictWithheldTest {
     @ParameterizedTest
     @MethodSource("births")
     void theEndOfTheVaccinationsIsNoNextDay(String entry) throws Exception {
-        Document page =
-                changed(entry, 8, "section:has(> code[code=IMM]) > entry > procedure > entryRelationship > procedure", e -> {
+        Document page = changed(
+                entry, 8, "section:has(> code[code=IMM]) > entry > procedure > entryRelationship > procedure", e -> {
                     e.attr("negationInd", "true");
                     e.selectFirst("> code").attr("code", "171258008").attr("displayName", "Immuniseerimine lõpetatud");
                     e.selectFirst("> effectiveTime").attr("value", "20310203");
@@ -755,10 +784,13 @@ class StrictWithheldTest {
     @MethodSource("births")
     void aDoseOfAnotherDayIsNamedWithIt(String entry) throws Exception {
         String selector = "section:has(> code[code=IMM]) > entry > procedure substanceAdministration";
-        String vaccine = first(entry, selector).selectFirst("manufacturedMaterial > name").text();
+        String vaccine = first(entry, selector)
+                .selectFirst("manufacturedMaterial > name")
+                .text();
         for (int version : new int[] {6, 8})
             for (String day : List.of("20140510", "201405101230", "201405", "20140610")) {
-                Document page = changed(entry, version, selector, e -> e.prepend("<effectiveTime value=\"" + day + "\"/>"));
+                Document page =
+                        changed(entry, version, selector, e -> e.prepend("<effectiveTime value=\"" + day + "\"/>"));
                 assertEquals(
                         day.equals("20140610") ? List.of(vaccine + " 10.06.2014: " + WORDS) : List.of(),
                         words(page),
@@ -832,8 +864,13 @@ class StrictWithheldTest {
                             assertEquals(shown, inTable, where);
                             // It is named once: by the table, below its rows, or after the page of a birth summary.
                             String said = page.text().replaceFirst("tekstiga \\[.*?]", "");
-                            assertEquals(shown ? 1 : 2, said.split(java.util.regex.Pattern.quote(WORDS), -1).length, where + said);
-                            assertTrue(shown || said.matches("(?s).*Kaalium 7: (Analüüs: )?\\[ei saa töödelda].*"), where + said);
+                            assertEquals(
+                                    shown ? 1 : 2,
+                                    said.split(java.util.regex.Pattern.quote(WORDS), -1).length,
+                                    where + said);
+                            assertTrue(
+                                    shown || said.matches("(?s).*Kaalium 7: (Analüüs: )?\\[ei saa töödelda].*"),
+                                    where + said);
                         } else assertTrue(inTable || page.text().contains(WORDS), where);
                     }
             assertEquals(List.of(), words(oneResult(entry, 2, deeper.formatted(none))));
