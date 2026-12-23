@@ -268,6 +268,9 @@ class StrictDeniedTest {
                     for (Element e : one.getAllElements())
                         if (e.closest("author, performer, informant, reference, templateId") == null) {
                             if (e.hasAttr("displayName")) e.attr("displayName", e.attr("displayName") + " muudetud");
+                            // A number, such as the age, is as much of a fact as a name.
+                            if (e.normalName().matches("value|width|dosequantity")
+                                    && e.attr("value").matches("[0-9.]+")) e.attr("value", "7" + e.attr("value"));
                             for (var text : e.textNodes())
                                 if (!text.isBlank()) text.text(text.getWholeText() + " muudetud");
                         }
@@ -280,6 +283,43 @@ class StrictDeniedTest {
             }
         });
         assertEquals("", String.join("\n", left));
+    }
+
+    /** A label that the page writes whatever follows has the words after it when its number or time has given way. */
+    @Test
+    void noLabelStandsWithoutItsValue() throws Exception {
+        Path root = Path.of(StrictDeniedTest.class
+                .getResource("/org/helex/forge/cda/xsl/strict-pages")
+                .toURI());
+        Map<String, String> labels = Map.of(
+                "immuniseerimiseTeatis", "section:has(> code[code=AGE]) > entry > observation -> Vanus:",
+                "oendusepikriis",
+                        "section:has(> code[code=370775006]) > entry > observation -> Kasutamise ajaline kestvus:",
+                "vastusSaatekirjale",
+                        "section:has(> code[code=ANA]) procedure:has(*|specimenObservationEvent > *|value)"
+                                + " -> Proovimaterjali mitteadekvaatsuse põhjus:");
+        Set<String> seen = new java.util.TreeSet<>();
+        for (var one : new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root).pages) {
+            String[] entry = one.entry().split("[/.]");
+            String[] label = labels.getOrDefault(entry[entry.length - 2], "").split(" -> ");
+            if (label.length < 2) continue;
+            String plain = page(parse(one.cda())).body().text();
+            if (!plain.contains(label[1])) continue;
+            assertFalse(plain.contains(label[1] + " " + WORDS), one.name());
+            for (String how : List.of("negationInd=1", "negationInd=true", "nullFlavor=NI", "cancelled")) {
+                Document cda = parse(one.cda());
+                var found = cda.select(label[0]);
+                if (found.isEmpty()) continue;
+                for (Element e : found) {
+                    if (how.equals("cancelled")) status(e, how);
+                    else e.attr(how.split("=")[0], how.split("=")[1]);
+                }
+                String text = page(cda).body().text();
+                assertTrue(text.contains(label[1] + " " + WORDS), one.name() + " " + how + ": " + text);
+                seen.add(one.entry() + " " + label[1]);
+            }
+        }
+        assertTrue(seen.size() >= 10, seen.toString());
     }
 
     private static boolean stays(Element e) {

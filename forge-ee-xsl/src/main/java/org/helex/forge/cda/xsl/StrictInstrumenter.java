@@ -1485,6 +1485,33 @@ final class StrictInstrumenter {
             choose.insertBefore(when, first);
         }
         writeDeath(root);
+        for (String mark : List.of("b", "i")) for (Element label : within(root, mark)) wordsAfterALabel(label);
+    }
+
+    /**
+     * The labels that a page writes whatever follows, with the marks of the statement whose value would stand there. A
+     * number or a time of a statement that has given way leaves nothing, so the words stand after the label (rule 32).
+     */
+    private static final Map<String, String> LABELS = Map.of(
+            "Vanus:",
+                    "/urn:ClinicalDocument/urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code='AGE']"
+                            + "/urn:entry/urn:observation/" + MARKED,
+            "Kasutamise ajaline kestvus:", MARKED,
+            "Proovimaterjali mitteadekvaatsuse põhjus:", "ancestor::*/" + MARKED);
+
+    private static void wordsAfterALabel(Element label) {
+        String marks = LABELS.get(label.getTextContent().strip());
+        if (marks == null) return;
+        Element when = instruction(label, "if", "test", marks);
+        when.appendChild(place(label.getOwnerDocument()));
+        label.getParentNode().insertBefore(when, label.getNextSibling());
+    }
+
+    private static List<Element> within(Element root, String name) {
+        var found = root.getElementsByTagNameNS("*", name);
+        List<Element> out = new java.util.ArrayList<>();
+        for (int i = 0; i < found.getLength(); i++) out.add((Element) found.item(i));
+        return out;
     }
 
     /** A block that the page draws when a statement is not denied. */
