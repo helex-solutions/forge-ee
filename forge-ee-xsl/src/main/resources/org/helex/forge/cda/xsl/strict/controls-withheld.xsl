@@ -233,6 +233,9 @@
 
   <!-- The page of the oldest documents reads every dose, and no next vaccination. -->
   <xsl:variable name="fw:PLACES" as="xs:boolean" select="not(number($documentVersion) lt 7)"/>
+
+  <!-- A referral answer. Only there a no to the invasion of vessels is said in words; elsewhere its cell stays empty, as published. -->
+  <xsl:variable name="fw:ANSWER" as="xs:boolean" select="/ns:ClinicalDocument/ns:code/@code = '64'"/>
   <xsl:function name="fw:vaccinations" as="element()*">
     <xsl:param name="document" as="element()"/>
     <xsl:sequence select="$document/ns:component/ns:structuredBody//ns:section[ns:code/@code = 'IMM']/ns:entry/ns:procedure[not(fw:withheld(.))]"/>
@@ -424,7 +427,7 @@
     <xsl:variable name="yes" select="fw:has(string(..), 5)"/>
     <xsl:variable name="no" select="fw:has(string(..), 6)"/>
     <xsl:copy>
-      <xsl:copy-of select="@*, if ($yes and $no) then $fw:UNREADABLE else if ($no) then 'Ei' else if ($yes) then node() else $fw:NONE"/>
+      <xsl:copy-of select="@*, if ($yes and $no) then $fw:UNREADABLE else if ($no) then 'Ei'[$fw:ANSWER] else if ($yes) then node() else $fw:NONE"/>
     </xsl:copy>
   </xsl:template>
   <!-- The column that only the sign has opened. -->

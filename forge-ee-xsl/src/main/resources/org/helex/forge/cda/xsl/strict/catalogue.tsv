@@ -3902,7 +3902,7 @@ resource	8.0/vastusSaatekirjale.xsl	8.0/vastusSaatekirjale.xsl	028ce16541dac5f4d
 resource	8.0/vastusSaatekirjale.xsl	strict/units.xsl	d8a4daa241963617832819252f9b1e4a42907f08ef876c37a6a8f9c16baa8eb1
 resource	8.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	9ae4ef75f0090f491959f940ee9da94f9b9269af3f6aec2f46988d602676c1f7
 resource	8.0/vastusSaatekirjale.xsl	strict/labs.xsl	e385c1921e75de3ef628aae828d27adfef22cc1b69378fb1f6d5ad3bf6036eb1
-resource	8.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	ac9993b2a0ac0a46d3d595f7e2c21abd304ac6812d1049349dc6c2bf9d852cb8
+resource	8.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	c8ff0e7a65b6a232853629ddbd547e7bf4f01064d6ea2825d39ac683ab42c1e9
 hide	8.0/vastusSaatekirjale.xsl	class	show-in-print
 hide	8.0/vastusSaatekirjale.xsl	class	show-text-in-print
 hide	8.0/vastusSaatekirjale.xsl	class	show-cell-in-print
@@ -4556,7 +4556,7 @@ resource	8.1/synniepikriis.xsl	8.1/synniepikriis.xsl	6256c8c860a7697f748da22a6fe
 resource	8.1/synniepikriis.xsl	strict/units.xsl	d8a4daa241963617832819252f9b1e4a42907f08ef876c37a6a8f9c16baa8eb1
 resource	8.1/synniepikriis.xsl	strict/labs-birth.xsl	63aa4b93fac0b66999531cf3686db967259860c99bf2f2323ba7c5d3f6efc7cf
 resource	8.1/synniepikriis.xsl	strict/labs.xsl	e385c1921e75de3ef628aae828d27adfef22cc1b69378fb1f6d5ad3bf6036eb1
-resource	8.1/synniepikriis.xsl	strict/controls-withheld.xsl	ac9993b2a0ac0a46d3d595f7e2c21abd304ac6812d1049349dc6c2bf9d852cb8
+resource	8.1/synniepikriis.xsl	strict/controls-withheld.xsl	c8ff0e7a65b6a232853629ddbd547e7bf4f01064d6ea2825d39ac683ab42c1e9
 hide	8.1/synniepikriis.xsl	class	show-in-print
 hide	8.1/synniepikriis.xsl	class	show-text-in-print
 hide	8.1/synniepikriis.xsl	class	show-cell-in-print
@@ -4832,7 +4832,7 @@ resource	8.1/vastusSaatekirjale.xsl	8.1/vastusSaatekirjale.xsl	0d7e9d6e32e8b0ad6
 resource	8.1/vastusSaatekirjale.xsl	strict/units.xsl	d8a4daa241963617832819252f9b1e4a42907f08ef876c37a6a8f9c16baa8eb1
 resource	8.1/vastusSaatekirjale.xsl	strict/labs-answer.xsl	9ae4ef75f0090f491959f940ee9da94f9b9269af3f6aec2f46988d602676c1f7
 resource	8.1/vastusSaatekirjale.xsl	strict/labs.xsl	e385c1921e75de3ef628aae828d27adfef22cc1b69378fb1f6d5ad3bf6036eb1
-resource	8.1/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	ac9993b2a0ac0a46d3d595f7e2c21abd304ac6812d1049349dc6c2bf9d852cb8
+resource	8.1/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	c8ff0e7a65b6a232853629ddbd547e7bf4f01064d6ea2825d39ac683ab42c1e9
 hide	8.1/vastusSaatekirjale.xsl	class	show-in-print
 hide	8.1/vastusSaatekirjale.xsl	class	show-text-in-print
 hide	8.1/vastusSaatekirjale.xsl	class	show-cell-in-print
@@ -6269,7 +6269,7 @@ resource	9.0/synniepikriis.xsl	9.0/synniepikriis.xsl	6256c8c860a7697f748da22a6fe
 resource	9.0/synniepikriis.xsl	strict/units.xsl	d8a4daa241963617832819252f9b1e4a42907f08ef876c37a6a8f9c16baa8eb1
 resource	9.0/synniepikriis.xsl	strict/labs-birth.xsl	63aa4b93fac0b66999531cf3686db967259860c99bf2f2323ba7c5d3f6efc7cf
 resource	9.0/synniepikriis.xsl	strict/labs.xsl	e385c1921e75de3ef628aae828d27adfef22cc1b69378fb1f6d5ad3bf6036eb1
-resource	9.0/synniepikriis.xsl	strict/controls-withheld.xsl	ac9993b2a0ac0a46d3d595f7e2c21abd304ac6812d1049349dc6c2bf9d852cb8
+resource	9.0/synniepikriis.xsl	strict/controls-withheld.xsl	c8ff0e7a65b6a232853629ddbd547e7bf4f01064d6ea2825d39ac683ab42c1e9
 hide	9.0/synniepikriis.xsl	class	show-in-print
 hide	9.0/synniepikriis.xsl	class	show-text-in-print
 hide	9.0/synniepikriis.xsl	class	show-cell-in-print
@@ -6547,7 +6547,7 @@ resource	9.0/vastusSaatekirjale.xsl	9.0/vastusSaatekirjale.xsl	0d7e9d6e32e8b0ad6
 resource	9.0/vastusSaatekirjale.xsl	strict/units.xsl	d8a4daa241963617832819252f9b1e4a42907f08ef876c37a6a8f9c16baa8eb1
 resource	9.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	9ae4ef75f0090f491959f940ee9da94f9b9269af3f6aec2f46988d602676c1f7
 resource	9.0/vastusSaatekirjale.xsl	strict/labs.xsl	e385c1921e75de3ef628aae828d27adfef22cc1b69378fb1f6d5ad3bf6036eb1
-resource	9.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	ac9993b2a0ac0a46d3d595f7e2c21abd304ac6812d1049349dc6c2bf9d852cb8
+resource	9.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	c8ff0e7a65b6a232853629ddbd547e7bf4f01064d6ea2825d39ac683ab42c1e9
 hide	9.0/vastusSaatekirjale.xsl	class	show-in-print
 hide	9.0/vastusSaatekirjale.xsl	class	show-text-in-print
 hide	9.0/vastusSaatekirjale.xsl	class	show-cell-in-print

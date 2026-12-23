@@ -637,6 +637,31 @@ class StrictWithheldTest {
         assertEquals(1, words(cancelled).size());
     }
 
+    /** On every other page the cell of a no stays empty, as published, and nothing is said to be missing. */
+    @ParameterizedTest
+    @MethodSource("births")
+    void aBirthPageLeavesTheCellOfANoEmpty(String entry) throws Exception {
+        String question = "observation:has(> code[code=395553001])", title = "Lümfovaskulaarne invasioon";
+        for (String mark : List.of("true", "1", "false")) {
+            Element answer = first(ANSWERS.getFirst(), question);
+            for (Element other : answer.ownerDocument().select(question))
+                if (other != answer) other.parent().remove();
+            answer.attr("negationInd", mark);
+            Document page = changed(
+                    entry,
+                    "structuredBody > component",
+                    e -> e.after(answer.closest("section").parent().clone()));
+            var cells = page.select("th:containsOwn(" + title + ")").stream()
+                    .map(StrictWithheldTest::cell)
+                    .toList();
+            assertFalse(cells.isEmpty(), mark);
+            assertEquals(mark.equals("false") ? "esineb lümfovaskulaarne invasioon" : "", String.join("", cells), mark);
+            assertTrue(
+                    rest(page).stream().noneMatch(line -> line.contains("invasioon")),
+                    rest(page).toString());
+        }
+    }
+
     /** The first text below the heading, over the rows of its table. */
     private static String cell(Element heading) {
         return heading.closest("table").select("tr").stream()
