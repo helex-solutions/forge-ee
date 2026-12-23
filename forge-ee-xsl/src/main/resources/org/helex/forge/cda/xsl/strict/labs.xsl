@@ -729,12 +729,12 @@
 
   <!--
     The values of an observation that only give the unit of a result written as text, as in the published samples:
-    <value xsi:type="ED">21.0</value><value xsi:type="PQ" unit="%"/>, or of a coded one. They are no results, also with
-    the unit "1".
+    <value xsi:type="ED">21.0</value><value xsi:type="PQ" unit="%"/>, or of a coded one or a number without a unit. They
+    are no results, also with the unit "1".
   -->
   <xsl:function name="fl:unit-holders" as="element()*">
     <xsl:param name="a" as="element()?"/>
-    <xsl:sequence select="if (fl:kids($a, 'value')[fl:worded(.)])
+    <xsl:sequence select="if (exists(fl:said($a)))
         then (fl:kids($a, 'value') except fl:said($a))[fl:attr(., 'unit')] else ()"/>
   </xsl:function>
 
@@ -759,7 +759,7 @@
   <xsl:function name="fl:own-unit" as="xs:string">
     <xsl:param name="e" as="element()?"/>
     <xsl:variable name="own" select="fl:trim(fl:attr($e, 'unit'))"/>
-    <xsl:variable name="holders" select="if (fl:no-unit($own) and fl:worded($e))
+    <xsl:variable name="holders" select="if (fl:no-unit($own) and (fl:worded($e) or $e[fl:is(., 'value')] ! fl:measured(.)))
         then fl:unit-holders($e/..)[not(fl:no-unit(fl:attr(., 'unit')))] else ()"/>
     <xsl:sequence select="
         if (count(distinct-values($holders ! fl:trim(fl:attr(., 'unit')))) gt 1) then fl:refuse('several lab results where the script reads one')
@@ -886,7 +886,7 @@
   <xsl:function name="fl:one" as="xs:boolean">
     <xsl:param name="v" as="element()?"/>
     <xsl:sequence select="exists($v) and fl:unit-of($v) = ''
-        and ($v, fl:kids($v, 'low'), fl:kids($v, 'high'), $v[fl:worded(.)]/.. ! fl:unit-holders(.)) ! fl:trim(fl:attr(., 'unit')) = '1'"/>
+        and ($v, fl:kids($v, 'low'), fl:kids($v, 'high'), $v[fl:is(., 'value')]/.. ! fl:unit-holders(.)) ! fl:trim(fl:attr(., 'unit')) = '1'"/>
   </xsl:function>
 
   <!-- Whether a value gives a number: by itself, as a bound or in a ratio. -->
@@ -1039,7 +1039,10 @@
   <xsl:function name="fl:row-name" as="xs:string">
     <xsl:param name="a" as="element()"/>
     <xsl:param name="part" as="element()?"/>
-    <xsl:variable name="own" select="if (empty($part)) then '' else fl:own-name($a, $part/..)"/>
+    <!-- Several results share a row only when they have one name. The parts of an analysis have rows of their own. -->
+    <xsl:variable name="read" select="if (fl:is($a, 'procedure')) then fl:ana($a) else $a"/>
+    <xsl:variable name="own" select="(if (exists($part)) then fl:own-name($a, $part/..)
+        else ($read | fl:inner($read))[exists(fl:said(.))] ! fl:own-name($a, .)[. != ''], '')[1]"/>
     <xsl:sequence select="(fl:first-attr(fl:kids($a, 'code'), 'displayName'), '')[1] || (if ($own = '') then '' else ': ' || $own)"/>
   </xsl:function>
 
@@ -1449,25 +1452,53 @@
 
   <!-- ===== Groups ===== -->
 
+  <!-- The times of samples; both ends of one that took a while. -->
+  <xsl:function name="fl:sample-times" as="xs:string*">
+    <xsl:param name="holder" as="element()?"/>
+    <xsl:variable name="time" select="fl:path($holder, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime')"/>
+    <xsl:sequence select="($time, ('low', 'ext:low', 'high', 'ext:high') ! fl:kids($time, .)) ! (fl:attr(., 'value'), '')[1][normalize-space(.) != '']"/>
+  </xsl:function>
+
   <!--
     The sample time of each result of an analysis: that of the nearest sample with one, looked for from the observation of
     the result outwards, and '' without any. The time of a result does not count.
   -->
   <xsl:function name="fl:sampled" as="xs:string*">
     <xsl:param name="p" as="element()"/>
-    <xsl:variable name="times" select="function($e as element()) as xs:string* {
-        fl:attr-list(fl:path($e, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime'), 'value')[normalize-space(.) != '']}"/>
     <xsl:variable name="results" select="$p/descendant::*[fl:is(., 'observation')][fl:said(.)]"/>
-    <xsl:sequence select="$results ! (let $near := ancestor-or-self::*[. is $p or ancestor::*[. is $p]][exists($times(.))][1]
-        return if (exists($near)) then $times($near) else '')"/>
+    <xsl:sequence select="$results ! (let $near := ancestor-or-self::*[. is $p or ancestor::*[. is $p]][exists(fl:sample-times(.))][1]
+        return if (exists($near)) then fl:sample-times($near) else '')"/>
   </xsl:function>
 
-  <!-- The days of the parts of an analysis that have a result: of each its own time, else those of the results below it. -->
-  <xsl:function name="fl:days-below" as="xs:string*">
+  <!-- The times of the parts of an analysis that have a result: of each its own, else those of the results below it, else ''. -->
+  <xsl:function name="fl:times-below" as="xs:string*">
     <xsl:param name="p" as="element()"/>
     <xsl:variable name="time" select="function($e as element()*) as xs:string* { fl:attr-list(fl:kids($e, 'effectiveTime'), 'value')[normalize-space(.) != ''] }"/>
-    <xsl:sequence select="distinct-values(fl:path($p, 'entryRelationship/*')[some $o in descendant-or-self::*[fl:is(., 'observation')] satisfies fl:said($o)]
-        ! (if (exists($time(.))) then $time(.) else $time(fl:path(., 'entryRelationship/*'))) ! substring(., 1, 8))"/>
+    <xsl:variable name="with" select="function($e as element()*) as element()* { $e[some $o in descendant-or-self::*[fl:is(., 'observation')] satisfies fl:said($o)] }"/>
+    <xsl:sequence select="$with(fl:path($p, 'entryRelationship/*')) ! (let $own := $time(.), $below := $time($with(fl:path(., 'entryRelationship/*')))
+        return if (exists($own)) then $own else if (exists($below)) then $below else '')"/>
+  </xsl:function>
+
+  <!--
+    The time whose day stands above the results of an analysis; nothing when they are of different days, or of a day that
+    nobody can tell. The day of their samples, where they have one. A result without a sample is of the day of the analysis;
+    without that time it is of an unknown day, also beside a sample of another part. When no result has a sample and the
+    analysis no time, it is the day of the parts with a result, never that of a part without one.
+  -->
+  <xsl:function name="fl:group-time" as="xs:string?">
+    <xsl:param name="p" as="element()"/>
+    <xsl:param name="published" as="xs:string"/>
+    <xsl:variable name="day" select="function($time as xs:string) as xs:string { substring($time, 1, 8) }"/>
+    <xsl:variable name="own" select="(fl:attr-list(fl:kids($p, 'effectiveTime'), 'value')[normalize-space(.) != ''], '')[1]"/>
+    <xsl:variable name="samples" select="fl:sampled($p)"/>
+    <xsl:variable name="below" select="fl:times-below($p)"/>
+    <xsl:variable name="times" select="
+        if (empty($samples)) then (if (count(distinct-values(fl:sample-times($p) ! $day(.))) gt 1) then fl:sample-times($p) else $published)
+        else if ($samples != '') then $samples ! (if (. = '') then $own else .)
+        else if ($own != '') then $own
+        else ($below, $published[$below = ''])"/>
+    <xsl:sequence select="if (count(distinct-values($times ! $day(.))) gt 1) then ()
+        else if ($day($published) = $day($times[1])) then $published else fl:bmp($times[1])"/>
   </xsl:function>
 
   <xsl:template name="fl:groups" as="element(fl:group)*">
@@ -1490,19 +1521,11 @@
         <xsl:variable name="t2" select="if ($t1 != '') then $t1 else (fl:attr-list(fl:path($p, 'entryRelationship/*/effectiveTime'), 'value')[last()], '')[1]"/>
         <xsl:variable name="published" select="fl:bmp(if ($t2 != '') then $t2
             else (fl:attr-list(fl:path($p, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value')[last()], '')[1])"/>
-        <!-- Samples below the analysis alone, all of one day and one for each result: that is the day. -->
-        <xsl:variable name="samples" select="fl:sampled($p)"/>
-        <xsl:variable name="one" select="count(distinct-values($samples ! substring(., 1, 8))) = 1 and $samples[1] != ''"/>
-        <xsl:variable name="time" select="if ($one and not($samples ! substring(., 1, 8) = substring($published, 1, 8))) then fl:bmp($samples[1]) else $published"/>
-        <!--
-          Results of different days, by the samples or, where there is none and the analysis has no time, by the times of its
-          parts: a group of its own, with the words in the place of the date.
-        -->
-        <xsl:variable name="days" select="empty($samples) and count(distinct-values(fl:attr-list($specimen, 'value')[. != ''] ! substring(., 1, 8))) gt 1
-            or $samples[. != ''] ! substring(., 1, 8) != substring($time, 1, 8)
-            or $t1 = '' and not($samples != '') and count(fl:days-below($p)) gt 1"/>
+        <!-- Results of different days, or of an unknown one: a group of its own, with the words in the place of the date. -->
+        <xsl:variable name="time" select="fl:group-time($p, $published)"/>
+        <xsl:variable name="days" select="empty($time)"/>
         <xsl:variable name="id2" select="(fl:first-attr(fl:path($p, 'reference/externalDocument/id'), 'extension'), '')[1]"/>
-        <fl:p key="{if ($days) then 'days ' || position() else substring($time, 1, 8)};{$id2};;" days="{$days}" time="{$time}" index="{position()}"/>
+        <fl:p key="{if ($days) then 'days ' || position() else substring($time, 1, 8)};{$id2};;" days="{$days}" time="{($time, $published)[1]}" index="{position()}"/>
       </xsl:for-each>
     </xsl:variable>
     <xsl:variable name="groups" as="element(fl:group)*">
@@ -1562,10 +1585,22 @@
                   </tbody>
                 </xsl:for-each>
               </table>
+              <xsl:call-template name="fl:unplaced"/>
             </xsl:otherwise>
           </xsl:choose>
         </div>
       </div>
+    </xsl:for-each>
+  </xsl:template>
+
+  <!--
+    After the table of the section in the context, the words for each result that no analysis holds, with its names: the
+    page looks for results in the procedures of a section alone, and leaves out any other without a word.
+  -->
+  <xsl:template name="fl:unplaced">
+    <xsl:for-each select="fl:path(., 'entry')/descendant::*[fl:is(., 'observation')][fl:said(.)] except fl:path(., 'entry/procedure')/descendant::*">
+      <xsl:variable name="names" select="ancestor-or-self::*[ancestor::*[fl:is(., 'entry')]] ! fl:first-attr(fl:kids(., 'code')[not(fl:attr(., 'code') = 'ANA')], 'displayName')[normalize-space(.) != '']"/>
+      <p><xsl:value-of select="fl:out(string-join(distinct-values($names) ! (. || ': ')))"/><xsl:call-template name="fl:words"/></p>
     </xsl:for-each>
   </xsl:template>
 

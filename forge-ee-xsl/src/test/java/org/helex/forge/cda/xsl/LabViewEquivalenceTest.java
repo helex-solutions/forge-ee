@@ -618,7 +618,9 @@ class LabViewEquivalenceTest {
             {"", sampled("20140514"), sampled("20140516")},
             {"", sampled("20140514"), ""},
             // No sample at all: parts of two days, by their own times or by those of their results.
-            {"", time("20140514"), time("20140516")}
+            {"", time("20140514"), time("20140516")},
+            // Nor is the day of one part that of another without any.
+            {"", "", time("20140516")}
         }) {
             // The heading says nothing, and both results stay. Another analysis keeps its own date, before this one.
             String both = days(analysis)
@@ -646,8 +648,7 @@ class LabViewEquivalenceTest {
             {"", sampled("20140516") + time("20140517"), sampled("20140516") + time("20140518")},
             // Without a sample the time of the analysis is the heading, else the one day of its parts.
             {DAY, time("20140514"), time("20140515")},
-            {"", time("20140516"), time("20140516")},
-            {"", "", time("20140516")}
+            {"", time("20140516"), time("20140516")}
         }) {
             String html = run(withEntry("<entry typeCode=\"COMP\">" + days(analysis) + "</entry>"))
                     .html();

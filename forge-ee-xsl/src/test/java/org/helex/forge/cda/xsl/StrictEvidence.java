@@ -116,9 +116,14 @@ final class StrictEvidence {
                                         + "</xsl:stylesheet>"),
                                 "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
                         // The functions for units replace nothing of the page, and the instrumented stylesheet calls
-                        // them.
-                        : entry.modules().equals(java.util.List.of("strict/units.xsl"))
-                                ? StrictRender.wrapper(entry)
+                        // them. A lab module would replace the published table.
+                        : entry.modules().contains("strict/units.xsl")
+                                ? new StreamSource(
+                                        new java.io.StringReader("<xsl:stylesheet version=\"3.0\""
+                                                + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import"
+                                                + " href=\"" + file
+                                                + "\"/><xsl:include href=\"../strict/units.xsl\"/></xsl:stylesheet>"),
+                                        "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
                                 : resolver.resolve(file, "forge-strict:/" + name));
         var transformer = templates.newTransformer();
         transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);

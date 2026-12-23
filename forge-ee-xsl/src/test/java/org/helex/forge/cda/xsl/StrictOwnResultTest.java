@@ -19,15 +19,15 @@ import org.junit.jupiter.api.Test;
 
 /**
  * HTML policy rule 27: most of the older lab tables show a result one level below its analysis alone, and those of the
- * first answers one of the analysis itself alone. The other one is refused; the published page leaves its row empty or
- * out, and comparing with it cannot find this.
+ * first answers one of the analysis itself alone. For the other one the words stand after the table; the published page
+ * leaves its row empty or out, and comparing with it cannot find this.
  */
 class StrictOwnResultTest {
     private static final String RESULT = "section:has(> code[code=ANA]) > entry > procedure > entryRelationship"
             + " > observation > entryRelationship > observation > value[value]";
 
     /** A document of 8.0 has the structure of all later ones, and each entry is given one of its own kind. */
-    private static byte[] document(String entry, int version, Consumer<Element> change) throws Exception {
+    static byte[] document(String entry, int version, Consumer<Element> change) throws Exception {
         Path root = Path.of(StrictOwnResultTest.class
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());
@@ -72,13 +72,16 @@ class StrictOwnResultTest {
 
     private static final String TEXT = "<value>777</value>", BOTH = "<value value=\"777\">777</value>";
 
-    /** What becomes of the result: shown, refused or lost. */
+    /** What becomes of the result: shown, refused, lost, or the words in its place: after the table, or in a row. */
     private static String outcome(String entry, int version, Consumer<Element> change) throws Exception {
         byte[] cda = document(entry, version, change);
         try {
             var page = Jsoup.parse(
                     CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html());
-            return page.select("td").eachText().stream().anyMatch(cell -> cell.contains("777")) ? "shown" : "lost";
+            boolean shown = page.select("td").eachText().stream().anyMatch(cell -> cell.contains("777"));
+            boolean words =
+                    page.select("p, td").eachText().stream().anyMatch(text -> text.endsWith("[ei saa töödelda]"));
+            return shown ? words ? "shown, and words" : "shown" : words ? "words" : "lost";
         } catch (CdaXmlException refusal) {
             return refusal.getMessage();
         }
@@ -91,7 +94,7 @@ class StrictOwnResultTest {
     }
 
     @Test
-    void aResultOfTheAnalysisItselfIsRefused() throws Exception {
+    void theWordsStandForAResultOfTheAnalysisItself() throws Exception {
         assertEquals(9, entries().size());
         for (String entry : entries())
             for (int version : new int[] {2, 5}) {
@@ -103,10 +106,12 @@ class StrictOwnResultTest {
                         "<value code=\"POS\"/>",
                         "<value displayName=\"positiivne\"/>",
                         "<value><low value=\"777\"/></value>"))
-                    assertEquals("UNSAFE_FIDELITY", outcome(entry, version, own(value)), where + value);
+                    assertEquals("words", outcome(entry, version, own(value)), where + value);
                 // Beside one that is shown it is missing just the same.
                 assertEquals(
-                        "UNSAFE_FIDELITY", outcome(entry, version, below(BOTH).andThen(own(TEXT))), where);
+                        "shown, and words",
+                        outcome(entry, version, below(BOTH).andThen(own("<value>nähtud</value>"))),
+                        where);
                 // One that says nothing is not missing.
                 for (String nothing :
                         List.of("<value/>", "<value nullFlavor=\"NI\"/>", "<value unit=\"g/L\"> </value>"))
@@ -116,25 +121,56 @@ class StrictOwnResultTest {
 
     /** The first answers have the result on the analysis itself, and in 6.0 and 7.0 a table that shows only that one. */
     @Test
-    void aResultBelowTheAnalysisIsRefusedInTheTableOfTheFirstAnswers() throws Exception {
+    void theWordsStandForAResultBelowTheAnalysisInTheTableOfTheFirstAnswers() throws Exception {
         for (String entry : List.of("6.0/vastusSaatekirjale.xsl", "7.0/vastusSaatekirjale.xsl"))
             for (int version : new int[] {1, 2, 10}) {
                 assertEquals("shown", outcome(entry, version, own(BOTH)), entry + version);
-                assertEquals("UNSAFE_FIDELITY", outcome(entry, version, below(BOTH)), entry + version);
+                assertEquals("words", outcome(entry, version, below(BOTH)), entry + version);
             }
     }
 
-    /** Nor one a level deeper still, alone or beside one that is shown. */
+    /** Nor one a level deeper still, or in a sub-analysis, an act or an organizer, or in no analysis at all. */
     @Test
-    void noOlderTableLosesAResultTwoLevelsBelowTheAnalysis() throws Exception {
-        String deeper = "<entryRelationship><observation><effectiveTime value=\"20200403\"/>" + BOTH
-                + "</observation></entryRelationship>";
+    void noTableLosesAResultThatStandsElsewhere() throws Exception {
+        String result = "<observation classCode=\"OBS\" moodCode=\"EVN\"><effectiveTime value=\"20200403\"/>" + BOTH
+                + "</observation>";
+        String deeper = "<entryRelationship>" + result + "</entryRelationship>";
+        Map<String, Consumer<Element>> places = new TreeMap<>();
+        places.put("a level deeper", below(deeper));
+        for (String kind : List.of("procedure", "act", "organizer", "observation")) {
+            String part = "<" + kind + "><code code=\"P\" displayName=\"osa\"/>%s</" + kind + ">";
+            places.put(
+                    "a " + kind + " of the analysis",
+                    analysis -> analysis.parent()
+                            .after("<entryRelationship>" + part.formatted(deeper) + "</entryRelationship>"));
+            places.put(
+                    "a " + kind + " of its parameter",
+                    analysis ->
+                            analysis.append("<entryRelationship>" + part.formatted(deeper) + "</entryRelationship>"));
+            places.put(
+                    "a " + kind + " in no analysis",
+                    analysis -> analysis.closest("entry")
+                            .after("<entry>"
+                                    + part.formatted(
+                                            kind.equals("organizer") ? "<component>" + result + "</component>" : deeper)
+                                    + "</entry>"));
+        }
+        places.put("no analysis", analysis -> analysis.closest("entry").after("<entry>" + result + "</entry>"));
+        // Here a second analysis, which is no other place.
+        places.remove("a procedure in no analysis");
         var lost = new TreeSet<String>();
+        int shown = 0, words = 0;
         for (String entry : StrictCatalogue.pinned().entries().keySet())
-            if (entry.matches("[4-7].*/(epikriis|ambulatoorne|saatekiri|vastusSaatekirjale)\\.xsl"))
-                for (int version = entry.contains("saatekiri.xsl") ? 3 : 1; version <= 9; version++)
-                    if (outcome(entry, version, below(deeper)).equals("lost")) lost.add(entry + " " + version);
+            if (entry.matches(".*/(epikriis|ambulatoorne|saatekiri|vastusSaatekirjale)\\.xsl"))
+                for (int version : new int[] {entry.contains("saatekiri.xsl") ? 3 : 2, 5})
+                    for (var place : places.entrySet()) {
+                        String outcome = outcome(entry, version, place.getValue());
+                        if (outcome.equals("shown")) shown++;
+                        else if (outcome.equals("words")) words++;
+                        else lost.add(entry + " " + version + " " + place.getKey() + ": " + outcome);
+                    }
         assertEquals(new TreeSet<String>(), lost);
+        assertTrue(shown > 50 && words > 300, shown + " shown, " + words + " words");
     }
 
     /** No older table leaves out a result below the analysis without a word. */
@@ -162,7 +198,7 @@ class StrictOwnResultTest {
                 String outcome = outcome(entry, version, own(BOTH));
                 if (outcome.equals("lost"))
                     lost.computeIfAbsent(entry, k -> new TreeSet<>()).add(version);
-                else if (outcome.equals("shown")) shown++;
+                else if (outcome.matches("shown|words")) shown++;
             }
         }
         // These draw the table of their narrative, which this test does not write 777 into.
