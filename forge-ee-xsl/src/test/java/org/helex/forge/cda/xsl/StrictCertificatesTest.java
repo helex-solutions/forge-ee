@@ -1087,6 +1087,43 @@ class StrictCertificatesTest {
                         .toList());
     }
 
+    /**
+     * Why a colonoscopy was not done or was broken off is no finding, as which the page writes it. One that was not done stays
+     * for its reason alone.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
+    void theReasonOfAMissingColonoscopyIsNoFinding(String version) throws Exception {
+        String xml = new String(units(version), StandardCharsets.UTF_8);
+        var matcher = java.util.regex.Pattern.compile(
+                        "(?s)<procedure\\b(?:(?!</procedure>).)*skoopia1(?:(?!</procedure>).)*</procedure>")
+                .matcher(xml);
+        assertTrue(matcher.find());
+        String done = matcher.group(), denied = done.replaceFirst("<procedure\\b", "<procedure negationInd=\"true\"");
+        String reason = "<entryRelationship><observation%s><code code=\"%s\"/>"
+                + "<value xsi:type=\"CD\" code=\"1\" displayName=\"soolesulgus\"/></observation></entryRelationship>";
+        String heading = "Uuringu ärajäämise või katkestamise põhjus: soolesulgus";
+        for (String[] shape : new String[][] {
+            {denied, "", "416237000", heading},
+            {done, "", "416237000", heading},
+            {done, "", "394908001", heading},
+            {denied, " negationInd=\"true\"", "416237000", WORDS},
+            {denied, " nullFlavor=\"UNK\"", "416237000", WORDS},
+            {denied.replaceFirst("(<procedure [^>]*>)", "$1<statusCode code=\"cancelled\"/>"), "", "416237000", WORDS},
+            {denied, "", "999", WORDS}
+        }) {
+            String changed = shape[0].replaceAll("(?s)<entryRelationship\\b.*</entryRelationship>", "")
+                    .replace("</procedure>", reason.formatted(shape[1], shape[2]) + "</procedure>");
+            var row = cells(strict(xml.replace(done, changed).getBytes(StandardCharsets.UTF_8))
+                            .selectFirst("h2:containsOwn(Koloskoopia uuringud) + table"))
+                    .get(1);
+            String what = version + " " + shape[1] + shape[2] + " " + row;
+            assertEquals("11.06.2016", row.get(0), what);
+            assertEquals(shape[3], row.get(2), what);
+            assertEquals(shape[3].equals(heading) ? "skoopia1 - skoopia1" : WORDS, row.get(1), what);
+        }
+    }
+
     /** An operation has its side and its other further codes on lines below its name; the page writes the name alone. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})

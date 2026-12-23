@@ -6,6 +6,11 @@
   columns and cells. A colonoscopy may have any number of findings, and the page writes their names without a space and
   their sites and details in lists of their own, so that a site cannot be told from that of another finding. Product owner,
   2026-12-22: each finding has a row. Each source document has a line.
+
+  An examination that was not done, or was broken off, has the reason as an observation of its own (416237000, 394908001).
+  This page has no place for it and writes it as a finding. It stands behind the words with which the published epicrises of
+  the same versions head it. The renderer leaves an examination that was not done alone when its reason holds; any other
+  denied one has the unprocessable words (HTML policy rule 32).
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -46,7 +51,10 @@
                     <xsl:value-of select="$examination/urn:code/@code"/> - <xsl:value-of select="$examination/urn:code/@displayName"/>
                   </td>
                 </xsl:if>
-                <td><xsl:value-of select="$finding/urn:value/@displayName" separator=", "/></td>
+                <td>
+                  <xsl:if test="$finding/urn:code/@code = ('416237000', '394908001')">Uuringu ärajäämise või katkestamise põhjus: </xsl:if>
+                  <xsl:value-of select="$finding/urn:value/@displayName" separator=", "/>
+                </td>
                 <td>
                   <xsl:for-each select="$finding/urn:targetSiteCode">
                     <xsl:if test="position() gt 1"><br/></xsl:if>

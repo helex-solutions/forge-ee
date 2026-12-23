@@ -202,9 +202,15 @@ class StrictDeniedDefinitionTest {
                         + "</observation></component></organizer>"));
     }
 
-    /** Only the pages that have a table for the reason keep an examination that was not done. */
+    /** Only the pages that name the reason, themselves or in a module, keep an examination that was not done. */
     @ParameterizedTest
-    @CsvSource({PAGE + ",false", "9.0/epikriis.xsl,false", "9.0/tsk.xsl,true", "6.1/tsk.xsl,true"})
+    @CsvSource({
+        PAGE + ",false",
+        "9.0/epikriis.xsl,false",
+        "9.0/tsk.xsl,false",
+        "6.1/tsk.xsl,false",
+        "9.0/immuniseerimispass.xsl,true"
+    })
     void anExaminationNotDoneStaysWhereThePageSaysSo(String entry, boolean expected) throws Exception {
         String undone = "<procedure ID='x' negationInd='true'><entryRelationship><observation><code code='416237000'/>"
                 + "<value displayName='keeldus'/></observation></entryRelationship></procedure>";
