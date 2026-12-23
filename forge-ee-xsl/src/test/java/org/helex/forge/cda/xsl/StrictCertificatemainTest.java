@@ -1093,20 +1093,48 @@ class StrictCertificatemainTest {
                 page(ending(written(sample(version, blood), period.formatted("20300101")), "false", "20250401"))
                         .contains("Otsus: nõusolek (kehtis kuni 01.04.2025)"),
                 version);
-        // Two acts on one matter hold until the last one ends, or on.
+        // Two acts on one matter that end on different days, or of which one has no end, have the words.
         byte[] first = written(ending(sample(version, ORGANS), "false", "20050401"), "value=\"20250601120000\"/>");
         String entry = "$1<entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\">%s</act></entry>";
-        String later = entry.formatted("<effectiveTime><high value=\"20060401\"/></effectiveTime>");
-        String shown = page(replaced(first, "(?s)(<entry\\b.*?</entry>)", later));
-        assertTrue(shown.contains("Otsus: nõusolek (kehtis kuni 01.04.2006)"), shown);
-        shown = page(replaced(first, "(?s)(<entry\\b.*?</entry>)", entry.formatted("")));
-        assertTrue(shown.contains("Otsus: nõusolek") && !shown.contains("Otsus: nõusolek ("), shown);
-        if (!before(version, "7.0")) return;
-        // The ends of different countries stand beside them.
-        byte[] countries = ending(sample(version, SHARING + "valisriigis-4.0"), "false", "20300101");
-        shown = page(nth(countries, 1, "<high value=\"20300101\"/>", "<high value=\"20050401\"/>"));
-        assertTrue(shown.contains("Otsus: nõusolek") && !shown.contains("Otsus: nõusolek ("), shown);
-        assertTrue(shown.contains("01.04.2005") && shown.contains("01.01.2030"), shown);
+        String high = "<effectiveTime><high value=\"%s\"/></effectiveTime>";
+        for (String other : List.of(high.formatted("20060401"), "")) {
+            String shown = marked(replaced(first, "(?s)(<entry\\b.*?</entry>)", entry.formatted(other)), 1, version);
+            assertFalse(shown.contains("Otsus: "), shown);
+        }
+        String same = page(replaced(first, "(?s)(<entry\\b.*?</entry>)", entry.formatted(high.formatted("20050401"))));
+        assertEquals(1, count(same, "Otsus: nõusolek (kehtis kuni 01.04.2005)"), same);
+    }
+
+    /** Countries whose decisions end on different days have each end beside the country, and none beside the decision. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void everyCountryHasItsOwnEnd(String version) throws Exception {
+        String high = "<high value=\"%s\"/>";
+        byte[] sample = replaced(
+                sample(version, SHARING + "valisriigis-4.0"),
+                "(?s)<text\\b.*?</text>",
+                "<text><paragraph><content>Tekst</content></paragraph></text>");
+        byte[] consent = written(ending(sample, "false", "20300101"), "value=\"20250601120000\"/>");
+        consent = nth(consent, 2, high.formatted("20300101"), high.formatted("20250401"));
+        // The published page has the end of a consent beside its country.
+        String page = page(consent);
+        assertTrue(page.contains("Otsus: nõusolek ") && !page.contains("Otsus: nõusolek ("), page);
+        assertTrue(page.matches(".*Riik: Prantsusmaa Kehtivuse algus: [0-9.]+ Kehtiv kuni: 01\\.04\\.2025 .*"), page);
+        assertEquals(1, count(page, "Prantsusmaa"), page);
+        assertEquals(1, count(page, "01.04.2025"), page);
+        assertTrue(page.contains("Kehtiv kuni: 01.01.2030"), page);
+        // An end that only the document has is not there, nor is the country of a refusal.
+        byte[] document = written(consent, "><low value=\"20250601\"/><high value=\"20310101\"/></effectiveTime>");
+        page = page(nth(document, 1, high.formatted("20250401"), ""));
+        assertEquals(1, count(page, "Riik: Prantsusmaa (kehtiv kuni 01.01.2031)"), page);
+        byte[] refusal = all(consent, " negationInd=\"false\"", " negationInd=\"true\"");
+        page = page(refusal);
+        assertTrue(page.contains("Otsus: keeldumine Riik: "), page);
+        assertEquals(1, count(page, "Riik: Prantsusmaa (kehtis kuni 01.04.2025)"), page);
+        assertEquals(1, count(page, "Riik: Austria (kehtiv kuni 01.01.2030)"), page);
+        // Without a country nobody can say whose end it is.
+        page = marked(all(refusal, "(?s)<participant\\b.*?</participant>", ""), 3, version);
+        assertEquals(1, count(page, "Riik: " + WORDS + " (kehtis kuni 01.04.2025)"), page);
     }
 
     private static String page(byte[] cda) {
