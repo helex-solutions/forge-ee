@@ -244,7 +244,8 @@
   <xsl:function name="fr:unknown" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="exists($e[self::ns:procedure or self::ns:substanceAdministration or self::ns:act
-        or (self::ns:observation or self::ns:encounter) and ancestor::ns:section[1][fr:rejects(.)]]/@nullFlavor)"/>
+        or (self::ns:observation or self::ns:encounter)
+          and (ancestor::ns:section[1][fr:rejects(.)] or ns:code/@code ! upper-case(normalize-space(.)) = 'REJECT')]/@nullFlavor)"/>
   </xsl:function>
 
   <!-- What stands beside the name of a procedure or a medicine. -->
@@ -329,7 +330,7 @@
     <xsl:variable name="dated" select="count($all[exists(fr:moment(string(fr:place(.))))])"/>
     <xsl:variable name="moment" select="string(fr:moment(string(fr:place($all[1])))[3])"/>
     <xsl:variable name="earlier" select="$all[position() gt 1]/string(fr:moment(string(fr:place(.)))[3])[. != ''] ! (. lt $moment) = true()"/>
-    <xsl:variable name="which" select="if ($earlier) then 'üks' else if ($dated = count($all)) then 'esimene' else if ($dated gt 0) then 'varaseim teadaoleva ajaga' else 'üks'"/>
+    <xsl:variable name="which" select="if ($earlier or $moment = '') then 'üks' else if ($dated = count($all)) then 'esimene' else if ($dated gt 0) then 'varaseim teadaoleva ajaga' else 'üks'"/>
     <xsl:sequence select="string-join((if (count($all) gt 1) then $which || ' ' || count($all) || '-st, ülejäänud lehe lõpus' else (),
         fr:failure($e), $fr:NONE[fr:unknown($e)]), '; ')[. != '']"/>
   </xsl:function>
@@ -402,7 +403,16 @@
   <xsl:template match="ns:structuredBody//ns:observation[ns:interpretationCode/@code = '12.24.8.1']" mode="fr:page" priority="1">
     <xsl:variable name="scope" select="ancestor::ns:observation[ns:interpretationCode/@code = ('12.24', '12.25', '13.3')][1]"/>
     <xsl:variable name="pressure" select="fr:pressure($scope)"/>
-    <xsl:next-match/>
+    <xsl:choose>
+      <!-- "/80" looks cut off as well: a systolic one without a value has the sign in a state. -->
+      <xsl:when test=". is $pressure[1] and not(ns:value) and $pressure/ns:value and $scope/ns:interpretationCode/@code = ('12.24', '12.25')">
+        <xsl:copy>
+          <xsl:apply-templates select="@*, node()" mode="#current"/>
+          <xsl:for-each select="$pressure[ns:value][1]/ns:value[1]"><xsl:copy><xsl:attribute name="value" select="$fr:NONE"/></xsl:copy></xsl:for-each>
+        </xsl:copy>
+      </xsl:when>
+      <xsl:otherwise><xsl:next-match/></xsl:otherwise>
+    </xsl:choose>
     <xsl:if test=". is $pressure[1] and not($pressure[ns:value]/ns:interpretationCode/@code = '12.24.8.2')">
       <xsl:variable name="denied" select="$scope//ns:observation[ns:interpretationCode/@code = '12.24.8.2'][ancestor-or-self::*[fr:denied(.)]][fr:battery(.) = fr:battery($pressure[1])]"/>
       <xsl:if test="$denied or $scope/ns:interpretationCode/@code = ('12.24', '12.25')">
@@ -994,8 +1004,10 @@
       </xsl:variable>
       <xsl:variable name="text" select="ns:text[normalize-space(.) or .//ns:renderMultiMedia]"/>
       <xsl:if test="$items or $text or fr:no-refusal(.)">
-        <!-- The title of a refusal says that the patient refuses, so without a valid one it is not the heading. -->
-        <h4><xsl:value-of select="($fr:REFUSAL[fr:no-refusal(current()) or current()[ns:entry][every $entry in ns:entry satisfies $entry//* intersect fr:strays(current())]], ns:title/normalize-space(.), ns:code/@displayName/string(), ns:code/@code/string())[normalize-space(.)][1]"/></h4>
+        <!-- The title of a refusal says that the patient refuses, so without a valid one it is not the heading; nor is it that of
+             a section of another code or none, whose entries may be other things too, denied or unknown. -->
+        <h4><xsl:value-of select="($fr:REFUSAL[fr:no-refusal(current()) or current()[ns:entry][every $entry in ns:entry satisfies $entry//* intersect fr:strays(current())]
+            or current()[not(fr:rejects(.))][ns:title/contains(lower-case(.), 'keeldub edasisest abist') = true()]], ns:title/normalize-space(.), ns:code/@displayName/string(), ns:code/@code/string())[normalize-space(.)][1]"/></h4>
         <xsl:if test="$items"><ul><xsl:copy-of select="$items"/></ul></xsl:if>
         <xsl:if test="not($items) and fr:no-refusal(.)"><p><xsl:value-of select="$fr:NONE"/></p></xsl:if>
         <xsl:if test="$text">
