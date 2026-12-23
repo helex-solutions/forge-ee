@@ -656,6 +656,19 @@
     <xsl:sequence select="if ($all = 'nullified') then 'nullified' else ($all[. != ''], '')[1]"/>
   </xsl:function>
 
+  <!--
+    Whether a result was broken off by its own status, in an analysis that was not. It says so in place of its value, as the
+    analysis does (product owner, 2026-12-23); the results beside it stay.
+  -->
+  <xsl:function name="fl:broken-off" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="exists($v) and fl:own-status($v/..) = 'aborted'"/>
+  </xsl:function>
+  <xsl:function name="fl:told-value" as="xs:string">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="if (fl:broken-off($v)) then $fl:STATUS('aborted') else fl:result-value($v)"/>
+  </xsl:function>
+
   <xsl:function name="fl:ana" as="element()*">
     <xsl:param name="a" as="element()"/>
     <xsl:sequence select="fl:path($a, 'entryRelationship/observation')[fl:kids(., 'code')[fl:attr(., 'code') = 'ANA']]"/>
@@ -1269,7 +1282,7 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:for-each select="if (empty($part) and exists($values)) then fl:single($results, 'lab results') else $results">
-              <fl:result value="{fl:result-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="false" beside="{fl:beside($refs, .)}"/>
+              <fl:result value="{fl:told-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="false" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
             </xsl:for-each>
           </xsl:otherwise>
         </xsl:choose>
@@ -1369,7 +1382,7 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:for-each select="$results">
-              <fl:result value="{fl:result-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="{fl:bold(.)}" beside="{fl:beside($refs, .)}"/>
+              <fl:result value="{fl:told-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="{fl:bold(.)}" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
             </xsl:for-each>
           </xsl:otherwise>
         </xsl:choose>
@@ -1471,9 +1484,9 @@
           <xsl:otherwise>
             <xsl:variable name="v" select="fl:single($results, 'lab results')"/>
             <!-- Without a result there is none to compare. The page flags the empty cell beside a reference; nobody sees it. -->
-            <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:result-value($v)}"
+            <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:told-value($v)}"
                 normal="{$status != 'nullified' and (if (empty($v) and not(map:contains($fl:STATUS, $status))) then empty($refs) else fl:normal($refs, $v))}" bold="false"
-                beside="{if (empty($v) or map:contains($fl:STATUS, $status)) then '' else fl:beside($refs, $v)}"/>
+                beside="{if (empty($v) or fl:broken-off($v) or map:contains($fl:STATUS, $status)) then '' else fl:beside($refs, $v)}"/>
           </xsl:otherwise>
         </xsl:choose>
         <xsl:catch errors="forge:UNSAFE_FIDELITY"><fl:result unshown="true"/></xsl:catch>

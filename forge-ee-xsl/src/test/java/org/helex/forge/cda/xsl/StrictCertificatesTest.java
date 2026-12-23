@@ -1155,6 +1155,62 @@ class StrictCertificatesTest {
         }
     }
 
+    /**
+     * A reason without a name is not recorded; the heading alone would say nothing. What was found in an examination that was
+     * not done cannot hold as well, and has the words beside the reason.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
+    void anExaminationThatWasNotDoneHasItsReasonAlone(String version) throws Exception {
+        String xml = new String(units(version), StandardCharsets.UTF_8);
+        var matcher = java.util.regex.Pattern.compile(
+                        "(?s)<procedure\\b(?:(?!</procedure>).)*skoopia1(?:(?!</procedure>).)*</procedure>")
+                .matcher(xml);
+        assertTrue(matcher.find());
+        String done = matcher.group(), denied = done.replaceFirst("<procedure\\b", "<procedure negationInd=\"true\"");
+        String reason =
+                "<entryRelationship><observation><code code=\"416237000\"/><value xsi:type=\"CD\" %s/></observation>"
+                        + "</entryRelationship>";
+        String heading = "Uuringu ärajäämise või katkestamise põhjus:";
+        for (String unnamed : List.of("code=\"1\"", "nullFlavor=\"UNK\"")) {
+            String changed = done.replaceAll("(?s)<entryRelationship\\b.*</entryRelationship>", "")
+                    .replace("</procedure>", reason.formatted(unnamed) + "</procedure>");
+            for (String shape :
+                    List.of(changed, changed.replaceFirst("<procedure\\b", "<procedure negationInd=\"true\""))) {
+                var table = strict(xml.replace(done, shape).getBytes(StandardCharsets.UTF_8))
+                        .selectFirst("h2:containsOwn(Koloskoopia uuringud) + table");
+                assertFalse(table.text().contains(heading), version + table.text());
+                assertEquals("[ei ole märgitud]", cells(table).get(1).get(2), version + unnamed + table.text());
+            }
+        }
+        String both = denied.replace(
+                "</procedure>", reason.formatted("code=\"1\" displayName=\"soolesulgus\"") + "</procedure>");
+        var rows = cells(strict(xml.replace(done, both).getBytes(StandardCharsets.UTF_8))
+                .selectFirst("h2:containsOwn(Koloskoopia uuringud) + table"));
+        assertEquals(List.of(WORDS, "", ""), rows.get(1).subList(2, 5), version + rows);
+        assertEquals(heading + " soolesulgus", rows.get(2).get(0), version + rows);
+        // In one that was done, and then broken off, what was found holds.
+        String broken = done.replace(
+                "</procedure>", reason.formatted("code=\"1\" displayName=\"soolesulgus\"") + "</procedure>");
+        rows = cells(strict(xml.replace(done, broken).getBytes(StandardCharsets.UTF_8))
+                .selectFirst("h2:containsOwn(Koloskoopia uuringud) + table"));
+        assertEquals(List.of("leid1", "paik1,", "täpsustus1"), rows.get(1).subList(2, 5), version + rows);
+    }
+
+    /** With its only dose denied a vaccination does not hold, and no table of the passport has the date of the next one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
+    void theNextVaccinationGivesWayInEveryTable(String version) throws Exception {
+        String xml = new String(passport(version), StandardCharsets.UTF_8);
+        assertEquals(3, strict(passport(version)).body().text().split("20\\.05\\.2025", -1).length - 1);
+        String denied =
+                xml.replaceFirst("<substanceAdministration\\b", "<substanceAdministration negationInd=\"true\"");
+        assertFalse(denied.equals(xml));
+        String page = strict(denied.getBytes(StandardCharsets.UTF_8)).body().text();
+        assertFalse(page.contains("20.05.2025"), page);
+        assertTrue(page.contains("10.10.2015 Infanrix-IPV+Hib"), page);
+    }
+
     /** An operation has its side and its other further codes on lines below its name; the page writes the name alone. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})

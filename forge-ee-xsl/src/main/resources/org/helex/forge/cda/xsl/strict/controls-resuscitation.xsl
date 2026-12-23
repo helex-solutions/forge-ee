@@ -173,10 +173,15 @@
 
   <!--
     Denied or cancelled. The renderer decides that for every page and writes it on the statement as the attribute verdict (HTML
-    policy rule 32). A relation has none, so its own negation is read. One that is unknown stays, with the words that nothing is
-    recorded, and so does work that was begun and broken off.
+    policy rule 32). A relation has none, so its own negation is read. So is a finding of which the document says that it knows
+    nothing, whatever value stands beside that (product owner, 2026-12-23). A procedure, a medicine and an act that are unknown
+    stay, with the words that nothing is recorded, and so does work that was begun and broken off.
   -->
   <xsl:function name="fr:denied" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="fr:refused($e) or $e/@forge:verdict = 'unknown' and not(fr:unknown($e))"/>
+  </xsl:function>
+  <xsl:function name="fr:refused" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="$e/@forge:verdict = ('denied', 'cancelled', 'not-given') or exists($e/@negationInd[not(normalize-space(.) = ('false', '0'))])"/>
   </xsl:function>
@@ -1024,7 +1029,7 @@
         <xsl:if test="$text">
           <p><b><xsl:value-of select="$fr:TEXT"/></b>:</p>
           <!-- The text of a section over others tells what theirs do. -->
-          <xsl:if test=".//ns:entry//*[fr:denied(.)]"><p><xsl:value-of select="$fr:TEXT-OF-DENIED"/></p></xsl:if>
+          <xsl:if test=".//ns:entry//*[fr:denied(.)]"><p><xsl:value-of select="if (.//ns:entry//*[fr:refused(.)]) then $fr:DENIED-HERE else (), $fr:AS-WRITTEN"/></p></xsl:if>
           <xsl:for-each select="$text"><div><xsl:apply-templates mode="fr:text"/></div></xsl:for-each>
         </xsl:if>
       </xsl:if>
@@ -1036,7 +1041,8 @@
     do. So the page can say the same twice.
   -->
   <xsl:variable name="fr:TEXT" as="xs:string" select="'Tekst'"/>
-  <xsl:variable name="fr:TEXT-OF-DENIED" as="xs:string" select="'Selles jaotises on eitatud või tühistatud kanne. Tekst on esitatud nii, nagu see on dokumendis.'"/>
+  <xsl:variable name="fr:DENIED-HERE" as="xs:string" select="'Selles jaotises on eitatud või tühistatud kanne.'"/>
+  <xsl:variable name="fr:AS-WRITTEN" as="xs:string" select="'Tekst on esitatud nii, nagu see on dokumendis.'"/>
 
   <!-- The line breaks of the document part its lines, and are all that parts them in many documents. -->
   <xsl:template match="text()" mode="fr:text">

@@ -271,6 +271,73 @@ class StrictTskTVerdictTest {
         assertTrue(seen > 4, "results: " + seen);
     }
 
+    /**
+     * The whole analysis marked, with an interpretation of its result ("anaemia"): of a cancelled one neither stays, and of a
+     * withdrawn one the row says so in the place of both.
+     */
+    @ParameterizedTest
+    @CsvSource({
+        "8.0,cancelled",
+        "8.1,cancelled",
+        "8.2,cancelled",
+        "9.0,cancelled",
+        "8.0,nullified",
+        "8.1,nullified",
+        "8.2,nullified",
+        "9.0,nullified",
+        "8.0,completed",
+        "9.0,completed",
+        "8.0,aborted",
+        "8.1,aborted",
+        "8.2,aborted",
+        "9.0,aborted"
+    })
+    void theInterpretationOfAnAnalysisThatDoesNotHoldGivesWay(String version, String status) throws Exception {
+        String ns = "urn:hl7-org:v3";
+        int seen = 0;
+        for (boolean whole : List.of(true, false))
+            for (Path file : documents(version.equals("8.0") ? "8.0" : "9.0")) {
+                Document document = parse(StrictEvidence.naming(Files.readAllBytes(file), version + "/tsk_t.xsl"));
+                var all = document.getElementsByTagNameNS(ns, "observation");
+                Element result = null;
+                for (int i = 0; result == null && i < all.getLength(); i++) {
+                    Element e = (Element) all.item(i);
+                    if (kind(e).startsWith("ANA/")
+                            && child(e, "value") != null
+                            && !child(e, "value").getAttribute("value").isEmpty()) result = e;
+                }
+                if (result == null) continue;
+                child(result, "value").setAttribute("value", "70001");
+                Element meaning = child(result, "interpretationCode");
+                if (meaning == null) {
+                    meaning = document.createElementNS(ns, "interpretationCode");
+                    result.insertBefore(meaning, child(result, "value"));
+                }
+                while (meaning.hasChildNodes()) meaning.removeChild(meaning.getFirstChild());
+                Element text = document.createElementNS(ns, "originalText");
+                text.setTextContent("ANEEMIA");
+                meaning.appendChild(text);
+                Element marked = result;
+                if (whole)
+                    for (Node n = result; !n.getLocalName().equals("entry"); n = n.getParentNode())
+                        if (STATEMENTS.contains(n.getLocalName())) marked = (Element) n;
+                String before = page(document);
+                if (!before.contains("70001") || !before.contains("ANEEMIA")) continue;
+                seen++;
+                mark(marked, "status=" + status);
+                String after = page(document);
+                boolean holds = status.equals("completed"), broken = status.equals("aborted");
+                String what = file.getFileName() + " " + version + " " + status + whole;
+                if (!broken || !whole) assertEquals(holds, after.contains("70001"), what + context(after, "70001"));
+                assertEquals(holds || broken, after.contains("ANEEMIA"), what + context(after, "ANEEMIA"));
+                if (broken) assertTrue(after.contains("katkestatud"), what);
+                if (status.equals("cancelled")) assertTrue(count(after, WORDS) > count(before, WORDS), what);
+                if (status.equals("nullified") && whole)
+                    assertTrue(count(after, "tühistatud") - count(before, "tühistatud") > 1, what);
+            }
+        assertTrue(seen > 1, "results: " + seen);
+    }
+
     private static String context(String page, String word) {
         int at = page.indexOf(word);
         return "..." + page.substring(Math.max(0, at - 60), Math.min(page.length(), at + 40)) + "...";

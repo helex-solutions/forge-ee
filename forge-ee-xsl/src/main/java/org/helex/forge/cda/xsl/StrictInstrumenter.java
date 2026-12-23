@@ -1387,7 +1387,7 @@ final class StrictInstrumenter {
             Pattern.compile("(.*)@negationInd\\s*=\\s*'(?:true|false)'", Pattern.DOTALL);
 
     /** By the text of a statement the passport writes in English that the vaccinations have ended. */
-    private static final Pattern BY_TEXT = Pattern.compile("(urn:procedure/.*/urn:procedure/)urn:text");
+    private static final Pattern BY_TEXT = Pattern.compile("((?:urn:procedure|\\.\\.)/.*/urn:procedure/)urn:text");
 
     /**
      * Where the page writes a word of its own for a statement, the place of the unprocessable words when that statement

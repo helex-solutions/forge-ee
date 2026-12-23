@@ -14,8 +14,16 @@
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:urn="urn:hl7-org:v3"
+    xmlns:fk="urn:forge-strict:tsk-colonoscopy"
     exclude-result-prefixes="#all">
+
+  <!-- The place of the unprocessable words needs $forge-strict-nonce, which the module of the laboratory table declares. -->
+  <!-- In place of a reason without a name, in the language of the document. -->
+  <xsl:variable name="fk:NONE" as="xs:string" select="
+      (map{'RUS': '[не указано]', 'ENG': '[not recorded]'}(upper-case(normalize-space((/urn:ClinicalDocument/urn:languageCode/@code)[1]))),
+       '[ei ole märgitud]')[1]"/>
 
   <xsl:template name="KoloskoopiaUuringud">
     <xsl:for-each select="urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code = 'KOLO']">
@@ -34,9 +42,13 @@
           </tr>
           <xsl:for-each select="urn:entry/urn:procedure">
             <xsl:variable name="examination" select="."/>
+            <!-- One that was not done stays for its reason alone. What was found in it cannot hold as well. -->
+            <xsl:variable name="undone" select="exists(@negationInd[not(normalize-space(.) = ('false', '0'))])"/>
             <xsl:variable name="findings" select="urn:entryRelationship/urn:observation"/>
             <xsl:for-each select="if (exists($findings)) then $findings else $examination">
               <xsl:variable name="finding" select="self::urn:observation"/>
+              <xsl:variable name="reason" select="$finding/urn:code/@code = ('416237000', '394908001')"/>
+              <xsl:variable name="lost" select="$undone and exists($finding) and not($reason)"/>
               <xsl:variable name="span" select="count($findings)[. gt 1]"/>
               <tr>
                 <xsl:if test="position() = 1">
@@ -52,16 +64,24 @@
                   </td>
                 </xsl:if>
                 <td>
-                  <xsl:if test="$finding/urn:code/@code = ('416237000', '394908001')">Uuringu ärajäämise või katkestamise põhjus: </xsl:if>
-                  <xsl:value-of select="$finding/urn:value/@displayName" separator=", "/>
+                  <xsl:variable name="names" select="$finding/urn:value/@displayName[normalize-space(.)]"/>
+                  <xsl:choose>
+                    <xsl:when test="$lost"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:when>
+                    <!-- A reason without a name: the heading alone would say nothing. -->
+                    <xsl:when test="$reason and empty($names)"><xsl:value-of select="$fk:NONE"/></xsl:when>
+                    <xsl:otherwise>
+                      <xsl:if test="$reason">Uuringu ärajäämise või katkestamise põhjus: </xsl:if>
+                      <xsl:value-of select="$names" separator=", "/>
+                    </xsl:otherwise>
+                  </xsl:choose>
                 </td>
                 <td>
-                  <xsl:for-each select="$finding/urn:targetSiteCode">
+                  <xsl:for-each select="$finding[not($lost)]/urn:targetSiteCode">
                     <xsl:if test="position() gt 1"><br/></xsl:if>
                     <xsl:value-of select="@displayName"/>, <xsl:value-of select="urn:originalText"/>
                   </xsl:for-each>
                 </td>
-                <td><xsl:value-of select="$finding/urn:text"/></td>
+                <td><xsl:value-of select="$finding[not($lost)]/urn:text"/></td>
                 <xsl:if test="position() = 1">
                   <td>
                     <xsl:if test="exists($span)"><xsl:attribute name="rowspan" select="$span"/></xsl:if>

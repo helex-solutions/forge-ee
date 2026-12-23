@@ -1105,6 +1105,66 @@ class StrictResuscitationTest {
         }
     }
 
+    /**
+     * Of a finding of which the document says that it knows nothing no value stays, on the page or after it, whatever it asks:
+     * an allergy, a pregnancy, the date of death. Each has the words once more than before.
+     */
+    @Test
+    void nothingStaysOfAFindingThatIsUnknown() throws Exception {
+        String findings = "structuredBody section:not(:has(> code[code=REJECT])) > entry observation,"
+                + " structuredBody section:not(:has(> code[code=REJECT])) > entry organizer";
+        int count =
+                Jsoup.parse(sample(), "", Parser.xmlParser()).select(findings).size();
+        assertTrue(count > 60, "only " + count);
+        List<String> left = new ArrayList<>();
+        int seen = 0;
+        for (int i = 0; i < count; i++) {
+            int at = i;
+            Consumer<Document> named = cda -> {
+                cda.select("section > text").remove();
+                Element finding = cda.select(findings).get(at);
+                int n = 0;
+                for (Element value : finding.select("value")) {
+                    if (value.hasAttr("displayName")) value.attr("displayName", "Zq" + n++ + "z");
+                    for (Element text : value.select("originalText")) text.text("Zq" + n++ + "z");
+                    if (value.attr("xsi:type").matches("PQ|INT|REAL")) value.attr("value", "73" + (10 + n++));
+                    else if (value.childrenSize() == 0 && value.hasText()) value.text("Zq" + n++ + "z");
+                }
+            };
+            String before = changed(named).body().text();
+            String after = changed(
+                            named.andThen(cda -> cda.select(findings).get(at).attr("nullFlavor", "UNK")))
+                    .body()
+                    .text();
+            var token = java.util.regex.Pattern.compile("Zq\\d+z|\\b73[1-9]\\d\\b");
+            if (token.matcher(before).find()) seen++;
+            var stays = token.matcher(after);
+            if (stays.find()) left.add(at + " " + stays.group());
+            else if (token.matcher(before).find() && !after.contains(UNREADABLE)) left.add(at + " without the words");
+        }
+        assertEquals(List.of(), left);
+        assertTrue(seen > 50, "only " + seen);
+    }
+
+    /** The text of the section can still tell what an unknown finding says; nothing there was denied. */
+    @Test
+    void theTextOverAnUnknownFindingIsSaidToBeAsWritten() throws Exception {
+        for (String how : List.of("nullFlavor=UNK", "negationInd=true")) {
+            Document page = changedWhole(cda -> {
+                Element section = one(cda, "section:has(> code[code=ALL])");
+                section.select("> text").remove();
+                section.selectFirst("> code").after("<text>ALLERGIATEKST</text>");
+                section.selectFirst("> entry > observation").attr(how.split("=")[0], how.split("=")[1]);
+            });
+            String text = page.body().text();
+            int at = text.indexOf("ALLERGIATEKST");
+            assertTrue(at > 0, how);
+            String above = text.substring(Math.max(0, at - 110), at);
+            assertTrue(above.endsWith("Tekst on esitatud nii, nagu see on dokumendis. "), above);
+            assertEquals(how.startsWith("negation"), above.contains("on eitatud või tühistatud kanne"), above);
+        }
+    }
+
     /** The number of people in need is an attribute of the code that names it. */
     @Test
     void aNumberBesideTheNameOfACodeIsShown() throws Exception {

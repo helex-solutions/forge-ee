@@ -1270,7 +1270,7 @@ class StrictCertificatemainTest {
             String page = marked(cda, 3, version + odd), title = "isikuandmete töötlemiseks välisriigis ";
             assertTrue(
                     page.contains(title + "Riik: Austria " + WORDS + " Riik: Prantsusmaa " + WORDS + " Riik: Itaalia "
-                            + WORDS + " Annan nõusoleku"),
+                            + WORDS + " " + AS_WRITTEN + " Annan nõusoleku"),
                     page);
             assertFalse(page.contains("Otsus:"), page);
             assertWholeText(cda, version + odd);
@@ -1581,6 +1581,38 @@ class StrictCertificatemainTest {
                 assertTrue(page.contains("Luban"), page);
             }
         }
+        // A consent that its entry denies is none, alone and beside a valid one.
+        for (String no : List.of("true", "1")) {
+            String denied = consent.replaceFirst("<entry\\b", "<entry negationInd=\"" + no + "\"");
+            for (String both : List.of(denied, consent + denied, denied + consent)) {
+                String page = strict(xml.replace(consent, both).getBytes(StandardCharsets.UTF_8))
+                        .body()
+                        .text();
+                assertEquals(both.equals(denied) ? 1 : 2, count(page, "Riik: Austria " + WORDS), page);
+                assertEquals(0, count(page, "Riik: Austria Kehtivuse algus:"), page);
+                assertEquals(1, count(page, "Riik: Itaalia Kehtivuse algus:"), page);
+                assertEquals(1, count(page, AS_WRITTEN + " Annan nõusoleku"), page);
+            }
+        }
+        // One names the country by its code and the other by its name: nobody can say that they are not the same.
+        var place = java.util.regex.Pattern.compile("(?s)(<participantRole\\b.*?<code )[^>]*?/>")
+                .matcher(consent);
+        assertTrue(place.find());
+        String coded = place.replaceFirst("$1code=\"AT\"/>"),
+                titled = place.replaceFirst("$1displayName=\"Austria\"/>");
+        String other = place.replaceFirst("$1code=\"FR\"/>");
+        for (String[] pair : new String[][] {{coded, titled, "AT"}, {titled, coded, "Austria"}, {coded, other, null}}) {
+            String no = pair[1].replace("negationInd=\"false\"", "negationInd=\"true\"");
+            String page = strict(xml.replace(consent, pair[0] + no).getBytes(StandardCharsets.UTF_8))
+                    .body()
+                    .text();
+            assertEquals(
+                    pair[2] == null ? 0 : 1,
+                    count(page, "Riik: " + (pair[2] == null ? "AT" : pair[2]) + " " + WORDS),
+                    page);
+            assertEquals(pair[2] == null ? 1 : 0, count(page, "Riik: AT Kehtivuse algus:"), page);
+            assertFalse(page.contains("Riik: Kehtivuse"), page);
+        }
         // A consent that names no country may be about the one that is refused.
         String open = consent.replaceAll("(?s)<participant\\b.*?</participant>", "");
         for (String both : List.of(open + refusal, refusal + open)) {
@@ -1589,7 +1621,16 @@ class StrictCertificatemainTest {
             assertEquals(1, count(page, "Riik: Austria " + WORDS), page);
             assertEquals(2, count(page, "Kehtivuse algus:"), page);
         }
+        // Without a refusal it stands with its dates, and says that no country is recorded.
+        String alone = strict(xml.replace(consent, open).getBytes(StandardCharsets.UTF_8))
+                .body()
+                .text();
+        assertEquals(1, count(alone, "Riik: [ei ole märgitud] Kehtivuse algus:"), alone);
+        assertFalse(alone.contains(AS_WRITTEN), alone);
     }
+
+    /** Above the text of a declaration of which a consent has the words: the text can still name it. */
+    private static final String AS_WRITTEN = "Tekst on esitatud nii, nagu see on dokumendis.";
 
     /** What the rules for a refused country must leave alone. */
     @ParameterizedTest
@@ -1863,6 +1904,20 @@ class StrictCertificatemainTest {
             String page = marked(examined(version, code + shape.getKey()), shape.getValue(), version + shape.getKey());
             assertFalse(page.contains("71 mmHg") || page.contains("82 mmHg"), page);
         }
+        // A value that is denied or unknown has the words in its own cell, and the other one stays with the arm.
+        String named = arm.replace("code=\"1\"", "code=\"368209003\"");
+        for (String mark : List.of("negationInd=\"true\"", "nullFlavor=\"UNK\""))
+            for (boolean first : List.of(true, false)) {
+                String upper = high.apply("111", named), lower = low.apply("71", named);
+                String lost = (first ? upper : lower).replace("<observation ", "<observation " + mark + " ");
+                String page = squeezed(strict(examined(version, code + (first ? lost + lower : upper + lost)))
+                        .body()
+                        .text());
+                String expected = "vererõhk - parem käsi süstoolne " + (first ? WORDS : "111 mmHg") + " diastoolne "
+                        + (first ? "71 mmHg" : WORDS);
+                assertTrue(page.contains(expected), mark + first + page);
+                assertEquals(1, count(page.substring(page.indexOf("vererõhk - parem")), WORDS), page);
+            }
         // A pulse has a cell of its own, so one that is lost leaves the blood pressures.
         String both = code + high.apply("111", arm) + low.apply("71", arm);
         String pressure = "parem käsi süstoolne 111 mmHg diastoolne 71 mmHg Pulss ehk löögisagedus ";
@@ -2187,7 +2242,10 @@ class StrictCertificatemainTest {
                 assertEquals(1, count(page, text), what + ": " + page);
                 if (!shape.getKey().equals("a second section"))
                     assertTrue(page.indexOf(WORDS) < page.indexOf(text), what + ": " + page);
-                else assertTrue(page.endsWith(WORDS + " Teine tekst"), what + ": " + page);
+                else
+                    assertTrue(
+                            page.endsWith(WORDS + (organs ? "" : " " + AS_WRITTEN) + " Teine tekst"),
+                            what + ": " + page);
             }
         }
     }

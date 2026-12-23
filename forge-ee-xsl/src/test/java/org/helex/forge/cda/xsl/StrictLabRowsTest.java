@@ -390,6 +390,32 @@ class StrictLabRowsTest {
         }
     }
 
+    /** A result that was broken off by its own status says so in place of its value, as its analysis would; others stay. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void aResultThatWasBrokenOffSaysSo(String entry) throws Exception {
+        String reference = range("1", "5", "g/L");
+        for (String status : List.of("aborted", "completed")) {
+            boolean broken = status.equals("aborted");
+            String said = "<statusCode code=\"" + status + "\"/>";
+            for (String analysis : List.of(
+                    analysis("A", "Hemogramm", ONE, part(OWN, reference, said + value("777", "g/L"))),
+                    analysis(
+                            "A",
+                            "Hemogramm",
+                            ONE,
+                            part(code("H", "Hemoglobiin"), reference, said + value("777", "g/L"))),
+                    analysis(
+                            "A", "Hemogramm", ONE, part(code("H", "Hemoglobiin"), null, said + value("777", "g/L"))))) {
+                String text = page(entry, analysis, analysis("B", "Naatrium", ONE, part(OWN, null, value("666", null))))
+                        .text();
+                assertEquals(broken, text.contains("katkestatud"), entry + status + text);
+                assertEquals(!broken, text.matches("(?s).*777( \\(!\\))? g/L.*"), entry + status + text);
+                assertTrue(text.contains("666"), entry + text);
+            }
+        }
+    }
+
     /** The own reference of a result has the last word, also when it is a text that nobody can compare with. */
     @ParameterizedTest
     @MethodSource("shared")

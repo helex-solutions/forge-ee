@@ -416,12 +416,16 @@
 
   <!--
     Whether the decision of an entry cannot be told from its act: there is none or more than one, it is said to be unknown
-    (nullFlavor), it was withdrawn, stopped or replaced by another (obsolete), it is only planned or asked for (moodCode), or
-    nobody can read until when it holds. The published page shows such a consent as a valid one.
+    (nullFlavor), it was withdrawn, stopped or replaced by another (obsolete), it is only planned or asked for (moodCode),
+    the entry itself is denied, or nobody can read until when it holds. The published page shows such a consent as a valid one.
   -->
   <xsl:function name="forge:doubtful" as="xs:boolean">
     <xsl:param name="entry" as="element()"/>
-    <xsl:sequence select="count($entry/urn:act) != 1 or count($entry//urn:act) != 1 or $entry/urn:act/forge:void(.) = true()"/>
+    <xsl:sequence select="count($entry/urn:act) != 1 or count($entry//urn:act) != 1 or $entry/urn:act/forge:void(.) = true() or forge:denied-entry($entry)"/>
+  </xsl:function>
+  <xsl:function name="forge:denied-entry" as="xs:boolean">
+    <xsl:param name="entry" as="element()?"/>
+    <xsl:sequence select="exists($entry/@negationInd[not(normalize-space(.) = ('false', '0'))])"/>
   </xsl:function>
   <xsl:function name="forge:void" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
@@ -545,18 +549,26 @@
   </xsl:function>
 
   <!-- Whether a consent of a cross-border declaration and a refusal in another entry are for one country, or one of them names
-       none. Nobody can say which holds, as for one name in forge:clear. A refusal that is itself in doubt contradicts nothing. -->
+       none. Nobody can say which holds, as for one name in forge:clear. A consent in an entry that is denied is a refusal here.
+       A refusal that is itself in doubt contradicts nothing. -->
   <xsl:function name="forge:contradicted" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:variable name="places" select="forge:places($act)"/>
     <xsl:sequence select="$act/@negationInd = 'false' and (some $other in
-        $act/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[lower-case(normalize-space(@negationInd)) = ('true', '1')][not(forge:void(.))]
-        satisfies empty($places) or empty(forge:places($other)) or $places = forge:places($other))"/>
+        $act/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[lower-case(normalize-space(@negationInd)) = ('true', '1')
+            or forge:denied-entry(ancestor::urn:entry[1])][not(forge:void(.))]
+        satisfies forge:one-place(forge:places($act), forge:places($other)))"/>
   </xsl:function>
-  <xsl:function name="forge:places" as="xs:string*">
+  <!-- One that has its code alone and one that has its name alone may be the same: the page has no list to tell. -->
+  <xsl:function name="forge:one-place" as="xs:boolean">
+    <xsl:param name="one" as="attribute()*"/>
+    <xsl:param name="other" as="attribute()*"/>
+    <xsl:sequence select="empty($one) or empty($other) or $one/forge:same(.) = $other/forge:same(.)
+        or empty(($one[name() = 'code'], $other[name() = 'displayName'])) or empty(($one[name() = 'displayName'], $other[name() = 'code']))"/>
+  </xsl:function>
+  <xsl:function name="forge:places" as="attribute()*">
     <xsl:param name="act" as="element()"/>
     <!-- An act within another is for the country of its entry, unless it names one. -->
-    <xsl:sequence select="($act[.//urn:participant], $act/ancestor::urn:entry[1])[1]//urn:participant/urn:participantRole/urn:code/(@code, @displayName) ! forge:same(.)[. != '']"/>
+    <xsl:sequence select="($act[.//urn:participant], $act/ancestor::urn:entry[1])[1]//urn:participant/urn:participantRole/urn:code/(@code, @displayName)[forge:same(.) != '']"/>
   </xsl:function>
 
   <xsl:template name="forge-lines">
@@ -861,7 +873,7 @@
                  else ()), urn:component//urn:section[empty($lines)]"/>
             <xsl:for-each select="$marked, .[empty($marked) and $unclear and forge:astray(.)]">
               <!-- An institution (298) has its name alone. -->
-              <xsl:variable name="place" select="if (matches(forge:type(.), '\.(270|298)$')) then forge:country(.) else ''"/>
+              <xsl:variable name="place" select="if (matches(forge:type(.), '\.(270|298)$')) then (forge:country(.)[normalize-space(.)], self::urn:entry/forge:country-codes(.), self::urn:act/forge:country-codes(.), '')[1] else ''"/>
               <tr>
                 <td>
                   <xsl:value-of select="if (normalize-space($place)) then concat(if (ends-with(forge:type(.), '.270')) then 'Riik: ' else '', $place, ' ') else ''"/>
@@ -885,6 +897,10 @@
                 <xsl:with-param name="acts" select="../../urn:component/urn:section/urn:entry/urn:act"/>
               </xsl:call-template>
             </xsl:if>
+            <!-- The text can still name the country and the dates of a consent that has the words (product owner, 2026-12-23). -->
+            <xsl:if test="$whole and exists($marked) and ends-with(forge:type(.), '.270') and normalize-space(string-join(urn:text))">
+              <tr><td>Tekst on esitatud nii, nagu see on dokumendis.</td></tr>
+            </xsl:if>
             <tr>
               <td>
                 <xsl:choose>
@@ -898,6 +914,8 @@
             <xsl:variable name="tables" select="urn:text//urn:table/replace(string(.), $forge-spaces, '')"/>
             <xsl:for-each select="urn:entry[$undecided or not(forge:doubtful(.))]/urn:act[$entries and ($undecided or @negationInd = 'false' and not(.//@negationInd != 'false')) and (not($cross-border) or $undecided or urn:code/@code = '64292-6' and not(forge:contradicted(.))) and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
               <xsl:variable name="country" select="forge:country(.)"/>
+              <xsl:variable name="document" select="/"/>
+              <xsl:variable name="codes" select="forge:country-codes(.)"/>
               <xsl:variable name="from">
                 <xsl:if test="urn:effectiveTime/urn:low/@value">
                   <xsl:call-template name="dateFormat">
@@ -922,7 +940,9 @@
                   <tr>
                     <td>
                       <xsl:value-of select="."/>
-                      <xsl:value-of select="if (. = 'Riik: ') then $country else if (. = 'Kehtiv kuni: ') then $until else $from"/>
+                      <!-- A country without a name has its code, and one without either the words that say so. -->
+                      <xsl:if test=". = 'Riik: ' and not(normalize-space($country)) and not($codes)"><xsl:call-template name="forge-not-recorded"><xsl:with-param name="of" select="$document"/></xsl:call-template></xsl:if>
+                      <xsl:value-of select="if (. = 'Riik: ') then ($country[normalize-space(.)], $codes)[1] else if (. = 'Kehtiv kuni: ') then $until else $from"/>
                     </td>
                   </tr>
                 </xsl:for-each>
@@ -945,8 +965,15 @@
         ! (urn:code/@displayName[normalize-space(.)], urn:id/@extension[ends-with(forge:type(.), '.298')][normalize-space(.)])[1]), ' ')"/>
   </xsl:function>
 
+  <!-- The codes of the countries of a cross-border declaration, or nothing. -->
+  <xsl:function name="forge:country-codes" as="xs:string?">
+    <xsl:param name="node" as="element()"/>
+    <xsl:sequence select="string-join(distinct-values($node[ends-with(forge:type(.), '.270')]//urn:participant/urn:participantRole/urn:code/@code ! normalize-space(.)), ' ')[. != '']"/>
+  </xsl:function>
+
   <xsl:template name="forge-not-recorded">
-    <xsl:variable name="language" select="upper-case(string((/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
+    <xsl:param name="of" as="node()" select="/"/>
+    <xsl:variable name="language" select="upper-case(string(($of/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
     <xsl:value-of select="if ($language = 'RUS') then '[не указано]'
         else if ($language = 'ENG') then '[not recorded]'
         else '[ei ole märgitud]'"/>
