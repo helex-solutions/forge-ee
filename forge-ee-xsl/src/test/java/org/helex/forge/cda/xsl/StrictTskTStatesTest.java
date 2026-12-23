@@ -375,6 +375,113 @@ class StrictTskTStatesTest {
         }
     }
 
+    private static final String TSK = "strict-pages/cases/8.2/CDA_TSK_Tervishoiutootajale.xml";
+
+    /** The site of an operation, with a side of its own, stands below its name, as in the other description. */
+    @Test
+    void anOperationHasItsSite() throws Exception {
+        String cda = Files.readString(resource(TSK));
+        int at = cda.indexOf("<ns:author>", cda.indexOf("displayName=\"Konhoplastika\""));
+        for (var one : java.util.Map.of(
+                        "<ns:targetSiteCode code=\"K1\" displayName=\"põlv\"><ns:qualifier><ns:value code=\"V\" displayName=\"vasak\"/></ns:qualifier></ns:targetSiteCode>",
+                        " põlv vasak",
+                        "<ns:approachSiteCode code=\"K2\"/>",
+                        " K2",
+                        "<ns:targetSiteCode nullFlavor=\"UNK\"/>",
+                        " [ei ole märgitud]",
+                        "<ns:targetSiteCode/>",
+                        "")
+                .entrySet()) {
+            String page = page(cda.substring(0, at) + one.getKey() + cda.substring(at))
+                    .body()
+                    .text();
+            assertTrue(
+                    page.contains(
+                            "Konhoplastika Parem pool Kuumuse kasutamine" + one.getValue() + " Operatsiooni kirjeldus"),
+                    one.getKey());
+        }
+    }
+
+    /** An empty code says no more than none: the text beside it is the name of the diagnosis. */
+    @Test
+    void aDiagnosisWithoutACodeIsItsText() throws Exception {
+        byte[] cda = Files.readAllBytes(resource(TSK));
+        List<Element> all = entries(parsed(cda));
+        Set<String> seen = new HashSet<>();
+        for (int i = 0; i < all.size(); i++) {
+            Element code = child(all.get(i), "code");
+            if (code == null || !code.getAttribute("code").equals("DGN") || child(all.get(i), "value") == null)
+                continue;
+            if (!seen.add(kind(all.get(i)))) continue;
+            for (String empty : java.util.Arrays.asList(null, "")) {
+                org.w3c.dom.Document changed = parsed(cda);
+                Element entry = entries(changed).get(i), value = element(changed, "value", "");
+                value.setAttributeNS("http://www.w3.org/2001/XMLSchema-instance", "xsi:type", "CD");
+                if (empty != null) value.setAttribute("code", empty);
+                value.appendChild(element(changed, "originalText", "palavik"));
+                entry.replaceChild(value, child(entry, "value"));
+                String page = page(serialized(changed)).body().text();
+                assertTrue(page.contains("palavik"), kind(all.get(i)) + empty);
+                assertFalse(page.contains("- palavik"), kind(all.get(i)) + empty);
+            }
+        }
+        assertTrue(seen.size() > 3, seen.toString());
+    }
+
+    /** What is said of the next vaccination has its name and its text. */
+    @Test
+    void theNextVaccinationHasItsNameAndItsText() throws Exception {
+        String cda = Files.readString(resource(TSK)), known = "code=\"171258008\"";
+        assertTrue(page(cda).body().text().contains(" Immuniseerimine on lõpetatud."));
+        assertFalse(page(cda).body().text().contains("Immuniseerimine lõpetatud: "));
+        assertTrue(page(cda.replace(known, "code=\"1\""))
+                .body()
+                .text()
+                .contains("Immuniseerimine lõpetatud: Immuniseerimine on lõpetatud."));
+    }
+
+    /** Tumour data and a diagnosis that stand directly in the section of the diagnoses, as in old documents. */
+    @Test
+    void whatStandsInTheSectionOfTheDiagnosesIsNamed() throws Exception {
+        byte[] cda = Files.readAllBytes(resource(TSK));
+        org.w3c.dom.Document changed = parsed(cda);
+        Element of = null;
+        for (Element entry : entries(changed))
+            if (of == null && kind(entry).matches(".*/DGN/observation DGN")) of = entry;
+        assertTrue(of != null, "a diagnosis of the section");
+        Node section = of.getParentNode().getParentNode();
+        Element tumour = element(changed, "observation", ""),
+                kind = element(changed, "interpretationCode", ""),
+                below = element(changed, "entryRelationship", ""),
+                act = element(changed, "act", ""),
+                name = element(changed, "code", "");
+        kind.setAttribute("code", "TNM");
+        name.setAttribute("displayName", "alumine nimi");
+        act.appendChild(name);
+        below.appendChild(act);
+        tumour.appendChild(kind);
+        tumour.appendChild(below);
+        Element text = element(changed, "observation", ""),
+                main = element(changed, "interpretationCode", ""),
+                value = element(changed, "value", "palavik ilma koodita");
+        main.setAttribute("code", "MAIN");
+        value.setAttributeNS("http://www.w3.org/2001/XMLSchema-instance", "xsi:type", "ST");
+        text.appendChild(main);
+        text.appendChild(value);
+        for (Element one : List.of(tumour, text)) {
+            Element entry = element(changed, "entry", "");
+            entry.appendChild(one);
+            section.appendChild(entry);
+        }
+        var page = page(serialized(changed));
+        assertTrue(
+                page.body().text().contains("alumine nimi " + WORDS),
+                page.body().text());
+        assertTrue(
+                page.select("td").stream().anyMatch(cell -> cell.text().equals("palavik ilma koodita")),
+                page.body().text());
+    }
+
     private static Element element(org.w3c.dom.Document document, String name, String text) {
         Element out = document.createElementNS(HL7, name);
         out.setTextContent(text);

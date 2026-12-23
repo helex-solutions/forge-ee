@@ -314,6 +314,40 @@ class LabTskSampleTest {
                 lines);
     }
 
+    /** In another group a name has nothing that is said of its own result, but what is said of all below it. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void whatIsSaidOfAResultStaysWithIt(String version) throws Exception {
+        String said = note("tulemuse märkus")
+                + "<interpretationCode><originalText>tõlgendus</originalText></interpretationCode>";
+        String other = sub("other", FIRST + result("2", ""));
+        boolean old = version.equals("8.0");
+        List<String> own = List.of(
+                old ? "+ tõlgendus" : "+ Tulemuse tõlgendus: tõlgendus",
+                (old ? "+ Märkus: " : "+ Tulemuse märkus: ") + "tulemuse märkus");
+        List<String> name = List.of("1 main", "+ Analüüsi märkus: analüüs");
+        var expected =
+                new ArrayList<>(List.of("# 03.04.2014 | VERI", "1 main: 1, mmol/L", "+ Analüüsi märkus: analüüs"));
+        expected.addAll(own);
+        expected.add("# 01.04.2014 | VERI");
+        expected.addAll(name);
+        expected.add("2 other: 2, mmol/L");
+        assertEquals(
+                expected, lines(version, 0, analysis("main", note("analüüs") + THIRD + result("1", said) + other)));
+        // Without a result it is said of all below, in each group, and makes no group itself.
+        String only = result("1", said).replaceFirst("<value [^>]*/>", "");
+        String fifth = sub("late", FIRST.replace("20140401", "20140405") + result("3", ""));
+        expected.clear();
+        for (var group :
+                List.of(List.of("05.04.2014", "2 late: 3, mmol/L"), List.of("01.04.2014", "2 other: 2, mmol/L"))) {
+            expected.add("# " + group.get(0) + " | VERI");
+            expected.addAll(name);
+            expected.addAll(own);
+            expected.add(group.get(1));
+        }
+        assertEquals(expected, lines(version, 0, analysis("main", note("analüüs") + THIRD + only + other + fifth)));
+    }
+
     /** A cancelled analysis stays one in every group, also above a result of another sample. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})

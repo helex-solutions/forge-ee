@@ -15,13 +15,13 @@
     xmlns:fo="urn:forge-strict:tsk-operations"
     exclude-result-prefixes="#all">
 
-  <!-- What a code says: its name, else its text, else the code; for a side that is said to be unknown, that. -->
+  <!-- What a code says: its name, else its text, else the code; for one that is said to be unknown, or a side that says nothing, that. -->
   <xsl:function name="fo:name" as="xs:string">
     <xsl:param name="code" as="element()"/>
     <xsl:variable name="said" select="($code/@displayName, $code/urn:originalText, $code/text(), $code/@code) ! normalize-space(.)[. != '']"/>
     <xsl:variable name="language" select="upper-case(normalize-space(root($code)/*/urn:languageCode[1]/@code))"/>
     <xsl:sequence select="if (exists($said)) then $said[1]
-        else if ($code/@nullFlavor) then (map{'RUS': '[не указано]', 'ENG': '[not recorded]'}($language), '[ei ole märgitud]')[1]
+        else if ($code/@nullFlavor or $code/parent::urn:qualifier or $code/self::urn:code) then (map{'RUS': '[не указано]', 'ENG': '[not recorded]'}($language), '[ei ole märgitud]')[1]
         else ''"/>
   </xsl:function>
 
@@ -47,7 +47,7 @@
               </td>
               <td>
                 <xsl:value-of select="urn:code[1]/fo:name(.)"/>
-                <xsl:for-each select="(urn:code//urn:qualifier/urn:value, (urn:approachSiteCode, urn:targetSiteCode)/(., .//urn:qualifier/urn:value))[fo:name(.) != '']">
+                <xsl:for-each select="(urn:code[1]/urn:qualifier/urn:value/(., urn:qualifier/urn:value), (urn:approachSiteCode, urn:targetSiteCode)/(., urn:qualifier/urn:value/(., urn:qualifier/urn:value)))[fo:name(.) != '']">
                   <br/>
                   <xsl:value-of select="fo:name(.)"/>
                 </xsl:for-each>

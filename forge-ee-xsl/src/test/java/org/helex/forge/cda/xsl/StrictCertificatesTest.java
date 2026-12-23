@@ -1081,6 +1081,51 @@ class StrictCertificatesTest {
                     one.getKey());
     }
 
+    /** Of three operations each has its own side, and the one without a side has none. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
+    void noOperationHasTheSideOfAnother(String version) throws Exception {
+        String cda = new String(tsk(version), StandardCharsets.UTF_8);
+        int name = cda.indexOf("displayName=\"Konhoplastika\""),
+                start = cda.lastIndexOf("<ns:entry", name),
+                end = cda.indexOf("</ns:entry>", name) + "</ns:entry>".length();
+        String entry = cda.substring(start, end),
+                code = "(?s)(<ns:code [^>]*displayName=\")Konhoplastika(\"[^>]*>).*?</ns:code>";
+        String[][] operations = {
+            {"Parem op", side("Parem pool")},
+            {"Ilma", ""},
+            {"Vasak op", side("Vasak pool")},
+            // The price list code and an unknown or an empty side; a side is not taken from a translation.
+            {"Hinnakiri", side("Parem pool") + "<ns:translation code=\"P\">" + side("Vasak pool") + "</ns:translation>"
+            },
+            {"Tühi", "<ns:qualifier><ns:value/></ns:qualifier>"}
+        };
+        for (boolean turned : List.of(false, true)) {
+            var entries = new ArrayList<String>();
+            for (String[] one : operations) {
+                String changed = entry.replaceFirst(code, "$1" + one[0] + "$2" + one[1] + "</ns:code>");
+                assertFalse(changed.equals(entry));
+                entries.add(changed);
+            }
+            var expected = new ArrayList<>(List.of(
+                    "Parem op Parem pool", "Ilma", "Vasak op Vasak pool", "Hinnakiri Parem pool", "Tühi " + NONE));
+            if (turned) {
+                java.util.Collections.reverse(entries);
+                java.util.Collections.reverse(expected);
+            }
+            Document page = strict(utf8(cda.substring(0, start) + String.join("", entries) + cda.substring(end)));
+            List<String> names = cells(page.selectFirst("h2:containsOwn(Operatsioonid) + table")).stream()
+                    .skip(1)
+                    .map(row -> row.get(1))
+                    .toList();
+            assertEquals(expected, names.subList(0, 5));
+        }
+    }
+
+    private static String side(String name) {
+        return "<ns:qualifier><ns:value code=\"Z\" displayName=\"" + name + "\"/></ns:qualifier>";
+    }
+
     /** The published sample as this version, with a site beside the first operation. */
     private static byte[] operation(String version, String site) throws Exception {
         String sample = new String(tsk(version), StandardCharsets.UTF_8);
