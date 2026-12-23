@@ -1,0 +1,425 @@
+package org.helex.forge.cda.xsl;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
+import org.xml.sax.Attributes;
+
+/**
+ * The statements of a document that are no fact by their own marks: denied, cancelled or not known, or a
+ * vaccination that was not given (HTML policy rule 32). Most published pages read none of these marks and show the statement as a
+ * fact, so what it says gives way to the unprocessable words, wherever the page draws it.
+ *
+ * <p>This is the only place that decides what counts. {@link StrictMarkedDocument} writes the verdict on each of them as
+ * the attribute {@code verdict} in the namespace {@value #NAMESPACE}, for every entry, so that a module which places the
+ * words itself asks for the attribute and for no mark of the document.
+ */
+final class StrictDenied {
+    private static final String HL7 = "urn:hl7-org:v3";
+
+    /** The namespace of the verdict. A document cannot give one itself: its own attributes there are taken away. */
+    static final String NAMESPACE = "urn:forge-strict";
+
+    static final String DENIED = "denied";
+    static final String CANCELLED = "cancelled";
+    static final String NOT_GIVEN = "not-given";
+    static final String UNKNOWN = "unknown";
+
+    static final Set<String> STATEMENTS =
+            Set.of("act", "observation", "substanceAdministration", "procedure", "supply", "encounter", "organizer");
+
+    /** What the page says itself of a statement with the value {@code true} for {@code negationInd}. */
+    static final Set<Read> READ = Set.of(
+            // The cecum was reached; the photograph of it; an attribute of a tumour.
+            new Read("KOLO", "observation", "REACH_CECUM"),
+            new Read("KOLO", "act", "168395004"),
+            new Read("DGN", "observation", "395553001"),
+            new Read("PAT_DGN", "observation", "395553001"),
+            // Findings of the objective status.
+            new Read("OBJFIND", "observation", "SNOR"),
+            new Read("OBJFIND", "observation", "TIRED"),
+            new Read("OBJFIND", "observation", "BRHALTS"),
+            new Read("OBJFIND", "observation", "VMR"),
+            // The same in a health certificate.
+            new Read("TTPROC", "observation", "SNOR"),
+            new Read("TTPROC", "observation", "TIRED"),
+            new Read("TTPROC", "observation", "BRHALTS"),
+            new Read("TTPROC", "observation", "VMR"),
+            // Its reasons for a refusal, by the use that is refused, below the heading "Eitava otsuse põhjendus".
+            new Read("REASON", "act", ""),
+            // Nursing: a medicine by the time of the day, risks, state of health, habits, services needed.
+            new Read("DRUGSCH", "act", "18629005"),
+            new Read("RISK_FACTOR", "observation", "432415000"),
+            new Read("RISK_FACTOR", "observation", "762988003"),
+            new Read("386053000", "observation", "267038008"),
+            new Read("386053000", "observation", "300255008"),
+            new Read("386053000", "observation", "371825009"),
+            new Read("386053000", "observation", "399912005"),
+            new Read("HEALTHSTATE", "observation", "300255008"),
+            new Read("228272008", "observation", "228366006"),
+            new Read("446262006", "observation", "446262006"),
+            new Read("REGIME", "observation", "224891009"),
+            new Read("REGIME", "observation", "310134006"));
+
+    /** Sections whose statements are bookings, referrals and documents, which say who, when and which. */
+    private static final Set<String> PLANS = Set.of("DIR", "REF", "TELCONSULT", "DOC", "ID");
+
+    /**
+     * Statements that say a time and nothing else: of a death, of a found body, of a certificate of incapacity, of the
+     * next vaccination, of the care of a wound and its result, and of the start of nursing care.
+     */
+    static final Set<String> TIMES = Set.of(
+            "399753006",
+            "15355001",
+            "DEATHDOC",
+            "DEATH",
+            "CIW",
+            "CIWPER",
+            "171279008",
+            "370771002",
+            "225365006",
+            "399423000");
+
+    /** The two questions of the nursing risks for which the page says itself that the answer is not known. */
+    private static final Set<String> SAID_UNKNOWN = Set.of("432415000", "762988003");
+
+    /**
+     * Whether the page writes yes or no for this statement by its {@code negationInd}. Then it has nothing else to say, and
+     * for one of which the document says that it knows nothing the page would write yes.
+     */
+    static boolean question(Read kind) {
+        return READ.contains(kind) && !kind.section().equals("REASON") && !SAID_UNKNOWN.contains(kind.code());
+    }
+
+    /** That an examination was not done; with a reason, the page has a table for it that says so. */
+    private static final String NOT_DONE = "416237000";
+
+    /** Of a statement that was only planned, a stopped or suspended one does not hold. */
+    private static final Set<String> PLANNED = Set.of("INT", "RQO", "APT", "ARQ", "PRP", "PRMS");
+
+    /** What was done or given. Without a value it reads as done, so there "not applicable" is no fact either. */
+    private static final Set<String> DONE = Set.of("procedure", "substanceAdministration");
+
+    private static final Set<String> VACCINATIONS = Set.of("IMM", "11369-6");
+
+    /** What says in a statement within it to what it applies: an allergy, a contraindication or a vaccination. */
+    private static final Set<String> OF_A_SUBSTANCE = Set.of("ALL", "CIND", "IMM");
+
+    /**
+     * That the vaccinations have ended. The standard writes it as planned and denied, and the page has its text. So it stays
+     * with these marks, but not when it is itself cancelled.
+     */
+    private static final String END = "171258008";
+
+    /** Whether the date, author and source document of a statement are what it says, so that they do not stay. */
+    private static boolean saysItsSource(Read kind) {
+        return kind.element().equals("encounter") || PLANS.contains(kind.section()) || TIMES.contains(kind.code());
+    }
+
+    /** A kind of statement: the code of its section, its element and its own code. */
+    record Read(String section, String element, String code) {}
+
+    /**
+     * @param element the place of the statement in the document, counted from 0
+     * @param byTrue whether it is denied, and by the value that the pages compare with
+     * @param status its own status when that cancels it, in lower case, else null
+     * @param otherwise whether it is no fact by a mark that no page reads: another value for a denial, among others
+     * @param verdict the first of denied, cancelled, not given and unknown that applies
+     * @param explained whether it is an analysis without a result that says what was wrong with the sample
+     * @param unanswered whether it is a question whose answer is not known, and has no other mark
+     * @param more whether it has a value or a text besides, which gives way then
+     */
+    record Statement(
+            int element,
+            Read kind,
+            boolean byTrue,
+            String status,
+            boolean otherwise,
+            String verdict,
+            boolean explained,
+            boolean unanswered,
+            boolean more) {}
+
+    /** An open element of the body. */
+    private static final class Open {
+        final int element;
+        final String name;
+        String code = "";
+        String status;
+        String negation;
+        String mood = "";
+        String unknown = "";
+        boolean value;
+        /** Whether its value has a name. */
+        boolean named;
+        /** Whether it is an examination that says why it was not done. */
+        boolean undone;
+        /** Whether a value in it, at any depth, says something. That of a reference does not count. */
+        boolean result;
+        /** Whether it has a text of its own. */
+        boolean told;
+        /** Whether it says what was wrong with a sample. */
+        boolean flawed;
+        /** The substances named directly below it, and how many of them are no fact. */
+        int substances;
+
+        int substancesLost;
+
+        Open(int element, String name) {
+            this.element = element;
+            this.name = name;
+        }
+    }
+
+    private final Deque<Open> open = new ArrayDeque<>();
+    private final List<Statement> statements = new ArrayList<>();
+    private final Map<Integer, String> verdicts = new HashMap<>();
+    /** The ids of the narrative that a statement refers to, by the statements that are open there. */
+    private final Map<String, Set<Integer>> references = new HashMap<>();
+
+    void start(int element, String uri, String name, Attributes attributes) {
+        Open one = new Open(element, HL7.equals(uri) ? name : "");
+        Open parent = open.peek();
+        if (attributes.getValue(NAMESPACE, "verdict") != null) verdicts.put(element, "");
+        if (parent != null && !one.name.isEmpty()) {
+            if (one.name.equals("code") && parent.code.isEmpty()) parent.code = value(attributes, "code");
+            if (one.name.equals("statusCode") && parent.status == null)
+                parent.status = StrictHtmlReconstructor.asciiLower(value(attributes, "code"));
+            if (one.name.equals("reference") && value(attributes, "value").startsWith("#"))
+                for (Open round : open)
+                    if (STATEMENTS.contains(round.name))
+                        references
+                                .computeIfAbsent(value(attributes, "value").substring(1), id -> new HashSet<>())
+                                .add(round.element);
+        }
+        if (open.size() == 1 && one.name.equals("templateId")) {
+            String type = value(attributes, "extension");
+            if (type.startsWith(TYPE) && type.length() >= TYPE.length() + 3)
+                consent |= CONSENTS.contains(type.substring(TYPE.length(), TYPE.length() + 3));
+        }
+        if (one.name.equals("value")) {
+            one.value = says(attributes);
+            if (parent != null)
+                parent.named |= !value(attributes, "displayName").isBlank();
+        }
+        // A relation can be denied as well.
+        one.negation = attributes.getValue("", "negationInd");
+        one.mood = value(attributes, "moodCode");
+        one.unknown = value(attributes, "nullFlavor").strip();
+        if (parent != null && parent.name.equals("value")) parent.value = true;
+        if (name.equals("value")
+                && parent != null
+                && parent.name.isEmpty()
+                && !value(attributes, "displayName").isBlank()) one.flawed = true;
+        open.push(one);
+    }
+
+    /** The text of an element. */
+    void text(char[] text, int start, int length) {
+        Open one = open.peek();
+        if (one == null || new String(text, start, length).isBlank()) return;
+        if (one.name.equals("value")) one.value = true;
+        if (one.name.equals("text")) one.told = true;
+    }
+
+    void end() {
+        Open one = open.pop();
+        Open parent = open.peek();
+        if (one.name.equals("value") && one.value && parent != null) parent.value = true;
+        if (one.name.equals("text") && one.told && parent != null) parent.told = true;
+        if (parent != null && !one.name.equals("referenceRange")) {
+            parent.result |= one.result || one.name.equals("value") && one.value;
+            parent.flawed |= one.flawed;
+        }
+        if (!STATEMENTS.contains(one.name)) return;
+        String section = null;
+        Open above = null;
+        for (Open round : open) {
+            if (above == null && STATEMENTS.contains(round.name)) above = round;
+            if (section == null && round.name.equals("section")) section = round.code;
+        }
+        if (section == null) return;
+        Read kind = new Read(section, one.name, section.equals("REASON") ? "" : one.code);
+        boolean direct = parent.name.equals("entry");
+        boolean substance = one.name.equals("substanceAdministration");
+        String status = one.status == null ? "" : one.status.strip();
+        boolean end = one.code.equals(END),
+                withdrawn = Set.of("cancelled", "nullified").contains(status);
+        boolean denied =
+                denies(one.negation) && !(end && Set.of("true", "1").contains(one.negation.strip())) && !one.undone;
+        boolean byTrue = denied && one.negation.equals("true");
+        // A stopped or suspended booking or referral does not hold; a medicine or an examination was at least begun.
+        boolean booked = Set.of("DIR", "REF").contains(section)
+                || one.name.equals("encounter") && one.code.equals("NXT")
+                || PLANNED.contains(one.mood) && !substance && !end;
+        boolean cancelled = withdrawn || booked && Set.of("aborted", "held").contains(status);
+        boolean notGiven = VACCINATIONS.contains(section)
+                && (substance || direct && one.name.equals("procedure"))
+                && (!one.mood.isEmpty() && !one.mood.equals("EVN")
+                        || Set.of("aborted", "held", "suspended", "new").contains(status));
+        boolean unknown = !one.unknown.isEmpty()
+                && !one.undone
+                && !(READ.contains(kind) && SAID_UNKNOWN.contains(kind.code()))
+                && (!Set.of("NA", "NI").contains(one.unknown)
+                        || one.value
+                        || question(kind)
+                        || DONE.contains(one.name));
+        boolean relation = !STATEMENTS.contains(parent.name) && denies(parent.negation);
+        boolean emptied = direct
+                && OF_A_SUBSTANCE.contains(section)
+                && Set.of("observation", "procedure").contains(one.name)
+                && one.substances > 0
+                && one.substances == one.substancesLost;
+        notGiven |= emptied && section.equals("IMM");
+        boolean unanswered = unknown && question(kind) && !(denied && !byTrue || cancelled || relation);
+        boolean otherwise = denied && !byTrue || notGiven || unknown || relation || emptied;
+        if (denied || cancelled || otherwise) {
+            String verdict = cancelled ? CANCELLED : notGiven ? NOT_GIVEN : unknown ? UNKNOWN : DENIED;
+            if ((denied || relation) && !unanswered) verdict = DENIED;
+            verdicts.put(one.element, verdict);
+            statements.add(new Statement(
+                    one.element,
+                    kind,
+                    byTrue,
+                    cancelled ? status : null,
+                    otherwise,
+                    verdict,
+                    one.flawed && !one.result,
+                    unanswered,
+                    one.result || one.told));
+        }
+        // The reason counts only when it holds itself.
+        if (one.name.equals("observation")
+                && one.code.equals(NOT_DONE)
+                && one.named
+                && above != null
+                && !(denied || cancelled || otherwise)) above.undone |= section.equals("KOLO");
+        if (substance && above != null) {
+            above.substances++;
+            if (denied || cancelled || otherwise) above.substancesLost++;
+        }
+    }
+
+    /**
+     * The verdict on each statement that has one, by its place in the document; empty for an element on which the document
+     * wrote one itself, and which has none.
+     */
+    Map<Integer, String> verdicts() {
+        return Map.copyOf(verdicts);
+    }
+
+    private static boolean denies(String negation) {
+        return negation != null && !Set.of("false", "0").contains(negation.strip());
+    }
+
+    /** Whether the attributes of a value say something. */
+    private static boolean says(Attributes attributes) {
+        return !value(attributes, "value").isBlank()
+                || !value(attributes, "code").isBlank();
+    }
+
+    private static String value(Attributes attributes, String name) {
+        String value = attributes.getValue("", name);
+        return value == null ? "" : value;
+    }
+
+    /** The statements whose content gives way on the page of this entry, each with whether its date and source do too. */
+    Map<Integer, Boolean> givingWay(StrictCatalogue.Entry entry) {
+        Map<Integer, Boolean> elements = new HashMap<>();
+        if (ownWay(entry)) return elements;
+        for (Statement s : statements) {
+            if (s.unanswered() && !s.more()) continue;
+            boolean denialRead = s.byTrue() && READ.contains(s.kind());
+            boolean statusRead = "nullified".equals(s.status())
+                    && s.kind().section().equals("ANA")
+                    && (showsStatus(entry) || s.explained() && REASON_SHOWN.contains(entry.name()));
+            if (s.otherwise() || s.byTrue() && !denialRead || s.status() != null && !statusRead)
+                elements.put(s.element(), saysItsSource(s.kind()));
+        }
+        return elements;
+    }
+
+    /**
+     * The questions whose answer is not known, by their place in the document. In the place of the answer the page says
+     * that it is not recorded. The question stays, but a value or a text that it has all the same gives way.
+     */
+    Set<Integer> unanswered(StrictCatalogue.Entry entry) {
+        Set<Integer> elements = new HashSet<>();
+        if (!ownWay(entry)) for (Statement s : statements) if (s.unanswered()) elements.add(s.element());
+        return elements;
+    }
+
+    private boolean ownWay(StrictCatalogue.Entry entry) {
+        return entry.modules().stream().anyMatch(OWN_WAY::contains)
+                || consent && entry.modules().stream().anyMatch(m -> m.startsWith("strict/controls-declaration"));
+    }
+
+    /** The declarations of will, for which rules 9a to 9j decide: on organs, a body, blood, and the sharing of data. */
+    private static final Set<String> CONSENTS = Set.of("265", "266", "267", "270", "298");
+
+    private static final String TYPE = "1.3.6.1.4.1.28284.6.1.1.";
+    private boolean consent;
+
+    /** The modules that find the denied and cancelled statements of their pages themselves, and name some of them. */
+    private static final Set<String> OWN_WAY = Set.of(
+            "strict/controls-main.xsl",
+            "strict/controls-main-7.0.xsl",
+            "strict/controls-resuscitation.xsl",
+            "strict/controls-tsk-t.xsl",
+            "strict/controls-tsk-t-8.0.xsl",
+            "strict/controls-withheld.xsl");
+
+    /**
+     * The answers whose table has a line "Proovimaterjali mitteadekvaatsuse põhjus" below an analysis. The published answer
+     * has a rejected analysis there without a result, and the line says why.
+     */
+    private static final Set<String> REASON_SHOWN = Set.of("6.0/vastusSaatekirjale.xsl", "7.0/vastusSaatekirjale.xsl");
+
+    /** The table of {@code strict/labs.xsl} gives the status of an analysis in words. */
+    private static boolean showsStatus(StrictCatalogue.Entry entry) {
+        return entry.modules().stream().anyMatch(m -> m.startsWith("strict/labs"));
+    }
+
+    /** The ids of the narrative that only these statements refer to. */
+    Set<String> ids(Set<Integer> givingWay) {
+        Set<String> ids = new HashSet<>();
+        references.forEach((id, by) -> {
+            if (by.stream().anyMatch(givingWay::contains)) ids.add(id);
+        });
+        return ids;
+    }
+
+    private static final Pattern LITERAL = Pattern.compile("'([^'<>&]*)'");
+    private static final Map<String, Set<String>> LITERALS = new ConcurrentHashMap<>();
+
+    /**
+     * The texts that the stylesheets of an entry name. A code among them can decide what the page draws, so it stays: without
+     * it the page would leave the statement out and not say so.
+     */
+    static Set<String> literals(StrictCatalogue.Entry entry) {
+        return LITERALS.computeIfAbsent(entry.name(), name -> {
+            Set<String> literals = new HashSet<>();
+            for (String path : entry.resources().keySet())
+                if (path.endsWith(".xsl"))
+                    try (InputStream in = CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + path)) {
+                        if (in == null) continue;
+                        var found = LITERAL.matcher(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+                        while (found.find()) literals.add(found.group(1));
+                    } catch (IOException ex) {
+                        throw new UncheckedIOException(ex);
+                    }
+            return Set.copyOf(literals);
+        });
+    }
+}

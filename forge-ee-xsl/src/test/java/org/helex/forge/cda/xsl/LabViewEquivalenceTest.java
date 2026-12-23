@@ -165,7 +165,7 @@ class LabViewEquivalenceTest {
         ObjectMapper json = new ObjectMapper();
         Map<String, Path> documents = documents();
         List<String> failures = new ArrayList<>();
-        int matched = 0, unshown = 0, refused = 0, skipped = 0, corrected = 0;
+        int matched = 0, unshown = 0, skipped = 0, corrected = 0;
         List<Path> baselines;
         try (Stream<Path> files = Files.list(baseline)) {
             baselines =
@@ -192,13 +192,6 @@ class LabViewEquivalenceTest {
                     failures.add(name + ": expected the reason '" + expectation[2] + "', got '" + reason + "'");
                 unshown++;
             }
-            if (expectation[1].equals("refuse")) {
-                if (outcome.refusal() == null || !outcome.refusal().contains(expectation[2]))
-                    failures.add(
-                            name + ": expected the refusal '" + expectation[2] + "', got '" + outcome.refusal() + "'");
-                else refused++;
-                continue;
-            }
             if (outcome.refusal() != null) {
                 failures.add(name + ": refused: " + outcome.refusal());
                 continue;
@@ -210,10 +203,10 @@ class LabViewEquivalenceTest {
             else matched++;
         }
         System.out.printf(
-                "lab view: %d matched (%d of them with a declared correction), %d with a part that cannot be shown, %d refused, %d skipped%n",
-                matched, corrected, unshown, refused, skipped);
+                "lab view: %d matched (%d of them with a declared correction), %d with a part that cannot be shown, %d skipped%n",
+                matched, corrected, unshown, skipped);
         assertTrue(failures.isEmpty(), failures.size() + " document(s) differ:\n" + String.join("\n\n", failures));
-        assertTrue(matched > 0 && unshown > 0 && refused > 0 && corrected > 0, "the comparison examined nothing");
+        assertTrue(matched > 0 && unshown > 0 && corrected > 0, "the comparison examined nothing");
     }
 
     /**
@@ -284,11 +277,10 @@ class LabViewEquivalenceTest {
                 outcome = ex.getMessage();
             }
             outcomes.merge(outcome, 1, Integer::sum);
-            boolean refused = expectation[1].equals("refuse");
             if (outcome.equals("UNSUPPORTED_STYLESHEET")) {
                 if (name.startsWith("case__")) failures.add(name + ": every case is in a pilot frame");
-            } else if (refused ? !outcome.equals("UNSAFE_FIDELITY") : !outcome.startsWith("rendered")) {
-                failures.add(name + ": " + outcome + " where the lab module " + (refused ? "refuses" : "draws"));
+            } else if (!outcome.startsWith("rendered")) {
+                failures.add(name + ": " + outcome + " where the lab module draws");
             }
         }
         System.out.println("strict lab view: " + outcomes);
@@ -328,7 +320,7 @@ class LabViewEquivalenceTest {
             assertTrue(Files.exists(baseline.resolve(entry.getKey() + ".json")), entry.getKey() + " has no baseline");
             String[] line = entry.getValue();
             assertTrue(
-                    List.of("part", "refuse", "correct", "skip").contains(line[1]),
+                    List.of("part", "correct", "skip").contains(line[1]),
                     entry.getKey() + ": unknown outcome " + line[1]);
             assertTrue(
                     (line.length == 3 && !line[1].equals("part"))
@@ -363,9 +355,9 @@ class LabViewEquivalenceTest {
         }
     }
 
-    /** A plain number written as text is compared, so a bound that the script reads only in part refuses it too. */
+    /** A plain number written as text is compared, so beside a bound that the script reads only in part it gives way too. */
     @Test
-    void aTextComparedWithABoundReadInPartIsRefused() throws Exception {
+    void aTextComparedWithABoundReadInPartGivesWay() throws Exception {
         String document = Files.readString(documents().get("case__twin-number-in-part"));
         String text = document.replaceFirst(
                 "<value xsi:type=\"PQ\" value=\"3.2\"[^>]*/>", "<value xsi:type=\"ST\">3.2</value>");
@@ -374,8 +366,7 @@ class LabViewEquivalenceTest {
         assertTrue(shown.html().contains("<strong>3.2</strong> (!)"), "below its range");
         String comma = text.replace("value=\"3.5\"", "value=\"3,5\"");
         assertTrue(!comma.equals(text), "the case has the bound");
-        String refusal = run(comma.getBytes(StandardCharsets.UTF_8)).refusal();
-        assertTrue(refusal != null && refusal.contains("a result or a bound that is not a plain number"), refusal);
+        givesWay(comma.getBytes(StandardCharsets.UTF_8), "3.2");
     }
 
     /** Two units beside one result written as text: nobody can say which is its own, and only that cell gives way. */
@@ -470,19 +461,22 @@ class LabViewEquivalenceTest {
 
     /** A result between the part of a bound that is read and the whole of it would have the wrong mark, or none. */
     @Test
-    void aBoundOnOneSideThatIsReadInPartIsRefused() throws Exception {
+    void aResultBesideOneBoundReadInPartGivesWay() throws Exception {
         for (String[] side : new String[][] {{"low", "3,5", "3.2"}, {"high", "5,1", "5.05"}})
             for (String result : List.of(
                     "<value xsi:type=\"PQ\" value=\"" + side[2] + "\"/>",
                     "<value xsi:type=\"ST\">" + side[2] + "</value>")) {
                 String values = result + "<referenceRange><observationRange><value xsi:type=\"IVL_PQ\"><" + side[0]
                         + " value=\"" + side[1] + "\"/></value></observationRange></referenceRange>";
-                String refusal =
-                        run(withEntry(atEachLevel("completed", values).get(0))).refusal();
-                assertTrue(
-                        refusal != null && refusal.contains("a result or a bound that is not a plain number"),
-                        values + refusal);
+                givesWay(withEntry(atEachLevel("completed", values).get(0)), side[2]);
             }
+    }
+
+    /** The one result has the words for that reason, and the page is drawn. */
+    private static void givesWay(byte[] cda, String result) throws Exception {
+        String html = run(cda).html();
+        assertTrue(html != null && !html.contains("<strong>" + result), html);
+        assertEquals(1, LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())));
     }
 
     /** The published health certificates write a result of a sub-analysis into it, as a text and a value for its unit. */
@@ -771,8 +765,7 @@ class LabViewEquivalenceTest {
                 .getResource(CdaStylesheets.XSL_ROOT + "strict/labs.xsl")
                 .toURI()));
         java.util.Set<String> module = new java.util.TreeSet<>();
-        Matcher literal =
-                Pattern.compile("fl:refuse(?:-document)?\\('([^']*)'\\)").matcher(labs);
+        Matcher literal = Pattern.compile("fl:refuse\\('([^']*)'\\)").matcher(labs);
         while (literal.find()) module.add(literal.group(1));
         // fl:single names what there are several of; its one refusal builds the reason around that name.
         assertTrue(
@@ -787,9 +780,8 @@ class LabViewEquivalenceTest {
         assertEquals(19, module.size(), "the module's reasons: " + module);
 
         java.util.Set<String> cased = new java.util.TreeSet<>();
-        for (String[] line : expected.values()) if (List.of("part", "refuse").contains(line[1])) cased.add(line[2]);
-        assertEquals(
-                module, cased, "every reason has a part or a refuse line naming it whole, and no line names another");
+        for (String[] line : expected.values()) if (line[1].equals("part")) cased.add(line[2]);
+        assertEquals(module, cased, "every reason has a part line naming it whole, and no line names another");
 
         Path spec = Path.of(System.getProperty("forge.cda.reference")).getParent();
         List<String> lines = Files.readAllLines(spec.resolve("PROVENANCE-AND-FIDELITY.md"));
@@ -813,12 +805,8 @@ class LabViewEquivalenceTest {
             for (String name : named) {
                 String[] line = expected.get("case__" + name);
                 assertTrue(
-                        line != null && List.of("part", "refuse").contains(line[1]) && line[2].equals(reasons.get(0)),
-                        name + " has a part or a refusal for " + reasons.get(0) + " in expected.tsv");
-                if (line[1].equals("refuse")) {
-                    assertTrue(cells[5].contains("the document is refused"), name);
-                    continue;
-                }
+                        line != null && line[1].equals("part") && line[2].equals(reasons.get(0)),
+                        name + " has a part for " + reasons.get(0) + " in expected.tsv");
                 for (String cell : List.of("result", "reference", "time", "table"))
                     if (line[3].matches(".*unshown.*\\b" + cell + "\\b.*"))
                         assertTrue(cells[5].contains(cell), name + ": the table names the " + cell);

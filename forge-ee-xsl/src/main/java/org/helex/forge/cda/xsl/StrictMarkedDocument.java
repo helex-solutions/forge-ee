@@ -20,7 +20,9 @@ import org.xml.sax.helpers.XMLFilterImpl;
  * <p>The elements in it stay, with every attribute the page does not act on: it finds some texts by their {@code ID}
  * ({@code REFCAUSE}) or {@code styleCode}, and without them it would leave the part out and not say so.
  *
- * <p>Only the narrative is changed this way. A coded value or an element of the header never is.
+ * <p>Of the narrative only the texts are changed. In a statement that the document denies or cancels (HTML policy rule
+ * 26) each name, code, value, unit and text has the mark. A code that the stylesheet names stays, since the page decides by
+ * it whether it draws the statement at all; so do dates, authors and sources. An element of the header is never changed.
  */
 final class StrictMarkedDocument extends XMLFilterImpl {
     /**
@@ -63,6 +65,10 @@ final class StrictMarkedDocument extends XMLFilterImpl {
 
     private final Mark mark;
     private final Map<Integer, Boolean> elements;
+    private final Map<Integer, Boolean> denied;
+    private final Set<Integer> unanswered;
+    private final Map<Integer, String> verdicts;
+    private final Set<String> codes;
     private final Predicate<String> selected;
     private int ordinal = -1;
     /** How many elements are open from the one that gives way, itself included. */
@@ -71,21 +77,68 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private char character;
     private boolean marked;
 
+    /** How many elements are open from a denied statement, itself included. */
+    private int statement;
+    /** From which of them on the date and the source give way too; 0 for none. */
+    private int all;
+    /** How many are open in it from one that says who, when or where from, itself included. */
+    private int source;
+    /** How many are open from a result or a reference of the laboratory in it, itself included. */
+    private int result;
+
+    private final java.util.Deque<String> open = new java.util.ArrayDeque<>();
+    /** The codes of the sections that are open. */
+    private final java.util.Deque<String> sections = new java.util.ArrayDeque<>();
+
     /**
-     * @param elements which elements give way, by their place in the document, counted from 0; and for each whether it is
-     *     a table or a list, which gives way as a whole
+     * @param marked which elements and statements give way, by their place in the document, counted from 0
      * @param selected whether the page acts on an id
      */
-    StrictMarkedDocument(XMLReader reader, Mark mark, Map<Integer, Boolean> elements, Predicate<String> selected) {
+    StrictMarkedDocument(XMLReader reader, StrictRender.Marked marked, Predicate<String> selected) {
         super(reader);
-        this.mark = mark;
-        this.elements = elements;
+        this.mark = marked.mark();
+        this.elements = marked.elements();
+        this.denied = marked.denied();
+        this.unanswered = marked.unanswered();
+        this.verdicts = marked.verdicts();
+        this.codes = marked.codes();
         this.selected = selected;
     }
 
     @Override
     public void startElement(String uri, String localName, String qName, Attributes attributes) throws SAXException {
         ordinal++;
+        String verdict = verdicts.get(ordinal);
+        if (verdict != null) attributes = with(verdict, attributes);
+        boolean question = unanswered.contains(ordinal);
+        if (question && statement == 0) attributes = negation(attributes, UNANSWERED);
+        if (localName.equals("section")) sections.push("");
+        if (localName.equals("code")
+                && "section".equals(open.peek())
+                && sections.peek().isEmpty()) {
+            sections.pop();
+            sections.push(String.valueOf(attributes.getValue("", "code")));
+        }
+        open.push(localName);
+        if (statement > 0 || denied.containsKey(ordinal)) {
+            if (denied.getOrDefault(ordinal, false) && all == 0) all = statement + 1;
+            statement++;
+            if (source > 0 || localName.equals("templateId") || all == 0 && SOURCE.contains(localName)) source++;
+            if (result > 0) result++;
+            else if (source == 0 && localName.equals("value") && "ANA".equals(sections.peek())) {
+                // The tables compare a number with its reference and refuse one they cannot read. A text they only
+                // write.
+                result = 1;
+                super.startElement(uri, localName, qName, new AttributesImpl());
+                super.characters(new char[] {mark.part()}, 0, 1);
+            } else
+                super.startElement(
+                        uri,
+                        localName,
+                        qName,
+                        source > 0 ? attributes : unsaid(localName, attributes, question && statement == 1));
+            return;
+        }
         Boolean group = elements.get(ordinal);
         if (inside == 0 && group == null) {
             super.startElement(uri, localName, qName, attributes);
@@ -96,6 +149,63 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             marked = false;
         }
         super.startElement(uri, localName, qName, kept(localName, attributes));
+    }
+
+    /** The attributes with this verdict in place of any that the document gives, or with none for an empty one. */
+    private static Attributes with(String verdict, Attributes attributes) {
+        AttributesImpl with = new AttributesImpl(attributes);
+        for (int i = with.getLength() - 1; i >= 0; i--)
+            if (with.getURI(i).equals(StrictDenied.NAMESPACE)) with.removeAttribute(i);
+        if (!verdict.isEmpty())
+            with.addAttribute(StrictDenied.NAMESPACE, "verdict", "forge-strict:verdict", "CDATA", verdict);
+        return with;
+    }
+
+    /** What a statement has of its author, its source and its place; these stay when it gives way. */
+    private static final Set<String> SOURCE = Set.of("author", "performer", "informant", "reference");
+
+    /** The parts of a time that are a date. */
+    private static final Set<String> DATES = Set.of("effectiveTime", "low", "high", "center", "time");
+
+    /** The attributes of an element in a denied statement, with the mark in all that says something. */
+    private Attributes unsaid(String localName, Attributes attributes, boolean question) {
+        AttributesImpl unsaid = new AttributesImpl(attributes);
+        for (int i = 0; i < unsaid.getLength(); i++) {
+            if (!unsaid.getURI(i).isEmpty()) continue;
+            String value = unsaid.getValue(i);
+            if (value.isBlank()) continue;
+            switch (unsaid.getLocalName(i)) {
+                case "displayName" -> unsaid.setValue(i, mark.part() + value);
+                case "code" -> {
+                    if (localName.equals("priorityCode") || !codes.contains(value) && !localName.equals("statusCode"))
+                        unsaid.setValue(i, mark.part() + value);
+                }
+                case "value" -> {
+                    if (!(value.startsWith("#")
+                            || all == 0 && DATES.contains(localName) && value.matches("[0-9]{4}[0-9.+-]*")))
+                        unsaid.setValue(i, String.valueOf(mark.part()));
+                }
+                case "extension" -> unsaid.setValue(i, mark.part() + value);
+                case "unit" -> unsaid.setValue(i, String.valueOf(mark.part()));
+                default -> {}
+            }
+        }
+        // For the places where the page writes a word of its own by this attribute.
+        if (StrictDenied.STATEMENTS.contains(localName)) {
+            return negation(unsaid, question ? UNANSWERED : String.valueOf(mark.part()));
+        }
+        return unsaid;
+    }
+
+    /** The {@code negationInd} of a question whose answer is not known; one that the document writes so is denied. */
+    static final String UNANSWERED = "unanswered";
+
+    private static Attributes negation(Attributes attributes, String value) {
+        AttributesImpl with = new AttributesImpl(attributes);
+        int negation = with.getIndex("", "negationInd");
+        if (negation >= 0) with.setValue(negation, value);
+        else with.addAttribute("", "negationInd", "negationInd", "CDATA", value);
+        return with;
     }
 
     private Attributes kept(String localName, Attributes attributes) {
@@ -126,6 +236,15 @@ final class StrictMarkedDocument extends XMLFilterImpl {
 
     @Override
     public void endElement(String uri, String localName, String qName) throws SAXException {
+        open.pop();
+        if (localName.equals("section")) sections.pop();
+        if (statement > 0) {
+            if (all == statement) all = 0;
+            statement--;
+            if (source > 0) source--;
+            if (result == 0 || --result == 0) super.endElement(uri, localName, qName);
+            return;
+        }
         boolean last = inside == 1;
         if (last && !marked && HOLD_TEXT.contains(localName)) mark();
         super.endElement(uri, localName, qName);
@@ -140,7 +259,11 @@ final class StrictMarkedDocument extends XMLFilterImpl {
 
     @Override
     public void characters(char[] ch, int start, int length) throws SAXException {
-        if (inside == 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
+        if (statement > 0) {
+            if (result > 0) return;
+            if (source > 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
+            else super.characters(new char[] {mark.part()}, 0, 1);
+        } else if (inside == 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
         else mark();
     }
 

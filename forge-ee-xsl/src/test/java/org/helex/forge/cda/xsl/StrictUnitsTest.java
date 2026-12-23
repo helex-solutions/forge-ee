@@ -242,8 +242,10 @@ class StrictUnitsTest {
             byte[] cda = only(entry, c.values(), c.reference());
             try {
                 List<String> cells = cells(cda);
-                if (c.result().equals(REFUSED)) wrong.add(c + " is drawn");
-                else if (!cells.contains(c.result()) || !cells.contains(c.shown()))
+                if (c.result().equals(REFUSED)) {
+                    if (!cells.contains(StrictRunTogetherTest.WORDS)) wrong.add(c + " has no words: " + cells);
+                    if (cells.contains("150")) wrong.add(c + " is shown as if it were compared");
+                } else if (!cells.contains(c.result()) || !cells.contains(c.shown()))
                     wrong.add(c.result() + " | " + c.shown() + " reads "
                             + cells.stream()
                                     .filter(x -> x.matches("(?s).*(" + c.shown().replaceAll("[^0-9.].*", "") + "|"
@@ -251,8 +253,7 @@ class StrictUnitsTest {
                                     .limit(6)
                                     .toList());
             } catch (CdaXmlException refusal) {
-                if (!c.result().equals(REFUSED) || !refusal.getMessage().equals("UNSAFE_FIDELITY"))
-                    wrong.add(c + ": " + refusal.getMessage());
+                wrong.add(c + ": " + refusal.getMessage());
             }
         }
         return wrong;

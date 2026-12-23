@@ -295,23 +295,21 @@ class StrictLabRowsTest {
         assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
     }
 
-    /** Units that cannot be read refuse the document in their own words, also where they make the key of a row. */
+    /** Units that cannot be read give way to the words, also where they make the key of a row; the next row stays. */
     @ParameterizedTest
     @MethodSource("grids")
-    void unitsThatCannotBeReadAreRefusedByName(String entry) throws Exception {
+    void unitsThatCannotBeReadGiveWay(String entry) throws Exception {
         String two = "<value><low value=\"1\" unit=\"g/L\"/><high value=\"9\" unit=\"mmol/L\"/></value>";
         for (String[] one : new String[][] {
             {two, value("5", "g/L")},
             {range("1", "9", "g/L"), two},
             {range("1", "9", "g/L"), "<value xsi:type=\"ED\">5</value><value unit=\"g/L\"/><value unit=\"mmol/L\"/>"}
         }) {
-            String outcome;
-            try {
-                outcome = String.valueOf(rows(entry, analysis("A", "Naatrium", ONE, part(OWN, one[0], one[1]))));
-            } catch (org.helex.forge.cda.CdaXmlException refused) {
-                outcome = refused.getMessage();
-            }
-            assertEquals("UNSAFE_FIDELITY", outcome, entry + one[0] + one[1]);
+            String rows = String.valueOf(rows(
+                    entry,
+                    analysis("A", "Naatrium", ONE, part(OWN, one[0], one[1])),
+                    analysis("B", "Kaalium", ONE, part(OWN, null, value("7", null)))));
+            assertTrue(rows.contains(WORDS) && rows.contains("Kaalium |  |  | 7"), entry + one[0] + one[1] + rows);
         }
     }
 

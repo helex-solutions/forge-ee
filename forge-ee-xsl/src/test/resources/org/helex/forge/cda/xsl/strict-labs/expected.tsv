@@ -56,7 +56,7 @@ case__defect-ratio-opposite	part	a ratio bound result against a reference that i
 # in strict/labs.xsl is named by a part or a refuse line here (LabViewEquivalenceTest.everyModuleReasonHasACaseAndIsInTheTable).
 case__defect-radix	part	a number in radix notation	unshown: radix result => result
 case__defect-bound-notation	part	a result at an inclusive bound is equal to it only in another number notation	unshown: at the bound in exponent notation => result
-case__defect-number-in-part	refuse	a result or a bound that is not a plain number
+case__defect-number-in-part	part	a result or a bound that is not a plain number	unshown: comma in a bound => result
 case__defect-bound-not-number	part	a bound that is not a plain number	unshown: interval against an exponent bound => result
 case__defect-interval-ratio	part	an interval ratio result is compared as text	unshown: <1:40-80 => result
 case__defect-ratio-no-denominator	part	a ratio result without a denominator value is compared as NaN	unshown: number against a titre => result
@@ -123,7 +123,7 @@ sample__referral_Saatekiri_e-konsultatsioonile	correct	reference: 4.0 - 10.0 ref
 sample__referral_Saatekiri_haiglaravile	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
 sample__referral_Saatekiri_oendusabiteenusele	correct	reference: 4.0 - 10.0 referentsväärtuse tõlgendus => 4.0 - 10.0 10*9/L referentsväärtuse tõlgendus
 case__defect-units	correct	base: case__twin-units
-case__defect-units-two-bounds	refuse	bounds in two units
+case__defect-units-two-bounds	part	bounds in two units	reference: 136 - 145 => 136 mmol/L - 145 g/L; unshown: kaks => result
 case__defect-text-results	correct	base: case__twin-text-results
 case__defect-dates	correct	base: case__twin-dates
 case__defect-two-sample-days	part	an analysis of different days	unshown: 01.04.2014 => date

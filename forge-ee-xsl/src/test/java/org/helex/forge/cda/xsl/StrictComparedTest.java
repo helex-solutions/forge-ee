@@ -1,7 +1,6 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -19,7 +18,9 @@ import org.junit.jupiter.params.provider.MethodSource;
  * mark, as if it were normal. The published page shows it so, and comparing with it cannot find this.
  */
 class StrictComparedTest {
-    private static final String REFUSED = "refused";
+    /** The words stand for the result, and the rest of the page is shown. */
+    private static final String REFUSED = "words";
+
     private static final String MARKED = "marked";
     private static final String PLAIN = "plain";
 
@@ -115,13 +116,14 @@ class StrictComparedTest {
                 outcome = Jsoup.parse(html).select("td, span").eachText().contains(shown + " (!)") ? MARKED : PLAIN;
                 if (outcome.equals(PLAIN)
                         && !Jsoup.parse(html).select("td, span").eachText().contains(shown)) outcome = "not shown";
+                if (outcome.equals("not shown") && html.contains(StrictRunTogetherTest.WORDS)) outcome = REFUSED;
                 // 4.0 has no comparison for such a result, so it says so instead.
                 if (entry.startsWith("4.")
                         && outcome.equals("not shown")
                         && Jsoup.parse(html).select("td").eachText().stream()
                                 .anyMatch(t -> t.endsWith(" [võrdlemata]"))) outcome = REFUSED;
             } catch (CdaXmlException refusal) {
-                outcome = refusal.getMessage().equals("UNSAFE_FIDELITY") ? REFUSED : refusal.getMessage();
+                outcome = refusal.getMessage();
             }
             if (!outcome.equals(c.outcome())) wrong.add(c + " is " + outcome);
         }
@@ -183,9 +185,8 @@ class StrictComparedTest {
             byte[] cda = doc.outerHtml().getBytes(java.nio.charset.StandardCharsets.UTF_8);
             String name = String.join(" ", java.util.Arrays.asList(c));
             if (c[3].equals(REFUSED)) {
-                var refusal = assertThrows(
-                        CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS), name);
-                assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), name);
+                // The reference as it is written, and the words for the result.
+                assertTrue(StrictRunTogetherTest.inWords(cda, name).contains(c[1] == null ? c[2] : c[1]), name);
                 continue;
             }
             String text = Jsoup.parse(CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS)

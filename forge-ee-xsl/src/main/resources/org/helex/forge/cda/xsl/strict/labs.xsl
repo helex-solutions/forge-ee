@@ -98,12 +98,6 @@
     <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'lab view: ' || $reason)"/>
   </xsl:function>
 
-  <!-- Refuses the whole document: under a name of its own, which nothing here catches (HTML policy rule 24). -->
-  <xsl:function name="fl:refuse-document" as="item()*">
-    <xsl:param name="reason" as="xs:string"/>
-    <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_DOCUMENT'), 'lab view: ' || $reason)"/>
-  </xsl:function>
-
   <!--
     A value the script writes into its template with String.replace, where $$ $& $` $' are patterns and the page shows
     mangled text. Correction: shown as written.
@@ -269,7 +263,7 @@
     <xsl:param name="s" as="xs:string?"/>
     <xsl:param name="numeric" as="xs:boolean"/>
     <xsl:sequence select="if ($numeric and normalize-space($s) != '' and string(fl:num($s)) = 'NaN')
-        then fl:refuse-document('a result or a bound that is not a plain number') else fl:pf($s)"/>
+        then fl:refuse('a result or a bound that is not a plain number') else fl:pf($s)"/>
   </xsl:function>
 
   <!-- Number(): the whole string as a decimal literal after trimming, '' is 0, anything else NaN. -->
@@ -845,7 +839,7 @@
         <xsl:sequence select="false()"/>
       </xsl:when>
       <xsl:when test="some $part in ($parts($ref), $parts($v)) satisfies count(distinct-values(fl:ends($part) ! fl:spelled(.))) gt 1">
-        <xsl:sequence select="fl:refuse-document('bounds in two units')"/>
+        <xsl:sequence select="fl:refuse('bounds in two units')"/>
       </xsl:when>
       <xsl:when test="fl:ratio($ref) and fl:ratio($v)">
         <xsl:sequence select="some $part in ('numerator', 'denominator') satisfies
