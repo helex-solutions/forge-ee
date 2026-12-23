@@ -34,6 +34,7 @@
     on its own, with a time or without. Several in one place have the words, in a group like that for several days. One with a
     code and no name has the words too.
   - Results one level deeper than their analysis: as in labs.xsl (its correction row 14), which has the whole rule.
+  - A result that no analysis holds has its names and the words below the table, as in labs.xsl.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -45,11 +46,6 @@
     exclude-result-prefixes="xs map urn fl forge">
 
   <xsl:import href="labs.xsl"/>
-
-  <!-- In place of the day of an analysis for which the document has no time at all, in its language. -->
-  <xsl:variable name="fl:NONE" as="xs:string" select="
-      (map{'RUS': '[не указано]', 'ENG': '[not recorded]'}(upper-case(normalize-space((/urn:ClinicalDocument/urn:languageCode/@code)[1]))),
-       '[ei ole märgitud]')[1]"/>
 
   <!-- A run of this many characters without white space may break. -->
   <xsl:variable name="fl:run" as="xs:integer" select="40"/>
@@ -339,6 +335,7 @@
                   </tbody>
                 </xsl:for-each>
               </table>
+              <xsl:call-template name="fl:unplaced"/>
             </xsl:otherwise>
           </xsl:choose>
         </div>

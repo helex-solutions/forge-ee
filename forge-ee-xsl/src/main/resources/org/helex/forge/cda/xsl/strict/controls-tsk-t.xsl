@@ -98,10 +98,17 @@
       <xsl:call-template name="ft:medicines"><xsl:with-param name="s" select="$sections[code/@code = 'DRUG']"/></xsl:call-template>
       <xsl:call-template name="ft:devices"><xsl:with-param name="s" select="$sections[code/@code = 'DRUG']"/></xsl:call-template>
       <xsl:call-template name="ft:rest"><xsl:with-param name="s" select="$sections[code/@code = 'DRUG']"/><xsl:with-param name="drawn" select="$sections/entry/substanceAdministration"/></xsl:call-template>
-      <xsl:if test="$sections[code/@code = 'ANA']/entry/procedure">
+      <!-- Below the laboratory table each result that no analysis holds is named with the words, so the rest does not name it again;
+           a text of the section, which may have the result, stands there all the same. -->
+      <xsl:variable name="results" select="$sections[code/@code = 'ANA']/entry/(* except procedure)[descendant-or-self::observation[fl:said(.)]]"/>
+      <xsl:if test="$sections[code/@code = 'ANA']/entry/procedure or $results">
         <xsl:call-template name="LaboratoorsedUuringud"/>
       </xsl:if>
-      <xsl:call-template name="ft:rest"><xsl:with-param name="s" select="$sections[code/@code = 'ANA']"/><xsl:with-param name="drawn" select="$sections/entry/procedure"/></xsl:call-template>
+      <xsl:call-template name="ft:rest">
+        <xsl:with-param name="s" select="$sections[code/@code = 'ANA']"/>
+        <xsl:with-param name="drawn" select="$sections/entry/procedure | $results[not(ft:said(../../text))]"/>
+        <xsl:with-param name="named" select="$results"/>
+      </xsl:call-template>
       <xsl:call-template name="ft:vaccinations"><xsl:with-param name="s" select="$sections[code/@code = 'IMM']"/></xsl:call-template>
       <xsl:call-template name="ft:rest"><xsl:with-param name="s" select="$sections[code/@code = 'IMM']"/><xsl:with-param name="drawn" select="$sections/entry/procedure"/></xsl:call-template>
       <xsl:call-template name="ft:epicrises">
@@ -610,11 +617,12 @@
   <xsl:template name="ft:rest">
     <xsl:param name="s" as="element()*"/>
     <xsl:param name="drawn" as="element()*"/>
+    <xsl:param name="named" as="element()*"/>
     <xsl:for-each select="ft:left($s, $drawn)">
       <div>
         <xsl:choose>
           <xsl:when test="entry/(* except $drawn) or not(entry/*)">
-            <xsl:call-template name="ft:other-section"><xsl:with-param name="unplaced" select="entry/(* except $drawn)[normalize-space(code[1]/@displayName)]"/></xsl:call-template>
+            <xsl:call-template name="ft:other-section"><xsl:with-param name="unplaced" select="entry/(* except ($drawn, $named))[normalize-space(code[1]/@displayName)]"/></xsl:call-template>
           </xsl:when>
           <xsl:otherwise><xsl:for-each select="component/section"><xsl:call-template name="ft:other-section"/></xsl:for-each></xsl:otherwise>
         </xsl:choose>

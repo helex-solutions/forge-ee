@@ -301,6 +301,63 @@ class LabTskSampleTest {
 
     private static final String VALUE = "<value xsi:type=\"PQ\" value=\"1\" unit=\"mmol/L\"/>";
 
+    /** A text with the unit 1 in a second value is a result like any other, at each level. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aTextWithTheUnitOneIsShownAtEachLevel(String version) throws Exception {
+        for (String text : List.of("91.1", "leitud")) {
+            String one = "<entryRelationship><observation><code code=\"ANA\"/><value xsi:type=\"ST\">" + text
+                    + "</value><value xsi:type=\"PQ\" unit=\"1\"/></observation></entryRelationship>";
+            String said = ": " + text + ", 1";
+            assertEquals(
+                    "1 panel" + said, lines(version, 0, analysis("panel", one)).get(1));
+            assertEquals(
+                    "2 a" + said,
+                    lines(version, 0, analysis("panel", sub("a", one))).get(2));
+            assertEquals(
+                    "3 b" + said,
+                    lines(version, 0, analysis("panel", sub("a", sub("b", one))))
+                            .get(3));
+        }
+    }
+
+    /** The page looks for results in the analyses of the section alone, and says nothing of another one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0/tsk", "9.0/tsk", "8.0/tsk_t", "9.0/tsk_t"})
+    void aResultInNoAnalysisIsNamedBelowTheTable(String entry) throws Exception {
+        String version = entry.replaceAll("/.*", ""), placed = analysis("panel", result("3", ""));
+        String named =
+                "<entry><observation><code code=\"K\" displayName=\"Kaalium\"/>" + VALUE + "</observation></entry>";
+        String nameless =
+                "<entry><organizer><component><observation>" + VALUE + "</observation></component></organizer></entry>";
+        String words = "Kaalium: " + WORDS + " " + WORDS;
+        for (boolean alone : List.of(false, true)) {
+            byte[] cda = alone ? document(version, named, nameless) : document(version, placed, named, nameless);
+            var page = CdaStylesheets.renderStrict(StrictEvidence.naming(cda, entry + ".xsl"), StrictEvidence.OPTIONS);
+            assertEquals(
+                    2,
+                    page.unprocessedParts(),
+                    org.jsoup.Jsoup.parse(page.html()).body().text());
+            String body = org.jsoup.Jsoup.parse(page.html()).body().text(),
+                    text =
+                            org.jsoup.Jsoup.parse(page.html())
+                                    .selectFirst("h2:containsOwn(Laboratoorsed uuringud)")
+                                    .parent()
+                                    .text();
+            assertTrue(text.endsWith((alone ? "Ref.väärtus " : "3 mmol/L ") + words), text);
+            // This page has the text of the section too, which may say more.
+            if (entry.endsWith("_t")) assertTrue(body.contains(words + " Laboratoorsed uuringud synthetic"), body);
+            byte[] silent = LabTskViewTest.string(cda)
+                    .replaceFirst("(?s)<text>synthetic</text>", "")
+                    .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            assertTrue(silent.length < cda.length);
+            assertEquals(
+                    2,
+                    CdaStylesheets.renderStrict(StrictEvidence.naming(silent, entry + ".xsl"), StrictEvidence.OPTIONS)
+                            .unprocessedParts());
+        }
+    }
+
     /** The heading of an analysis without any time says so, in the language of the document; a material stays beside it. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
