@@ -195,6 +195,12 @@ class StrictNarrativeResultsTest {
                         entry,
                         table(lowered) + analysis("Vere gaasid", result("CO2", text("5")), result("CO2", text("6")))),
                 entry);
+        // The same value under another name of the analysis is another result.
+        for (String other : new String[] {"CO", "CO22", "COX"})
+            assertEquals(
+                    MORE,
+                    below(entry, table(lowered) + analysis("Vere gaasid", result(other, text("5")))),
+                    entry + " " + other);
     }
 
     @ParameterizedTest

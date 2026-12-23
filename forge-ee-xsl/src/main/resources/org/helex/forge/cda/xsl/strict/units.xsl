@@ -281,7 +281,7 @@
   <!-- What names a result: its observation, or the nearest one round it that has a name. -->
   <xsl:function name="fu:holder" as="element()">
     <xsl:param name="result" as="element()"/>
-    <xsl:sequence select="($result/ancestor-or-self::*[ancestor::urn:entry][exists(fu:names(.))][last()], $result)[1]"/>
+    <xsl:sequence select="($result/ancestor-or-self::*[ancestor::urn:entry][exists(fu:names(.))][1], $result)[1]"/>
   </xsl:function>
 
   <xsl:function name="fu:names" as="xs:string*">
