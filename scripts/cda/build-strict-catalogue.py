@@ -434,7 +434,7 @@ def passed_literals(element, value, files):
     for f in files:
         if not f.endswith('.xsl'):
             continue
-        for call in walk(parse((XSL_ROOT / f).read_bytes())):
+        for call in walk(parse(module_bytes(f))):
             if not (call.is_xsl and call.local == 'call-template' and call.attrs.get('name') == template.attrs['name']):
                 continue
             given = [c for c in call.children if c.is_xsl and c.local == 'with-param'

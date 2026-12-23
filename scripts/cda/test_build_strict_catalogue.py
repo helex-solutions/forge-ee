@@ -323,10 +323,13 @@ class NamesInCss(unittest.TestCase):
             with tempfile.TemporaryDirectory() as folder:
                 (Path(folder) / 'a.xsl').write_text(sheet, encoding='utf-8')
                 builder.XSL_ROOT = Path(folder)
+                # The builder reads each stylesheet once, by its name.
+                builder.module_bytes.cache_clear()
                 try:
                     return builder.selected_ids(['a.xsl'])[0]
                 finally:
                     builder.XSL_ROOT = root
+                    builder.module_bytes.cache_clear()
 
         self.assertEqual({'mother', 'child'}, ids())
         for change in ({'call': ''}, {'call': '<xsl:with-param name="b" select="@x"/>'},
