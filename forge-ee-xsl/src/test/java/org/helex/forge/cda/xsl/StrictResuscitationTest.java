@@ -618,7 +618,8 @@ class StrictResuscitationTest {
     /** Where the title alone says that the patient refuses, nobody can tell whether it is so. */
     @Test
     void aRefusalThatOnlyTheTitleTellsOfIsUnclear() throws Exception {
-        for (String title : List.of(REFUSES, "Patsient  keeldub\n edasisest   abist"))
+        for (String title : List.of(
+                REFUSES, "Patsient  keeldub\n edasisest   abist", "Patsient\u00a0keeldub \u00a0edasisest\u202fabist"))
             for (String code : List.of("OTHER", "")) {
                 Consumer<Document> titled = cda -> {
                     Element section = refusal(cda).parent().parent();
@@ -631,7 +632,7 @@ class StrictResuscitationTest {
                 String name = title + code;
                 Document page = changed(titled);
                 assertTrue(visitResult(page).endsWith(QUESTION + ": " + UNREADABLE), name + visitResult(page));
-                assertFalse(page.body().text().replaceAll("\\s+", " ").contains(REFUSES), name);
+                assertFalse(page.body().text().replaceAll("[\\s\\p{Z}]+", " ").contains(REFUSES), name);
                 // A text alone tells of one too; without either there is nothing to say, nor for one that is denied.
                 page = changed(titled.andThen(cda -> {
                     Element section = titledSection(cda);
@@ -650,8 +651,10 @@ class StrictResuscitationTest {
 
     private static Element titledSection(Document cda) {
         return cda.select("section:has(> title)").stream()
-                .filter(s ->
-                        s.selectFirst("> title").text().replaceAll("\\s+", " ").equals(REFUSES))
+                .filter(s -> s.selectFirst("> title")
+                        .text()
+                        .replaceAll("[\\s\\p{Z}]+", " ")
+                        .equals(REFUSES))
                 .findFirst()
                 .orElseThrow();
     }

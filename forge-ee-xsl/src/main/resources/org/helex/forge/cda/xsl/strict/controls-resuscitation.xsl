@@ -214,7 +214,7 @@
   </xsl:function>
   <xsl:function name="fr:titled" as="xs:boolean">
     <xsl:param name="section" as="element()"/>
-    <xsl:sequence select="not(fr:rejects($section)) and $section/ns:title/contains(lower-case(normalize-space(fr:untagged(.))), 'keeldub edasisest abist') = true()"/>
+    <xsl:sequence select="not(fr:rejects($section)) and $section/ns:title/contains(lower-case(replace(fr:untagged(.), '[\s\p{Z}]+', ' ')), 'keeldub edasisest abist') = true()"/>
   </xsl:function>
   <xsl:function name="fr:no-refusal" as="xs:boolean">
     <xsl:param name="section" as="element()"/>
