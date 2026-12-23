@@ -381,7 +381,7 @@ class StrictAttributeResultsTest {
 
     /**
      * The tables of 8.0 to 9.0 read the reference of the result, but not one that is a text alone. That of the parameter
-     * then decided on the mark of a result which has another (HTML policy rule 28).
+     * then decided on the mark of a result which has another, and stood beside it (HTML policy rule 28).
      */
     @Test
     void aReferenceOfItsOwnAsATextIsNotPassedOver() throws Exception {
@@ -392,7 +392,7 @@ class StrictAttributeResultsTest {
         var seen = new TreeSet<String>();
         for (var one : laboratories().entrySet()) {
             String entry = one.getKey();
-            if (!entry.matches("[89].*/(epikriis|ambulatoorne|saatekiri|paevaravi).xsl")) continue;
+            if (!entry.matches("[89].*/(epikriis|ambulatoorne|saatekiri|paevaravi|vastusSaatekirjale).xsl")) continue;
             seen.add(entry);
             // A referral to an analysis has the table of the narrative.
             Document document = one.getValue().clone();
@@ -404,7 +404,8 @@ class StrictAttributeResultsTest {
                     "<text>kuni 9</text>",
                     "<text>100 - 200,0</text>",
                     "<text>Vt lisa</text>",
-                    "<value/><text>kuni 9</text>"))
+                    "<value/><text>kuni 9</text>",
+                    "<value xsi:type=\"IVL_PQ\"><high value=\"9\" unit=\"g/L\"/></value>"))
                 pages.add(sampled(
                         document,
                         parameter(
@@ -417,12 +418,30 @@ class StrictAttributeResultsTest {
                 // A text that says the same, or has no number, leaves the reference of the parameter as it is.
                 boolean other = i == 1 || i == 4;
                 assertEquals(other, page.contains("[võrdlemata]"), where);
-                assertEquals(marks(pages.get(0)) - (other ? 1 : 0), marks(page), where);
-                assertTrue(page.contains("100 - 200") && page.contains("kuni 9") == other, where);
+                // By its own upper bound of 9 the result is normal.
+                assertEquals(marks(pages.get(0)) - (other || i == 5 ? 1 : 0), marks(page), where);
+                // The reference of the result stands alone.
+                assertEquals(!other && i != 5, page.contains("100 - 200"), where);
+                assertEquals(other, page.contains("kuni 9"), where);
             }
+            // Only that result has it: the one beside it has the reference of the parameter, and its mark.
+            String two = sampled(
+                    document,
+                    parameter(
+                            "Naatrium",
+                            TIME
+                                    + observation(TIME + number + reference("<text>kuni 9</text>"))
+                                    + observation(TIME + number.replace("5", "6"))
+                                    + range),
+                    entry,
+                    9);
+            assertTrue(two.contains("5 [võrdlemata]") || two.contains("5 g/L [võrdlemata]"), entry + two);
+            assertEquals(2, two.split("100 - 200", -1).length, entry + two);
+            assertEquals(2, two.split("kuni 9", -1).length, entry + two);
+            assertEquals(marks(pages.get(0)), marks(two), entry + two);
             assertTrue(marks(pages.get(0)) > 1, entry + pages.get(0));
         }
-        assertEquals(12, seen.size(), seen + "");
+        assertEquals(15, seen.size(), seen + "");
     }
 
     private static int marks(String page) {
