@@ -27,7 +27,10 @@
     xmlns:map="http://www.w3.org/2005/xpath-functions/map"
     xmlns:ns="urn:hl7-org:v3"
     xmlns:fm="urn:forge-strict:main"
+    xmlns:fs="urn:forge-strict:status"
     exclude-result-prefixes="#all">
+
+  <xsl:import href="status.xsl"/>
 
   <xsl:param name="forge-strict-nonce" as="xs:string" select="''"/>
 
@@ -147,7 +150,7 @@
 
   <xsl:function name="fm:cancelled" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
-    <xsl:variable name="status" select="$e/ns:statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', ''))"/>
+    <xsl:variable name="status" select="fs:status($e)"/>
     <xsl:sequence select="$status = ('cancelled', 'nullified')
         or $status = ('aborted', 'held') and $e[not(self::ns:substanceAdministration)][@moodCode = ('INT', 'RQO', 'APT', 'ARQ', 'PRP', 'PRMS')]"/>
   </xsl:function>
@@ -174,7 +177,7 @@
   <xsl:function name="fm:not-given" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="fm:is-vaccination($e)
-        and ($e/@moodCode != 'EVN' or $e/ns:statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', '')) = ('aborted', 'held', 'suspended', 'new'))"/>
+        and ($e/@moodCode != 'EVN' or fs:status($e) = ('aborted', 'held', 'suspended', 'new'))"/>
   </xsl:function>
 
   <!--
@@ -337,7 +340,7 @@
     <xsl:variable name="act" select="$entry/*[fm:is-statement(.)]"/>
     <xsl:sequence select="
         if (count($act) = 1 and count($entry//ns:act) = 1 and $act/self::ns:act[normalize-space(@negationInd) = ('true', 'false', '1', '0')] and not($entry//@nullFlavor[parent::ns:act or parent::ns:entry])
-            and not($act/@moodCode != 'EVN') and not($entry//ns:statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', '')) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete'))
+            and not($act/@moodCode != 'EVN') and not($entry//*/fs:status(.) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete'))
             and not(fm:unread-end($act)) and (every $mark in $entry//@negationInd except $act/@negationInd satisfies fm:negation($mark/..) = fm:negation($act)))
         then fm:negation($act) else 'unclear'"/>
   </xsl:function>
@@ -896,7 +899,7 @@
   <!-- What the dental pages say of work, a visit or a finding that is planned or not begun (new), or was begun and not finished. -->
   <xsl:function name="fm:state" as="xs:string">
     <xsl:param name="e" as="element()"/>
-    <xsl:variable name="status" select="$e/ns:statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', ''))"/>
+    <xsl:variable name="status" select="fs:status($e)"/>
     <xsl:variable name="words" select="'planeeritud'[$e/@moodCode != 'EVN' or $status = 'new'], 'katkestatud'[$status = 'aborted'], 'peatatud'[$status = ('held', 'suspended')]"/>
     <xsl:sequence select="if ($fm:DENTAL and exists($words)) then ' (' || string-join($words, ', ') || ')' else ''"/>
   </xsl:function>
