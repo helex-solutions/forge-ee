@@ -1,8 +1,7 @@
 # 7.0/hambastaatus.xsl strict classification, proposed 2026-12-23 for the owner's approval with the pull request that adds it. The page loads the pictures of its teeth with a
 # script and places them with CSS; strict/dental.xsl does both.
 entry	7.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
-module	strict/controls-main.xsl	forge-owned: draws the published page from a copy of the document without its denied and cancelled entries, and lists after it what the page leaves out
-module	strict/dental.xsl	forge-owned: the pictures of the teeth, which the page loads with a script, and their places as a table
+module	strict/dental.xsl	forge-owned: strict/controls-main.xsl for these pages; the pictures of the teeth, which the page loads with a script, their places as a table, and the table of the work done
 hide	class	show-in-print
 hide	class	show-row-in-print
 hide	id	print-select
@@ -76,4 +75,6 @@ site	7.0/hambastaatus.xsl	1981	div	KEEP	content the screen view shows only in pr
 site	7.0/hambastaatus.xsl	1998	div	KEEP	content the screen view shows only in print or on click
 site	7.0/hambastaatus.xsl	2021	tr	KEEP	content the screen view shows only in print or on click
 site	7.0/hambastaatus.xsl	2076	div	KEEP	content the screen view shows only in print or on click
-site	strict/dental.xsl	44	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
+site	strict/dental.xsl	54	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
+site	strict/dental.xsl	220	img	IMAGE	place of the picture of the whole mouth beside work
+site	strict/dental.xsl	223	img	IMAGE	place of the picture of a tooth beside its work

@@ -1,8 +1,7 @@
 # 6.0/hambakaart.xsl strict classification, proposed 2026-12-23 for the owner's approval with the pull request that adds it. The page loads the pictures of its teeth with a
 # script and places them with CSS; strict/dental.xsl does both.
 entry	6.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
-module	strict/controls-main.xsl	forge-owned: draws the published page from a copy of the document without its denied and cancelled entries, and lists after it what the page leaves out
-module	strict/dental.xsl	forge-owned: the pictures of the teeth, which the page loads with a script, and their places as a table
+module	strict/dental.xsl	forge-owned: strict/controls-main.xsl for these pages; the pictures of the teeth, which the page loads with a script, their places as a table, and the table of the work done
 hide	class	show-in-print
 hide	class	hide-in-browser
 hide	id	print-version-part
@@ -49,23 +48,25 @@ site	6.0/hambakaart.xsl	1680	img	IMAGE	picture of a tooth, by its number and whe
 site	6.0/hambakaart.xsl	1708	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	6.0/hambakaart.xsl	1708	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
 site	6.0/hambakaart.xsl	1715	div	KEEP	content the screen view shows only in print or on click
-site	6.0/hambakaart.xsl	1739	visit	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1796	tooth	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1799	diagnose	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1801	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1804	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1811	diagnose	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1813	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1823	tooth	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1826	diagnose	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1828	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1831	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1838	diagnose	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
-site	6.0/hambakaart.xsl	1840	work	KEEP	part of a list that the page builds and reads back to draw its rows; strict/dental.xsl leaves the list itself out
+site	6.0/hambakaart.xsl	1739	visit	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1796	tooth	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1799	diagnose	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1801	work	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1804	work	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1811	diagnose	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1813	work	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1823	tooth	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1826	diagnose	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1828	work	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1831	work	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1838	diagnose	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
+site	6.0/hambakaart.xsl	1840	work	KEEP	part of a list that the page builds to draw the rows of the work done; strict/dental.xsl draws them from the document
 site	6.0/hambakaart.xsl	2084	tr	KEEP	content the screen view shows only in print or on click
 site	6.0/hambakaart.xsl	2089	tr	KEEP	content the screen view shows only in print or on click
 site	6.0/hambakaart.xsl	2094	tr	KEEP	content the screen view shows only in print or on click
 site	6.0/hambakaart.xsl	2099	tr	KEEP	content the screen view shows only in print or on click
 site	6.0/hambakaart.xsl	2131	tr	KEEP	content the screen view shows only in print or on click
 site	6.0/hambakaart.xsl	2186	div	KEEP	content the screen view shows only in print or on click
-site	strict/dental.xsl	44	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
+site	strict/dental.xsl	54	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
+site	strict/dental.xsl	220	img	IMAGE	place of the picture of the whole mouth beside work
+site	strict/dental.xsl	223	img	IMAGE	place of the picture of a tooth beside its work

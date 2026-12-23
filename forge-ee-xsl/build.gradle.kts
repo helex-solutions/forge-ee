@@ -134,9 +134,13 @@ val strictTeeth by tasks.registering {
             val text = sheet.readText()
             val found = line.findAll(text).toList()
             check(found.size == Regex("""\.attr\('src'""").findAll(text).count()) { "$sheet: a picture is not read" }
-            // An additional tooth (l before its number) has the picture of the tooth itself.
-            val places = found.map { it.groupValues[1].replace("image-l", "image-") }.toSet()
-            check(places == pinned.keys) { "$sheet: other places than in $manifest" }
+            // An additional tooth (l before its number) has the picture of the tooth itself. It is counted apart, so that
+            // the line of one cannot stand in for a missing line of the other.
+            val (additional, own) = found.map { it.groupValues[1] }.partition { "image-l" in it }
+            check(own.toSet() == pinned.keys) { "$sheet: other places than in $manifest" }
+            check(additional.map { it.replace("image-l", "image-") }.toSet() == own.toSet() - "tooth-image-full") {
+                "$sheet: the pictures of additional teeth are not complete"
+            }
             for (match in found) {
                 val (written, type, base64) = match.destructured
                 val name = written.replace("image-l", "image-")

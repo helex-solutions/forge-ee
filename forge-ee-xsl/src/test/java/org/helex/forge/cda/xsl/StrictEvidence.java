@@ -239,7 +239,10 @@ final class StrictEvidence {
                 for (var value : pathologyValues(strict, heading)) value.empty();
                 pathologyHeading(strict, heading).forEach(Element::empty);
             }
-        if (entry.modules().contains("strict/dental.xsl")) removeChart(strict, name);
+        if (entry.modules().contains("strict/dental.xsl")) {
+            removeChart(strict, name);
+            removeToothWithoutWork(strict);
+        }
         number(page);
         number(strict);
         assertEquals(
@@ -275,6 +278,18 @@ final class StrictEvidence {
                 .toList();
         assertEquals(1, charts.size(), name + ": charts");
         charts.get(0).remove();
+    }
+
+    /**
+     * The published page gives a diagnosis without work the picture of the whole mouth, also when it names a tooth. The
+     * strict page has the number of the tooth there, so that cell alone has no counterpart.
+     */
+    private static void removeToothWithoutWork(Document strict) {
+        for (var row : strict.select("table:has(> tbody > tr > th:containsOwn(Visiidi kuupäev)) > tbody > tr")) {
+            var cells = row.select("> td");
+            int work = cells.size() - 2;
+            if (work >= 2 && !cells.get(work).hasText()) cells.get(work - 2).empty();
+        }
     }
 
     static final String PATHOLOGY = "h2:containsOwn(Patoloogia uuringud) ~ table";

@@ -92,30 +92,429 @@ class StrictDentalTest {
         }
     }
 
-    /** Every picture of the page is the one the published script puts in the place with that class, in every version. */
+    private static final String TARGET = "\" codeSystem=\"1.3.6.1.4.1.28284.6.2.1.92.1\" codeSystemName=\"Hambavalem\"";
+    private static final String CARIES =
+            "<value xsi:type=\"CD\" code=\"Ce1\" displayName=\"Emailikaaries\" codeSystem=\"1.2.3\"/>";
+
+    /** A finding under the status of a tooth. */
+    private static String finding(String code, String attribute, String content) {
+        return "<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\" " + attribute
+                + "><code code=\"" + code
+                + "\" codeSystem=\"2.16.840.1.113883.6.96\" displayName=\"Leid\"/><statusCode code=\"completed\"/>"
+                + content + "</observation></entryRelationship>";
+    }
+
+    /** The entry with the status of a tooth. */
+    private static String entry(String tooth, String attribute, String findings) {
+        return "<entry><observation classCode=\"OBS\" moodCode=\"EVN\" " + attribute
+                + "><code code=\"270479002\" codeSystem=\"2.16.840.1.113883.6.96\" displayName=\"Hamba staatus\"/>"
+                + "<targetSiteCode code=\"" + tooth + TARGET + "/>" + findings + "</observation></entry>";
+    }
+
+    /** The published sample with only these entries about the teeth, and with this content of the one visit. */
+    private static String document(String page, String statuses, String visit) throws Exception {
+        String xml = sample(page);
+        var section = Pattern.compile(
+                "(<code code=\"DENTCLINOBS\"(?:(?!<entry[ >]).)*)<entry[ >].*?(</section>)", Pattern.DOTALL);
+        var match = section.matcher(xml);
+        assertTrue(match.find(), page);
+        xml = xml.substring(0, match.start())
+                + match.group(1).replaceAll("(?s)<text>.*</text>", "")
+                + statuses
+                + match.group(2)
+                + xml.substring(match.end());
+        var visits = Pattern.compile(
+                        "(<code code=\"DENTDISE\"(?:(?!<text>|<entry[ >]).)*).*?(</section>)", Pattern.DOTALL)
+                .matcher(xml);
+        if (!visits.find()) return xml;
+        return xml.substring(0, visits.start())
+                + visits.group(1)
+                + visit
+                + visits.group(2)
+                + xml.substring(visits.end());
+    }
+
+    private static String visit(String attribute, String time, String content) {
+        return "<entry><encounter classCode=\"ENC\" " + attribute
+                + "><code code=\"DENT\" codeSystem=\"1.3.6.1.4.1.28284.6.2.2.3.3\" displayName=\"Hambaravi ravijuhtum\"/>"
+                + time + content + "</encounter></entry>";
+    }
+
+    private static String diagnosis(String name, String site) {
+        return "<entryRelationship typeCode=\"CAUS\"><observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"DGN\""
+                + " codeSystem=\"1.3.6.1.4.1.28284.6.2.2.5.1\" displayName=\"Diagnoos\"/><statusCode code=\"completed\"/>"
+                + "<value xsi:type=\"CD\" code=\"K02.1\" codeSystem=\"1.3.6.1.4.1.28284.6.2.1.13.5\" displayName=\""
+                + name
+                + "\"/>" + site + "</observation></entryRelationship>";
+    }
+
+    private static String work(String mood, String name, String text, String site) {
+        return "<entryRelationship typeCode=\"COMP\"><procedure classCode=\"PROC\" moodCode=\"" + mood
+                + "\"><code code=\"5437\" codeSystem=\"1.3.6.1.4.1.28284.6.2.1.6\" displayName=\"" + name
+                + "\"><originalText>"
+                + text + "</originalText></code>" + site + "</procedure></entryRelationship>";
+    }
+
+    private static String site(String tooth, String... surfaces) {
+        if (surfaces.length == 0) return "<targetSiteCode code=\"" + tooth + TARGET + "/>";
+        return "<targetSiteCode code=\"" + tooth + TARGET + "><qualifier>"
+                + java.util.Arrays.stream(surfaces)
+                        .map(s -> "<value " + (s.isEmpty() ? "nullFlavor=\"UNK\"" : "code=\"" + s + "\"")
+                                + " codeSystem=\"1.3.6.1.4.1.28284.6.2.1.220.1\" codeSystemName=\"Hambapind\"/>")
+                        .collect(java.util.stream.Collectors.joining("</qualifier><qualifier>"))
+                + "</qualifier></targetSiteCode>";
+    }
+
+    private static final String TIME = "<effectiveTime value=\"20261201\"/>";
+
+    private static Element workTable(Document html) {
+        var tables = html.select("table:has(> tbody > tr > th:containsOwn(Visiidi kuupäev))");
+        assertEquals(1, tables.size());
+        return tables.first();
+    }
+
+    /** The list after the page, item by item. */
+    private static List<String> rest(Document html) {
+        return html.select("h3:containsOwn(Dokumendi ülejäänud andmed) ~ ul li").eachText();
+    }
+
+    /** The place of the chart in which a tooth stands, from 0 for 18 to 31 for 38. */
+    private static int placeOf(int quarter, int nth) {
+        int permanent = quarter > 4 ? quarter - 4 : quarter;
+        int column = permanent == 1 || permanent == 4 ? 8 - nth : 7 + nth;
+        return (permanent > 2 ? 16 : 0) + column;
+    }
+
+    /**
+     * Every kind of tooth in every place, one document for each: its box is the one where it stands in the mouth, and its
+     * picture the one that the published script gives this tooth. The place and the picture come from the number alone.
+     */
     @Test
-    void everyPictureIsTheOneOfThePublishedScript() throws Exception {
+    void everyToothHasItsPlaceAndItsPicture() throws Exception {
         for (String version : VERSIONS) {
-            for (String page : List.of(RECORD, STATUS)) {
-                String entry = version + "/" + page + ".xsl";
-                var script = new TreeMap<String, String>();
-                var lines = SCRIPT.matcher(published(entry));
-                while (lines.find()) script.put(lines.group(1), lines.group(2).replaceAll("\\s", ""));
-                assertEquals(209, script.size(), entry);
-                var html = render(entry, sample(page));
-                assertTrue(html.select("img").size() > 60, entry);
-                for (var img : html.select("img")) {
-                    String alt = img.attr("alt");
-                    String name = alt.equals("Kogu hammaskond")
-                            ? "tooth-image-full"
-                            : (alt.endsWith(", andmed olemas") ? "active-" : "") + "tooth-image-"
-                                    + alt.replaceAll("^Hammas L?(\\d\\d), .*$", "$1");
-                    String expected = (name.equals("tooth-image-full") ? "data:image/png" : "data:image/jpeg")
-                            + ";base64," + script.get(name);
-                    assertEquals(expected, img.attr("src"), entry + " " + alt);
-                }
+            String entry = version + "/" + STATUS + ".xsl";
+            var script = new TreeMap<String, String>();
+            var lines = SCRIPT.matcher(published(entry));
+            while (lines.find()) script.put(lines.group(1), lines.group(2).replaceAll("\\s", ""));
+            assertEquals(209, script.size(), entry);
+            for (int quarter = 1; quarter <= 8; quarter++)
+                for (int nth = 1; nth <= (quarter > 4 ? 5 : 8); nth++)
+                    for (String kind : quarter > 4 ? List.of("") : List.of("", "L")) {
+                        // Other versions than 8.0 have the same script; one quarter of each kind is enough there.
+                        if (!version.equals("8.0") && quarter % 4 != 1) continue;
+                        String number = "" + quarter + nth;
+                        String tooth = kind + number;
+                        var html =
+                                render(entry, document(STATUS, entry(tooth, "", finding("80967001", "", CARIES)), ""));
+                        var cells = chart(html);
+                        for (int place = 0; place < 32; place++) {
+                            var blue = cells.get(place).select("img[alt$=andmed olemas]");
+                            assertEquals(
+                                    place == placeOf(quarter, nth) ? 1 : 0,
+                                    blue.size(),
+                                    entry + " " + tooth + " " + place);
+                            if (blue.isEmpty()) continue;
+                            assertEquals("Hammas " + tooth + ", andmed olemas", blue.attr("alt"));
+                            assertEquals(
+                                    "data:image/jpeg;base64," + script.get("active-tooth-image-" + number),
+                                    blue.attr("src"));
+                            assertTrue(
+                                    cells.get(place).text().contains("Ce1"),
+                                    cells.get(place).text());
+                            assertFalse(
+                                    cells.get(place).text().contains(WORDS),
+                                    cells.get(place).text());
+                        }
+                        // The grey teeth beside it, each the picture of its own place.
+                        for (int[] other : new int[][] {{1, 1}, {2, 6}, {3, 8}, {4, 2}}) {
+                            if (placeOf(other[0], other[1]) == placeOf(quarter, nth)) continue;
+                            String grey = "" + other[0] + other[1];
+                            var img = cells.get(placeOf(other[0], other[1])).select("img");
+                            assertEquals("Hammas " + grey + ", andmeteta", img.attr("alt"));
+                            assertEquals(
+                                    "data:image/jpeg;base64," + script.get("tooth-image-" + grey), img.attr("src"));
+                        }
+                    }
+        }
+    }
+
+    /** The pictures of the rows: the tooth of the row, or the whole mouth for what is of no tooth. */
+    @Test
+    void everyRowHasThePictureOfItsTooth() throws Exception {
+        for (String version : VERSIONS) {
+            String entry = version + "/" + RECORD + ".xsl";
+            var script = new TreeMap<String, String>();
+            var lines = SCRIPT.matcher(published(entry));
+            while (lines.find()) script.put(lines.group(1), lines.group(2).replaceAll("\\s", ""));
+            for (String tooth : List.of("11", "28", "36", "47", "55", "64", "73", "82", "L21")) {
+                var rows = workTable(render(
+                                entry,
+                                document(
+                                        RECORD,
+                                        "",
+                                        visit(
+                                                "moodCode=\"EVN\"",
+                                                TIME,
+                                                diagnosis("Kaaries", site(tooth))
+                                                        + diagnosis("Igemepõletik", "")
+                                                        + work("EVN", "Täidis", "Sisu 1", site(tooth))))))
+                        .select("img");
+                assertEquals(List.of("Hammas " + tooth + ", andmed olemas", "Kogu hammaskond"), rows.eachAttr("alt"));
+                assertEquals(
+                        List.of(
+                                "data:image/jpeg;base64," + script.get("active-tooth-image-" + tooth.replace("L", "")),
+                                "data:image/png;base64," + script.get("tooth-image-full")),
+                        rows.eachAttr("src"));
             }
         }
+    }
+
+    /** Nothing is held back in a published sample, so none has the words or the banner that says so. */
+    @Test
+    void aPublishedSampleHasNoWarning() throws Exception {
+        for (String version : VERSIONS)
+            for (String page : List.of(RECORD, STATUS)) {
+                var html = render(version + "/" + page + ".xsl", sample(page));
+                assertFalse(html.text().contains(WORDS), version + page);
+                assertFalse(html.text().contains("staatus märkimata"), version + page);
+            }
+    }
+
+    /** A diagnosis of one tooth without work is never one of the whole mouth. */
+    @Test
+    void aDiagnosisWithoutWorkNamesItsTooth() throws Exception {
+        String denied = work("EVN\" negationInd=\"true", "Täidis", "Sisu 1", site("17"));
+        for (String version : VERSIONS)
+            for (String more : List.of("", denied)) {
+                String entry = version + "/hambakaart.xsl";
+                var html = render(
+                        entry,
+                        document(
+                                RECORD,
+                                "",
+                                visit(
+                                        "moodCode=\"EVN\"",
+                                        TIME,
+                                        diagnosis("Dentiinikaaries", site("17"))
+                                                + diagnosis("Igemepõletik", "")
+                                                + diagnosis("Tundmatu koht", "<targetSiteCode nullFlavor=\"UNK\"/>")
+                                                + more)));
+                var rows = workTable(html).select("tr:has(td)");
+                assertEquals(3, rows.size(), rows.text());
+                assertEquals(
+                        "01.12.2026 17 K02.1 - Dentiinikaaries", rows.get(0).text());
+                assertEquals(List.of("Hammas 17, andmed olemas"), pictures(rows.get(0)));
+                assertEquals(WORDS + " K02.1 - Tundmatu koht", rows.get(1).text());
+                assertEquals(List.of(), pictures(rows.get(1)));
+                assertEquals(List.of("Kogu hammaskond"), pictures(rows.get(2)));
+                assertEquals(
+                        more.isEmpty() ? "17 17 staatus märkimata" : "17 17 " + WORDS,
+                        place(html, "17").text());
+                assertFalse(pictures(place(html, "17")).toString().contains("andmeteta"));
+            }
+    }
+
+    /** Each work has its own text and all its surfaces, also without a diagnosis; planned work says so. */
+    @Test
+    void theRowOfAWorkSaysWhatThatWorkIs() throws Exception {
+        String works = work("EVN", "Kolme pinna täidis, 2 seansi töö, 1 kiht", "Sisu 1", site("46", "1", "2", "3"))
+                + work("EVN", "Täidis", "Sisu 2", site("46", "4") + site("35", "5", ""))
+                + work("INT", "Täidis", "Sisu 3", site("46"));
+        for (String version : VERSIONS) {
+            var html =
+                    render(version + "/hambakaart.xsl", document(RECORD, "", visit("moodCode=\"EVN\"", TIME, works)));
+            assertEquals(
+                    List.of(
+                            "01.12.2026 35 5437 - Täidis",
+                            "Sisu: Sisu 2 Hamba pind: 5[ei ole märgitud]",
+                            "46 5437 - Kolme pinna täidis, 2 seansi töö, 1 kiht",
+                            "Sisu: Sisu 1 Hamba pind: 123",
+                            "5437 - Täidis",
+                            "Sisu: Sisu 2 Hamba pind: 4",
+                            "5437 - Täidis (planeeritud)",
+                            "Sisu: Sisu 3"),
+                    workTable(html).select("tr:has(td)").eachText());
+            String rest = String.join("\n", rest(html));
+            assertTrue(rest.contains("Koht: 46, pinnad 1, 2, 3"), rest);
+            assertTrue(rest.contains("Koht: 46, pind 4; Koht: 35, pinnad 5, [ei ole märgitud]"), rest);
+        }
+        var planned = render(
+                "8.0/hambakaart.xsl",
+                document(RECORD, "", visit("moodCode=\"INT\"", TIME, work("EVN", "Täidis", "Sisu", site("46")))));
+        assertTrue(
+                workTable(planned).text().contains("01.12.2026 (planeeritud) 46"),
+                workTable(planned).text());
+    }
+
+    /** The surfaces of the published sample stand in the list as the document has them. */
+    @Test
+    void theListNamesEverySurface() throws Exception {
+        for (String entry : List.of("5.1/hambakaart.xsl", "8.0/hambakaart.xsl", "9.0/hambakaart.xsl", "8.0/main.xsl")) {
+            String rest = String.join("\n", rest(render(entry, sample(RECORD))));
+            for (String said : List.of(
+                    "Koht: 17, pinnad 1, 2, 3; Koht: 35, pinnad 1, 2, 3",
+                    "Koht: 14, pinnad 1, 2",
+                    "Koht: 14, pinnad 4, 5")) assertTrue(rest.contains(said), entry + " " + said + "\n" + rest);
+        }
+    }
+
+    /** A digit without a name, such as a degree, is not taken for said because the words above it have the same digit. */
+    @Test
+    void aDigitIsNotSaidByTheWordsAboveIt() throws Exception {
+        String worn =
+                "<value code=\"W\" displayName=\"Kulumine, 3 pinda\"><qualifier><value code=\"3\"/></qualifier></value>";
+        for (String entry : List.of("8.0/hambakaart.xsl", "8.0/main.xsl")) {
+            var html = render(entry, document(RECORD, entry("17", "", finding("80967001", "", worn)), ""));
+            assertTrue(rest(html).toString().contains("Leid: Kulumine, 3 pinda; 3"), entry + rest(html));
+        }
+    }
+
+    /** The page has no date for a visit that has a first and a last day. */
+    @Test
+    void aVisitFromOneDayToAnotherHasBoth() throws Exception {
+        String time = "<effectiveTime><low value=\"20261130\"/><high value=\"20261201\"/></effectiveTime>";
+        var html = render(
+                "8.0/hambakaart.xsl",
+                document(RECORD, "", visit("moodCode=\"EVN\"", time, work("EVN", "Täidis", "Sisu", site("46")))));
+        assertTrue(
+                workTable(html).text().contains("30.11.2026 - 01.12.2026 46"),
+                workTable(html).text());
+    }
+
+    /** A denied finding is no fact, whichever it is; the page writes no yes or no beside a finding of a tooth. */
+    @ParameterizedTest
+    @CsvSource({
+        "278651003, true",
+        "251333000, true",
+        "80967001, true",
+        "278651003, 1",
+        "278651003, maybe",
+        "251333000, 1"
+    })
+    void aDeniedFindingIsNoFact(String code, String mark) throws Exception {
+        String value = "<value xsi:type=\"CD\" code=\"AH4\" codeSystem=\"1.2.3\" displayName=\"Hamba arenguhäire\"/>";
+        for (String version : VERSIONS)
+            for (String page : List.of(RECORD, STATUS))
+                for (String content : List.of(value, "")) {
+                    var html = render(
+                            version + "/" + page + ".xsl",
+                            document(
+                                    page, entry("17", "", finding(code, "negationInd=\"" + mark + "\"", content)), ""));
+                    String at = version + page + code + mark + content;
+                    assertEquals("17 17 " + WORDS, place(html, "17").text(), at);
+                    var tables = html.select("table:not(:has(table))").text();
+                    assertFalse(tables.contains("AH4") || tables.contains("arenguhäire"), at + tables);
+                    assertTrue(
+                            rest(html).toString().contains("Leid: " + WORDS)
+                                    || rest(html).toString().contains("Leid: Ei"),
+                            at + rest(html));
+                }
+    }
+
+    /** What would look like a healthy tooth: a finding without a code to write, or a status without a finding. */
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "<value nullFlavor=\"UNK\"/>",
+                "",
+                "<value displayName=\"Kaaries\"/>",
+                "<value code=\"Ce1\" nullFlavor=\"UNK\"/>",
+                "none"
+            })
+    void aToothWithoutAKnownFindingIsNotHealthy(String value) throws Exception {
+        String findings = value.equals("none") ? "" : finding("80967001", "", value);
+        for (String page : List.of(RECORD, STATUS)) {
+            var html = render("8.0/" + page + ".xsl", document(page, entry("17", "", findings), ""));
+            assertTrue(
+                    place(html, "17").text().endsWith("17 " + WORDS),
+                    place(html, "17").text());
+            var healthy = render(
+                    "8.0/" + page + ".xsl",
+                    document(
+                            page,
+                            entry(
+                                    "17",
+                                    "",
+                                    finding("80967001", "", "<value code=\"T\" displayName=\"Terve hammas\"/>")),
+                            ""));
+            assertEquals("17", place(healthy, "17").text());
+        }
+    }
+
+    /** Three findings have a letter of their own in the chart and need no code. */
+    @ParameterizedTest
+    @CsvSource({"286546002, ITS", "4356008, IT", "66383009, G"})
+    void aFindingWithItsOwnLetterIsShown(String code, String letter) throws Exception {
+        var html = render("8.0/hambakaart.xsl", document(RECORD, entry("17", "", finding(code, "", "")), ""));
+        assertEquals("17 " + letter, place(html, "17").text());
+    }
+
+    /** The chart does not read these, so it must not call the tooth one without data. */
+    @Test
+    void aToothThatTheChartLeavesOutIsNamed() throws Exception {
+        String status = entry("17", "", finding("80967001", "", CARIES));
+        String organized = status.replace(
+                        "<entry>",
+                        "<entry><organizer classCode=\"CLUSTER\" moodCode=\"EVN\"><statusCode code=\"completed\"/><component>")
+                .replace("</entry>", "</component></organizer></entry>");
+        String alone =
+                "<entry><observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"80967001\" displayName=\"Kaaries\"/>"
+                        + site("17") + CARIES + "</observation></entry>";
+        for (String page : List.of(RECORD, STATUS))
+            for (String entries : List.of(organized, alone)) {
+                var place = place(render("8.0/" + page + ".xsl", document(page, entries, "")), "17");
+                assertEquals("17 17 " + WORDS, place.text());
+                assertEquals(List.of("Hammas 17, andmeid ei saa näidata"), pictures(place));
+            }
+        // Only work names the milk tooth: its place has the permanent one, of which nothing is said.
+        var html = render(
+                "8.0/hambakaart.xsl",
+                document(RECORD, "", visit("moodCode=\"EVN\"", TIME, work("EVN", "Täidis", "Sisu", site("51")))));
+        assertEquals("11 51 staatus märkimata", place(html, "11").text());
+        assertEquals(List.of("Hammas 11, andmeteta"), pictures(place(html, "11")));
+    }
+
+    /** The finding of another tooth in a status: neither of the two is shown as if it were the whole truth. */
+    @Test
+    void aFindingOfAnotherToothMarksBoth() throws Exception {
+        var html = render(
+                "8.0/hambakaart.xsl",
+                document(RECORD, entry("16", "", finding("80967001", "", site("17") + CARIES)), ""));
+        assertEquals("16 Ce1 16 " + WORDS, place(html, "16").text());
+        assertEquals("17 17 " + WORDS, place(html, "17").text());
+    }
+
+    /** Held back above or below what names the tooth: work in a cancelled visit, a denied finding without a tooth of its own. */
+    @Test
+    void whatIsHeldBackAboveOrBelowMarksTheTooth() throws Exception {
+        String cancelled = visit(
+                "moodCode=\"EVN\"",
+                "<statusCode code=\"cancelled\"/>" + TIME,
+                work("EVN", "Täidis", "Sisu", site("17")));
+        assertEquals(
+                "17 17 " + WORDS,
+                place(render("8.0/hambakaart.xsl", document(RECORD, "", cancelled)), "17")
+                        .text());
+        String findings = finding("80967001", "", CARIES) + finding("287451003", "negationInd=\"true\"", CARIES);
+        assertEquals(
+                "17 Ce1 17 " + WORDS,
+                place(render("8.0/hambakaart.xsl", document(RECORD, entry("17", "", findings), "")), "17")
+                        .text());
+    }
+
+    /** The answers of the page to the questions about all the teeth stand in the list with their answer, never by their name. */
+    @Test
+    void aDeniedAnswerIsNeverABareName() throws Exception {
+        for (String version : VERSIONS)
+            for (String page : List.of(RECORD, STATUS)) {
+                String xml = sample(page)
+                        .replaceAll(
+                                "negationInd=\"(?:true|false)\"(>\\s*<code code=\"(?:163151002|251333000|90910008)\")",
+                                "negationInd=\"true\"$1");
+                for (String item : rest(render(version + "/" + page + ".xsl", xml)))
+                    assertFalse(
+                            item.matches("Saneeritud|Intaktne hammaskond|Kõrge kaariese risk"), version + page + item);
+            }
     }
 
     /** The 32 places stand as in the mouth seen from the front: the upper teeth 18 to 28, the lower 48 to 38. */
@@ -204,6 +603,60 @@ class StrictDentalTest {
                     assertThrows(CdaXmlException.class, () -> render("8.0/" + page + ".xsl", xml), page + " " + code);
             assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
         }
+    }
+
+    /** A status of two teeth: the page would show the finding on both, or on the first of them. */
+    @Test
+    void aStatusOfTwoTeethRefusesTheDocument() throws Exception {
+        String two = entry("17", "", finding("80967001", "", CARIES)).replace(site("17"), site("17") + site("16"));
+        for (String page : List.of(RECORD, STATUS)) {
+            String xml = document(page, two, "");
+            var refusal = assertThrows(CdaXmlException.class, () -> render("8.0/" + page + ".xsl", xml), page);
+            assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+        }
+    }
+
+    /** The module alone with a chart of these places: no published page has another number, order or name of them. */
+    private static String chartOf(List<String> numbers) throws Exception {
+        String places = numbers.stream()
+                .map(n -> "<div class='tooth-container'><div id='status-tooth-" + n
+                        + "'><img class='tooth-image tooth-image-" + n
+                        + "'/></div><div class='number-container-top'><p>" + n
+                        + "</p></div></div>")
+                .collect(java.util.stream.Collectors.joining());
+        String main =
+                "<xsl:stylesheet version='3.0' xmlns:xsl='http://www.w3.org/1999/XSL/Transform' xmlns:fm='urn:forge-strict:main'>"
+                        + "<xsl:import href='dental.xsl'/><xsl:template match='/' priority='99'><xsl:variable name='page'><div class='teeth-container'>"
+                        + places + "</div></xsl:variable><xsl:apply-templates select='$page' mode='fm:clean'>"
+                        + "<xsl:with-param name='document' select='*' tunnel='yes'/></xsl:apply-templates></xsl:template></xsl:stylesheet>";
+        var factory = new net.sf.saxon.TransformerFactoryImpl();
+        factory.setURIResolver((href, base) -> new javax.xml.transform.stream.StreamSource(
+                CdaStylesheets.class.getResourceAsStream(
+                        "/org/helex/forge/cda/xsl/strict/" + href.replaceAll("^.*/", "")),
+                href));
+        var out = new java.io.StringWriter();
+        factory.newTransformer(new javax.xml.transform.stream.StreamSource(new java.io.StringReader(main)))
+                .transform(
+                        new javax.xml.transform.stream.StreamSource(
+                                new java.io.StringReader("<ClinicalDocument xmlns='urn:hl7-org:v3'/>")),
+                        new javax.xml.transform.stream.StreamResult(out));
+        return out.toString();
+    }
+
+    @Test
+    void aChartOfOtherPlacesIsNotDrawn() throws Exception {
+        var places = new java.util.ArrayList<String>();
+        for (int[] row : new int[][] {{1, 2}, {4, 3}}) {
+            IntStream.iterate(8, n -> n > 0, n -> n - 1).forEach(n -> places.add("" + row[0] + n));
+            IntStream.rangeClosed(1, 8).forEach(n -> places.add("" + row[1] + n));
+        }
+        assertEquals(32, Jsoup.parse(chartOf(places)).select("td").size());
+        var swapped = new java.util.ArrayList<>(places);
+        java.util.Collections.swap(swapped, 3, 4);
+        var more = new java.util.ArrayList<>(places);
+        more.add("11");
+        for (var wrong : List.of(places.subList(0, 31), more, swapped))
+            assertThrows(javax.xml.transform.TransformerException.class, () -> chartOf(wrong));
     }
 
     /** Work on something that is no tooth has no picture of one. */
