@@ -1293,6 +1293,28 @@ class StrictResuscitationTest {
         assertTrue(item(page, "Manustatud ravim: Citromon").contains("katkestatud"), item(page, "Manustatud ravim"));
     }
 
+    /** Work that was only planned and then stopped was never begun, so it is cancelled; one that was begun says that it was stopped. */
+    @ParameterizedTest
+    @CsvSource({"INT,aborted,true", "RQO, Held ,true", "EVN,aborted,false", "INT,active,false"})
+    void plannedWorkThatWasStoppedIsCancelled(String mood, String status, boolean cancelled) throws Exception {
+        Document page = changed(cda -> procedure(cda, "AMBULANCEPROC", "12.14")
+                .attr("moodCode", mood)
+                .prependElement("statusCode")
+                .attr("code", status));
+        String usual = parts(draw(sample()))[0], shown = parts(page)[0];
+        assertEquals(cancelled, count(shown, "Defibrilleerimine") < count(usual, "Defibrilleerimine"), shown);
+        assertEquals(
+                cancelled,
+                count(page.body().text(), UNREADABLE)
+                        > count(draw(sample()).body().text(), UNREADABLE),
+                page.body().text());
+        assertEquals(status.equals("aborted") && !cancelled, shown.contains("katkestatud"), shown);
+    }
+
+    private static int count(String text, String word) {
+        return text.split(java.util.regex.Pattern.quote(word), -1).length - 1;
+    }
+
     /** The page writes the text of a medicine, and its name when there is none. */
     @Test
     void aMedicineWithANameAloneSaysSoToo() throws Exception {

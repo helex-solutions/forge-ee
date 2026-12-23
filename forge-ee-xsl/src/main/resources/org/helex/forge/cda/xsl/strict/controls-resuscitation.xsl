@@ -42,6 +42,7 @@
     xmlns:map="http://www.w3.org/2005/xpath-functions/map"
     xmlns:ns="urn:hl7-org:v3"
     xmlns:fr="urn:forge-strict:resuscitation"
+    xmlns:forge="urn:forge-strict"
     exclude-result-prefixes="#all">
 
   <xsl:mode name="fr:tag" on-no-match="shallow-copy"/>
@@ -170,9 +171,14 @@
     <xsl:sequence select="$e/ns:statusCode/@code ! lower-case(normalize-space(.))"/>
   </xsl:function>
 
+  <!--
+    Denied or cancelled. The renderer decides that for every page and writes it on the statement as the attribute verdict (HTML
+    policy rule 32). A relation has none, so its own negation is read. One that is unknown stays, with the words that nothing is
+    recorded, and so does work that was begun and broken off.
+  -->
   <xsl:function name="fr:denied" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="exists($e/@negationInd[not(normalize-space(.) = ('false', '0'))]) or fr:status($e) = ('cancelled', 'nullified')"/>
+    <xsl:sequence select="$e/@forge:verdict = ('denied', 'cancelled', 'not-given') or exists($e/@negationInd[not(normalize-space(.) = ('false', '0'))])"/>
   </xsl:function>
 
   <xsl:template match="ns:structuredBody//*[fr:denied(.)]" mode="fr:page" priority="3"/>

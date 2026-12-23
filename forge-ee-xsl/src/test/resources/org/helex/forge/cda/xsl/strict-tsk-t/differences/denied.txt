@@ -1,10 +1,14 @@
-# What the document denies or has cancelled has a mark in place of its name and results; the page shows it as a fact.
+# What the document denies or has cancelled has a mark in place of its name, its kind and its results; the page shows it as a fact.
 # The page says that lymphovascular invasion is present under diagnoses that record none.
 # A vaccination that is denied keeps its place in the order. The mark stands for the whole of it, beside its date.
 + Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
 + Diagnoos: [ei saa töödelda]
+- Diagnoosi liik: Põhihaigus
 - Diagnoos: J45 - Astma
++ Diagnoosi liik: [ei saa töödelda]
 + Diagnoos: [ei saa töödelda]
+- Diagnoosi liik: Põhihaigus
++ Diagnoosi liik: [ei saa töödelda]
 - Nimetus: kompuuter
 - Uuringu tulemus: kasvaja
 + Nimetus: [ei saa töödelda]
@@ -49,12 +53,12 @@
 + Objektiivne leid
 + [Kuupäev | Üldseisund | Üldseisundi kirjeldus]
 + Kuupäev: 10.01.2024
-+ Üldseisund: Üldseisund
++ Üldseisund: [ei saa töödelda]
 + Üldseisundi kirjeldus: [ei saa töödelda]
 + Antropomeetrilised näitajad
 + [Kuupäev | Antropomeetrilised näitajad | Tulem | Kirjeldus]
 + Kuupäev: 10.01.2024
-+ Antropomeetrilised näitajad: Kehakaal
++ Antropomeetrilised näitajad: [ei saa töödelda]
 + Tulem: [ei saa töödelda]
 - Põhidiagnoos: I21 - Infarkt
 - Prioriteet: A
@@ -68,12 +72,16 @@
 + Kehtivuse periood: 12.03.2024
 - Kehakaal: 80 kg, 81 kg
 + Kehakaal: [ei saa töödelda], 81 kg
+- Terviserisk: Kas suitsetate?
 - Vastus: Jah
++ Terviserisk: [ei saa töödelda]
 + Vastus: [ei saa töödelda]
 - TVL alguskuupäev: 01.01.2024
 - TVL lõpukuupäev: 10.01.2024
+- Põhihaiguse diagnoos: J10 - Gripp
 + TVL alguskuupäev: [ei saa töödelda]
 + TVL lõpukuupäev: [ei saa töödelda]
++ Põhihaiguse diagnoos: [ei saa töödelda]
 - Nimi: Mari Maasikas
 + Nimi: [ei saa töödelda]
 == lab
