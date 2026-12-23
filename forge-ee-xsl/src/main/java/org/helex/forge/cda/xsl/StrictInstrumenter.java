@@ -679,8 +679,8 @@ final class StrictInstrumenter {
     /**
      * After the variable that an older lab table is drawn from, what becomes of a result without the time it is placed by
      * (rule 26). Which time that is, the stylesheet says: in its {@code TimeKey}, or in the list of times it collects.
-     * It stands after the table, as does one that no row reads; the tables for the oldest documents and answers, whose
-     * columns it would move, refuse the first. True for a table with a row for each analysis and parameter.
+     * It stands after the table, as does one that no row reads. In the tables for the oldest documents and answers it would
+     * move the columns: a result without any time has the date of the document there, one with another time is refused. True for a table with a row for each analysis and parameter.
      */
     private static boolean dated(Element site, StrictCatalogue.Record record) {
         Element next = XSL.equals(site.getNamespaceURI()) ? (Element) nextElement(site) : null;
@@ -712,7 +712,9 @@ final class StrictInstrumenter {
         if (time == null && undated == null)
             throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
         if (undated != null) {
+            fromTheDatedDocument(site, data.isEmpty());
             refuseWhen(next, undated, "a lab result without one time that its table is ordered by");
+            writeDated(table(site), read);
             writeAfterTable(
                     table(site), data + "urn:entry//urn:observation[urn:value[" + SAYS + "]] except (" + read + ")");
             return false;
@@ -958,6 +960,19 @@ final class StrictInstrumenter {
         writeAfterTable(table, UNITS + "unplaced(" + sections + ", '" + by + "')");
     }
 
+    /** After a table for the oldest documents, a line for each result that stands there under the date of the document. */
+    private static void writeDated(Element table, String results) {
+        Document doc = table.getOwnerDocument();
+        Element each = doc.createElementNS(XSL, "xsl:for-each");
+        each.setAttribute("select", UNITS + "dated-lines(" + results + ")");
+        Element line = doc.createElementNS(null, "p");
+        Element text = doc.createElementNS(XSL, "xsl:value-of");
+        text.setAttribute("select", ".");
+        line.appendChild(text);
+        each.appendChild(line);
+        table.getParentNode().insertBefore(each, table.getNextSibling());
+    }
+
     /** After a lab table, the words for each of these results, with the name of its analysis (rule 26). */
     private static void writeAfterTable(Element table, String results) {
         Document doc = table.getOwnerDocument();
@@ -1023,6 +1038,32 @@ final class StrictInstrumenter {
     /** With two times a result would stand in the columns of both, one perhaps the date of another sample. */
     private static String notOnce(String time) {
         return "not(" + time + ") or count(distinct-values(" + time + ")) > 1";
+    }
+
+    /**
+     * The tables for the oldest documents and answers read a document in which a result without any time has the date of
+     * the document (rule 26). What they still refuse is a result that has a time, but not the one they go by. In the
+     * first answers a template of its own writes the headings of the days, and must read the same document.
+     */
+    private static void fromTheDatedDocument(Element variable, boolean byResult) {
+        var readers = new java.util.ArrayList<Element>();
+        if (byResult) {
+            Node loop = variable.getParentNode();
+            while (loop instanceof Element e && !"for-each".equals(e.getLocalName())) loop = loop.getParentNode();
+            if (loop instanceof Element e) readers.add(e);
+        } else {
+            readers.add(variable);
+            for (Element template : instructions(variable.getOwnerDocument().getDocumentElement(), "template"))
+                if ("AllTimes".equals(template.getAttribute("name")))
+                    for (Element data : instructions(template, "variable"))
+                        if (LAB_SECTION.equals(data.getAttribute("select"))) readers.add(data);
+        }
+        String sections = LAB_SECTION.substring(0, LAB_SECTION.indexOf('[') + 1);
+        if (readers.size() != (byResult ? 1 : 2)
+                || !readers.stream().allMatch(e -> e.getAttribute("select").startsWith(sections)))
+            throw new IllegalStateException("a lab table for the oldest documents without its section");
+        for (Element reader : readers)
+            reader.setAttribute("select", UNITS + "dated(., " + byResult + "())/" + reader.getAttribute("select"));
     }
 
     private static String undatedInList(Element list) {

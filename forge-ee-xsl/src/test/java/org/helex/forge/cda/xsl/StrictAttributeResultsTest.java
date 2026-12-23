@@ -1,6 +1,7 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -342,7 +343,9 @@ class StrictAttributeResultsTest {
                         number + reference("<value xsi:type=\"ST\">kuni 9</value>"),
                         number + reference("<text>kuni 9</text>"),
                         number + reference("<value xsi:type=\"ST\">100 - 200,0</value>"),
-                        number))
+                        number,
+                        number + reference("<text>100 - 200 g/L</text>"),
+                        number + reference(bounds("mg/L"))))
                     pages.put(
                             content,
                             sampled(
@@ -367,6 +370,12 @@ class StrictAttributeResultsTest {
                 // The same reference, written as a text: as if the result had none of its own.
                 assertEquals(page.get(5), page.get(4), where);
                 assertTrue(page.get(5).contains("5 g/L") && !page.get(5).contains(uncompared), where + page.get(5));
+                assertEquals(page.get(5), page.get(6), where);
+                // The same numbers in another unit than the result.
+                assertTrue(
+                        page.get(7).contains("5 g/L [võrdlemata: erinev ühik]")
+                                && marks(page.get(7)) == marks(page.get(0)),
+                        where + page.get(7));
             }
             // In the first answers the reference of the result is the one that the table reads.
             if (entry.matches("[67].0/vastusSaatekirjale.xsl"))
@@ -439,9 +448,48 @@ class StrictAttributeResultsTest {
             assertEquals(2, two.split("100 - 200", -1).length, entry + two);
             assertEquals(2, two.split("kuni 9", -1).length, entry + two);
             assertEquals(marks(pages.get(0)), marks(two), entry + two);
+            // A result of the parameter itself, one below it, and the reference of a third place: a row for each.
+            String shared = sampled(
+                    document,
+                    parameter(
+                            "Naatrium",
+                            TIME
+                                    + number
+                                    + reference("<text>kuni 9</text>")
+                                    + observation(TIME + number.replace("5", "6"))
+                                    + observation(range)),
+                    entry,
+                    9);
+            assertTrue(shared.matches(".*\\b5( g/L)? \\[võrdlemata\\].*"), entry + shared);
+            assertTrue(shared.matches(".*\\b6( g/L)? \\(!\\).*"), entry + shared);
+            assertEquals(marks(pages.get(0)), marks(shared), entry + shared);
+            // By its own upper bound, by that of the parameter, and by a reference that says nothing or the same.
+            String high = number.replace("\"5\"", "\"150\""),
+                    none = "<value xsi:type=\"IVL_PQ\" nullFlavor=\"UNK\"/>",
+                    nine = "<value xsi:type=\"IVL_PQ\"><high value=\"9\" unit=\"g/L\"/></value>";
+            int unmarked = marks(own(document, entry, high, "", range));
+            String above = own(document, entry, high, reference(nine), range);
+            assertEquals(unmarked + 1, marks(above), entry + above);
+            assertTrue(above.matches(".*\\b150( g/L)? \\(!\\).*"), entry + above);
+            assertEquals(unmarked, marks(own(document, entry, high, reference(none), "")), entry);
+            assertEquals(unmarked, marks(own(document, entry, high, reference(none), range)), entry);
+            assertEquals(pages.get(0), own(document, entry, number, reference(none), range), entry);
+            String same = own(document, entry, number, reference("<text>100 - 200 g/L</text>"), range);
+            assertFalse(same.contains("[võrdlemata]"), entry + same);
+            assertEquals(marks(pages.get(0)), marks(same), entry + same);
             assertTrue(marks(pages.get(0)) > 1, entry + pages.get(0));
         }
         assertEquals(15, seen.size(), seen + "");
+    }
+
+    /** The page of one result with this reference of its own, whose parameter has that one. */
+    private static String own(Document document, String entry, String result, String own, String range) {
+        return sampled(document, parameter("Naatrium", TIME + observation(TIME + result + own) + range), entry, 9);
+    }
+
+    private static String bounds(String unit) {
+        return "<value xsi:type=\"IVL_PQ\"><low value=\"100\" unit=\"" + unit + "\"/><high value=\"200\" unit=\"" + unit
+                + "\"/></value>";
     }
 
     private static int marks(String page) {

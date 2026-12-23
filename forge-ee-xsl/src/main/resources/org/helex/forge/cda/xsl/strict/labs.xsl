@@ -498,7 +498,8 @@
     <xsl:variable name="rden" select="fl:kids($ref, 'denominator')"/>
     <xsl:variable name="vden" select="fl:kids($v, 'denominator')"/>
     <xsl:choose>
-      <xsl:when test="empty($ref)"><xsl:sequence select="true()"/></xsl:when>
+      <!-- One that says nothing, as with a nullFlavor alone, is none (decided 2026-12-23). The page marks the result. -->
+      <xsl:when test="not(fl:says($ref))"><xsl:sequence select="true()"/></xsl:when>
       <xsl:otherwise>
         <!-- Correction row 17: a plain number written as text is compared like any other result. -->
         <xsl:variable name="plain" select="fl:plain($v) and fl:measured($ref)"/>
@@ -731,9 +732,10 @@
     <xsl:param name="reference" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="own" select="fl:ranges($v/..)"/>
+    <xsl:variable name="units" select="($v/.., $reference/..)/fl:kids(., 'value')/descendant-or-self::*/@unit/string()"/>
     <xsl:variable name="texts" select="if (exists($own ! fl:said(.)) or $own intersect $reference/..) then () else fl:kids($own, 'text')[matches(., '[0-9]')]"/>
     <xsl:sequence select="if (exists($reference) and exists($texts) and fl:says($v)
-        and string-join($texts ! fu:reference-key(.), '|') != fu:reference-key($reference)) then $texts else ()"/>
+        and string-join($texts ! fu:reference-key(fu:without-unit(., $units)), '|') != fu:reference-key(fu:without-unit($reference, $units))) then $texts else ()"/>
   </xsl:function>
 
   <!-- What stands after a result that is not compared with this reference, or '' for one that is. -->
@@ -971,7 +973,7 @@
     <xsl:param name="results" as="element()*"/>
     <xsl:variable name="number" select="fl:comparing($first, $second, $third, $results)"/>
     <xsl:variable name="any" select="if (exists($number)) then $number else fl:comparing($first, $second, $third, ())"/>
-    <!-- A null value has nothing to show, but the page marks a result beside it; one without a value it does not. -->
+    <!-- A null value has nothing to show, and no result is compared with it. -->
     <xsl:variable name="null" select="(($first, $second, $third)[fl:kids(fl:ranges(.), 'value')])[1]"/>
     <xsl:sequence select="if (exists($any)) then $any else if (exists($null)) then fl:ranges($null)
         else fl:either(fl:ranges($first), fl:either(fl:ranges($second), fl:ranges($third)))"/>
@@ -1001,7 +1003,7 @@
     <xsl:variable name="shown" select="fl:reference($ranges, $unit)"/>
     <xsl:variable name="texts" select="fl:notes((fl:ranges($holders) except $ranges) ! (fl:kids(., 'value')[1] ! (fl:attr(., 'displayName'), if (normalize-space(.) = '') then () else fl:text(.))[1],
          fl:first-text(fl:kids(., 'text'))))"/>
-    <xsl:variable name="read" select="fl:single(fl:kids($ranges, 'value'), 'reference values')"/>
+    <xsl:variable name="read" select="fl:single(fl:kids(fl:single($ranges, 'reference ranges'), 'value'), 'reference values')"/>
     <xsl:variable name="own" select="if (exists($results) and (every $v in $results satisfies exists(fl:own-texts($read, $v))))
         then fl:notes($results ! fl:own-texts($read, .) ! fl:first-text(.)) else ''"/>
     <xsl:sequence select="if ($own != '') then $own else $shown || (if ($texts = '' or $shown = '' or ends-with($shown, '&#10;')) then '' else '&#10;') || $texts"/>

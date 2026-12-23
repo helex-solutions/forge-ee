@@ -17,8 +17,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * HTML policy rule 26: a lab result without the time that its table has a column for is refused. The published page
- * leaves it out, and comparing with it cannot find this.
+ * HTML policy rule 26: a lab result without the time that its table has a column for has a line after the table, or in
+ * the oldest tables the date of the document or no page. The published page leaves it out, and comparing with it cannot
+ * find this.
  */
 class StrictDatedTest {
     private static final String SAMPLE = "sample";
@@ -232,6 +233,78 @@ class StrictDatedTest {
                         "777 888",
                         outcome(table, second -> time(second, other).remove()),
                         "without the time of the " + other);
+    }
+
+    /**
+     * In the tables of the oldest documents and answers a result without any time stands under the date of the document
+     * (product owner, 2026-12-23), and the other result stays where it was. One that has another time is still refused,
+     * and so is one in a document whose own date is none.
+     */
+    @ParameterizedTest
+    @MethodSource("tables")
+    void aResultWithoutAnyTimeHasTheDateOfAnOldDocument(Table table) throws Exception {
+        Consumer<Element> dated = second -> date(second, "20200410143000+0300"),
+                without = dated.andThen(second -> times(second).forEach(Element::remove)),
+                unknown =
+                        dated.andThen(second -> times(second)
+                                .forEach(time -> time.removeAttr("value").attr("nullFlavor", "UNK")));
+        boolean oldest = unplaced(table).equals("UNSAFE_FIDELITY");
+        for (var change : List.of(without, unknown)) {
+            if (!oldest) {
+                assertEquals("777 words", outcome(table, change));
+                continue;
+            }
+            assertEquals("777 888", outcome(table, change));
+            var page = page(table, change);
+            assertEquals("03.04.2020", dayOf(page, "777"));
+            assertEquals("10.04.2020", dayOf(page, "888"));
+            // Or the reader would take that day for the day of the sample.
+            assertEquals(1, page.text().split(OF_THE_DOCUMENT, -1).length - 1, page.text());
+        }
+        if (!oldest) return;
+        assertEquals("05.04.2020", dayOf(page(table, dated), "888"));
+        assertFalse(page(table, dated).text().contains("dokumendi kuupäev."));
+        // Another result of the same parameter with that very day: the two would read as one.
+        if (table.time().equals(RESULT))
+            assertEquals("777 words", outcome(table, without.andThen(second -> {
+                Element relation = result(second).closest("entryRelationship"), other = relation.clone();
+                relation.after(other);
+                Element value = other.selectFirst("observation > value").text("999");
+                value.before("<effectiveTime value=\"20200410\"/>");
+            })));
+        for (String none : List.of("", "20149999", "2020"))
+            assertEquals("UNSAFE_FIDELITY", outcome(table, without.andThen(second -> date(second, none))), none);
+        for (String other : List.of(SAMPLE, ANALYSIS, RESULT))
+            if (!other.equals(table.time()))
+                assertEquals(
+                        "UNSAFE_FIDELITY",
+                        outcome(table, second -> {
+                            Element kept = time(second, other);
+                            for (Element time : times(second)) if (time != kept) time.remove();
+                        }),
+                        "with the time of the " + other);
+    }
+
+    private static final String OF_THE_DOCUMENT = "kuupäev \\[ei ole märgitud\\]; tabelis on dokumendi kuupäev\\.";
+
+    private static void date(Element entry, String date) {
+        entry.ownerDocument().selectFirst("ClinicalDocument > effectiveTime").attr("value", date);
+    }
+
+    /** The day at the head of the column in which this result stands. */
+    private static String dayOf(org.jsoup.nodes.Document page, String result) {
+        Element cell = page.select("td").stream()
+                .filter(td -> td.text().matches(result + "( .*)?"))
+                .findFirst()
+                .orElseThrow();
+        int fromTheEnd = cell.parent().childrenSize() - cell.elementSiblingIndex();
+        Element heads = cell.closest("table").select("tr").stream()
+                .filter(row -> row.text().contains("04.2020"))
+                .findFirst()
+                .orElseThrow();
+        return heads.child(heads.childrenSize() - fromTheEnd)
+                .text()
+                .replaceAll(".*?(\\d\\d\\.\\d\\d\\.\\d{4}).*", "$1");
     }
 
     /** A time without a value took the column from the one after it, and a result stood under the day of another. */
