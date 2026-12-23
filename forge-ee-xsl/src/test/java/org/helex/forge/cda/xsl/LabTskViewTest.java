@@ -99,6 +99,19 @@ class LabTskViewTest {
     void theSameTableAsThePage() throws Exception {
         for (String version : VERSIONS) {
             for (String name : SAME) {
+                // One of its analyses has no time at all, where the page writes nothing.
+                if (name.equals("groups")) {
+                    List<String> lines = LabTskTable.lines(baseline("case__" + version + "_" + name)).stream()
+                            .map(line -> line.replaceFirst("^# +\\|", "# [ei ole märgitud] |"))
+                            .toList();
+                    assertEquals(
+                            1,
+                            lines.stream()
+                                    .filter(line -> line.contains("märgitud"))
+                                    .count());
+                    assertEquals(lines, strict(version, name));
+                    continue;
+                }
                 assertNull(
                         LabTable.difference(
                                 baseline("case__" + version + "_" + name),
