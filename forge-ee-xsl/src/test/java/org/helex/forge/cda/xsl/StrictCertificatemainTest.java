@@ -327,7 +327,6 @@ class StrictCertificatemainTest {
                         "forge-not-recorded",
                         "forge-texts",
                         "forge-will",
-                        "forge-whole-will",
                         "forge-decision",
                         "forge-ends",
                         "forge-health-decision",
@@ -577,8 +576,8 @@ class StrictCertificatemainTest {
             assertWholeText(
                     replaced(sample(version, SHARING + "valisriigis-4.0"), "</text>", change + "</text>"),
                     version + " " + change);
-            // A refusal whose text the published page does not show whole has its title and the words alone.
-            assertRefusedAlone(replaced(refusal, "</text>", change + "</text>"), version + " " + change);
+            // So does a refusal, below the line that names it.
+            assertRefusedWhole(replaced(refusal, "</text>", change + "</text>"), version + " " + change);
         }
         byte[] consent = sample(version, SHARING + "valisriigis-4.0");
         byte[] unnamed = replaced(consent, "(?s)<entry\\b.*?</entry>", "");
@@ -591,11 +590,15 @@ class StrictCertificatemainTest {
             assertTrue(entry.contains(part), part + ": " + entry);
     }
 
-    private static void assertRefusedAlone(byte[] cda, String what) {
-        String page = marked(cda, 1, what);
+    /** Every decision is a refusal: its line once, directly above the whole text, and no country beside it. */
+    private static void assertRefusedWhole(byte[] cda, String what) throws Exception {
+        assertWholeText(cda, what);
+        String page = squeezed(strict(cda).body().text());
+        assertFalse(page.contains(WORDS), what + ": " + page);
+        assertEquals(1, count(page, "Otsus: "), what + ": " + page);
         assertTrue(
-                page.endsWith("Tahteavaldus isikuandmete töötlemiseks välisriigis " + WORDS)
-                        || page.endsWith("Nõusolek terviseandmete piiriüleseks kasutamiseks " + WORDS),
+                page.contains("Tahteavaldus isikuandmete töötlemiseks välisriigis Otsus: keeldumine ")
+                        || page.contains("Nõusolek terviseandmete piiriüleseks kasutamiseks Otsus: keeldumine "),
                 what + ": " + page);
     }
 
@@ -682,7 +685,7 @@ class StrictCertificatemainTest {
                         && change[0].contains("<caption>")) continue;
                 String what = version + " " + will.getKey() + " " + change[1];
                 byte[] changed = replaced(will.getValue(), change[0], change[1]);
-                if (will.getKey().contains("tyhistamine")) assertRefusedAlone(changed, what);
+                if (will.getKey().contains("tyhistamine")) assertRefusedWhole(changed, what);
                 else assertWholeText(changed, what);
             }
         }
@@ -794,11 +797,11 @@ class StrictCertificatemainTest {
             for (var shape : shapes.entrySet()) {
                 String what = version + ", " + text.getKey() + ", " + shape.getKey();
                 byte[] changed = (byte[]) shape.getValue()[0];
-                String page = marked(changed, (int) shape.getValue()[1], what);
                 if (shape.getKey().equals("all refused")) {
-                    assertRefusedAlone(changed, what);
+                    assertRefusedWhole(changed, what);
                     continue;
                 }
+                String page = marked(changed, (int) shape.getValue()[1], what);
                 assertWholeText(changed, what);
                 // The words say which country they are about, when the document does.
                 assertEquals(
@@ -827,7 +830,7 @@ class StrictCertificatemainTest {
         assertEquals(3, count(page, "Riik:"), page);
         // The refusal in the form of 7.0, whose entry has no country and whose text reads as a consent.
         byte[] later = sample(version, SHARING + "valisriigis_ei-7.0");
-        assertRefusedAlone(later, version + " in the form of 7.0");
+        assertRefusedWhole(later, version + " in the form of 7.0");
         // Beside a consent it stays, and the words with it.
         byte[] both = replaced(
                 later,

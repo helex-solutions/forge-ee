@@ -802,32 +802,10 @@
     but no country. The countries listed here have no such form, so a country stands here for a consent alone, and an
     entry with another decision has the unprocessable words above the text, beside its country.
 
-    When such a declaration refuses everything, its title and the words stand alone, as from 7.0 on: its text may read as
-    a consent. This does not hold for one that the published page shows as a whole, which does not come here.
+    When such a declaration refuses everything, the line with the decision stands directly above its text, which may read as
+    a consent (product owner, 2026-12-23). From 7.0 on the text of a refusal is left out.
   -->
   <xsl:template name="forge-will">
-    <xsl:param name="undecided" select="false()"/>
-    <xsl:param name="unclear" select="false()"/>
-    <xsl:param name="decided" select="false()"/>
-    <xsl:param name="entries" select="$undecided or $unclear"/>
-    <xsl:param name="lines" as="element()*"/>
-    <xsl:choose>
-      <xsl:when test="not($undecided) and ends-with(forge:type(.), '.270') and not(forge:type(.) = $forge-from-text)
-          and not(.//@negationInd != 'true') and not(urn:component/urn:section/urn:entry[not(.//@negationInd)])">
-        <xsl:call-template name="forge-refused"/>
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:call-template name="forge-whole-will">
-          <xsl:with-param name="undecided" select="$undecided"/>
-          <xsl:with-param name="unclear" select="$unclear"/>
-          <xsl:with-param name="decided" select="$decided"/>
-          <xsl:with-param name="entries" select="$entries"/>
-          <xsl:with-param name="lines" select="$lines"/>
-        </xsl:call-template>
-      </xsl:otherwise>
-    </xsl:choose>
-  </xsl:template>
-  <xsl:template name="forge-whole-will">
     <xsl:param name="undecided" select="false()"/>
     <xsl:param name="unclear" select="false()"/>
     <xsl:param name="decided" select="false()"/>
@@ -862,7 +840,7 @@
             <!-- What the words stand for: each decision that is not clear, else the section; and each section inside it. -->
             <xsl:variable name="marked" select="
                 (if ($undecided or exists($lines)) then ()
-                 else if ($cross-border) then (urn:entry[not(urn:act[urn:code/@code = '64292-6']/@negationInd = 'false') or .//@negationInd != 'false' or forge:doubtful(.)], .[not(urn:entry)][$unclear])
+                 else if ($cross-border) then (urn:entry[not($decided and .//@negationInd = 'true' and not(.//@negationInd != 'true') and not(forge:doubtful(.)))][not(urn:act[urn:code/@code = '64292-6']/@negationInd = 'false') or .//@negationInd != 'false' or forge:doubtful(.)], .[not(urn:entry)][$unclear])
                  else if ($unclear) then (urn:entry/urn:act[not(@negationInd = ('true', 'false'))], .[not(urn:entry/urn:act)],
                      .[urn:entry/urn:act]/urn:entry[not(urn:act[not(@negationInd = ('true', 'false'))])][forge:doubtful(.)])
                  else ()), urn:component//urn:section[empty($lines)]"/>

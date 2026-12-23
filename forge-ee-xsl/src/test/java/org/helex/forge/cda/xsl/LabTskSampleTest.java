@@ -170,35 +170,41 @@ class LabTskSampleTest {
                 lines(version, 1, analysis("main", FIRST + sample("201404010800", "U", "Uriin") + result("1", ""))));
     }
 
-    /** Without a sample and a time of the analysis its parts give the day, and parts of several days have the words. */
+    /** Without a sample and a time of the analysis each result stands under its own day, or that of what is round it. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
-    void partsOfSeveralDaysHaveNoDay(String version) throws Exception {
+    void partsOfSeveralDaysStandUnderTheirOwn(String version) throws Exception {
         String first = "<effectiveTime value=\"201404010800\"/>";
         String noon = "<effectiveTime value=\"201404011200\"/>";
         String third = "<effectiveTime value=\"201404030800\"/>";
         List<String> both = List.of("1 panel", "2 a: 1, mmol/L", "2 b: 2, mmol/L");
-        String[][] cases = {
-            {"01.04.2014", first + result("1", ""), noon + result("2", "")},
-            {WORDS, first + result("1", ""), third + result("2", "")},
-            {WORDS, third + result("1", ""), first + result("2", "")},
-            // The times of the results, where a part has none.
-            {WORDS, result("1", first), result("2", third)},
-            {"01.04.2014", result("1", first), result("2", noon)}
-        };
-        for (String[] one : cases) {
-            var expected = new ArrayList<>(List.of("# " + one[0] + " |"));
+        for (String[] one : new String[][] {
+            {first + result("1", ""), noon + result("2", "")}, {result("1", first), result("2", noon)}
+        }) {
+            var expected = new ArrayList<>(List.of("# 01.04.2014 |"));
             expected.addAll(both);
-            assertEquals(
-                    expected,
-                    lines(
-                            version,
-                            one[0].equals(WORDS) ? 1 : 0,
-                            undated("panel", sub("a", one[1]) + sub("b", one[2]))));
+            assertEquals(expected, lines(version, 0, undated("panel", sub("a", one[0]) + sub("b", one[1]))));
         }
+        // On the part, on the result, and in either order.
+        String a1 = sub("a", first + result("1", "")), a2 = sub("a", result("1", first));
+        String b1 = sub("b", third + result("2", "")), b2 = sub("b", result("2", third));
+        for (String parts : List.of(a1 + b1, b1 + a1, a2 + b2, a1 + b2, b2 + a2))
+            assertEquals(
+                    List.of(
+                            "# 03.04.2014 |",
+                            "1 panel",
+                            "2 b: 2, mmol/L",
+                            "# 01.04.2014 |",
+                            "1 panel",
+                            "2 a: 1, mmol/L"),
+                    lines(version, 0, undated("panel", parts)));
+        // Two results of one part, which would share a row.
+        assertEquals(
+                List.of("# 03.04.2014 |", "1 panel", "2 a: 2, mmol/L", "# 01.04.2014 |", "1 panel", "2 a: 1, mmol/L"),
+                lines(version, 0, undated("panel", sub("a", result("1", first) + result("2", third)))));
         // A part without a result gives no day to the result of another.
         List<String> alone = lines(version, 0, undated("panel", sub("a", first + result("1", "")) + sub("b", third)));
-        assertEquals("# 01.04.2014 |", alone.get(0), alone::toString);
+        assertEquals(List.of("# 03.04.2014 |", "1 panel", "2 b", "# 01.04.2014 |", "1 panel", "2 a: 1, mmol/L"), alone);
         // The time of the analysis and a sample each go before the parts.
         String parts = sub("a", first + result("1", "")) + sub("b", third + result("2", ""));
         assertEquals(
@@ -206,17 +212,19 @@ class LabTskSampleTest {
         assertEquals(
                 "# 01.04.2014 | VERI",
                 lines(version, 0, undated("panel", FIRST + parts)).get(0));
-        // Where one part has a sample, the others still have no day.
+        // Where one part has a sample, the others keep their own days.
         assertEquals(
                 List.of(
-                        "# 01.04.2014 | VERI",
+                        "# 03.04.2014 |",
                         "1 panel",
-                        "2 s: 3, mmol/L",
-                        "# " + WORDS + " |",
+                        "2 b: 2, mmol/L",
+                        "# 01.04.2014 |",
                         "1 panel",
                         "2 a: 1, mmol/L",
-                        "2 b: 2, mmol/L"),
-                lines(version, 1, undated("panel", parts + sub("s", FIRST + result("3", "")))));
+                        "# 01.04.2014 | VERI",
+                        "1 panel",
+                        "2 s: 3, mmol/L"),
+                lines(version, 0, undated("panel", sub("s", FIRST + result("3", "")) + parts)));
     }
 
     /** The day of a sample of one part is not that of a result that has none, whether this has a time of its own or not. */
@@ -224,7 +232,8 @@ class LabTskSampleTest {
     @ValueSource(strings = {"8.0", "9.0"})
     void theSampleOfAnotherPartIsNoDay(String version) throws Exception {
         String sampled = sub("s", FIRST + result("3", ""));
-        for (String time : List.of("", "<effectiveTime value=\"201404010900\"/>")) {
+        for (String time : List.of("", "<effectiveTime value=\"201403310900\"/>")) {
+            String day = time.isEmpty() ? "[ei ole märgitud]" : "31.03.2014";
             String bare = sub("a", time + result("1", ""));
             for (String parts : List.of(sampled + bare, bare + sampled))
                 assertEquals(
@@ -232,10 +241,10 @@ class LabTskSampleTest {
                                 "# 01.04.2014 | VERI",
                                 "1 panel",
                                 "2 s: 3, mmol/L",
-                                "# " + WORDS + " |",
+                                "# " + day + " |",
                                 "1 panel",
                                 "2 a: 1, mmol/L"),
-                        lines(version, 1, undated("panel", parts)));
+                        lines(version, 0, undated("panel", parts)));
         }
         // With a time of the analysis the result has that day; with a sample for each nothing is open.
         assertEquals(
@@ -280,7 +289,7 @@ class LabTskSampleTest {
         }
     }
 
-    /** A result far below the analysis has a day too, and one that is not that of its part has the words. */
+    /** A result far below the analysis has its own day too, and one that has none has not that of another part. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
     void noResultStandsUnderTheDayOfAnotherPart(String version) throws Exception {
@@ -288,35 +297,40 @@ class LabTskSampleTest {
         String third = "<effectiveTime value=\"201404030800\"/>";
         String range = "<effectiveTime><low value=\"20140401\"/></effectiveTime>";
         String none = "[ei ole märgitud]";
-        String[][] cases = {
-            // An organism without a time, and two antibiotics of their own days below it.
-            {
-                WORDS,
-                sub("org", result("9", "") + sub("ab1", third + result("1", "")) + sub("ab2", first + result("2", "")))
-            },
-            {"03.04.2014", sub("org", result("9", "") + sub("ab1", third + result("1", "")))},
-            {WORDS, sub("x", first + result("1", "")) + sub("org", sub("ab1", result("2", third)))},
-            // The observation has another time than its part.
-            {WORDS, sub("x", first + result("1", third))},
-            {WORDS, sub("x", first + result("1", range))},
-            {"01.04.2014", sub("x", first + result("1", first))},
-            // A part without a result gives no day.
-            {none, sub("a", result("1", "")) + sub("b", third)},
-            {none, sub("b", third) + sub("a", result("1", ""))},
-            // The result stands on the part itself.
-            {WORDS, sub("a", first + VALUE) + sub("b", result("2", third))},
-            {"01.04.2014", sub("a", first + VALUE)}
-        };
-        for (String[] one : cases) {
-            List<String> shown = lines(version, one[0].equals(WORDS) ? 1 : 0, undated("panel", one[1]));
-            assertEquals("# " + one[0] + " |", shown.get(0), one[1] + shown);
+        Map<String, List<String>> cases = new java.util.LinkedHashMap<>();
+        // An organism without a time, and two antibiotics of their own days below it.
+        cases.put(
+                sub("org", result("9", "") + sub("ab1", third + result("1", "")) + sub("ab2", first + result("2", ""))),
+                List.of("03.04.2014", "01.04.2014", none));
+        cases.put(sub("org", result("9", "") + sub("ab1", third + result("1", ""))), List.of("03.04.2014", none));
+        cases.put(
+                sub("x", first + result("1", "")) + sub("org", sub("ab1", result("2", third))),
+                List.of("03.04.2014", "01.04.2014"));
+        // The day of the part is that of what stands below it without one.
+        cases.put(sub("org", first + sub("ab1", result("2", ""))), List.of("01.04.2014"));
+        // The observation has another time than its part, and one that names no day.
+        cases.put(sub("x", first + result("1", third)), List.of("03.04.2014"));
+        cases.put(sub("x", first + result("1", range)), List.of(WORDS));
+        cases.put(sub("x", first + result("1", first)), List.of("01.04.2014"));
+        // An analysis without a result gives no day to another.
+        cases.put(sub("a", result("1", "")) + sub("b", third), List.of("03.04.2014", none));
+        cases.put(sub("b", third) + sub("a", result("1", "")), List.of("03.04.2014", none));
+        // The result stands on the part itself.
+        cases.put(sub("a", first + VALUE) + sub("b", result("2", third)), List.of("03.04.2014", "01.04.2014"));
+        cases.put(sub("a", first + VALUE), List.of("01.04.2014"));
+        for (var one : cases.entrySet()) {
+            List<String> shown = lines(version, one.getValue().contains(WORDS) ? 1 : 0, undated("panel", one.getKey()));
+            assertEquals(
+                    one.getValue().stream().map(day -> "# " + day + " |").toList(),
+                    shown.stream().filter(line -> line.startsWith("#")).toList(),
+                    one.getKey() + shown);
         }
         // A sample above a result on the part itself is one of another part too.
         for (String time : List.of(first, "")) {
             List<String> shown =
-                    lines(version, 1, undated("panel", sub("a", THIRD + VALUE) + sub("b", time + result("2", ""))));
+                    lines(version, 0, undated("panel", sub("a", THIRD + VALUE) + sub("b", time + result("2", ""))));
             assertEquals(
-                    List.of("# 03.04.2014 | VERI", "# " + WORDS + " |"),
+                    List.of("# 03.04.2014 | VERI", "# " + (time.isEmpty() ? none : "01.04.2014") + " |"),
                     shown.stream().filter(line -> line.startsWith("#")).toList(),
                     shown::toString);
         }
@@ -345,15 +359,18 @@ class LabTskSampleTest {
         assertEquals(
                 List.of("# 01.04.2014 | VERI", none + " VERI"),
                 material.stream().filter(line -> line.startsWith("#")).toList());
-        // The time of the analysis is that of both, and of several days nobody can tell anything.
+        // The time of the analysis is that of both. Beside several days it stands apart as well.
         assertEquals(
                 "# 05.04.2014 |",
                 lines(version, 0, analysis("panel", bare + dated)).get(0));
         List<String> several = lines(
                 version,
-                1,
+                0,
                 undated("panel", bare + dated + sub("c", "<effectiveTime value=\"201404030800\"/>" + result("3", ""))));
-        assertEquals(1, several.stream().filter(line -> line.startsWith("#")).count(), several::toString);
+        assertEquals(
+                List.of("# 03.04.2014 |", "# 01.04.2014 |", none),
+                several.stream().filter(line -> line.startsWith("#")).toList(),
+                several::toString);
     }
 
     /** A text with the unit 1 in a second value is a result like any other, at each level. */
