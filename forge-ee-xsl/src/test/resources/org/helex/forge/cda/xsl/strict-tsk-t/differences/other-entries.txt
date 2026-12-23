@@ -1,0 +1,85 @@
+# Entries of a kind the page has no place for are marked, and sections within are shown; the page leaves both out.
+# The text of a prescription and the hours between two doses are shown.
++ Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
+- ## Uuringud
+- [Kuupäev | Nimetus | Paige | Uuringu kirjeldus | Uuringu tulemus | Viide]
+- Nimetus: Rühm
++ ### Osa 64572001
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ### Osa PROC
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ### Osa SUR
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
+- Toimeaine: tekstiga
++ Toimeaine: tekstiga / võtta koos toiduga
++ Annustamine: Periood: 8 h
++ ### Osa DRUG
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ### Osa ANA
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ### Osa IMM
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ [ei saa töödelda]
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Kaebused
++ ### Sees
++ Sees olev tekst.
++ [ei saa töödelda]
+- ## Kiirabikaardid
+- [Kuupäev | Põhidiagnoos | Prioriteet | Visiidi tulemus | Viide]
+- Põhidiagnoos: -
+- Prioriteet: -
++ seisund sõnades
++ ### Leid
++ [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ### Osa EC
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ### Osa BKG
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ### Osa REF
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ### Osa METRICS
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ## Terviseriskid
++ Tervisedeklaratsiooni kuupäev: 10.01.2024
++ riske ei ole
++ ### Osa 228272008
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ### Osa DOC
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
++ ### Osa PRF
++ Rühm: [ei saa töödelda]
++ ### Sees
++ Sees olev tekst.
+== lab

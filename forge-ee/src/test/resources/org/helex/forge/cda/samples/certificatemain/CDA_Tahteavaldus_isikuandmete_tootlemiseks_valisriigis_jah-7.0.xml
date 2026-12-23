@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--<?xml-stylesheet type="text/xsl" href="../Schema/XSL/certificatemain.xsl"?>-->
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/certificatemain.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Standard: ST_tahteavaldus isikuandmete töötlemiseks välisriigis-->
+	<!-- dokumendi tüüp (tehniline) -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Standardi versiooni number: Nõusolek terviseandmete piiriüleseks kasutamiseks, versioon nr 2-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.270.2"/>
+	<!-- dokumendi number -->
+	<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="999"/>
+	<!-- dokumendi tüüp: 57016-8 -->
+	<code code="57016-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Privacy Policy Acknowledgement Document"/>
+	<!-- dokumendi nimetus -->
+	<title>Nõusolek terviseandmete piiriüleseks kasutamiseks</title>
+	<!-- dokumendi koostamise kuupäev-->
+	<effectiveTime value="200705051755"/>
+	<!-- konfidentsiaalsuse tunnus -->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud"/>
+	<!-- dokumendi keel -->
+	<languageCode code="EST"/>
+	<!-- -dokumendi versiooni number -->
+	<versionNumber value="1"/>
+	<!-- PATSIENDI ANDMED ALGUS-->
+	<recordTarget typeCode="RCT">
+		<!-- dokumendiga seotud patsiendi roll -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi isikukood -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- patsiendi nimi algus -->
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+				</name>
+				<!-- patsiendi nimi lõpp-->
+				<!-- sugu , kui ei ole teada siis <administrativeGenderCode nullFlavor="NA"/>-->
+				<administrativeGenderCode code="N" codeSystem="1.3.6.1.4.1.28284.6.2.3.16.1" codeSystemName="Sugu" displayName="naine"/>
+				<!-- sünniaeg , kui ei ole teada siis <birthTime nullFlavor="NA"/>-->
+				<birthTime value="19890505"/>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- PATSIENDI JA USALDUSISIKU ANDMED LÕPP-->
+	<!-- DOKUMENDI AUTOR ALGUS -->
+	<author typeCode="AUT">
+		<!-- dokumendi koostamise aeg-->
+		<time value="200705051755"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- dokumendi vastutav autor (patsient, patsiendi esindaja) isikukood-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!--  nime algus-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!--  perekonnanimi-->
+					<family>Cuusk</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+				<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+				<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- DOKUMENDI AUTOR LÕPP-->
+	<!--DOKUMENDI SISESTAJA ALGUS-->
+	<dataEnterer>
+		<!-- dokumendi koostamise aeg-->
+		<time value="200705051755"/>
+		<assignedEntity>
+			<!-- dokumendi sisestaja (patsient, patsiendi esindaja või volitatud töötaja) isikukood-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<assignedPerson>
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!--  perekonnanimi-->
+					<family>Cuusk</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+				<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+				<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+			</representedOrganization>
+		</assignedEntity>
+	</dataEnterer>
+	<!--DOKUMENDI SISESTAJA LÕPP-->
+	<!-- VASTUTAJA ANDMED - vastutav autor-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja isikukood-->
+				<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+				<!-- vastutaja nimi-->
+				<name>Ly Cuusk</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- VASTUTAJA ANDMED LÕPP-->
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component typeCode="COMP">
+				<!--Mall: Terhishoiuteenuse tahte sektsioon [1]-->
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- sektsiooni kodeering "WILL"  [1]-->
+					<code code="WILL" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Tahteavaldus tervishoiuteenuse osutamiseks"/>
+					<!-- sektsiooni pealkiri  [1]-->
+					<title>Nõusolek terviseandmete piiriüleseks kasutamiseks</title>
+					<!--sektsiooni sisu inimloetaval kujul  [1]-->
+					<text>
+						<paragraph>
+						<caption>Siia tuleb pealkiri:...</caption>
+							<content>
+								Siia tuleb nõusoleku tekst.... 
+							</content>
+						</paragraph>
+					</text>
+					<!--Tervishoiuteenuse tahteavalduse liik otsusega [1]-->
+					<entry typeCode="COMP">
+						<!--tahteavalduse olek [1] : negationInd="false" näitab nõusolekut,  negationInd="true" näitab nõusolekust keeldumist-->
+						<act classCode="CONS" moodCode="EVN" negationInd="false">
+							<!--tervishoiuteenuse tahteavalduse liik otsusega [1]-->
+							<code code="64292-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Release of information consent"/>
+						</act>
+					</entry>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>			

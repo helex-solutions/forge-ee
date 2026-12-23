@@ -1,0 +1,32 @@
+# The main diagnosis is the one the document calls so; the page takes the first.
+# The page says that lymphovascular invasion is present under diagnoses that record none.
+- Põhidiagnoos: E10 - Diabeet
++ Põhidiagnoos: C18 - Vähk
++ ### DGN
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Põhidiagnoos: E10 - Diabeet
++ Põhidiagnoos: C18 - Vähk A, C50 - Vähk B
++ ### DGN
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Põhidiagnoos: E10 - Diabeet
++ Põhidiagnoos: [ei ole märgitud]
+- Põhihaigus
+- [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ ### DGN
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+== lab

@@ -1,0 +1,46 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014",
+      "raw": "16.05.2014"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "comma in a bound",
+        "raw": "comma in a bound"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3.2",
+          "raw": "3.2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3,5 - 5.1",
+        "raw": "3,5 - 5.1\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

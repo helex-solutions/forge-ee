@@ -39,6 +39,7 @@ missing	7.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict
 missing	7.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
 missing	7.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
 missing	7.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.0/ambulatoorne.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling
 missing	8.0/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
 missing	8.0/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
 missing	8.0/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
@@ -46,6 +47,7 @@ missing	8.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict
 missing	8.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
 missing	8.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
 missing	8.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.1/ambulatoorne.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling
 missing	8.1/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
 missing	8.1/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
 missing	8.1/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
@@ -53,6 +55,7 @@ missing	8.1/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict
 missing	8.1/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
 missing	8.1/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
 missing	8.1/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	8.1/paevaravi.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling
 missing	8.1/paevaravi.xsl	Digiloo haigusjuhtumi nr 31 200. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
 missing	8.1/paevaravi.xsl	Kuva külastused	link that opens content the strict page shows
 missing	8.1/paevaravi.xsl	Näita kõiki andmeid	link that opens content the strict page shows
@@ -60,6 +63,7 @@ missing	8.1/paevaravi.xsl	Vaata kirjeldust	link that opens content the strict pa
 missing	8.1/paevaravi.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
 missing	8.1/paevaravi.xsl	Vaata täpsustust	link that opens content the strict page shows
 missing	8.1/paevaravi.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	9.0/ambulatoorne.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling
 missing	9.0/ambulatoorne.xsl	Digiloo haigusjuhtumi nr 31 300. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
 missing	9.0/ambulatoorne.xsl	Kuva visiidid	link that opens content the strict page shows
 missing	9.0/ambulatoorne.xsl	Näita kõiki andmeid	link that opens content the strict page shows
@@ -67,6 +71,7 @@ missing	9.0/ambulatoorne.xsl	Vaata kirjeldust	link that opens content the strict
 missing	9.0/ambulatoorne.xsl	Vaata lisavahendeid ja kirjeldusi	link that opens content the strict page shows
 missing	9.0/ambulatoorne.xsl	Vaata täpsustust	link that opens content the strict page shows
 missing	9.0/ambulatoorne.xsl	Vaata ülesvõtte andmeid	link that opens content the strict page shows
+missing	9.0/paevaravi.xsl	4.0 - 10.0 referentsväärtuse tõlgendus	the unit of the reference stands after its number, since the result has it in another spelling
 missing	9.0/paevaravi.xsl	Digiloo haigusjuhtumi nr 31 200. Väljavõte *	header of a partial print; repeats the identifiers of the full header, which is kept
 missing	9.0/paevaravi.xsl	Kuva külastused	link that opens content the strict page shows
 missing	9.0/paevaravi.xsl	Näita kõiki andmeid	link that opens content the strict page shows
@@ -163,3 +168,21 @@ unreached	8.1/ambulatoorne.xsl	R707c16e20914	older lab table, for a document who
 unreached	8.1/ambulatoorne.xsl	R873c33cc7a52	a result of the lab table; the note before the table is about it
 unreached	9.0/ambulatoorne.xsl	Ra891a024240a	older lab table, for a document whose version ends in 0 to 3; it marks no abnormal result, which a note before the table says (HTML policy rule 14)
 unreached	9.0/ambulatoorne.xsl	Re3e3a15e0de5	a result of the lab table; the note before the table is about it
+spaced	5.1/ambulatoorne.xsl	Diastoolne, parem käsi: 109mmHg	Diastoolne, parem käsi: 109 mmHg
+spaced	5.1/ambulatoorne.xsl	Diastoolne, vasak käsi: 100mmHg	Diastoolne, vasak käsi: 100 mmHg
+spaced	5.1/ambulatoorne.xsl	Pulss ehk löögisagedus: 651/min	Pulss ehk löögisagedus: 65 1/min
+spaced	5.1/ambulatoorne.xsl	Diastoolne, parem käsi: 110mmHg	Diastoolne, parem käsi: 110 mmHg
+spaced	5.1/ambulatoorne.xsl	Diastoolne, vasak käsi: 101mmHg	Diastoolne, vasak käsi: 101 mmHg
+spaced	5.1/ambulatoorne.xsl	Süstoolne, parem käsi: 163mmHg	Süstoolne, parem käsi: 163 mmHg
+spaced	5.1/ambulatoorne.xsl	Süstoolne, vasak käsi: 160mmHg	Süstoolne, vasak käsi: 160 mmHg
+spaced	5.1/ambulatoorne.xsl	Süstoolne, parem käsi: 165mmHg	Süstoolne, parem käsi: 165 mmHg
+spaced	5.1/ambulatoorne.xsl	Süstoolne, vasak käsi: 161mmHg	Süstoolne, vasak käsi: 161 mmHg
+spaced	5.2/ambulatoorne.xsl	Diastoolne, parem käsi: 109mmHg	Diastoolne, parem käsi: 109 mmHg
+spaced	5.2/ambulatoorne.xsl	Diastoolne, vasak käsi: 100mmHg	Diastoolne, vasak käsi: 100 mmHg
+spaced	5.2/ambulatoorne.xsl	Pulss ehk löögisagedus: 651/min	Pulss ehk löögisagedus: 65 1/min
+spaced	5.2/ambulatoorne.xsl	Diastoolne, parem käsi: 110mmHg	Diastoolne, parem käsi: 110 mmHg
+spaced	5.2/ambulatoorne.xsl	Diastoolne, vasak käsi: 101mmHg	Diastoolne, vasak käsi: 101 mmHg
+spaced	5.2/ambulatoorne.xsl	Süstoolne, parem käsi: 163mmHg	Süstoolne, parem käsi: 163 mmHg
+spaced	5.2/ambulatoorne.xsl	Süstoolne, vasak käsi: 160mmHg	Süstoolne, vasak käsi: 160 mmHg
+spaced	5.2/ambulatoorne.xsl	Süstoolne, parem käsi: 165mmHg	Süstoolne, parem käsi: 165 mmHg
+spaced	5.2/ambulatoorne.xsl	Süstoolne, vasak käsi: 161mmHg	Süstoolne, vasak käsi: 161 mmHg

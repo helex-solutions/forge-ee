@@ -1,0 +1,55 @@
+# The text of a known section without entries is shown; the page leaves it out.
+# An epicrisis without a main diagnosis says so.
++ ### Osa 64572001
++ Tekst 64572001.
++ ### Osa PROC
++ Tekst PROC.
++ ### Osa SUR
++ Tekst SUR.
++ ### Osa DRUG
++ Tekst DRUG.
++ ### Osa ANA
++ Tekst ANA.
++ ### Osa IMM
++ Tekst IMM.
+- Aeg: -
+- Põhidiagnoos: -
+- Põhihaigus
+- [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Põhidiagnoos: [ei ole märgitud]
++ ### Osa HOSP
++ Tekst HOSP.
+- Aeg: -
+- Põhidiagnoos: -
+- Põhihaigus
+- [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Põhidiagnoos: [ei ole märgitud]
++ ### Osa AMBS
++ Tekst AMBS.
++ ### Osa EC
++ Tekst EC.
++ ### Osa BKG
++ Tekst BKG.
++ ### Osa REF
++ Tekst REF.
++ ### Osa METRICS
++ Tekst METRICS.
++ ### Osa 228272008
++ Tekst 228272008.
++ ### Osa DOC
++ Tekst DOC.
++ ### Osa PRF
++ Tekst PRF.
+== lab

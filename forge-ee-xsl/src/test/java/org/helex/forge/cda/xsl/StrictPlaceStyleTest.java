@@ -11,7 +11,6 @@ import java.nio.charset.StandardCharsets;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
-import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.junit.jupiter.api.Test;
@@ -58,15 +57,17 @@ class StrictPlaceStyleTest {
         transformer.transform(
                 new StreamSource(new ByteArrayInputStream(document.getBytes(StandardCharsets.UTF_8))),
                 new StreamResult(out));
-        return StrictHtmlReconstructor.reconstruct(out.toByteArray(), 1 << 16, 1 << 16, NONCE, entry);
+        return StrictHtmlReconstructor.reconstruct(
+                        out.toByteArray(), 1 << 16, 1 << 16, NONCE, entry, StrictParts.Words.EST)
+                .html();
     }
 
+    /** The part with the style gives way to the words, and nothing of it is left. */
     private static void refused(byte[] stylesheet, String recorded, String document) {
-        assertEquals(
-                "UNSAFE_FIDELITY",
-                assertThrows(CdaXmlException.class, () -> render(stylesheet, recorded, document))
-                        .getMessage(),
-                document);
+        String html = org.junit.jupiter.api.Assertions.assertDoesNotThrow(
+                () -> render(stylesheet, recorded, document), document);
+        assertTrue(html.contains(StrictParts.Words.EST.topLine), html);
+        assertFalse(html.contains("style"), html);
     }
 
     @Test
@@ -78,14 +79,14 @@ class StrictPlaceStyleTest {
     }
 
     @Test
-    void theSameStyleElsewhereIsRefused() {
+    void theSameStyleElsewhereGivesWay() {
         refused(stylesheet("width: 291px;", "width: 291px;"), "width: 291px;", "<d/>");
         // In the document's own markup too, where nothing was reviewed.
         refused(stylesheet("width: 291px;", ""), "width: 291px;", "<d><p style='width: 291px;'>x</p></d>");
     }
 
     @Test
-    void anotherStyleAtTheReviewedPlaceIsRefused() {
+    void anotherStyleAtTheReviewedPlaceGivesWay() {
         var record = entry("width: 291px;").recordsFor("t/e.xsl");
         for (String changed : new String[] {"width:291px;", "width: 292px;", "display:none", "text-align:left", ""}) {
             assertThrows(
@@ -95,10 +96,16 @@ class StrictPlaceStyleTest {
             // And in the page, whatever wrote it there.
             String page = "<table data-forge-strict='" + NONCE + ":R000000000001' style='" + changed
                     + "'><tr><td>x</td></tr></table>";
-            assertThrows(
-                    CdaXmlException.class,
-                    () -> StrictHtmlReconstructor.reconstruct(
-                            page.getBytes(StandardCharsets.UTF_8), 8192, 8192, NONCE, entry("width: 291px;")),
+            assertEquals(
+                    1,
+                    StrictHtmlReconstructor.reconstruct(
+                                    page.getBytes(StandardCharsets.UTF_8),
+                                    8192,
+                                    8192,
+                                    NONCE,
+                                    entry("width: 291px;"),
+                                    StrictParts.Words.EST)
+                            .parts(),
                     changed);
         }
     }

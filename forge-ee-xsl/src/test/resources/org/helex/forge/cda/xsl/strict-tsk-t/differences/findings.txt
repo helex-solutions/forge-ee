@@ -1,0 +1,29 @@
+# The page says that lymphovascular invasion is present although no diagnosis is recorded.
+# The text, a second general state, a finding in a system the page does not know and further measurements are shown.
+# An abnormal finding inside another is marked.
+# An epicrisis without a main diagnosis says so.
+- Põhidiagnoos: -
++ Põhidiagnoos: [ei ole märgitud]
+- Põhihaigus
+- [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Leiu vaba tekst.
++ Üldseisund: Üldseisund
++ Üldseisundi kirjeldus: teine
+- Üldseisundi kirjeldus: hambad: puuduvad
++ Üldseisundi kirjeldus: hambad (!): puuduvad / maks: suurenenud
++ Üldseisund: Uus elundkond (!)
++ Üldseisundi kirjeldus: uue kirjeldus
++ Kuupäev: 10.01.2024
++ Antropomeetrilised näitajad: Kehakaal
++ Tulem: 81 kg
++ Kuupäev: 10.01.2024
++ Antropomeetrilised näitajad: Südame löögisagedus
++ Tulem: 72 /min
++ Kirjeldus: puhkeolekus
+== lab

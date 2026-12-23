@@ -56,7 +56,7 @@ class StrictColumnsTest {
                             + cda.substring(end))
                     .getBytes(StandardCharsets.UTF_8);
             StrictEvidence.compareColumns(page.entry(), bare);
-            StrictEvidence.compare(page.entry(), bare);
+            StrictEvidence.compare(page.entry(), bare, StrictCertificatesTest.corrections(page.entry()));
             if (StrictPages.published(bare).contains("rowspan=\"0\"")) withZero.add(page.entry());
         }
         // The tsk pages have such a row in their lab table alone, which no document here reaches. If their pathology
@@ -215,6 +215,65 @@ class StrictColumnsTest {
         assertEquals(7, referrals);
     }
 
+    /**
+     * A result, an adequacy or an examination that the document gives as a code without a name: an empty cell would read
+     * as none given, so the unprocessable words stand there (HTML policy rules 17 to 20). Each is counted once.
+     */
+    @Test
+    void aValueWithoutANameIsNotAnEmptyCell() throws Exception {
+        String words = StrictParts.Words.EST.part;
+        String examinations = examinations();
+        String unnamed = examinations
+                .replaceAll(" displayName=\"tulemus [1-9]\\.1\"", "")
+                .replaceAll("displayName=\"tulemus 4\\.2\"", "displayName=\" \"");
+        long results = java.util.regex.Pattern.compile("tulemus [1-9]\\.1|tulemus 4\\.2")
+                .matcher(examinations)
+                .results()
+                .count();
+        assertTrue(results >= 4, "results on a first row, a middle row and a last one");
+        String bare = bare(examinations);
+        String nameless = bare.replace(" displayName=\"Günekotsütoloogiline uuring\"", "");
+        assertTrue(!nameless.equals(bare));
+        String unknown = examinations.replaceFirst(" displayName=\"adekvaatne\"", "");
+        assertTrue(!unknown.equals(examinations));
+        for (var sample : pathologySamples().entrySet()) {
+            String entry = sample.getKey();
+            for (int version : List.of(2, 5, 8)) {
+                String where = entry + ", version " + version;
+                var whole = strict(with(sample.getValue(), examinations + bare, entry, version));
+                var page = CdaStylesheets.renderStrict(
+                        with(sample.getValue(), unnamed + bare, entry, version), StrictEvidence.OPTIONS);
+                assertEquals(results, page.unprocessedParts(), where);
+                var expected = texts(whole, StrictEvidence.RESULT).stream()
+                        .map(text -> text.matches("tulemus ([1-9]\\.1|4\\.2)") ? words : text)
+                        .toList();
+                var shown = org.jsoup.Jsoup.parse(page.html());
+                assertEquals(expected, texts(shown, StrictEvidence.RESULT), where);
+                shown.body().child(0).remove();
+                assertEquals(
+                        whole.body()
+                                .text()
+                                .replaceAll(
+                                        "tulemus ([1-9]\\.1|4\\.2)", java.util.regex.Matcher.quoteReplacement(words)),
+                        shown.body().text(),
+                        where);
+
+                if (lost(entry).contains(version)) {
+                    var names = strict(with(sample.getValue(), examinations + nameless, entry, version));
+                    var column = texts(names, StrictEvidence.EXAMINATION);
+                    assertEquals(words, column.get(column.size() - 1), where);
+                    assertEquals(1, java.util.Collections.frequency(column, words), where);
+                }
+                if (entry.endsWith("/saatekiri.xsl")) {
+                    var adequacy =
+                            texts(strict(with(sample.getValue(), unknown, entry, version)), StrictEvidence.ADEQUACY);
+                    assertEquals(words, adequacy.get(0), where);
+                    assertEquals(1, java.util.Collections.frequency(adequacy, words), where);
+                }
+            }
+        }
+    }
+
     private static org.jsoup.nodes.Document strict(byte[] cda) throws Exception {
         return org.jsoup.Jsoup.parse(
                 CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html());
@@ -234,6 +293,8 @@ class StrictColumnsTest {
         if (entry.equals("9.0/saatekiri.xsl"))
             document.selectFirst("ClinicalDocument > code")
                     .attr("code", List.of("63.1", "63.5", "63.6", "63.7").get(version % 4));
+        // The older pages read the last digit alone, so version 10 is drawn as an old one too.
+        if (version % 10 < 5) StrictDatedTest.date(document);
         return StrictVisitsAndAnswersTest.versioned(document, entry, version);
     }
 
@@ -284,8 +345,10 @@ class StrictColumnsTest {
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());
         // The module of elustamine.xsl adds cells the published page lacks: StrictResuscitationTest compares its rows.
+        // Before its script runs, tsk_t.xsl holds templates and no value: StrictTskTTest has the drawn page.
         return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root)
                 .pages.stream()
+                        .filter(page -> !page.entry().endsWith("/tsk_t.xsl"))
                         .filter(page -> !page.entry().endsWith("/elustamine.xsl"))
                         .toList();
     }

@@ -1,0 +1,16 @@
+# The 8.0 page has no place for bookings. They are shown as in 8.1.
++ ## Broneeringud ja saatekirjad
++ Broneeringud
++ [Teenus | Tervishoiuasutus | Arst | Vastuvõtuaeg | Juhis ettevalmistuseks | Viide]
++ Teenus: silmaarst
++ Tervishoiuasutus: Haigla
++ Arst: Mari Maasikas
++ Vastuvõtuaeg: 12.03.2024 10:00
++ Juhis ettevalmistuseks: Tulge söömata
++ Teenus: kirurg
++ Tervishoiuasutus: Haigla
++ Arst: Mari Maasikas
++ Vastuvõtuaeg: 13.03.2024
++ Viide: Saatekiri
++ Saatekirjad puuduvad
+== lab

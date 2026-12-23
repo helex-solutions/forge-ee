@@ -50,6 +50,9 @@ import java.util.regex.Pattern;
 final class StrictCatalogue {
     static final String RESOURCE = CdaStylesheets.XSL_ROOT + "strict/catalogue.tsv";
 
+    /** The instructions only a record that guards or spaces may name; none is an element of HTML the pages write. */
+    private static final Set<String> INSTRUCTIONS = Set.of("for-each", "value-of", "variable");
+
     /** What reconstruction does with an element a record marks as trusted stylesheet output. */
     enum Action {
         /** UI-only chrome, controls or a raw source copy: dropped with its content. */
@@ -76,11 +79,61 @@ final class StrictCatalogue {
          * The heading or the cell of a pathology specimen: one with its adequacy stands after it, when a specimen of the
          * table has it (rule 19).
          */
-        ADEQUACY;
+        ADEQUACY,
+        /**
+         * An {@code xsl:for-each} that writes each value directly after the one before, where only one is expected: a
+         * document with a second is refused, or 5 and 72 would read 572 (rule 22). Also an {@code xsl:value-of}, with
+         * the one directly before it, and an {@code xsl:param} of which the template shows only the first element.
+         */
+        SINGLE,
+        /**
+         * Such an {@code xsl:for-each} over names or instructions: several may stand there, but a document is refused
+         * when a digit would touch a digit, or "1 tbl x 3" and "2 tbl x 2" would read "1 tbl x 32 tbl x 2" (rule 22).
+         */
+        APART,
+        /**
+         * The {@code xsl:variable} with the reference of a row that shows several lab results, or the {@code xsl:param}
+         * a reference is written from: refused when the numbers or units of two references would meet (rule 22).
+         */
+        REFERENCE,
+        /**
+         * The {@code xsl:variable} with the reference that an older lab table compares a result with: refused when the
+         * page would leave a result unmarked because it cannot compare the two (rule 24).
+         */
+        COMPARED,
+        /**
+         * An {@code xsl:for-each}, or the {@code xsl:value-of} of a unit, where the unit follows its number with nothing
+         * between them: a space stands there, or 65 and 1/min would read 651/min (rule 25).
+         */
+        SPACE,
+        /**
+         * The {@code xsl:variable} an older lab table takes its analyses or its times from. It has a column for each time
+         * and a result stands under its own, so one without that time would be missing: refused (rule 26).
+         */
+        DATED,
+        /**
+         * Where a lab table that marks by comparing writes a result or the unit of a reference: the {@code
+         * xsl:call-template} or {@code xsl:value-of}. The unit of the result and that of the reference stand there when
+         * they differ, and words when the two are not compared (rule 28).
+         */
+        UNITS;
+
+        /** The instructions a record that marks no element may name; none for any other record. */
+        Set<String> guarded() {
+            return switch (this) {
+                case SINGLE -> Set.of("for-each", "value-of", "param");
+                case APART -> Set.of("for-each");
+                case REFERENCE -> Set.of("variable", "param");
+                case COMPARED, DATED -> Set.of("variable");
+                case SPACE -> Set.of("for-each", "value-of");
+                case UNITS -> Set.of("call-template", "value-of");
+                default -> Set.of();
+            };
+        }
 
         /** Whether the record names a place in the stylesheet and marks no element of the page. */
         boolean addsToThePage() {
-            return this == ALWAYS || this == NAME || this == ADEQUACY;
+            return this == ALWAYS || this == NAME || this == ADEQUACY || this == SPACE || this == UNITS;
         }
     }
 
@@ -157,9 +210,8 @@ final class StrictCatalogue {
     static final Set<String> HEADINGS = Set.of("Täiendvaade");
 
     /** The notes the product owner decided (rule 14), held the same way. */
-    static final Set<String> NOTES = Set.of(
-            "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.",
-            "Selles dokumendis ei ole normist erinevad tulemused märgistatud.");
+    static final Set<String> NOTES =
+            Set.of("Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.");
 
     private static final Pattern SHA = Pattern.compile("[0-9a-f]{64}");
     private static final Pattern ID = Pattern.compile("R[0-9a-f]{12}");
@@ -339,6 +391,11 @@ final class StrictCatalogue {
                         throw new IllegalStateException("strict catalogue line " + lineNo + " is malformed");
                     }
                     require((action == Action.ALWAYS || action == Action.NAME) == "if".equals(f[5]), lineNo);
+                    require(
+                            action.guarded().isEmpty()
+                                    ? !INSTRUCTIONS.contains(f[5])
+                                    : action.guarded().contains(f[5]),
+                            lineNo);
                     require(action != Action.ADEQUACY || "th".equals(f[5]) || "td".equals(f[5]), lineNo);
                     String style = f.length > 8 ? f[8] : null;
                     require(

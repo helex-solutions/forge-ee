@@ -11,6 +11,7 @@ hide	class	show_text_in_print
 preline	class	text_content
 flag	class	abnormal_analysis_value
 flag	class	abnormal_analysis_valueabnormal_analysis_value
+module	strict/units.xsl	forge-owned: functions for the units of a result and its reference in the lab table (HTML policy rule 28); it writes no element and replaces no template
 site	5.2/vastusSaatekirjale.xsl	16	meta	DROP	page metadata
 site	5.2/vastusSaatekirjale.xsl	17	meta	DROP	page metadata
 site	5.2/vastusSaatekirjale.xsl	18	script	DROP	page script; strict output runs no script
@@ -87,3 +88,15 @@ own-row	5.2/vastusSaatekirjale.xsl	1122
 site	5.2/vastusSaatekirjale.xsl	1461	td	KEEP	a result of the lab table; the note before the table is about it
 site	5.2/vastusSaatekirjale.xsl	1342	table	KEEP	older lab table, drawn for an early structure of the document; it marks no abnormal result, though the page does in its newer table; a note says so
 note	5.2/vastusSaatekirjale.xsl	1342	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	1461
+site	5.2/vastusSaatekirjale.xsl	1520	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1542	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1570	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1589	for-each	SINGLE	only one value is expected here; a second would follow it with nothing between them (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1728	variable	COMPARED	a result the page cannot compare with this reference would stand without a mark; it is refused (HTML policy rule 24)
+site	5.2/vastusSaatekirjale.xsl	1543	call-template	UNITS	the unit of a result in another unit than its reference, and that the two are not compared (HTML policy rule 28)
+site	5.2/vastusSaatekirjale.xsl	1590	call-template	UNITS	the unit of a result in another unit than its reference, and that the two are not compared (HTML policy rule 28)
+site	5.2/vastusSaatekirjale.xsl	1898	value-of	UNITS	the unit of a reference, which the page does not show when it stands on the bounds (HTML policy rule 28)
+site	5.2/vastusSaatekirjale.xsl	1350	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
+site	5.2/vastusSaatekirjale.xsl	1551	for-each	APART	several remarks would follow each other with nothing between them; refused when their numbers would touch (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1597	for-each	APART	several remarks would follow each other with nothing between them; refused when their numbers would touch (HTML policy rule 22)
+site	5.2/vastusSaatekirjale.xsl	1852	param	REFERENCE	text, bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)

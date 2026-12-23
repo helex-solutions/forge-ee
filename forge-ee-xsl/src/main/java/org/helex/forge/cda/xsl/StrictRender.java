@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Properties;
 import javax.xml.transform.ErrorListener;
 import javax.xml.transform.OutputKeys;
-import javax.xml.transform.Result;
 import javax.xml.transform.Templates;
 import javax.xml.transform.TransformerException;
 import javax.xml.transform.dom.DOMSource;
@@ -24,12 +23,8 @@ import javax.xml.transform.stream.StreamSource;
 import net.sf.saxon.TransformerFactoryImpl;
 import net.sf.saxon.jaxp.TransformerImpl;
 import org.helex.forge.cda.CdaXmlException;
-import org.xml.sax.Attributes;
-import org.xml.sax.ContentHandler;
 import org.xml.sax.InputSource;
-import org.xml.sax.Locator;
 import org.xml.sax.SAXException;
-import org.xml.sax.ext.LexicalHandler;
 
 /**
  * The transformation half of {@link CdaStylesheets#renderStrict}: compiles a catalogue entry from its pinned and
@@ -85,8 +80,14 @@ final class StrictRender {
         }
     }
 
-    /** The entry's output for one document, serialized as HTML and bounded while written. */
-    static byte[] transform(StrictCatalogue.Entry entry, byte[] cda, String nonce, int maxIntermediateBytes) {
+    /**
+     * The entry's output for one document, serialized as HTML and bounded while written. A part whose markup cannot be
+     * written as HTML without touching the rest has given way to the place of the unprocessable words.
+     *
+     * @param marked the elements of the document that give way before it is drawn, or null for none
+     */
+    static byte[] transform(
+            StrictCatalogue.Entry entry, byte[] cda, Marked marked, String nonce, int maxIntermediateBytes) {
         String rendererVersion;
         try {
             rendererVersion = rendererVersion();
@@ -97,6 +98,7 @@ final class StrictRender {
         Failure failure = new Failure();
         Templates templates = compiled(entry, failure);
         LimitedBytes out = new LimitedBytes(maxIntermediateBytes);
+        StrictResultTree tree = null;
         try {
             TransformerImpl transformer = (TransformerImpl) templates.newTransformer();
             transformer.setErrorListener(SILENT);
@@ -104,6 +106,14 @@ final class StrictRender {
             transformer.getUnderlyingXsltTransformer().setErrorReporter(error -> {});
             transformer.setURIResolver(resolver(entry, failure));
             transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
+            // C5: the document is read again here, by the same hardened parser as at selection, never a default one.
+            org.xml.sax.XMLReader reader = StrictXml.reader(null);
+            if (marked != null)
+                reader = new StrictMarkedDocument(reader, marked.mark(), marked.elements(), entry::selectsId);
+            tree = new StrictResultTree(nonce, entry, marked == null ? null : marked.mark(), maxIntermediateBytes);
+            transformer.transform(
+                    new SAXSource(reader, new InputSource(new ByteArrayInputStream(cda))), new SAXResult(tree));
+            tree.replaceProblems();
             TransformerHandler serializer = serializer();
             Properties output = new Properties();
             output.setProperty(OutputKeys.METHOD, "html");
@@ -112,20 +122,20 @@ final class StrictRender {
             output.setProperty(OutputKeys.INDENT, "no");
             serializer.getTransformer().setOutputProperties(output);
             serializer.setResult(new StreamResult(out));
-            // C5: the document is read again here, by the same hardened parser as at selection, never a default one.
-            transformer.transform(
-                    new SAXSource(StrictXml.reader(null), new InputSource(new ByteArrayInputStream(cda))),
-                    new SAXResult(new NoRawOutput(serializer, failure, nonce)));
+            tree.writeTo(serializer);
+        } catch (CdaXmlException ex) {
+            throw ex;
         } catch (TransformerException
                 | RuntimeException
                 | AssertionError
                 | StackOverflowError
                 | javax.xml.parsers.ParserConfigurationException
                 | SAXException ex) {
-            // Saxon wraps a handler's refusal of unescaped output in an AssertionError; deep recursion in a
-            // stylesheet can overflow the stack. Both end the render with a fixed category, nothing more.
+            // Saxon wraps a handler's failure in an AssertionError; deep recursion in a stylesheet can overflow the
+            // stack. Both end the render with a fixed category, nothing more.
             if (refusedByModule(ex)) failure.refused = true;
-            throw new CdaXmlException(failure.category("RENDER_FAILED", out.exceeded));
+            throw new CdaXmlException(
+                    failure.category("RENDER_FAILED", out.exceeded || tree != null && tree.exceeded()));
         }
         if (out.exceeded) throw new CdaXmlException("LIMIT_EXCEEDED");
         return out.content.toByteArray();
@@ -237,6 +247,9 @@ final class StrictRender {
 
     static final String REFUSAL_CODE = "UNSAFE_FIDELITY";
 
+    /** The same from inside a lab module, which catches the other round a part of its table. */
+    static final String DOCUMENT_REFUSAL_CODE = "UNSAFE_DOCUMENT";
+
     /** Whether a forge module refused the document: {@code error(QName('urn:forge-strict', 'UNSAFE_FIDELITY'))}. */
     private static boolean refusedByModule(Throwable ex) {
         for (Throwable t = ex; t != null; t = t.getCause()) {
@@ -244,7 +257,8 @@ final class StrictRender {
                 var code = xe.getErrorCodeQName();
                 if (code != null
                         && REFUSAL_NAMESPACE.equals(code.getURI())
-                        && REFUSAL_CODE.equals(code.getLocalPart())) {
+                        && (REFUSAL_CODE.equals(code.getLocalPart())
+                                || DOCUMENT_REFUSAL_CODE.equals(code.getLocalPart()))) {
                     return true;
                 }
             }
@@ -256,150 +270,18 @@ final class StrictRender {
     /** Why a render failed, when the cause is one of ours rather than Saxon's. */
     private static final class Failure {
         volatile boolean denied;
-        volatile boolean rawOutput;
-        volatile boolean shellElement;
         volatile boolean refused;
 
         String category(String otherwise, boolean exceeded) {
             if (exceeded) return "LIMIT_EXCEEDED";
-            if (rawOutput || shellElement || refused) return "UNSAFE_FIDELITY";
+            if (refused) return "UNSAFE_FIDELITY";
             if (denied) return "RESOURCE_DENIED";
             return otherwise;
         }
     }
 
-    /**
-     * Passes the result tree to the serializer, refusing output written with {@code disable-output-escaping}: such
-     * text becomes markup only when serialized, so neither the catalogue nor the markers could vouch for it. Other
-     * processing instructions are dropped; reconstruction drops them anyway.
-     *
-     * <p>The one exception is the doctype {@code <!DOCTYPE html>} of the stylesheet itself, which the instrumenter turns
-     * into an instruction with the nonce: once and before the root element it is dropped, since reconstruction writes
-     * its own; anywhere else it is refused like any raw output.
-     *
-     * <p>It also refuses an element named {@code html}, {@code head} or {@code body}, in any namespace or letter case,
-     * anywhere but the document shell: the root {@code html} and one {@code head} and one {@code body} directly in it
-     * (HTML policy rule 1). An HTML parser ends the body at such an element's end tag and moves the white space after
-     * it out of the body, so the text on either side would join ({@code 1} and {@code 0} read as {@code 10}).
-     */
-    private static final class NoRawOutput implements ContentHandler, LexicalHandler {
-        private final TransformerHandler next;
-        private final Failure failure;
-        private final String nonce;
-        private boolean doctype;
-        private boolean started;
-        private int depth;
-        private boolean shellHtml;
-        private boolean shellHead;
-        private boolean shellBody;
-
-        NoRawOutput(TransformerHandler next, Failure failure, String nonce) {
-            this.next = next;
-            this.failure = failure;
-            this.nonce = nonce;
-        }
-
-        @Override
-        public void processingInstruction(String target, String data) throws SAXException {
-            boolean ours = StrictInstrumenter.DOCTYPE.equals(target) && nonce.equals(data);
-            boolean misplaced = ours && (doctype || started);
-            doctype |= ours;
-            if (misplaced || Result.PI_DISABLE_OUTPUT_ESCAPING.equals(target)) {
-                failure.rawOutput = true;
-                throw new SAXException("UNSAFE_FIDELITY");
-            }
-        }
-
-        @Override
-        public void setDocumentLocator(Locator locator) {}
-
-        @Override
-        public void startDocument() throws SAXException {
-            next.startDocument();
-        }
-
-        @Override
-        public void endDocument() throws SAXException {
-            next.endDocument();
-        }
-
-        @Override
-        public void startPrefixMapping(String prefix, String uri) throws SAXException {
-            next.startPrefixMapping(prefix, uri);
-        }
-
-        @Override
-        public void endPrefixMapping(String prefix) throws SAXException {
-            next.endPrefixMapping(prefix);
-        }
-
-        @Override
-        public void startElement(String uri, String localName, String qName, Attributes atts) throws SAXException {
-            String name = localName == null || localName.isEmpty() ? qName : localName;
-            int colon = name.indexOf(':');
-            name = StrictHtmlReconstructor.asciiLower(colon < 0 ? name : name.substring(colon + 1));
-            if (name.equals("html") || name.equals("head") || name.equals("body")) {
-                boolean shell;
-                if (name.equals("html")) {
-                    shell = depth == 0 && !shellHtml;
-                    shellHtml = true;
-                } else if (name.equals("head")) {
-                    shell = depth == 1 && shellHtml && !shellHead && !shellBody;
-                    shellHead = true;
-                } else {
-                    shell = depth == 1 && shellHtml && !shellBody;
-                    shellBody = true;
-                }
-                if (!shell) {
-                    failure.shellElement = true;
-                    throw new SAXException("UNSAFE_FIDELITY");
-                }
-            }
-            started = true;
-            depth++;
-            next.startElement(uri, localName, qName, atts);
-        }
-
-        @Override
-        public void endElement(String uri, String localName, String qName) throws SAXException {
-            depth--;
-            next.endElement(uri, localName, qName);
-        }
-
-        @Override
-        public void characters(char[] ch, int start, int length) throws SAXException {
-            next.characters(ch, start, length);
-        }
-
-        @Override
-        public void ignorableWhitespace(char[] ch, int start, int length) throws SAXException {
-            next.ignorableWhitespace(ch, start, length);
-        }
-
-        @Override
-        public void skippedEntity(String name) {}
-
-        @Override
-        public void startDTD(String name, String publicId, String systemId) {}
-
-        @Override
-        public void endDTD() {}
-
-        @Override
-        public void startEntity(String name) {}
-
-        @Override
-        public void endEntity(String name) {}
-
-        @Override
-        public void startCDATA() {}
-
-        @Override
-        public void endCDATA() {}
-
-        @Override
-        public void comment(char[] ch, int start, int length) {}
-    }
+    /** The elements of a document that give way before it is drawn, and the character that marks them. */
+    record Marked(StrictMarkedDocument.Mark mark, Map<Integer, Boolean> elements) {}
 
     private static final class LimitedBytes extends OutputStream {
         private final ByteArrayOutputStream content = new ByteArrayOutputStream();

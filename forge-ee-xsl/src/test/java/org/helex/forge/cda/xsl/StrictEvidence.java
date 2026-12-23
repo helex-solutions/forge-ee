@@ -67,12 +67,21 @@ final class StrictEvidence {
         return (prolog + xml.substring(root)).getBytes(StandardCharsets.UTF_8);
     }
 
+    /** Writes a table that is the published one unless a unit or a second result differs, so it is read as the page. */
+    private static final String UNITS = "strict/controls-tsk-units.xsl";
+
+    /** Likewise, unless a colonoscopy has several findings. */
+    private static final String COLONOSCOPY = "strict/controls-tsk-colonoscopy.xsl";
+
+    /** The published blood pressure and pulse but for a space before the unit, which strict adds to the page. */
+    private static final String PULSE = "strict/repair-tsk-pulse.xsl";
+
     /** The instrumented stylesheet with nothing emptied, serialized as the published render is. */
     static Document audit(String name, byte[] cda, String nonce) throws Exception {
         return audit(name, cda, nonce, true);
     }
 
-    /** Without what strict adds to the pathology table (HTML policy rules 17 to 19), this is the published page. */
+    /** Without what strict adds (HTML policy rules 17 to 19 and 24), this is the published page. */
     private static Document audit(String name, byte[] cda, String nonce, boolean always) throws Exception {
         StrictCatalogue.Entry entry = StrictCatalogue.pinned().entry(name);
         var resolver = new StrictResourceResolver(
@@ -88,8 +97,25 @@ final class StrictEvidence {
                 },
                 () -> {});
         var factory = StrictSaxonFactory.create(resolver);
+        String file = name.substring(name.lastIndexOf('/') + 1);
         Templates templates = factory.newTemplates(
-                resolver.resolve(name.substring(name.lastIndexOf('/') + 1), "forge-strict:/" + name));
+                entry.modules().contains(PULSE)
+                        ? new StreamSource(
+                                new java.io.StringReader("<xsl:stylesheet version=\"3.0\""
+                                        + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
+                                        + file
+                                        + "\"/><xsl:include href=\"../" + COLONOSCOPY + "\"/>"
+                                        + (entry.modules().contains(UNITS)
+                                                ? "<xsl:include href=\"../" + UNITS + "\"/>"
+                                                : "")
+                                        + (always ? "<xsl:include href=\"../" + PULSE + "\"/>" : "")
+                                        + "</xsl:stylesheet>"),
+                                "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
+                        // The functions for units replace nothing of the page, and the instrumented stylesheet calls
+                        // them.
+                        : entry.modules().equals(java.util.List.of("strict/units.xsl"))
+                                ? StrictRender.wrapper(entry)
+                                : resolver.resolve(file, "forge-strict:/" + name));
         var transformer = templates.newTransformer();
         transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
         transformer.setOutputProperty(OutputKeys.METHOD, "html");
@@ -187,6 +213,17 @@ final class StrictEvidence {
         }
         var strict = Jsoup.parse(CdaStylesheets.renderStrict(cda, OPTIONS).html());
         removeLabTables(strict);
+        // A part that the page leaves out without a word has a cell of its own, with its name and the words for it.
+        strict.select("td").stream()
+                .filter(cell -> java.util.Arrays.stream(StrictParts.Words.values())
+                        .anyMatch(words -> cell.text().endsWith(": " + words.part)))
+                .toList()
+                .forEach(Element::remove);
+        // The recorded decision of a declaration of will has a cell of its own too.
+        strict.select("td").stream()
+                .filter(cell -> cell.text().matches("Otsus: (nõusolek|keeldumine)"))
+                .toList()
+                .forEach(Element::remove);
         // HTML policy rules 17 to 19: without the columns strict adds, the rest of the table is the published one.
         if (entry.records().values().stream().anyMatch(r -> r.action().addsToThePage()))
             for (String heading : java.util.List.of(RESULT, EXAMINATION, ADEQUACY)) {
@@ -363,15 +400,21 @@ final class StrictEvidence {
     private static void removeLabTables(Document strict) {
         for (var table : strict.select("table")) {
             var head = table.selectFirst("> thead > tr");
-            if (head != null && head.children().eachText().equals(LabTable.HEADER))
-                table.parent().parent().remove();
+            if (head == null) continue;
+            var headings = head.children().eachText();
+            if (headings.equals(LabTable.HEADER)) table.parent().parent().remove();
+            else if (headings.equals(LabTskTable.HEADER)) table.parent().remove();
         }
     }
 
     /** The record of the vendored template the lab module overrides: the script-filled lab block. */
     static boolean isLabView(StrictCatalogue.Record record) {
+        String block = "/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]";
         return record.file().endsWith("/common/templates/analysis-template.xsl")
-                && record.path().contains("template[5]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]");
+                        && record.path().contains("template[5]" + block)
+                || record.file().endsWith("/tsk.xsl")
+                        && record.action() == StrictCatalogue.Action.UNSUPPORTED
+                        && record.path().endsWith("template[25]" + block + "/div[1]");
     }
 
     /**

@@ -1,0 +1,8 @@
+# A measurement the page has no column for is a row across the columns.
+# An index over nothing is marked; the page says Infinity.
++ Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
++ Kuupäev: 10.01.2024
++ Kehakaal: Pulss: 72 /min
+- Kehamassiindeks: Infinity kg/m2
++ Kehamassiindeks: [ei saa töödelda]
+== lab
