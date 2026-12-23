@@ -183,9 +183,7 @@ class LabTskSampleTest {
             {WORDS, third + result("1", ""), first + result("2", "")},
             // The times of the results, where a part has none.
             {WORDS, result("1", first), result("2", third)},
-            {"01.04.2014", result("1", first), result("2", noon)},
-            // One part has no time, and says nothing of a day.
-            {"03.04.2014", result("1", ""), third + result("2", "")}
+            {"01.04.2014", result("1", first), result("2", noon)}
         };
         for (String[] one : cases) {
             var expected = new ArrayList<>(List.of("# " + one[0] + " |"));
@@ -300,6 +298,38 @@ class LabTskSampleTest {
     }
 
     private static final String VALUE = "<value xsi:type=\"PQ\" value=\"1\" unit=\"mmol/L\"/>";
+
+    /** The day of one result is not that of another, which has no time at all. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aResultWithoutATimeStandsApart(String version) throws Exception {
+        String first = "<effectiveTime value=\"201404010800\"/>";
+        String none = "# [ei ole märgitud] |";
+        String bare = sub("a", result("1", "")), dated = sub("b", first + result("2", ""));
+        for (String parts : List.of(bare + dated, dated + bare))
+            assertEquals(
+                    List.of("# 01.04.2014 |", "1 panel", "2 b: 2, mmol/L", none, "1 panel", "2 a: 1, mmol/L"),
+                    lines(version, 0, undated("panel", parts)));
+        // Two results of one part, which would share a row.
+        for (String both : List.of(result("1", "") + result("2", first), result("2", first) + result("1", "")))
+            assertEquals(
+                    List.of("# 01.04.2014 |", "1 panel", "2 a: 2, mmol/L", none, "1 panel", "2 a: 1, mmol/L"),
+                    lines(version, 0, undated("panel", sub("a", both))));
+        // A material that has no time stays beside both.
+        List<String> material = lines(version, 0, undated("panel", sample(null, "B", "Veri") + bare + dated));
+        assertEquals(
+                List.of("# 01.04.2014 | VERI", none + " VERI"),
+                material.stream().filter(line -> line.startsWith("#")).toList());
+        // The time of the analysis is that of both, and of several days nobody can tell anything.
+        assertEquals(
+                "# 05.04.2014 |",
+                lines(version, 0, analysis("panel", bare + dated)).get(0));
+        List<String> several = lines(
+                version,
+                1,
+                undated("panel", bare + dated + sub("c", "<effectiveTime value=\"201404030800\"/>" + result("3", ""))));
+        assertEquals(1, several.stream().filter(line -> line.startsWith("#")).count(), several::toString);
+    }
 
     /** A text with the unit 1 in a second value is a result like any other, at each level. */
     @ParameterizedTest

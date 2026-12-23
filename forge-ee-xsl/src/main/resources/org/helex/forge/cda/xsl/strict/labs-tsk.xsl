@@ -100,7 +100,9 @@
     <xsl:variable name="p" select="$holder/ancestor::*[fl:is(., 'procedure')][last()]"/>
     <xsl:variable name="own" select="if (empty($p)) then '' else string-join((fl:sample($holder, $p, '')[not(name() = 'time')] ! string(.), substring(fl:sample($holder, $p, '')[name() = 'time'], 1, 8)), '&#10;')"/>
     <xsl:variable name="round" select="if (empty($p)) then '' else string-join((fl:sample($holder/ancestor::*[fl:is(., 'procedure') or fl:is(., 'observation')][1], $p, '')[not(name() = 'time')] ! string(.), substring(fl:sample($holder/ancestor::*[fl:is(., 'procedure') or fl:is(., 'observation')][1], $p, '')[name() = 'time'], 1, 8)), '&#10;')"/>
-    <xsl:sequence select="string-join(($notes, if ($own = $round) then () else $own)[. != ''], '&#10;')"/>
+    <xsl:sequence select="string-join(($notes, if ($own = $round) then () else $own,
+        (: A result without a time does not share the row of one that has one. :)
+        'undated'[exists($p) and fl:undated($holder, $p) and exists(fl:part-times($p))])[. != ''], '&#10;')"/>
   </xsl:function>
 
   <!-- As in labs.xsl. Each row is told which observation of the analysis it is of. -->
@@ -165,6 +167,13 @@
     <xsl:sequence select="fl:moments(fl:kids(fl:result-parts($p), 'effectiveTime'))"/>
   </xsl:function>
 
+  <!-- Whether neither a result nor anything round it within its analysis has a time. -->
+  <xsl:function name="fl:undated" as="xs:boolean">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:param name="p" as="element()"/>
+    <xsl:sequence select="empty(fl:moments(fl:kids($holder/ancestor-or-self::*[. is $p or . >> $p][fl:is-part(.)], 'effectiveTime')))"/>
+  </xsl:function>
+
   <!-- The materials, each once by its code and its name. -->
   <xsl:function name="fl:materials" as="map(*)*">
     <xsl:param name="specimens" as="element()*"/>
@@ -185,13 +194,16 @@
   <!--
     The sample of a row: its day and its material, or that there are several. "several" makes the group of a row one of its
     own analysis. Without a sample time the day is that of the analysis, or
-    one of its parts when it has none; parts of several days are like samples of several days.
+    one of its parts when it has none; parts of several days are like samples of several days. A result without any time
+    beside others of one day has no day (proposed 2026-12-23).
   -->
   <xsl:function name="fl:sample" as="attribute()*">
     <xsl:param name="holders" as="element()+"/>
     <xsl:param name="p" as="element()"/>
     <xsl:param name="fallback" as="xs:string+"/>
-    <xsl:variable name="times" select="$holders ! (let $t := fl:sample-times(fl:nearest(., $p, fl:sample-times#1)) return if (exists($t)) then $t else $fallback)"/>
+    <!-- The one day of the others is not that of a result without any time. -->
+    <xsl:variable name="one-day" select="not($fallback = $fl:RANGE) and count(distinct-values($fallback ! substring(., 1, 8))) = 1"/>
+    <xsl:variable name="times" select="$holders ! (let $t := fl:sample-times(fl:nearest(., $p, fl:sample-times#1)) return if (exists($t)) then $t else if ($one-day and fl:undated(., $p)) then '' else $fallback)"/>
     <xsl:variable name="days" select="distinct-values($times ! (if (. = $fl:RANGE) then ('from', 'to') else substring(., 1, 8)))"/>
     <xsl:variable name="found" select="$holders ! fl:materials(fl:nearest(., $p, fl:materials#1))"/>
     <xsl:variable name="materials" select="distinct-values($found ! (?code || '&#10;' || ?name))"/>
