@@ -59,7 +59,7 @@
     <xsl:param name="remark" as="xs:string"/>
     <xsl:param name="part" as="element()?"/>
     <xsl:param name="fl:analysis" as="element()" tunnel="yes"/>
-    <xsl:param name="fl:fallback" as="xs:string" tunnel="yes"/>
+    <xsl:param name="fl:fallback" as="xs:string+" tunnel="yes"/>
     <xsl:param name="fl:answer" as="element()?" tunnel="yes"/>
     <!-- The observations whose results stand in this row, else the one that it is of. -->
     <xsl:variable name="of" select="if ($level = 1) then ($fl:answer, $a)[1] else $a"/>
@@ -139,6 +139,14 @@
     <xsl:sequence select="distinct-values(fl:sample-times($specimens) ! substring(., 1, 8))"/>
   </xsl:function>
 
+  <!-- The times of the parts of an analysis that have a result: of each its own, else those of the results below it. -->
+  <xsl:function name="fl:part-times" as="xs:string*">
+    <xsl:param name="p" as="element()"/>
+    <xsl:variable name="times" select="function($e as element()*) as xs:string* { fl:attr-list(fl:kids($e, 'effectiveTime'), 'value')[normalize-space(.) != ''] }"/>
+    <xsl:sequence select="fl:path($p, 'entryRelationship/*')[some $o in descendant-or-self::*[fl:is(., 'observation')] satisfies exists(fl:said($o))]
+        ! (if (exists($times(.))) then $times(.) else $times(fl:path(., 'entryRelationship/*')))"/>
+  </xsl:function>
+
   <!-- The materials, each once by its code and its name. -->
   <xsl:function name="fl:materials" as="map(*)*">
     <xsl:param name="specimens" as="element()*"/>
@@ -158,12 +166,13 @@
 
   <!--
     The sample of a row: its day and its material, or that there are several. "several" makes the group of a row one of its
-    own analysis. Without a sample time the day is that of the analysis.
+    own analysis. Without a sample time the day is that of the analysis, or
+    one of its parts when it has none; parts of several days are like samples of several days.
   -->
   <xsl:function name="fl:sample" as="attribute()*">
     <xsl:param name="holders" as="element()+"/>
     <xsl:param name="p" as="element()"/>
-    <xsl:param name="fallback" as="xs:string"/>
+    <xsl:param name="fallback" as="xs:string+"/>
     <xsl:variable name="times" select="$holders ! (let $t := fl:sample-times(fl:nearest(., $p, fl:sample-times#1)) return if (exists($t)) then $t else $fallback)"/>
     <xsl:variable name="days" select="distinct-values($times ! substring(., 1, 8))"/>
     <xsl:variable name="found" select="$holders ! fl:materials(fl:nearest(., $p, fl:materials#1))"/>
@@ -231,9 +240,12 @@
       <xsl:for-each select="fl:path($sections, 'entry/procedure')">
         <xsl:variable name="p" select="."/>
         <xsl:variable name="index" select="position()"/>
-        <!-- getTime without a sample: the time of the analysis, else the last time below it. -->
-        <xsl:variable name="fallback" select="((
-            fl:first-attr(fl:kids($p, 'effectiveTime'), 'value'),
+        <!-- getTime without a sample: the time of the analysis, else the last time below it. The page puts parts of several
+             days under the last; here the parts that have a result decide, and all their days are kept. -->
+        <xsl:variable name="own" select="fl:first-attr(fl:kids($p, 'effectiveTime'), 'value')[normalize-space(.) != '']"/>
+        <xsl:variable name="below" select="if (exists($own)) then () else fl:part-times($p)"/>
+        <xsl:variable name="fallback" select="if (count(distinct-values($below ! substring(., 1, 8))) gt 1) then $below else ((
+            $own, $below[last()],
             fl:attr-list(fl:path($p, 'entryRelationship/*/effectiveTime'), 'value')[last()],
             fl:attr-list(fl:path($p, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value')[last()])[. != ''], '')[1]"/>
         <xsl:variable name="made" as="element(fl:p)">

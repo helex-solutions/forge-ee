@@ -169,6 +169,61 @@ class LabTskSampleTest {
                 lines(version, 1, analysis("main", FIRST + sample("201404010800", "U", "Uriin") + result("1", ""))));
     }
 
+    /** Without a sample and a time of the analysis its parts give the day, and parts of several days have the words. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void partsOfSeveralDaysHaveNoDay(String version) throws Exception {
+        String first = "<effectiveTime value=\"201404010800\"/>";
+        String noon = "<effectiveTime value=\"201404011200\"/>";
+        String third = "<effectiveTime value=\"201404030800\"/>";
+        List<String> both = List.of("1 panel", "2 a: 1, mmol/L", "2 b: 2, mmol/L");
+        String[][] cases = {
+            {"01.04.2014", first + result("1", ""), noon + result("2", "")},
+            {WORDS, first + result("1", ""), third + result("2", "")},
+            {WORDS, third + result("1", ""), first + result("2", "")},
+            // The times of the results, where a part has none.
+            {WORDS, result("1", first), result("2", third)},
+            {"01.04.2014", result("1", first), result("2", noon)},
+            // One part has no time, and says nothing of a day.
+            {"03.04.2014", result("1", ""), third + result("2", "")}
+        };
+        for (String[] one : cases) {
+            var expected = new ArrayList<>(List.of("# " + one[0] + " |"));
+            expected.addAll(both);
+            assertEquals(
+                    expected,
+                    lines(
+                            version,
+                            one[0].equals(WORDS) ? 1 : 0,
+                            undated("panel", sub("a", one[1]) + sub("b", one[2]))));
+        }
+        // A part without a result gives no day to the result of another.
+        List<String> alone = lines(version, 0, undated("panel", sub("a", first + result("1", "")) + sub("b", third)));
+        assertEquals("# 01.04.2014 |", alone.get(0), alone::toString);
+        // The time of the analysis and a sample each go before the parts.
+        String parts = sub("a", first + result("1", "")) + sub("b", third + result("2", ""));
+        assertEquals(
+                "# 05.04.2014 |", lines(version, 0, analysis("panel", parts)).get(0));
+        assertEquals(
+                "# 01.04.2014 | VERI",
+                lines(version, 0, undated("panel", FIRST + parts)).get(0));
+        // Where one part has a sample, the others still have no day.
+        assertEquals(
+                List.of(
+                        "# 01.04.2014 | VERI",
+                        "1 panel",
+                        "2 s: 3, mmol/L",
+                        "# " + WORDS + " |",
+                        "1 panel",
+                        "2 a: 1, mmol/L",
+                        "2 b: 2, mmol/L"),
+                lines(version, 1, undated("panel", parts + sub("s", FIRST + result("3", "")))));
+    }
+
+    private static String undated(String name, String content) {
+        return analysis(name, content).replace("<effectiveTime value=\"201404051000\"/>", "");
+    }
+
     /** An antibiotic keeps the organism and the analysis it belongs to, and what is said of them. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
