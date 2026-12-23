@@ -7,8 +7,11 @@
   The published page writes the first unit it finds anywhere in the analysis into its first row, so a first result 5
   without a unit, before 72 mmol/L, reads 5 mmol/L. It writes several results of one parameter without a space, so 5 and
   72 read 572. Product owner, 2026-12-22: a result without a unit has an empty cell and none takes over the unit of
-  another; several results of one parameter always have a row each, also when all else is the same. In an analysis without
-  a date of its own, each result stands beside its own date; the page writes that of the first beside them all.
+  another; several results of one parameter always have a row each, also when all else is the same. Each result
+  stands beside its own date: its own time, else that of the observation round it, else that of its sample, else that of the
+  analysis. The page writes one date beside them all, that of the first sample. Where a result has no time of its own and
+  its analysis has samples of different times, nobody can say which one is its date, so the unprocessable words stand there.
+  A result without any date says so: an empty cell below a date would read as that date.
 
   What cannot be given a right row refuses the document: see the calls of ft:refuse.
 -->
@@ -19,6 +22,15 @@
     xmlns:ext="urn:hl7-EE-DL-Ext:v1"
     xmlns:ft="urn:forge-strict:tsk-units"
     exclude-result-prefixes="#all">
+
+  <!-- Set by the renderer for each render: the place of the unprocessable words needs it. -->
+  <xsl:param name="forge-strict-nonce"/>
+  <!-- In place of a date that the document does not have, in its language. -->
+  <xsl:variable name="ft:NONE" as="xs:string" select="
+      (map{'RUS': '[не указано]', 'ENG': '[not recorded]'}(upper-case(normalize-space((/urn:ClinicalDocument/urn:languageCode/@code)[1]))),
+       '[ei ole märgitud]')[1]"/>
+  <!-- Stands for a date that cannot be told. No time in a document has this form. -->
+  <xsl:variable name="ft:MANY" as="xs:string" select="'?'"/>
 
   <xsl:function name="ft:refuse">
     <xsl:param name="reason" as="xs:string"/>
@@ -67,9 +79,26 @@
   <!-- The time of a row: that of the result, else of its parameter; of a parameter without a result, any it has. -->
   <xsl:function name="ft:time" as="xs:string">
     <xsl:param name="row" as="element()"/>
-    <xsl:variable name="times" select="if ($row/self::urn:value) then reverse($row/ancestor::urn:observation/urn:effectiveTime[1]/@value)
-        else ($row/urn:observation/urn:effectiveTime/@value, $row/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/@value)"/>
+    <xsl:variable name="times" select="if ($row/self::urn:value) then reverse($row/ancestor::urn:observation/ft:moment(urn:effectiveTime[1]))
+        else ($row/urn:observation/urn:effectiveTime/ft:moment(.), $row/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/ft:moment(.))"/>
     <xsl:sequence select="string($times[normalize-space(.)][1])"/>
+  </xsl:function>
+
+  <!-- What a time says. One given as a range is there, but the column has no place for it. -->
+  <xsl:function name="ft:moment" as="xs:string">
+    <xsl:param name="time" as="element()?"/>
+    <xsl:sequence select="if (normalize-space($time/@value)) then string($time/@value)
+        else if ($time/*[local-name() = ('low', 'high', 'center', 'width')]/@value[normalize-space(.)]) then $ft:MANY else ''"/>
+  </xsl:function>
+
+  <!-- The time of the sample nearest to a row: at an observation round it, from the inside out, else at the analysis. -->
+  <xsl:function name="ft:sampled" as="xs:string">
+    <xsl:param name="row" as="element()"/>
+    <xsl:variable name="near" select="($row/self::urn:entryRelationship/urn:observation | $row/ancestor-or-self::*[self::urn:observation or self::urn:procedure])
+        [ext:specimen/ext:productOf/ext:process/ext:effectiveTime/ft:moment(.) != '']"/>
+    <xsl:variable name="times" select="$near[last()]/ext:specimen/ext:productOf/ext:process/ext:effectiveTime/normalize-space(ft:moment(.))[. != '']"/>
+    <!-- The column has the hour and the minute; what is the same to the minute is one time. -->
+    <xsl:sequence select="if (count(distinct-values($times ! substring(., 1, 12))) gt 1) then $ft:MANY else string($times[1])"/>
   </xsl:function>
 
   <xsl:function name="ft:ranges" as="element()*">
@@ -150,14 +179,11 @@
             <xsl:if test="exists(.//urn:value[not(ancestor::urn:observationRange)][ft:says(.)] except $rows)">
               <xsl:sequence select="ft:refuse('a result the table does not reach')"/>
             </xsl:if>
-            <!-- The date of each row: that of the sample or of the analysis; only without both is it that of the result. -->
-            <xsl:variable name="date" select="(ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value, urn:effectiveTime/@value)[normalize-space(.)][1]"/>
+            <!-- The date of each row: its own, else that of its sample, else that of the analysis. -->
             <xsl:variable name="dates" as="xs:string*" select="for $row in (if (exists($rows)) then $rows else $analysis)
-                return string(if ($date) then $date else ft:time($row))"/>
-            <!-- An empty date below another reads as that one; a time given as a range has no place in the column. -->
-            <xsl:if test="($dates = '' and $dates != '') or (empty($date) and .//*:effectiveTime/*/@value[normalize-space(.)])">
-              <xsl:sequence select="ft:refuse('a result without a date beside dated ones, or a time that is a range')"/>
-            </xsl:if>
+                return ((ft:time($row), ft:sampled($row), $analysis/urn:effectiveTime/ft:moment(.))[normalize-space(.)],
+                    (: Elsewhere in the analysis there is a range, so the time is not missing. :)
+                    $ft:MANY[$analysis//*:effectiveTime/ft:moment(.) = $ft:MANY], '')[1]"/>
             <xsl:for-each select="if (exists($rows)) then $rows else $analysis">
               <xsl:variable name="result" select="self::urn:value"/>
               <xsl:variable name="parameter" select="$analysis/urn:entryRelationship[. intersect current()/ancestor-or-self::*]/urn:observation"/>
@@ -169,9 +195,15 @@
                   <td>
                     <xsl:if test="count(distinct-values($dates)) le 1"><xsl:attribute name="rowspan" select="count($rows)"/></xsl:if>
                     <xsl:variable name="place" select="position()"/>
-                    <xsl:call-template name="Kuupäev">
-                      <xsl:with-param name="kuupäev" select="$dates[$place]"/>
-                    </xsl:call-template>
+                    <xsl:choose>
+                      <xsl:when test="$dates[$place] = $ft:MANY"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:when>
+                      <xsl:when test="$dates[$place] = ''"><xsl:value-of select="$ft:NONE"/></xsl:when>
+                      <xsl:otherwise>
+                        <xsl:call-template name="Kuupäev">
+                          <xsl:with-param name="kuupäev" select="$dates[$place]"/>
+                        </xsl:call-template>
+                      </xsl:otherwise>
+                    </xsl:choose>
                   </td>
                 </xsl:if>
                 <xsl:if test="position() = 1">
