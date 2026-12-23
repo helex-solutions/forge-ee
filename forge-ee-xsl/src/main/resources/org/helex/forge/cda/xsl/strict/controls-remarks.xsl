@@ -77,12 +77,14 @@
 
   <!--
     In the content element of the purpose. The page's own drawing stands when it has every word, in the order of the document, and no
-    block within another one, whose text would run on after the text before it. The renderer has set lines apart by then.
+    block within another one, whose text would run on after the text before it. Nor may a number touch one in a link: the page has no
+    links, so 10 and 5 would read 105. The renderer has set lines apart by then.
   -->
   <xsl:template name="forge-purpose">
     <xsl:param name="drawn"/>
     <xsl:choose>
       <xsl:when test="replace(string($drawn), '\s', '') = replace(string(.), '\s', '')
+          and not(.//urn:linkHtml[matches(., '^\p{N}') and matches(string(preceding::text()[1]), '\p{N}$') or matches(., '\p{N}$') and matches(string(following::text()[1]), '^\p{N}')])
           and not(.//urn:renderMultiMedia or urn:footnote/*[not(self::urn:table)]//(urn:footnote | urn:paragraph | urn:list | urn:table))">
         <xsl:copy-of select="$drawn"/>
       </xsl:when>
@@ -128,19 +130,25 @@
   <xsl:template match="urn:linkHtml" mode="forge-line">
     <xsl:variable name="words" select="normalize-space(.)"/>
     <xsl:variable name="address" select="normalize-space(@href)"/>
+    <xsl:if test="matches(string(preceding::text()[1]), '[\p{L}\p{N}]$')"><xsl:text> </xsl:text></xsl:if>
     <xsl:value-of select="if ($words = '') then $address else ."/>
     <xsl:if test="$words != '' and not($address = ('', $words))"><xsl:text> (</xsl:text><xsl:value-of select="$address"/><xsl:text>)</xsl:text></xsl:if>
+    <xsl:if test="matches(string(following::text()[not(ancestor::urn:linkHtml intersect current())][1]), '^[\p{L}\p{N}]')"><xsl:text> </xsl:text></xsl:if>
   </xsl:template>
 
   <xsl:template match="urn:renderMultiMedia" mode="forge-line">
     <xsl:apply-templates select="." mode="forge-remarks"/>
   </xsl:template>
 
-  <!-- A part is copied with its marks, as the page does, but for one that holds a link or a picture. -->
+  <xsl:template match="urn:content[lower-case(normalize-space(@revised)) = 'delete']" mode="forge-line" priority="2">
+    <xsl:apply-templates select="." mode="forge-remarks"/>
+  </xsl:template>
+
+  <!-- A part is copied with its marks, as the page does, but for one that holds a link, a picture or a deleted part. -->
   <xsl:template match="urn:content[not(@style)]" mode="forge-line">
     <xsl:variable name="inside">
       <xsl:choose>
-        <xsl:when test=".//urn:linkHtml or .//urn:renderMultiMedia"><xsl:apply-templates select="node()" mode="forge-line"/></xsl:when>
+        <xsl:when test=".//urn:linkHtml or .//urn:renderMultiMedia or .//urn:content[lower-case(normalize-space(@revised)) = 'delete']"><xsl:apply-templates select="node()" mode="forge-line"/></xsl:when>
         <xsl:otherwise><xsl:copy-of select="node()"/></xsl:otherwise>
       </xsl:choose>
     </xsl:variable>
