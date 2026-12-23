@@ -180,6 +180,17 @@ class StrictPartsTest {
         assertTrue(System.nanoTime() - start < 20_000_000_000L);
     }
 
+    /** Many texts in one run, each in an element of its own, take time by their number and not by its square. */
+    @Test
+    void aLongRunGivesWayInTime() {
+        long start = System.nanoTime();
+        assertEquals(
+                "<h3>x</h3>" + WORDS + "<h3>y</h3>",
+                body(1, "<div><h3>x</h3>" + "<b>a</b>c".repeat(60_000) + BAD + "<h3>y</h3></div>")
+                        .replaceAll("</?div>|</?span>", ""));
+        assertTrue(System.nanoTime() - start < 10_000_000_000L);
+    }
+
     /** The other cells of each table stand in the same row and column as without the problem. */
     @Test
     void everyOtherCellStaysUnderItsHeading() {
