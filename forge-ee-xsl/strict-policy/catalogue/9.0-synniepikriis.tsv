@@ -1,6 +1,6 @@
 # 9.0/synniepikriis.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. The page draws the lab
 # results of the mother and of the newborn with one script, which strict/labs-birth.xsl ports.
-entry	9.0/synniepikriis.xsl	pilot	classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+entry	9.0/synniepikriis.xsl	pilot	classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; changed 2026-12-23: the whole text of the special instructions, where the published page leaves parts out (HTML policy rule 33)
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
@@ -17,6 +17,7 @@ preline	class	analyse-remark
 module	strict/units.xsl	forge-owned: functions for the name and the unit of a lab result (HTML policy rules 26 and 28); it writes no element and replaces no template
 module	strict/labs-birth.xsl	forge-owned lab view for the two lab sections of a birth summary: labs.xsl with the section and title its page passes to the template
 module	strict/controls-withheld.xsl	forge-owned: leaves a denied or cancelled entry and a vaccination that was not given out of the page and names it after the page (HTML policy rule 31)
+module	strict/controls-remarks.xsl	forge-owned: the published template of the special instructions with the whole text; the page writes the first part alone (HTML policy rule 33)
 site	9.0/synniepikriis.xsl	36	meta	DROP	page metadata
 site	9.0/synniepikriis.xsl	37	meta	DROP	page metadata
 site	9.0/synniepikriis.xsl	39	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens

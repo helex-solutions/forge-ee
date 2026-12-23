@@ -490,6 +490,7 @@
       </xsl:for-each>
     </xsl:variable>
     <xsl:apply-templates select="$drawn" mode="fm:decided">
+      <xsl:with-param name="unclear" select="@fm-decision = 'unclear'" tunnel="yes"/>
       <xsl:with-param name="text" select="$text" tunnel="yes"/>
       <xsl:with-param name="title" select="($drawn//tr[td/span[@class = 'title']])[1]" tunnel="yes"/>
       <xsl:with-param name="lines" select="$lines" tunnel="yes"/>
@@ -502,12 +503,15 @@
     <xsl:param name="lines" as="element()*" tunnel="yes"/>
     <xsl:param name="refused" as="xs:boolean" tunnel="yes"/>
     <xsl:param name="text" as="element()*" tunnel="yes"/>
+    <xsl:param name="unclear" as="xs:boolean" tunnel="yes"/>
     <!-- A row of the text, and the empty one above it. -->
     <xsl:variable name="is-text" select="function($row) {exists($row[.. is $title/..]/td[@class = 'rowValue'][not(.//table)])}"/>
     <xsl:variable name="replaced" select="exists($text) and ($is-text(.) or not(matches(., '[^\s\p{Zs}]')) and $is-text(following-sibling::tr[1]))"/>
     <xsl:if test="not($refused or $replaced) or . is $title or .//tr[. is $title]"><xsl:next-match/></xsl:if>
     <xsl:if test=". is $title">
       <xsl:for-each select="$lines"><tr><td><xsl:copy-of select="node()"/><xsl:value-of select="fm:tag('decision')"/></td></tr></xsl:for-each>
+      <!-- The text can still name the country and the dates of a consent that has the words (product owner, 2026-12-23). -->
+      <xsl:if test="$unclear and (exists($text) or ../tr[$is-text(.)][matches(., '[^\s\p{Zs}]')])"><tr><td><xsl:value-of select="$fm:AS-WRITTEN"/></td></tr></xsl:if>
       <xsl:for-each select="$text"><tr><td class="rowValue"><xsl:copy-of select="node()"/><xsl:value-of select="fm:tag('whole')"/></td></tr></xsl:for-each>
     </xsl:if>
   </xsl:template>
@@ -1073,7 +1077,8 @@
     nor in the entries, all of that table, list or paragraph, with its headings. In a section with a denied or cancelled entry all
     of it: the text can say in its own words why, or give the entry as a fact, which the sentence before it lets the reader see.
   -->
-  <xsl:variable name="fm:TEXT-OF-DENIED" as="xs:string" select="'Selles jaotises on eitatud või tühistatud kanne. Tekst on esitatud nii, nagu see on dokumendis.'"/>
+  <xsl:variable name="fm:AS-WRITTEN" as="xs:string" select="'Tekst on esitatud nii, nagu see on dokumendis.'"/>
+  <xsl:variable name="fm:TEXT-OF-DENIED" as="xs:string" select="'Selles jaotises on eitatud või tühistatud kanne. ' || $fm:AS-WRITTEN"/>
   <xsl:template name="fm:section-text">
     <xsl:param name="shown" as="map(*)" tunnel="yes" select="map{}"/>
     <!-- Every line of it, also one that the page has or an entry says. -->

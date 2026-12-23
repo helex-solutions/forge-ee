@@ -544,7 +544,6 @@
 8.1/synniepikriis.xsl	BSTATE:PRGN	abce
 8.1/synniepikriis.xsl	BSTATE:SUMSUM	abce
 8.1/synniepikriis.xsl	PRGN:PRGN	abce
-8.1/synniepikriis.xsl	SPEC	ab
 8.1/synniepikriis.xsl	SUM:SUMSUM	abce
 8.1/tsk.xsl	ANAM	abcefghij
 8.1/tsk.xsl	OBJFIND	abce
@@ -674,7 +673,6 @@
 9.0/synniepikriis.xsl	BSTATE:PRGN	abce
 9.0/synniepikriis.xsl	BSTATE:SUMSUM	abce
 9.0/synniepikriis.xsl	PRGN:PRGN	abce
-9.0/synniepikriis.xsl	SPEC	ab
 9.0/synniepikriis.xsl	SUM:SUMSUM	abce
 9.0/tsk.xsl	ANAM	abcefghij
 9.0/tsk.xsl	OBJFIND	abce
