@@ -277,6 +277,100 @@ class StrictLostMarksTest {
         }
     }
 
+    /** The birth summary writes only the first part of its special instructions, which may be the one that matters least. */
+    @ParameterizedTest
+    @CsvSource(
+            delimiter = '|',
+            value = {
+                "<paragraph><content>ESIMENE</content></paragraph> | ESIMENE",
+                "<paragraph><content>ESIMENE<br/>TEINE rida</content></paragraph> | ESIMENE~TEINE rida",
+                "<paragraph><content>ESIMENE</content><content>TEINE</content></paragraph> | ESIMENE TEINE",
+                "<paragraph>ESIMENE <content>TEINE</content> rida</paragraph><paragraph>KOLMAS</paragraph> | ESIMENE TEINE rida~KOLMAS",
+                "<list><item>ESIMENE</item><item>TEINE</item></list> | ESIMENE~TEINE",
+                "<paragraph><content>10<sup>9</sup>/L</content></paragraph> | 10⁹/L",
+                "<paragraph><content>ESIMENE</content></paragraph><renderMultiMedia referencedObject='x'/> | ESIMENE [ei saa töödelda]"
+            })
+    void theSpecialInstructionsOfABirthAreWhole(String text, String shown) throws Exception {
+        for (String version : List.of("8.1", "9.0")) {
+            var page = page(CdaStylesheets.renderStrict(
+                            with(version + "/synniepikriis.xsl", "SPEC", text), StrictEvidence.OPTIONS)
+                    .html());
+            var part = page.select("h2:containsOwn(Erikorraldused)").last().parent();
+            part.select("br").forEach(e -> e.replaceWith(new org.jsoup.nodes.TextNode("~")));
+            assertEquals("Erikorraldused " + shown, part.text().replaceAll(" ?~ ?", "~"), version);
+        }
+    }
+
+    /** A purpose in a footnote: the page leaves out what stands beside its paragraphs, and in 6.0 to 7.0 every list. */
+    @ParameterizedTest
+    @CsvSource(
+            delimiter = '|',
+            value = {
+                "<footnote><paragraph>ESIMENE</paragraph><paragraph>TEINE</paragraph></footnote> | ESIMENE TEINE",
+                "<footnote><paragraph>ESIMENE <content>TEINE</content> kolmas</paragraph></footnote> | ESIMENE TEINE kolmas",
+                "<footnote><paragraph>1<br/>0</paragraph></footnote> | 1 0",
+                "<footnote><paragraph><content styleCode='bold'>1<br/>0 ja 10<sup>9</sup></content></paragraph></footnote> | 1 0 ja 10^9",
+                "<footnote>ESIMENE<paragraph>10<sup>9</sup>/L</paragraph></footnote> | ESIMENE 10^9/L",
+                "<footnote><paragraph>10<sup>9</sup>/L</paragraph></footnote> | 10^9/L",
+                "<footnote>ESIMENE<paragraph>TEINE</paragraph>KOLMAS</footnote> | ESIMENE TEINE KOLMAS",
+                "ENNE <footnote><paragraph>ESIMENE</paragraph></footnote> PÄRAST | ENNE ESIMENE PÄRAST",
+                "<footnote><list><caption>PEALKIRI</caption><item>ESIMENE</item><item>TEINE</item></list></footnote> | PEALKIRI ESIMENE TEINE",
+                "<footnote><list><item>ESIMENE<list><item>TEINE</item></list></item></list></footnote> | ESIMENE TEINE",
+                "<footnote><paragraph><caption>PEALKIRI</caption>ESIMENE <linkHtml href='https://a.example/1'>LINK</linkHtml> TEINE"
+                        + " <linkHtml href='https://a.example/2'/> KOLMAS</paragraph></footnote>"
+                        + " | PEALKIRI ESIMENE LINK (https://a.example/1) TEINE https://a.example/2 KOLMAS",
+                "<footnote><paragraph>ESIMENE <content styleCode='bold'>TEINE <content>KOLMAS</content></content></paragraph></footnote> | ESIMENE TEINE KOLMAS",
+                "<footnote><table><tbody><tr><td>ESIMENE</td><td>TEINE</td></tr></tbody></table>KOLMAS</footnote> | ESIMENE TEINE KOLMAS",
+                "<footnote><paragraph>ESIMENE</paragraph></footnote><footnote><paragraph>TEINE</paragraph></footnote> | ESIMENE TEINE",
+                "<footnote><paragraph>ESIMENE <renderMultiMedia referencedObject='x'/></paragraph></footnote> | ESIMENE [ei saa töödelda]",
+                "<footnote>ESIMENE<list styleCode='display:none'><item>TEINE</item></list></footnote> | ESIMENE [ei saa töödelda]"
+            })
+    void thePurposeOfAReferralIsWhole(String text, String shown) throws Exception {
+        for (String version : List.of("6.0", "6.1", "7.0", "8.0", "8.1", "8.2", "9.0")) {
+            var page = page(CdaStylesheets.renderStrict(purpose(version, text), StrictEvidence.OPTIONS)
+                    .html());
+            var part = page.select("b:containsOwn(Eesmärk:)").first().parent();
+            part.select("sup").forEach(e -> e.prependText("^"));
+            assertEquals("Eesmärk: " + shown, part.text(), version);
+        }
+    }
+
+    /** What the page draws whole stays as it draws it, to the byte. */
+    @Test
+    void aPurposeThatThePageDrawsWholeIsItsOwn() throws Exception {
+        String text =
+                "<footnote><paragraph>ESIMENE</paragraph><table><tbody><tr><td>TEINE</td></tr></tbody></table></footnote>";
+        for (String version : List.of("6.0", "7.0", "8.2", "9.0")) {
+            var strict = page(CdaStylesheets.renderStrict(purpose(version, text), StrictEvidence.OPTIONS)
+                            .html())
+                    .select("b:containsOwn(Eesmärk:)")
+                    .first()
+                    .parent();
+            var published = page(StrictPages.published(purpose(version, text)))
+                    .select("b:containsOwn(Eesmärk:)")
+                    .first()
+                    .parent();
+            assertEquals(published.text(), strict.text(), version);
+            assertEquals(1, strict.select("p").size(), version);
+            assertEquals(1, strict.select("table").size(), version);
+        }
+    }
+
+    /** A referral with this as its purpose, of a version and a type for which its page reads a footnote. */
+    private static byte[] purpose(String version, String text) throws Exception {
+        String xml = new String(
+                with(
+                        version + "/saatekiri.xsl",
+                        version.equals("9.0") ? "DIR_PURPOSE" : "DIR",
+                        "<paragraph><content ID='REFCAUSE'>" + text + "</content></paragraph>"),
+                StandardCharsets.UTF_8);
+        if (version.startsWith("8"))
+            xml = xml.replaceFirst("(<templateId [^>]*?extension=\"[^\"]*)\\d\"", "$1" + "\\2\"");
+        if (version.equals("9.0"))
+            xml = xml.replaceFirst("(<ClinicalDocument.*?<code [^>]*?code=\")[^\"]*", "$1\\63.5");
+        return xml.getBytes(StandardCharsets.UTF_8);
+    }
+
     /** Texts of several parts, each with a letter of its own: lines, elements beside each other, and more paragraphs. */
     private static final String PARTS =
             "<paragraph%1$s><content>%2$sa<br/>%2$sb</content><content>%2$sc</content> %2$sd"

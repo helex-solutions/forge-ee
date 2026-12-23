@@ -278,6 +278,7 @@ final class StrictInstrumenter {
         if (!units.isEmpty()) texts.forEach(StrictInstrumenter::oneReference);
         guardPairs(root);
         guardFirst(root);
+        if (emptyDrops) wholePurpose(root);
         wordsForDenied(root);
         catchRefusals(root);
         // Those of the answers have no date to go by, and so no record.
@@ -1663,6 +1664,21 @@ final class StrictInstrumenter {
         for (Element cell : cellsAfter(spec))
             if ("{$spec}".equals(cell.getAttribute("title")))
                 cell.setAttribute("title", "{if (contains($spec, $" + NONCE_PARAM + ")) then '' else $spec}");
+    }
+
+    /**
+     * The purpose of a referral in a footnote. The page draws some parts of it and leaves others out without a word, so
+     * what it draws goes to {@code forge-purpose} in {@code strict/controls-remarks.xsl}, which has the whole (rule 33).
+     */
+    private static void wholePurpose(Element root) {
+        for (Element drawn : instructions(root, "for-each")) {
+            if (!drawn.getAttribute("select").equals("urn:footnote/urn:*")) continue;
+            Element call = instruction(drawn, "call-template", "name", "forge-purpose");
+            Element given = instruction(drawn, "with-param", "name", "drawn");
+            drawn.getParentNode().replaceChild(call, drawn);
+            given.appendChild(drawn);
+            call.appendChild(given);
+        }
     }
 
     private static List<Element> cellsAfter(Element variable) {

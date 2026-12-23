@@ -34,7 +34,7 @@ class StrictCatalogueTest {
         assertEquals(java.util.List.of("strict/labs.xsl"), pilot.modules());
         assertTrue(pilot.resources().containsKey("strict/labs.xsl"));
         assertEquals(
-                java.util.List.of("strict/units.xsl", "strict/labs.xsl"),
+                java.util.List.of("strict/units.xsl", "strict/labs.xsl", "strict/controls-remarks.xsl"),
                 pinned.entry("9.0/saatekiri.xsl").modules());
         assertTrue(pinned.entry("9.0/saatekiri.xsl").prelineClasses().contains("analyse-remark"));
         assertFalse(pilot.prelineClasses().contains("analyse-remark"), "8.1 CSS keeps no line breaks in lab cells");
