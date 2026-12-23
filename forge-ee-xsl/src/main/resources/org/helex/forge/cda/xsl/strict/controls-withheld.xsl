@@ -25,7 +25,10 @@
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:ns="urn:hl7-org:v3"
     xmlns:fw="urn:forge-strict:withheld"
+    xmlns:fs="urn:forge-strict:status"
     exclude-result-prefixes="#all">
+
+  <xsl:import href="status.xsl"/>
 
   <xsl:param name="forge-strict-nonce" as="xs:string" select="''"/>
 
@@ -52,7 +55,7 @@
 
   <xsl:function name="fw:status" as="xs:string*">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="$e/ns:statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', ''))"/>
+    <xsl:sequence select="fs:status($e)"/>
   </xsl:function>
 
   <xsl:function name="fw:section" as="xs:string">
@@ -97,7 +100,7 @@
   </xsl:function>
 
   <!-- The lab table says "tühistatud" in the row of an analysis, a parameter or a sub-analysis with this status. The observation
-       of a result (ANA) has no row. -->
+       of a result (ANA) has no row. Read as that table reads it: what the table does not know as withdrawn is left out here. -->
   <xsl:function name="fw:said-in-table" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="place" select="string-join($e/ancestor-or-self::*[local-name() = $fw:statements]/local-name(), ' ')"/>

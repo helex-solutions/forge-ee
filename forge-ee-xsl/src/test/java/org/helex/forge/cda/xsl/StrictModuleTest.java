@@ -48,7 +48,7 @@ class StrictModuleTest {
     private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");
 
     /** Modules of functions alone: they replace no template, and nothing calls them but the renderer's own places. */
-    private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl");
+    private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl", "status.xsl");
 
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
     private static final Pattern REFUSAL =
