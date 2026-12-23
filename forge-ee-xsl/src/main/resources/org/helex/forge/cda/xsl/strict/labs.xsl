@@ -724,16 +724,16 @@
   </xsl:function>
 
   <!--
-    Whether the observation of a result gives its reference as a text alone, which says something else than this reference
-    of another observation. The table shows both, and nobody can tell which of the two the result belongs to.
+    The reference that the observation of a result gives as a text alone, when it says something else than this reference
+    of another observation. It is the one that belongs to the result, and nothing is compared with it.
   -->
-  <xsl:function name="fl:other-text" as="xs:boolean">
+  <xsl:function name="fl:own-texts" as="element()*">
     <xsl:param name="reference" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="own" select="fl:ranges($v/..)"/>
     <xsl:variable name="texts" select="if (exists($own ! fl:said(.)) or $own intersect $reference/..) then () else fl:kids($own, 'text')[matches(., '[0-9]')]"/>
-    <xsl:sequence select="exists($reference) and exists($texts) and fl:says($v)
-        and string-join($texts ! fu:reference-key(.), '|') != fu:reference-key($reference)"/>
+    <xsl:sequence select="if (exists($reference) and exists($texts) and fl:says($v)
+        and string-join($texts ! fu:reference-key(.), '|') != fu:reference-key($reference)) then $texts else ()"/>
   </xsl:function>
 
   <!-- What stands after a result that is not compared with this reference, or '' for one that is. -->
@@ -742,7 +742,7 @@
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="ref" as="element()?" select="fu:read-reference($reference, $v)"/>
     <xsl:sequence select="if (fl:other-units($ref, $v)) then $fl:other-unit
-        else if (fl:other-text($reference, $v) or fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)) then $fl:uncompared else ''"/>
+        else if (exists(fl:own-texts($reference, $v)) or fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)) then $fl:uncompared else ''"/>
   </xsl:function>
 
   <!--
@@ -988,7 +988,10 @@
     <xsl:sequence select="fl:either($in($first), fl:either($in($second), $in($third)))"/>
   </xsl:function>
 
-  <!-- The reference cell: the reference compared with, and any name or text the results' own observations give for theirs. -->
+  <!--
+    The reference cell: the reference compared with, and any name or text the results' own observations give for theirs.
+    Beside results that have another one of their own as a text, that one stands alone (HTML policy rule 28).
+  -->
   <xsl:function name="fl:reference-cell" as="xs:string">
     <xsl:param name="ranges" as="element()*"/>
     <xsl:param name="results" as="element()*"/>
@@ -998,7 +1001,10 @@
     <xsl:variable name="shown" select="fl:reference($ranges, $unit)"/>
     <xsl:variable name="texts" select="fl:notes((fl:ranges($holders) except $ranges) ! (fl:kids(., 'value')[1] ! (fl:attr(., 'displayName'), if (normalize-space(.) = '') then () else fl:text(.))[1],
          fl:first-text(fl:kids(., 'text'))))"/>
-    <xsl:sequence select="$shown || (if ($texts = '' or $shown = '' or ends-with($shown, '&#10;')) then '' else '&#10;') || $texts"/>
+    <xsl:variable name="read" select="fl:single(fl:kids($ranges, 'value'), 'reference values')"/>
+    <xsl:variable name="own" select="if (exists($results) and (every $v in $results satisfies exists(fl:own-texts($read, $v))))
+        then fl:notes($results ! fl:own-texts($read, .) ! fl:first-text(.)) else ''"/>
+    <xsl:sequence select="if ($own != '') then $own else $shown || (if ($texts = '' or $shown = '' or ends-with($shown, '&#10;')) then '' else '&#10;') || $texts"/>
   </xsl:function>
 
   <!-- What is said of the result of an observation. The text of $a itself stands with the name of its row. -->
