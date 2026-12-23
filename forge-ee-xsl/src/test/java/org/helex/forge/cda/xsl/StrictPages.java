@@ -19,8 +19,9 @@ import org.jsoup.Jsoup;
  *                                    is made to name ENTRY
  * missing   ENTRY  TEXT    REASON    a piece of the page's text the strict page leaves out; one ending in * is every
  *                                    piece that starts so
- * spaced    ENTRY  TEXT    WITH      a piece where the strict page puts a space between a number and its unit, and the
- *                                    same with the space (HTML policy rule 25)
+ * spaced    ENTRY  TEXT    WITH      a piece where the strict page puts a space between a number and its unit, or a
+ *                                    semicolon between two values the page writes together, and the same with these
+ *                                    (HTML policy rules 25 and 30)
  * unreached ENTRY  RECORD  REASON    a KEEP or CONTROL site no document of the entry reaches, by its catalogue id and
  *                                    reason
  * </pre>
@@ -71,7 +72,7 @@ public final class StrictPages {
                 } else if (f[0].equals("spaced")
                         && f.length == 4
                         && !f[2].equals(f[3])
-                        && f[2].replace(" ", "").equals(f[3].replace(" ", ""))) {
+                        && f[2].replaceAll("[ ;]", "").equals(f[3].replaceAll("[ ;]", ""))) {
                     if (spaced.computeIfAbsent(f[1], k -> new LinkedHashMap<>()).put(f[2], f[3]) != null)
                         throw new IllegalStateException(file.getFileName() + ":" + number + ": declared twice");
                 } else if (f[0].equals("unreached") && f.length == 4) {
@@ -87,8 +88,21 @@ public final class StrictPages {
     }
 
     static String published(byte[] cda) {
+        // The renderer of the published pages does not select 1.0; the comparison needs that page all the same.
+        String declared = CdaStylesheets.declaredStylesheet(cda).orElse("");
+        int old = declared.indexOf(FIRST_VERSION);
+        if (old >= 0)
+            return CdaStylesheets.render(
+                            cda,
+                            CdaStylesheets.Scripts.KEEP,
+                            "1.0",
+                            declared.substring(old + FIRST_VERSION.length()),
+                            declared)
+                    .html();
         return CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html();
     }
+
+    private static final String FIRST_VERSION = "/standards2/Standards/1.0/XSL/";
 
     /** Identifies the page a baseline was captured from, by its text and not by how a serializer writes it. */
     static String digest(String page) {

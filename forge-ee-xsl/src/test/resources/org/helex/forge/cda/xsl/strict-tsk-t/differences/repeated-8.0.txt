@@ -1,0 +1,41 @@
+# All authors, stays, times and values stand there; the page takes the first.
+# A medicine without a code has its name, a finding without a code its words.
+# An epicrisis without a main diagnosis says so.
+# The 8.0 page has another heading for the first column of the medicines.
+- Diagnoos: J10 - Gripp
++ Diagnoos: J10 - Gripp / raske gripp / J45 - Astma
+- Arsti nimi ja eriala: Mari Maasikas
++ Arsti nimi ja eriala: Mari Maasikas / Jaan Tamm
+- Retsepti väljakirjutamise kuupäev: 10.01.2024
+- Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV
+- Ravimi staatus: 01.03.2024
++ Retsepti väljakirjutamise kuupäev: 10.01.2024, 11.01.2024
++ Toimeaine: Nimega ravim
++ Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / enne sööki: jah
++ Ravimi staatus: 01.03.2024, 01.04.2024
+- Aeg: 10.01.2024 - 15.01.2024
+- Põhidiagnoos: -
++ Aeg: 10.01.2024 - 15.01.2024, 01.02.2024 - 03.02.2024
++ Põhidiagnoos: [ei ole märgitud]
+- Põhihaigus
+- [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Tekst
++ Objektiivne leid
++ [Kuupäev | Üldseisund | Üldseisundi kirjeldus]
++ Kuupäev: 10.01.2024
++ Üldseisund: oma sõnadega leid
++ Üldseisundi kirjeldus: kirjeldus
++ Antropomeetrilised näitajad
++ [Kuupäev | Antropomeetrilised näitajad | Tulem | Kirjeldus]
++ Kuupäev: 10.01.2024
++ Antropomeetrilised näitajad: oma sõnadega leid
++ Tulem: 5 cm
+- Kehakaal: 80 kg
++ Kehakaal: 80 kg, 81 kg
+== lab

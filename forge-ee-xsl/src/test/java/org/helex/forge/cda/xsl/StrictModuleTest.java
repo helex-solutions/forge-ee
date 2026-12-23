@@ -22,11 +22,28 @@ class StrictModuleTest {
      * Modules beside the lab ones that draw, each decided by or proposed to the product owner (PROVENANCE-AND-FIDELITY.md §
      * Forge-owned modules). By name, so that another one needs a decision of its own.
      */
-    private static final java.util.Set<String> DRAWS =
-            java.util.Set.of("controls-tsk-units.xsl", "controls-withheld.xsl");
+    private static final java.util.Set<String> DRAWS = java.util.Set.of(
+            "controls-passport-rows.xsl",
+            "controls-tsk-t.xsl",
+            "controls-tsk-t-8.0.xsl",
+            "controls-tsk-colonoscopy.xsl",
+            "controls-tsk-operations.xsl",
+            "controls-tsk-units.xsl",
+            "controls-causes.xsl",
+            "controls-declaration.xsl",
+            "controls-declaration-4.0.xsl",
+            "controls-declaration-6.1.xsl",
+            "controls-health-certificate.xsl",
+            "controls-passport.xsl",
+            "controls-resuscitation.xsl",
+            "controls-withheld.xsl",
+            "controls-main.xsl",
+            "controls-main-7.0.xsl",
+            "vocabularies.xsl",
+            "vocabularies-4.0.xsl");
 
     /** Modules that replace a faulty published template by its corrected later version, listed there too. */
-    private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-pulse.xsl");
+    private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");
 
     /** Modules of functions alone: they replace no template, and nothing calls them but the renderer's own places. */
     private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl");

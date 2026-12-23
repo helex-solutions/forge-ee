@@ -1,0 +1,68 @@
+# 8.0/tsk.xsl strict classification. Outside its script and its laboratory table the stylesheet is 7.0/tsk.xsl line for line, and
+# those sites are carried over from it. Its script draws the laboratory table, which a lab module draws here.
+# Proposed 2026-12-22 for the owner's approval with the pull request that adds it. As in 7.0, a free text with marks under a
+# prefix ("ns:br", "ns:sup") is refused.
+entry	8.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; known limits, lost on the published page too and not marked yet, among others: the immunisations of a document that names this version, a second ward of a hospital stay with its dates, a second visit of an outpatient case, a second state at discharge, a second result of an examination, a second radiology result, a second diagnosis in one entry, a second specimen in pathology with its site and adequacy, a second value of the spread of a tumour, the price list codes of an operation, the further codes of an examination or an analysis and the further price list codes of a radiology examination, and the pathology diagnosis on a certificate of incapacity for work; an entry that the document denies is shown as a fact, an analysis too, and so is a cancelled one but for an analysis; several findings of a colonoscopy have a row each, where the page joins them; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 has the unprocessable words; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000 refuses the document; each result stands under the day and the material of the sample nearest to it, below the names of its analysis and of the sub-analyses round it, so one analysis can stand in several groups; where the nearest place has samples of several days or materials, the unprocessable words stand for them, in a group of that analysis alone; changed 2026-12-23: the day of an analysis without a sample and a time is that of all its results, at any depth; when they are of several days, or only some have a sample, it is [ei saa töödelda], and without any date [ei ole märgitud]; PROPOSED 2026-12-22 for the clinical owner's approval
+hide	id	print-select
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	id	print-version-part
+hide	class	openable
+hide	class	show-cell-only-in-print
+preline	class	text-content
+flag	class	red-left-border
+module	strict/labs-tsk.xsl	forge-owned lab view: replaces the template LaboratoorsedUuringud, which the published page fills with its script, with the same table drawn on the server (strict-labs-tsk/baseline holds the reference tables)
+module	strict/labs-tsk-8.0.xsl	forge-owned lab view: the labels of the 8.0 template, for strict/labs-tsk.xsl
+module	strict/controls-tsk-colonoscopy.xsl	forge-owned: the published colonoscopy table with a row for each finding; the page writes the names of several as one word and their sites and details in lists apart
+module	strict/controls-tsk-operations.xsl	forge-owned: the published table of operations with the further codes of an operation, such as its side, and the site of the body below its name; the page writes the main name alone
+module	strict/controls-tsk-findings.xsl	forge-owned check: refuses an objective finding with several values or a value that is no number; the page writes the first number beside the first unit, leaves out a text, a range or a code, and computes the body mass index from any two parts
+module	strict/repair-tsk-pulse.xsl	forge-owned: the published template of blood pressure and pulse with the publisher's later space between number and unit; without it 65 1/min reads 651/min
+site	8.0/tsk.xsl	35	meta	DROP	page metadata
+site	8.0/tsk.xsl	36	meta	DROP	page metadata
+site	8.0/tsk.xsl	37	script	DROP	page script; strict output runs no script
+site	8.0/tsk.xsl	1899	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	8.0/tsk.xsl	2709	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
+site	8.0/tsk.xsl	2913	div	DROP	raw source copy inside a comment for the page's script; never displayed
+site	8.0/tsk.xsl	2941	a	DROP	toggle link text for content that is kept
+site	8.0/tsk.xsl	2945	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+site	8.0/tsk.xsl	2983	a	DROP	toggle link text for content that is kept
+site	8.0/tsk.xsl	2987	div	KEEP	visit or hospital stay details, which the screen view shows only in print or on click
+site	8.0/tsk.xsl	4060	div	UNSUPPORTED	lab table the published page fills with its script; the lab module overrides this template, so the site is reached only without that module
+site	8.0/tsk.xsl	4262	a	DROP	toggle link text for content that is kept
+site	8.0/tsk.xsl	4295	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	4317	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	4339	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	4361	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	4383	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	4405	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	4471	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	4495	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	4817	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	4836	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	4837	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	4850	tr	UNSUPPORTED	blood pressure and pulse, whose number runs into its unit; strict/repair-tsk-pulse.xsl draws them instead; reached only if the module is missing
+site	8.0/tsk.xsl	4912	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	4946	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	4947	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	4983	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	5012	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	5013	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	5035	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	5053	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	5054	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	5076	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	5094	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	5095	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	5117	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	8.0/tsk.xsl	5134	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	5135	label	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	8.0/tsk.xsl	5411	div	DROP	side bar: section navigation menu, print menu, print choices and the logo
+site	8.0/tsk.xsl	5498	div	DROP	print options panel: print checkboxes and print button
+site	8.0/tsk.xsl	5618	div	DROP	header of a partial print; repeats the identifiers of the full header
+site	8.0/tsk.xsl	5627	div	KEEP	print header with the document number, which the screen view shows only in print
+site	8.0/tsk.xsl	5666	a	DROP	toggle link text for content that is kept
+site	strict/repair-tsk-pulse.xsl	31	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
+site	strict/repair-tsk-pulse.xsl	62	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
+site	strict/repair-tsk-pulse.xsl	63	label	DROP	opener checkbox or its styled label for an expandable finding; UI only

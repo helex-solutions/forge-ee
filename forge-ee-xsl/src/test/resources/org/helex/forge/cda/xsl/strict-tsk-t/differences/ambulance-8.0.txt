@@ -1,0 +1,19 @@
+# The 8.0 page has no place for ambulance cards. They are shown as in 8.1.
++ ## Kiirabikaardid
++ [Kuupäev | Põhidiagnoos | Prioriteet | Visiidi tulemus | Viide]
++ Kuupäev: 10.01.2024
++ Põhidiagnoos: R07 - Valu rinnus / pigistav valu
++ Prioriteet: A
++ Visiidi tulemus: hospitaliseeriti / Teine haigla / Vahepealne haigla / Esimene haigla
++ Viide: Kiirabikaart
++ Kuupäev: 10.01.2024
++ Põhidiagnoos: R07 - Peavalu
++ Prioriteet: -
++ Visiidi tulemus: ei hospitaliseeritud
++ Viide: Kiirabikaart
++ Kuupäev: 10.01.2024
++ Põhidiagnoos: R07 - Kukkumine
++ Prioriteet: -
++ Visiidi tulemus: Hinnang: muu hinnang
++ Viide: Kiirabikaart
+== lab

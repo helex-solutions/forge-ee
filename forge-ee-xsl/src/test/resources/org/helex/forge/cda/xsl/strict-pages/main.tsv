@@ -1,0 +1,120 @@
+# main.xsl 2.0 to 9.0, one stylesheet for some fifty types of document. The samples published for each version, chosen to differ
+# in type: epicrisis, health record, patient summary, invitation to a screening, birth, AIDS notice, statistics, authorization,
+# growth. No sample is published for 9.0, so documents of 7.0 and 8.0 name it.
+page	2.0/main.xsl	cases/2.0/CDA_Epikriis.xml
+page	2.0/main.xsl	cases/2.0/CDA_Tervisekontrolli_kaart_2.xml
+page	3.0/main.xsl	cases/3.0/CDA_Tervisekontrolli_kaart_2.xml
+page	3.0/main.xsl	cases/2.0/CDA_Epikriis.xml
+page	4.0/main.xsl	cases/4.0/CDA_epSOS_PatientSummary_Friendly.xml
+page	4.0/main.xsl	cases/6.0/CDA_NAKIS_AIDS_teatis.xml
+page	5.0/main.xsl	cases/5.0/Kutse_RV_skriiningus_osalemiseks.xml
+page	5.0/main.xsl	cases/6.0/CDA_epSOS_PatientSummary_Friendly.xml
+page	5.1/main.xsl	cases/5.1/CDA_Synniepikriis.xml
+page	5.2/main.xsl	cases/5.2/Kutse_RV_skriiningus_osalemiseks.xml
+page	5.2/main.xsl	cases/5.1/CDA_Synniepikriis.xml
+page	6.0/main.xsl	cases/6.0/CDA_epSOS_PatientSummary_Friendly.xml
+page	6.0/main.xsl	cases/6.0/CDA_NAKIS_AIDS_teatis.xml
+page	7.0/main.xsl	cases/7.0/CDA_Tervishoiustatistika_koondandmed_AMB.xml
+page	7.0/main.xsl	cases/7.0/CDA_Patsiendi_volitus_usaldusisikule.xml
+page	8.0/main.xsl	cases/8.0/CDA_Tervisekontroll_kasvamise_teatis.xml
+page	8.0/main.xsl	cases/8.0/CDA_Seadusliku_esindaja_volitus.xml
+page	9.0/main.xsl	cases/7.0/CDA_Tervishoiustatistika_koondandmed_AMB.xml
+page	9.0/main.xsl	cases/8.0/CDA_Tervisekontroll_kasvamise_teatis.xml
+page	9.0/main.xsl	cases/5.1/CDA_Synniepikriis.xml
+# The consent to share data across the border. Its refusal, whose text the strict page leaves out, is in StrictMainTest.
+page	5.1/main.xsl	cases/5.1/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis.xml
+page	8.0/main.xsl	cases/5.1/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis.xml
+# The reference to an image, whose telephones stand in rows without a cell.
+page	2.0/main.xsl	cases/2.0/CDA_Pildiviit.xml
+spaced	2.0/main.xsl	+372 5 000 031+372 5 000 032	+372 5 000 031 +372 5 000 032
+# Synthetic: the epicrisis of 2.0, its summary with every element that a text may have.
+page	2.0/main.xsl	cases/synthetic/main_text_elements.xml
+page	3.0/main.xsl	cases/synthetic/main_text_elements.xml
+page	4.0/main.xsl	cases/synthetic/main_text_elements.xml
+page	5.0/main.xsl	cases/synthetic/main_text_elements.xml
+page	5.1/main.xsl	cases/synthetic/main_text_elements.xml
+page	5.2/main.xsl	cases/synthetic/main_text_elements.xml
+page	6.0/main.xsl	cases/synthetic/main_text_elements.xml
+page	7.0/main.xsl	cases/synthetic/main_text_elements.xml
+page	8.0/main.xsl	cases/synthetic/main_text_elements.xml
+page	9.0/main.xsl	cases/synthetic/main_text_elements.xml
+# The ambulance card, whose lines are indented with empty cells.
+page	4.0/main.xsl	cases/6.0/CDA_Kiirabikaart.xml
+page	5.0/main.xsl	cases/6.0/CDA_Kiirabikaart.xml
+page	5.1/main.xsl	cases/6.0/CDA_Kiirabikaart.xml
+page	5.2/main.xsl	cases/6.0/CDA_Kiirabikaart.xml
+page	6.0/main.xsl	cases/6.0/CDA_Kiirabikaart.xml
+page	7.0/main.xsl	cases/6.0/CDA_Kiirabikaart.xml
+page	8.0/main.xsl	cases/6.0/CDA_Kiirabikaart.xml
+page	9.0/main.xsl	cases/6.0/CDA_Kiirabikaart.xml
+missing	2.0/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	2.0/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+missing	2.0/main.xsl	2 x 2	the strict page writes the unit after each number: 2 cm x 2 cm
+missing	2.0/main.xsl	3 x 4	the strict page writes the unit after each number: 3 cm x 4 cm
+spaced	2.0/main.xsl	Systolic BP 112 mm[Hg]Diastolic BP 76 mm[Hg]	Systolic BP 112 mm[Hg]; Diastolic BP 76 mm[Hg]
+spaced	2.0/main.xsl	Systolic BP 122 mm[Hg]Diastolic BP 86 mm[Hg]	Systolic BP 122 mm[Hg]; Diastolic BP 86 mm[Hg]
+missing	3.0/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	3.0/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+missing	3.0/main.xsl	2 x 2	the strict page writes the unit after each number: 2 cm x 2 cm
+missing	3.0/main.xsl	3 x 4	the strict page writes the unit after each number: 3 cm x 4 cm
+spaced	3.0/main.xsl	Systolic BP 112 mm[Hg]Diastolic BP 76 mm[Hg]	Systolic BP 112 mm[Hg]; Diastolic BP 76 mm[Hg]
+spaced	3.0/main.xsl	Systolic BP 122 mm[Hg]Diastolic BP 86 mm[Hg]	Systolic BP 122 mm[Hg]; Diastolic BP 86 mm[Hg]
+missing	4.0/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	4.0/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+missing	4.0/main.xsl	2	the bare number of a label from the unpublished vocabulary; the strict page says that it is not defined
+missing	4.0/main.xsl	23.15.2002 59:59	a date that does not exist; the strict page marks the part
+missing	4.0/main.xsl	25	the bare number of a label from the unpublished vocabulary; the strict page says that it is not defined
+missing	4.0/main.xsl	26	the bare number of a label from the unpublished vocabulary; the strict page says that it is not defined
+missing	4.0/main.xsl	27 8.0 [h]	the bare number of a label from the unpublished vocabulary; the strict page says that it is not defined
+missing	4.0/main.xsl	32	the bare number of a label from the unpublished vocabulary; the strict page says that it is not defined
+missing	4.0/main.xsl	45	the bare number of a label from the unpublished vocabulary; the strict page says that it is not defined
+missing	4.0/main.xsl	67	the bare number of a label from the unpublished vocabulary; the strict page says that it is not defined
+missing	4.0/main.xsl	70	the bare number of a label from the unpublished vocabulary; the strict page says that it is not defined
+missing	4.0/main.xsl	78	the bare number of a label from the unpublished vocabulary; the strict page says that it is not defined
+missing	5.0/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	5.0/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+missing	5.1/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	5.1/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+missing	5.2/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	5.2/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+spaced	5.2/main.xsl	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15Salme Eeskuju; D90102; SA Tartu Ülikooli Kliinikum; 90006399; EMO	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15; Salme Eeskuju; D90102; SA Tartu Ülikooli Kliinikum; 90006399; EMO
+spaced	5.2/main.xsl	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15Karl Katse; D12345; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15; Karl Katse; D12345; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus
+missing	6.0/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	6.0/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+spaced	6.0/main.xsl	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15Salme Eeskuju; D90102; SA Tartu Ülikooli Kliinikum; 90006399; EMO	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15; Salme Eeskuju; D90102; SA Tartu Ülikooli Kliinikum; 90006399; EMO
+spaced	6.0/main.xsl	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15Karl Katse; D12345; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15; Karl Katse; D12345; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus
+missing	7.0/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	7.0/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+spaced	7.0/main.xsl	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15Salme Eeskuju; D90102; SA Tartu Ülikooli Kliinikum; 90006399; EMO	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15; Salme Eeskuju; D90102; SA Tartu Ülikooli Kliinikum; 90006399; EMO
+spaced	7.0/main.xsl	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15Karl Katse; D12345; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15; Karl Katse; D12345; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus
+missing	8.0/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	8.0/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+missing	8.0/main.xsl	3 x 4	the strict page writes the unit after each number: 3 cm x 4 cm
+spaced	8.0/main.xsl	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15Salme Eeskuju; D90102; SA Tartu Ülikooli Kliinikum; 90006399; EMO	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15; Salme Eeskuju; D90102; SA Tartu Ülikooli Kliinikum; 90006399; EMO
+spaced	8.0/main.xsl	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15Karl Katse; D12345; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15; Karl Katse; D12345; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus
+missing	9.0/main.xsl	02.15.2007	a date that does not exist; the strict page marks the part
+missing	9.0/main.xsl	07.15.2007	a date that does not exist; the strict page marks the part
+missing	9.0/main.xsl	3 x 4	the strict page writes the unit after each number: 3 cm x 4 cm
+spaced	9.0/main.xsl	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15Salme Eeskuju; D90102; SA Tartu Ülikooli Kliinikum; 90006399; EMO	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:29:15; Salme Eeskuju; D90102; SA Tartu Ülikooli Kliinikum; 90006399; EMO
+spaced	9.0/main.xsl	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15Karl Katse; D12345; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus	Patsiendi üleandmine haiglale, aeg 16.02.2007 02:59:15; Karl Katse; D12345; Lõuna-Eesti Haigla AS; 10833853; muu; täpsustus
+# The table of a text draws its head, body and foot only; nothing calls the templates of a column and a group of columns.
+unreached	2.0/main.xsl	R5cc77cfed6b4	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	2.0/main.xsl	Rc501b6b9eb03	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	3.0/main.xsl	R79ab13baea16	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	3.0/main.xsl	Rbad9a472fa38	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	4.0/main.xsl	R5865969cff6d	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	4.0/main.xsl	Ra58a2abea88b	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	5.0/main.xsl	R65684df48bfe	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	5.0/main.xsl	Rc33a775edf20	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	5.1/main.xsl	R3018a9f4df67	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	5.1/main.xsl	R8a2eb1b21043	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	5.2/main.xsl	R6e525905d319	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	5.2/main.xsl	Rd0a0bdcf1f8a	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	6.0/main.xsl	R79f5c3391d06	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	6.0/main.xsl	R9981d5d1e4ec	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	7.0/main.xsl	R22b9c2ebeb1b	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	7.0/main.xsl	R44f3ce8eb457	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	8.0/main.xsl	Re10b96ead3d4	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	8.0/main.xsl	Red37eade67a2	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	9.0/main.xsl	R4a4aaba76870	text of the document; its id comes from the document, and this page gives no id a meaning
+unreached	9.0/main.xsl	R81cd3c0731cf	text of the document; its id comes from the document, and this page gives no id a meaning

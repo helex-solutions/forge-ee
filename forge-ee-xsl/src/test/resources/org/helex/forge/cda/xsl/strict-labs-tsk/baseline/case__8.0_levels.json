@@ -1,0 +1,301 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "panel",
+        "raw": "panel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "param 1",
+        "raw": "param 1"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "param 2",
+        "raw": "param 2"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "param 4",
+        "raw": "param 4"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "8",
+          "raw": "8"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "organism",
+        "raw": "organism"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "Escherichia coli",
+          "raw": "Escherichia coli"
+         },
+         "abnormal": false,
+         "bold": true
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 3,
+       "shape": 3,
+       "name": {
+        "text": "antibiotic one",
+        "raw": "antibiotic one"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "resistentne",
+          "raw": "resistentne"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "tõlgendus 3",
+        "raw": "tõlgendus 3"
+       }
+      },
+      {
+       "level": 3,
+       "remark": {
+        "text": "Märkus: märkus 3",
+        "raw": "Märkus: märkus 3"
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "antibiotic two",
+        "raw": "antibiotic two"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/L",
+        "raw": "mg/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "antibiotic three",
+        "raw": "antibiotic three"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "tühistatud",
+          "raw": "tühistatud"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/L",
+        "raw": "mg/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "antibiotic four",
+        "raw": "antibiotic four"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "katkestatud",
+          "raw": "katkestatud"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mg/L",
+        "raw": "mg/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "remarks",
+        "raw": "remarks"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "normi piires",
+        "raw": "normi piires"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Märkus: tulemuse märkus",
+        "raw": "Märkus: tulemuse märkus"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

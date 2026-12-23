@@ -302,6 +302,13 @@ class StrictPilotTest {
         }
     }
 
+    private static final String TSK_80 = "fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086";
+    /** 8.1, 8.2 and 9.0 are one file. */
+    private static final String TSK_81 = "e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f";
+
+    private static final String TSK_T_80 = "75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0";
+    private static final String TSK_T_81 = "5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585";
+
     private static final java.util.List<LabPin> LAB_PINS = java.util.List.of(
             new LabPin(
                     "strict/labs.xsl",
@@ -333,7 +340,15 @@ class StrictPilotTest {
                     "strict/labs-answer.xsl",
                     java.util.Map.of(
                             "vastusSaatekirjale.xsl",
-                            "0d7e9d6e32e8b0ad645f26cbb4cc46889f2a1f4489dfc8ff284ee2735d9b27e2")));
+                            "0d7e9d6e32e8b0ad645f26cbb4cc46889f2a1f4489dfc8ff284ee2735d9b27e2")),
+            // tsk.xsl holds its lab script and its lab template itself.
+            new LabPin("strict/labs-tsk.xsl", java.util.Map.of("tsk.xsl", TSK_80)),
+            new LabPin("strict/labs-tsk-8.0.xsl", java.util.Map.of("tsk.xsl", TSK_80)),
+            new LabPin("strict/labs-tsk.xsl", java.util.Map.of("tsk.xsl", TSK_81)),
+            // So does tsk_t.xsl; StrictTskTTest compares its table with the one it draws.
+            new LabPin("strict/labs-tsk.xsl", java.util.Map.of("tsk_t.xsl", TSK_T_80)),
+            new LabPin("strict/labs-tsk-8.0.xsl", java.util.Map.of("tsk_t.xsl", TSK_T_80)),
+            new LabPin("strict/labs-tsk.xsl", java.util.Map.of("tsk_t.xsl", TSK_T_81)));
 
     /** A lab module stands for one lab script and template: an entry that uses it must pin exactly those bytes. */
     @Test
@@ -456,6 +471,8 @@ class StrictPilotTest {
                     bytes = in.readAllBytes();
                 }
                 assertEquals(resource.getValue(), StrictCatalogue.sha256(bytes), resource.getKey());
+                // A vocabulary that the page looks up is no stylesheet.
+                if (resource.getKey().endsWith(".xml")) continue;
                 var records = entry.recordsFor(resource.getKey());
                 StrictInstrumenter.instrument(
                         CdaStylesheets.dialect(bytes, resource.getKey()),

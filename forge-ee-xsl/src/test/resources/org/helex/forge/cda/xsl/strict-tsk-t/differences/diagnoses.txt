@@ -1,0 +1,6 @@
+# A diagnosis without a kind is shown, and so is each of two under one code.
++ Viide: 10.01.2023 / Epikriis
++ Arsti nimi ja eriala: Mari Maasikas
++ Diagnoosi liik: [ei ole märgitud]
++ Diagnoos: J10 - Gripp, täpsustatud
+== lab
