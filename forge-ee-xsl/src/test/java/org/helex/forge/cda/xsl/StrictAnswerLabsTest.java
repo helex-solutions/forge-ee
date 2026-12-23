@@ -432,6 +432,108 @@ class StrictAnswerLabsTest {
             }
     }
 
+    /** A row shows the results of every day beside one reference, so that must be the reference of each of them. */
+    @ParameterizedTest
+    @MethodSource("oldTables")
+    void aReferenceOfTheOldestTableIsThatOfEachResult(String entry, int version) throws Exception {
+        String part = "<specimen><specimenRole><specimenPlayingEntity><code code=\"P7\" displayName=\"Osa 7\"/>"
+                + "</specimenPlayingEntity></specimenRole></specimen>";
+        String text = "<referenceRange><observationRange><text>%s</text></observationRange></referenceRange>";
+        String ratio =
+                "<referenceRange><observationRange><value><numerator><high value=\"1\"/></numerator><denominator>"
+                        + "<high value=\"%s\"/></denominator></value></observationRange></referenceRange>";
+        String one = range("3.5", "7.5", "g/L"), other = range("6.0", "9.0", "g/L");
+        String[][] cases = {
+            // The first result, the second, and what stands beside both.
+            {one, one, "3.5 - 7.5 g/L"},
+            {one, range("3.50", "7.5", "g/L"), "3.5 - 7.5 g/L"},
+            {text.formatted("2 - 8"), text.formatted(" 2 -  8 "), "2 - 8"},
+            {"", "", ""},
+            {one, other, WORDS},
+            {one, "", WORDS},
+            {one, text.formatted("3.5 - 9"), WORDS},
+            {one, ratio.formatted("100"), WORDS},
+            {text.formatted("2 - 8"), text.formatted("2 - 9"), WORDS},
+            {text.formatted("2 - 8"), "", WORDS},
+            {ratio.formatted("100"), ratio.formatted("200"), WORDS},
+            {ratio.formatted("100"), "", WORDS},
+            {one, range("3.5", "7.5", "mg/L"), WORDS}
+        };
+        String later = TIME.replace("0403", "0405"), second = "<value value=\"7498\" unit=\"g/L\"/>";
+        for (String below : List.of("", part))
+            for (String[] c : cases)
+                for (boolean turned : new boolean[] {false, true}) {
+                    String first = analysis(TIME, result(NUMBER, below + c[turned ? 1 : 0]));
+                    String next = analysis(later, result(second, below + c[turned ? 0 : 1]));
+                    Document page = page(entry, version, first + "</entry><entry typeCode=\"COMP\">" + next);
+                    String where = entry + " " + version + " " + first + next + " " + cells(page);
+                    // The page repeats the row for each entry, but no reference gives it another one.
+                    var rows = rowsOf(page, "Kaalium 7");
+                    assertEquals(1, rows.stream().distinct().count(), where);
+                    assertEquals(below.isEmpty() ? 2 : 4, rows.size(), where);
+                    List<String> cells = rows.get(0);
+                    assertEquals(1, cells.stream().filter("7497 g/L"::equals).count(), where);
+                    assertEquals(1, cells.stream().filter("7498 g/L"::equals).count(), where);
+                    String shown =
+                            turned && c[2].startsWith("3.5") ? cells.get(2).replace("3.50", "3.5") : cells.get(2);
+                    assertEquals(c[2], shown, where);
+                    assertEquals(c[2].equals(WORDS), page.text().contains(WORDS), where);
+
+                    // Another analysis with the same parameter has a row and a reference of its own.
+                    page = page(
+                            entry,
+                            version,
+                            first + "</entry><entry typeCode=\"COMP\">"
+                                    + next.replace("K7", "K8").replace("Kaalium 7", "Naatrium 8"));
+                    where = entry + " " + version + " apart " + first + next + " " + cells(page);
+                    for (String[] own : new String[][] {
+                        {"Kaalium 7", "7497", c[turned ? 1 : 0]}, {"Naatrium 8", "7498", c[turned ? 0 : 1]}
+                    }) {
+                        rows = rowsOf(page, own[0]);
+                        assertEquals(1, rows.stream().distinct().count(), where);
+                        String all = rows.get(0).toString();
+                        assertEquals(own[1].equals("7497"), all.contains("7497"), where);
+                        assertEquals(own[1].equals("7498"), all.contains("7498"), where);
+                        String reference = rows.get(0).get(2);
+                        assertEquals(own[2].isEmpty(), reference.isEmpty(), where);
+                        if (own[2].equals(one)) assertEquals("3.5 - 7.5 g/L", reference, where);
+                        if (own[2].equals(other)) assertEquals("6.0 - 9.0 g/L", reference, where);
+                        if (own[2].contains("\"200\"")) assertEquals("< 1:200", reference, where);
+                    }
+                    assertFalse(page.text().contains(WORDS), where);
+                }
+        // Two parameters of one analysis have a reference each.
+        Document two = page(
+                entry,
+                version,
+                analysis(
+                        TIME,
+                        result(NUMBER, part + one)
+                                + result(second, part.replace("P7", "P8").replace("Osa 7", "Osa 8") + other)));
+        assertEquals(
+                java.util.Set.of(
+                        List.of("Kaalium 7", "Osa 7", "3.5 - 7.5 g/L", "7497 g/L"),
+                        List.of("Kaalium 7", "Osa 8", "6.0 - 9.0 g/L", "7498 g/L")),
+                new java.util.HashSet<>(rowsOf(two, "Kaalium 7")));
+        // One without a value lends no reference to the results of the others.
+        String without = analysis(later, result("<value/>", other));
+        Document page = page(
+                entry, version, analysis(TIME, result(NUMBER, one)) + "</entry><entry typeCode=\"COMP\">" + without);
+        assertEquals(
+                "3.5 - 7.5 g/L",
+                rowsOf(page, "Kaalium 7").get(0).get(2),
+                cells(page).toString());
+    }
+
+    /** The cells of each row of this analysis, without the one for a box: name, parameter, reference, results. */
+    private static List<List<String>> rowsOf(Document page, String analysis) {
+        return page.select("tr:has(> td)").stream()
+                .map(row -> row.select("> td").stream().map(Element::text).toList())
+                .map(row -> row.contains(analysis) ? row.subList(row.indexOf(analysis), row.size()) : List.<String>of())
+                .filter(row -> !row.isEmpty())
+                .toList();
+    }
+
     static Stream<Arguments> oldTables() {
         return Stream.concat(Stream.of("6.0/vastusSaatekirjale.xsl", "7.0/vastusSaatekirjale.xsl"), answers())
                 .flatMap(entry -> Stream.of(1, 2).map(version -> Arguments.of(entry, version)));

@@ -78,15 +78,11 @@ final class StrictInstrumenter {
     private static final String SAME_PARAMETER = "[urn:code/@code = $ThisParameter]";
 
     /** The same in the answers of the first versions: the result is of the analysis itself. */
-    private static final String OWN_RESULTS = "$data/urn:entry/urn:procedure[urn:code/@code = $ThisAnalysis]"
-            + "/urn:entryRelationship/urn:observation[urn:value]%s";
+    private static final String OWN_RESULTS =
+            "$data/urn:entry/urn:procedure[urn:code/@code = $ThisAnalysis]/urn:entryRelationship/urn:observation";
 
     private static final String SAME_SPECIMEN =
             "[urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:code/@code = $ThisParameter]";
-
-    /** The reference of such an analysis. */
-    private static final String REFERENCE_TEXT =
-            "string-join(urn:referenceRange/urn:observationRange/urn:text/normalize-space(.), '|')";
 
     /**
      * A unit in one spelling, from the unit in the context: those that the specification takes for one unit. The case
@@ -210,6 +206,7 @@ final class StrictInstrumenter {
         Map<StrictCatalogue.Record, Element> units = new java.util.LinkedHashMap<>();
         var tables = new java.util.ArrayList<Element>();
         Map<Element, String> oneTime = resultsOfOneTime(root);
+        List<Element> texts = new java.util.ArrayList<>();
         for (StrictCatalogue.Record record : records) {
             Element site = byPath.get(record.path());
             if (site == null || !record.tag().equals(site.getLocalName())) {
@@ -241,6 +238,10 @@ final class StrictInstrumenter {
                 compared(site, record);
             } else if (record.action() == StrictCatalogue.Action.DATED) {
                 if (dated(site, record)) tables.add(site);
+            } else if (record.action() == StrictCatalogue.Action.REFERENCE
+                    && "variable".equals(site.getLocalName())
+                    && text(site)) {
+                texts.add(site);
             } else if (!record.action().guarded().isEmpty()) {
                 guard(site, record);
             } else if (XSL.equals(site.getNamespaceURI())) {
@@ -272,7 +273,7 @@ final class StrictInstrumenter {
         units.forEach((record, site) -> units(site, record));
         guardOneTime(oneTime);
         // With the units, which the page without what strict adds does not have either.
-        if (!units.isEmpty()) referencesOfFirstAnswers(root);
+        if (!units.isEmpty()) texts.forEach(StrictInstrumenter::oneReference);
         guardPairs(root);
         guardFirst(root);
         wordsForDenied(root);
@@ -304,7 +305,7 @@ final class StrictInstrumenter {
             if (param) {
                 test = MIXED.replace("REF", values);
             } else {
-                String shown = text(site) ? null : shownReference(site);
+                String shown = shownReference(site);
                 // The reference shown can be that of an analysis without a result.
                 String row = shown == null ? row(site) : "(" + shown + "/../../.. | " + row(site) + ")";
                 // 4.0 has a row for each reference already.
@@ -312,8 +313,8 @@ final class StrictInstrumenter {
                     row = rowForEachReference(site, shown, row(site));
                     shown = OF_ITS_ANALYSIS;
                 }
-                String reference = row + "/" + (text(site) ? REFERENCE_TEXT : REFERENCE);
-                if (!text(site) && (shown != null || marksByComparing(site))) {
+                String reference = row + "/" + REFERENCE;
+                if (shown != null || marksByComparing(site)) {
                     // Each result has its own reference, so the row must show that one (rule 28).
                     test = "count(distinct-values(" + row + "/" + REFERENCE_OR_NONE + ")) > 1";
                     declareRow(site, shown, row + "/" + RESULT);
@@ -1037,17 +1038,13 @@ final class StrictInstrumenter {
             if (!XSL.equals(e.getNamespaceURI())) continue;
             if ("AnalüüsidSisu".equals(e.getAttribute("name")))
                 return RESULTS.formatted("$procedure/urn:code/@code", SAME_ROW);
-            if ("template".equals(e.getLocalName()))
-                return text(variable) ? OWN_RESULTS.formatted("") : RESULTS.formatted("$ThisAnalysis", "");
-            if (declares(e, "ThisParameter"))
-                return text(variable)
-                        ? "(ancestor::urn:observation[1] | " + OWN_RESULTS.formatted(SAME_SPECIMEN) + ")"
-                        : "(. | " + RESULTS.formatted("$ThisAnalysis", SAME_PARAMETER) + ")";
+            if ("template".equals(e.getLocalName())) return RESULTS.formatted("$ThisAnalysis", "");
+            if (declares(e, "ThisParameter")) return "(. | " + RESULTS.formatted("$ThisAnalysis", SAME_PARAMETER) + ")";
         }
         throw new IllegalStateException("a reference outside a template");
     }
 
-    /** Whether the reference of the row is a text, as in the answers of the first versions, drawn by 6.0 to 7.0. */
+    /** Whether the reference of the row is a text, as in the answers of the first versions, drawn by 6.0 to 9.0. */
     private static boolean text(Element variable) {
         return writes(variable, "urn:observationRange/urn:text");
     }
@@ -1624,35 +1621,22 @@ final class StrictInstrumenter {
             cell.setAttribute("title", "{if (contains($spec, $" + NONCE_PARAM + ")) then '' else $spec}");
     }
 
-    /** The way to the texts that the table for the first versions of an answer writes as the reference of a row. */
-    private static final Pattern REFERENCE_AS_TEXT =
-            Pattern.compile("(.*urn:referenceRange/urn:observationRange)/urn:text");
-
     /**
-     * The table for the first versions of an answer prints a reference written as a text alone, too. One written as bounds
-     * stands there after it (rule 21); beside another one as a text the words do, for one of them would be missing.
+     * The reference of a row in the table for the first versions of an answer. The page takes it from one result, writes a
+     * text alone, and shows beside it the results of every day. Here it is that of each of them, as a text or as bounds
+     * (rules 21 and 22), or the words. The page repeats the row of an analysis and parameter for each entry that has one,
+     * and the reference is the same in all of them, so that none reads as another result.
      */
-    private static void referencesOfFirstAnswers(Element root) {
-        for (Element given : instructions(root, "with-param")) {
-            Matcher texts = REFERENCE_AS_TEXT.matcher(given.getAttribute("select"));
-            Element call = (Element) given.getParentNode();
-            if (!"ref".equals(given.getAttribute("name"))
-                    || !texts.matches()
-                    || !(call.getParentNode() instanceof Element spec)
-                    || !"spec".equals(spec.getAttribute("name"))) continue;
-            String written = VISIBLE.formatted("string(.)"), ranges = texts.group(1);
-            String bare = ranges + "[not(urn:text[" + written + "])]/urn:value";
-            String shown = UNITS + "bounds-shown(" + bare + ")";
-            Element bounds = instruction(call, "value-of", "select", shown);
-            spec.insertBefore(bounds, call.getNextSibling());
-            giveWayWhen(
-                    bounds,
-                    "empty(" + shown + ") or " + shown + " != '' and exists(" + ranges + "/urn:text[" + written + "])",
-                    "a reference that its table cannot show");
-            for (Element cell : cellsAfter(spec))
-                if ("{$spec}".equals(cell.getAttribute("title")))
-                    cell.setAttribute("title", "{if (contains($spec, $" + NONCE_PARAM + ")) then '' else $spec}");
-        }
+    private static void oneReference(Element spec) {
+        boolean parameter = declares((Element) spec.getParentNode(), "ThisParameter");
+        String shown = UNITS + "row-reference(" + OWN_RESULTS + (parameter ? SAME_SPECIMEN : "") + ")";
+        while (spec.hasChildNodes()) spec.removeChild(spec.getFirstChild());
+        Element reference = instruction(spec, "value-of", "select", shown);
+        spec.appendChild(reference);
+        giveWayWhen(reference, "empty(" + shown + ")", "a reference that is not that of each result of its row");
+        for (Element cell : cellsAfter(spec))
+            if ("{$spec}".equals(cell.getAttribute("title")))
+                cell.setAttribute("title", "{if (contains($spec, $" + NONCE_PARAM + ")) then '' else $spec}");
     }
 
     private static List<Element> cellsAfter(Element variable) {

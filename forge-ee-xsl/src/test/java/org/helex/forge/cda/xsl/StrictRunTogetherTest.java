@@ -356,8 +356,9 @@ class StrictRunTogetherTest {
                     StrictDatedTest.result(second).after(range.formatted("3 -  9"));
                 });
                 assertEquals("777 888", StrictDatedTest.outcome(table, references));
+                // The words stand in the place of the reference alone.
                 assertEquals(
-                        "words",
+                        "777 888 words",
                         StrictDatedTest.outcome(
                                 table,
                                 references.andThen(second -> second.selectFirst("referenceRange text")
