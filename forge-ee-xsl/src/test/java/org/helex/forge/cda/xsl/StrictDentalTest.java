@@ -757,6 +757,33 @@ class StrictDentalTest {
         assertFalse(render("8.0/main.xsl", document(RECORD, "", visits)).text().contains(word));
     }
 
+    /** A good status of a tooth does not cover one that may mean the same tooth. */
+    @Test
+    void aSecondStatusWithAnotherCodeMarksTheToothToo() throws Exception {
+        String caries = finding("80967001", "", CARIES);
+        String both = entry("17", "", caries) + entry(" 17", "", caries);
+        for (String page : List.of(RECORD, STATUS))
+            assertTrue(place(render("8.0/" + page + ".xsl", document(page, both, "")), "17")
+                    .text()
+                    .endsWith("17 " + WORDS));
+    }
+
+    /** An index has no place for the word on the page, so it stands in the list. */
+    @Test
+    void aStoppedIndexSaysSoInTheList() throws Exception {
+        String index =
+                "<entry><observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"364126007\" displayName=\"HI indeks\"/>"
+                        + "<statusCode code=\"%s\"/><value xsi:type=\"INT\" value=\"3\"/></observation></entry>";
+        for (String page : List.of(RECORD, STATUS)) {
+            String rest = rest(render("8.0/" + page + ".xsl", document(page, index.formatted("aborted"), "")))
+                    .toString();
+            assertTrue(rest.contains("HI indeks (katkestatud)"), rest);
+            rest = rest(render("8.0/" + page + ".xsl", document(page, index.formatted("completed"), "")))
+                    .toString();
+            assertFalse(rest.contains("HI indeks"), rest);
+        }
+    }
+
     /** Only a leading L stands for an additional tooth: 1L7 is no tooth. */
     @Test
     void aLetterWithinACodeIsNoTooth() throws Exception {

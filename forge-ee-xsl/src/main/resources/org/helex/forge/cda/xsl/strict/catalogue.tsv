@@ -15,7 +15,7 @@ resource	1.0/0.9/main.xsl	1.0/0.9/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96
 resource	1.0/0.9/main.xsl	1.0/0.9/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/0.9/main.xsl	1.0/0.9/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/0.9/main.xsl	1.0/0.9/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/0.9/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	1.0/0.9/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 module	1.0/0.9/main.xsl	strict/controls-main.xsl
 select	1.0/0.9/main.xsl	id	mainTable
 entry	1.0/0.91/main.xsl	pilot	general stylesheet of the documents without a stylesheet of their own; strict shows a denied or cancelled entry as no fact and lists after the page what it leaves out (HTML policy rule 30); limits: only the structured body is compared, no sample exists for the types 18, 22 to 27, 29 to 33, 35, 82 and 83; PROPOSED 2026-12-23 for the clinical owner's approval
@@ -33,7 +33,7 @@ resource	1.0/0.91/main.xsl	1.0/0.91/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e
 resource	1.0/0.91/main.xsl	1.0/0.91/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/0.91/main.xsl	1.0/0.91/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/0.91/main.xsl	1.0/0.91/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/0.91/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	1.0/0.91/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 module	1.0/0.91/main.xsl	strict/controls-main.xsl
 select	1.0/0.91/main.xsl	id	mainTable
 entry	1.0/1.0/main.xsl	pilot	general stylesheet of the documents without a stylesheet of their own; strict shows a denied or cancelled entry as no fact and lists after the page what it leaves out (HTML policy rule 30); limits: only the structured body is compared, no sample exists for the types 18, 22 to 27, 29 to 33, 35, 82 and 83; PROPOSED 2026-12-23 for the clinical owner's approval
@@ -51,7 +51,7 @@ resource	1.0/1.0/main.xsl	1.0/1.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96
 resource	1.0/1.0/main.xsl	1.0/1.0/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/1.0/main.xsl	1.0/1.0/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/1.0/main.xsl	1.0/1.0/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/1.0/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	1.0/1.0/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 module	1.0/1.0/main.xsl	strict/controls-main.xsl
 select	1.0/1.0/main.xsl	id	mainTable
 entry	2.0/main.xsl	pilot	general stylesheet of the documents without a stylesheet of their own; strict shows a denied or cancelled entry as no fact and lists after the page what it leaves out (HTML policy rule 30); limits: only the structured body is compared, no sample exists for the types 18, 22 to 27, 29 to 33, 35, 82 and 83; PROPOSED 2026-12-23 for the clinical owner's approval
@@ -79,7 +79,7 @@ resource	2.0/main.xsl	2.0/referralAnswer.xsl	4bfdb8f558e2818d89d3e7a7fe2c4ee559f
 resource	2.0/main.xsl	2.0/stat.xsl	df1161fd09bc47c4aa9b88b735f235b0b55f07e22800e481330036f3122ec1e8
 resource	2.0/main.xsl	2.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8fe734f8c035cb4009a359039d53fd620
 resource	2.0/main.xsl	2.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
-resource	2.0/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	2.0/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 preline	2.0/main.xsl	class	text_content
 module	2.0/main.xsl	strict/controls-main.xsl
 select	2.0/main.xsl	id	mainTable
@@ -113,7 +113,7 @@ resource	3.0/main.xsl	3.0/stat.xsl	df1161fd09bc47c4aa9b88b735f235b0b55f07e22800e
 resource	3.0/main.xsl	3.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8fe734f8c035cb4009a359039d53fd620
 resource	3.0/main.xsl	3.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	3.0/main.xsl	3.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
-resource	3.0/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	3.0/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 preline	3.0/main.xsl	class	text_content
 module	3.0/main.xsl	strict/controls-main.xsl
 select	3.0/main.xsl	id	mainTable
@@ -275,7 +275,7 @@ resource	4.0/main.xsl	4.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	4.0/main.xsl	4.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	4.0/main.xsl	4.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	4.0/main.xsl	4.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	4.0/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	4.0/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	4.0/main.xsl	strict/vocabularies-4.0.xsl	71a54e2721a4ae8020a514bdcfdb0a22465a2fce09d74dbdba86ed28c5eb8db1
 resource	4.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 preline	4.0/main.xsl	class	text_content
@@ -429,7 +429,7 @@ resource	5.0/main.xsl	5.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.0/main.xsl	5.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.0/main.xsl	5.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.0/main.xsl	5.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.0/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	5.0/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	5.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.0/main.xsl	5.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.0/main.xsl	class	text_content
@@ -675,8 +675,8 @@ select	5.1/epikriis.xsl	id-prefix	div-uuring-
 select	5.1/epikriis.xsl	id-prefix	print-
 entry	5.1/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	5.1/hambakaart.xsl	5.1/hambakaart.xsl	76bfa0f44512ac343bcd58b099f78b62d414ce089d6e970c46b1b376cc953e04
-resource	5.1/hambakaart.xsl	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee
-resource	5.1/hambakaart.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	5.1/hambakaart.xsl	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d
+resource	5.1/hambakaart.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	5.1/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 hide	5.1/hambakaart.xsl	class	show-in-print
 hide	5.1/hambakaart.xsl	class	hide-in-browser
@@ -728,8 +728,8 @@ select	5.1/hambakaart.xsl	id-prefix	print-
 select	5.1/hambakaart.xsl	id-prefix	status-tooth-
 entry	5.1/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	5.1/hambastaatus.xsl	5.1/hambastaatus.xsl	f8a6e7126d93cbe727e2a21c41f1fd59c3a80d7c4fcc7f97976d482a60a29f53
-resource	5.1/hambastaatus.xsl	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee
-resource	5.1/hambastaatus.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	5.1/hambastaatus.xsl	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d
+resource	5.1/hambastaatus.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	5.1/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 hide	5.1/hambastaatus.xsl	class	show-in-print
 hide	5.1/hambastaatus.xsl	class	show-row-in-print
@@ -876,7 +876,7 @@ resource	5.1/main.xsl	5.1/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.1/main.xsl	5.1/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.1/main.xsl	5.1/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.1/main.xsl	5.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.1/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	5.1/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	5.1/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.1/main.xsl	5.1/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.1/main.xsl	class	text_content
@@ -1179,7 +1179,7 @@ resource	5.2/main.xsl	5.2/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.2/main.xsl	5.2/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.2/main.xsl	5.2/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.2/main.xsl	5.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.2/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	5.2/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	5.2/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.2/main.xsl	5.2/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.2/main.xsl	class	text_content
@@ -1457,8 +1457,8 @@ select	6.0/epikriis.xsl	id-prefix	div-uuring-
 select	6.0/epikriis.xsl	id-prefix	print-
 entry	6.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	6.0/hambakaart.xsl	6.0/hambakaart.xsl	ce2b7566e4ddf6ad2b6e2a437521686668371a7af68e0bd56c013ef48dcad3ae
-resource	6.0/hambakaart.xsl	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee
-resource	6.0/hambakaart.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	6.0/hambakaart.xsl	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d
+resource	6.0/hambakaart.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	6.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 hide	6.0/hambakaart.xsl	class	show-in-print
 hide	6.0/hambakaart.xsl	class	hide-in-browser
@@ -1510,8 +1510,8 @@ select	6.0/hambakaart.xsl	id-prefix	print-
 select	6.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	6.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	6.0/hambastaatus.xsl	6.0/hambastaatus.xsl	f8a6e7126d93cbe727e2a21c41f1fd59c3a80d7c4fcc7f97976d482a60a29f53
-resource	6.0/hambastaatus.xsl	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee
-resource	6.0/hambastaatus.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	6.0/hambastaatus.xsl	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d
+resource	6.0/hambastaatus.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	6.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 hide	6.0/hambastaatus.xsl	class	show-in-print
 hide	6.0/hambastaatus.xsl	class	show-row-in-print
@@ -1733,7 +1733,7 @@ resource	6.0/main.xsl	6.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	6.0/main.xsl	6.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	6.0/main.xsl	6.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	6.0/main.xsl	6.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	6.0/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	6.0/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	6.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	6.0/main.xsl	6.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	6.0/main.xsl	class	text_content
@@ -2338,8 +2338,8 @@ select	7.0/epikriis.xsl	id-prefix	div-uuring-
 select	7.0/epikriis.xsl	id-prefix	print-
 entry	7.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	7.0/hambakaart.xsl	7.0/hambakaart.xsl	23a7805d5e11c80971e4da025d2568030a540f84f18f6b148e781b495f478b09
-resource	7.0/hambakaart.xsl	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee
-resource	7.0/hambakaart.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	7.0/hambakaart.xsl	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d
+resource	7.0/hambakaart.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	7.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 hide	7.0/hambakaart.xsl	class	show-in-print
 hide	7.0/hambakaart.xsl	class	hide-in-browser
@@ -2391,8 +2391,8 @@ select	7.0/hambakaart.xsl	id-prefix	print-
 select	7.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	7.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	7.0/hambastaatus.xsl	7.0/hambastaatus.xsl	7279540d5d494da1d87ed38828c02d4f3186d4816adfd19a54e0e18b41b29419
-resource	7.0/hambastaatus.xsl	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee
-resource	7.0/hambastaatus.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	7.0/hambastaatus.xsl	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d
+resource	7.0/hambastaatus.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	7.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 hide	7.0/hambastaatus.xsl	class	show-in-print
 hide	7.0/hambastaatus.xsl	class	show-row-in-print
@@ -2615,7 +2615,7 @@ resource	7.0/main.xsl	7.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e
 resource	7.0/main.xsl	7.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	7.0/main.xsl	7.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	7.0/main.xsl	strict/controls-main-7.0.xsl	e8adb8f5ce2da132fff5f188629f028f769e8a1860acd740b266484ebfcb000e
-resource	7.0/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	7.0/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	7.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	7.0/main.xsl	7.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	7.0/main.xsl	class	text_content
@@ -3160,8 +3160,8 @@ select	8.0/epikriis.xsl	id-prefix	div-uuring-
 select	8.0/epikriis.xsl	id-prefix	print-
 entry	8.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	8.0/hambakaart.xsl	8.0/hambakaart.xsl	e62b9b1689023980308a8725c09b0874e702bf6ef2343603b2d2d7f666690b0f
-resource	8.0/hambakaart.xsl	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee
-resource	8.0/hambakaart.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	8.0/hambakaart.xsl	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d
+resource	8.0/hambakaart.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	8.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 hide	8.0/hambakaart.xsl	class	show-in-print
 hide	8.0/hambakaart.xsl	class	hide-in-browser
@@ -3213,8 +3213,8 @@ select	8.0/hambakaart.xsl	id-prefix	print-
 select	8.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	8.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	8.0/hambastaatus.xsl	8.0/hambastaatus.xsl	7279540d5d494da1d87ed38828c02d4f3186d4816adfd19a54e0e18b41b29419
-resource	8.0/hambastaatus.xsl	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee
-resource	8.0/hambastaatus.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	8.0/hambastaatus.xsl	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d
+resource	8.0/hambastaatus.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	8.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 hide	8.0/hambastaatus.xsl	class	show-in-print
 hide	8.0/hambastaatus.xsl	class	show-row-in-print
@@ -3437,7 +3437,7 @@ resource	8.0/main.xsl	8.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e
 resource	8.0/main.xsl	8.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	8.0/main.xsl	8.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.0/main.xsl	strict/controls-main-7.0.xsl	e8adb8f5ce2da132fff5f188629f028f769e8a1860acd740b266484ebfcb000e
-resource	8.0/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	8.0/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	8.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	8.0/main.xsl	8.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	8.0/main.xsl	class	text_content
@@ -5343,8 +5343,8 @@ select	9.0/epikriis.xsl	id-prefix	div-uuring-
 select	9.0/epikriis.xsl	id-prefix	print-
 entry	9.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; no sample is published for 9.0; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	9.0/hambakaart.xsl	9.0/hambakaart.xsl	e62b9b1689023980308a8725c09b0874e702bf6ef2343603b2d2d7f666690b0f
-resource	9.0/hambakaart.xsl	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee
-resource	9.0/hambakaart.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	9.0/hambakaart.xsl	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d
+resource	9.0/hambakaart.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	9.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 hide	9.0/hambakaart.xsl	class	show-in-print
 hide	9.0/hambakaart.xsl	class	hide-in-browser
@@ -5396,8 +5396,8 @@ select	9.0/hambakaart.xsl	id-prefix	print-
 select	9.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	9.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; no sample is published for 9.0; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	9.0/hambastaatus.xsl	9.0/hambastaatus.xsl	7279540d5d494da1d87ed38828c02d4f3186d4816adfd19a54e0e18b41b29419
-resource	9.0/hambastaatus.xsl	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee
-resource	9.0/hambastaatus.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	9.0/hambastaatus.xsl	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d
+resource	9.0/hambastaatus.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	9.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 hide	9.0/hambastaatus.xsl	class	show-in-print
 hide	9.0/hambastaatus.xsl	class	show-row-in-print
@@ -5620,7 +5620,7 @@ resource	9.0/main.xsl	9.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e
 resource	9.0/main.xsl	9.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	9.0/main.xsl	9.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	9.0/main.xsl	strict/controls-main-7.0.xsl	e8adb8f5ce2da132fff5f188629f028f769e8a1860acd740b266484ebfcb000e
-resource	9.0/main.xsl	strict/controls-main.xsl	a411fd0060065ce9f01183fab2a7f59e6151dc48411e62b5ca01ea4f54b021cf
+resource	9.0/main.xsl	strict/controls-main.xsl	40b2e0a588737e58823ed918c9ff67b932e0884c3cde24ef538a003d28e15a53
 resource	9.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	9.0/main.xsl	9.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	9.0/main.xsl	class	text_content
@@ -6941,9 +6941,9 @@ record	R8f869d0e6d58	5.1/hambakaart.xsl	76bfa0f44512ac343bcd58b099f78b62d414ce08
 record	Raaed4c581df5	5.1/hambakaart.xsl	76bfa0f44512ac343bcd58b099f78b62d414ce089d6e970c46b1b376cc953e04	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[22]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[4]/{http://www.w3.org/1999/XSL/Transform}for-each[6]/tr[1]	tr	KEEP	content the screen view shows only in print or on click
 record	R7ba67261d2db	5.1/hambakaart.xsl	76bfa0f44512ac343bcd58b099f78b62d414ce089d6e970c46b1b376cc953e04	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[24]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]	tr	KEEP	content the screen view shows only in print or on click
 record	R4cc7ca076ef8	5.1/hambakaart.xsl	76bfa0f44512ac343bcd58b099f78b62d414ce089d6e970c46b1b376cc953e04	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[25]/div[1]	div	KEEP	content the screen view shows only in print or on click
-record	Rb75a384d7a9d	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/img[1]	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
-record	Rebf656c2f9e3	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[2]/td[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/img[1]	img	IMAGE	place of the picture of the whole mouth beside work
-record	Rc5e833cbca5e	strict/dental.xsl	5c2cccaab9d289b7dfe576fd7bd5a0ea5464ee2c7368e3c11980944d23c908ee	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[2]/td[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/img[1]	img	IMAGE	place of the picture of a tooth beside its work
+record	Rb75a384d7a9d	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/img[1]	img	IMAGE	published picture of the tooth, from strict/teeth.xsl
+record	Rebf656c2f9e3	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[2]/td[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}when[2]/img[1]	img	IMAGE	place of the picture of the whole mouth beside work
+record	Rc5e833cbca5e	strict/dental.xsl	2142bc37b9f300d5dc0b02e7fef92f0b39a6b5a10b0794944055cd2d36fe140d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[5]/{http://www.w3.org/1999/XSL/Transform}if[1]/div[1]/table[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/tr[1]/{http://www.w3.org/1999/XSL/Transform}if[2]/td[1]/{http://www.w3.org/1999/XSL/Transform}choose[1]/{http://www.w3.org/1999/XSL/Transform}otherwise[1]/img[1]	img	IMAGE	place of the picture of a tooth beside its work
 record	R6874859ff99c	5.1/hambastaatus.xsl	f8a6e7126d93cbe727e2a21c41f1fd59c3a80d7c4fcc7f97976d482a60a29f53	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	R07dee37393b2	5.1/hambastaatus.xsl	f8a6e7126d93cbe727e2a21c41f1fd59c3a80d7c4fcc7f97976d482a60a29f53	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script
 record	Rec9f2a0f4bd3	5.1/hambastaatus.xsl	f8a6e7126d93cbe727e2a21c41f1fd59c3a80d7c4fcc7f97976d482a60a29f53	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/style[1]	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens

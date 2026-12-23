@@ -253,7 +253,7 @@
                           <xsl:when test="$tooth = ''"><img class="table-tooth-image tooth-image-full" alt="..."/></xsl:when>
                           <xsl:otherwise>
                             <p class="table-tooth-number"><xsl:value-of select="$tooth"/></p>
-                            <img class="table-tooth-image active-tooth-image-{replace($tooth, '^L', '')}" alt="..."/>
+                            <img class="table-tooth-image active-tooth-image-{translate($tooth, 'L', '')}" alt="..."/>
                           </xsl:otherwise>
                         </xsl:choose>
                       </td>
