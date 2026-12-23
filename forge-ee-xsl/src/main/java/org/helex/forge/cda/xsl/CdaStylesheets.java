@@ -522,6 +522,11 @@ public final class CdaStylesheets {
                 entry = m.group(2);
             }
         }
+        return render(cda, scripts, version, entry, declared);
+    }
+
+    /** As {@link #render(byte[], Scripts)} with this stylesheet, whether or not that method selects it. */
+    static Rendered render(byte[] cda, Scripts scripts, String version, String entry, String declared) {
         String key = version + "/" + entry;
         Templates templates = COMPILED.get(key);
         if (templates == null) {

@@ -35,7 +35,11 @@ class StrictModuleTest {
             "controls-declaration-6.1.xsl",
             "controls-health-certificate.xsl",
             "controls-passport.xsl",
-            "controls-resuscitation.xsl");
+            "controls-resuscitation.xsl",
+            "controls-main.xsl",
+            "controls-main-7.0.xsl",
+            "vocabularies.xsl",
+            "vocabularies-4.0.xsl");
 
     /** Modules that replace a faulty published template by its corrected later version, listed there too. */
     private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");

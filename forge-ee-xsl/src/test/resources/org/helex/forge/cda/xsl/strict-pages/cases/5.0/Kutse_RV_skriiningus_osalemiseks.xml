@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/5.0/XSL/main.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1"   xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.63.8.1"/>
+	<id root="1.3.6.1.4.1.28284.6.2.4.88" extension="20060613104545111"/>
+	<code code="63.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.3" codeSystemName="Dokumendi tüüp" displayName="Kutse skriiningus osalemiseks">
+		<translation code="34140-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="TRANSFER OF CARE REFERRAL NOTE, TRANSFER REFERRAL NOTE"/>
+	</code>
+	<title>Kutse skriiningus osalemiseks</title>
+	<effectiveTime value="20121213104545"/>
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud"/>
+	<languageCode code="EST"/>
+	<versionNumber value="1"/>
+	<recordTarget typeCode="RCT">
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="43807077794"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<given>MARTA</given>
+					<family>VÕSAÜLANE</family>
+				</name>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<author typeCode="AUT">
+		<time value="20130108145030"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+				<name>Tervise infosüsteem</name>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+				<name>Tervise infosüsteem</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<documentationOf typeCode="DOC">
+		<serviceEvent classCode="DOCCLIN" moodCode="EVN">
+			<id root="1.3.6.1.4.1.28284.6.2.4.88" extension="20060613104545111"/>
+			<code code="63.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.3" codeSystemName="Dokumendi tüüp" displayName="Kutse skriiningus osalemiseks"/>			
+			<effectiveTime xsi:type="IVL_TS">
+				<low value="20140101"/>
+				<high value="20141231"/>
+			</effectiveTime>
+		</serviceEvent>
+	</documentationOf>	
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Suunaja andmed"/>
+					<title>Suunaja andmed</title>
+					<text>
+						<paragraph>
+							<content>
+								Suunaja : Vähi Sõeluuringute Register
+							</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<code code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.1" codeSystemName="Sündmused" displayName="Suunamine"/>
+							<performer typeCode="PRF">
+								<modeCode code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="Suunav asutus"/>
+								<assignedEntity>								
+									<id root="1.3.6.1.4.1.28284.8.12.1" extension="VSR"/>	
+									<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+										<id root="1.3.6.1.4.1.28284.8.12.1" extension="VSR"/>
+										<name>Vähi Sõeluuringute Register</name>
+									</representedOrganization>
+								</assignedEntity>
+							</performer>
+						</act>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="DIR" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Suunatud"/>
+					<title>Suunatud</title>
+					<text>
+						CITO! - Ei
+					</text>
+					<entry typeCode="COMP">
+						<encounter classCode="ENC" moodCode="RQO">
+							<priorityCode codeSystem="2.16.840.1.113883.11.16866" codeSystemName="ActPriority" code="R" displayName="Stat">
+								<originalText></originalText>
+							</priorityCode>
+						</encounter>
+					</entry>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="DIR" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Suunatud konsultatsiooni eesmärk"/>
+					<title>Suunamise põhjus</title>
+					<text styleCode="formatted">
+						<paragraph>
+							<content ID="REFCAUSE">	
+								<footnote>
+								<paragraph>
+									Kutsume  Teid osalema üleriigilises rinnavähi sõeluuringus. Varakult avastatud rinnavähk on enamikel juhtudel ravitav.  Ravikindlustuse korral on uuring Teile tasuta. Uuringule registreerimiseks palume helistada Teile sobivasse raviasutusse, mille kontaktid leiate kirja allosast. 
+								</paragraph>
+								<paragraph>
+								Rinnavähk on Eestis naiste hulgas levinuim pahaloomuline kasvaja. Mammograafilise uuringuga on võimalik avastada kasvaja juba siis, kui muutused rinnanäärmes ei ole katsumisel veel tuntavad. Kui rinnavähk avastatakse varakult, saab kasutada tõhusamaid ja säästvamaid ravimeetodeid. Eestis on kindlustatutele tagatud kaasaegne, parimale rahvusvahelisele praktikale tuginev ravi. Tule osale sõeluuringus ja kingi endale kindlustunne!
+									</paragraph>
+									<paragraph>
+										Registreerimisel küsitakse Teie sünniaastat ja kontrollitakse ravikindlustuse kehtivust. Uuringule tulles palume kaasa võtta isikut tõendav dokument. Uuringu tulemusest teavitab Teid kirjalikult uuringu teostaja. Vajadusel kutsutakse Teid täiendavatele uuringutele. 
+									</paragraph>
+								<paragraph>
+									Kutse on kehtiv kuni 31.12.2014 ning saadetud Teile Rahvastikuregistris oleval postiaadressil. 
+								</paragraph>
+								<paragraph>
+								Teid teenindavad raviasutuste registratuuri telefonid, kuhu saate pöörduda tööpäevadel:
+								</paragraph>
+								<table>
+									<tbody>
+										<tr>
+											<th>Tallinnas</th>
+										</tr>
+										<tr>
+											<td>Põhja-Eesti Regionaalhaigla, Sütiste tee 19</td>
+											<th>tel.</th>
+											<td>6172405, 53 006 334</td>
+										</tr>
+										<tr>
+											<td>Ida-Tallinna Keskhaigla, Magdaleena korpus, Pärnu mnt 104</td>
+											<th>tel.</th>
+											<td>6067684</td>
+										</tr>
+										<tr>
+											<td>Mammograaf Rinnkliinik, Sütiste tee 17</td>
+											<th>tel.</th>
+											<td> 6274470</td>
+										</tr>
+										<tr>
+											<td>Fertilitas, Kaluri tee 5a, Haabneeme</td>
+											<th>tel.</th>
+											<td>605 9600, 605 9601</td>
+										</tr>
+										<tr>
+											<th>Mujal Eestis</th>
+										</tr>
+										<tr>
+											<td>Pärnu Haigla, Ristiku 1, Pärnu</td>
+											<th>tel.</th>
+											<td>447 3561</td>
+										</tr>
+										<tr>
+											<td>Tartu Ülikooli Kliinikum, Puusepa 8</td>
+											<th>tel.</th>
+											<td>731 9411</td>
+										</tr>
+										<tr>
+											<td>Ida- Viru Keskhaigla, Ilmajaama 14, Kohtla-Järve 	
+												Puru korpus, Tervise 1, Kohtla-Järve</td>
+											<th>tel.</th>
+											<td>337 8711</td>
+										</tr>
+										<tr>
+											<td>Narva Haigla, Haigla 5, Narva</td>
+											<th>tel.</th>
+											<td>357 2737</td>
+										</tr>
+									</tbody>
+								</table>	 
+								</footnote>
+							</content>
+						</paragraph>
+					</text>
+				</section>
+			</component>
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Diagnoos"/>
+					<title>Diagnoos</title>
+					<text>
+						<paragraph>
+							<content>
+Diagnoos	Täpsustus	Korduvus
+Z12.3 - ri-sõeluuring rinnanäärmekasvaja avastamiseks
+					</content>
+						</paragraph>
+					</text>
+					<entry typeCode="COMP">
+						<observation classCode="OBS" moodCode="EVN">
+							<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+							<statusCode code="completed"/>
+							<value code="Z12.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.5" codeSystemName="RHK-10" displayName="Eri-sõeluuring rinnanäärmekasvaja avastamiseks" xsi:type="CD">
+								<originalText>Kutse rinnanäärmekasvaja avastamise sõeluuringus osalemiseks</originalText>
+								<qualifier>
+									<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.2" codeSystemName="Diagnoosi statistiline liik" displayName="esmashaigestumine"/>
+								</qualifier>
+							</value>
+							<interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi tüübid" displayName="Põhihaigus"/>
+						</observation>
+					</entry>
+				</section>
+			</component>
+		</structuredBody>
+	</component>
+</ClinicalDocument>

@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards/XSL/1.0/main.xsl"?>
+<ClinicalDocument
+    xmlns="urn:hl7-org:v3" 
+    xmlns:mif="urn:hl7-org:v3/mif" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards/XSD/1.0/CDA.xsd">
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.9.1"/>
+	<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="111"/>
+	<code code="6" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Tervishoiustatistika koondandmed"/>
+	<title>Tervishoiustatistika koondandmed</title>
+	<effectiveTime value="20070326114723"/>
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsuse tunnus"/>
+	<languageCode code="EST"/>
+	<setId root="1.3.6.1.4.1.28284.6.2.4.3" extension="31 100"/>
+	<versionNumber value="1"/>
+	<recordTarget typeCode="RCT">
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="44610090100"/>
+			<addr use="PHYS">
+				<country>EST</country>
+				<county>Kernu vald</county>
+				<city>Haiba küla</city>
+				<additionalLocator>25</additionalLocator>
+				<unitID>1720</unitID>
+			</addr>
+			<patient classCode="PSN" determinerCode="INSTANCE">					
+				<administrativeGenderCode code="N" codeSystem="2.16.840.1.113883.5.1" codeSystemName="Sugu" displayName="naine"/>
+				<birthTime value="19730220" xsi:type="IVL_TS">
+					<width value="33" unit="a"/>
+				</birthTime>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<author typeCode="AUT">
+		<time value="200705051755"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<templateId root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E03" assigningAuthorityName="endokrinoloogia"/>
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90101"/>
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+						<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+						<name>SA Põhja-Eesti Regionaalhaigla</name>
+						<addr use="PHYS">
+							<county>Harju</county>
+							<city>Tallinn</city>
+							<streetAddressLine>J.Sütiste 19</streetAddressLine>
+							<streetName>J.Sütiste</streetName>
+							<houseNumber>19</houseNumber>
+							<unitID>0784</unitID>
+							<postalCode>50700</postalCode>
+						</addr>
+					</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+				<name>SA Põhja-Eesti Regionaalhaigla</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<participant typeCode="PART">
+		<associatedEntity classCode="PRS">
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="47101010123"/>
+			<code code="PARENT" codeSystem="1.3.6.1.4.1.28284.6.2.2.7.1" codeSystemName="Osaluse tüüp" displayName="Lapsevanem" />
+			 <associatedPerson>
+					 <name>
+						<given>Karl</given>
+						<family>Kujutelm</family>
+					</name>
+				 </associatedPerson>
+			</associatedEntity>
+	</participant>
+		  <componentOf>
+			  <encompassingEncounter>
+				  <id root="1.3.6.1.4.1.28284.6.2.4.3" extension="31 100"/>
+				  <code code="STAT" codeSystem="1.3.6.1.4.1.28284.6.2.2.13.1" codeSystemName="Sündmuse põhjustaja kood" displayName="Statsionaarne haigusjuht" />
+				  <effectiveTime>
+					 <low value="20070131"/>
+					 <high value="20070215"/>
+				  </effectiveTime>
+			  </encompassingEncounter>
+		  </componentOf>
+ <component typeCode="COMP">
+	 <structuredBody classCode="DOCBODY" moodCode="EVN">
+		 <component typeCode="COMP">
+			<section classCode="DOCSECT" moodCode="EVN">
+				<code code="FAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Patsiendi perearst"/>
+				<title>Patsiendi perearst</title>
+				<entry typeCode="COMP">
+					<act classCode="ACT" moodCode="EVN">
+						<code code="FAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.1" codeSystemName="Sündmused" displayName="Perearsti nimistusse arvamine"/>
+						<performer typeCode="PRF">
+							<modeCode code="FAM" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="perearst"/>
+							<assignedEntity>
+								<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90102"/>
+								<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+								<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+									<id root="1.3.6.1.4.1.28284.4" extension="90008000"/>
+									<name>Nõlvaku perearstikeskus</name>
+									<standardIndustryClassCode code="PRA" codeSystem="1.3.6.1.4.1.28284.6.2.2.6.1" codeSystemName="Organisatsiooni tüüp" displayName="Praksis"/>
+								</representedOrganization>
+							</assignedEntity>
+						</performer>
+					</act>
+				</entry>
+			</section>
+		</component>
+		<component typeCode="COMP">
+			<section classCode="DOCSECT" moodCode="EVN">
+				<code code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Suunaja andmed"/>
+				<title>Suunaja andmed</title>
+				<entry typeCode="COMP">
+					<act classCode="ACT" moodCode="EVN">
+						<code code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.1" codeSystemName="Sündmuse liik" displayName="Suunamine"/>
+						<performer typeCode="PRF">
+							<modeCode code="REF" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="suunav arst"/>
+							<assignedEntity>
+								<templateId root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E42" assigningAuthorityName="otorinolarüngoloogia"/>
+								<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90101"/>
+								<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötaja tüüp" displayName="arst"/>
+								<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+									<name>
+										<given>Salme</given>
+										<family>Eeskuju</family>
+									</name>
+								</assignedPerson>
+									<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+									<id root="1.3.6.1.4.1.28284.4" extension="1234567"/>
+									<name>AS Tamme Erakliinik</name>
+									<standardIndustryClassCode code="HEA" codeSystem="1.3.6.1.4.1.28284.6.2.2.6.1" codeSystemName="Organisatsiooni tüüp" displayName="Tervishoiuasutus"/>
+								</representedOrganization>
+							</assignedEntity>
+						</performer>
+					</act>
+				</entry>
+			</section>
+		</component>
+		<component typeCode="COMP">
+			<section classCode="DOCSECT" moodCode="EVN">
+				<code code="HOSP" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Haiglas viibimine"/>
+				<title>Haiglas viibimine</title>
+				<entry typeCode="COMP">
+					<encounter classCode="ENC" moodCode="EVN">
+						<id root="1.3.6.1.4.1.28284.6.2.4.3" extension="31 100"/>
+						<code code="CUR" codeSystem="1.3.6.1.4.1.28284.6.2.2.3.1" codeSystemName="Haiglas viibimine" displayName="käesolev haigusjuht"/>
+						<effectiveTime>
+							<low value="20070131081300"/>
+							<high value="20070215232212"/>
+						</effectiveTime>
+						<priorityCode code="1" codeSystem="2.16.840.1.113883.5.7" codeSystemName="Pöördumise erakorralsisus" displayName="plaaniline"/>	
+						<entryRelationship typeCode="REFR">
+							<act classCode="ACT" moodCode="EVN">
+								<code code="LEAVE" codeSystem="1.3.6.1.4.1.28284.6.2.2.12.1" codeSystemName="Sündmuse liik" displayName="Surm"/>
+								<precondition typeCode="PRCN">
+									<criterion classCode="OBS" moodCode="EVN.CRT">
+										<code code="LEAVE" codeSystem="1.3.6.1.4.1.28284.6.2.2.4.1" codeSystemName="Kriteeriumi liik" displayName="Haiglast lahkumine"/>
+										<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.33.1" codeSystemName="Haiglast lahkumine" displayName="välja kirjutatud" xsi:type="CD"/>
+									</criterion>
+								</precondition>
+							</act>
+						</entryRelationship>
+						<precondition typeCode="PRCN">
+							<criterion classCode="OBS" moodCode="EVN.CRT">
+								<code code="SCASE" codeSystem="1.3.6.1.4.1.28284.6.2.2.4.1" codeSystemName="Kriteeriumi liik" displayName="Haigusjuhtumi tüüp"/>
+								<value code="STAT" codeSystem="1.3.6.1.4.1.28284.6.2.1.5.1" codeSystemName="Haigusjuhtumi tüüp" displayName="statsionaarne" xsi:type="CD"/>
+							</criterion>
+						</precondition>
+						<precondition typeCode="PRCN">
+							<criterion classCode="OBS" moodCode="EVN.CRT">
+								<code code="DAYS" codeSystem="1.3.6.1.4.1.28284.6.2.2.4.1" codeSystemName="Kriteeriumi liik" displayName="Voodipäevade arv"/>
+								<value value="15" xsi:type="INT"/>
+							</criterion>
+						</precondition>
+						<precondition typeCode="PRCN">
+							<criterion classCode="OBS" moodCode="EVN.CRT">
+								<code code="ADM" codeSystem="1.3.6.1.4.1.28284.6.2.2.4.1" codeSystemName="Kriteeriumi liik" displayName="Saabumise viis"/>
+								<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.10.1" codeSystemName="Patsiendi pöördumise viis" displayName="tuli ise" xsi:type="CD"/>
+							</criterion>
+						</precondition>
+					</encounter>
+				</entry>
+			</section>
+		</component>
+		<component typeCode="COMP">
+			<section classCode="DOCSECT" moodCode="EVN">
+				<code code="STATE" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Seisund väljakirjutamisel"/>
+				<title>Seisund väljakirjutamisel</title>
+				<text>
+					<paragraph ID="STATESUM">
+						<content>Patsient täielikult paranenud, edasist ravi ei vaja.</content>
+					</paragraph>
+				</text>
+				<entry typeCode="COMP">
+					<observation classCode="OBS" moodCode="EVN">
+						<code code="DEC" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="otsus"/>
+						<value code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.11.1" codeSystemName="Patsiendi seisund haiglast väljakirjutamisel" displayName="paranemine" xsi:type="CD"/>
+						<interpretationCode code="DEC" codeSystem="1.3.6.1.4.1.28284.6.2.2.8.1" codeSystemName="Otsuse tüüp" displayName="Staatus väljakirjutamisel"/>
+					</observation>
+				</entry>
+			</section>
+		</component>
+		<component typeCode="COMP">
+			<section classCode="DOCSECT" moodCode="EVN">
+				<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Lõplik kliiniline diagnoos"/>
+				<title>Lõplik kliiniline diagnoos</title>
+				<entry typeCode="COMP">
+					<observation classCode="OBS" moodCode="EVN">
+						<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+						<statusCode code="completed"/>
+						<value code="M17.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.1" codeSystemName="RHK-10" displayName="Muud esmased gonartroosid" xsi:type="CD">
+							<originalText>Muud esmased gonartroosid</originalText>
+							<qualifier>
+								<value code="+" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.1" codeSystemName="Diagnoosi täpsustus" displayName="esmajuht elus"/>
+							</qualifier>
+						</value>
+						<interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Põhihaigus"/>
+					</observation>
+				</entry>
+				<entry typeCode="COMP">
+					<observation classCode="OBS" moodCode="EVN">
+						<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+						<statusCode code="completed"/>
+						<value code="T81.5" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.1" codeSystemName="RHK-10" displayName="Kogemata operatsioonipiirkonda jäetud võõrkeha" xsi:type="CD">
+							<originalText>Käärid kõhukoopas</originalText>
+						</value>
+						<interpretationCode code="MAIN_COMPL" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Põhihaiguse tüsistus"/>
+					</observation>
+				</entry>
+				<entry typeCode="COMP">
+					<observation classCode="OBS" moodCode="EVN">
+						<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+						<statusCode code="completed"/>
+						<value code="M23.8" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.1" codeSystemName="RHK-10" displayName="Pōlveliigese muud sisemised kahjustused" xsi:type="CD">
+							<originalText>Põlveliigese kahjustused</originalText>
+							<qualifier>
+								<value code="-" codeSystem="1.3.6.1.4.1.28284.6.2.1.1.1" codeSystemName="Diagnoosi täpsustus" displayName="kordusjuht elus"/>
+							</qualifier>
+						</value>
+						<interpretationCode code="BY_ILLNESS" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Kaasuv haigus"/>
+					</observation>
+				</entry>
+				<entry typeCode="COMP">
+					<observation classCode="OBS" moodCode="EVN">
+						<code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" codeSystemName="Observation liik" displayName="Diagnoos"/>
+						<statusCode code="completed"/>
+						<value code="X79" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.1" codeSystemName="RHK-10" displayName="Tahtlik enesekahjustus tömbi esemega" xsi:type="CD">
+						</value>
+						<interpretationCode code="OUTER" codeSystem="1.3.6.1.4.1.28284.6.2.1.2.1" codeSystemName="Diagnoosi liik" displayName="Välispõhjus"/>
+					</observation>
+				</entry>
+			</section>
+		</component>
+		<component typeCode="COMP">
+			<section classCode="DOCSECT" moodCode="EVN">
+				<code code="STATPROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.1" codeSystemName="Sektsiooni kodeering" displayName="Teostatud toimingud"/>
+				<title>Teostatud toimingud</title>
+				<entry typeCode="COMP">
+					<procedure classCode="PROC" moodCode="EVN">
+						<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.10.1" codeSystemName="Protseduuri tüüp" displayName="Uuringud ja protseduurid"/>
+						<effectiveTime value="20070207"/>
+							<performer typeCode="PRF">
+								<modeCode code="STATPROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="toimingu teostaja"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+							           <representedOrganization>
+										   <name>SA Põhja-Eesti Regionaalhaigla</name>
+							           </representedOrganization>
+								</assignedEntity>
+							</performer>
+						<reference typeCode="REFR">
+							<externalProcedure classCode="PROC" moodCode="EVN">
+								<code code="6065" codeSystem="1.3.6.1.4.1.28284.6.2.1.6.1" codeSystemName="HK hinnakiri" displayName="Röntgenuuring labakäest"/>
+							</externalProcedure>
+						</reference>
+						<precondition typeCode="PRCN">
+							<criterion classCode="OBS" moodCode="EVN.CRT">
+								<code code="PROCCOUNT" codeSystem="1.3.6.1.4.1.28284.6.2.2.4.1" codeSystemName="Kriteeriumi liik" displayName="Toimingute hulk"/>
+								<value value="2" xsi:type="INT"/>
+							</criterion>
+						</precondition>
+					</procedure>
+				</entry>
+				<entry typeCode="COMP">
+					<procedure classCode="PROC" moodCode="EVN">
+						<code code="PROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.10.1" codeSystemName="Protseduuri tüüp" displayName="Uuringud ja protseduurid"/>
+						<effectiveTime value="20070307"/>
+							<performer typeCode="PRF">
+								<modeCode code="STATPROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="toimingu teostaja"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+							           <representedOrganization>
+										   <name>SA Põhja-Eesti Regionaalhaigla</name>
+							           </representedOrganization>
+								</assignedEntity>
+							</performer>
+							<reference typeCode="REFR">
+								<externalProcedure classCode="PROC" moodCode="EVN">
+									<code code="2235" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP 3" displayName="Totaalne endoproteesimine põlveliigesel"/>
+								</externalProcedure>
+							</reference>
+							<reference typeCode="REFR">
+								<externalProcedure classCode="PROC" moodCode="EVN">
+									<code code="1129" codeSystem="1.3.6.1.4.1.28284.6.2.1.9.1" codeSystemName="NCSP 3" displayName="Põlveliigese esmane proteesimine totaalse proteesiga"/>
+								</externalProcedure>
+							</reference>	
+						<precondition typeCode="PRCN">
+							<criterion classCode="OBS" moodCode="EVN.CRT">
+								<code code="PROCCOUNT" codeSystem="1.3.6.1.4.1.28284.6.2.2.4.1" codeSystemName="Kriteeriumi liik" displayName="Toimingute hulk"/>
+								<value value="1" xsi:type="INT"/>
+							</criterion>
+						</precondition>
+					</procedure>
+				</entry>
+				<entry typeCode="COMP">
+					<procedure classCode="PROC" moodCode="EVN">
+						<code code="ANA" codeSystem="1.3.6.1.4.1.28284.6.2.2.10.1" codeSystemName="Protseduuri tüüp" displayName="Analüüsid"/>
+							<performer typeCode="PRF">
+								<modeCode code="STATPROC" codeSystem="1.3.6.1.4.1.28284.6.2.2.14.1" codeSystemName="Tervishoiutöötaja roll" displayName="toimingu teostaja"/>
+								<assignedEntity>
+									<id root="1.3.6.1.4.1.28284.4" extension="90006399"/>
+							           <representedOrganization>
+										   <name>SA Põhja-Eesti Regionaalhaigla</name>
+							           </representedOrganization>
+								</assignedEntity>
+							</performer>
+						<reference typeCode="REFR">
+							<externalProcedure classCode="PROC" moodCode="EVN">
+								<code code="L1065" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Hemostasiogramm"/>
+							</externalProcedure>
+						</reference>
+						<precondition typeCode="PRCN">
+							<criterion classCode="OBS" moodCode="EVN.CRT">
+								<code code="PROCCOUNT" codeSystem="1.3.6.1.4.1.28284.6.2.2.4.1" codeSystemName="Kriteeriumi liik" displayName="Toimingute hulk"/>
+								<value value="1" xsi:type="INT"/>
+							</criterion>
+						</precondition>
+					</procedure>
+				</entry>
+			</section>
+		</component>
+	</structuredBody>
+</component>
+</ClinicalDocument>

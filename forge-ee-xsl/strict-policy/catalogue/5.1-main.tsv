@@ -1,0 +1,27 @@
+# 5.1/main.xsl strict classification: read site by site against the page CSS. Proposed 2026-12-23 for the owner's approval with
+# the pull request that adds it. The page has no script, no image, no control, no hidden class or id and no abnormal mark.
+entry	5.1/main.xsl	pilot	general stylesheet of the documents without a stylesheet of their own; strict shows a denied or cancelled entry as no fact and lists after the page what it leaves out (HTML policy rule 30); limits: only the structured body is compared, no sample exists for the types 18, 22 to 27, 29 to 33, 35, 82 and 83; the vocabularies that were never published are not replaced; PROPOSED 2026-12-23 for the clinical owner's approval
+module	strict/controls-main.xsl	forge-owned: draws the published page from a copy of the document without its denied and cancelled entries, and lists after it what the page leaves out
+module	strict/vocabularies.xsl	forge-owned: the words for a missing value, and no look-up of a vocabulary that was never published
+preline	class	text_content
+site	5.1/formatting.xsl	557	td	KEEP	empty cell that indents a line	width: 15px;
+site	5.1/main.xsl	28	meta	DROP	page metadata
+site	5.1/main.xsl	35	style	DROP	page stylesheet; it hides nothing
+site	5.1/narrativeBlocks.xsl	36	span	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	49	col	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	78	colgroup	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	108	span	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	127	span	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	153	li	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	165	a	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	196	element	KEEP	list of the document, ul or ol
+site	5.1/narrativeBlocks.xsl	205	p	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	224	span	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	236	span	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	251	table	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	289	tbody	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	310	td	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	349	tfoot	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	370	th	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	409	thead	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
+site	5.1/narrativeBlocks.xsl	430	tr	KEEP	text of the document; its id comes from the document, and this page gives no id a meaning
