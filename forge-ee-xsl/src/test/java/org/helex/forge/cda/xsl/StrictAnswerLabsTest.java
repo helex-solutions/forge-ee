@@ -51,9 +51,13 @@ class StrictAnswerLabsTest {
 
     /** The page of a document with this analysis alone. */
     private static Document page(String entry, String analysis) throws Exception {
+        return page(entry, 8, analysis);
+    }
+
+    private static Document page(String entry, int version, String analysis) throws Exception {
         boolean birth = entry.contains("synniepikriis");
         byte[] cda = StrictRunTogetherTest.at(
-                entry, 8, "section:has(> code[code=" + (birth ? "BANA" : "ANA") + "])", lab -> {
+                entry, version, "section:has(> code[code=" + (birth ? "BANA" : "ANA") + "])", lab -> {
                     for (Element other :
                             List.copyOf(lab.ownerDocument().select("section:has(> code[code~=^[MB]?ANA$]) > entry")))
                         other.remove();
@@ -296,5 +300,30 @@ class StrictAnswerLabsTest {
                     page(entry, analysis(TIME + specimen("P71", "20200403"), result(c[0], range("136", "145", "g/L"))));
             assertTrue(cells(page).contains(c[1]), c[0] + " reads " + cells(page));
         }
+    }
+
+    /** A row without a specimen reads as one of the row above it, so it says its own when that names another. */
+    @ParameterizedTest
+    @MethodSource("answers")
+    void aResultIsNotReadUnderTheSpecimenOfTheRowAbove(String entry) throws Exception {
+        String other = specimen("P79", "202004021000").replace("Veri", "Liikvor");
+        String part = "<entryRelationship><procedure><code code=\"OSA\" displayName=\"Osa 7\"/>"
+                + result("<value value=\"7498\" unit=\"g/L\"/>", "") + "</procedure></entryRelationship>";
+        String[][] cases = {
+            {specimen("P71", "202004030800"), "Proovinõu ID: P71, Võetud: 03.04.2020 08:00"},
+            {"", "Proovimaterjal: [ei ole märgitud]"}
+        };
+        for (String[] c : cases) {
+            Document page = page(entry, analysis(TIME + c[0], result(NUMBER, other) + part));
+            List<Element> rows = page.select("tr:has(td)");
+            int at = -1;
+            for (int i = 0; i < rows.size(); i++) if (rows.get(i).text().contains("7498")) at = i;
+            assertTrue(at > 0 && at + 1 < rows.size(), page.text());
+            assertTrue(rows.get(at + 1).text().contains(c[1]), page.text());
+            assertFalse(rows.get(at + 1).text().contains("P79"), page.text());
+        }
+        // When the row above names none, the line over the table is enough.
+        Document plain = page(entry, analysis(TIME + specimen("P71", "202004030800"), result(NUMBER, "") + part));
+        assertEquals(1, plain.text().split("P71", -1).length - 1, plain.text());
     }
 }

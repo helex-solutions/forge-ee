@@ -22,6 +22,8 @@
     of different days, the unprocessable words stand in the place of their time;
   - a result of a specimen of its own, below that of the analysis, has it in its line (on the page it stands under that of
     the analysis);
+  - a result of which the row above names another specimen than its own says its own again, or that it has none (nothing on
+    the page);
   - a specimen without a time says so, and so does a result for which the document has no time at all;
   - the text of an act shows at every level, and beside an interpretation (on the page not at level 2, and one of both);
   - a reference that is only a text shows at every level (on the page only at level 1).
@@ -160,7 +162,10 @@
     <xsl:variable name="near" select="fl:nearest($a, $holders)"/>
     <!-- That of the analysis is above its table, and that of the sub-analysis above it in the row of that, if it is there. -->
     <xsl:variable name="shown-above" select="$near[self::*][. &lt;&lt; $a][some $row in . satisfies exists(fl:nearest($row, fl:holders($row, (), ())) intersect $row)]"/>
-    <xsl:variable name="specimens" select="($near[self::*][not(parent::*[fl:is(., 'entry')])] except $shown-above) ! fl:specimens(.)"/>
+    <!-- A row without a specimen reads as one of the row above it. When that names another, this one says its own again. -->
+    <xsl:variable name="astray" select="$near[some $n in ., $row in $a/ancestor::*[fl:is(., 'procedure') or fl:is(., 'observation')][. is $n or . &gt;&gt; $n]
+        satisfies exists(fl:nearest($row, fl:holders($row, (), ())) except $n)]"/>
+    <xsl:variable name="specimens" select="($near[self::*][not(parent::*[fl:is(., 'entry')])] except $shown-above | $astray[self::*]) ! fl:specimens(.)"/>
     <xsl:variable name="mixed" select="count($near) gt 1"/>
     <!-- When the document gives none here, the time of the results of the row, if it is one. -->
     <xsl:variable name="own" select="(fl:first-attr(fl:path($a, 'performer/time'), 'value')[normalize-space(.)], fl:first-attr(fl:kids($a, 'effectiveTime'), 'value')[normalize-space(.)])[1]"/>
@@ -190,7 +195,8 @@
         <xsl:attribute name="details" select="string-join((
             'Analüüsi kinnitamise aeg: '[$confirmed != '' or $undated] || $confirmed || $fl:NONE[$undated],
             'Teostanud: '[$performer != ''] || $performer,
-$specimens ! (if (@substance != '') then 'Proovimaterjal: ' || @substance else (),
+            'Proovimaterjal: '[$astray[not(self::*)]] || $fl:NONE[$astray[not(self::*)]],
+            $specimens ! (if (@substance != '') then 'Proovimaterjal: ' || @substance else (),
                 if (@site != '') then 'Paige: ' || @site else (), string(@adequacy), string(@remark),
                 if (@container != '') then 'Proovinõu ID: ' || @container else (),
                 if (@time != '') then 'Võetud: ' || @time else if (@substance != '' or @container != '') then 'Võetud: ' || $fl:NONE else ()))[. != ''], ', ')"/>

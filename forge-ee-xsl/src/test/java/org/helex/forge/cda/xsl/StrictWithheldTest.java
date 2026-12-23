@@ -144,9 +144,6 @@ class StrictWithheldTest {
                         if (ownMark(e) || explained(e)) continue;
                         String section =
                                 e.closest("section").selectFirst("> code").attr("code");
-                        boolean old = page.document().toString().endsWith("birth_old.xml");
-                        // The lab module marks a cancelled result itself.
-                        if (how.equals("cancelled") && section.matches("[MB]?ANA") && !old) continue;
                         sign(e);
                         switch (how) {
                             case "denied" -> e.attr("negationInd", "true");
@@ -181,6 +178,55 @@ class StrictWithheldTest {
             });
         }
         assertTrue(seen.get() > 1000, "entries: " + seen);
+        assertEquals("", String.join("\n", wrong));
+    }
+
+    /**
+     * The lab table has a word for a withdrawn analysis alone, in the row of its own; a result, and every other word for it,
+     * is left out and named.
+     */
+    @Test
+    void aWithdrawnLabResultNeverReadsAsValid() throws Exception {
+        var wrong = new ConcurrentSkipListSet<String>();
+        var said = new java.util.concurrent.atomic.AtomicInteger();
+        for (var page : pages()) {
+            boolean old = page.document().toString().endsWith("birth_old.xml");
+            List<Element> all = parsed(page.cda()).select(STATEMENTS);
+            IntStream.range(0, all.size()).parallel().forEach(i -> {
+                if (!all.get(i)
+                        .closest("section")
+                        .selectFirst("> code")
+                        .attr("code")
+                        .matches("[MB]?ANA")) return;
+                for (String status : List.of("nullified", "NULLIFIED", " nullified ", "\u00a0Cancelled\u00a0")) {
+                    try {
+                        Document cda = parsed(page.cda());
+                        Element e = cda.select(STATEMENTS).get(i);
+                        // What is below a withdrawn analysis has a row of its own.
+                        boolean inner = e.selectFirst("> code[code=ANA]") != null;
+                        boolean table = !old && !inner && !e.normalName().equals("act") && status.equals("nullified");
+                        if (table
+                                && e.select("procedure, observation:not(:has(> code[code=ANA]))")
+                                                .size()
+                                        > 1) continue;
+                        sign(e);
+                        e.select("> statusCode").remove();
+                        e.appendElement("statusCode").attr("code", status);
+                        Document strict = strict(cda);
+                        String where =
+                                page.entry() + " " + page.name() + " " + i + " " + e.normalName() + " [" + status + "]";
+                        if (strict.text().contains("7497")) wrong.add(where + ": its value");
+                        if (table) {
+                            said.incrementAndGet();
+                            if (!strict.text().contains("tühistatud")) wrong.add(where + ": no word");
+                        } else if (words(strict).isEmpty()) wrong.add(where + ": not named");
+                    } catch (Exception failure) {
+                        wrong.add(page.entry() + " " + i + " " + status + " " + failure);
+                    }
+                }
+            });
+        }
+        assertTrue(said.get() > 20, "in the table: " + said);
         assertEquals("", String.join("\n", wrong));
     }
 

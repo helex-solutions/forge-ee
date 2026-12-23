@@ -17,7 +17,8 @@
     analysis stands after the page, with the words for a part that cannot be shown.
   A document without any of these is drawn as it is.
 
-  A cancelled result in a table of the lab module stays there, because that module marks it.
+  A withdrawn (nullified) analysis with a row in a table of the lab module stays there, because that row says so. That module has
+  no word for anything else that is cancelled.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -51,7 +52,7 @@
 
   <xsl:function name="fw:status" as="xs:string*">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="$e/ns:statusCode/@code/lower-case(normalize-space(.))"/>
+    <xsl:sequence select="$e/ns:statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', ''))"/>
   </xsl:function>
 
   <xsl:function name="fw:section" as="xs:string">
@@ -79,7 +80,7 @@
     <xsl:sequence select="fw:own-mark($e) and normalize-space($e/@nullFlavor) != '' and not(fw:withheld($e))"/>
   </xsl:function>
 
-  <!-- The lab module draws this section, and marks what is cancelled in it. The oldest documents have the table of the page. -->
+  <!-- The lab module draws this section. The oldest documents have the table of the page. -->
   <xsl:function name="fw:lab" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="section" select="fw:section($e)"/>
@@ -93,6 +94,16 @@
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="fw:status($e) = ('cancelled', 'nullified')
         or fw:status($e) = ('aborted', 'held') and $e[not(self::ns:substanceAdministration)]/@moodCode = ('INT', 'RQO', 'APT', 'ARQ', 'PRP', 'PRMS')"/>
+  </xsl:function>
+
+  <!-- The lab table says "tühistatud" in the row of an analysis, a parameter or a sub-analysis with exactly this status. The observation
+       of a result (ANA) has no row. -->
+  <xsl:function name="fw:said-in-table" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:variable name="place" select="string-join($e/ancestor-or-self::*[local-name() = $fw:statements]/local-name(), ' ')"/>
+    <xsl:sequence select="fw:lab($e) and exists($e/ns:statusCode) and (every $s in $e/ns:statusCode satisfies $s/@code = 'nullified')
+        and not($e/ns:code/@code = 'ANA')
+        and $place = ('procedure', 'procedure observation', 'procedure procedure', 'procedure observation procedure', 'procedure procedure procedure')"/>
   </xsl:function>
 
   <!-- Why a colonoscopy was not done. The page draws another table by it. -->
@@ -158,7 +169,7 @@
     <xsl:sequence select="
         fw:negation($e) = 'unclear' or fw:unrelated($e) or fw:unknown($e) or fw:not-given($e) or fw:lost-its-substance($e)
         or fw:lost-its-reason($e)
-        or fw:cancelled($e) and not(fw:lab($e) or fw:explained($e))
+        or fw:cancelled($e) and not(fw:said-in-table($e) or fw:explained($e))
         or (if (fw:end($e)) then fw:negation($e) = 'false'
             else fw:negation($e) = 'true' and not(fw:own-mark($e) or fw:explained($e)))"/>
   </xsl:function>
