@@ -167,18 +167,35 @@
   <!-- The times of the samples that an analysis or a part of it has itself. -->
   <xsl:function name="fu:sampled" as="xs:string*">
     <xsl:param name="holder" as="element()?"/>
-    <xsl:sequence select="distinct-values($holder/ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value ! fu:trim(.)[. != ''])"/>
+    <xsl:sequence select="distinct-values($holder/ext:specimen/ext:productOf/ext:process/ext:effectiveTime ! fu:moment(.))"/>
+  </xsl:function>
+
+  <!--
+    The time that a sample was taken. One that took a while has the day alone when it began and ended on that day; when
+    it did not, or when an end is missing or is no date, nobody can tell its day, and it has none.
+  -->
+  <xsl:function name="fu:moment" as="xs:string?">
+    <xsl:param name="time" as="element()"/>
+    <xsl:variable name="days" select="($time/(urn:low | ext:low)[1], $time/(urn:high | ext:high)[1]) ! fu:trim(@value)[matches(., '^[0-9]{8}')] ! substring(., 1, 8)"/>
+    <xsl:sequence select="if (fu:trim($time/@value) != '') then fu:trim($time/@value)
+        else if (count($days) = 2 and $days[1] = $days[2]) then $days[1] else ()"/>
+  </xsl:function>
+
+  <!-- Whether a sample of an analysis or of a part has a time and nobody can tell its day. -->
+  <xsl:function name="fu:no-day" as="xs:boolean">
+    <xsl:param name="holder" as="element()?"/>
+    <xsl:sequence select="exists($holder/ext:specimen/ext:productOf/ext:process/ext:effectiveTime[empty(fu:moment(.))][*/@value ! fu:trim(.) != ''])"/>
   </xsl:function>
 
   <!--
     Whether these results stand under a date that need not be theirs, in a table with a column for each sample: their
-    analysis has samples of two times, or a part round them has one of another time.
+    analysis has samples of two times, or a part round them has one of another time or of a time without a day.
   -->
   <xsl:function name="fu:date-in-doubt" as="xs:boolean">
     <xsl:param name="values" as="element()*"/>
     <xsl:sequence select="some $v in $values satisfies (let $analysis := $v/ancestor::urn:procedure[1],
-        $times := fu:sampled($analysis), $parts := $v/ancestor::*[ancestor::*[. is $analysis]] ! fu:sampled(.)
-        return count($times) gt 1 or $parts[not(. = $times)] != '')"/>
+        $times := fu:sampled($analysis), $parts := $v/ancestor::*[ancestor::*[. is $analysis]]
+        return count($times) gt 1 or ($parts ! fu:sampled(.))[not(. = $times)] != '' or ($analysis, $parts) ! fu:no-day(.) = true())"/>
   </xsl:function>
 
   <!-- What stands before the words for a result without a place: the names of its analysis and its parameter. -->

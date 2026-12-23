@@ -832,21 +832,30 @@ final class StrictInstrumenter {
 
     /** A column for each time of a sample: the page has one for each analysis that comes first with one of its times. */
     private static void columnForEachTime(Element root) {
-        String time = "urn:procedure/ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value";
-        int columns = 0;
+        String sampled = "urn:procedure/ext:specimen/ext:productOf/ext:process/ext:effectiveTime",
+                time = sampled + "/@value",
+                moment = UNITS + "moment(.)";
+        int columns = 0, cells = 0;
         for (Element loop : instructions(root, "for-each")) {
             if (!loop.getAttribute("select").contains("key('TimeKey'")) continue;
             loop.setAttribute(
                     "select",
                     "for $forge-time in sort(distinct-values($data/urn:entry/urn:procedure/" + UNITS
-                            + "sampled(.))) return ($data/urn:entry/" + time + ")[" + UNITS
-                            + "trim(.) = $forge-time][1]");
+                            + "sampled(.))) return ($data/urn:entry/" + sampled + ")[" + moment
+                            + " = $forge-time][1]");
             for (Element sort : instructions(loop, "sort")) loop.removeChild(sort);
             for (String kind : new String[] {"variable", "with-param"})
                 for (Element e : instructions(loop, kind))
-                    if (e.getAttribute("select").equals(time)) e.setAttribute("select", UNITS + "trim(.)");
+                    if (e.getAttribute("select").equals(time)) e.setAttribute("select", moment);
             columns++;
         }
+        for (Element test : instructions(root, "if")) {
+            String is = test.getAttribute("test"), same = time + " = $ThisTime";
+            if (!is.contains(same)) continue;
+            test.setAttribute("test", is.replace(same, sampled + "/" + moment + " = $ThisTime"));
+            cells++;
+        }
+        if (cells != 2) throw new IllegalStateException("a lab table with " + cells + " cells for a time");
         if (columns < 4) throw new IllegalStateException("a lab table with " + columns + " loops for its columns");
     }
 

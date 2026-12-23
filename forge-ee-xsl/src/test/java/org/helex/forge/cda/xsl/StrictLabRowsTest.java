@@ -557,49 +557,279 @@ class StrictLabRowsTest {
                 entry);
     }
 
+    /** A sample that took a while has the column of its day, without an hour, when it began and ended on one day. */
+    @ParameterizedTest
+    @MethodSource("samples")
+    void aSampleThatTookAWhileHasItsDay(String entry) throws Exception {
+        String result = part(OWN, null, value("6", null)), code = code("A", "Naatrium");
+        String fifth = time("20200405"), other = analysis("B", "Paneel", TWO, part(OWN, null, value("7", null)));
+        String morning = took("202004010800", "202004011200");
+        assertEquals(
+                List.of("Naatrium |  |  | 6 |", "Paneel |  |  |  | 7"),
+                rows(entry, entry(code, fifth, morning, result), other),
+                entry);
+        String heading = page(entry, entry(code, fifth, morning, result), other).text();
+        assertTrue(heading.contains("(01.04.2020)") && heading.contains("(03.04.2020)"), entry + heading);
+        for (String sample : List.of(
+                took(ONE, TWO),
+                took(ONE, "teadmata"),
+                morning.replaceFirst("<ext:high[^>]*>", ""),
+                morning.replaceFirst("<ext:low[^>]*>", ""))) {
+            var rows = rows(entry, entry(code, fifth, sample, result), other);
+            assertTrue(rows.contains("Naatrium: " + WORDS), entry + sample + rows);
+            assertTrue(rows.contains("Paneel |  |  | 7"), entry + sample + rows);
+            assertTrue(rows.stream().noneMatch(row -> row.contains("| 6")), entry + sample + rows);
+        }
+        // The same of one part, whose result does not take the day of the analysis.
+        assertEquals(
+                List.of("Paneel | kaks |  | " + WORDS, "Paneel | üks |  | 4"),
+                rows(
+                        entry,
+                        analysis(
+                                "A",
+                                "Paneel",
+                                ONE,
+                                part(code("P1", "üks"), null, value("4", null)),
+                                part(code("P2", "kaks"), null, value("6", null), took(ONE, TWO)))),
+                entry);
+    }
+
     private static final String FIRST = "Proovi kuupäev: 01.04.2020",
             THIRD = "Proovi kuupäev: 03.04.2020",
             UNKNOWN = "Proovi kuupäev: " + WORDS;
 
+    /** Each result has the day of its nearest sample, else of the analysis, else of its own nearest time (rule 29). */
     @ParameterizedTest
     @MethodSource("shared")
-    void aGroupHasTheDayOfItsSamplesOrTheWords(String entry) throws Exception {
+    void eachResultStandsUnderItsOwnDay(String entry) throws Exception {
         String one = code("P1", "üks"), two = code("P2", "kaks"), panel = code("A", "Paneel");
         String r1 = value("1", null), r2 = value("2", null);
-        String[][] cases = {
+        String fifth = "Proovi kuupäev: 05.04.2020", none = "Proovi kuupäev: [ei ole märgitud]";
+        String long1 = "<effectiveTime><low value=\"202004030800\"/><high value=\"202004031200\"/></effectiveTime>";
+        String long2 = "<effectiveTime><low value=\"" + ONE + "\"/><high value=\"" + TWO + "\"/></effectiveTime>";
+        String unended = "<effectiveTime><low value=\"" + ONE + "\"/></effectiveTime>";
+        List<String> both = List.of("Paneel", "üks 1", "kaks 2");
+        Object[][] cases = {
             // Every result has a sample of one day, or that of the analysis.
-            {FIRST, entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2, sample(ONE)))},
-            {FIRST, entry(panel, time(TWO), sample(ONE), part(one, null, r1), part(two, null, r2, time(TWO)))},
+            {both(FIRST), entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2, sample(ONE)))},
+            {both(FIRST), entry(panel, time(TWO), sample(ONE), part(one, null, r1), part(two, null, r2, time(TWO)))},
+            {
+                both(FIRST),
+                entry(
+                        panel,
+                        time(TWO),
+                        sample("202004010800") + sample("202004011200"),
+                        part(one, null, r1),
+                        part(two, null, r2))
+            },
             // Of two days.
-            {UNKNOWN, entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2, sample(TWO)))},
-            {UNKNOWN, entry(panel, "", sample(ONE), part(one, null, r1), part(two, null, r2, sample(TWO)))},
-            // One without a sample is of the day of the analysis, or of none.
-            {FIRST, entry(panel, time(ONE), "", part(one, null, r1, sample(ONE)), part(two, null, r2))},
-            {UNKNOWN, entry(panel, time(TWO), "", part(one, null, r1, sample(ONE)), part(two, null, r2))},
-            {UNKNOWN, entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2))},
-            {UNKNOWN, entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2, time(TWO)))},
-            // Without any sample: the day of the parts with a result, never of one without.
-            {FIRST, entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2, time(ONE)))},
-            {UNKNOWN, entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2, time(TWO)))},
-            {FIRST, entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, null, time(TWO)))},
-            {UNKNOWN, entry(panel, "", "", part(one, null, r1), part(two, null, null, time(TWO)))},
-            // The day of a part without any is not that of another.
-            {UNKNOWN, entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2))},
-            // A sample that took a while.
-            {FIRST, entry(panel, "", took(ONE, ONE), part(one, null, r1), part(two, null, r2))},
-            {UNKNOWN, entry(panel, "", took(ONE, TWO), part(one, null, r1), part(two, null, r2))}
+            {
+                apart(THIRD, "kaks 2", FIRST, "üks 1"),
+                entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2, sample(TWO)))
+            },
+            {
+                apart(THIRD, "üks 1", FIRST, "kaks 2"),
+                entry(panel, "", "", part(one, null, r1, sample(TWO)), part(two, null, r2, sample(ONE)))
+            },
+            {
+                apart(THIRD, "kaks 2", FIRST, "üks 1"),
+                entry(panel, "", sample(ONE), part(one, null, r1), part(two, null, r2, sample(TWO)))
+            },
+            {both(UNKNOWN), entry(panel, time(ONE), sample(ONE) + sample(TWO), part(one, null, r1), part(two, null, r2))
+            },
+            {
+                apart(FIRST, "üks 1", UNKNOWN, "kaks 2"),
+                entry(panel, "", sample(ONE), part(one, null, r1), part(two, null, r2, sample(ONE) + sample(TWO)))
+            },
+            // One without a sample is of the day of the analysis, else of its own, else of none.
+            {both(FIRST), entry(panel, time(ONE), "", part(one, null, r1, sample(ONE)), part(two, null, r2, time(TWO)))
+            },
+            {
+                apart(THIRD, "kaks 2", FIRST, "üks 1"),
+                entry(panel, time(TWO), "", part(one, null, r1, sample(ONE)), part(two, null, r2))
+            },
+            {
+                apart(FIRST, "üks 1", none, "kaks 2"),
+                entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2))
+            },
+            {
+                apart(THIRD, "kaks 2", FIRST, "üks 1"),
+                entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2, time(TWO)))
+            },
+            // Without any sample.
+            {both(FIRST), entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2, time(ONE)))},
+            {
+                apart(THIRD, "kaks 2", FIRST, "üks 1"),
+                entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2, time(TWO)))
+            },
+            {
+                apart(FIRST, "üks 1", none, "kaks 2"),
+                entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2))
+            },
+            {
+                apart(FIRST, "üks 1", UNKNOWN, "kaks 2"),
+                entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2, long2))
+            },
+            {both(none), entry(panel, "", "", part(one, null, r1), part(two, null, r2))},
+            // A part without a result gives no day to the others.
+            {
+                List.of(FIRST, "Paneel", "üks 1", "kaks"),
+                entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, null, time(TWO)))
+            },
+            {
+                List.of(none, "Paneel", "üks 1", "kaks"),
+                entry(panel, "", "", part(one, null, r1), part(two, null, null, time(TWO)))
+            },
+            // A time that took a while has a day when both its ends are of that day.
+            {both(FIRST), entry(panel, time("20200405"), took(ONE, ONE), part(one, null, r1), part(two, null, r2))},
+            {both(UNKNOWN), entry(panel, time("20200405"), took(ONE, TWO), part(one, null, r1), part(two, null, r2))},
+            {
+                both(UNKNOWN),
+                entry(
+                        panel,
+                        time("20200405"),
+                        took(ONE, ONE).replaceFirst("<ext:high[^>]*>", ""),
+                        part(one, null, r1),
+                        part(two, null, r2))
+            },
+            {both(THIRD), entry(panel, long1, "", part(one, null, r1), part(two, null, r2))},
+            {both(THIRD), entry(panel, "", "", part(one, null, r1, long1), part(two, null, r2, long1))},
+            {both(UNKNOWN), entry(panel, "", "", part(one, null, r1, unended), part(two, null, r2, unended))},
+            {both(fifth), entry(panel, time("20200405"), "", part(one, null, r1, long2), part(two, null, r2))}
         };
-        for (String[] c : cases) {
-            var lines = groups(entry, c[1]);
-            assertEquals(c[0], lines.get(0), entry + c[1]);
-            assertTrue(lines.contains("üks 1"), entry + lines);
-            assertEquals(c[1].contains("\"2\""), lines.contains("kaks 2"), entry + lines);
-        }
-        // The other analysis keeps its day.
+        for (Object[] c : cases) assertEquals(c[0], groups(entry, (String) c[1]), entry + c[1]);
+        // Those without a day hold one analysis alone and come last; the other analysis keeps its day.
+        String half = entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2));
         assertEquals(
-                List.of(THIRD, "Naatrium 3", UNKNOWN, "Paneel", "üks 1", "kaks 2"),
-                groups(entry, cases[2][1], analysis("B", "Naatrium", TWO, part(OWN, null, value("3", null)))),
+                List.of(
+                        THIRD,
+                        "Naatrium 3",
+                        FIRST,
+                        "Paneel",
+                        "üks 1",
+                        "Teine",
+                        "üks 1",
+                        none,
+                        "Paneel",
+                        "kaks 2",
+                        none,
+                        "Teine",
+                        "kaks 2"),
+                groups(
+                        entry,
+                        half,
+                        analysis("B", "Naatrium", TWO, part(OWN, null, value("3", null))),
+                        half.replace("\"Paneel\"", "\"Teine\"")),
                 entry);
+    }
+
+    private static List<String> both(String heading) {
+        return List.of(heading, "Paneel", "üks 1", "kaks 2");
+    }
+
+    private static List<String> apart(String heading, String result, String other, String second) {
+        return List.of(heading, "Paneel", result, other, "Paneel", second);
+    }
+
+    /** Two results of one parameter have one row, but not when their samples are of two days. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void resultsOfTwoDaysDoNotShareARow(String entry) throws Exception {
+        String of = "<entryRelationship><observation>", end = "</observation></entryRelationship>";
+        String one = of + value("1", null) + sample(ONE) + end, two = of + value("2", null) + sample(TWO) + end;
+        assertEquals(
+                List.of(THIRD, "Naatrium 2", FIRST, "Naatrium 1"),
+                groups(entry, analysis("A", "Naatrium", ONE, part(OWN, null, null, one, two))),
+                entry);
+        assertEquals(
+                2,
+                groups(entry, analysis("A", "Naatrium", ONE, part(OWN, null, null, one, one)))
+                        .size(),
+                entry);
+    }
+
+    /** At any depth, and each part below the names of what is round it, with what is said of the whole. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void eachGroupOfAnAnalysisHasItsNamesItsStatusAndItsRemarks(String entry) throws Exception {
+        String none = "Proovi kuupäev: [ei ole märgitud]", r1 = value("1", null), r2 = value("2", null);
+        String panel = code("A", "Paneel"),
+                s = "<entryRelationship><procedure>",
+                e = "</procedure></entryRelationship>";
+        // A part of one day with a result of another inside it.
+        assertEquals(
+                List.of(THIRD, "Paneel", "sees 1", FIRST, "Paneel", "väljas 2"),
+                groups(
+                        entry,
+                        entry(
+                                panel,
+                                "",
+                                "",
+                                s + code("S", "sees") + time(ONE) + part(OWN, null, null, time(TWO), r1) + e,
+                                s + code("V", "väljas") + time(ONE) + part(OWN, null, null, r2) + e)),
+                entry);
+        // An organism of the sample of the analysis, with an antibiotic that has another.
+        String organism = s
+                + code("O", "organism")
+                + part(OWN, null, null, value("3", null))
+                + s
+                + code("AB", "ravim")
+                + sample(ONE)
+                + part(OWN, null, null, r1)
+                + e
+                + s
+                + code("AC", "teine")
+                + part(OWN, null, null, r2)
+                + e
+                + e;
+        String whole = entry(panel, "", sample(TWO), "<text>märkus</text>", organism);
+        List<String> lines = groups(entry, whole);
+        // The page of 8.0 leaves such a text out.
+        boolean noted = !entry.startsWith("8.0");
+        assertEquals(
+                noted ? 2 : 0, lines.stream().filter(l -> l.endsWith("märkus")).count(), entry + lines);
+        assertEquals(
+                List.of(THIRD, "Paneel", "organism 3", "teine 2", FIRST, "Paneel", "organism", "ravim 1"),
+                lines.stream().filter(l -> !l.endsWith("märkus")).toList(),
+                entry);
+        // A withdrawn analysis is so in each of its groups, with its results; one that was stopped keeps what it has.
+        for (String status : List.of("nullified", "aborted")) {
+            boolean withdrawn = status.equals("nullified");
+            String said = withdrawn ? "Paneel tühistatud (!)" : "Paneel katkestatud";
+            String ended = entry(
+                    panel,
+                    "<statusCode code=\"" + status + "\"/>",
+                    "",
+                    part(code("P1", "üks"), null, r1, sample(ONE)),
+                    part(code("P2", "kaks"), null, r2, sample(TWO)),
+                    part(code("P3", "kolm"), null, value("4", null)));
+            String mark = "tühistatud (!)";
+            assertEquals(
+                    List.of(
+                            THIRD,
+                            said,
+                            "kaks " + (withdrawn ? mark : "2"),
+                            FIRST,
+                            said,
+                            "üks " + (withdrawn ? mark : "1"),
+                            none,
+                            said,
+                            "kolm " + (withdrawn ? mark : "4")),
+                    groups(entry, ended),
+                    entry + status);
+        }
+        // What is said of the whole stands in both; a reference without a result stays on the page.
+        String held = entry(
+                panel,
+                "",
+                "",
+                part(OWN, range("1", "5", "g/L"), null, "<text>ühine</text>"),
+                part(code("P1", "üks"), null, r1, sample(ONE)),
+                part(code("P2", "kaks"), null, r2, sample(TWO)));
+        lines = groups(entry, held);
+        assertEquals(2, lines.stream().filter(l -> l.equals("Paneel")).count(), entry + lines);
+        assertEquals(2, lines.stream().filter(l -> l.contains("ühine")).count(), entry + lines);
+        assertEquals(2, page(entry, held).text().split("1 - 5").length, entry);
     }
 
     private static String took(String from, String to) {

@@ -709,7 +709,8 @@ DEFECTS = {
     'defect-two-sample-days': ([twice('201404010800', '201404030800')], [twice('201404030800', '201404031200')]),
     'defect-sub-sample-days': (
         [proc('paneel', param('üks', ana(pq('1')), spec('201405140900')) + param('kaks', ana(pq('2')), spec('201405160900')), sample=None)],
-        [proc('paneel', param('üks', ana(pq('1')), spec('201405160800')) + param('kaks', ana(pq('2')), spec('201405160900')), sample=None)]),
+        # A group for each day. The name above the results of the second has no time beside it.
+        [proc('paneel', param('üks', ana(pq('1'))), sample='201405140900'), proc('paneel', param('kaks', ana(pq('2'))), sample='201405160900', time=None)]),
     'defect-nested-units': (
         [proc('ühikud', ana(inner=deeper(pq('5')) + deeper(pq('90', 'mg/dL')) + deeper('<value xsi:type="INT" value="7"/>'))),
          proc('üks ühikuta', ana(inner=deeper(pq('5')) + deeper('<value xsi:type="INT" value="8"/>'))),
