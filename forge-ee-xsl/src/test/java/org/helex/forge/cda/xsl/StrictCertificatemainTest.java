@@ -325,6 +325,7 @@ class StrictCertificatemainTest {
         assertEquals(
                 new java.util.TreeSet<>(List.of(
                         "(urn:sub | urn:sup) mode text priority 1",
+                        "urn:content mode text priority 2",
                         "(urn:title | urn:titleContent | urn:titleFootnote | urn:footnoteRef | urn:renderMultimedia mode text priority 1",
                         "chooseCertificateDocument",
                         "td mode forge:decision priority ",
