@@ -825,19 +825,24 @@ class StrictMainTest {
                             assertTrue(page.rest().contains("Luba 1: " + WORDS), entry + " " + both + page.rest());
                             assertEquals(2, page.rest().split(Pattern.quote(WORDS), -1).length - 1, page.rest());
                         }
-                // A refusal that is itself in doubt, or was cancelled, contradicts nothing.
+                // Only a refusal that was withdrawn leaves the consent as it is; any other in doubt may still hold.
                 String until = "<effectiveTime><high value=\"20300830\"/></effectiveTime>";
-                for (String doubtful : List.of(
-                        decision("1", one, "ehk", ""),
-                        decision("1", one, "true", "<statusCode code=\"cancelled\"/>"),
-                        decision("1", one, "true", "<statusCode code=\"obsolete\"/>")))
-                    for (String both : List.of(
-                            decision("1", one, "false", until) + doubtful,
-                            doubtful + decision("1", one, "false", until))) {
-                        Page page = render(entry, changed(file, "(?s)<entry .*</entry>", both));
-                        assertEquals(1, page.rest().split(Pattern.quote(WORDS), -1).length - 1, page.rest());
-                        assertTrue(page.html().text().contains("30.08.2030"), page.rest());
-                    }
+                for (boolean withdrawn : new boolean[] {true, false})
+                    for (String refusal : withdrawn ? withdrawn("1", one, "") : doubtful("1", one, ""))
+                        for (String both : List.of(
+                                decision("1", one, "false", until) + refusal,
+                                refusal + decision("1", one, "false", until))) {
+                            Page page = render(entry, changed(file, "(?s)<entry .*</entry>", both));
+                            String where = entry + " " + both + page.rest();
+                            int words = page.rest().split(Pattern.quote(WORDS), -1).length - 1;
+                            assertEquals(withdrawn ? 1 : 2, words, where);
+                            assertEquals(withdrawn, page.html().text().contains("30.08.2030"), where);
+                        }
+                // A consent in doubt is no refusal.
+                String paused = decision("1", one, "false", "<statusCode code=\"held\"/>");
+                Page beside = render(
+                        entry, changed(file, "(?s)<entry .*</entry>", paused + decision("1", one, "false", until)));
+                assertEquals(1, beside.rest().split(Pattern.quote(WORDS), -1).length - 1, beside.rest());
                 // Decisions on two matters stand beside each other.
                 for (String both : List.of(
                         decision("1", "", "false", "") + decision("2", "", "true", ""),
@@ -863,15 +868,54 @@ class StrictMainTest {
             assertEquals(1, page.page().split("Kehtivuse algus", -1).length - 1, page.page());
             assertTrue(page.page().contains("Riik: Prantsusmaa Kehtivuse algus"), page.page());
             // Whoever withdrew the refusal has given a consent.
-            String gone = decision("64292-6", austria, "true", "<statusCode code=\"cancelled\"/>" + dates);
-            for (String both : List.of(at + gone, gone + at)) {
-                page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", both));
-                assertEquals(List.of("Riik: Austria " + WORDS), decisions(page));
-                assertTrue(page.page().contains("Riik: Austria Kehtivuse algus: 22.03.2011"), page.page());
-                // From 7.0 on the refusal decides for all, as on the certificates of these versions.
-                isWithheldWhole(render("8.0/main.xsl", changed(CONSENT, "(?s)<entry .*</entry>", both)), "cancelled");
-            }
+            for (String gone : withdrawn("64292-6", austria, dates))
+                for (String both : List.of(at + gone, gone + at)) {
+                    page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", both));
+                    assertEquals(List.of("Riik: Austria " + WORDS), decisions(page), both);
+                    assertTrue(page.page().contains("Riik: Austria Kehtivuse algus: 22.03.2011"), page.page());
+                    // From 7.0 on the refusal decides for all, as on the certificates of these versions.
+                    isWithheldWhole(
+                            render("8.0/main.xsl", changed(CONSENT, "(?s)<entry .*</entry>", both)), "cancelled");
+                }
+            // A refusal in doubt may still hold: its country has no consent, and another one keeps its own.
+            for (String doubtful : doubtful("64292-6", austria, dates))
+                for (String both : List.of(at + fr + doubtful, doubtful + fr + at)) {
+                    page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", both));
+                    assertEquals(
+                            List.of("Riik: Austria " + WORDS, "Riik: Austria " + WORDS), decisions(page), both);
+                    assertFalse(page.page().contains("Riik: Austria Kehtivuse algus"), both + page.page());
+                    assertTrue(page.page().contains("Riik: Prantsusmaa Kehtivuse algus"), both + page.page());
+                }
         }
+    }
+
+    private static List<String> withdrawn(String code, String party, String more) {
+        return Stream.of("cancelled", "nullified", "obsolete", "\u00a0Cancelled ")
+                .map(status -> decision(code, party, "true", "<statusCode code=\"" + status + "\"/>" + more))
+                .toList();
+    }
+
+    /** Refusals that nobody withdrew, although they are not clear. */
+    private static List<String> doubtful(String code, String party, String more) {
+        String refusal = decision(code, party, "true", more);
+        var ways = new java.util.ArrayList<>(List.of(
+                decision(code, party, "ehk", more),
+                refusal.replace(" negationInd=\"true\"", ""),
+                refusal.replace(" negationInd", " nullFlavor=\"UNK\" negationInd"),
+                refusal.replace("\"EVN\"", "\"INT\""),
+                decision(code, party, "true", "<effectiveTime><high value=\"20271502\"/></effectiveTime>"),
+                decision(code, party, "true", "<effectiveTime><high nullFlavor=\"UNK\"/></effectiveTime>"),
+                decision(code, party, "true", "<statusCode code=\"cancelled\"/><statusCode code=\"active\"/>" + more),
+                // What is cancelled below it does not withdraw the refusal itself.
+                decision(
+                        code,
+                        party,
+                        "true",
+                        more + "<entryRelationship><observation><statusCode code=\"cancelled\"/></observation>"
+                                + "</entryRelationship>")));
+        for (String status : List.of("aborted", "held", "suspended"))
+            ways.add(decision(code, party, "true", "<statusCode code=\"" + status + "\"/>" + more));
+        return ways;
     }
 
     /** The page has only the text that stands in a paragraph itself: without its inner parts a no can be a yes. */
