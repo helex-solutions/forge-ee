@@ -299,12 +299,19 @@
     or its act is unknown, planned, replaced, cancelled, stopped or paused, its end cannot be read, or something within it is denied. The certificates have the same rule.
     A consent to share data across the border must say "true" or "false" there: the page knows no other mark, so 1 and 0 are unclear,
     but they still contradict another entry. An entry that is itself unclear contradicts nothing: a cancelled refusal leaves a consent as it is.
+    Where the page has no line with the decision (7.0 to 9.0), any mark but "false" makes the whole declaration a refusal, as on the certificates
+    of these versions (rule 9g of the specification): the title and the words alone, and nothing of a consent beside it.
   -->
+  <xsl:function name="fm:is-refused-whole" as="xs:boolean">
+    <xsl:param name="document" as="element()?"/>
+    <xsl:sequence select="not($fm:SAYS-DECISION) and exists($document) and fm:is-consent($document)
+        and exists($document//ns:structuredBody/descendant-or-self::*/@negationInd[normalize-space(.) != 'false'])"/>
+  </xsl:function>
   <xsl:function name="fm:decision" as="xs:string">
     <xsl:param name="entry" as="element()"/>
     <xsl:variable name="own" select="fm:own-decision($entry)"/>
     <xsl:variable name="against" select="if ($own = 'true') then 'false' else 'true'"/>
-    <xsl:sequence select="if ($own = 'unclear' or fm:is-consent(root($entry)/ns:ClinicalDocument) and not($entry/ns:act/@negationInd/normalize-space(.) = ('true', 'false'))
+    <xsl:sequence select="if (fm:is-refused-whole(root($entry)/ns:ClinicalDocument)) then 'true' else if ($own = 'unclear' or fm:is-consent(root($entry)/ns:ClinicalDocument) and not($entry/ns:act/@negationInd/normalize-space(.) = ('true', 'false'))
         or (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies fm:own-decision($other) = $against)) then 'unclear' else $own"/>
   </xsl:function>
   <!--
@@ -388,7 +395,8 @@
     <xsl:variable name="sections" select="$body//ns:section"/>
     <xsl:variable name="entries" select="$sections/ns:entry"/>
     <xsl:variable name="decisions" select="distinct-values($entries ! fm:decision(.))"/>
-    <xsl:sequence select="if (empty($body//@negationInd) and empty($entries//@nullFlavor)) then 'none'
+    <xsl:sequence select="if (fm:is-refused-whole(root($body)/ns:ClinicalDocument)) then 'true'
+        else if (empty($body//@negationInd) and empty($entries//@nullFlavor)) then 'none'
         else if (count($decisions) = 1 and (every $s in $sections satisfies $s/ns:entry)
             and (every $mark in $body//@negationInd satisfies fm:negation($mark/..) = $decisions)) then $decisions else 'unclear'"/>
   </xsl:function>
@@ -414,6 +422,7 @@
     <xsl:variable name="decision" select="fm:decided($body)"/>
     <xsl:choose>
       <xsl:when test="$decision = 'none'"><li>Otsus: <xsl:value-of select="$fm:NONE"/></li></xsl:when>
+      <xsl:when test="$decision = 'true' and not($fm:SAYS-DECISION)"><li><xsl:copy-of select="$fm:UNREADABLE"/></li></xsl:when>
       <xsl:when test="$decision != 'unclear' and $fm:SAYS-DECISION">
         <xsl:variable name="acts" select="$body//ns:entry/ns:act"/>
         <xsl:variable name="agree" select="count(distinct-values($acts ! fm:end(.))) = 1"/>

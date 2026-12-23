@@ -520,6 +520,20 @@ class StrictMainTest {
         assertEquals("", page.rest());
     }
 
+    /** The title and the words, and nothing else of the declaration: no country, no date, no text. */
+    private static void isWithheldWhole(Page page, String where) {
+        assertEquals(List.of(WORDS), decisions(page), where);
+        assertEquals(1, page.parts(), where);
+        assertEquals("", page.rest(), where);
+        String text = page.html().text();
+        for (String word : List.of("Riik:", "Austria", "Prantsusmaa", "Itaalia", "Kehtiv", "nõusoleku", "Otsus"))
+            assertFalse(text.replaceAll("(?i)<title>.*?</title>", "").contains(word), where + " " + word + " " + text);
+        // The title is the name of the document, once in the head and once above the words.
+        assertTrue(
+                text.matches("(?s).*(piiriüleseks kasutamiseks|välisriigis) \\Q" + WORDS + "\\E.*"),
+                where + " " + text);
+    }
+
     @Test
     void aRefusalToShareDataIsNoConsent() throws Exception {
         String refused = changed(CONSENT, "negationInd=\"false\"", "negationInd=\"true\"");
@@ -529,18 +543,27 @@ class StrictMainTest {
             assertEquals(0, page.parts());
             isARefusal(render(version + "/main.xsl", refused), "Otsus: keeldumine");
         }
-        // From 7.0 on the certificates have no such line: the words, beside each country.
+        // From 7.0 on the certificates have no such line: the title and the words alone, for any mark but "false".
+        String austria = "negationInd=\"false\"(>(?:(?!negationInd).)*?displayName=\"Austria\")";
         for (String version : List.of("7.0", "8.0", "9.0")) {
-            isARefusal(render(version + "/main.xsl", sample(REFUSAL)), "Otsus: " + WORDS);
-            isARefusal(
-                    render(version + "/main.xsl", refused),
-                    "Riik: Austria " + WORDS,
-                    "Riik: Prantsusmaa " + WORDS,
-                    "Riik: Itaalia " + WORDS);
+            isWithheldWhole(render(version + "/main.xsl", sample(REFUSAL)), version);
+            isWithheldWhole(render(version + "/main.xsl", refused), version);
+            for (String mark : List.of("true", "1", "0", "TRUE", "ehk", "")) {
+                String where = version + " " + mark;
+                isWithheldWhole(
+                        render(
+                                version + "/main.xsl",
+                                changed(CONSENT, "negationInd=\"false\"", "negationInd=\"" + mark + "\"")),
+                        where);
+                // A consent beside the refusal is not named either.
+                isWithheldWhole(
+                        render(version + "/main.xsl", changed(CONSENT, austria, "negationInd=\"" + mark + "\"$1")),
+                        where);
+            }
         }
         // The page knows "true" and "false" alone, so another mark is no clear decision, also a valid one.
         for (String mark : List.of("1", "0"))
-            for (String version : List.of("5.1", "9.0")) {
+            for (String version : List.of("5.1", "6.0")) {
                 Page page = render(
                         version + "/main.xsl",
                         changed(CONSENT, "negationInd=\"false\"", "negationInd=\"" + mark + "\""));
@@ -658,13 +681,19 @@ class StrictMainTest {
                         CONSENT,
                         "(displayName=\"Austria\"/>\\s*</participantRole>\\s*</participant>)",
                         "$1<entryRelationship><observation negationInd=\"true\"><code code=\"x\"/></observation></entryRelationship>"));
-        for (var way : ways.entrySet()) {
-            Page page = render("8.0/main.xsl", way.getValue());
-            assertEquals(List.of(words), decisions(page), way.getKey());
-            assertFalse(page.page().contains("Riik: Austria Kehtivuse"), way.getKey());
-            assertTrue(page.page().contains("Riik: Itaalia Kehtivuse"), way.getKey());
-            assertEquals(1, page.parts(), way.getKey());
-        }
+        for (var way : ways.entrySet())
+            for (String entry : List.of("6.0/main.xsl", "8.0/main.xsl")) {
+                Page page = render(entry, way.getValue());
+                String where = entry + " " + way.getKey();
+                if (entry.startsWith("8") && way.getValue().matches("(?s).*negationInd=\"(?!false\").*")) {
+                    isWithheldWhole(page, where);
+                    continue;
+                }
+                assertEquals(List.of(words), decisions(page), where);
+                assertFalse(page.page().contains("Riik: Austria Kehtivuse"), where);
+                assertTrue(page.page().contains("Riik: Itaalia Kehtivuse"), where);
+                assertEquals(1, page.parts(), where);
+            }
         Page page = render("8.0/main.xsl", changed(CONSENT, "negationInd=\"false\"", ""));
         assertEquals(List.of("Otsus: " + NONE), decisions(page));
         // A mark outside the entries, and a section of which nobody can tell the decision.
@@ -674,8 +703,11 @@ class StrictMainTest {
                         CONSENT,
                         "</structuredBody>",
                         "<component><section><title>Lisa</title><text>tekst</text></section></component></structuredBody>"))) {
-            page = render("8.0/main.xsl", xml);
+            page = render("6.0/main.xsl", xml);
             assertEquals(List.of("Otsus: " + WORDS), decisions(page));
+            page = render("8.0/main.xsl", xml);
+            if (xml.contains("\"true\"")) isWithheldWhole(page, "a mark outside the entries");
+            else assertEquals(List.of("Otsus: " + WORDS), decisions(page));
         }
     }
 
@@ -822,7 +854,7 @@ class StrictMainTest {
             }
         // Across the border: the country has no box with dates when it is refused too.
         String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
-        for (String entry : List.of("5.1/main.xsl", "8.0/main.xsl")) {
+        for (String entry : List.of("5.1/main.xsl", "6.0/main.xsl")) {
             String at = decision("64292-6", austria, "false", dates), fr = decision("64292-6", france, "false", dates);
             Page page = render(
                     entry,
@@ -836,6 +868,8 @@ class StrictMainTest {
                 page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", both));
                 assertEquals(List.of("Riik: Austria " + WORDS), decisions(page));
                 assertTrue(page.page().contains("Riik: Austria Kehtivuse algus: 22.03.2011"), page.page());
+                // From 7.0 on the refusal decides for all, as on the certificates of these versions.
+                isWithheldWhole(render("8.0/main.xsl", changed(CONSENT, "(?s)<entry .*</entry>", both)), "cancelled");
             }
         }
     }
@@ -848,7 +882,7 @@ class StrictMainTest {
                 + "<paragraph>Lahtine lause</paragraph></text>";
         String cut = changed(CONSENT, "(?s)<text>.*?</text>", text);
         for (String version : List.of("4.0", "5.1", "6.0", "7.0", "8.0", "9.0"))
-            for (String xml : List.of(cut, cut.replaceFirst("negationInd=\"false\"", "negationInd=\"ehk\""))) {
+            for (String xml : List.of(cut, cut.replaceFirst("completed(\"/>)", "cancelled$1"))) {
                 Page page = render(version + "/main.xsl", xml);
                 String shown = page.page();
                 assertTrue(shown.contains("AAA EI LUBA Lahtine lause"), shown);

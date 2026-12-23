@@ -1006,6 +1006,25 @@ class StrictDentalTest {
                 "Saneerimine: " + shown, html.select("p:contains(Saneerimine:)").text());
     }
 
+    /** The card of the teeth has no line for it, so each answer stands in the list, on both pages. */
+    @ParameterizedTest
+    @CsvSource({
+        "negationInd=\"false\", Jah",
+        "negationInd=\"true\", Ei",
+        "negationInd=\"1\", Ei",
+        "negationInd=\"ehk\", [ei saa töödelda]",
+        "nullFlavor=\"UNK\", [ei ole märgitud]"
+    })
+    void aDeniedAnswerOfTheSummaryIsNeverLost(String mark, String shown) throws Exception {
+        String xml = sample(RECORD).replaceAll("negationInd=\"false\"(>\\s*<code code=\"90910008\")", mark + "$1");
+        for (String page : List.of(RECORD, STATUS))
+            for (String version : VERSIONS)
+                assertTrue(
+                        render(version + "/" + page + ".xsl", xml).select("li").eachText().stream()
+                                .anyMatch(li -> li.equals("Saneeritud: " + shown)),
+                        version + " " + page);
+    }
+
     /** The work done has a row for each procedure, and a denied one has none. */
     @Test
     void theWorkDoneIsShownAndDeniedWorkIsNot() throws Exception {
