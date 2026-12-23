@@ -220,6 +220,29 @@ class LabTskSampleTest {
                 lines(version, 1, undated("panel", parts + sub("s", FIRST + result("3", "")))));
     }
 
+    /** The heading of an analysis without any time says so, in the language of the document; a material stays beside it. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void noTimeAtAllIsNotRecorded(String version) throws Exception {
+        String parts = sub("a", result("1", "")) + sub("b", result("2", ""));
+        List<String> results = List.of("1 panel", "2 a: 1, mmol/L", "2 b: 2, mmol/L");
+        for (String material : List.of("", sample(null, "B", "Veri"))) {
+            var expected = new ArrayList<>(List.of("# [ei ole märgitud] |" + (material.isEmpty() ? "" : " VERI")));
+            expected.addAll(results);
+            assertEquals(expected, lines(version, 0, undated("panel", material + parts)));
+        }
+        String cda = new String(document(version, undated("panel", parts)), java.nio.charset.StandardCharsets.UTF_8);
+        for (var words :
+                java.util.Map.of("ENG", "[not recorded]", "RUS", "[не указано]").entrySet()) {
+            String other = cda.replaceFirst("(<(?:ns:)?languageCode code=)\"[^\"]*\"", "$1\"" + words.getKey() + "\"");
+            assertTrue(!other.equals(cda));
+            assertEquals(
+                    "# " + words.getValue() + " |",
+                    LabTskViewTest.words(other.getBytes(java.nio.charset.StandardCharsets.UTF_8), 0)
+                            .get(0));
+        }
+    }
+
     /** A time given as a range is not passed over for that of something further out. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})

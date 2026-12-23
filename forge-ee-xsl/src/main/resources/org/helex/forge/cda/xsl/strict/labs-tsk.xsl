@@ -46,6 +46,11 @@
 
   <xsl:import href="labs.xsl"/>
 
+  <!-- In place of the day of an analysis for which the document has no time at all, in its language. -->
+  <xsl:variable name="fl:NONE" as="xs:string" select="
+      (map{'RUS': '[не указано]', 'ENG': '[not recorded]'}(upper-case(normalize-space((/urn:ClinicalDocument/urn:languageCode/@code)[1]))),
+       '[ei ole märgitud]')[1]"/>
+
   <!-- A run of this many characters without white space may break. -->
   <xsl:variable name="fl:run" as="xs:integer" select="40"/>
 
@@ -321,7 +326,7 @@
                 </thead>
                 <xsl:for-each select="$groups">
                   <tbody>
-                    <tr><th colspan="4">Kuupäev: <xsl:choose><xsl:when test="@several-days = 'false'"><xsl:value-of select="@date"/></xsl:when><xsl:otherwise><xsl:call-template name="fl:words"/></xsl:otherwise></xsl:choose><xsl:if test="@material != '' or @nameless = 'true'">, Materjal: <xsl:call-template name="fl:long"><xsl:with-param name="text" select="@material"/></xsl:call-template></xsl:if><xsl:if test="@nameless = 'true'"><xsl:if test="@material != ''">, </xsl:if><xsl:call-template name="fl:words"/></xsl:if></th></tr>
+                    <tr><th colspan="4">Kuupäev: <xsl:choose><xsl:when test="@several-days = 'false'"><xsl:value-of select="if (normalize-space(@date)) then @date else $fl:NONE"/></xsl:when><xsl:otherwise><xsl:call-template name="fl:words"/></xsl:otherwise></xsl:choose><xsl:if test="@material != '' or @nameless = 'true'">, Materjal: <xsl:call-template name="fl:long"><xsl:with-param name="text" select="@material"/></xsl:call-template></xsl:if><xsl:if test="@nameless = 'true'"><xsl:if test="@material != ''">, </xsl:if><xsl:call-template name="fl:words"/></xsl:if></th></tr>
                     <xsl:apply-templates select="fl:row" mode="fl:row"/>
                   </tbody>
                 </xsl:for-each>
