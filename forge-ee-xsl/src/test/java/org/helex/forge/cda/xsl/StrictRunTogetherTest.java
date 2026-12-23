@@ -218,6 +218,29 @@ class StrictRunTogetherTest {
         else ownRow(entry, earlier, "888", "777");
     }
 
+    /** Two results of one entry without a parameter, which the page reads as one cell of its day. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void twoReferencesOfOneEntryHaveTheirRows(String entry) throws Exception {
+        Consumer<Element> two = value -> {
+            Element link = value.parent().parent().parent().parent();
+            for (Element other : List.copyOf(link.siblingElements()))
+                if (other.normalName().equals("entryrelationship")) other.remove();
+            Element analysis = link.selectFirst("> observation");
+            analysis.selectFirst("> code").attr("code", "ANA");
+            analysis.select("> referenceRange").remove();
+            analysis.appendChild(range(3, 9, "g/L"));
+            value.attr("value", "777").attr("unit", "g/L");
+            Element second = link.clone();
+            link.after(second);
+            second.select("value[value=777]").attr("value", "888");
+            second.select("referenceRange high").attr("value", "8");
+        };
+        var rows = ownRow(entry, two, "777", "888");
+        assertTrue(
+                rows.get(0).text().contains("3 - 9 g/L") && rows.get(1).text().contains("3 - 8 g/L"), entry + rows);
+    }
+
     /** Of the reference and of its result. */
     private static void unit(Element reference, String unit) {
         reference.attr("unit", unit);
