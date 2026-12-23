@@ -79,18 +79,26 @@
   <!-- The time of a row: that of the result, else of its parameter; of a parameter without a result, any it has. -->
   <xsl:function name="ft:time" as="xs:string">
     <xsl:param name="row" as="element()"/>
-    <xsl:variable name="times" select="if ($row/self::urn:value) then reverse($row/ancestor::urn:observation/urn:effectiveTime[1]/@value)
-        else ($row/urn:observation/urn:effectiveTime/@value, $row/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/@value)"/>
+    <xsl:variable name="times" select="if ($row/self::urn:value) then reverse($row/ancestor::urn:observation/ft:moment(urn:effectiveTime[1]))
+        else ($row/urn:observation/urn:effectiveTime/ft:moment(.), $row/urn:observation/urn:entryRelationship/urn:observation/urn:effectiveTime/ft:moment(.))"/>
     <xsl:sequence select="string($times[normalize-space(.)][1])"/>
+  </xsl:function>
+
+  <!-- What a time says. One given as a range is there, but the column has no place for it. -->
+  <xsl:function name="ft:moment" as="xs:string">
+    <xsl:param name="time" as="element()?"/>
+    <xsl:sequence select="if (normalize-space($time/@value)) then string($time/@value)
+        else if ($time/*[local-name() = ('low', 'high', 'center', 'width')]/@value[normalize-space(.)]) then $ft:MANY else ''"/>
   </xsl:function>
 
   <!-- The time of the sample nearest to a row: at an observation round it, from the inside out, else at the analysis. -->
   <xsl:function name="ft:sampled" as="xs:string">
     <xsl:param name="row" as="element()"/>
     <xsl:variable name="near" select="($row/self::urn:entryRelationship/urn:observation | $row/ancestor-or-self::*[self::urn:observation or self::urn:procedure])
-        [ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value[normalize-space(.)]]"/>
-    <xsl:variable name="times" select="distinct-values($near[last()]/ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value/normalize-space(.)[. != ''])"/>
-    <xsl:sequence select="if (count($times) gt 1) then $ft:MANY else string($times)"/>
+        [ext:specimen/ext:productOf/ext:process/ext:effectiveTime/ft:moment(.) != '']"/>
+    <xsl:variable name="times" select="$near[last()]/ext:specimen/ext:productOf/ext:process/ext:effectiveTime/normalize-space(ft:moment(.))[. != '']"/>
+    <!-- The column has the hour and the minute; what is the same to the minute is one time. -->
+    <xsl:sequence select="if (count(distinct-values($times ! substring(., 1, 12))) gt 1) then $ft:MANY else string($times[1])"/>
   </xsl:function>
 
   <xsl:function name="ft:ranges" as="element()*">
@@ -173,11 +181,9 @@
             </xsl:if>
             <!-- The date of each row: its own, else that of its sample, else that of the analysis. -->
             <xsl:variable name="dates" as="xs:string*" select="for $row in (if (exists($rows)) then $rows else $analysis)
-                return ((ft:time($row), ft:sampled($row), $analysis/urn:effectiveTime/@value/string())[normalize-space(.)], '')[1]"/>
-            <!-- A time given as a range has no place in the column, and is not missing. -->
-            <xsl:if test="$dates = '' and .//*:effectiveTime/*/@value[normalize-space(.)]">
-              <xsl:sequence select="ft:refuse('a time that is a range')"/>
-            </xsl:if>
+                return ((ft:time($row), ft:sampled($row), $analysis/urn:effectiveTime/ft:moment(.))[normalize-space(.)],
+                    (: Elsewhere in the analysis there is a range, so the time is not missing. :)
+                    $ft:MANY[$analysis//*:effectiveTime/ft:moment(.) = $ft:MANY], '')[1]"/>
             <xsl:for-each select="if (exists($rows)) then $rows else $analysis">
               <xsl:variable name="result" select="self::urn:value"/>
               <xsl:variable name="parameter" select="$analysis/urn:entryRelationship[. intersect current()/ancestor-or-self::*]/urn:observation"/>

@@ -220,6 +220,42 @@ class LabTskSampleTest {
                 lines(version, 1, undated("panel", parts + sub("s", FIRST + result("3", "")))));
     }
 
+    /** A time given as a range is not passed over for that of something further out. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aRangeIsNoDay(String version) throws Exception {
+        for (String kind : List.of("low", "high", "center")) {
+            String span = FIRST.replace(
+                    " value=\"201404010800\"/>", "><ext:" + kind + " value=\"20140401\"/></ext:effectiveTime>");
+            assertTrue(span.contains("ext:" + kind));
+            assertEquals(
+                    List.of(
+                            "# 03.04.2014 | VERI",
+                            "1 panel",
+                            "2 b: 2, mmol/L",
+                            "# " + WORDS + " | VERI",
+                            "1 panel",
+                            "2 a: 1, mmol/L"),
+                    lines(
+                            version,
+                            1,
+                            analysis("panel", THIRD + sub("a", span + result("1", "")) + sub("b", result("2", "")))));
+            for (String samples : List.of(span, span + THIRD, THIRD + span))
+                assertEquals(
+                        List.of("# " + WORDS + " | VERI", "1 main: 1, mmol/L"),
+                        lines(version, 1, analysis("main", samples + result("1", ""))));
+            // Without a sample: that of the analysis, and that of a part.
+            String time = "<effectiveTime><" + kind + " value=\"20140401\"/></effectiveTime>";
+            assertEquals(
+                    "# " + WORDS + " |",
+                    lines(version, 1, undated("main", time + result("1", ""))).get(0));
+            assertEquals(
+                    "# " + WORDS + " |",
+                    lines(version, 1, undated("panel", sub("a", time + result("1", ""))))
+                            .get(0));
+        }
+    }
+
     private static String undated(String name, String content) {
         return analysis(name, content).replace("<effectiveTime value=\"201404051000\"/>", "");
     }

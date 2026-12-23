@@ -65,13 +65,13 @@ site	7.0/tsk.xsl	3901	div	DROP	print options panel: print checkboxes and print b
 site	7.0/tsk.xsl	4021	div	DROP	header of a partial print; repeats the identifiers of the full header
 site	7.0/tsk.xsl	4030	div	KEEP	print header with the document number, which the screen view shows only in print
 site	7.0/tsk.xsl	4069	a	DROP	toggle link text for content that is kept
-site	strict/controls-tsk-units.xsl	154	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
-site	strict/controls-tsk-units.xsl	186	tr	KEEP	the row of an analysis, whose cells the page gives rowspan 0 when it has no result (HTML policy rule 16)
-site	strict/controls-tsk-units.xsl	237	td	KEEP	a result of the lab table; the note before the table is about it
-site	strict/controls-tsk-units.xsl	207	span	KEEP	laboratory analysis code, which the screen view shows only in print
-site	strict/controls-tsk-units.xsl	215	span	KEEP	laboratory analysis code, which the screen view shows only in print
-note	strict/controls-tsk-units.xsl	154	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	237
-own-row	strict/controls-tsk-units.xsl	186
+site	strict/controls-tsk-units.xsl	162	table	KEEP	lab results; the page marks no abnormal one, which a note before the table says (HTML policy rule 14)
+site	strict/controls-tsk-units.xsl	192	tr	KEEP	the row of an analysis, whose cells the page gives rowspan 0 when it has no result (HTML policy rule 16)
+site	strict/controls-tsk-units.xsl	243	td	KEEP	a result of the lab table; the note before the table is about it
+site	strict/controls-tsk-units.xsl	213	span	KEEP	laboratory analysis code, which the screen view shows only in print
+site	strict/controls-tsk-units.xsl	221	span	KEEP	laboratory analysis code, which the screen view shows only in print
+note	strict/controls-tsk-units.xsl	162	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	243
+own-row	strict/controls-tsk-units.xsl	192
 site	strict/repair-tsk-pulse.xsl	31	td	KEEP	objective finding: the cell a red border marks as abnormal; shown with the text marker (HTML policy rule 12)
 site	strict/repair-tsk-pulse.xsl	62	input	DROP	opener checkbox or its styled label for an expandable finding; UI only
 site	strict/repair-tsk-pulse.xsl	63	label	DROP	opener checkbox or its styled label for an expandable finding; UI only

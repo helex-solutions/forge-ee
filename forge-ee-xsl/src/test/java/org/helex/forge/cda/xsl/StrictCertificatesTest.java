@@ -673,12 +673,27 @@ class StrictCertificatesTest {
         }
         // A time given as a range is not in the column of the page.
         String span = "<effectiveTime><low value=\"20160701\"/><high value=\"20160702\"/></effectiveTime>";
-        assertRefused(without(parameterWith(version, "B1", deeper(span + value("5", "")))), "a range of time");
-        assertRefused(
-                new String(units(version, "viimane", "keskmine", "otse"), StandardCharsets.UTF_8)
-                        .replace("<effectiveTime value=\"20160602\"/>", span)
-                        .getBytes(StandardCharsets.UTF_8),
-                "a range of time of the analysis");
+        String words = "[ei saa töödelda]", own = deeper(span + value("5", "")) + deeper(value("72", ""));
+        // It is not passed over for the time of the analysis.
+        assertEquals(
+                List.of(words, "02.06.2016", "02.06.2016", "02.06.2016"),
+                dates(strict(parameterWith(version, "B1", own))));
+        // Nor is that of the analysis missing.
+        String whole = new String(units(version, "viimane", "keskmine", "otse"), StandardCharsets.UTF_8);
+        for (String range : List.of(
+                span,
+                "<effectiveTime><low value=\"20160701\"/></effectiveTime>",
+                "<effectiveTime><high value=\"20160701\"/></effectiveTime>",
+                "<effectiveTime><center value=\"20160701\"/></effectiveTime>")) {
+            String ranged = whole.replace("<effectiveTime value=\"20160602\"/>", range);
+            assertEquals(words, cells(labTable(strict(utf8(ranged)))).get(4).get(0), range);
+        }
+        String unknown = "<effectiveTime><low nullFlavor=\"UNK\"/></effectiveTime>";
+        assertEquals(
+                NONE,
+                cells(labTable(strict(utf8(whole.replace("<effectiveTime value=\"20160602\"/>", unknown)))))
+                        .get(4)
+                        .get(0));
         // Between parameters: the time of the parameter where the result has none.
         String parameters = new String(
                 without(parameterWith(version, "B1", "<effectiveTime value=\"20160301\"/>" + deeper(value("5", "")))),
@@ -751,6 +766,16 @@ class StrictCertificatesTest {
         // The column has the hour, so two samples of one day are two times.
         Document page = strict(utf8(cda.replace(time, sampled("201604010800") + sampled("201604011200"))));
         assertEquals(List.of("01.07.2016", words, words, words), dates(page));
+        page = strict(utf8(cda.replace(time, sampled("201604010800") + sampled("20160401080000"))));
+        assertFalse(page.body().text().contains(words), dates(page).toString());
+        // A sample with a range says no day, alone and beside another, and the analysis does not stand in for it.
+        String span = sampled("x").replace(" value=\"x\"/>", "><ext:low value=\"20160401\"/></ext:effectiveTime>");
+        for (String samples : List.of(span, span + third, third + span)) {
+            page = strict(utf8(cda.replace(time, time + samples)));
+            assertEquals(List.of("01.07.2016", words, words, words), dates(page));
+        }
+        page = strict(utf8(cda.replaceFirst("(<code code=\"B2\"[^>]*/>)", "$1" + span)));
+        assertEquals(List.of("01.07.2016", "02.06.2016", words, "02.06.2016"), dates(page));
         // One that is written twice is one, and the time of an observation is that of the result deeper in it.
         page = strict(utf8(cda.replace(time, first + first)
                 .replaceFirst("(<code code=\"B1\"[^>]*/>)", "$1<effectiveTime value=\"20160702\"/>")));
