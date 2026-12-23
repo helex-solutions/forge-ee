@@ -831,12 +831,13 @@ class StrictCertificatemainTest {
         // The refusal in the form of 7.0, whose entry has no country and whose text reads as a consent.
         byte[] later = sample(version, SHARING + "valisriigis_ei-7.0");
         assertRefusedWhole(later, version + " in the form of 7.0");
-        // Beside a consent it stays, and the words with it.
+        // Beside a consent it stays, with the words for both: it names no country, so it may be about that of the
+        // consent.
         byte[] both = replaced(
                 later,
                 "(?s)(<entry\\b.*?</entry>)",
                 "$1<entry><act negationInd=\"false\"><code code=\"64292-6\"/></act></entry>");
-        String text = marked(both, 1, version + " beside a consent");
+        String text = marked(both, 2, version + " beside a consent");
         assertTrue(text.indexOf(WORDS) < text.indexOf("Siia tuleb nõusoleku tekst"), text);
     }
 
@@ -1540,6 +1541,56 @@ class StrictCertificatemainTest {
         return acts.getBytes(StandardCharsets.UTF_8);
     }
 
+    /**
+     * A country with a consent in one entry and a refusal in another has the words for both, and no box of a consent. One that is
+     * cancelled or unclear by itself contradicts nothing.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aCountryWithAConsentAndARefusalHasTheWordsForBoth(String version) throws Exception {
+        byte[] cda = replaced(
+                sample(version, SHARING + "valisriigis-4.0"),
+                "(?s)<list>.*</list>",
+                "<list><item><content>Luban</content></item></list>");
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        var entry = java.util.regex.Pattern.compile("(?s)<entry\\b(?:(?!</entry>).)*Austria.*?</entry>")
+                .matcher(xml);
+        assertTrue(entry.find());
+        String consent = entry.group(), refusal = consent.replace("negationInd=\"false\"", "negationInd=\"true\"");
+        assertFalse(consent.equals(refusal));
+        String cancelled = refusal.replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode code=\"cancelled\"/>");
+        String unknown = refusal.replace("negationInd=", "nullFlavor=\"UNK\" negationInd=");
+        String written = consent.replace("negationInd=\"false\"", "negationInd=\"1\"");
+        String nowhere = refusal.replaceAll("(?s)<participant\\b.*?</participant>", "");
+        for (String other : List.of(refusal, cancelled, unknown, written, nowhere)) {
+            assertFalse(other.equals(consent));
+            boolean clear = other.equals(cancelled) || other.equals(unknown);
+            for (String both : List.of(consent + other, other + consent)) {
+                String page = strict(xml.replace(consent, both).getBytes(StandardCharsets.UTF_8))
+                        .body()
+                        .text();
+                int named = other.equals(nowhere) ? 1 : 2;
+                assertEquals(clear ? 1 : named, count(page, "Riik: Austria " + WORDS), page);
+                assertEquals(clear ? 1 : 0, count(page, "Riik: Austria Kehtivuse algus:"), page);
+                // The other countries keep their consents, but not beside a refusal that may be for them.
+                for (String country : List.of("Prantsusmaa", "Itaalia")) {
+                    assertEquals(other.equals(nowhere) ? 1 : 0, count(page, "Riik: " + country + " " + WORDS), page);
+                    assertEquals(
+                            other.equals(nowhere) ? 0 : 1, count(page, "Riik: " + country + " Kehtivuse algus:"), page);
+                }
+                assertTrue(page.contains("Luban"), page);
+            }
+        }
+        // A consent that names no country may be about the one that is refused.
+        String open = consent.replaceAll("(?s)<participant\\b.*?</participant>", "");
+        for (String both : List.of(open + refusal, refusal + open)) {
+            String page = marked(
+                    xml.replace(consent, both).getBytes(StandardCharsets.UTF_8), 2, version + " without a country");
+            assertEquals(1, count(page, "Riik: Austria " + WORDS), page);
+            assertEquals(2, count(page, "Kehtivuse algus:"), page);
+        }
+    }
+
     /** What the rules for a refused country must leave alone. */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
@@ -1549,8 +1600,9 @@ class StrictCertificatemainTest {
         // A row of the text's table without a country says what its entry does, which is not shown again.
         byte[] unnamed = nth(one, 1, "<td>Austria</td>", "<td></td>");
         unnamed = nth(unnamed, 1, "(?s)<participant\\b.*?</participant>", "");
-        String page = marked(unnamed, 1, version);
-        assertEquals(count(marked(one, 1, version), "Riik: "), count(page, "Riik: ") + 1, page);
+        // Such a refusal may be about any country, so the two consents have the words as well.
+        String page = marked(unnamed, 3, version);
+        assertEquals(count(marked(one, 1, version), "Riik: ") + 1, count(page, "Riik: "), page);
         // A section without entries has the words when another one is refused.
         String second =
                 "<component><section><title>Teine</title><text>teine tekst</text></section></component></structuredBody>";
@@ -2128,7 +2180,9 @@ class StrictCertificatemainTest {
                 String what = version + " " + organs + " " + shape.getKey();
                 // A refusal without a name may be about the same as the consent.
                 boolean both = organs && List.of("beside", "contradiction").contains(shape.getKey());
-                String page = marked(shape.getValue(), both ? 2 : 1, what);
+                // On another country it may be about each of the three.
+                int parts = both ? 2 : !organs && shape.getKey().equals("beside") ? 4 : 1;
+                String page = marked(shape.getValue(), parts, what);
                 String text = organs ? "Nõusolek rakkude" : "Annan nõusoleku juurdepääsuks minu elektroonilisele";
                 assertEquals(1, count(page, text), what + ": " + page);
                 if (!shape.getKey().equals("a second section"))
