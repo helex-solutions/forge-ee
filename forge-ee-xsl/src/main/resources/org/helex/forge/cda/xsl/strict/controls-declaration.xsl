@@ -429,7 +429,7 @@
   </xsl:function>
   <xsl:function name="forge:void" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="exists($act[@nullFlavor or urn:statusCode/lower-case(normalize-space(@code)) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete')
+    <xsl:sequence select="exists($act[@nullFlavor or urn:statusCode/lower-case(replace(string(@code), '^[\s\p{Z}]+|[\s\p{Z}]+$', '')) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete')
             or @moodCode[upper-case(normalize-space(.)) != 'EVN'] or forge:unread-end(.)])"/>
   </xsl:function>
 

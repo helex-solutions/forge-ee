@@ -943,8 +943,15 @@ class StrictCertificatemainTest {
                                     + " moodCode=\"EVN\" negationInd=\"true\"><code code=\"64292-6\"/></act></entry>"
                                     + "</section></component></section>"));
             shapes.put("nullFlavor", replaced(consent, act, "<act nullFlavor=\"UNK\" negationInd=\"false\">"));
-            for (String status :
-                    List.of("cancelled", "nullified", "aborted", "held", "suspended", "obsolete", " CANCELLED "))
+            for (String status : List.of(
+                    "cancelled",
+                    "nullified",
+                    "aborted",
+                    "held",
+                    "suspended",
+                    "obsolete",
+                    " CANCELLED ",
+                    "\u00a0nullified\u202f"))
                 shapes.put(status, replaced(bare, act, "$1<statusCode code=\"" + status + "\"/>"));
             // Planned or asked for, not given.
             for (String mood : List.of("INT", "RQO"))

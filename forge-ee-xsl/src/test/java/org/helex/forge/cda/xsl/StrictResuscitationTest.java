@@ -260,6 +260,7 @@ class StrictResuscitationTest {
         "'',cancelled",
         "'',nullified",
         "'',' cancelled'",
+        "'','\u00a0nullified\u202f'",
         "'',CANCELLED",
         "'',Nullified"
     })

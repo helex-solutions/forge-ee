@@ -1442,7 +1442,7 @@
 
   <xsl:function name="ft:status" as="xs:string*">
     <xsl:param name="e" as="element()*"/>
-    <xsl:sequence select="$e/statusCode/@code/lower-case(normalize-space(.))"/>
+    <xsl:sequence select="$e/statusCode/@code/lower-case(replace(., '^[\s\p{Z}]+|[\s\p{Z}]+$', ''))"/>
   </xsl:function>
 
   <!-- A booking, a referral or the next vaccination that does not take place as it stands. -->

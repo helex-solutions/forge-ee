@@ -168,7 +168,7 @@
 
   <xsl:function name="fr:status" as="xs:string*">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="$e/ns:statusCode/@code ! lower-case(normalize-space(.))"/>
+    <xsl:sequence select="$e/ns:statusCode/@code ! lower-case(replace(., '^[\s\p{Z}]+|[\s\p{Z}]+$', ''))"/>
   </xsl:function>
 
   <!--
@@ -1119,7 +1119,7 @@
               and not($names/@code = ('12.14', '12.16') and $s/ancestor::ns:section[1]/ns:code/@code = 'CPR')
               and (self::ns:procedure or empty(($facts, .//*[fr:is-statement(.)])))
               or exists(($names, ns:code)/ns:originalText[normalize-space(.)][not($shown(@fr-id || 't'))])"/>
-          <xsl:variable name="other" select="ns:statusCode/@code[not(lower-case(normalize-space(.)) = ('', 'active', 'completed', 'new', 'normal', 'aborted'))]/string()"/>
+          <xsl:variable name="other" select="ns:statusCode/@code[not(lower-case(replace(., '^[\s\p{Z}]+|[\s\p{Z}]+$', '')) = ('', 'active', 'completed', 'new', 'normal', 'aborted'))]/string()"/>
           <xsl:if test="exists(($lost, $below, $other)) or $unnamed or ($failure and not($shown($names/@fr-id || 'n'))) or fr:unknown(.) and not($named-there)">
             <li>
               <xsl:if test="normalize-space($name)"><b><xsl:value-of select="$name"/></b></xsl:if>

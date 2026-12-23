@@ -338,6 +338,38 @@ class StrictTskTVerdictTest {
         assertTrue(seen > 1, "results: " + seen);
     }
 
+    /** A no-break space round a status changes nothing: the page is the one of the same status without it. */
+    @ParameterizedTest
+    @CsvSource({
+        "8.0,cancelled",
+        "9.0,cancelled",
+        "8.0,nullified",
+        "9.0,nullified",
+        "8.0,aborted",
+        "9.0,aborted",
+        "9.0,held"
+    })
+    void aStatusCountsWithANoBreakSpaceRoundIt(String version, String status) throws Exception {
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (Path file : documents(version)) {
+            Document document = parse(StrictEvidence.naming(Files.readAllBytes(file), version + "/tsk_t.xsl"));
+            var all = document.getElementsByTagNameNS("urn:hl7-org:v3", "*");
+            for (int i = 0; i < all.getLength(); i++) {
+                Element e = (Element) all.item(i);
+                if (!STATEMENTS.contains(e.getLocalName()) || !seen.add(kind(e))) continue;
+                Element before = child(e, "statusCode");
+                String was = before == null ? null : before.getAttribute("code");
+                mark(e, "status=" + status);
+                String plain = page(document);
+                mark(e, "status=\u00a0" + status + "\u202f");
+                assertEquals(plain, page(document), kind(e));
+                if (was == null) e.removeChild(child(e, "statusCode"));
+                else mark(e, "status=" + was);
+            }
+        }
+        assertTrue(seen.size() > 20, "kinds: " + seen.size());
+    }
+
     private static String context(String page, String word) {
         int at = page.indexOf(word);
         return "..." + page.substring(Math.max(0, at - 60), Math.min(page.length(), at + 40)) + "...";
