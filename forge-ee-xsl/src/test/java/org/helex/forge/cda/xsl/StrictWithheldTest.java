@@ -28,6 +28,7 @@ import org.junit.jupiter.params.provider.MethodSource;
  */
 class StrictWithheldTest {
     private static final String WORDS = "[ei saa töödelda]";
+    private static final String NONE = "[ei ole märgitud]";
     private static final String REST = "Dokumendi ülejäänud andmed";
     private static final String STATEMENTS =
             "structuredBody observation, structuredBody procedure, structuredBody act, structuredBody substanceAdministration,"
@@ -104,6 +105,7 @@ class StrictWithheldTest {
     }
 
     private static boolean ownMark(Element e) {
+        if (e.selectFirst("> code[code=395553001]") != null && e.selectFirst("> value") == null) return true;
         return e.closest("section").selectFirst("> code").attr("code").equals("KOLO")
                 && e.parent().normalName().equals("entryrelationship")
                 && (e.normalName().equals("act") || e.selectFirst("> code[code=REACH_CECUM]") != null);
@@ -164,7 +166,10 @@ class StrictWithheldTest {
                         Document strict = strict(cda);
                         String where = page.entry() + " " + page.name() + " " + section + " " + e.normalName() + " " + i
                                 + " " + how;
-                        if (strict.text().contains("Qq7") || strict.text().contains("7497")) wrong.add(where);
+                        // The item of a vaccination names its doses.
+                        Document shown = strict.clone();
+                        if (section.equals("IMM")) shown.select("h3:containsOwn(" + REST + ") ~ ul > li").remove();
+                        if (shown.text().contains("Qq7") || shown.text().contains("7497")) wrong.add(where);
                         if (rest(strict).stream().noneMatch(item -> item.contains(WORDS)))
                             wrong.add(where + ": no words");
                     } catch (Exception failure) {
@@ -192,8 +197,9 @@ class StrictWithheldTest {
     void aVaccinationThatWasNotGivenIsNotShownAsGiven(String entry) throws Exception {
         String selector = "section:has(> code[code=IMM]) > entry > procedure";
         String lot = first(entry, selector).selectFirst("lotNumberText").text(),
-                name = first(entry, selector).selectFirst("> code").attr("displayName");
-        assertFalse(lot.isBlank() || name.isBlank());
+                name = first(entry, selector).selectFirst("> code").attr("displayName"),
+                vaccine = first(entry, selector).selectFirst("manufacturedMaterial > name").text();
+        assertFalse(lot.isBlank() || name.isBlank() || vaccine.isBlank());
         for (int version : new int[] {6, 8})
             assertTrue(changed(entry, version, selector, e -> {}).text().contains(lot));
         for (int version : new int[] {6, 8})
@@ -208,10 +214,12 @@ class StrictWithheldTest {
         for (String status : List.of("aborted", "held", "suspended", "new", "cancelled", "nullified", "CANCELLED"))
             ways.put(status, e -> status(e, status));
         ways.put("denied", e -> e.attr("negationInd", "true"));
-        ways.put("unknown", e -> e.attr("nullFlavor", "UNK"));
+        for (String reason : List.of("UNK", "NA", "NI")) {
+            ways.put("unknown " + reason, e -> e.attr("nullFlavor", reason));
+            ways.put("dose " + reason, e -> e.selectFirst("substanceAdministration").attr("nullFlavor", reason));
+        }
         ways.put("denied entry", e -> e.parent().attr("negationInd", "true"));
         ways.put("planned dose", e -> e.selectFirst("substanceAdministration").attr("moodCode", "INT"));
-        ways.put("unknown dose", e -> e.selectFirst("substanceAdministration").attr("nullFlavor", "UNK"));
         ways.put("denied dose", e -> e.selectFirst("substanceAdministration").attr("negationInd", "true"));
         ways.put("cancelled dose", e -> status(e.selectFirst("substanceAdministration"), "cancelled"));
         ways.put(
@@ -227,12 +235,36 @@ class StrictWithheldTest {
                 });
                 assertFalse(page.text().contains(lot), way.getKey());
                 assertEquals(
-                        List.of(name + " 03.04.2020: " + WORDS + "; vanem keeldus"),
+                        List.of(name + " 03.04.2020 (" + vaccine + "): " + WORDS + "; vanem keeldus"),
                         rest(page).stream()
                                 .filter(x -> x.contains("03.04.2020"))
                                 .toList(),
                         way.getKey());
             }
+    }
+
+    /** The reason may stand on the dose; a vaccination without one says what it is against. */
+    @ParameterizedTest
+    @MethodSource("births")
+    void aVaccinationNotGivenSaysWhichAndWhy(String entry) throws Exception {
+        String selector = "section:has(> code[code=IMM]) > entry > procedure",
+                reason = "<entryRelationship typeCode=\"RSON\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                        + "<value code=\"X\" displayName=\"vanem keeldus\"/></observation></entryRelationship>";
+        String vaccine = first(entry, selector).selectFirst("manufacturedMaterial > name").text(),
+                against = first(entry, selector).selectFirst("> methodCode").attr("displayName");
+        for (boolean dose : new boolean[] {true, false}) {
+            Document page = changed(entry, 8, selector, e -> {
+                e.select("> effectiveTime").attr("value", "20200403");
+                Element given = e.selectFirst("substanceAdministration");
+                if (dose) given.attr("negationInd", "true").append(reason);
+                else {
+                    given.parent().remove();
+                    e.attr("negationInd", "true").append(reason);
+                }
+            });
+            String item = " 03.04.2020 (" + (dose ? vaccine : against) + "): " + WORDS + "; vanem keeldus";
+            assertEquals(1, words(page).stream().filter(x -> x.endsWith(item)).count(), item + words(page));
+        }
     }
 
     private static void status(Element e, String code) {
@@ -350,8 +382,22 @@ class StrictWithheldTest {
         answers.put("jah false", e -> e.attr("negationInd", "false"));
         answers.put("jah 0", e -> e.attr("negationInd", "0"));
         answers.put("jah none", e -> e.removeAttr("negationInd"));
-        answers.put(WORDS + " missing", e -> e.parent().remove());
-        answers.put(WORDS + " unknown", e -> e.removeAttr("negationInd").attr("nullFlavor", "UNK"));
+        answers.put(NONE + " missing", e -> e.parent().remove());
+        for (String reason : List.of("UNK", "NI"))
+            answers.put(NONE + " " + reason.toLowerCase(), e -> e.attr("negationInd", "true").attr("nullFlavor", reason));
+        answers.put("jah known", e -> {
+            Element other = e.parent().clone();
+            e.attr("negationInd", "false");
+            other.selectFirst("observation").attr("negationInd", "true").attr("nullFlavor", "UNK");
+            e.parent().after(other);
+        });
+        answers.put(WORDS + " groups", e -> {
+            Element group = e.parent().parent().parent(), other = group.clone();
+            e.attr("negationInd", "true");
+            other.selectFirst("observation:has(> code[code=REACH_CECUM])").attr("negationInd", "false");
+            other.select("observation:has(> code[code=REM_OF_COLO])").remove();
+            group.after(other);
+        });
         answers.put(WORDS + " unclear", e -> e.attr("negationInd", ""));
         answers.put(WORDS + " cancelled", e -> status(e.attr("negationInd", "false"), "cancelled"));
         answers.put(WORDS + " two", e -> {
@@ -376,6 +422,8 @@ class StrictWithheldTest {
                         row.get(column).text(),
                         answer.getKey());
                 assertEquals(minutes ? "9" : "", row.get(column + 1).text(), answer.getKey());
+                assertEquals(
+                        answer.getKey().matches(".* (unclear|cancelled)") ? 1 : 0, rest(page).size(), answer.getKey());
             }
     }
 
@@ -468,16 +516,254 @@ class StrictWithheldTest {
         answers.put("ei true", e -> e.attr("negationInd", "true"));
         answers.put("ei 1", e -> e.attr("negationInd", "1"));
         answers.put("jah false", e -> e.attr("negationInd", "false"));
-        answers.put("- cancelled", e -> status(e.attr("negationInd", "false"), "cancelled"));
-        answers.put("- unknown", e -> e.removeAttr("negationInd").attr("nullFlavor", "UNK"));
-        answers.put("- unclear", e -> e.attr("negationInd", "ehk"));
+        answers.put(WORDS + " cancelled", e -> status(e.attr("negationInd", "false"), "cancelled"));
+        answers.put(WORDS + " unclear", e -> e.attr("negationInd", "ehk"));
+        for (String reason : List.of("UNK", "NA"))
+            answers.put(NONE + " " + reason.toLowerCase(), e -> e.attr("negationInd", "true").attr("nullFlavor", reason));
+        for (boolean first : new boolean[] {true, false})
+            for (String known : List.of("false", "true"))
+                answers.put((known.equals("true") ? "ei" : "jah") + " known" + (first ? 1 : 2), e -> {
+                    Element other = e.parent().clone();
+                    e.parent().after(other);
+                    e.attr("negationInd", first ? known : "" + !known.equals("true"));
+                    other.child(0).attr("negationInd", first ? "" + !known.equals("true") : known);
+                    (first ? other.child(0) : e).attr("nullFlavor", "UNK");
+                });
+        answers.put(WORDS + " two", e -> {
+            Element other = e.parent().clone();
+            e.attr("negationInd", "true");
+            other.child(0).attr("negationInd", "false");
+            e.parent().after(other);
+        });
         for (var answer : answers.entrySet()) {
-            Document page = changed(entry, act, answer.getValue()::accept);
-            var cells = page.select("table:has(th:containsOwn(histoloogia)) td").eachText();
-            for (String word : List.of("ei", "jah"))
-                assertEquals(answer.getKey().startsWith(word + " "), cells.contains(word), answer.getKey() + cells);
-            assertEquals(answer.getKey().startsWith("- ") ? 1 : 0, words(page).size(), answer.getKey());
+            Document page = changed(entry, act, e -> {
+                e.parent().parent().selectFirst("> value").attr("displayName", "leid 7");
+                answer.getValue().accept(e);
+            });
+            Element row = page.selectFirst("tr:has(> td:containsOwn(leid 7)), tr:has(> td > b:containsOwn(leid 7))");
+            int column =
+                    row.closest("table").select("thead th").eachText().indexOf("Histoloogia tellimus");
+            assertTrue(column > 0, answer.getKey());
+            assertEquals("leid 7", row.child(0).text());
+            assertEquals(
+                    answer.getKey().replaceAll(" [a-z0-9]+$", ""), row.child(column).text(), answer.getKey());
+            assertEquals(
+                    answer.getKey().matches(".* (unclear|cancelled)") ? 1 : 0, rest(page).size(), answer.getKey());
         }
+    }
+
+    /** The page has a column for the invasion of vessels only beside a yes, and an empty cell for a no. */
+    @ParameterizedTest
+    @MethodSource("answers")
+    void aNoToTheInvasionOfVesselsIsSaid(String entry) throws Exception {
+        String question = "observation:has(> code[code=395553001])", title = "Lümfovaskulaarne invasioon";
+        String yes = "esineb lümfovaskulaarne invasioon";
+        var answers = new TreeMap<String, Consumer<Element>>();
+        answers.put("Ei true", e -> e.attr("negationInd", "true"));
+        answers.put("Ei 1", e -> e.attr("negationInd", "1"));
+        answers.put(yes + " false", e -> e.attr("negationInd", "false"));
+        answers.put(yes + " none", e -> e.removeAttr("negationInd"));
+        for (String reason : List.of("UNK", "NI"))
+            answers.put(NONE + " " + reason.toLowerCase(), e -> e.attr("nullFlavor", reason));
+        answers.put(WORDS + " two", e -> {
+            Element other = e.parent().clone();
+            other.child(0).attr("negationInd", "true");
+            e.attr("negationInd", "false").parent().after(other);
+        });
+        String own = first(entry, question).closest("section").selectFirst("> code").attr("code");
+        for (boolean alone : new boolean[] {false, true})
+            for (var answer : answers.entrySet()) {
+                int[] before = new int[1];
+                Document page = changed(entry, question, e -> {
+                    Element tumour = e.parent().parent();
+                    before[0] = tumour.select("> value > qualifier").size();
+                    for (Element other : e.ownerDocument().select(question))
+                        if (other != e) other.parent().remove();
+                    if (alone) tumour.select("> value").remove();
+                    answer.getValue().accept(e);
+                });
+                String where = own + " " + alone + " " + answer.getKey();
+                var headings = page.select("th:containsOwn(" + title + ")");
+                assertEquals(1, headings.stream().filter(th -> !cell(th).isEmpty()).count(), where);
+                Element heading =
+                        headings.stream().filter(th -> !cell(th).isEmpty()).findFirst().get();
+                assertEquals(answer.getKey().replaceAll(" [a-z0-9]+$", ""), cell(heading), where);
+                Element table = heading.closest("table");
+                boolean small = table.text().startsWith("Kasvaja andmed");
+                if (small)
+                    assertEquals(
+                            !alone && before[0] > 0,
+                            table.select("th").eachText().contains("Pahaloomulise kasvaja levik"),
+                            where);
+                assertEquals(List.of(), rest(page), where);
+                assertTrue(page.text().chars().noneMatch(c -> c >= 57344 && c < 63744), where);
+            }
+        // What is cancelled has no answer.
+        Document cancelled = changed(entry, question, e -> status(e, "cancelled"));
+        assertEquals(1, words(cancelled).size());
+    }
+
+    /** The first text below the heading, over the rows of its table. */
+    private static String cell(Element heading) {
+        return heading.closest("table").select("tr").stream()
+                .filter(row -> row.select("> td").size() > heading.elementSiblingIndex())
+                .filter(row -> row.selectFirst("> td[colspan]") == null)
+                .map(row -> row.select("> td").get(heading.elementSiblingIndex()).text())
+                .filter(text -> !text.isEmpty())
+                .findFirst()
+                .orElse("");
+    }
+
+    /** The reason decides which table the page draws: without it the examination would read as done. */
+    @ParameterizedTest
+    @MethodSource("colonoscopies")
+    void aColonoscopyWhoseReasonIsNoFactIsWithheld(String entry) throws Exception {
+        var ways = new TreeMap<String, Consumer<Element>>();
+        ways.put("denied", e -> e.attr("negationInd", "true"));
+        ways.put("unknown", e -> e.attr("nullFlavor", "UNK"));
+        ways.put("cancelled", e -> status(e, "cancelled"));
+        ways.put("denied relation", e -> e.parent().attr("negationInd", "true"));
+        String reason = "<entryRelationship typeCode=\"RSON\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                + "<code code=\"416237000\"/><value code=\"X\" displayName=\"%s\"/></observation></entryRelationship>";
+        for (boolean denied : new boolean[] {false, true})
+            for (boolean another : new boolean[] {false, true})
+                for (var way : ways.entrySet()) {
+                    Document page = changed(entry, COLONOSCOPY, e -> {
+                        List.copyOf(e.parent().siblingElements()).stream()
+                                .filter(x -> x.normalName().equals("entry"))
+                                .forEach(Element::remove);
+                        if (denied) e.attr("negationInd", "true");
+                        e.select("> entryRelationship > observation > code[code~=^(416237000|PROC)$]")
+                                .forEach(code -> code.parent().parent().remove());
+                        e.append(reason.formatted("patsient loobus"));
+                        way.getValue().accept(e.children().last().child(0));
+                        if (another) e.append(reason.formatted("uuring katkes"));
+                    });
+                    String where = denied + " " + another + " " + way.getKey();
+                    assertFalse(page.text().contains("patsient loobus"), where);
+                    assertEquals(another, page.select("td").eachText().contains("uuring katkes"), where);
+                    assertTrue(page.select("th:containsOwn(Umbsoolde jõudmine)").isEmpty(), where);
+                    assertEquals(1, words(page).size(), where);
+                }
+    }
+
+    /** An examination that was broken off may have findings, whose value the page would show as the reason. */
+    @ParameterizedTest
+    @MethodSource("colonoscopies")
+    void theReasonIsNotTheFirstFinding(String entry) throws Exception {
+        for (boolean behind : new boolean[] {true, false}) {
+            Document page = changed(entry, COLONOSCOPY, e -> {
+                e.select("> entryRelationship").remove();
+                e.append("<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                        + "<code code=\"PROC\" displayName=\"Uuringu leid\"/><value displayName=\"polüüp 7\"/>"
+                        + "</observation></entryRelationship>");
+                String reason = "<entryRelationship typeCode=\"RSON\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                        + "<code code=\"416237000\"/><value displayName=\"uuring katkes\"/></observation></entryRelationship>";
+                if (behind) e.append(reason);
+                else e.selectFirst("> entryRelationship").before(reason);
+            });
+            assertTrue(page.select("td").eachText().contains("uuring katkes"), "" + behind);
+            assertFalse(page.select("td").eachText().contains("polüüp 7"));
+            assertEquals(List.of("Uuringu leid: " + WORDS), words(page));
+        }
+    }
+
+    /** A procedure needs no value to read as done. */
+    @ParameterizedTest
+    @MethodSource("colonoscopies")
+    void aProcedureWithoutInformationIsWithheld(String entry) throws Exception {
+        for (String reason : List.of("NA", "NI", "UNK"))
+            assertEquals(
+                    1,
+                    words(changed(entry, COLONOSCOPY, e -> e.attr("nullFlavor", reason)))
+                            .size(),
+                    reason);
+    }
+
+    /** A medicine that was stopped was taken; one that was cancelled was not. */
+    @ParameterizedTest
+    @MethodSource("births")
+    void aStoppedMedicineStays(String entry) throws Exception {
+        for (String status : List.of("aborted", "held", "cancelled")) {
+            Document page = changed(
+                    entry,
+                    "section:has(> code[code=DGN])",
+                    e -> e.append("<entry><substanceAdministration moodCode=\"INT\"><code code=\"R\" displayName=\"Ravim 7\"/>"
+                            + "<statusCode code=\"" + status + "\"/></substanceAdministration></entry>"));
+            assertEquals(status.equals("cancelled") ? List.of("Ravim 7: " + WORDS) : List.of(), words(page), status);
+        }
+    }
+
+    /** The later page finds the dose and the next vaccination by their place; the document may have them anywhere. */
+    @ParameterizedTest
+    @MethodSource("births")
+    void theDoseAndTheNextVaccinationAreFoundAnywhere(String entry) throws Exception {
+        String selector = "section:has(> code[code=IMM]) > entry > procedure";
+        for (String order : List.of("Bn", "nB", "sB", "sBn", "snB", "ns", "s", "nAB", "AnB", "ABn", "BAn", "BCn", "nBC", "Bnm")) {
+            Document page = changed(entry, 8, selector, e -> {
+                Element dose = e.selectFirst("> entryRelationship:has(> substanceAdministration)"),
+                        next = e.selectFirst("> entryRelationship:has(> procedure)"),
+                        effect = e.selectFirst("> entryRelationship:has(> observation)");
+                e.select("> entryRelationship").remove();
+                for (char part : order.toCharArray()) {
+                    Element one = (part == 'n' || part == 'm' ? next : part == 's' ? effect : dose).clone();
+                    if ("ABC".indexOf(part) >= 0) {
+                        one.selectFirst("sequenceNumber").attr("value", "" + (part - 'A' + 1));
+                        one.selectFirst("lotNumberText").text("PARTII" + part);
+                        one.selectFirst("manufacturedMaterial > name").text("Vaktsiin " + part);
+                        if (part == 'A') one.selectFirst("substanceAdministration").attr("negationInd", "true");
+                    } else if (part != 's')
+                        one.selectFirst("effectiveTime").attr("value", part == 'n' ? "20310203" : "20320203");
+                    e.appendChild(one);
+                }
+            });
+            var cells = page.selectFirst("table:has(th:containsOwn(Partii number)) > tbody > tr")
+                    .select("> td")
+                    .stream()
+                    .map(Element::text)
+                    .toList();
+            boolean dose = order.contains("B");
+            assertEquals(dose ? "Vaktsiin B" : "", cells.get(2), order);
+            assertEquals(dose ? "PARTIIB" : "", cells.get(3), order);
+            assertEquals(dose ? "2" : "", cells.get(5), order);
+            assertEquals(order.contains("n") ? "03.02.2031" : "", cells.get(6), order);
+            var lost = new ArrayList<String>();
+            for (char part : order.toCharArray()) {
+                if (part == 'A' || part == 'C') lost.add("Vaktsiin " + part + ": " + WORDS);
+                if (part == 'm') lost.add("Järgmise immuniseerimise kuupäev: " + WORDS);
+            }
+            assertEquals(lost, words(page), order);
+        }
+    }
+
+    /** The end of the vaccinations with a day and no words would read as the day of the next one. */
+    @ParameterizedTest
+    @MethodSource("births")
+    void theEndOfTheVaccinationsIsNoNextDay(String entry) throws Exception {
+        Document page =
+                changed(entry, 8, "section:has(> code[code=IMM]) > entry > procedure > entryRelationship > procedure", e -> {
+                    e.attr("negationInd", "true");
+                    e.selectFirst("> code").attr("code", "171258008").attr("displayName", "Immuniseerimine lõpetatud");
+                    e.selectFirst("> effectiveTime").attr("value", "20310203");
+                });
+        assertFalse(page.text().contains("03.02.2031"));
+        assertEquals(List.of("Immuniseerimine lõpetatud: " + WORDS), words(page));
+    }
+
+    /** The row has the day of the vaccination alone. */
+    @ParameterizedTest
+    @MethodSource("births")
+    void aDoseOfAnotherDayIsNamedWithIt(String entry) throws Exception {
+        String selector = "section:has(> code[code=IMM]) > entry > procedure substanceAdministration";
+        String vaccine = first(entry, selector).selectFirst("manufacturedMaterial > name").text();
+        for (int version : new int[] {6, 8})
+            for (String day : List.of("20140510", "201405101230", "201405", "20140610")) {
+                Document page = changed(entry, version, selector, e -> e.prepend("<effectiveTime value=\"" + day + "\"/>"));
+                assertEquals(
+                        day.equals("20140610") ? List.of(vaccine + " 10.06.2014: " + WORDS) : List.of(),
+                        words(page),
+                        day);
+            }
     }
 
     /** A denied result is named by its analysis, and does not take the results of the next one with it. */
@@ -544,11 +830,10 @@ class StrictWithheldTest {
                         // The lab module, which draws the later versions, reads every place.
                         if (version < 8) {
                             assertEquals(shown, inTable, where);
-                            // The table of the answers names it itself, below its rows, and only there.
+                            // It is named once: by the table, below its rows, or after the page of a birth summary.
                             String said = page.text().replaceFirst("tekstiga \\[.*?]", "");
-                            assertEquals(shown ? 1 : 2, said.split(java.util.regex.Pattern.quote(WORDS), -1).length, where);
+                            assertEquals(shown ? 1 : 2, said.split(java.util.regex.Pattern.quote(WORDS), -1).length, where + said);
                             assertTrue(shown || said.matches("(?s).*Kaalium 7: (Analüüs: )?\\[ei saa töödelda].*"), where + said);
-                            if (birth) assertEquals(shown ? List.of() : List.of("Kaalium 7: " + WORDS), words(page), where);
                         } else assertTrue(inTable || page.text().contains(WORDS), where);
                     }
             assertEquals(List.of(), words(oneResult(entry, 2, deeper.formatted(none))));

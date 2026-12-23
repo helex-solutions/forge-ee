@@ -203,13 +203,18 @@
   </xsl:function>
   <!--
     A section that has no refusal in the usual form, but a statement that may be one, or a text alone, which may tell of one; or a
-    refusal in a section of another kind. The page would say nothing of it.
+    refusal in a section of another kind. One of another code or none counts too when its title says that the patient refuses.
+    The page would say nothing of it.
   -->
   <xsl:function name="fr:may-refuse" as="xs:boolean">
     <xsl:param name="section" as="element()"/>
-    <xsl:sequence select="exists(fr:strays($section)[fr:stands(.)]) or fr:no-refusal($section) and (
+    <xsl:sequence select="exists(fr:strays($section)[fr:stands(.)]) or (fr:no-refusal($section) or fr:titled($section)) and (
         exists($section/ns:entry//*[fr:is-statement(.)][not(self::ns:organizer and .//*[fr:is-statement(.)])][fr:stands(.)])
         or exists($section/ns:text[normalize-space(.) or .//ns:renderMultiMedia]) and empty($section/ns:entry//*[fr:is-statement(.)]))"/>
+  </xsl:function>
+  <xsl:function name="fr:titled" as="xs:boolean">
+    <xsl:param name="section" as="element()"/>
+    <xsl:sequence select="not(fr:rejects($section)) and $section/ns:title/contains(lower-case(normalize-space(fr:untagged(.))), 'keeldub edasisest abist') = true()"/>
   </xsl:function>
   <xsl:function name="fr:no-refusal" as="xs:boolean">
     <xsl:param name="section" as="element()"/>
@@ -1007,7 +1012,7 @@
         <!-- The title of a refusal says that the patient refuses, so without a valid one it is not the heading; nor is it that of
              a section of another code or none, whose entries may be other things too, denied or unknown. -->
         <h4><xsl:value-of select="($fr:REFUSAL[fr:no-refusal(current()) or current()[ns:entry][every $entry in ns:entry satisfies $entry//* intersect fr:strays(current())]
-            or current()[not(fr:rejects(.))][ns:title/contains(lower-case(.), 'keeldub edasisest abist') = true()]], ns:title/normalize-space(.), ns:code/@displayName/string(), ns:code/@code/string())[normalize-space(.)][1]"/></h4>
+            or fr:titled(current())], ns:title/normalize-space(.), ns:code/@displayName/string(), ns:code/@code/string())[normalize-space(.)][1]"/></h4>
         <xsl:if test="$items"><ul><xsl:copy-of select="$items"/></ul></xsl:if>
         <xsl:if test="not($items) and fr:no-refusal(.)"><p><xsl:value-of select="$fr:NONE"/></p></xsl:if>
         <xsl:if test="$text">

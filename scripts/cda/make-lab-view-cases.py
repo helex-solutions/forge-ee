@@ -1047,9 +1047,6 @@ for name, (defect, twin) in {
          proc('y', ana(pq('2')), sample=None, extra=specimen('Mäda', 'M', id='V-9', time='201405160900'))]),
     'defect-answer-beside': ([proc('panel', sub('sub', ana(pq('1'))) + param('beside', pq('7')))],
                              [proc('panel', sub('sub', ana(pq('1'))) + sub('beside', ana(pq('7'))))]),
-    # A result on the procedure itself, where no other lab table looks.
-    'defect-answer-own-result': (
-        [proc('own', pq('7')), proc('other', ana(pq('1')))], [proc('own', ana(pq('7'))), proc('other', ana(pq('1')))]),
 }.items():
     cases[name] = doc(defect, name, A81)
     cases[name.replace('defect-', 'twin-')] = doc(twin, name.replace('defect-', 'twin of '), A81)

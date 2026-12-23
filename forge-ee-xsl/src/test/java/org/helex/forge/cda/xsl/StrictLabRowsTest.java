@@ -394,6 +394,24 @@ class StrictLabRowsTest {
                 entry);
     }
 
+    /** Neither one on a procedure, nor one in a section inside, nor one of a third level on the analysis itself. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void noResultIsLostWithoutASign(String entry) throws Exception {
+        String on = code("K", "Kaalium") + value("4", null),
+                good = analysis("B", "Naatrium", ONE, part(OWN, null, value("3", null)));
+        String inside = "<component><section><code code=\"ANA\"/><entry><observation>" + on
+                + "</observation></entry></section></component>";
+        for (String lost : List.of(
+                "<entry><organizer><component><procedure>" + on + "</procedure></component></organizer></entry>",
+                inside))
+            assertEquals(List.of(FIRST, "Naatrium 3", "Kaalium: " + WORDS), groups(entry, good, lost), entry + lost);
+        // Such an analysis has a row with the words, as for an observation that no row reads.
+        List<String> shown =
+                groups(entry, analysis("A", "Paneel", ONE, "<value xsi:type=\"PQ\" value=\"4\" unit=\"mmol/L\"/>"));
+        assertEquals("Paneel " + WORDS, shown.get(shown.size() - 1), entry + shown);
+    }
+
     /** A single result whose observation has a name of its own is not that of its analysis. */
     @ParameterizedTest
     @MethodSource("shared")

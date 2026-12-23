@@ -142,7 +142,7 @@
 						<!-- praksise registrikood [1]. Kui ei ole teada, siis edastatakse tühi element sisuga nullFlavor="NI" -->
 						<ext:id root="1.3.6.1.4.1.28284.4" extension="11387746"/>
 						<!-- praksise nimi [1] -->
-						<ext:name>Perearst Ülle Jõema OÜ</ext:name>
+						<ext:name>Perearst Liis Lepp OÜ</ext:name>
 						<ext:contactParty classCode="CON">
 							<!-- perearsti tervishoiutöötaja kood [1]-->
 							<ext:id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90007"/>
@@ -172,8 +172,8 @@
 							<!-- perearsti ees-ja perekonnanimi [1] -->
 							<ext:contactPerson>
 								<ext:name>
-									<ext:given>Ülle</ext:given>
-									<ext:family>Jõema</ext:family>
+									<ext:given>Liis</ext:given>
+									<ext:family>Lepp</ext:family>
 								</ext:name>
 							</ext:contactPerson>
 						</ext:contactParty>
@@ -204,8 +204,8 @@
 			<!-- Tervishoiutöötaja_autor."ees- ja perekonnanimi" [1] -->
 			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
 				<name>
-					<given>Ülle</given>
-					<family>Jõema</family>
+					<given>Liis</given>
+					<family>Lepp</family>
 				</name>
 			</assignedPerson>
 			<!-- MALL: Tervishoiuasutus_autor [1] -->
@@ -214,7 +214,7 @@
 				<!-- litsentsi kood [0..1] "id root="1.3.6.1.4.1.28284.1" extension="L-3024" (litsentsi kood tuleb eraldi reale) -->
 				<id root="1.3.6.1.4.1.28284.4" extension="11387746"/>
 				<!-- asutuse nimi [1] -->
-				<name>Perearst Ülle Jõema OÜ</name>
+				<name>Perearst Liis Lepp OÜ</name>
 				<!-- kontaktandmed [0..M] -->
 				<telecom value="tel:+3725000007"/>
 				<telecom value="mailto:vaktsineerija.test@example.com"/>
@@ -238,7 +238,7 @@
 				<!-- vastutaja asutuse registrikood (FIE isikukood) või isiku kood [1] -->
 				<id root="1.3.6.1.4.1.28284.4" extension="11387746"/>
 				<!-- vastutaja asutuse nimetus [1] -->
-				<name>Perearst Ülle Jõema OÜ</name>
+				<name>Perearst Liis Lepp OÜ</name>
 				<!-- kontaktandmed [1..M] -->
 				<telecom value="tel:+3725000007"/>
 				<!-- vastutaja aadress [0..1] -->

@@ -2,6 +2,7 @@ package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -326,7 +327,6 @@ class StrictCertificatemainTest {
                         "forge-not-recorded",
                         "forge-texts",
                         "forge-will",
-                        "forge-whole-will",
                         "forge-decision",
                         "forge-ends",
                         "forge-health-decision",
@@ -576,8 +576,8 @@ class StrictCertificatemainTest {
             assertWholeText(
                     replaced(sample(version, SHARING + "valisriigis-4.0"), "</text>", change + "</text>"),
                     version + " " + change);
-            // A refusal whose text the published page does not show whole has its title and the words alone.
-            assertRefusedAlone(replaced(refusal, "</text>", change + "</text>"), version + " " + change);
+            // So does a refusal, below the line that names it.
+            assertRefusedWhole(replaced(refusal, "</text>", change + "</text>"), version + " " + change);
         }
         byte[] consent = sample(version, SHARING + "valisriigis-4.0");
         byte[] unnamed = replaced(consent, "(?s)<entry\\b.*?</entry>", "");
@@ -590,11 +590,15 @@ class StrictCertificatemainTest {
             assertTrue(entry.contains(part), part + ": " + entry);
     }
 
-    private static void assertRefusedAlone(byte[] cda, String what) {
-        String page = marked(cda, 1, what);
+    /** Every decision is a refusal: its line once, directly above the whole text, and no country beside it. */
+    private static void assertRefusedWhole(byte[] cda, String what) throws Exception {
+        assertWholeText(cda, what);
+        String page = squeezed(strict(cda).body().text());
+        assertFalse(page.contains(WORDS), what + ": " + page);
+        assertEquals(1, count(page, "Otsus: "), what + ": " + page);
         assertTrue(
-                page.endsWith("Tahteavaldus isikuandmete töötlemiseks välisriigis " + WORDS)
-                        || page.endsWith("Nõusolek terviseandmete piiriüleseks kasutamiseks " + WORDS),
+                page.contains("Tahteavaldus isikuandmete töötlemiseks välisriigis Otsus: keeldumine ")
+                        || page.contains("Nõusolek terviseandmete piiriüleseks kasutamiseks Otsus: keeldumine "),
                 what + ": " + page);
     }
 
@@ -681,7 +685,7 @@ class StrictCertificatemainTest {
                         && change[0].contains("<caption>")) continue;
                 String what = version + " " + will.getKey() + " " + change[1];
                 byte[] changed = replaced(will.getValue(), change[0], change[1]);
-                if (will.getKey().contains("tyhistamine")) assertRefusedAlone(changed, what);
+                if (will.getKey().contains("tyhistamine")) assertRefusedWhole(changed, what);
                 else assertWholeText(changed, what);
             }
         }
@@ -793,11 +797,11 @@ class StrictCertificatemainTest {
             for (var shape : shapes.entrySet()) {
                 String what = version + ", " + text.getKey() + ", " + shape.getKey();
                 byte[] changed = (byte[]) shape.getValue()[0];
-                String page = marked(changed, (int) shape.getValue()[1], what);
                 if (shape.getKey().equals("all refused")) {
-                    assertRefusedAlone(changed, what);
+                    assertRefusedWhole(changed, what);
                     continue;
                 }
+                String page = marked(changed, (int) shape.getValue()[1], what);
                 assertWholeText(changed, what);
                 // The words say which country they are about, when the document does.
                 assertEquals(
@@ -826,7 +830,7 @@ class StrictCertificatemainTest {
         assertEquals(3, count(page, "Riik:"), page);
         // The refusal in the form of 7.0, whose entry has no country and whose text reads as a consent.
         byte[] later = sample(version, SHARING + "valisriigis_ei-7.0");
-        assertRefusedAlone(later, version + " in the form of 7.0");
+        assertRefusedWhole(later, version + " in the form of 7.0");
         // Beside a consent it stays, and the words with it.
         byte[] both = replaced(
                 later,
@@ -1903,7 +1907,10 @@ class StrictCertificatemainTest {
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
     void theDecisionOfAHealthCertificateIsNeverEmpty(String version) throws Exception {
-        String cda = new String(sample(version, "CDA_Tervisetoend_otsus-7.0"), StandardCharsets.UTF_8);
+        String whole = new String(sample(version, "CDA_Tervisetoend_otsus-7.0"), StandardCharsets.UTF_8);
+        // The text of the section states the decision in the sample; without it nothing does.
+        String cda = whole.replaceFirst("(?s)(\"TTDEC\"(?:(?!<entry\\b|</section>).)*?)<text\\b.*?</text>", "$1");
+        assertNotEquals(whole, cda);
         String next = " Mootorsõidukijuhi";
         var code = java.util.regex.Pattern.compile("(?s)(TTDEC.*?<act [^>]*>\\s*(?:<!--.*?-->\\s*)*)(<code [^>]*/>)")
                 .matcher(cda);
@@ -1930,6 +1937,18 @@ class StrictCertificatemainTest {
                         "<code><originalText>Jah</originalText></code>",
                         WORDS)
                 .entrySet()) {
+            // With the text the document has a decision, though not where the page looks for it.
+            if (one.getValue().equals("[ei ole märgitud]")) {
+                var stated = java.util.regex.Pattern.compile(code.pattern().pattern())
+                        .matcher(whole);
+                assertTrue(stated.find());
+                assertTrue(marked(
+                                (whole.substring(0, stated.start(2)) + one.getKey() + whole.substring(stated.end(2)))
+                                        .getBytes(StandardCharsets.UTF_8),
+                                1,
+                                version)
+                        .contains("Otsus : " + WORDS + next));
+            }
             byte[] changed = (cda.substring(0, code.start(2)) + one.getKey() + cda.substring(code.end(2)))
                     .getBytes(StandardCharsets.UTF_8);
             String page = squeezed(
@@ -1968,6 +1987,23 @@ class StrictCertificatemainTest {
         String none = cda.substring(0, code.start(2)).replaceFirst("(?s)(.*)<entry\\b.*", "$1") + cda.substring(end);
         assertTrue(squeezed(strict(none.getBytes(StandardCharsets.UTF_8)).body().text())
                 .contains("Otsus : [ei ole märgitud]"));
+        String said = none.replaceFirst("(\"TTDEC\"[^>]*>)", "$1<text>Jah</text>");
+        assertTrue(marked(said.getBytes(StandardCharsets.UTF_8), 1, version).contains("Otsus : " + WORDS));
+        // What an act without a named code holds may be the decision.
+        for (String held : List.of(
+                "<code/><text>Jah</text>",
+                "<code/><value displayName=\"Jah\"/>",
+                "<code/><reference/>",
+                "<code/><component/>",
+                "<code><qualifier/></code>"))
+            assertTrue(
+                    marked(
+                                    (cda.substring(0, code.start(2)) + held + cda.substring(code.end(2)))
+                                            .getBytes(StandardCharsets.UTF_8),
+                                    1,
+                                    version)
+                            .contains("Otsus : " + WORDS),
+                    held);
         assertTrue(squeezed(strict(cda.getBytes(StandardCharsets.UTF_8)).body().text())
                 .contains("Otsus : Jah tingimustega" + next));
     }

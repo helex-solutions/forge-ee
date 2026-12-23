@@ -192,7 +192,9 @@ class StrictAnswerLabsTest {
     @MethodSource("answers")
     void aResultOfAProcedureItselfIsNotLost(String entry) throws Exception {
         Document page = page(entry, analysis(TIME + NUMBER, result("<value value=\"5\" unit=\"g/L\"/>", "")));
-        assertTrue(page.text().contains("7497") || page.text().contains(WORDS));
+        // What can be read stays, and the analysis has a row for what cannot.
+        assertTrue(cells(page).contains("5") && cells(page).contains(WORDS), cells(page).toString());
+        assertFalse(page.text().contains("7497"));
     }
 
     /** Why an analysis was not done stands beside its interpretation. */

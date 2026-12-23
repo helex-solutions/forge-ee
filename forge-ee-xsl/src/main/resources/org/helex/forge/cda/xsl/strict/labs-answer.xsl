@@ -209,12 +209,6 @@ $specimens ! (if (@substance != '') then 'Proovimaterjal: ' || @substance else (
         and (fl:attr($v, 'codeSystem'), fl:first-attr(fl:kids($v, 'translation'), 'codeSystem')) ! starts-with(., '1.3.6.1.4.1.28284.6.2.1.267.') = true()"/>
   </xsl:function>
 
-  <!-- A result written on a procedure itself, which the page of an answer shows and no row here reads. -->
-  <xsl:function name="fl:nothing-beside" as="item()*">
-    <xsl:param name="a" as="element()"/>
-    <xsl:sequence select="if (exists(fl:said($a))) then fl:refuse('a result of a procedure itself') else ()"/>
-  </xsl:function>
-
   <!-- ===== The view ===== -->
 
   <xsl:template name="LaboratoorsedUuringud">

@@ -1017,18 +1017,19 @@
         | fl:path($p, 'entryRelationship/observation')[fl:kids(., 'code')[not(fl:attr(., 'code') = 'ANA')]]"/>
   </xsl:function>
 
-  <!-- The observations of an analysis with a result that no row reads, as one in an act or below the third level. -->
+  <!-- What holds a result: an observation, or a procedure with a value. -->
+  <xsl:function name="fl:holds" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="(fl:is($e, 'observation') or fl:is($e, 'procedure')) and exists(fl:said($e))"/>
+  </xsl:function>
+
+  <!-- What holds a result of an analysis that no row reads: one in an act, below the third level, or on a procedure that a
+       row takes the name of alone. -->
   <xsl:function name="fl:elsewhere" as="element()*">
     <xsl:param name="p" as="element()"/>
     <xsl:variable name="second" select="fl:sub-analyses($p)"/>
-    <xsl:variable name="top" select="fl:ana($p), $second, fl:path($second, 'entryRelationship/procedure')"/>
-    <xsl:sequence select="$p/descendant::*[fl:is(., 'observation')][fl:said(.)] except ($top, fl:below($top))"/>
-  </xsl:function>
-
-  <!-- Nothing; or refused, in labs-answer.xsl, for a result that stands on a procedure itself. -->
-  <xsl:function name="fl:nothing-beside" as="item()*">
-    <xsl:param name="a" as="element()"/>
-    <xsl:sequence select="()"/>
+    <xsl:variable name="top" select="fl:ana($p), $second"/>
+    <xsl:sequence select="$p/descendant-or-self::*[fl:holds(.)] except ($top, fl:below(($top, fl:path($second, 'entryRelationship/procedure'))))"/>
   </xsl:function>
 
   <!-- Every observation below these. -->
@@ -1224,7 +1225,7 @@
     </xsl:variable>
     <xsl:variable name="shown" as="element(fl:result)*">
       <xsl:try>
-        <xsl:sequence select="fl:nothing-below($inner), fl:nothing-beside($p)"/>
+        <xsl:sequence select="fl:nothing-below($inner)"/>
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
           <xsl:when test="empty($read) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
@@ -1429,7 +1430,7 @@
     </xsl:variable>
     <xsl:variable name="shown" as="element(fl:result)*">
       <xsl:try>
-        <xsl:sequence select="fl:nothing-below($inner), fl:nothing-beside($a)"/>
+        <xsl:sequence select="fl:nothing-below($inner)"/>
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
           <xsl:when test="empty($read) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
@@ -1614,7 +1615,7 @@
                   </tbody>
                 </xsl:for-each>
               </table>
-              <xsl:call-template name="fl:unplaced"/>
+              <xsl:call-template name="fl:unplaced"><xsl:with-param name="code" select="$code"/></xsl:call-template>
             </xsl:otherwise>
           </xsl:choose>
         </div>
@@ -1624,14 +1625,27 @@
 
   <!--
     After the table of the section in the context, the words for each result that no analysis holds, with its names: the
-    page looks for results in the procedures of a section alone, and leaves out any other without a word.
+    page looks for results in the procedures of a section alone, and leaves out any other without a word. The table reads
+    the laboratory sections inside others too. Those in this one have their lines here, and those elsewhere have them after
+    the first table. A section of another kind in this one is not read at all.
   -->
   <xsl:template name="fl:unplaced">
-    <xsl:for-each select="fl:path(., 'entry')/descendant::*[fl:is(., 'observation')][fl:said(.)] except fl:path(., 'entry/procedure')/descendant::*">
+    <xsl:param name="code" as="xs:string" select="'ANA'"/>
+    <xsl:variable name="tables" select="../../urn:component/urn:section[urn:code/@code = $code]"/>
+    <xsl:variable name="read" select="/*/descendant::*[fl:is(., 'section')][not(ancestor::*[fl:is(., 'text')])][fl:kids(., 'code')[fl:attr(., 'code') = $code]]"/>
+    <xsl:variable name="sections" select="descendant-or-self::*[fl:is(., 'section')][not(ancestor::*[fl:is(., 'text')])]
+        | (if (. is $tables[1]) then $read except $tables/descendant-or-self::* else ())"/>
+    <xsl:variable name="analyses" select="fl:path($sections intersect $read, 'entry/procedure')"/>
+    <xsl:for-each select="(fl:path($sections, 'entry')/descendant::*[fl:holds(.)] except $analyses/descendant-or-self::*) | ($analyses ! fl:unread(.))">
       <xsl:variable name="names" select="ancestor-or-self::*[ancestor::*[fl:is(., 'entry')]] ! fl:first-attr(fl:kids(., 'code')[not(fl:attr(., 'code') = 'ANA')], 'displayName')[normalize-space(.) != '']"/>
       <p><xsl:value-of select="fl:out(string-join(distinct-values($names) ! (. || ': ')))"/><xsl:call-template name="fl:words"/></p>
     </xsl:for-each>
   </xsl:template>
+
+  <!-- Results inside an analysis that need a line after the table. Here there are none: such an analysis has a row with the words. -->
+  <xsl:function name="fl:unread" as="element()*">
+    <xsl:param name="p" as="element()"/>
+  </xsl:function>
 
   <xsl:template match="fl:row" mode="fl:row">
     <xsl:variable name="level" select="xs:integer(@level)"/>

@@ -800,7 +800,7 @@ class LabViewEquivalenceTest {
         String labs = Files.readString(Path.of(LabViewEquivalenceTest.class
                 .getResource(CdaStylesheets.XSL_ROOT + "strict/labs.xsl")
                 .toURI()));
-        // The answers' module reads the document itself where its script differs, and adds a reason of its own.
+        // The answers' module reads the document itself where its script differs.
         labs += Files.readString(Path.of(LabViewEquivalenceTest.class
                 .getResource(CdaStylesheets.XSL_ROOT + "strict/labs-answer.xsl")
                 .toURI()));
@@ -818,7 +818,7 @@ class LabViewEquivalenceTest {
             assertTrue(what.matches("'[^']+'"), "fl:single's second argument is a literal: " + what);
             module.add("several " + what.substring(1, what.length() - 1) + " where the script reads one");
         }
-        assertEquals(20, module.size(), "the module's reasons: " + module);
+        assertEquals(19, module.size(), "the module's reasons: " + module);
 
         java.util.Set<String> cased = new java.util.TreeSet<>();
         for (String[] line : expected.values()) if (List.of("part", "refuse").contains(line[1])) cased.add(line[2]);

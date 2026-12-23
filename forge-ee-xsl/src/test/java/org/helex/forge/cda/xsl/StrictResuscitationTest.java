@@ -615,6 +615,47 @@ class StrictResuscitationTest {
         return page.selectFirst("td:has(> span:contains(Visiidi tulemus))").text();
     }
 
+    /** Where the title alone says that the patient refuses, nobody can tell whether it is so. */
+    @Test
+    void aRefusalThatOnlyTheTitleTellsOfIsUnclear() throws Exception {
+        for (String title : List.of(REFUSES, "Patsient  keeldub\n edasisest   abist"))
+            for (String code : List.of("OTHER", "")) {
+                Consumer<Document> titled = cda -> {
+                    Element section = refusal(cda).parent().parent();
+                    if (code.isEmpty()) section.select("> code").remove();
+                    else section.selectFirst("> code").attr("code", code);
+                    section.select("> title").remove();
+                    section.prepend("<title>" + title + "</title>");
+                    section.selectFirst("> entry > act").selectFirst("> code").attr("code", "MUU");
+                };
+                String name = title + code;
+                Document page = changed(titled);
+                assertTrue(visitResult(page).endsWith(QUESTION + ": " + UNREADABLE), name + visitResult(page));
+                assertFalse(page.body().text().replaceAll("\\s+", " ").contains(REFUSES), name);
+                // A text alone tells of one too; without either there is nothing to say, nor for one that is denied.
+                page = changed(titled.andThen(cda -> {
+                    Element section = titledSection(cda);
+                    section.select("> entry, > text").remove();
+                    section.append("<text>Ei soovi abi</text>");
+                }));
+                assertTrue(visitResult(page).endsWith(QUESTION + ": " + UNREADABLE), name + visitResult(page));
+                page = changed(titled.andThen(
+                        cda -> titledSection(cda).select("> entry, > text").remove()));
+                assertFalse(visitResult(page).contains(QUESTION), name + visitResult(page));
+                page = changed(titled.andThen(
+                        cda -> titledSection(cda).select("> entry > act").attr("negationInd", "true")));
+                assertFalse(visitResult(page).contains(QUESTION), name + visitResult(page));
+            }
+    }
+
+    private static Element titledSection(Document cda) {
+        return cda.select("section:has(> title)").stream()
+                .filter(s ->
+                        s.selectFirst("> title").text().replaceAll("\\s+", " ").equals(REFUSES))
+                .findFirst()
+                .orElseThrow();
+    }
+
     /** The published page says that the patient refuses for whatever is in the section, so a refusal may not get lost. */
     @Test
     void aRefusalWrittenInAnotherWayIsNotLost() throws Exception {
@@ -812,6 +853,9 @@ class StrictResuscitationTest {
             // A measurement has no stroke without a second number.
             page = changed(cda -> missing.get(name).accept(finding(one(cda, measurement), "12.24.8.2")));
             assertEquals(List.of("130 keskm 80"), filled(row(page, "Hemodünaamika", "Vererõhk")), name);
+            // Nor has it the sign for a systolic one: its column is the page's.
+            page = changed(cda -> missing.get(name).accept(finding(one(cda, measurement), "12.24.8.1")));
+            assertFalse(row(page, "Hemodünaamika", "Vererõhk").toString().contains(NONE), name);
         }
     }
 

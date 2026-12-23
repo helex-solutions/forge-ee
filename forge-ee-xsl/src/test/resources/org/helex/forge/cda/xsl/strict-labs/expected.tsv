@@ -166,7 +166,6 @@ case__defect-answer-same-name	correct	base: case__twin-answer-same-name; name: A
 case__defect-answer-bare-specimen	correct	base: case__twin-answer-bare-specimen; date: Proovimaterjal: , Proovinõu ID: V-9, Võetud: 16.05.2014 09:00 | Paige: kõrv | sobimatu | vähe materjali => Paige: kõrv | sobimatu | vähe materjali
 case__defect-answer-uncoded	correct	base: case__twin-answer-uncoded
 case__defect-answer-beside	correct	base: case__twin-answer-beside
-case__defect-answer-own-result	part	a result of a procedure itself	unshown: own => result
 # As for the epicrises: an analysis without any date.
 case__birth-8.1	correct	date:  => [ei ole märgitud]
 case__birth-9.0	correct	date:  => [ei ole märgitud]

@@ -7,8 +7,12 @@
   - An entry that is denied (negationInd), cancelled or marked as unknown (nullFlavor), or a vaccination or a dose of one that was
     not given, is not in the copy. What counts as such is what counts so on the general page (controls-main.xsl). After the page
     stands its name with the words for a part that cannot be shown; for a vaccination its date and the reason too.
-  - Whether a colonoscopy reached the caecum: the page writes "jah" unless the document says no, so also when it says nothing.
-    Strict writes the words for a part that cannot be shown, unless the document has one answer.
+  - Three questions whose yes or no the page writes itself: whether a colonoscopy reached the caecum, whether tissue was sent for
+    histology, and whether a tumour has grown into the vessels. The page takes silence and two contrary answers for one of them, or
+    has an empty cell for a no. Strict writes the answer of the document, that it has none, or the words for a part that cannot be
+    shown when it has two.
+  - From version 7 on, the page of a birth summary reads the dose of a vaccination in the first place and the next vaccination in the
+    second. In the copy they stand there. What there is no place for is named after the page.
   - A lab result where the table for the oldest documents does not look: that table leaves its cell empty. The name of its
     analysis stands after the page, with the words for a part that cannot be shown.
   A document without any of these is drawn as it is.
@@ -29,6 +33,9 @@
 
   <!-- The place of a part that cannot be shown: the renderer writes the words and counts it. -->
   <xsl:variable name="fw:UNREADABLE" as="element()"><span data-forge-strict="{$forge-strict-nonce}:part"/></xsl:variable>
+
+  <!-- What the document itself leaves open. The pages are in Estonian alone. -->
+  <xsl:variable name="fw:NONE" as="xs:string" select="'[ei ole märgitud]'"/>
 
   <xsl:variable name="fw:statements" as="xs:string*"
       select="'observation', 'procedure', 'act', 'substanceAdministration', 'supply', 'encounter', 'organizer', 'observationMedia', 'regionOfInterest'"/>
@@ -52,11 +59,24 @@
     <xsl:sequence select="string($e/ancestor::ns:section[1]/ns:code[1]/@code)"/>
   </xsl:function>
 
-  <!-- A question whose yes or no the page writes itself: whether the caecum was reached, and whether tissue was sent for histology. -->
+  <!-- Whether a tumour has grown into the vessels. With a value it is no question but a finding. -->
+  <xsl:function name="fw:invasion" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="exists($e/self::ns:observation[ns:code/@code = '395553001'][empty(ns:value)]
+        /parent::ns:entryRelationship/parent::ns:observation[ns:interpretationCode/@code = 'TNM'])"/>
+  </xsl:function>
+
+  <!-- A question whose yes or no the page writes itself: whether the caecum was reached, tissue was sent, vessels were invaded. -->
   <xsl:function name="fw:own-mark" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="fw:section($e) = 'KOLO' and exists($e/parent::ns:entryRelationship)
+    <xsl:sequence select="fw:invasion($e) or fw:section($e) = 'KOLO' and exists($e/parent::ns:entryRelationship)
         and (exists($e/self::ns:observation[ns:code/@code = 'REACH_CECUM']) or exists($e/self::ns:act))"/>
+  </xsl:function>
+
+  <!-- Such a question that the document leaves open. -->
+  <xsl:function name="fw:silent" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="fw:own-mark($e) and normalize-space($e/@nullFlavor) != '' and not(fw:withheld($e))"/>
   </xsl:function>
 
   <!-- The lab module draws this section, and marks what is cancelled in it. The oldest documents have the table of the page. -->
@@ -75,10 +95,22 @@
         or fw:status($e) = ('aborted', 'held') and $e[not(self::ns:substanceAdministration)]/@moodCode = ('INT', 'RQO', 'APT', 'ARQ', 'PRP', 'PRMS')"/>
   </xsl:function>
 
+  <!-- Why a colonoscopy was not done. The page draws another table by it. -->
+  <xsl:function name="fw:reasons" as="element()*">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="$e/self::ns:procedure[fw:section(.) = 'KOLO']/ns:entryRelationship/ns:observation[ns:code/@code = '416237000']"/>
+  </xsl:function>
+
   <!-- An examination of which the page itself says why it was not done. -->
   <xsl:function name="fw:explained" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="fw:section($e) = 'KOLO' and $e/self::ns:procedure/ns:entryRelationship/ns:observation[ns:code/@code = '416237000']/ns:value/@displayName/normalize-space(.) != ''"/>
+    <xsl:sequence select="fw:reasons($e)[not(fw:withheld(.))]/ns:value/@displayName/normalize-space(.) != ''"/>
+  </xsl:function>
+
+  <!-- Without its reason, which is no fact itself, the page would show the examination as done. -->
+  <xsl:function name="fw:lost-its-reason" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="exists(fw:reasons($e)) and (every $r in fw:reasons($e) satisfies fw:withheld($r))"/>
   </xsl:function>
 
   <xsl:function name="fw:vaccination" as="xs:boolean">
@@ -105,12 +137,14 @@
     <xsl:sequence select="exists($e/self::ns:procedure[ns:code/@code = '171258008'])"/>
   </xsl:function>
 
-  <!-- Marked as unknown. "Not applicable" and "no information" also stand on entries without a value, whose text the page shows. -->
+  <!-- Marked as unknown. "Not applicable" and "no information" also stand on entries without a value, whose text the page shows. A
+       procedure and a medicine need no value to read as done or given. -->
   <xsl:function name="fw:unknown" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="reason" select="normalize-space($e/@nullFlavor)"/>
-    <xsl:sequence select="$reason != ''
-        and (fw:own-mark($e) or not($reason = ('NA', 'NI')) or exists($e/ns:value[@value or @code or * or normalize-space(.)]))"/>
+    <xsl:sequence select="$reason != '' and not(fw:own-mark($e))
+        and (not($reason = ('NA', 'NI')) or exists($e[self::ns:procedure or self::ns:substanceAdministration])
+             or exists($e/ns:value[@value or @code or * or normalize-space(.)]))"/>
   </xsl:function>
 
   <!-- A relation to the entry above it that is denied: what is related then does not hold. -->
@@ -123,6 +157,7 @@
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="
         fw:negation($e) = 'unclear' or fw:unrelated($e) or fw:unknown($e) or fw:not-given($e) or fw:lost-its-substance($e)
+        or fw:lost-its-reason($e)
         or fw:cancelled($e) and not(fw:lab($e) or fw:explained($e))
         or (if (fw:end($e)) then fw:negation($e) = 'false'
             else fw:negation($e) = 'true' and not(fw:own-mark($e) or fw:explained($e)))"/>
@@ -133,21 +168,41 @@
     <xsl:sequence select="$document/ns:component/ns:structuredBody//*[local-name() = $fw:statements][fw:withheld(.)]"/>
   </xsl:function>
 
-  <!-- The quality marks of a colonoscopy that do not say, or say in two ways, whether the caecum was reached. -->
-  <xsl:function name="fw:unanswered" as="xs:boolean">
-    <xsl:param name="quality" as="element()"/>
-    <xsl:sequence select="count(distinct-values($quality/ns:entryRelationship/ns:observation[ns:code/@code = 'REACH_CECUM'][not(fw:withheld(.))]
-        ! fw:negation(.))) != 1"/>
+  <!-- What a cell should say that has the answer to these questions: nothing when the document has one answer, which the page
+       writes; none when it leaves them open; unclear when it has two, or one that is no fact. -->
+  <xsl:function name="fw:verdict" as="xs:string">
+    <xsl:param name="questions" as="element()*"/>
+    <xsl:variable name="answers" select="distinct-values($questions[not(fw:withheld(.) or fw:silent(.))] ! fw:negation(.))"/>
+    <xsl:sequence select="if (count($answers) = 1) then '' else if (empty($answers) and (every $q in $questions satisfies fw:silent($q))) then 'none' else 'unclear'"/>
   </xsl:function>
 
-  <xsl:function name="fw:unanswered-in" as="element()*">
+  <!-- Whether the caecum was reached: the page has one answer for all the quality marks of an examination. The first of these marks
+       brings the verdict. -->
+  <xsl:function name="fw:caecum" as="xs:string">
+    <xsl:param name="quality" as="element()"/>
+    <xsl:variable name="all" select="$quality/../../ns:entryRelationship/ns:observation[ns:code/@code = 'PROC_QUAL_INDIC'][not(fw:withheld(.))]"/>
+    <xsl:sequence select="if ($all[1] is $quality) then fw:verdict($all/ns:entryRelationship/ns:observation[ns:code/@code = 'REACH_CECUM']) else ''"/>
+  </xsl:function>
+  <xsl:function name="fw:caecum-in" as="element()*">
     <xsl:param name="document" as="element()"/>
-    <xsl:sequence select="$document/ns:component/ns:structuredBody//ns:observation[ns:code/@code = 'PROC_QUAL_INDIC'][fw:section(.) = 'KOLO'][fw:unanswered(.)]"/>
+    <xsl:sequence select="$document/ns:component/ns:structuredBody//ns:observation[ns:code/@code = 'PROC_QUAL_INDIC'][fw:section(.) = 'KOLO'][not(fw:withheld(.))][fw:caecum(.) != '']"/>
+  </xsl:function>
+
+  <!-- Whether tissue of a finding was sent for histology. The page asks only when the document does. -->
+  <xsl:function name="fw:tissue" as="xs:string">
+    <xsl:param name="finding" as="element()"/>
+    <xsl:variable name="orders" select="$finding/ns:entryRelationship/ns:act"/>
+    <xsl:sequence select="if ($orders) then fw:verdict($orders) else ''"/>
+  </xsl:function>
+  <xsl:function name="fw:tissue-in" as="element()*">
+    <xsl:param name="document" as="element()"/>
+    <xsl:sequence select="$document/ns:component/ns:structuredBody//ns:observation[ns:code/@code = 'PROC'][fw:section(.) = 'KOLO'][not(fw:withheld(.))][fw:tissue(.) != '']"/>
   </xsl:function>
 
   <!--
-    The table of the birth summaries for the oldest documents reads the text of a value, not its number or code, on the analysis itself
-    or one step deeper. That of the answers names what it does not read by itself (HTML policy rule 26).
+    The table of the birth summaries for the oldest documents reads the text of a value on an analysis or one step deeper. A number or
+    a code there leaves its cell empty. What stands anywhere else has its line below the table, and the table of the answers names all
+    that it does not read (HTML policy rule 26).
   -->
   <xsl:function name="fw:unread" as="element()*">
     <xsl:param name="document" as="element()"/>
@@ -155,7 +210,7 @@
         [ns:value[normalize-space(.) or @value or @code or @displayName or .//@value]][not(ancestor-or-self::*[local-name() = $fw:statements][fw:withheld(.)])]">
       <xsl:variable name="own" select="exists(parent::ns:entryRelationship/parent::ns:procedure/parent::ns:entry)"/>
       <xsl:variable name="deeper" select="exists(parent::ns:entryRelationship/parent::ns:observation/parent::ns:entryRelationship/parent::ns:procedure/parent::ns:entry)"/>
-      <xsl:if test="not(($own or $deeper) and (every $v in ns:value satisfies normalize-space($v)))">
+      <xsl:if test="($own or $deeper) and not(every $v in ns:value satisfies normalize-space($v))">
         <xsl:sequence select="."/>
       </xsl:if>
     </xsl:for-each>
@@ -166,19 +221,69 @@
     <xsl:param name="vaccination" as="element()"/>
     <xsl:sequence select="$vaccination/ns:entryRelationship[ns:substanceAdministration[not(fw:withheld(.))]]"/>
   </xsl:function>
-  <!-- Another given dose is lost on the page, except for the oldest documents, whose page has each. -->
-  <xsl:function name="fw:further-doses" as="element()*">
+  <!-- The page takes the first value below an examination for the reason, and shows no findings beside one. -->
+  <xsl:function name="fw:not-finished" as="element()*">
     <xsl:param name="document" as="element()"/>
-    <xsl:sequence select="$document[not(number($documentVersion) lt 7)]/ns:component/ns:structuredBody//ns:section[ns:code/@code = 'IMM']/ns:entry/ns:procedure[not(fw:withheld(.))]
-        ! fw:doses(.)[position() gt 1]/ns:substanceAdministration"/>
+    <xsl:sequence select="$document/ns:component/ns:structuredBody//ns:procedure[fw:explained(.)][not(fw:withheld(.))]"/>
+  </xsl:function>
+  <xsl:function name="fw:reason-behind" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="empty(($e/ns:entryRelationship/ns:observation[ns:value/@displayName])[1] intersect fw:reasons($e)[not(fw:withheld(.))])"/>
   </xsl:function>
 
+  <!-- The page of the oldest documents reads every dose, and no next vaccination. -->
+  <xsl:variable name="fw:PLACES" as="xs:boolean" select="not(number($documentVersion) lt 7)"/>
+  <xsl:function name="fw:vaccinations" as="element()*">
+    <xsl:param name="document" as="element()"/>
+    <xsl:sequence select="$document/ns:component/ns:structuredBody//ns:section[ns:code/@code = 'IMM']/ns:entry/ns:procedure[not(fw:withheld(.))]"/>
+  </xsl:function>
+  <!-- The next vaccination, or that there will be none. -->
+  <xsl:function name="fw:next" as="element()*">
+    <xsl:param name="vaccination" as="element()"/>
+    <xsl:sequence select="$vaccination/ns:entryRelationship[ns:procedure[not(fw:withheld(.))]]"/>
+  </xsl:function>
+  <xsl:function name="fw:displaced" as="xs:boolean">
+    <xsl:param name="vaccination" as="element()"/>
+    <xsl:variable name="dose" select="fw:doses($vaccination)[1]"/>
+    <xsl:variable name="next" select="fw:next($vaccination)[1]"/>
+    <xsl:sequence select="exists($dose) and not($dose is $vaccination/ns:entryRelationship[1]) or exists($next) and not($next is $vaccination/ns:entryRelationship[2])"/>
+  </xsl:function>
+  <!-- The end of the vaccinations with a day alone would read as the day of the next one. -->
+  <xsl:function name="fw:wordless-end" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="$fw:PLACES and fw:end($e) and normalize-space($e/ns:text[1]) = ''"/>
+  </xsl:function>
+  <xsl:function name="fw:day" as="xs:string">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="substring(string($e/ns:effectiveTime/(@value, ns:low/@value)[normalize-space(.)][1]), 1, 8)"/>
+  </xsl:function>
+
+  <!-- What the page loses beside what it shows. Of an examination that was not finished: its findings. Of a vaccination: a dose or a next vaccination after the first, an end without words, and the day of a dose when
+       the row has another one. -->
+  <xsl:function name="fw:beside" as="element()*">
+    <xsl:param name="document" as="element()"/>
+    <xsl:for-each select="fw:vaccinations($document)">
+      <xsl:variable name="day" select="fw:day(.)"/>
+      <xsl:sequence select="fw:doses(.)/ns:substanceAdministration[fw:day(.) != '' and $day != '' and not(starts-with(fw:day(.), $day) or starts-with($day, fw:day(.)))]"/>
+      <xsl:if test="$fw:PLACES">
+        <xsl:sequence select="fw:doses(.)[position() gt 1]/ns:substanceAdministration, fw:next(.)[position() gt 1]/ns:procedure, fw:next(.)[1]/ns:procedure[fw:wordless-end(.)]"/>
+      </xsl:if>
+    </xsl:for-each>
+    <xsl:sequence select="fw:not-finished($document)/ns:entryRelationship/ns:observation[ns:code/@code = 'PROC'][not(fw:withheld(.))]"/>
+  </xsl:function>
   <!-- ===== The copy ===== -->
 
-  <!-- A character for the answer the page would invent; the document does not have it. -->
-  <xsl:variable name="fw:sign" as="xs:string" select="
+  <!-- Characters that the document does not have. In the copy they say which cell needs another answer than the page would write:
+       two for the caecum, two for tissue, three for the vessels. -->
+  <xsl:variable name="fw:signs" as="xs:string*" select="
       let $said := string-join((//text(), //@*))
-      return (for $c in 57344 to 63743 return codepoints-to-string($c)[not(contains($said, .))])[1]"/>
+      return subsequence(for $c in 57344 to 63743 return codepoints-to-string($c)[not(contains($said, .))], 1, 7)"/>
+  <xsl:variable name="fw:all-signs" as="xs:string" select="string-join($fw:signs)"/>
+  <xsl:function name="fw:has" as="xs:boolean">
+    <xsl:param name="text" as="xs:string?"/>
+    <xsl:param name="places" as="xs:integer*"/>
+    <xsl:sequence select="some $p in $places satisfies contains($text, $fw:signs[$p])"/>
+  </xsl:function>
 
   <xsl:template match="/ns:ClinicalDocument" mode="fw:copy">
     <xsl:copy>
@@ -196,17 +301,23 @@
       [*[local-name() = $fw:statements]][every $s in *[local-name() = $fw:statements] satisfies fw:withheld($s)]
       [not(self::ns:entryRelationship and fw:section(.) = ('IMM', 'KOLO'))]"/>
 
-  <xsl:template mode="fw:copy" priority="5" match="ns:section[ns:code/@code = 'IMM']/ns:entry/ns:procedure/ns:entryRelationship[1]
-      [ns:substanceAdministration][every $dose in ns:substanceAdministration satisfies fw:withheld($dose)]">
-    <xsl:variable name="given" select="fw:doses(..)[1]"/>
-    <xsl:choose>
-      <xsl:when test="$given"><xsl:copy select="$given"><xsl:apply-templates select="@*, node()" mode="#current"/></xsl:copy></xsl:when>
-      <xsl:otherwise><xsl:next-match/></xsl:otherwise>
-    </xsl:choose>
+  <!-- The dose goes to the first place and the next vaccination to the second. A place without anything stays empty. -->
+  <xsl:template mode="fw:copy" priority="1" match="ns:section[ns:code/@code = 'IMM']/ns:entry/ns:procedure[$fw:PLACES][fw:displaced(.)]">
+    <xsl:variable name="next" select="fw:next(.)[1]"/>
+    <xsl:variable name="first" select="(fw:doses(.), ns:entryRelationship[1][not(. is $next)])[1]"/>
+    <xsl:copy>
+      <xsl:apply-templates select="@*, node() except ns:entryRelationship" mode="#current"/>
+      <xsl:for-each select="1, 2">
+        <xsl:variable name="part" select="if (. = 1) then $first else $next"/>
+        <xsl:choose>
+          <xsl:when test="$part"><xsl:apply-templates select="$part" mode="#current"/></xsl:when>
+          <xsl:otherwise><entryRelationship xmlns="urn:hl7-org:v3"/></xsl:otherwise>
+        </xsl:choose>
+      </xsl:for-each>
+      <xsl:apply-templates select="ns:entryRelationship except ($first, $next)" mode="#current"/>
+    </xsl:copy>
   </xsl:template>
-  <!-- Its old place stays, empty. -->
-  <xsl:template mode="fw:copy" priority="4" match="ns:section[ns:code/@code = 'IMM']/ns:entry/ns:procedure[ns:entryRelationship[1]/ns:substanceAdministration[fw:withheld(.)]]
-      /ns:entryRelationship[position() gt 1][. is fw:doses(..)[1]]"><xsl:copy/></xsl:template>
+  <xsl:template mode="fw:copy" match="ns:procedure[fw:wordless-end(.)]/ns:effectiveTime"/>
 
   <!-- The older lab table has a row for each code of an analysis, drawn by the first one with that code. One without anything left
        would take away the results of the others. -->
@@ -219,17 +330,54 @@
     <xsl:attribute name="negationInd" select="fw:negation(..)"/>
   </xsl:template>
 
+  <xsl:template mode="fw:copy" match="ns:procedure[fw:explained(.)][not(fw:withheld(.))][fw:reason-behind(.)]">
+    <xsl:variable name="reasons" select="ns:entryRelationship[ns:observation intersect fw:reasons(current())]"/>
+    <xsl:copy>
+      <xsl:apply-templates select="@*, node() except ns:entryRelationship, $reasons, ns:entryRelationship except $reasons" mode="#current"/>
+    </xsl:copy>
+  </xsl:template>
+
   <!-- The minutes stand in the cell after the invented answer: the sign there says which cell that is. -->
-  <xsl:template match="ns:observation[ns:code/@code = 'PROC_QUAL_INDIC'][fw:section(.) = 'KOLO'][not(fw:withheld(.))][fw:unanswered(.)]" mode="fw:copy">
+  <xsl:template match="ns:observation[ns:code/@code = 'PROC_QUAL_INDIC'][fw:section(.) = 'KOLO'][not(fw:withheld(.))][fw:caecum(.) != '']" mode="fw:copy">
     <xsl:copy>
       <xsl:apply-templates select="@*" mode="#current"/>
       <entryRelationship xmlns="urn:hl7-org:v3">
         <observation>
           <code code="REM_OF_COLO"/>
-          <value value="{$fw:sign}{(ns:entryRelationship/ns:observation[ns:code/@code = 'REM_OF_COLO'][not(fw:withheld(.))]/ns:value/@value)[1]}"/>
+          <value value="{$fw:signs[if (fw:caecum(current()) = 'none') then 2 else 1]}{(../../ns:entryRelationship/ns:observation[ns:code/@code = 'PROC_QUAL_INDIC'][not(fw:withheld(.))]
+              /ns:entryRelationship/ns:observation[ns:code/@code = 'REM_OF_COLO'][not(fw:withheld(.))]/ns:value/@value)[1]}"/>
         </observation>
       </entryRelationship>
       <xsl:apply-templates mode="#current"/>
+    </xsl:copy>
+  </xsl:template>
+
+  <!-- The name of the finding has the sign, and there is an order, so that the page has the column. -->
+  <xsl:template match="ns:observation[ns:code/@code = 'PROC'][fw:section(.) = 'KOLO'][not(fw:withheld(.))][fw:tissue(.) != '']" mode="fw:copy">
+    <xsl:variable name="sign" select="$fw:signs[if (fw:tissue(current()) = 'none') then 4 else 3]"/>
+    <xsl:copy>
+      <xsl:apply-templates select="@*" mode="#current"/>
+      <value xmlns="urn:hl7-org:v3" displayName="{ns:value[1]/@displayName}{$sign}"><xsl:apply-templates select="ns:value[1]/(@* except @displayName, node())" mode="#current"/></value>
+      <xsl:apply-templates select="node() except ns:value[1]" mode="#current"/>
+      <entryRelationship xmlns="urn:hl7-org:v3"><act/></entryRelationship>
+    </xsl:copy>
+  </xsl:template>
+  <xsl:template match="ns:section[ns:code/@code = 'KOLO']//*[self::ns:observation or self::ns:act][fw:silent(.)]" mode="fw:copy" priority="3"/>
+
+  <!-- The page has a column for the invasion of vessels only beside a yes. So each answer is a yes in the copy, and the spread of
+       the tumour, the first column, says what it was. -->
+  <xsl:template match="ns:observation[fw:invasion(.)][not(fw:withheld(.))]" mode="fw:copy">
+    <xsl:copy>
+      <xsl:apply-templates select="@* except (@negationInd, @nullFlavor)" mode="#current"/>
+      <xsl:attribute name="negationInd" select="'false'"/>
+      <xsl:apply-templates mode="#current"/>
+    </xsl:copy>
+  </xsl:template>
+  <xsl:template match="ns:observation[ns:interpretationCode/@code = 'TNM'][not(fw:withheld(.))][ns:entryRelationship/ns:observation[fw:invasion(.)][not(fw:withheld(.))]]" mode="fw:copy">
+    <xsl:copy>
+      <xsl:apply-templates select="@*, node()" mode="#current"/>
+      <value xmlns="urn:hl7-org:v3"><qualifier><value displayName="{string-join(for $q in ns:entryRelationship/ns:observation[fw:invasion(.)][not(fw:withheld(.))]
+          return $fw:signs[if (fw:silent($q)) then 7 else if (fw:negation($q) = 'true') then 6 else 5])}"/></qualifier></value>
     </xsl:copy>
   </xsl:template>
 
@@ -237,9 +385,11 @@
 
   <xsl:template match="/ns:ClinicalDocument[not(@fw-copy)]" priority="10">
     <xsl:variable name="withheld" select="fw:all-withheld(.)"/>
-    <xsl:variable name="unread" select="fw:unread(.), fw:further-doses(.)"/>
+    <xsl:variable name="unread" select="fw:unread(.), fw:beside(.)"/>
     <xsl:choose>
-      <xsl:when test="exists(($withheld, $unread, fw:unanswered-in(.))) or .//ns:structuredBody//@negationInd[not(. = ('true', 'false'))]">
+      <xsl:when test="exists(($withheld, $unread, fw:caecum-in(.), fw:tissue-in(.), fw:vaccinations(.)[$fw:PLACES][fw:displaced(.)],
+          fw:not-finished(.)[fw:reason-behind(.)]))
+          or .//ns:structuredBody//*[self::ns:observation or self::ns:act][fw:silent(.) or fw:invasion(.) and fw:negation(.) = 'true'] or .//ns:structuredBody//@negationInd[not(. = ('true', 'false'))]">
         <xsl:variable name="copy"><xsl:apply-templates select="." mode="fw:copy"/></xsl:variable>
         <xsl:variable name="page"><xsl:apply-templates select="$copy/ns:ClinicalDocument"/></xsl:variable>
         <xsl:apply-templates select="$page" mode="fw:page">
@@ -252,12 +402,35 @@
     </xsl:choose>
   </xsl:template>
 
-  <xsl:template match="td[following-sibling::td[1][contains(., $fw:sign)]]" mode="fw:page">
+  <!-- The heading over this cell. -->
+  <xsl:function name="fw:under" as="xs:boolean">
+    <xsl:param name="cell" as="element()"/>
+    <xsl:param name="heading" as="xs:string"/>
+    <xsl:variable name="th" select="$cell/ancestor::table[1]//th[normalize-space(.) = $heading][1]"/>
+    <xsl:sequence select="exists($th) and count($cell/preceding-sibling::td) = count($th/preceding-sibling::th)"/>
+  </xsl:function>
+
+  <xsl:template match="td[fw:has(following-sibling::td[1], (1, 2))]" mode="fw:page">
     <xsl:copy>
-      <xsl:copy-of select="@*, $fw:UNREADABLE"/>
+      <xsl:copy-of select="@*, if (fw:has(following-sibling::td[1], 2)) then $fw:NONE else $fw:UNREADABLE"/>
     </xsl:copy>
   </xsl:template>
-  <xsl:template match="text()[contains(., $fw:sign)]" mode="fw:page"><xsl:value-of select="translate(., $fw:sign, '')"/></xsl:template>
+  <xsl:template match="tr[fw:has(td[1], (3, 4))]/td[fw:under(., 'Histoloogia tellimus')]" mode="fw:page">
+    <xsl:copy>
+      <xsl:copy-of select="@*, if (fw:has(../td[1], 4)) then $fw:NONE else $fw:UNREADABLE"/>
+    </xsl:copy>
+  </xsl:template>
+  <xsl:template match="tr[td[fw:has(., (6, 7))]]/td[fw:under(., 'Lümfovaskulaarne invasioon')]" mode="fw:page">
+    <xsl:variable name="yes" select="fw:has(string(..), 5)"/>
+    <xsl:variable name="no" select="fw:has(string(..), 6)"/>
+    <xsl:copy>
+      <xsl:copy-of select="@*, if ($yes and $no) then $fw:UNREADABLE else if ($no) then 'Ei' else if ($yes) then node() else $fw:NONE"/>
+    </xsl:copy>
+  </xsl:template>
+  <!-- The column that only the sign has opened. -->
+  <xsl:template mode="fw:page" match="table[tr[1]/td[normalize-space(.) = 'Kasvaja andmed']]/tr[position() gt 1]/*[1]
+      [some $c in ancestor::table[1]/tr/td[1] satisfies (fw:has($c, (5, 6, 7)) and normalize-space(translate($c, $fw:all-signs, '')) = '')]" priority="2"/>
+  <xsl:template match="text()[fw:has(., 1 to 7)]" mode="fw:page"><xsl:value-of select="translate(., $fw:all-signs, '')"/></xsl:template>
 
   <xsl:template match="/html/body" mode="fw:page">
     <xsl:param name="withheld" as="element()*" tunnel="yes"/>
@@ -282,20 +455,31 @@
 
   <xsl:mode name="fw:item" on-no-match="fail"/>
 
-  <xsl:template match="*[local-name() = $fw:statements]" mode="fw:item">
-    <!-- A result has the technical code "ANA": its analysis says what it is. -->
-    <xsl:variable name="name" select="(if (ns:code/@code = 'ANA') then ancestor::*[local-name() = $fw:statements][not(ns:code/@code = 'ANA')][1] else (), .)
+  <!-- A result has the technical code "ANA": its analysis says what it is. -->
+  <xsl:function name="fw:name" as="xs:string">
+    <xsl:param name="e" as="element()"/>
+    <xsl:variable name="name" select="$e/(if (ns:code/@code = 'ANA') then ancestor::*[local-name() = $fw:statements][not(ns:code/@code = 'ANA')][1] else (), .)
         /(ns:code/@displayName, ns:code/ns:originalText, ns:code/@code, ns:consumable/ns:manufacturedProduct/*/ns:name,
         ns:consumable/ns:manufacturedProduct/*/ns:code/@displayName, ns:consumable/ns:manufacturedProduct/*/ns:code/@code)[normalize-space(.)][1]/normalize-space(.)"/>
-    <b><xsl:value-of select="($name, 'Kanne')[1]"/></b>
-    <xsl:if test="fw:vaccination(.) and ns:effectiveTime/@value">
-      <xsl:text> </xsl:text>
-      <xsl:call-template name="Kuupäev"><xsl:with-param name="kuupäev" select="string(ns:effectiveTime[@value][1]/@value)"/></xsl:call-template>
+    <xsl:sequence select="($name, 'Kanne')[1]"/>
+  </xsl:function>
+
+  <xsl:template match="*[local-name() = $fw:statements]" mode="fw:item">
+    <b><xsl:value-of select="fw:name(.)"/></b>
+    <xsl:if test="fw:vaccination(.)">
+      <xsl:if test="fw:day(.) != ''">
+        <xsl:text> </xsl:text>
+        <xsl:call-template name="Kuupäev"><xsl:with-param name="kuupäev" select="fw:day(.)"/></xsl:call-template>
+      </xsl:if>
+      <!-- The entry is named as a vaccination only: its doses, or what it is against, say which one. -->
+      <xsl:variable name="of" select="self::ns:procedure/(if (ns:entryRelationship/ns:substanceAdministration) then ns:entryRelationship/ns:substanceAdministration ! fw:name(.)
+          else ns:methodCode/@displayName/normalize-space(.)[. != ''])"/>
+      <xsl:if test="exists($of)"><xsl:value-of select="' (' || string-join(distinct-values($of), '; ') || ')'"/></xsl:if>
     </xsl:if>
     <xsl:text>: </xsl:text>
     <xsl:copy-of select="$fw:UNREADABLE"/>
     <xsl:if test="fw:vaccination(.)">
-      <xsl:for-each select="ns:entryRelationship[@typeCode = 'RSON']/*[local-name() = $fw:statements]
+      <xsl:for-each select="(. | ns:entryRelationship/ns:substanceAdministration)/ns:entryRelationship[@typeCode = 'RSON']/*[local-name() = $fw:statements]
           ! (ns:value ! (ns:originalText[normalize-space(.)], @displayName, .[not(*)][normalize-space(.)])[1], ns:text)[normalize-space(.)]">
         <xsl:value-of select="'; ' || normalize-space(.)"/>
       </xsl:for-each>
