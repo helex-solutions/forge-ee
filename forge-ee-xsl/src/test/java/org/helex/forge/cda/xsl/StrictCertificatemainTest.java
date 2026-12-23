@@ -710,6 +710,8 @@ class StrictCertificatemainTest {
             for (String text : List.of(
                     "<list><item><caption>PEALKIRI</caption><content>ESIMENE <content revised=\"delete\">AAA</content> KOLMAS</content></item></list>",
                     "<paragraph>ESIMENE <content revised=\"delete\">AAA <content>BBB</content></content> KOLMAS</paragraph>",
+                    "<paragraph><content>ESIMENE KOLMAS</content></paragraph><paragraph><content revised=\"delete\">AAA</content></paragraph>",
+                    "<paragraph><content revised=\"delete\">AAA</content></paragraph>",
                     "<list><item><content>ESIMENE KOLMAS</content><content revised=\"delete\">AAA</content></item></list>")) {
                 String page = squeezed(strict(replaced(
                                 sample(version, will), "(?s)(<text\\b[^>]*>).*?</text>", "$1" + text + "</text>"))
@@ -718,7 +720,10 @@ class StrictCertificatemainTest {
                 String what = version + " " + will + " " + text + ": " + page;
                 assertFalse(page.contains("AAA") || page.contains("BBB"), what);
                 assertTrue(
-                        page.contains("ESIMENE " + WORDS + " KOLMAS") || page.contains("ESIMENE KOLMAS " + WORDS),
+                        page.contains("ESIMENE " + WORDS + " KOLMAS")
+                                || page.contains("ESIMENE KOLMAS " + WORDS)
+                                // The line at the top of the page has them once.
+                                || !text.contains("ESIMENE") && count(page, WORDS) > 1,
                         what);
             }
         }

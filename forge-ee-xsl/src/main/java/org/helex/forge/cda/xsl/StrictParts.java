@@ -163,6 +163,10 @@ final class StrictParts {
 
     /** The element that stands for the words, inside whatever element it is put. */
     private Element place() {
+        return place(nonce);
+    }
+
+    static Element place(String nonce) {
         return new Element("span").attr(StrictInstrumenter.MARKER, nonce + ":" + PLACE);
     }
 

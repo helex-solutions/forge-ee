@@ -398,7 +398,8 @@ public final class CdaStylesheets {
                     if (narrative < 0 && hl7 && localName.equals("text") && "section".equals(open.peek())) {
                         narrative = open.size();
                     }
-                    if (narrative >= 0) lost.start(ordinal, localName);
+                    if (narrative >= 0)
+                        lost.start(ordinal, localName, hl7 && StrictLostMarks.isDeleted(localName, attributes));
                     if (open.size() == 1 && hl7 && localName.equals("languageCode") && language == null) {
                         language = attributes.getValue("", "code");
                     }

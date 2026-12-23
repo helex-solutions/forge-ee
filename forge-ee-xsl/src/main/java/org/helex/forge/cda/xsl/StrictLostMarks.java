@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.xml.sax.Attributes;
 
 /**
  * What a text of a section loses when a page takes only its words (HTML policy rule 33): {@code 10<sup>9</sup>/L} reads
@@ -54,10 +55,11 @@ final class StrictLostMarks {
      * The characters that stand for these places in one document; it has none of them itself.
      *
      * @param chars the raised ones, the lowered ones, the one for a mark that cannot be written, the one between two
-     *     lines, the one at the end of a text that goes on in a mark, and the one at the start of that mark
+     *     lines, the one at the end of a text that goes on in a mark, the one at the start of that mark, and the one for
+     *     a text that the document marks as deleted
      */
     record Signs(String chars) {
-        private static final int COUNT = 2 * PLAIN.length() + 4;
+        private static final int COUNT = 2 * PLAIN.length() + 5;
         private static final char FIRST = '\uE000';
         private static final char LAST = '\uF8FF';
 
@@ -73,18 +75,22 @@ final class StrictLostMarks {
         }
 
         char lost() {
-            return chars.charAt(COUNT - 4);
+            return chars.charAt(COUNT - 5);
         }
 
         char line() {
-            return chars.charAt(COUNT - 3);
+            return chars.charAt(COUNT - 4);
         }
 
         char goesOn() {
-            return chars.charAt(COUNT - 2);
+            return chars.charAt(COUNT - 3);
         }
 
         char joins() {
+            return chars.charAt(COUNT - 2);
+        }
+
+        char deleted() {
             return chars.charAt(COUNT - 1);
         }
 
@@ -109,7 +115,7 @@ final class StrictLostMarks {
          */
         char shown(char c, boolean inSup, boolean inSub) {
             int at = chars.indexOf(c);
-            if (at < 0 || at >= COUNT - 4) return c;
+            if (at < 0 || at >= COUNT - 5) return c;
             boolean raised = at < PLAIN.length();
             int which = raised ? at : at - PLAIN.length();
             return (raised ? inSup ? PLAIN : RAISED : inSub ? PLAIN : LOWERED).charAt(which);
@@ -125,22 +131,29 @@ final class StrictLostMarks {
      * @param after the elements at whose end a line ends
      * @param joined the marks that a text of the same element goes on in. A page that takes only the first text of the
      *     element stops there: {@code 10<sup>9</sup>/L} reads {@code 10}
+     * @param deleted the elements whose text the document marks as deleted
      */
     record Places(
             Map<Integer, Boolean> raised,
             Set<Integer> lost,
             Set<Integer> before,
             Set<Integer> after,
-            Set<Integer> joined) {
+            Set<Integer> joined,
+            Set<Integer> deleted) {
         boolean isEmpty() {
-            return raised.isEmpty() && lost.isEmpty() && before.isEmpty() && after.isEmpty() && joined.isEmpty();
+            return raised.isEmpty()
+                    && lost.isEmpty()
+                    && before.isEmpty()
+                    && after.isEmpty()
+                    && joined.isEmpty()
+                    && deleted.isEmpty();
         }
     }
 
     private record Open(int ordinal, String name) {}
 
-    private final Places places =
-            new Places(new HashMap<>(), new HashSet<>(), new HashSet<>(), new HashSet<>(), new HashSet<>());
+    private final Places places = new Places(
+            new HashMap<>(), new HashSet<>(), new HashSet<>(), new HashSet<>(), new HashSet<>(), new HashSet<>());
 
     /** The open elements, from the text of the section on. */
     private final List<Open> path = new ArrayList<>();
@@ -167,8 +180,18 @@ final class StrictLostMarks {
     /** Marks that are lost when something stands directly after them. */
     private final Deque<Integer> waiting = new ArrayDeque<>();
 
+    /**
+     * Whether the document marks what this element holds as deleted. CDA has the attribute for {@code content} alone. In any
+     * other spelling than its own it still says so to a reader.
+     */
+    static boolean isDeleted(String name, Attributes attributes) {
+        String revised = attributes.getValue("", "revised");
+        return name.equals("content") && revised != null && revised.strip().equalsIgnoreCase("delete");
+    }
+
     /** An element of the text of a section, the text itself first. */
-    void start(int ordinal, String name) {
+    void start(int ordinal, String name, boolean deleted) {
+        if (deleted) places.deleted().add(ordinal);
         if (path.isEmpty()) {
             last = List.of();
             lineEnds();

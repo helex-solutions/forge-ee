@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.BiConsumer;
 import java.util.regex.Pattern;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.transform.TransformerFactory;
@@ -37,6 +38,8 @@ class StrictLostMarksTest {
     /** The texts that it finds by their id. */
     private static final Pattern ID = Pattern.compile("(?:paragraph|item|content)\\[@ID ?= ?'([^']+)'");
 
+    private static final String UNPROCESSED = "[ei saa töödelda]";
+
     private record Marked(byte[] cda, List<String> sections) {}
 
     private static Path resource(String name) throws Exception {
@@ -50,6 +53,11 @@ class StrictLostMarksTest {
      * its stylesheet names and it lacks. The number tells the section.
      */
     private static Marked marked(byte[] cda, Set<String> named, Set<String> ids) throws Exception {
+        return marked(cda, named, ids, StrictLostMarksTest::mark);
+    }
+
+    private static Marked marked(byte[] cda, Set<String> named, Set<String> ids, BiConsumer<Element, Integer> mark)
+            throws Exception {
         var factory = DocumentBuilderFactory.newInstance();
         factory.setNamespaceAware(true);
         var document = factory.newDocumentBuilder().parse(new ByteArrayInputStream(cda));
@@ -62,7 +70,7 @@ class StrictLostMarksTest {
             if (text == null) continue;
             sections.add(code == null ? "-" : code.getAttribute("code"));
             addLines(text, ids);
-            mark(text, sections.size() + 10);
+            mark.accept(text, sections.size() + 10);
         }
         Element body =
                 (Element) document.getElementsByTagNameNS(HL7, "structuredBody").item(0);
@@ -81,7 +89,7 @@ class StrictLostMarksTest {
             add(row, "td").setTextContent("x");
             add(row, "td").setTextContent("x");
             addLines(text, ids);
-            mark(text, sections.size() + 10);
+            mark.accept(text, sections.size() + 10);
         }
         var out = new ByteArrayOutputStream();
         TransformerFactory.newInstance().newTransformer().transform(new DOMSource(document), new StreamResult(out));
@@ -226,7 +234,19 @@ class StrictLostMarksTest {
                 "a<list/>b | a~b",
                 "<content>a</content><content>b</content> | ab",
                 "10<footnote>5 korda</footnote> mg | 10~5 korda mg",
-                "10 <footnote><paragraph>5 korda</paragraph></footnote>20 | 10~5 korda~20"
+                "10 <footnote><paragraph>5 korda</paragraph></footnote>20 | 10~5 korda~20",
+                "ESIMENE <content revised='delete'>TEINE</content> KOLMAS | ESIMENE SÕNAD KOLMAS",
+                "10<content revised='delete'>5</content>20 | 10 SÕNAD 20",
+                "10<content revised='delete'>5</content>, 20 | 10 SÕNAD, 20",
+                "(<content revised=' Delete '>5</content>) | ( SÕNAD)",
+                "<content revised='insert'>ESIMENE</content> | ESIMENE",
+                "10<content revised='delete'><sup>9</sup></content>/L | 10 SÕNAD /L",
+                "<content revised='delete'>10<sup>n</sup></content> ja 5 | SÕNAD ja 5",
+                "10<sup><content revised='delete'>9</content></sup> ja 5 | 10 SÕNAD ja 5",
+                "a <content revised='delete'>b<content>c</content><br/>d</content> e | a SÕNAD e",
+                "<content revised='delete'>a</content><content revised='delete'>b</content> | SÕNAD",
+                "<paragraph>10</paragraph><paragraph><content revised='delete'>5</content></paragraph><paragraph>20</paragraph>"
+                        + " | 10~SÕNAD~20"
             })
     void aTextWithoutItsMarksReadsAsWritten(String text, String shown) throws Exception {
         for (String entry : List.of("5.1/epikriis.xsl", "7.0/ambulatoorne.xsl", "9.0/epikriis.xsl")) {
@@ -240,10 +260,9 @@ class StrictLostMarksTest {
             if (shown.equals("WORDS")) {
                 assertTrue(!whole.contains("ALGUS") && result.unprocessedParts() == 1, at);
             } else {
-                assertEquals(0, result.unprocessedParts(), at);
-                assertTrue(
-                        whole.replaceAll(" ?~ ?", "~").contains(("ALGUS " + shown + " LÕPP").replaceAll(" ?~ ?", "~")),
-                        at);
+                assertEquals(shown.split("SÕNAD", -1).length - 1, result.unprocessedParts(), at);
+                String expected = "ALGUS " + shown.replace("SÕNAD", UNPROCESSED) + " LÕPP";
+                assertTrue(whole.replaceAll(" ?~ ?", "~").contains(expected.replaceAll(" ?~ ?", "~")), at);
             }
         }
     }
@@ -535,5 +554,145 @@ class StrictLostMarksTest {
         Files.writeString(Path.of("build/cut.txt"), String.join("\n", cut));
         assertEquals(List.of(), failures.stream().limit(40).toList(), failures.size() + " failures");
         assertEquals(Files.readString(resource("strict-lost-marks/places.tsv")), list.toString());
+    }
+
+    /** Every element of a text that says something, with two deleted lines between two words at its start. */
+    private static void deletedPart(Element element, int number) {
+        for (Element said : said(element)) {
+            var document = said.getOwnerDocument();
+            Node first = said.getFirstChild();
+            Element deleted = add(said, "content");
+            deleted.setAttribute("revised", "delete");
+            deleted.setTextContent("Zd" + number + "Zd");
+            add(deleted, "br");
+            deleted.appendChild(document.createTextNode("Zd" + number + "Zd"));
+            said.insertBefore(document.createTextNode("Ee" + number + "Ee"), first);
+            said.insertBefore(deleted, first);
+            said.insertBefore(document.createTextNode("Jj" + number + "Jj "), first);
+        }
+    }
+
+    /** Every element of a text that says something, with all of it deleted. */
+    private static void deletedWhole(Element element, int number) {
+        for (Element said : said(element)) {
+            Element deleted = said.getLocalName().equals("content") ? said : add(said, "content");
+            deleted.setAttribute("revised", "delete");
+            add(said, "linkHtml").setAttribute("href", "https://Zd" + number + "Zd.example/");
+            if (deleted != said) while (said.getFirstChild() != deleted) deleted.appendChild(said.getFirstChild());
+            deleted.insertBefore(
+                    said.getOwnerDocument().createTextNode("Zd" + number + "Zd "), deleted.getFirstChild());
+        }
+    }
+
+    private static List<Element> said(Element element) {
+        List<Element> found = new ArrayList<>();
+        boolean said = false;
+        for (Node n = element.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e) found.addAll(said(e));
+            else if (n.getNodeType() == Node.TEXT_NODE)
+                said |= !n.getNodeValue().isBlank();
+        if (said && !Set.of("sup", "sub", "br").contains(element.getLocalName())) found.add(element);
+        return found;
+    }
+
+    /** Every section of every page: wherever the published page draws a deleted text, ours has the words, once. */
+    @Test
+    void noPageShowsADeletedText() throws Exception {
+        var pages = new StrictPages(Path.of(System.getProperty("forge.cda.samples")), resource("strict-pages"));
+        Set<String> seen = new java.util.HashSet<>();
+        List<String> failures = new ArrayList<>();
+        int drawn = 0;
+        for (var page : pages.pages) {
+            var entry = StrictCatalogue.pinned().entry(page.entry());
+            boolean one = seen.add(page.entry());
+            Set<String> named = one ? named(entry, SECTION) : Set.of(), ids = one ? named(entry, ID) : Set.of();
+            for (boolean whole : new boolean[] {false, true}) {
+                Marked marked = marked(
+                        page.cda(),
+                        named,
+                        ids,
+                        whole ? StrictLostMarksTest::deletedWhole : StrictLostMarksTest::deletedPart);
+                String html;
+                try {
+                    html = CdaStylesheets.renderStrict(marked.cda(), StrictEvidence.OPTIONS)
+                            .html();
+                } catch (org.helex.forge.cda.CdaXmlException ex) {
+                    failures.add(page.name() + " " + whole + ": " + ex.getMessage());
+                    continue;
+                }
+                String strict = page(html).body().text();
+                var drawnPage = page(StrictPages.published(marked.cda()));
+                boolean prefixed = !drawnPage.select("ns|br").isEmpty();
+                String published = drawnPage.body().text();
+                if (html.matches("(?s).*Zd[0-9]+Zd.*")) failures.add(page.name() + " " + whole + ": shows it");
+                if (published.matches("(?s).*Zd[0-9]+Zd.*") && !strict.contains(UNPROCESSED))
+                    failures.add(page.name() + " " + whole + ": gone without a sign");
+                if (whole) continue;
+                for (int i = 0; i < marked.sections().size(); i++) {
+                    int number = i + 11;
+                    String at = page.name() + " " + marked.sections().get(i);
+                    if (strict.matches("(?s).*Ee" + number + "Ee ?Jj.*")) failures.add(at + ": without a sign");
+                    if (!published
+                            .replace(" ", "")
+                            .contains("Ee" + number + "EeZd" + number + "ZdZd" + number + "ZdJj" + number)) continue;
+                    // A line break with its prefix, which no browser knows: the text gives way (HTML policy rule 1).
+                    if (prefixed) continue;
+                    drawn++;
+                    // A page that lists the lines has the words for each.
+                    String once = "Ee" + number + "Ee " + UNPROCESSED + " Jj" + number;
+                    if (!strict.replace(UNPROCESSED + "; " + UNPROCESSED, UNPROCESSED)
+                            .contains(once)) failures.add(at + ": not in its place");
+                }
+            }
+        }
+        Files.write(Path.of("build/deleted.txt"), failures);
+        assertEquals(List.of(), failures.stream().limit(40).toList(), failures.size() + " failures");
+        assertTrue(drawn > 300, drawn + " drawn");
+    }
+
+    /** The patient summary reads the name of an entry without one from the text that it refers to. */
+    @Test
+    void anEntryDoesNotReadADeletedText() throws Exception {
+        var pages = new StrictPages(Path.of(System.getProperty("forge.cda.samples")), resource("strict-pages"));
+        int read = 0;
+        for (var page : pages.pages) {
+            if (!page.name().contains("PatientSummary")) continue;
+            var factory = DocumentBuilderFactory.newInstance();
+            factory.setNamespaceAware(true);
+            var document = factory.newDocumentBuilder().parse(new ByteArrayInputStream(page.cda()));
+            Set<String> referred = new TreeSet<>();
+            var references = document.getElementsByTagNameNS(HL7, "reference");
+            for (int i = 0; i < references.getLength(); i++) {
+                Element reference = (Element) references.item(i);
+                referred.add(reference.getAttribute("value").replaceFirst("^#", ""));
+                Element named = (Element) reference.getParentNode().getParentNode();
+                named.removeAttribute("displayName");
+            }
+            var all = document.getElementsByTagNameNS(HL7, "*");
+            List<String> texts = new ArrayList<>();
+            for (int i = 0; i < all.getLength(); i++) {
+                Element element = (Element) all.item(i);
+                if (element.getAttribute("ID").isEmpty() || !referred.contains(element.getAttribute("ID"))) continue;
+                String text = "Zd" + texts.size() + "Zd";
+                element.setTextContent("");
+                Element deleted = add(element, "content");
+                deleted.setAttribute("revised", "delete");
+                deleted.setTextContent(text);
+                texts.add(text);
+            }
+            var out = new ByteArrayOutputStream();
+            TransformerFactory.newInstance().newTransformer().transform(new DOMSource(document), new StreamResult(out));
+            String published =
+                    page(StrictPages.published(out.toByteArray())).body().text();
+            var result = CdaStylesheets.renderStrict(out.toByteArray(), StrictEvidence.OPTIONS);
+            int drawn = 0;
+            for (String text : texts) {
+                if (published.contains(text)) drawn++;
+                assertTrue(!result.html().contains(text), page.name() + " " + text);
+            }
+            assertTrue(result.unprocessedParts() >= drawn, page.name() + " " + result.unprocessedParts() + " " + drawn);
+            read += drawn;
+        }
+        assertTrue(read > 5, read + " read");
     }
 }
