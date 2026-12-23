@@ -19,6 +19,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /** The certificates and notices: every version of each entry against the published page of its sample documents. */
@@ -1042,6 +1043,36 @@ class StrictCertificatesTest {
         assertTrue(place.find(), code);
         return (sample.substring(0, place.start()) + place.group(1) + value + sample.substring(place.end()))
                 .getBytes(StandardCharsets.UTF_8);
+    }
+
+    /**
+     * The date of an analysis spans a row for each parameter, and strict takes a span of up to 100. With more the
+     * words stand in place of the whole table of the section, the other analyses in it included. From 8.0 on the lab module draws every result.
+     */
+    @ParameterizedTest
+    @CsvSource({"6.1,100", "6.1,101", "7.0,100", "7.0,101", "8.0,101", "9.0,101"})
+    void anAnalysisWithMoreThanAHundredParametersTakesItsTableWithIt(String version, int parameters) throws Exception {
+        String xml = new String(tskWithoutLabs(version), StandardCharsets.UTF_8);
+        String analysis =
+                "<entry><procedure><code code=\"%1$s\" displayName=\"%1$s\"/><effectiveTime value=\"20160601\"/>"
+                        + "%2$s</procedure></entry>";
+        String result = "<entryRelationship><observation><code code=\"P%1$d\" displayName=\"P%1$d\"/>"
+                + "<effectiveTime value=\"20160601\"/><value xsi:type=\"PQ\" value=\"%1$d\" unit=\"g\"/></observation>"
+                + "</entryRelationship>";
+        StringBuilder results = new StringBuilder();
+        for (int i = 0; i < parameters; i++) results.append(result.formatted(70000 + i));
+        String section = "<component xmlns=\"urn:hl7-org:v3\"><section><code code=\"ANA\"/>"
+                + analysis.formatted("Suur", results) + analysis.formatted("Teine", result.formatted(80000))
+                + "</section></component>";
+        String changed =
+                xml.replaceFirst("</(ns:)?structuredBody>", java.util.regex.Matcher.quoteReplacement(section) + "$0");
+        var page = CdaStylesheets.renderStrict(changed.getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS);
+        String text = Jsoup.parse(page.html()).body().text();
+        boolean whole = parameters <= 100 || !version.matches("6.1|7.0");
+        assertEquals(whole ? 0 : 1, page.unprocessedParts());
+        for (int i = 0; i < parameters; i++) assertEquals(whole, text.contains("" + (70000 + i)), text);
+        assertEquals(whole, text.contains("80000"), text);
+        assertEquals(whole, !text.contains("Laboratoorsed uuringud " + WORDS), text);
     }
 
     /** Each finding of a colonoscopy has a row, beside its own site and detail; the page writes the names as one word. */
