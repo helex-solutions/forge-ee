@@ -21,6 +21,7 @@
   - How many times a shock was given is the sum of all counts, or the words when one of them is unknown or no number.
   - A time on another day than the one over the times of the call has its date.
   - The page says that the patient refuses further help only when the document has a refusal that is not denied, stopped or unknown.
+    A statement or a text that may be a refusal, but is not written as one, has [ei saa töödelda] there.
   - A procedure, a medicine or another act of which the document says that it knows nothing has [ei ole märgitud] beside its name.
   - What the document denies (negationInd) or has cancelled is not on the page, which would show it as a fact; after the page
     [ei saa töödelda] stands for it, with the name of what an observation asks.
@@ -99,6 +100,12 @@
     <xsl:sequence select="$fr:start || translate($key, $fr:letters, $fr:signs) || $fr:end"/>
   </xsl:function>
 
+  <!-- Empty brackets that the document has itself have an empty tag, which keeps them on the page. -->
+  <xsl:function name="fr:own" as="xs:string">
+    <xsl:param name="text" as="xs:string"/>
+    <xsl:sequence select="replace($text, '\((\s*\))', '(' || fr:tag('') || '$1')"/>
+  </xsl:function>
+
   <xsl:function name="fr:untagged" as="xs:string">
     <xsl:param name="text" as="xs:string?"/>
     <xsl:sequence select="replace($text, $fr:start || '[^' || $fr:end || ']*' || $fr:end, '')"/>
@@ -140,13 +147,13 @@
   </xsl:template>
 
   <xsl:template match="ns:structuredBody//@displayName[normalize-space(.)] | ns:structuredBody//ns:id/@extension[normalize-space(.)]" mode="fr:tag">
-    <xsl:attribute name="{name()}" select=". || fr:tag(generate-id(..) || (if (name() = 'displayName') then 'n' else 'x'))"/>
+    <xsl:attribute name="{name()}" select="fr:own(.) || fr:tag(generate-id(..) || (if (name() = 'displayName') then 'n' else 'x'))"/>
   </xsl:template>
 
   <!-- The page compares the words of an address, so those have no tag; the address has one as a whole. -->
   <xsl:template match="ns:structuredBody//text()[normalize-space(.)][not(ancestor::ns:addr)]" mode="fr:tag">
     <xsl:variable name="unit" select="ancestor::*[fr:is-text(.)][last()]"/>
-    <xsl:value-of select="."/>
+    <xsl:value-of select="fr:own(.)"/>
     <xsl:if test="ancestor::ns:text/parent::ns:section">
       <!-- The text of a section: the page takes parts of it. -->
       <xsl:value-of select="fr:tag(generate-id())"/>
@@ -183,16 +190,32 @@
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="empty($e/ancestor-or-self::*[fr:denied(.) or fr:is-statement(.) and (@nullFlavor or fr:status(.) = ('aborted', 'held', 'suspended', 'obsolete'))])"/>
   </xsl:function>
-  <!-- A section that has no refusal in the usual form, but a statement that may be one. The page would say nothing of it. -->
+  <!-- The section of a refusal. The page knows it by its exact code alone, which the copy therefore has. -->
+  <xsl:function name="fr:rejects" as="xs:boolean">
+    <xsl:param name="section" as="element()"/>
+    <xsl:sequence select="$section/ns:code/@code ! upper-case(normalize-space(.)) = 'REJECT'"/>
+  </xsl:function>
+  <xsl:template match="ns:section[fr:rejects(.)]/ns:code/@code" mode="fr:page"><xsl:attribute name="code" select="'REJECT'"/></xsl:template>
+  <!-- The refusals in a section of another code or none. -->
+  <xsl:function name="fr:strays" as="element()*">
+    <xsl:param name="section" as="element()"/>
+    <xsl:sequence select="$section[not(fr:rejects(.))]/ns:entry//*[fr:is-statement(.)][ns:code/@code ! upper-case(normalize-space(.)) = 'REJECT']"/>
+  </xsl:function>
+  <!--
+    A section that has no refusal in the usual form, but a statement that may be one, or a text alone, which may tell of one; or a
+    refusal in a section of another kind. The page would say nothing of it.
+  -->
   <xsl:function name="fr:may-refuse" as="xs:boolean">
     <xsl:param name="section" as="element()"/>
-    <xsl:sequence select="fr:no-refusal($section) and exists($section/ns:entry//*[fr:is-statement(.)][not(self::ns:organizer and .//*[fr:is-statement(.)])][fr:stands(.)])"/>
+    <xsl:sequence select="exists(fr:strays($section)[fr:stands(.)]) or fr:no-refusal($section) and (
+        exists($section/ns:entry//*[fr:is-statement(.)][not(self::ns:organizer and .//*[fr:is-statement(.)])][fr:stands(.)])
+        or exists($section/ns:text[normalize-space(.) or .//ns:renderMultiMedia]) and empty($section/ns:entry//*[fr:is-statement(.)]))"/>
   </xsl:function>
   <xsl:function name="fr:no-refusal" as="xs:boolean">
     <xsl:param name="section" as="element()"/>
-    <xsl:sequence select="$section/ns:code/@code = 'REJECT' and not($section/ns:entry/ns:act/fr:refuses(.) = true())"/>
+    <xsl:sequence select="fr:rejects($section) and not($section/ns:entry/ns:act/fr:refuses(.) = true())"/>
   </xsl:function>
-  <xsl:template match="ns:section[fr:no-refusal(.)] | ns:section[ns:code/@code = 'REJECT']/ns:entry[ns:act[not(fr:refuses(.))]]" mode="fr:page" priority="5"/>
+  <xsl:template match="ns:section[fr:no-refusal(.)] | ns:section[fr:rejects(.)]/ns:entry[ns:act[not(fr:refuses(.))]]" mode="fr:page" priority="5"/>
 
   <xsl:template match="div[contains-token(@class, 'print-visiidi-tulemus')]//td" mode="fr:clean">
     <xsl:param name="may-refuse" as="xs:boolean" tunnel="yes"/>
@@ -220,7 +243,8 @@
   <!-- One of which the document says that it knows nothing (nullFlavor on the whole statement). The page shows it as done. -->
   <xsl:function name="fr:unknown" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="exists($e[self::ns:procedure or self::ns:substanceAdministration or self::ns:act]/@nullFlavor)"/>
+    <xsl:sequence select="exists($e[self::ns:procedure or self::ns:substanceAdministration or self::ns:act
+        or (self::ns:observation or self::ns:encounter) and ancestor::ns:section[1][fr:rejects(.)]]/@nullFlavor)"/>
   </xsl:function>
 
   <!-- What stands beside the name of a procedure or a medicine. -->
@@ -290,6 +314,8 @@
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="kind" select="fr:kind($e)"/>
     <xsl:perform-sort select="root($e)//ns:section[ns:code/@code = 'CPR']//(ns:procedure | ns:observation)[fr:kind(.) = $kind][not(ancestor-or-self::*[fr:denied(.)])]">
+      <!-- One of which the document knows nothing gives way to another. -->
+      <xsl:sort select="exists(@nullFlavor)"/>
       <xsl:sort select="empty(fr:place(.))"/>
       <xsl:sort select="empty(fr:moment(string(fr:place(.))))"/>
       <xsl:sort select="string(fr:moment(string(fr:place(.)))[3])"/>
@@ -301,7 +327,9 @@
     <xsl:variable name="all" select="fr:kin($e)"/>
     <!-- One without a time that can be read may have been earlier. -->
     <xsl:variable name="dated" select="count($all[exists(fr:moment(string(fr:place(.))))])"/>
-    <xsl:variable name="which" select="if ($dated = count($all)) then 'esimene' else if ($dated gt 0) then 'varaseim teadaoleva ajaga' else 'üks'"/>
+    <xsl:variable name="moment" select="string(fr:moment(string(fr:place($all[1])))[3])"/>
+    <xsl:variable name="earlier" select="$all[position() gt 1]/string(fr:moment(string(fr:place(.)))[3])[. != ''] ! (. lt $moment) = true()"/>
+    <xsl:variable name="which" select="if ($earlier) then 'üks' else if ($dated = count($all)) then 'esimene' else if ($dated gt 0) then 'varaseim teadaoleva ajaga' else 'üks'"/>
     <xsl:sequence select="string-join((if (count($all) gt 1) then $which || ' ' || count($all) || '-st, ülejäänud lehe lõpus' else (),
         fr:failure($e), $fr:NONE[fr:unknown($e)]), '; ')[. != '']"/>
   </xsl:function>
@@ -367,14 +395,25 @@
     <xsl:variable name="scope" select="ancestor::ns:observation[ns:interpretationCode/@code = ('12.24', '12.25', '13.3')][1]"/>
     <xsl:attribute name="code" select="if ($scope and not(fr:pressure($scope) intersect ../..)) then 'other' else ."/>
   </xsl:template>
-  <!-- A denied diastolic one has the words in its place, beside the systolic one of the same measuring: "130/" looks cut off. -->
-  <xsl:template match="ns:structuredBody//ns:observation[fr:denied(.)][ns:interpretationCode/@code = '12.24.8.2']" mode="fr:page" priority="4">
-    <xsl:variable name="pressure" select="fr:pressure(ancestor::ns:observation[ns:interpretationCode/@code = ('12.24', '12.25', '13.3')][1])"/>
-    <xsl:if test="$pressure and not($pressure/ns:interpretationCode/@code = '12.24.8.2') and fr:battery($pressure[1]) = fr:battery(.)">
-      <xsl:copy>
-        <xsl:for-each select="ns:interpretationCode[1]"><xsl:copy><xsl:copy-of select="@code"/></xsl:copy></xsl:for-each>
-        <xsl:for-each select="ns:value[1]"><xsl:copy><xsl:attribute name="value" select="$fr:UNREADABLE"/></xsl:copy></xsl:for-each>
-      </xsl:copy>
+  <!--
+    "130/" looks cut off. So beside the systolic one a denied diastolic one of the same measuring has the words in its place,
+    and one that a state does not have the sign; the page has the stroke there in any case.
+  -->
+  <xsl:template match="ns:structuredBody//ns:observation[ns:interpretationCode/@code = '12.24.8.1']" mode="fr:page" priority="1">
+    <xsl:variable name="scope" select="ancestor::ns:observation[ns:interpretationCode/@code = ('12.24', '12.25', '13.3')][1]"/>
+    <xsl:variable name="pressure" select="fr:pressure($scope)"/>
+    <xsl:next-match/>
+    <xsl:if test=". is $pressure[1] and not($pressure[ns:value]/ns:interpretationCode/@code = '12.24.8.2')">
+      <xsl:variable name="denied" select="$scope//ns:observation[ns:interpretationCode/@code = '12.24.8.2'][ancestor-or-self::*[fr:denied(.)]][fr:battery(.) = fr:battery($pressure[1])]"/>
+      <xsl:if test="$denied or $scope/ns:interpretationCode/@code = ('12.24', '12.25')">
+        <!-- A copy of the systolic one with another code and value; one without a value has no stroke after it either. -->
+        <xsl:for-each select="current()[ns:value]">
+          <xsl:copy>
+            <xsl:for-each select="ns:interpretationCode[1]"><xsl:copy><xsl:attribute name="code" select="'12.24.8.2'"/></xsl:copy></xsl:for-each>
+            <xsl:for-each select="ns:value[1]"><xsl:copy><xsl:attribute name="value" select="if ($denied) then $fr:UNREADABLE else $fr:NONE"/></xsl:copy></xsl:for-each>
+          </xsl:copy>
+        </xsl:for-each>
+      </xsl:if>
     </xsl:if>
   </xsl:template>
   <!-- The page writes the number alone, and nothing for one that is unknown. -->
@@ -487,7 +526,9 @@
     <xsl:variable name="clean">
       <xsl:apply-templates select="$page" mode="fr:clean">
         <xsl:with-param name="rest" select="$rest" tunnel="yes"/>
-        <xsl:with-param name="may-refuse" select="$tagged//ns:structuredBody//ns:section/fr:may-refuse(.) = true()" tunnel="yes"/>
+        <xsl:with-param name="may-refuse" select="
+            $tagged//ns:structuredBody//ns:section/fr:may-refuse(.) = true()
+            and not($tagged//ns:structuredBody//ns:section[fr:rejects(.)]/ns:entry/ns:act/fr:refuses(.) = true())" tunnel="yes"/>
       </xsl:apply-templates>
     </xsl:variable>
     <xsl:apply-templates select="$clean" mode="fr:place"/>
@@ -510,7 +551,9 @@
   <!-- Two values that the page writes with nothing between them have a semicolon there, and brackets round nothing are left out. -->
   <xsl:template match="text()" mode="fr:clean">
     <xsl:if test="matches(., '^[\p{L}\p{N}\[' || $fr:UNREADABLE || ']') and preceding-sibling::node()[1][self::span][matches(string(.), '[\p{L}\p{N}' || $fr:end || ']$')]"><xsl:text> </xsl:text></xsl:if>
-    <xsl:value-of select="fr:untagged(replace(replace(., '(^|\d|' || $fr:end || ') \(\s*\)', '$1'), $fr:end || '([\p{L}\p{N}\[' || $fr:UNREADABLE || '])', $fr:end || '; $1'))"/>
+    <!-- After the page there are only the words of the document. -->
+    <xsl:variable name="full" select="if (ancestor::body) then replace(., '(^|\d|' || $fr:end || ') \(\s*\)', '$1') else string(.)"/>
+    <xsl:value-of select="fr:untagged(replace($full, $fr:end || '([\p{L}\p{N}\[' || $fr:UNREADABLE || '])', $fr:end || '; $1'))"/>
   </xsl:template>
   <xsl:template match="b[ends-with(string(preceding-sibling::node()[1]), $fr:end)][matches(., '^[\p{L}\p{N}]')]" mode="fr:clean">
     <xsl:text>; </xsl:text>
@@ -952,7 +995,7 @@
       <xsl:variable name="text" select="ns:text[normalize-space(.) or .//ns:renderMultiMedia]"/>
       <xsl:if test="$items or $text or fr:no-refusal(.)">
         <!-- The title of a refusal says that the patient refuses, so without a valid one it is not the heading. -->
-        <h4><xsl:value-of select="($fr:REFUSAL[fr:no-refusal(current())], ns:title/normalize-space(.), ns:code/@displayName/string(), ns:code/@code/string())[normalize-space(.)][1]"/></h4>
+        <h4><xsl:value-of select="($fr:REFUSAL[fr:no-refusal(current()) or current()[ns:entry][every $entry in ns:entry satisfies $entry//* intersect fr:strays(current())]], ns:title/normalize-space(.), ns:code/@displayName/string(), ns:code/@code/string())[normalize-space(.)][1]"/></h4>
         <xsl:if test="$items"><ul><xsl:copy-of select="$items"/></ul></xsl:if>
         <xsl:if test="not($items) and fr:no-refusal(.)"><p><xsl:value-of select="$fr:NONE"/></p></xsl:if>
         <xsl:if test="$text">
@@ -1024,14 +1067,14 @@
       <xsl:variable name="names" select="(ns:interpretationCode, ns:code)[1]"/>
       <xsl:variable name="name" select="$names/fr:coded(.)"/>
       <xsl:choose>
-        <xsl:when test="ancestor-or-self::*[. >> $here][fr:denied(.)]">
+        <xsl:when test="ancestor-or-self::*[. >> $here or . is $here][fr:denied(.)]">
           <!-- What an observation asks is no claim; the name of a procedure or a medicine is. -->
           <li><xsl:if test="fr:asked(.)"><b><xsl:value-of select="fr:asked(.)"/></b>: </xsl:if><xsl:value-of select="$fr:UNREADABLE"/></li>
         </xsl:when>
         <xsl:otherwise>
           <xsl:variable name="said-facts" select="fr:facts(.)"/>
           <!-- A question without an answer, whose name alone would read as a yes. -->
-          <xsl:variable name="facts" select="$said-facts, map{'text': $fr:NONE, 'keys': ()}[$s/self::ns:observation[not(ns:value)][not(.//*[fr:is-statement(.)])]]
+          <xsl:variable name="facts" select="$said-facts, map{'text': $fr:NONE, 'keys': ()}[$s/self::ns:observation[not(ns:value)][not(.//*[fr:is-statement(.)])][not(fr:unknown(.))]]
               [every $fact in $said-facts satisfies $fact?label = 'Aeg']"/>
           <xsl:variable name="lost" select="$facts[empty(?keys) or (some $key in ?keys satisfies not($shown($key)))]
               [not(fr:site-is-a-row($s) and ?label = 'Koht' and exists($s/ns:value) and $shown($s/ns:value[1]/@fr-id || 'v'))]
