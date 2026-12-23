@@ -399,6 +399,108 @@ class LabViewEquivalenceTest {
         assertEquals(1, LabTable.unshown(gone));
     }
 
+    /** A document whose lab section has this entry alone. */
+    private static byte[] withEntry(String entry) throws Exception {
+        String document = Files.readString(documents().get("case__twin-number-in-part"));
+        int from = document.indexOf("<entry typeCode=\"COMP\">"), to = document.lastIndexOf("</entry>") + 8;
+        assertTrue(from > 0 && to > from, "the case has an entry");
+        return (document.substring(0, from) + entry + document.substring(to)).getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** An analysis of this status at each of the three levels of the table, with these values, and one beside it. */
+    private static List<String> atEachLevel(String status, String values) {
+        String code = "<code code=\"X\" displayName=\"uuritav\"/>", ana = "<code code=\"ANA\"/>";
+        String state = "<statusCode code=\"" + status + "\"/>", time = "<effectiveTime value=\"201405161030\"/>";
+        String panel = "<procedure>" + "<code code=\"Y\" displayName=\"paneel\"/><statusCode code=\"completed\"/>";
+        String open = "<entryRelationship><observation>", close = "</observation></entryRelationship>";
+        String inner = open + ana + values + close;
+        String beside = "<entry typeCode=\"COMP\"><procedure><code code=\"Z\" displayName=\"teine\"/>"
+                + "<statusCode code=\"completed\"/>" + time + open + ana
+                + "<value xsi:type=\"PQ\" value=\"77.7\" unit=\"g/L\"/>" + close + "</procedure></entry>";
+        return List.of(
+                "<entry typeCode=\"COMP\"><procedure>" + code + state + time + inner + "</procedure></entry>" + beside,
+                "<entry typeCode=\"COMP\">" + panel + time + open + code + state + inner + close
+                        + "</procedure></entry>" + beside,
+                "<entry typeCode=\"COMP\">" + panel + time + "<entryRelationship>" + panel
+                        + "<entryRelationship><procedure>"
+                        + code + state + inner + "</procedure></entryRelationship></procedure></entryRelationship>"
+                        + "</procedure></entry>" + beside);
+    }
+
+    private static final String TWO_UNITS =
+            "<value xsi:type=\"ED\">21.0</value><value xsi:type=\"PQ\" unit=\"%\"/><value xsi:type=\"PQ\" unit=\"g/L\"/>";
+
+    private static final String RANGE =
+            "<value xsi:type=\"IVL_PQ\" unit=\"%\"><low value=\"3\"/><high value=\"5\"/></value>";
+
+    /** It is no fault of the module: the words stand for the reference, and the rest of the table is drawn. */
+    @Test
+    void anAnalysisWithoutAResultMayHaveTwoReferences() throws Exception {
+        String one = "<referenceRange><observationRange>" + RANGE, end = "</observationRange></referenceRange>";
+        for (String two : List.of(one + RANGE + end, one + end + one + end))
+            for (String entry : atEachLevel("completed", two)) {
+                String html = run(withEntry(entry)).html();
+                assertTrue(html.contains("77.7"), entry);
+                assertEquals(
+                        1,
+                        LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())),
+                        entry);
+            }
+    }
+
+    /** The word stands for the status, which can be read whatever the results are. */
+    @Test
+    void aCancelledAnalysisSaysSoAlsoWhenItsResultsCannotBeRead() throws Exception {
+        for (String entry : atEachLevel("nullified", TWO_UNITS)) {
+            String html = run(withEntry(entry)).html();
+            assertTrue(html.contains("t\u00FChistatud"), entry);
+            assertEquals(
+                    0, LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())), entry);
+        }
+        for (String status : List.of("completed", "active", "aborted"))
+            for (String entry : atEachLevel(status, TWO_UNITS)) {
+                String html = run(withEntry(entry)).html();
+                assertTrue(html.contains("77.7"), "only that result gives way: " + entry);
+                assertEquals(
+                        1,
+                        LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())),
+                        entry);
+            }
+    }
+
+    /** A result between the part of a bound that is read and the whole of it would have the wrong mark, or none. */
+    @Test
+    void aBoundOnOneSideThatIsReadInPartIsRefused() throws Exception {
+        for (String[] side : new String[][] {{"low", "3,5", "3.2"}, {"high", "5,1", "5.05"}})
+            for (String result : List.of(
+                    "<value xsi:type=\"PQ\" value=\"" + side[2] + "\"/>",
+                    "<value xsi:type=\"ST\">" + side[2] + "</value>")) {
+                String values = result + "<referenceRange><observationRange><value xsi:type=\"IVL_PQ\"><" + side[0]
+                        + " value=\"" + side[1] + "\"/></value></observationRange></referenceRange>";
+                String refusal =
+                        run(withEntry(atEachLevel("completed", values).get(0))).refusal();
+                assertTrue(
+                        refusal != null && refusal.contains("a result or a bound that is not a plain number"),
+                        values + refusal);
+            }
+    }
+
+    /** The published health certificates write a result of a sub-analysis into it, as a text and a value for its unit. */
+    @Test
+    void aSubAnalysisMayHoldAResultAndItsUnitItself() throws Exception {
+        String values = "<value xsi:type=\"ED\">21.0</value><value xsi:type=\"PQ\" unit=\"%\"/>"
+                + "<referenceRange><observationRange>" + RANGE + "</observationRange></referenceRange>";
+        String entry = atEachLevel("completed", "")
+                .get(1)
+                .replace(
+                        "<entryRelationship><observation><code code=\"ANA\"/></observation></entryRelationship>",
+                        values);
+        assertTrue(entry.contains("21.0"), entry);
+        String html = run(withEntry(entry)).html();
+        assertTrue(html.contains("<strong>21.0</strong> (!)"), html);
+        assertEquals(0, LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())));
+    }
+
     /** The words for a result in another unit: Estonian, unless the document is Russian or English. */
     @Test
     void theWordsForAnotherUnitFollowTheLanguageOfTheDocument() throws Exception {
@@ -420,6 +522,12 @@ class LabViewEquivalenceTest {
             assertTrue(html.contains("4.0 " + language.getValue()), language.getKey());
             for (String other : List.of("[võrdlemata", "[не сравнивалось", "[not compared"))
                 assertEquals(language.getValue().startsWith(other), html.contains(other), language + " " + other);
+            String less = Files.readString(documents().get("case__defect-text-results"));
+            int from = less.indexOf(code) + code.length();
+            html = run((less.substring(0, from) + language.getKey() + less.substring(less.indexOf('"', from)))
+                            .getBytes(StandardCharsets.UTF_8))
+                    .html();
+            assertTrue(html.contains("1 000 " + language.getValue().replaceFirst(":[^]]*", "")), language.getKey());
         }
     }
 

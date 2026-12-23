@@ -1,0 +1,15 @@
+# No answer is not "no", and neither is an answer that cannot be read. The answer "1" means yes.
+# The older declaration is shown.
++ Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
++ Vastus: [ei ole märgitud]
+- Vastus: Ei
++ Vastus: [ei ole märgitud]
+- Vastus: Ei
++ Vastus: [ei ole märgitud]
+- Vastus: Ei
++ Vastus: [ei saa töödelda]
+- Vastus: Ei
++ Vastus: Jah
++ Tervisedeklaratsiooni kuupäev: 10.01.2023
++ [Terviserisk | Vastus | Täpsustus | Vastus]
+== lab

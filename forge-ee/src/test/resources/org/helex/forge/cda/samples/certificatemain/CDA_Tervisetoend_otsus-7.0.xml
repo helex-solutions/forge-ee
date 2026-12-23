@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/certificatemain.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Mall: Tehniline dokumendi tüüp -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Mall: Standardi versiooni number: Tervisetõendi otsus, versioon 1-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.249.1"/>
+	<!-- Mall: Dokumendi number -->
+	<!-- Dokumendi numbri OID ja dokumendi number peavad moodustama unikaalse kombinatsiooni üle kõikide TIS dokumentide. TIS-i poolt genereeritud tervisetõendi otsuse numbri OID on 1.3.6.1.4.1.28284.6.2.4.86-->
+	<id root="1.3.6.1.4.1.28284.6.2.4.86" extension="20247b5d-fe33-3338-8bf6-1a61df212345"/>
+	<!-- Mall: Dokumendi tüüp, 82 alamood. Näiteks: 82.1 - Otsus mootorsõidukijuhi kasutusalal  -->
+	<code code="82.1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.2" codeSystemName="Dokumendi tüüp" displayName="Otsus mootorsõidukijuhi kasutusalal"/>
+	<!-- Mall: Pealkiri -->
+	<title>Tervisetõendi otsus</title>
+	<!-- Mall: Kehtivuse vahemik -->
+	<!-- Tervisetõendi otsuse väljastamise aeg ja kehtivuse lõpp. Eitava otsuse korral kehtivuse lõpp võib puududa-->
+	<effectiveTime xsi:type="IVL_TS">
+		<low value="20130115145030"/>
+		<high value="20230114"/>
+	</effectiveTime>
+	<!--Mall: Konfidentsiaalsus-->
+	<!-- konfidentsiaalsuse tunnus patsiendile-->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<!--konfidentsiaalsuse tunnus eestkostjale/usaldusisikule-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<!--konfidentsiaalsuse tunnus arstile-->
+		<translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</confidentialityCode>
+	<!-- Mall: Keel -->
+	<languageCode code="EST"/>
+	<!--Mall: Versiooni number-->
+	<versionNumber value="1"/>
+	<!-- Mall: Patsient_tervisetõend-->
+	<recordTarget typeCode="RCT">
+		<!-- Dokumendiga seotud patsiendi roll -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- Patsiendi isikukood -->
+			<!-- OID sõltub, kas tegu on Eesti isikukoodi omava isiku või välisriigi isikuga-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<!-- Patsiendi tegelik aadress PP-st või viimasest meditsiinidokumendist. Kui puudub, siis RR aadress-->
+			<addr use="PHYS">
+				<!-- riigi kood -->
+				<country>EST</country>
+				<county>Harju maakond</county>
+				<city>Tallinn</city>
+				<!-- streetAddressLine kasutatakse mitte-struktureeritud aadressi korral-->
+				<!--<streetAddressLine>Toompuiestee 12-2, Tallinn, 50706 Harju, Eesti</streetAddressLine>-->
+				<streetName>Toompuiestee</streetName>
+				<houseNumber>12</houseNumber>-->
+				<additionalLocator>2</additionalLocator>
+				<!-- EHAK klassifikaatori kood-->
+				<unitID>0298</unitID>
+				<postalCode>10137</postalCode>
+			</addr>
+			<!--Patsiendi kontaktandmed Patsiendiportaalist või viimasest meditsiinidokumendist-->
+			<telecom value="tel:+3725000006"/>
+			<telecom value="mailto:ly.cuusk@example.org"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- Patsiendi nimi RR-st või viimasest meditsiinidokumendist (välisriigi isik)-->
+				<name>
+					<!-- Eesnimi -->
+					<given>Ly</given>
+					<!-- Perekonnanimi -->
+					<family>Cuusk</family>
+				</name>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- Mall: Tervishoiutöötaja_autor (kinnitatud otsuse korral)-->
+	<author typeCode="AUT">
+		<!-- dokumendi koostamise aeg-->
+		<time value="20130115145030"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- dokumendi koostaja tervishoiutöötaja (arsti) kood-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90001"/>
+			<!-- NB! CDA skeemi laiendus COCT_MT090000UV01.LicensedEntity -->
+			<ext:asLicencedEntity ext:HL7-ClassName="LIC" ext:HL7-Domain="PRPM_RM000000" ext:realmCode="EE">
+				<!-- Eriala kood ja nimetus-->
+				<ext:id root="1.3.6.1.4.1.28284.6.2.1.4.1" extension="E300" assigningAuthorityName="peremeditsiin"/>
+			</ext:asLicencedEntity>
+			<!-- tervishoiutöötaja tüüp (tehniline kood)-->
+			<code code="DOCTOR" codeSystem="1.3.6.1.4.1.28284.6.2.2.15.1" codeSystemName="Tervishoiutöötajate tüüp" displayName="arst"/>
+			<!-- tervishoiutöötaja nime algus-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- tervishoiutöötaja eesnimi -->
+					<given>Mari</given>
+					<!-- tervishoiutöötaja perekonnanimi-->
+					<family>Mänd</family>
+				</name>
+			</assignedPerson>
+			<!-- tervishoiutöötaja nime lõpp-->
+			<!-- MALL: Tervishoiuasutus_autor-->
+			<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<!--TTO registrikood-->
+				<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+				<!--TTO litsentsi nr-->
+				<id root="1.3.6.1.4.1.28284.1" extension="L01730"/>
+				<!--TTO nimi-->
+				<name>OÜ Järveotsa Perearstikeskus</name>
+				<!--TTO kontaktid-->
+				<telecom value="tel:+3725000004"/>
+				<telecom value="fax:+3725000008"/>
+				<telecom value="mailto:tohter@example.org"/>
+				<!--TTO aadress-->
+				<addr use="PHYS">
+					<country>EST</country>
+					<county>Harjumaa</county>
+					<city>Tallinn</city>
+					<streetAddressLine>Ehitajate tee 137</streetAddressLine>
+					<additionalLocator>Kabinet 302</additionalLocator>
+					<unitID>37784</unitID>
+					<postalCode>13517</postalCode>
+				</addr>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- Mall: Vastutaja -->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja asutuse (TTO) registrikood-->
+				<id root="1.3.6.1.4.1.28284.4" extension="10614298"/>
+				<!-- vastutaja asutuse nimetus -->
+				<name>OÜ Järveotsa Perearstikeskus</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!--Mall: Tervisetõendi kasutusala [1..*]-->
+	<documentationOf typeCode="DOC">
+		<serviceEvent classCode="ACT" moodCode="EVN">
+			<!--Tervisetõendi otsuse number-->
+			<id root="1.3.6.1.4.1.28284.6.2.4.86" extension="20247b5d-fe33-3338-8bf6-1a61df212345"/>
+			<!--Kasutusala klassifikaatorist "Tervisetõendi kasutusala" [1]-->
+			<code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.270.1" codeSystemName="Tervisetõendi kasutusala" displayName="mootorsõidukijuht"/>
+		</serviceEvent>
+	</documentationOf>
+	<!--Mall: Seotud dokument [1]-->
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!-- Mall: Tervisetõend (CDA) Otsus sektsioon-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- mis tüüpi sektsiooniga on tegu: "TTDEC"-->
+					<code code="TTDEC" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.3" codeSystemName="Sektsiooni kodeering" displayName="Tervisetõendi otsus"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Tervisetõendi otsus</title>
+					<!-- tekstilise kirjelduse algus-->
+					<text>
+						<paragraph>
+							<caption>Otsus</caption>
+							<content>JAH tingimustega, 15.01.2013 - 14.01.2023</content>
+							<!--<content>Põhjendus</content>-->
+						</paragraph>
+						<list>
+							<caption>Mootorsõidukijuhi meditsiinilised piirangud</caption>
+							<item>Prillid või kontaktläätsed</item>
+							<item>kuuldeaparaat ühe kõrva jaoks</item>
+						</list>
+					</text>
+					<!-- tekstilise kirjelduse lõpp-->
+					<!-- Mall: Tõendi otsus-->
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN">
+							<!-- Otsus-->
+							<code code="2" codeSystem="1.3.6.1.4.1.28284.6.2.1.259.1" codeSystemName="Arsti otsus" displayName="Jah tingimustega"/>
+							<!--EI otsuse korral põhjendus - standardlause
+							<text>Patsiendi terviseseisund ei vasta tervisetõendi nõuetele</text>-->
+							<!-- tervisetõendi kehtivuse algus ja lõpp st tervisetõendi väljastamise kuupäev ja kehtivuse lõpp-->
+							<effectiveTime xsi:type="IVL_TS">
+								<low value="20130115145030"/>
+								<high value="20230114"/>
+							</effectiveTime>
+							<!--Mall: Meditsiinilised piirangud Jah tingimustega otsuse korral (0..mitu)-->
+							<precondition>
+								<criterion classCode="COND" moodCode="EVN.CRT">
+									<code code="01.06 " codeSystem="1.3.6.1.4.1.28284.6.2.1.260.1" codeSystemName="Mootorsõidukijuhi meditsiinilised piirangud" displayName="Prillid või kontaktläätsed" xsi:type="CD"/>
+								</criterion>
+							</precondition>
+							<!--Mall: Meditsiinilised piirangud-->
+							<precondition>
+								<criterion classCode="COND" moodCode="EVN.CRT">
+									<code code="02.01" codeSystem="1.3.6.1.4.1.28284.6.2.1.260.1" codeSystemName="Mootorsõidukijuhi meditsiinilised piirangud" displayName="kuuldeaparaat ühe kõrva jaoks" xsi:type="CD"/>
+								</criterion>
+							</precondition>
+						</act>
+					</entry>
+				</section>
+			</component>
+			<!-- OTSUS LÕPP-->
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>

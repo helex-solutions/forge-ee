@@ -1595,8 +1595,521 @@
        "results": [
         {
          "value": {
-          "text": "21,0",
-          "raw": "21,0"
+          "text": "9,5",
+          "raw": "9,5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "koma",
+        "raw": "koma"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9,5",
+          "raw": "9,5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "koma",
+        "raw": "koma"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9,5",
+          "raw": "9,5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "koma normis",
+        "raw": "koma normis"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3,6",
+          "raw": "3,6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "koma normis",
+        "raw": "koma normis"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3,6",
+          "raw": "3,6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "koma normis",
+        "raw": "koma normis"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3,6",
+          "raw": "3,6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "koma nullist",
+        "raw": "koma nullist"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "0,125",
+          "raw": "0,125"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "koma nullist",
+        "raw": "koma nullist"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "0,125",
+          "raw": "0,125"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "koma nullist",
+        "raw": "koma nullist"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "0,125",
+          "raw": "0,125"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "koma ja miinus",
+        "raw": "koma ja miinus"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "-0,125",
+          "raw": "-0,125"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "koma ja miinus",
+        "raw": "koma ja miinus"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "-0,125",
+          "raw": "-0,125"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "koma ja miinus",
+        "raw": "koma ja miinus"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "-0,125",
+          "raw": "-0,125"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "tuhat",
+        "raw": "tuhat"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1,234 [võrdlemata]",
+          "raw": "1,234 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -1631,14 +2144,14 @@
        "level": 2,
        "shape": 2,
        "name": {
-        "text": "koma",
-        "raw": "koma"
+        "text": "tuhat",
+        "raw": "tuhat"
        },
        "results": [
         {
          "value": {
-          "text": "21,0",
-          "raw": "21,0"
+          "text": "1,234 [võrdlemata]",
+          "raw": "1,234 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -1688,14 +2201,14 @@
        "level": 3,
        "shape": 2,
        "name": {
-        "text": "koma",
-        "raw": "koma"
+        "text": "tuhat",
+        "raw": "tuhat"
        },
        "results": [
         {
          "value": {
-          "text": "21,0",
-          "raw": "21,0"
+          "text": "1,234 [võrdlemata]",
+          "raw": "1,234 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -1715,14 +2228,14 @@
        "level": 1,
        "shape": 2,
        "name": {
-        "text": "märk",
-        "raw": "märk"
+        "text": "tuhat plussiga",
+        "raw": "tuhat plussiga"
        },
        "results": [
         {
          "value": {
-          "text": ">100",
-          "raw": ">100"
+          "text": "+1,234 [võrdlemata]",
+          "raw": "+1,234 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -1757,14 +2270,14 @@
        "level": 2,
        "shape": 2,
        "name": {
-        "text": "märk",
-        "raw": "märk"
+        "text": "tuhat plussiga",
+        "raw": "tuhat plussiga"
        },
        "results": [
         {
          "value": {
-          "text": ">100",
-          "raw": ">100"
+          "text": "+1,234 [võrdlemata]",
+          "raw": "+1,234 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -1814,14 +2327,14 @@
        "level": 3,
        "shape": 2,
        "name": {
-        "text": "märk",
-        "raw": "märk"
+        "text": "tuhat plussiga",
+        "raw": "tuhat plussiga"
        },
        "results": [
         {
          "value": {
-          "text": ">100",
-          "raw": ">100"
+          "text": "+1,234 [võrdlemata]",
+          "raw": "+1,234 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -1831,6 +2344,780 @@
        "reference": {
         "text": "3.5 - 7.5",
         "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "alla",
+        "raw": "alla"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5 [võrdlemata]",
+          "raw": "<5 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "alla",
+        "raw": "alla"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5 [võrdlemata]",
+          "raw": "<5 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "alla",
+        "raw": "alla"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5 [võrdlemata]",
+          "raw": "<5 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "%",
+        "raw": "%"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "üle piiri",
+        "raw": "üle piiri"
+       },
+       "results": [
+        {
+         "value": {
+          "text": ">100 [võrdlemata]",
+          "raw": ">100 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "üle piiri",
+        "raw": "üle piiri"
+       },
+       "results": [
+        {
+         "value": {
+          "text": ">100 [võrdlemata]",
+          "raw": ">100 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "üle piiri",
+        "raw": "üle piiri"
+       },
+       "results": [
+        {
+         "value": {
+          "text": ">100 [võrdlemata]",
+          "raw": ">100 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "tühik",
+        "raw": "tühik"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1 000 [võrdlemata]",
+          "raw": "1 000 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "tühik",
+        "raw": "tühik"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1 000 [võrdlemata]",
+          "raw": "1 000 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "tühik",
+        "raw": "tühik"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1 000 [võrdlemata]",
+          "raw": "1 000 [võrdlemata]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "alla teises ühikus",
+        "raw": "alla teises ühikus"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5 [võrdlemata: erinev ühik]",
+          "raw": "<5 [võrdlemata: erinev ühik]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "g/L",
+        "raw": "g/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5 %",
+        "raw": "3.5 - 7.5 %"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "alla teises ühikus",
+        "raw": "alla teises ühikus"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5 [võrdlemata: erinev ühik]",
+          "raw": "<5 [võrdlemata: erinev ühik]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "g/L",
+        "raw": "g/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5 %",
+        "raw": "3.5 - 7.5 %"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 1,
+       "name": {
+        "text": "alla teises ühikus",
+        "raw": "alla teises ühikus"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5 [võrdlemata: erinev ühik]",
+          "raw": "<5 [võrdlemata: erinev ühik]"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "g/L",
+        "raw": "g/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5 %",
+        "raw": "3.5 - 7.5 %"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "alla tekstväärtusega",
+        "raw": "alla tekstväärtusega"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5",
+          "raw": "<5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "vt markust",
+        "raw": "vt markust\n"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "alla tekstväärtusega",
+        "raw": "alla tekstväärtusega"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5",
+          "raw": "<5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "vt markust",
+        "raw": "vt markust\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "alla tekstväärtusega",
+        "raw": "alla tekstväärtusega"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5",
+          "raw": "<5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "vt markust",
+        "raw": "vt markust\n"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "alla tekstiga",
+        "raw": "alla tekstiga"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5",
+          "raw": "<5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "vt markust",
+        "raw": "vt markust"
+       },
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "paneel",
+        "raw": "paneel"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 2,
+       "name": {
+        "text": "alla tekstiga",
+        "raw": "alla tekstiga"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5",
+          "raw": "<5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "vt markust",
+        "raw": "vt markust"
+       },
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "culture",
+        "raw": "culture"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "16.05.2014 10:30",
+        "raw": "16.05.2014 10:30"
+       }
+      },
+      {
+       "level": 2,
+       "shape": 3,
+       "name": {
+        "text": "samastamine",
+        "raw": "samastamine"
+       },
+       "results": [],
+       "unit": null,
+       "reference": null,
+       "time": {
+        "text": "",
+        "raw": ""
+       }
+      },
+      {
+       "level": 3,
+       "shape": 2,
+       "name": {
+        "text": "alla tekstiga",
+        "raw": "alla tekstiga"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<5",
+          "raw": "<5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "vt markust",
+        "raw": "vt markust"
        },
        "time": {
         "text": "",

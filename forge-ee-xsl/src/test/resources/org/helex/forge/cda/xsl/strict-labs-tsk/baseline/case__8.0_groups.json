@@ -1,0 +1,378 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "21.05.2014 | "
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "no specimen",
+        "raw": "no specimen"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "10",
+          "raw": "10"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "20.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "hour alone",
+        "raw": "hour alone"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "9",
+          "raw": "9"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "19.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "day alone",
+        "raw": "day alone"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "8",
+          "raw": "8"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "18.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "no sample date",
+        "raw": "no sample date"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "7",
+          "raw": "7"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "17.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "blood, other day",
+        "raw": "blood, other day"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5",
+          "raw": "5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "16.05.2014 | "
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "no material",
+        "raw": "no material"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "6",
+          "raw": "6"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "16.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "blood, other report",
+        "raw": "blood, other report"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "16.05.2014 | SEERUM"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "serum, same day",
+        "raw": "serum, same day"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3",
+          "raw": "3"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": "16.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "blood",
+        "raw": "blood"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1",
+          "raw": "1"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "blood too",
+        "raw": "blood too"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "2",
+          "raw": "2"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      }
+     ]
+    },
+    {
+     "date": {
+      "text": " | "
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "no time",
+        "raw": "no time"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "11",
+          "raw": "11"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "time": null
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

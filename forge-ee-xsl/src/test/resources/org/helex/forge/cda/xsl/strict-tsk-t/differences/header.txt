@@ -1,0 +1,9 @@
+# A warning without a text is marked, and a line at the top says so.
+# The diagnoses are those of the case "diagnoses".
++ Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
++ [ei saa töödelda]
++ Viide: 10.01.2023 / Epikriis
++ Arsti nimi ja eriala: Mari Maasikas
++ Diagnoosi liik: [ei ole märgitud]
++ Diagnoos: J10 - Gripp, täpsustatud
+== lab

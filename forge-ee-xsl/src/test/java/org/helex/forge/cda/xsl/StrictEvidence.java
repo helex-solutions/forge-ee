@@ -71,8 +71,17 @@ final class StrictEvidence {
     /** Writes a table that is the published one unless a unit or a second result differs, so it is read as the page. */
     private static final String UNITS = "strict/controls-tsk-units.xsl";
 
+    /** Likewise, unless a colonoscopy has several findings. */
+    private static final String COLONOSCOPY = "strict/controls-tsk-colonoscopy.xsl";
+
+    /** Likewise, unless an operation has further codes or a site. */
+    private static final String OPERATIONS = "strict/controls-tsk-operations.xsl";
+
     /** The published blood pressure and pulse but for a space before the unit, which strict adds to the page. */
     private static final String PULSE = "strict/repair-tsk-pulse.xsl";
+
+    /** Functions that replace nothing of the page; the instrumented stylesheet calls them. */
+    private static final String FUNCTIONS = "strict/units.xsl";
 
     /** The published page stops, or shows numbers for words, where a file it looks up was never published. */
     private static final String VOCABULARIES = "strict/vocabularies";
@@ -121,8 +130,9 @@ final class StrictEvidence {
         var factory = StrictSaxonFactory.create(resolver);
         String file = name.substring(name.lastIndexOf('/') + 1);
         List<String> modules = entry.modules().stream()
-                .filter(module ->
-                        module.equals(UNITS) || always && module.equals(PULSE) || module.startsWith(VOCABULARIES))
+                .filter(module -> List.of(UNITS, COLONOSCOPY, FUNCTIONS).contains(module)
+                        || always && List.of(PULSE, OPERATIONS).contains(module)
+                        || module.startsWith(VOCABULARIES))
                 .toList();
         String includes = modules.stream()
                 .map(module -> "<xsl:include href=\"../" + module + "\"/>")
@@ -227,6 +237,12 @@ final class StrictEvidence {
         }
         var strict = Jsoup.parse(CdaStylesheets.renderStrict(cda, OPTIONS).html());
         removeLabTables(strict);
+        // A part that the page leaves out without a word has a cell of its own, with its name and the words for it.
+        strict.select("td").stream()
+                .filter(cell -> java.util.Arrays.stream(StrictParts.Words.values())
+                        .anyMatch(words -> cell.text().endsWith(": " + words.part)))
+                .toList()
+                .forEach(Element::remove);
         // The recorded decision of a declaration of will has a cell of its own too.
         strict.select("td").stream()
                 .filter(cell -> cell.text().matches("Otsus: (nõusolek|keeldumine)( \\(keht(is|iv) kuni [^)]*\\))?"))
@@ -408,15 +424,21 @@ final class StrictEvidence {
     private static void removeLabTables(Document strict) {
         for (var table : strict.select("table")) {
             var head = table.selectFirst("> thead > tr");
-            if (head != null && head.children().eachText().equals(LabTable.HEADER))
-                table.parent().parent().remove();
+            if (head == null) continue;
+            var headings = head.children().eachText();
+            if (headings.equals(LabTable.HEADER)) table.parent().parent().remove();
+            else if (headings.equals(LabTskTable.HEADER)) table.parent().remove();
         }
     }
 
     /** The record of the vendored template the lab module overrides: the script-filled lab block. */
     static boolean isLabView(StrictCatalogue.Record record) {
+        String block = "/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]";
         return record.file().endsWith("/common/templates/analysis-template.xsl")
-                && record.path().contains("template[5]/{http://www.w3.org/1999/XSL/Transform}for-each[1]/div[1]");
+                        && record.path().contains("template[5]" + block)
+                || record.file().endsWith("/tsk.xsl")
+                        && record.action() == StrictCatalogue.Action.UNSUPPORTED
+                        && record.path().endsWith("template[25]" + block + "/div[1]");
     }
 
     /**

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Units in the lab tables that epikriis.xsl 4.0 to 5.2, ambulatoorne.xsl 5.1 and 5.2 and vastusSaatekirjale.xsl 5.0 to 5.2
+  draw themselves (HTML-POLICY.md rule 28).
+
+  These tables compare the bare numbers of a result and its reference, and show the unit of the reference alone. So
+  4.0 g/L beside 136 - 145 mmol/L is marked as abnormal and reads as 4.0 mmol/L. The renderer calls these functions at the
+  catalogued places: where the page decides on the mark, after a result, and where it writes the unit of a reference.
+
+  The module has functions only. It writes no element and replaces no template.
+-->
+<xsl:stylesheet version="3.0"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:urn="urn:hl7-org:v3"
+    xmlns:fu="urn:forge-strict:units"
+    xmlns:map="http://www.w3.org/2005/xpath-functions/map"
+    exclude-result-prefixes="#all">
+
+  <!--
+    What stands after a result that is not compared with its reference, because their units differ (decided by the
+    owner, 2026-12-22): without it, a result without a mark reads as normal. Estonian, unless the document is Russian or
+    English.
+  -->
+  <xsl:variable name="fu:WORDS" as="map(xs:string, xs:string)" select="map{
+      'EST': '[võrdlemata: erinev ühik]',
+      'ENG': '[not compared: different unit]',
+      'RUS': '[не сравнивалось: другая единица]'}"/>
+
+  <!-- The same after a text such as "<5", which is no number; these words are proposed. -->
+  <xsl:variable name="fu:UNCOMPARED" as="map(xs:string, xs:string)" select="map{
+      'EST': '[võrdlemata]',
+      'ENG': '[not compared]',
+      'RUS': '[не сравнивалось]'}"/>
+
+  <!-- ===== What the page shows ===== -->
+
+  <!--
+    What stands after a result: its unit, when the reference beside it has another or writes it otherwise, and the words
+    when the two are not compared. 'shown' is the reference of the row, which may be that of a result of another day and
+    write the same unit otherwise, and 'results' are all results of the row: without a unit in the reference, two units
+    among them are shown too.
+  -->
+  <xsl:function name="fu:beside" as="xs:string">
+    <xsl:param name="values" as="element()*"/>
+    <xsl:param name="shown" as="element()*"/>
+    <xsl:param name="results" as="element()*"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:variable name="own" select="$v/../../../urn:referenceRange/urn:observationRange/urn:value"/>
+    <xsl:variable name="unit" select="if (fu:measured($v) or fu:plain($v) or fu:unread($v)) then fu:unit-of($v) else ''"/>
+    <xsl:variable name="others" select="($own | $shown) ! fu:unit-of(.)[. != '']"/>
+    <xsl:variable name="several" select="empty($others) and count(distinct-values($results ! fu:unit-of(.)[. != ''])) gt 1"/>
+    <xsl:variable name="apart" select="fu:other-units($own[1], $v)"/>
+    <xsl:sequence select="string-join((
+        if ($unit != '' and ($several or $apart or $others != $unit)) then ' ' || $unit else (),
+        if ($apart) then ' ' || fu:words($v, $fu:WORDS)
+        else if (fu:unread($v) and fu:measured($own[1])) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
+  </xsl:function>
+
+  <xsl:function name="fu:words" as="xs:string">
+    <xsl:param name="in" as="node()"/>
+    <xsl:param name="words" as="map(xs:string, xs:string)"/>
+    <xsl:variable name="language" select="upper-case(normalize-space((root($in)/*/urn:languageCode/@code)[1]))"/>
+    <xsl:sequence select="($words($language), $words('EST'))[1]"/>
+  </xsl:function>
+
+  <!--
+    The unit after a reference: as published where it stands on the value itself. The page shows none that stands on
+    the bounds; it is added when a result has a unit that is written otherwise, or when the two bounds differ.
+  -->
+  <xsl:function name="fu:reference-unit" as="xs:string">
+    <xsl:param name="ref" as="element()*"/>
+    <xsl:param name="results" as="element()*"/>
+    <xsl:variable name="published" select="string(($ref/@unit)[1])"/>
+    <xsl:variable name="unit" select="fu:unit-of($ref[1])"/>
+    <xsl:sequence select="if (fu:each-bound($ref[1])) then fu:ends($ref[1])[last()]
+        else if (not(fu:no-unit($published)) or $unit = '' or not($results ! fu:unit-of(.)[. != ''] != $unit)) then $published
+        else $unit"/>
+  </xsl:function>
+
+  <!-- What stands after the lower of two bounds whose units are not written alike. -->
+  <xsl:function name="fu:low-unit" as="xs:string">
+    <xsl:param name="ref" as="element()*"/>
+    <xsl:sequence select="if (fu:each-bound($ref[1])) then ' ' || fu:ends($ref[1])[1] else ''"/>
+  </xsl:function>
+
+  <xsl:function name="fu:each-bound" as="xs:boolean">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:sequence select="exists($ref/urn:low/@value) and exists($ref/urn:high/@value) and count(distinct-values(fu:ends($ref))) gt 1"/>
+  </xsl:function>
+
+  <!-- ===== The unit of a value ===== -->
+
+  <!--
+    The first of these values that is a result. A result written as text has its unit in a second value, as in the
+    published samples: <value xsi:type="ED">21.0</value><value xsi:type="PQ" unit="%"/>. That one is no result.
+  -->
+  <xsl:function name="fu:result" as="element()?">
+    <xsl:param name="values" as="element()*"/>
+    <xsl:sequence select="($values except $values/.. ! fu:unit-holders(.))[1]"/>
+  </xsl:function>
+
+  <xsl:function name="fu:unit-holders" as="element()*">
+    <xsl:param name="observation" as="element()?"/>
+    <xsl:sequence select="if ($observation/urn:value[fu:written(.)])
+        then $observation/urn:value[fu:trim(@unit) != '' and not(@code or @displayName or normalize-space(.) or fu:measured(.))]
+        else ()"/>
+  </xsl:function>
+
+  <!-- Whether a result is given as text. -->
+  <xsl:function name="fu:written" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="exists($v) and empty(($v/*, $v/@value, $v/@code, $v/@displayName)) and normalize-space($v) != ''"/>
+  </xsl:function>
+
+  <!--
+    Whether that text is a number, which is compared like any other. A comma is read as a point, but not in "1,234", which
+    can mean a thousand: three digits after it, and before it anything but 0.
+  -->
+  <xsl:function name="fu:plain" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="fu:written($v) and matches(fu:trim($v), '^[+\-]?[0-9]+([.,][0-9]+)?$')
+        and not(matches(fu:trim($v), ',[0-9]{3}$') and not(matches(fu:trim($v), '^[+\-]?0,')))"/>
+  </xsl:function>
+
+  <!-- Whether it is another text with a digit in it, such as "<5" or "1 000", which cannot be compared. -->
+  <xsl:function name="fu:unread" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="fu:written($v) and matches($v, '[0-9]') and not(fu:plain($v))"/>
+  </xsl:function>
+
+  <!-- The text of a result as the page compares it with these references: "3,5" as 3.5 beside a number. -->
+  <xsl:function name="fu:read" as="xs:string">
+    <xsl:param name="values" as="element()*"/>
+    <xsl:param name="text" as="item()*"/>
+    <xsl:param name="references" as="element()*"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:sequence select="if (fu:plain($v) and fu:measured($references[1])) then translate(fu:trim($v), ',', '.') else string-join($text)"/>
+  </xsl:function>
+
+  <!-- Whether a value has something of a measured quantity: by itself, as a bound or in a ratio. -->
+  <xsl:function name="fu:measured" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="exists($v/descendant-or-self::*[normalize-space(@value) != ''])"/>
+  </xsl:function>
+
+  <xsl:function name="fu:trim" as="xs:string">
+    <xsl:param name="s" as="item()?"/>
+    <xsl:sequence select="replace(string($s), '^[\s&#xA0;]+|[\s&#xA0;]+$', '')"/>
+  </xsl:function>
+
+  <!-- "1" means that there is no unit; beside another unit see fu:number-beside. -->
+  <xsl:function name="fu:no-unit" as="xs:boolean">
+    <xsl:param name="unit" as="item()?"/>
+    <xsl:sequence select="fu:trim($unit) = ('', '1')"/>
+  </xsl:function>
+
+  <!-- The unit an element has itself, or for a result written as text the one given beside it; '' for none. -->
+  <xsl:function name="fu:own-unit" as="xs:string">
+    <xsl:param name="e" as="element()?"/>
+    <xsl:variable name="beside" select="if (fu:no-unit($e/@unit) and fu:written($e))
+        then distinct-values(fu:unit-holders($e/..) ! fu:trim(@unit)) else ()"/>
+    <xsl:sequence select="if (count($beside) gt 1) then fu:refuse('a result with two units')
+        else if (exists($beside)) then $beside
+        else if (fu:no-unit($e/@unit)) then '' else fu:trim($e/@unit)"/>
+  </xsl:function>
+
+  <!--
+    The unit of each bound of a value, a numerator or a denominator, or of itself when it has none: that of the bound,
+    else of the element that holds it, else of the other bound.
+  -->
+  <xsl:function name="fu:ends" as="xs:string*">
+    <xsl:param name="e" as="element()?"/>
+    <xsl:variable name="bounds" select="($e/urn:low, $e/urn:high)"/>
+    <xsl:variable name="own" select="fu:own-unit($e)"/>
+    <xsl:sequence select="if (empty($bounds)) then $own
+        else for $bound in $bounds return ((fu:own-unit($bound), $own, $bounds ! fu:own-unit(.))[. != ''], '')[1]"/>
+  </xsl:function>
+
+  <xsl:function name="fu:ratio" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="exists($v/(urn:numerator | urn:denominator))"/>
+  </xsl:function>
+
+  <!-- The unit of a value in words: of a ratio both, with "1" for a part without one; of two bounds each, if they differ. -->
+  <xsl:function name="fu:unit-of" as="xs:string">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="parts" select="if (fu:ratio($v)) then (fu:unit-of($v/urn:numerator[1]), fu:unit-of($v/urn:denominator[1])) else ()"/>
+    <xsl:sequence select="if ($parts != '') then string-join($parts ! (if (. = '') then '1' else .), ' / ')
+        else string-join(distinct-values(fu:ends($v)), ' - ')"/>
+  </xsl:function>
+
+  <!-- ===== Whether two units are compared ===== -->
+
+  <!--
+    Whether a result and its reference are in two units, so that their numbers are not compared. Where one has no unit
+    they are compared, as on the page. When the two bounds of either have different units, nobody can say what the
+    result is compared with: refused.
+  -->
+  <xsl:function name="fu:other-units" as="xs:boolean">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:param name="values" as="element()*"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:variable name="parts" select="($ref, $v) ! (if (fu:ratio(.)) then (urn:numerator[1], urn:denominator[1]) else .)"/>
+    <xsl:choose>
+      <xsl:when test="not(fu:measured($ref)) or not(fu:measured($v) or fu:plain($v) or fu:unread($v))">
+        <xsl:sequence select="false()"/>
+      </xsl:when>
+      <xsl:when test="some $part in $parts satisfies count(distinct-values(fu:ends($part) ! fu:spelled(.))) gt 1">
+        <xsl:sequence select="fu:refuse('bounds in two units') = ''"/>
+      </xsl:when>
+      <xsl:when test="fu:ratio($ref) and fu:ratio($v)">
+        <xsl:sequence select="fu:two-units($ref/urn:numerator[1], $v/urn:numerator[1])
+            or fu:two-units($ref/urn:denominator[1], $v/urn:denominator[1])"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:sequence select="fu:two-units($ref, $v)"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
+
+  <!-- Of two values, two numerators or two denominators. -->
+  <xsl:function name="fu:two-units" as="xs:boolean">
+    <xsl:param name="one" as="element()?"/>
+    <xsl:param name="other" as="element()?"/>
+    <xsl:variable name="units" select="($one, $other) ! (if (fu:ratio(.)) then fu:unit-of(.) else fu:ends(.)[1])[. != '']"/>
+    <xsl:sequence select="count(distinct-values($units ! fu:spelled(.))) gt 1
+        or fu:number-beside($one, $other) or fu:number-beside($other, $one)"/>
+  </xsl:function>
+
+  <!--
+    Whether the first has the unit "1" and the other a real one: 0.45 beside 40 - 50 % would read as 0.45 % (decided by
+    the owner, 2026-12-22). A unit that only names a pure number is none here; the clinical owner confirms the list.
+  -->
+  <xsl:function name="fu:number-beside" as="xs:boolean">
+    <xsl:param name="number" as="element()?"/>
+    <xsl:param name="other" as="element()?"/>
+    <xsl:variable name="unit" select="fu:unit-of($other)"/>
+    <xsl:sequence select="$unit != '' and not(matches($unit, '^(\{[^{}]*\}|INR|pH|\[pH\])$', 'i')) and fu:unit-of($number) = ''
+        and ($number/(. | urn:low | urn:high)/@unit, $number[fu:written(.)]/../fu:unit-holders(.)/@unit) ! fu:trim(.) = '1'"/>
+  </xsl:function>
+
+  <!--
+    A unit in one spelling, to decide only whether numbers are compared; the page shows each as it is written. These
+    differences do not count (decided by the owner, 2026-12-22): white space around a unit and beside a division sign;
+    letter case, so also "G/L" and "g/L", which the page compares; the ways to write a power of ten, a division sign,
+    "micro", mercury, degrees Celsius and the international unit; and "1/min" for "/min". Any other pair is two units. A
+    new spelling needs an example from a document. "RÜ" and "TÜ" wait for the clinical owner.
+  -->
+  <xsl:function name="fu:spelled" as="xs:string">
+    <xsl:param name="unit" as="xs:string"/>
+    <xsl:variable name="small" select="replace(translate(lower-case($unit), '&#x2044;&#x2215;&#xA0;', '// '), '\s*/\s*', '/')"/>
+    <xsl:variable name="raised" select="'^[x*×]?\s*10([⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)(.*)$'"/>
+    <xsl:variable name="power" select="if (matches($small, $raised))
+        then '10*' || translate(replace($small, $raised, '$1'), '⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹', '+-0123456789') || replace($small, $raised, '$2')
+        else replace($small, '^[x*×]?\s*10[*^e]([+\-]?[0-9])', '10*$1')"/>
+    <xsl:variable name="parts" select="tokenize($power, '/') ! replace(., '[&#xB5;&#x3BC;](\p{L}|\[)', 'u$1') ! replace(., '^mcg$', 'ug')
+        ! replace(., '^cel$', '°c') ! replace(., 'mm\[hg\]', 'mmhg') ! replace(., '\[iu\]', 'iu')"/>
+    <xsl:sequence select="replace(string-join($parts, '/'), '^1/', '/')"/>
+  </xsl:function>
+
+  <xsl:function name="fu:refuse" as="xs:string">
+    <xsl:param name="reason" as="xs:string"/>
+    <xsl:sequence select="error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), 'units: ' || $reason)"/>
+  </xsl:function>
+
+</xsl:stylesheet>
