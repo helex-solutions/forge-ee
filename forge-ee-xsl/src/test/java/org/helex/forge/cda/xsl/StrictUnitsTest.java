@@ -23,8 +23,10 @@ class StrictUnitsTest {
     private static final String UNCOMPARED = " [võrdlemata]";
     private static final String REFUSED = "refused";
 
+    /** From 8.0 on an answer has the table for its first two versions alone: StrictAnswerLabsTest reads its units. */
     static Stream<String> tables() {
-        return StrictRunTogetherTest.entries(StrictCatalogue.Action.UNITS);
+        return StrictRunTogetherTest.entries(StrictCatalogue.Action.UNITS)
+                .filter(e -> !e.matches("[89].*vastusSaatekirjale.*"));
     }
 
     /** The values of a result and of its reference, and what the two cells read. */

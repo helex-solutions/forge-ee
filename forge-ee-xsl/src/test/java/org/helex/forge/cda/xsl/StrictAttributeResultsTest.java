@@ -43,6 +43,9 @@ class StrictAttributeResultsTest {
         return forms;
     }
 
+    /** The section of the laboratory; a birth summary has one of the mother and one of the child. */
+    private static final String LAB = "section:has(> code[code~=^[MB]?ANA$])";
+
     private static final String BOTH = "itself and below";
     private static final String BELOW = "below";
 
@@ -53,8 +56,7 @@ class StrictAttributeResultsTest {
         for (StrictPages.Page page : pages()) {
             var document = document(page);
             // A document without a type of its own has no versions; the general stylesheet draws it.
-            if (!document.select("section:has(> code[code=ANA])").isEmpty()
-                    && document.selectFirst("ClinicalDocument > templateId") != null)
+            if (!document.select(LAB).isEmpty() && document.selectFirst("ClinicalDocument > templateId") != null)
                 documents.putIfAbsent(page.entry(), document);
         }
         var drawn = documents.entrySet().parallelStream()
@@ -78,7 +80,9 @@ class StrictAttributeResultsTest {
                 7.0/ambulatoorne, itself and below [1, 2, 3, 4, 10]
                 7.0/epikriis, itself and below [1, 2, 3, 10]
                 8.1/paevaravi, itself and below [1, 2, 3, 10]
+                8.1/synniepikriis, itself and below [1, 2, 3, 10]
                 9.0/paevaravi, itself and below [1, 2, 3, 10]
+                9.0/synniepikriis, itself and below [1, 2, 3, 10]
                 """,
                 lost.entrySet().stream()
                         .map(e -> e.getKey() + " " + e.getValue() + "\n")
@@ -137,7 +141,9 @@ class StrictAttributeResultsTest {
             Map.entry("6.0/ambulatoorne.xsl", 4),
             Map.entry("7.0/ambulatoorne.xsl", 4),
             Map.entry("8.1/paevaravi.xsl", 3),
-            Map.entry("9.0/paevaravi.xsl", 3));
+            Map.entry("9.0/paevaravi.xsl", 3),
+            Map.entry("8.1/synniepikriis.xsl", 3),
+            Map.entry("9.0/synniepikriis.xsl", 3));
 
     private static final String TIME = "<effectiveTime value=\"201405161030\"/>";
     private static final String LATER = "<effectiveTime value=\"201405171030\"/>";
@@ -147,8 +153,7 @@ class StrictAttributeResultsTest {
         var documents = new TreeMap<String, Document>();
         for (StrictPages.Page page : pages()) {
             var document = document(page);
-            if (!document.select("section:has(> code[code=ANA])").isEmpty()
-                    && document.selectFirst("ClinicalDocument > templateId") != null)
+            if (!document.select(LAB).isEmpty() && document.selectFirst("ClinicalDocument > templateId") != null)
                 documents.putIfAbsent(page.entry(), document);
         }
         return documents;
@@ -247,7 +252,7 @@ class StrictAttributeResultsTest {
         String status = withdrawn ? "<statusCode code=\"nullified\"/>" : "";
         var copy = document.clone();
         boolean sampled = document.selectFirst("ClinicalDocument").hasAttr("xmlns:ext");
-        var sections = copy.select("section:has(> code[code=ANA])");
+        var sections = copy.select(LAB);
         sections.forEach(section -> section.select("> entry").remove());
         for (int shape = 0; shape < SHAPES; shape++)
             for (int form = 0; form < 2; form++) {
@@ -301,8 +306,9 @@ class StrictAttributeResultsTest {
         var seen = new TreeSet<String>();
         for (var one : laboratories().entrySet()) {
             String entry = one.getKey();
-            if (!entry.matches("[67].0/vastusSaatekirjale.xsl")) continue;
-            for (int version : new int[] {1, 2, 10})
+            if (!entry.matches("[6-9].[01]/vastusSaatekirjale.xsl")) continue;
+            // From 8.0 on the page reads the whole number of the version, so 10 has the newer table.
+            for (int version : entry.compareTo("8") < 0 ? new int[] {1, 2, 10} : new int[] {1, 2})
                 for (String form : List.of(text, number)) {
                     String a = TIME + form.formatted("88101"), b = form.formatted("88102");
                     for (String two : List.of(
@@ -320,7 +326,7 @@ class StrictAttributeResultsTest {
                     seen.add(entry);
                 }
         }
-        assertEquals(2, seen.size(), seen.toString());
+        assertEquals(5, seen.size(), seen.toString());
     }
 
     /** The cells of an answer whose analysis has the time of its result, by which its table goes. */
@@ -339,7 +345,7 @@ class StrictAttributeResultsTest {
             for (String status : List.of("completed", "nullified"))
                 for (int version : new int[] {2, 10}) {
                     var copy = one.getValue().clone();
-                    var section = copy.selectFirst("section:has(> code[code=ANA])");
+                    var section = copy.selectFirst(LAB);
                     section.select("> entry, > text").remove();
                     section.append("<text><table><thead><tr><th>Analüüs</th></tr></thead><tbody>"
                             + "<tr><td><content ID=\"a1\">88101</content></td><td><content ID=\"a2\">88102</content></td></tr>"
@@ -468,7 +474,7 @@ class StrictAttributeResultsTest {
 
     private static byte[] versioned(Document document, String parameters, String entry, int version) {
         var copy = document.clone();
-        var sections = new ArrayList<>(copy.select("section:has(> code[code=ANA])"));
+        var sections = new ArrayList<>(copy.select(LAB));
         sections.forEach(section -> section.select("> entry").remove());
         sections.get(0)
                 .append("<entry typeCode=\"COMP\"><procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"A1\""

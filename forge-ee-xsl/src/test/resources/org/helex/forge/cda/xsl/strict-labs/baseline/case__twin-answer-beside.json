@@ -1,0 +1,108 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: , Proovinõu ID: , Võetud: 16.05.2014 09:00",
+       "raw": "Proovimaterjal: , Proovinõu ID: ,\n                           Võetud: 16.05.2014 09:00"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "panel",
+        "raw": "panel"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "",
+          "raw": ""
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "sub",
+        "raw": "\n                                                   sub"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1",
+          "raw": "1"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      },
+      {
+       "level": 2,
+       "shape": 1,
+       "name": {
+        "text": "beside",
+        "raw": "\n                                                   beside"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "7",
+          "raw": "7"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [],
+        "stale": false
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

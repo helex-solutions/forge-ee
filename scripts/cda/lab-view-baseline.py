@@ -53,6 +53,58 @@ function extract() {
     }
     return out;
   }
+  // The lines of the box the answers' page shows under the pointer. The page keeps the box of the row before when the
+  // two have one name, so a row of another name is pointed at first; without one, the box is what a reader gets.
+  function box(tr) {
+    var all = Array.prototype.slice.call(document.querySelectorAll('.analyse-row-1, .analyse-row-2, .analyse-row-3'));
+    function name(row) { return row.querySelector('.analyse-name').textContent; }
+    var other = all.filter(function (row) { return name(row) !== name(tr); })[0];
+    [other, tr].forEach(function (row) { if (row) row.dispatchEvent(new MouseEvent('mouseover', {bubbles: true})); });
+    var info = document.getElementById('analyse-info');
+    // Read as shown: display and position follow the pointer, the text does not.
+    var lines = Array.prototype.map.call(info.querySelectorAll('tr'), function (line) {
+      return Array.prototype.map.call(line.children, function (td) { return td.textContent.trim(); }).join(' ').trim();
+    });
+    return {lines: lines, stale: !other && all.length > 1 && all[0] !== tr};
+  }
+  function answerRows(tbody, level, out) {
+    for (var i = 0; i < tbody.children.length; i++) {
+      var tr = tbody.children[i];
+      var remark = tr.querySelector(':scope > td.analyse-remark');
+      var nested = tr.querySelector(':scope > td > table > tbody');
+      if (tr.classList.contains('analyse-row-' + level)) {
+        var shape = 0, td = null;
+        for (var s = 1; s <= 3 && !shape; s++) {
+          td = tr.querySelector(':scope > td.analyse-result-' + s);
+          if (td) shape = s;
+        }
+        out.push({level: level, shape: shape, name: seen(tr.querySelector(':scope > td.analyse-name')),
+                  results: [{value: seen(td), abnormal: td.classList.contains('analyse-not-normal'),
+                             bold: td.classList.contains('analyse-bold')}],
+                  unit: seen(tr.querySelector(':scope > td.analyse-unit')),
+                  reference: seen(tr.querySelector(':scope > td.analyse-reference')), box: box(tr)});
+      } else if (remark) out.push({level: level, remark: seen(remark)});
+      else if (nested) answerRows(nested, level + 1, out);
+      else out.push({level: level, unknown: tr.outerHTML});
+    }
+  }
+  // The answers' page: a specimen's lines, then its own table, for each group.
+  function answerGroups(list) {
+    var groups = [], lines = [];
+    for (var i = 0; i < list.children.length; i++) {
+      var child = list.children[i];
+      if (child.tagName === 'DIV') {
+        for (var j = 0; j < child.children.length; j++) lines.push(seen(child.children[j]));
+        continue;
+      }
+      var group = {specimen: lines, rows: []};
+      lines = [];
+      var body = child.querySelectorAll(':scope > tbody > tr')[1].querySelector(':scope > td > table > tbody');
+      if (body) answerRows(body, 1, group.rows);
+      groups.push(group);
+    }
+    return groups;
+  }
   function rows(tbody, level, out) {
     for (var i = 0; i < tbody.children.length; i++) {
       var tr = tbody.children[i];
@@ -84,6 +136,10 @@ function extract() {
   document.querySelectorAll('div.analyseList').forEach(function (list) {
     // A script that stopped before binding leaves its template (and every placeholder) in the page.
     if (list.querySelector('[render-each]')) { blocks.push({drawn: false}); return; }
+    if (document.getElementById('analyse-info')) {
+      blocks.push({drawn: true, groups: answerGroups(list), placeholders: list.textContent.indexOf('{') >= 0});
+      return;
+    }
     var groups = [];
     var outer = list.querySelector(':scope > table > tbody');
     for (var i = 0; outer && i < outer.children.length; i++) {

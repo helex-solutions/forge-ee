@@ -1,0 +1,69 @@
+# 9.0/synniepikriis.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. The page draws the lab
+# results of the mother and of the newborn with one script, which strict/labs-birth.xsl ports.
+entry	9.0/synniepikriis.xsl	pilot	classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	class	openable
+hide	class	show-cell-only-in-print
+hide	id	analysis_table_print
+hide	id	print-select
+hide	id	print-version-part
+preline	class	text-content
+preline	class	description-text
+preline	class	analyse-result-3
+preline	class	analyse-remark
+module	strict/units.xsl	forge-owned: functions for the name and the unit of a lab result (HTML policy rules 26 and 28); it writes no element and replaces no template
+module	strict/labs-birth.xsl	forge-owned lab view for the two lab sections of a birth summary: labs.xsl with the section and title its page passes to the template
+module	strict/controls-withheld.xsl	forge-owned: leaves a denied or cancelled entry and a vaccination that was not given out of the page and names it after the page (HTML policy rule 31)
+site	9.0/synniepikriis.xsl	36	meta	DROP	page metadata
+site	9.0/synniepikriis.xsl	37	meta	DROP	page metadata
+site	9.0/synniepikriis.xsl	39	style	DROP	screen stylesheet; its hiding rules are this entry's hide tokens
+site	9.0/synniepikriis.xsl	43	style	DROP	print stylesheet; print layout is not rendered
+site	9.0/synniepikriis.xsl	48	script	DROP	page script; strict output runs no script
+site	9.0/synniepikriis.xsl	147	div	DROP	side bar: section navigation menu and print menu
+site	9.0/synniepikriis.xsl	247	div	DROP	print options panel: print checkboxes and print button
+site	9.0/synniepikriis.xsl	383	div	KEEP	case, document number and version shown only in print; not repeated on screen
+site	9.0/synniepikriis.xsl	392	div	DROP	header of a partial print; repeats the identifiers of print-version-all
+site	9.0/synniepikriis.xsl	427	a	DROP	toggle link text for the stays table, which is kept
+site	9.0/synniepikriis.xsl	445	td	KEEP	content the screen view shows only in print or on click
+site	9.0/synniepikriis.xsl	485	td	KEEP	content the screen view shows only in print or on click
+site	9.0/synniepikriis.xsl	500	td	KEEP	content the screen view shows only in print or on click
+site	9.0/synniepikriis.xsl	538	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/synniepikriis.xsl	545	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/synniepikriis.xsl	552	a	DROP	show-all toggle link; the content it reveals is kept
+site	9.0/synniepikriis.xsl	1301	tr	KEEP	print-only cell or row: codes, translations or details not shown on screen
+site	9.0/synniepikriis.xsl	1400	a	DROP	toggle link text for content that is kept
+site	9.0/synniepikriis.xsl	1450	input	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/synniepikriis.xsl	1451	label	DROP	opener checkbox or its styled label for an expandable details row; UI only
+site	9.0/synniepikriis.xsl	1456	div	KEEP	expandable details, hidden until opened on screen
+site	9.0/synniepikriis.xsl	1835	h2	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/synniepikriis.xsl	1836	p	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/synniepikriis.xsl	1919	td	KEEP	content the screen view shows only in print or on click
+site	9.0/synniepikriis.xsl	1931	td	KEEP	content the screen view shows only in print or on click
+site	9.0/synniepikriis.xsl	1941	td	KEEP	content the screen view shows only in print or on click
+site	9.0/synniepikriis.xsl	1956	td	KEEP	content the screen view shows only in print or on click
+site	9.0/synniepikriis.xsl	2117	td	KEEP	content the screen view shows only in print or on click
+site	9.0/synniepikriis.xsl	2162	td	KEEP	content the screen view shows only in print or on click
+site	9.0/synniepikriis.xsl	2271	div	KEEP	print-only clinical text or block, shown on screen only by the show-all link
+site	9.0/common/templates/generic-analysis-template.xsl	36	div	UNSUPPORTED	lab table the published page fills with its script; strict/labs-birth.xsl overrides this template, so the site is reached only without that module
+site	9.0/common/templates/generic-analysis-template.xsl	17	div	DROP	raw source copy inside a comment for the lab-results script; never displayed
+site	9.0/common/templates/generic-analysis-template.xsl	252	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/generic-analysis-template.xsl	253	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/generic-analysis-template.xsl	264	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/generic-analysis-template.xsl	265	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/generic-analysis-template.xsl	273	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/generic-analysis-template.xsl	274	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/generic-analysis-template.xsl	306	input	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/generic-analysis-template.xsl	307	label	DROP	lab-table selection UI checkbox or its styled label; screen CSS hides checkboxes and the label only draws the box
+site	9.0/common/templates/generic-analysis-template.xsl	196	a	DROP	toggle link text for content that is kept
+site	9.0/common/templates/generic-analysis-template.xsl	203	table	KEEP	older lab table, for template versions below 4; it marks no abnormal result, though the page does in its other table; a note says so
+site	9.0/common/templates/generic-analysis-template.xsl	335	td	KEEP	a result of the lab table; the note before the table is about it
+note	9.0/common/templates/generic-analysis-template.xsl	203	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	335
+site	9.0/common/templates/generic-analysis-template.xsl	211	variable	DATED	its table has a column for each time of a result; a result without one would be missing without a word, and is refused (HTML policy rule 26)
+site	9.0/synniepikriis.xsl	710	value-of	SPACE	the unit follows its number with nothing between them, so 3500 and 10*3.g would read 350010*3.g; a space stands there (HTML policy rule 25)
+site	9.0/synniepikriis.xsl	726	value-of	SPACE	the unit follows its number with nothing between them, so 3500 and 10*3.g would read 350010*3.g; a space stands there (HTML policy rule 25)
+site	9.0/synniepikriis.xsl	742	value-of	SPACE	the unit follows its number with nothing between them, so 3500 and 10*3.g would read 350010*3.g; a space stands there (HTML policy rule 25)
+site	9.0/synniepikriis.xsl	758	value-of	SPACE	the unit follows its number with nothing between them, so 3500 and 10*3.g would read 350010*3.g; a space stands there (HTML policy rule 25)
+attribute-result	9.0/common/templates/generic-analysis-template.xsl	335

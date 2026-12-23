@@ -53,8 +53,14 @@ class LabViewEquivalenceTest {
     private static Templates driver;
     /** The module of the 8.0 entries, whose lab script and template are older. */
     private static Templates driver80;
-    /** The module with a refusal that nothing catches, so that a test reads its reason. */
+    /** The modules with a refusal that nothing catches, so that a test reads its reason. */
     private static Templates reasons;
+
+    private static Templates reasonsAnswer;
+    /** The module of the referral answers, whose lab script and template are their own. */
+    private static Templates driverAnswer;
+    /** The module of the birth summaries, whose template draws the section its caller names. */
+    private static Templates driverBirth;
 
     private static Map<String, String[]> expected;
 
@@ -71,19 +77,35 @@ class LabViewEquivalenceTest {
         }
         driver = driver("strict/labs.xsl");
         driver80 = driver("strict/labs-8.0.xsl");
-        reasons = driver("strict/labs.xsl", """
+        String uncaught = """
                 <xsl:function name="fl:refuse" xmlns:fl="urn:forge-strict:labs">
                   <xsl:param name="reason"/>
                   <xsl:sequence select="error(QName('urn:forge-strict', 'forge:REASON'), $reason)"/>
                 </xsl:function>
-                """);
+                """;
+        reasons = driver("strict/labs.xsl", uncaught, ANALYSES);
+        reasonsAnswer = driver("strict/labs-answer.xsl", uncaught, ANSWERS);
+        driverAnswer = driver("strict/labs-answer.xsl", "", ANSWERS);
+        driverBirth = driver("strict/labs-birth.xsl", "", """
+                <xsl:call-template name="Analüüsid">
+                  <xsl:with-param name="title">Ema laboratoorsed uuringud</xsl:with-param>
+                  <xsl:with-param name="type">MANA</xsl:with-param>
+                </xsl:call-template>
+                <xsl:call-template name="Analüüsid">
+                  <xsl:with-param name="title">Vastsündinu laboratoorsed uuringud</xsl:with-param>
+                  <xsl:with-param name="type">BANA</xsl:with-param>
+                </xsl:call-template>""");
     }
+
+    private static final String ANALYSES = "<xsl:call-template name=\"Analüüsid\"/>";
+    private static final String ANSWERS = "<xsl:call-template name=\"LaboratoorsedUuringud\"/>";
 
     private static Templates driver(String module) throws Exception {
-        return driver(module, "");
+        return driver(module, "", ANALYSES);
     }
 
-    private static Templates driver(String module, String override) throws Exception {
+    /** The module with this declaration over its own, drawing what these instructions call. */
+    private static Templates driver(String module, String override, String calls) throws Exception {
         String labs = LabViewEquivalenceTest.class
                 .getResource(CdaStylesheets.XSL_ROOT + module)
                 .toString();
@@ -97,10 +119,10 @@ class LabViewEquivalenceTest {
                        which a 9.0 pre-line cell would show as a line break. -->
                   <xsl:output method="html" version="5.0" encoding="UTF-8" indent="no"/>
                   <xsl:template match="/">
-                    <html><body><xsl:for-each select="*"><xsl:call-template name="Analüüsid"/></xsl:for-each></body></html>
+                    <html><body><xsl:for-each select="*">%s</xsl:for-each></body></html>
                   </xsl:template>
                 </xsl:stylesheet>
-                """.formatted(labs, override);
+                """.formatted(labs, override, calls);
         TransformerFactoryImpl factory = new TransformerFactoryImpl();
         factory.setErrorListener(SILENT);
         factory.getConfiguration().setErrorReporterFactory(config -> error -> {});
@@ -115,7 +137,11 @@ class LabViewEquivalenceTest {
     record Outcome(String html, String refusal) {}
 
     static Outcome run(byte[] cda) throws TransformerException {
-        return run(names(cda, "/8.0/") ? driver80 : driver, cda);
+        return run(
+                names(cda, ANSWER)
+                        ? driverAnswer
+                        : names(cda, "/synniepikriis.xsl") ? driverBirth : names(cda, "/8.0/") ? driver80 : driver,
+                cda);
     }
 
     private static Outcome run(Templates module, byte[] cda) throws TransformerException {
@@ -138,13 +164,16 @@ class LabViewEquivalenceTest {
         return new Outcome(out.toString().replace(PLACE, LabTable.WORDS), null);
     }
 
-    /** Whether the document names a stylesheet of this version ({@code /8.0/}). */
+    private static final String ANSWER = "/vastusSaatekirjale.xsl";
+
+    /** Whether the document names a stylesheet with this in its address ({@code /8.0/}). */
     private static boolean names(byte[] cda, String version) {
         Matcher m = STYLESHEET.matcher(new String(cda, 0, Math.min(cda.length, 4096), StandardCharsets.UTF_8));
         return m.find() && m.group(1).contains(version);
     }
 
     static List<String> prelineClasses(byte[] cda) {
+        if (names(cda, ANSWER)) return List.of("analyse-result-3", "analyse-remark", "text-content");
         return names(cda, "/9.0/") ? List.of("analyse-result-3", "analyse-remark") : List.of();
     }
 
@@ -187,7 +216,8 @@ class LabViewEquivalenceTest {
             Outcome outcome = run(cda);
             JsonNode page = json.readTree(file.toFile());
             if (expectation[1].equals("part")) {
-                String reason = run(reasons, cda).refusal();
+                String reason =
+                        run(names(cda, ANSWER) ? reasonsAnswer : reasons, cda).refusal();
                 if (reason == null || !reason.contains(expectation[2]))
                     failures.add(name + ": expected the reason '" + expectation[2] + "', got '" + reason + "'");
                 unshown++;
@@ -320,14 +350,14 @@ class LabViewEquivalenceTest {
             assertTrue(Files.exists(baseline.resolve(entry.getKey() + ".json")), entry.getKey() + " has no baseline");
             String[] line = entry.getValue();
             assertTrue(
-                    List.of("part", "correct", "skip").contains(line[1]),
+                    List.of("part", "correct", "match", "skip").contains(line[1]),
                     entry.getKey() + ": unknown outcome " + line[1]);
             assertTrue(
                     (line.length == 3 && !line[1].equals("part"))
                             || (line.length == 4 && line[1].equals("part") && line[3].contains("unshown"))
                             || (line.length == 4
                                     && line[3].matches("wrapped [1-9][0-9]*")
-                                    && line[1].equals("correct")),
+                                    && List.of("correct", "match").contains(line[1])),
                     entry.getKey()
                             + ": a reason is required, a part names its cells, and the only option is wrapped N");
             if (List.of("part", "correct").contains(line[1])) {
@@ -767,6 +797,10 @@ class LabViewEquivalenceTest {
     void everyModuleReasonHasACaseAndIsInTheTable() throws Exception {
         String labs = Files.readString(Path.of(LabViewEquivalenceTest.class
                 .getResource(CdaStylesheets.XSL_ROOT + "strict/labs.xsl")
+                .toURI()));
+        // The answers' module reads the document itself where its script differs.
+        labs += Files.readString(Path.of(LabViewEquivalenceTest.class
+                .getResource(CdaStylesheets.XSL_ROOT + "strict/labs-answer.xsl")
                 .toURI()));
         java.util.Set<String> module = new java.util.TreeSet<>();
         Matcher literal = Pattern.compile("fl:refuse\\('([^']*)'\\)").matcher(labs);
