@@ -134,7 +134,8 @@ class StrictWithheldTest {
         for (var page : pages()) {
             int count = parsed(page.cda()).select(STATEMENTS).size();
             IntStream.range(0, count).parallel().forEach(i -> {
-                for (String how : List.of("denied", "denied as 1", "denied relation", "unclear", "cancelled")) {
+                for (String how :
+                        List.of("denied", "denied as 1", "denied relation", "unclear", "unknown", "cancelled")) {
                     try {
                         Document cda = parsed(page.cda());
                         Element e = cda.select(STATEMENTS).get(i);
@@ -149,8 +150,9 @@ class StrictWithheldTest {
                             case "denied" -> e.attr("negationInd", "true");
                             case "denied as 1" -> e.attr("negationInd", "1");
                             case "unclear" -> e.attr("negationInd", "ehk");
+                            case "unknown" -> e.attr("nullFlavor", "UNK");
                             case "denied relation" -> {
-                                if (!e.parent().normalName().equals("entryrelationship")) continue;
+                                if (!e.parent().normalName().matches("entry|entryrelationship|component")) continue;
                                 e.parent().attr("negationInd", "true");
                             }
                             default -> {
@@ -215,6 +217,10 @@ class StrictWithheldTest {
         for (String status : List.of("aborted", "held", "suspended", "new", "cancelled", "nullified", "CANCELLED"))
             ways.put(status, e -> status(e, status));
         ways.put("denied", e -> e.attr("negationInd", "true"));
+        ways.put("unknown", e -> e.attr("nullFlavor", "UNK"));
+        ways.put("denied entry", e -> e.parent().attr("negationInd", "true"));
+        ways.put("planned dose", e -> e.selectFirst("substanceAdministration").attr("moodCode", "INT"));
+        ways.put("unknown dose", e -> e.selectFirst("substanceAdministration").attr("nullFlavor", "UNK"));
         ways.put("denied dose", e -> e.selectFirst("substanceAdministration").attr("negationInd", "true"));
         ways.put("cancelled dose", e -> status(e.selectFirst("substanceAdministration"), "cancelled"));
         ways.put(
@@ -241,6 +247,83 @@ class StrictWithheldTest {
     private static void status(Element e, String code) {
         e.select("> statusCode").remove();
         e.appendElement("statusCode").attr("code", code);
+    }
+
+    /** Of several doses only the one that was not given is withheld, by its own name, and the others stay. */
+    @ParameterizedTest
+    @MethodSource("births")
+    void ofSeveralDosesOnlyTheOneNotGivenIsWithheld(String entry) throws Exception {
+        String selector =
+                "section:has(> code[code=IMM]) > entry > procedure > entryRelationship:has(> substanceAdministration)";
+        var ways = new TreeMap<String, Consumer<Element>>();
+        ways.put("none", dose -> {});
+        ways.put("denied", dose -> dose.attr("negationInd", "true"));
+        ways.put("planned", dose -> dose.attr("moodCode", "INT"));
+        ways.put("held", dose -> status(dose, "held"));
+        ways.put("unknown", dose -> dose.attr("nullFlavor", "UNK"));
+        for (int version : new int[] {6, 8})
+            for (boolean first : new boolean[] {true, false})
+                for (var way : ways.entrySet()) {
+                    Document page = changed(entry, version, selector, one -> {
+                        Element other = one.clone();
+                        one.after(other);
+                        for (Element dose : List.of(one, other)) {
+                            dose.select("substanceAdministration > code").remove();
+                            dose.select("manufacturedMaterial > name").remove();
+                            dose.selectFirst("manufacturedMaterial")
+                                    .prependElement("name")
+                                    .text("Vaktsiin 7");
+                        }
+                        one.selectFirst("lotNumberText").text("PARTII1");
+                        other.selectFirst("lotNumberText").text("PARTII2");
+                        way.getValue().accept((first ? one : other).selectFirst("substanceAdministration"));
+                    });
+                    String where = version + " " + first + " " + way.getKey(), text = page.text();
+                    if (way.getKey().equals("none")) {
+                        // The later page has the first dose alone, so the other one is named.
+                        assertEquals(version < 7 ? 0 : 1, words(page).size(), where + words(page));
+                        assertTrue(text.contains("PARTII1") && text.contains("PARTII2") == version < 7, where);
+                        continue;
+                    }
+                    assertEquals(1, words(page).size(), where + words(page));
+                    assertEquals("Vaktsiin 7: " + WORDS, words(page).getFirst(), where);
+                    assertFalse(text.contains(first ? "PARTII1" : "PARTII2"), where);
+                    assertEquals(2, text.split(first ? "PARTII2" : "PARTII1", -1).length, where + text);
+                }
+    }
+
+    /** NA and NI also stand on entries without a value, whose text the page shows. */
+    @ParameterizedTest
+    @MethodSource("births")
+    void anEntryWithoutAValueMayGiveNoInformation(String entry) throws Exception {
+        String selector = "section:has(> code[code=BIRTH]) observation:has(> value)";
+        for (String reason : List.of("NA", "NI", "UNK", "ASKU"))
+            for (boolean value : new boolean[] {true, false}) {
+                Document page = changed(entry, selector, e -> {
+                    e.attr("nullFlavor", reason);
+                    if (!value) e.select("> value").remove();
+                });
+                assertEquals(
+                        value || !reason.startsWith("N") ? 1 : 0,
+                        words(page).size(),
+                        reason + " " + value + words(page));
+            }
+    }
+
+    /** That the vaccinations have ended is written as planned and denied; without the no it says the contrary. */
+    @ParameterizedTest
+    @MethodSource("births")
+    void theEndOfTheVaccinationsStays(String entry) throws Exception {
+        String selector = "section:has(> code[code=IMM]) > entry > procedure > entryRelationship > procedure";
+        for (String mark : List.of("true", "1", "false")) {
+            Document page = changed(entry, 8, selector, e -> {
+                e.select("> *").remove();
+                e.attr("moodCode", "INT").attr("negationInd", mark);
+                e.append(
+                        "<code code=\"171258008\" displayName=\"Immuniseerimine lõpetatud\"/><text>lõpetatud 7</text>");
+            });
+            assertEquals(mark.equals("false") ? 1 : 0, words(page).size(), mark);
+        }
     }
 
     /** The page finds the next vaccination by its place: it must not take the place of a denied one. */
@@ -376,7 +459,7 @@ class StrictWithheldTest {
     @ParameterizedTest
     @MethodSource("colonoscopies")
     void aStoppedOrderIsWithheldAndAStoppedExaminationIsNot(String entry) throws Exception {
-        for (String mood : List.of("EVN", "RQO", "APT"))
+        for (String mood : List.of("EVN", "INT", "RQO", "APT"))
             for (String status : List.of("aborted", "held"))
                 assertEquals(
                         mood.equals("EVN") ? 0 : 1,
