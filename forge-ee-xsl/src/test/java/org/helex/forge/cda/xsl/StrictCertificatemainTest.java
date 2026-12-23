@@ -1203,9 +1203,7 @@ class StrictCertificatemainTest {
                     replaced(cda, "(?s)<entry\\b.*</entry>", cancelled + act.formatted("", " displayName=\"Eesti\"")),
                     1,
                     version);
-            assertTrue(
-                    page.contains(title + " " + label + (abroad ? "Soome " : "") + WORDS + " " + label + "Eesti "),
-                    page);
+            assertTrue(page.contains(title + " " + label + "Soome " + WORDS + " " + label + "Eesti "), page);
             page = marked(replaced(cda, "(?s)<entry\\b.*</entry>", cancelled + act.formatted(until, "")), 2, version);
             assertFalse(page.contains("01.04.2025"), page);
         }
