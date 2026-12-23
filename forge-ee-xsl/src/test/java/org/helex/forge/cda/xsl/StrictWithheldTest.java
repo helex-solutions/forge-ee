@@ -935,14 +935,16 @@ class StrictWithheldTest {
         String coded = "<value code=\"7497\" displayName=\"7497\"/>";
         var read = java.util.Map.of(
                 "answer", List.of(result.formatted(number), result.formatted(text), result.formatted(coded)),
-                "birth", List.of(result.formatted(text), deeper.formatted(text)));
+                "birth",
+                        List.of(
+                                result.formatted(number),
+                                result.formatted(text),
+                                deeper.formatted(number),
+                                deeper.formatted(text)));
         var unread = java.util.Map.of(
                 "answer", List.of(deeper.formatted(number), deeper.formatted(text), deeper.formatted(coded)),
                 "birth",
                         List.of(
-                                result.formatted(number),
-                                result.formatted(coded),
-                                deeper.formatted(number),
                                 deeper.formatted(
                                         "<entryRelationship>" + result.formatted(text) + "</entryRelationship>")));
         for (String entry : Stream.concat(BIRTHS.stream(), ANSWERS.stream()).toList()) {

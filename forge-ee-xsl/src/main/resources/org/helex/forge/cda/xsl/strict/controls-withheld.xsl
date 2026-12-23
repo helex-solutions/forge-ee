@@ -210,23 +210,6 @@
     <xsl:sequence select="$document/ns:component/ns:structuredBody//ns:observation[ns:code/@code = 'PROC'][fw:section(.) = 'KOLO'][not(fw:withheld(.))][fw:tissue(.) != '']"/>
   </xsl:function>
 
-  <!--
-    The table of the birth summaries for the oldest documents reads the text of a value on an analysis or one step deeper. A number or
-    a code there leaves its cell empty. What stands anywhere else has its line below the table, and the table of the answers names all
-    that it does not read (HTML policy rule 26).
-  -->
-  <xsl:function name="fw:unread" as="element()*">
-    <xsl:param name="document" as="element()"/>
-    <xsl:for-each select="$document/ns:component/ns:structuredBody//ns:section[ns:code/@code = ('MANA', 'BANA')]/ns:entry//ns:observation[not(fw:lab(.))]
-        [ns:value[normalize-space(.) or @value or @code or @displayName or .//@value]][not(ancestor-or-self::*[local-name() = $fw:statements][fw:withheld(.)])]">
-      <xsl:variable name="own" select="exists(parent::ns:entryRelationship/parent::ns:procedure/parent::ns:entry)"/>
-      <xsl:variable name="deeper" select="exists(parent::ns:entryRelationship/parent::ns:observation/parent::ns:entryRelationship/parent::ns:procedure/parent::ns:entry)"/>
-      <xsl:if test="($own or $deeper) and not(every $v in ns:value satisfies normalize-space($v))">
-        <xsl:sequence select="."/>
-      </xsl:if>
-    </xsl:for-each>
-  </xsl:function>
-
   <!-- The page reads one dose of a vaccination, in the first place. The first that was given stands there in the copy. -->
   <xsl:function name="fw:doses" as="element()*">
     <xsl:param name="vaccination" as="element()"/>
@@ -401,9 +384,9 @@
 
   <xsl:template match="/ns:ClinicalDocument[not(@fw-copy)]" priority="10">
     <xsl:variable name="withheld" select="fw:all-withheld(.)"/>
-    <xsl:variable name="unread" select="fw:unread(.), fw:beside(.)"/>
+    <xsl:variable name="beside" select="fw:beside(.)"/>
     <xsl:choose>
-      <xsl:when test="exists(($withheld, $unread, fw:caecum-in(.), fw:tissue-in(.), fw:vaccinations(.)[$fw:PLACES][fw:displaced(.)],
+      <xsl:when test="exists(($withheld, $beside, fw:caecum-in(.), fw:tissue-in(.), fw:vaccinations(.)[$fw:PLACES][fw:displaced(.)],
           fw:not-finished(.)[fw:reason-behind(.)]))
           or .//ns:structuredBody//*[self::ns:observation or self::ns:act][fw:silent(.) or fw:invasion(.) and fw:negation(.) = 'true'] or .//ns:structuredBody//@negationInd[not(. = ('true', 'false'))]">
         <xsl:variable name="copy"><xsl:apply-templates select="." mode="fw:copy"/></xsl:variable>
@@ -411,7 +394,7 @@
         <xsl:apply-templates select="$page" mode="fw:page">
           <!-- An entry within a withheld one is not named again. -->
           <xsl:with-param name="withheld" select="$withheld[not(ancestor::* intersect $withheld)]" tunnel="yes"/>
-          <xsl:with-param name="unread" select="$unread" tunnel="yes"/>
+          <xsl:with-param name="beside" select="$beside" tunnel="yes"/>
         </xsl:apply-templates>
       </xsl:when>
       <xsl:otherwise><xsl:next-match/></xsl:otherwise>
@@ -450,13 +433,13 @@
 
   <xsl:template match="/html/body" mode="fw:page">
     <xsl:param name="withheld" as="element()*" tunnel="yes"/>
-    <xsl:param name="unread" as="element()*" tunnel="yes"/>
+    <xsl:param name="beside" as="element()*" tunnel="yes"/>
     <xsl:copy>
       <xsl:apply-templates select="@*, node()" mode="#current"/>
-      <xsl:if test="$withheld or $unread">
+      <xsl:if test="$withheld or $beside">
         <div>
           <h3>Dokumendi ülejäänud andmed</h3>
-          <xsl:for-each-group select="$withheld | $unread" group-by="generate-id(ancestor::ns:section[1])">
+          <xsl:for-each-group select="$withheld | $beside" group-by="generate-id(ancestor::ns:section[1])">
             <h4><xsl:value-of select="ancestor::ns:section[1]/(ns:title, ns:code/@displayName, ns:code/@code)[normalize-space(.)][1]/normalize-space(.)"/></h4>
             <ul>
               <xsl:for-each select="current-group()">

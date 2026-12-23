@@ -64,3 +64,4 @@ site	8.1/synniepikriis.xsl	710	value-of	SPACE	the unit follows its number with n
 site	8.1/synniepikriis.xsl	726	value-of	SPACE	the unit follows its number with nothing between them, so 3500 and 10*3.g would read 350010*3.g; a space stands there (HTML policy rule 25)
 site	8.1/synniepikriis.xsl	742	value-of	SPACE	the unit follows its number with nothing between them, so 3500 and 10*3.g would read 350010*3.g; a space stands there (HTML policy rule 25)
 site	8.1/synniepikriis.xsl	758	value-of	SPACE	the unit follows its number with nothing between them, so 3500 and 10*3.g would read 350010*3.g; a space stands there (HTML policy rule 25)
+attribute-result	8.1/common/templates/generic-analysis-template.xsl	335
