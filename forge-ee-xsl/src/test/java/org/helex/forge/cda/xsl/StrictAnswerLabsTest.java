@@ -114,6 +114,12 @@ class StrictAnswerLabsTest {
                                 + result("<value value=\"7498\" unit=\"g/L\"/>", "")
                                 + "</observation></entryRelationship>"));
         assertTrue(cells(two).contains(WORDS), two.text());
+        // One without a time says so.
+        Document undated = page(
+                entry, analysis(TIME, result(NUMBER, own.replace("<ext:effectiveTime value=\"202004051000\"/>", ""))));
+        assertTrue(
+                cells(undated).stream().anyMatch(cell -> cell.contains("Proovinõu ID: P72, Võetud: [ei ole märgitud]")),
+                undated.text());
         // Its time cannot be read.
         Document unread = page(
                 entry,
@@ -157,6 +163,19 @@ class StrictAnswerLabsTest {
         String own = page(entry, analysis("", result(NUMBER, "<effectiveTime value=\"202004021100\"/>")))
                 .text();
         assertTrue(own.contains("Analüüsi kinnitamise aeg: 02.04.2020 11:00"), own);
+        // Of two results with different times nobody can say which one the line is of.
+        Document two = page(
+                entry,
+                analysis(
+                        "",
+                        "<entryRelationship><observation><code code=\"ANA\"/>"
+                                + result(NUMBER, "<effectiveTime value=\"202004021100\"/>")
+                                + result(
+                                        "<value value=\"7498\" unit=\"g/L\"/>",
+                                        "<effectiveTime value=\"202004051200\"/>")
+                                + "</observation></entryRelationship>"));
+        assertTrue(cells(two).contains(WORDS), two.text());
+        assertFalse(two.text().contains("02.04.2020 11:00"), two.text());
         // One of the specimen or of the analysis round it is enough.
         String part = "<entryRelationship><procedure><code code=\"OSA\" displayName=\"Osa\"/>" + result(NUMBER, "")
                 + "</procedure></entryRelationship>";
@@ -190,6 +209,14 @@ class StrictAnswerLabsTest {
                                 result(NUMBER, "")))
                 .text();
         assertTrue(fit.contains("Nõuetekohane 7; Hemolüüs 7"), fit);
+        below = page(
+                entry,
+                analysis(
+                        TIME,
+                        result(
+                                NUMBER,
+                                specimen("P71", "202004030800").replace("</ext:specimen>", event.formatted("")))));
+        assertTrue(cells(below).contains(WORDS), below.text());
         fit = page(
                         entry,
                         analysis(

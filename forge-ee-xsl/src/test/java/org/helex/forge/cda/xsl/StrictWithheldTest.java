@@ -623,6 +623,15 @@ class StrictWithheldTest {
                 assertEquals(List.of(), rest(page), where);
                 assertTrue(page.text().chars().noneMatch(c -> c >= 57344 && c < 63744), where);
             }
+        // With a value it is a finding, and a denied finding is no fact and no answer.
+        Document valued = changed(entry, question, e -> {
+            for (Element other : e.ownerDocument().select(question))
+                if (other != e) other.parent().remove();
+            e.attr("negationInd", "true").append("<value code=\"1\" displayName=\"aste 7\"/>");
+        });
+        assertFalse(valued.text().contains("aste 7"));
+        assertTrue(valued.select("th:containsOwn(" + title + ")").stream().noneMatch(th -> cell(th).equals("Ei")));
+        assertTrue(words(valued).toString().contains("invasioon"), words(valued).toString());
         // What is cancelled has no answer.
         Document cancelled = changed(entry, question, e -> status(e, "cancelled"));
         assertEquals(1, words(cancelled).size());
@@ -671,6 +680,19 @@ class StrictWithheldTest {
                     assertTrue(page.select("th:containsOwn(Umbsoolde jõudmine)").isEmpty(), where);
                     assertEquals(1, words(page).size(), where);
                 }
+        // A valid reason without a name is none that the page could give.
+        Document page = changed(entry, COLONOSCOPY, e -> {
+            List.copyOf(e.parent().siblingElements()).stream()
+                    .filter(x -> x.normalName().equals("entry"))
+                    .forEach(Element::remove);
+            e.attr("negationInd", "true").select("> entryRelationship").remove();
+            e.append(reason.formatted(""));
+            e.append(reason.formatted("patsient loobus"));
+            e.children().last().child(0).attr("negationInd", "true");
+        });
+        assertFalse(page.text().contains("patsient loobus"));
+        assertTrue(page.select("th:containsOwn(Umbsoolde jõudmine)").isEmpty(), page.text());
+        assertEquals(List.of("Sõeluuringu koloskoopia: " + WORDS), words(page));
     }
 
     /** An examination that was broken off may have findings, whose value the page would show as the reason. */
