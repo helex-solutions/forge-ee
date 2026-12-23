@@ -257,7 +257,11 @@
         <!-- getTime without a sample: the time of the analysis, else the last time below it. The page puts parts of several
              days under the last; here the parts that have a result decide, and all their days are kept. -->
         <xsl:variable name="own" select="fl:moments(fl:kids($p, 'effectiveTime')[1])"/>
-        <xsl:variable name="below" select="if (exists($own)) then () else fl:part-times($p)"/>
+        <!-- Where a part with a result has a sample, the day of that sample says nothing of the others: they have the words. -->
+        <xsl:variable name="below" select="if (exists($own)) then ()
+            else if (fl:path($p, 'entryRelationship/*')/descendant-or-self::*[exists(fl:sample-times(fl:kids(., 'ext:specimen')))]
+                [some $o in descendant-or-self::*[fl:is(., 'observation')] satisfies exists(fl:said($o))]) then $fl:RANGE
+            else fl:part-times($p)"/>
         <xsl:variable name="fallback" select="if ($below = $fl:RANGE or count(distinct-values($below ! substring(., 1, 8))) gt 1) then $below else ((
             $own, $below[last()],
             fl:attr-list(fl:path($p, 'entryRelationship/*/effectiveTime'), 'value')[last()],

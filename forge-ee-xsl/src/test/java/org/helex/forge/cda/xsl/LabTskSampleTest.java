@@ -220,6 +220,43 @@ class LabTskSampleTest {
                 lines(version, 1, undated("panel", parts + sub("s", FIRST + result("3", "")))));
     }
 
+    /** The day of a sample of one part is not that of a result that has none, whether this has a time of its own or not. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void theSampleOfAnotherPartIsNoDay(String version) throws Exception {
+        String sampled = sub("s", FIRST + result("3", ""));
+        for (String time : List.of("", "<effectiveTime value=\"201404010900\"/>")) {
+            String bare = sub("a", time + result("1", ""));
+            for (String parts : List.of(sampled + bare, bare + sampled))
+                assertEquals(
+                        List.of(
+                                "# 01.04.2014 | VERI",
+                                "1 panel",
+                                "2 s: 3, mmol/L",
+                                "# " + WORDS + " |",
+                                "1 panel",
+                                "2 a: 1, mmol/L"),
+                        lines(version, 1, undated("panel", parts)));
+        }
+        // With a time of the analysis the result has that day; with a sample for each nothing is open.
+        assertEquals(
+                "# 05.04.2014 |",
+                lines(version, 0, analysis("panel", sampled + sub("a", result("1", ""))))
+                        .get(0));
+        assertEquals(
+                List.of("# 01.04.2014 | VERI", "1 panel", "2 s: 3, mmol/L", "2 a: 1, mmol/L"),
+                lines(version, 0, undated("panel", sampled + sub("a", NOON + result("1", "")))));
+        // A sample without a result under it says nothing of the results.
+        List<String> named = lines(
+                version,
+                0,
+                undated(
+                        "panel",
+                        sub("a", "<effectiveTime value=\"201404010900\"/>" + result("1", "")) + sub("s", THIRD)));
+        assertEquals(
+                List.of("# 01.04.2014 |", "1 panel", "2 a: 1, mmol/L"), named.subList(named.size() - 3, named.size()));
+    }
+
     /** The heading of an analysis without any time says so, in the language of the document; a material stays beside it. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
