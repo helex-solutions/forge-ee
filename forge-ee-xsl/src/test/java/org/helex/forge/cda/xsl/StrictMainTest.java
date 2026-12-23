@@ -511,9 +511,12 @@ class StrictMainTest {
 
     private static void isARefusal(Page page, String... lines) {
         assertEquals(List.of(lines), decisions(page));
-        assertFalse(
-                page.html().text().matches(".*(?i)(annan nõusole|Kehtivuse algus|nõusoleku tekst).*"),
-                page.html().text());
+        // The text of a refusal stands below its decision; that of a doubtful one is not shown.
+        boolean decided = lines[0].startsWith("Otsus: keeldumine");
+        String text = page.html().text();
+        if (!decided) assertFalse(text.contains("Kehtivuse algus"), text);
+        assertEquals(decided, text.matches(".*(?i)(annan nõusole|nõusoleku tekst).*"), text);
+        if (decided) assertTrue(text.matches(".*Otsus: keeldumine.*(?i)(annan nõusole|nõusoleku tekst).*"), text);
         assertEquals("", page.rest());
     }
 
@@ -544,12 +547,12 @@ class StrictMainTest {
                 List.of(changed(REFUSAL, template, "9"), changed(REFUSAL, "code=\"57016-8\"", "code=\"9999\""))) {
             Page page = render("3.0/main.xsl", xml);
             assertEquals("Otsus: keeldumine", page.item("Otsus"));
-            assertFalse(page.html().text().contains("nõusoleku tekst"));
+            assertTrue(page.rest().matches("(?s).*Otsus: keeldumine .*nõusoleku tekst.*"), page.rest());
         }
         // The oldest pages have no layout for it.
         Page page = render("3.0/main.xsl", sample(REFUSAL));
         assertEquals("Otsus: keeldumine", page.item("Otsus"));
-        assertFalse(page.html().text().contains("nõusoleku tekst"));
+        assertTrue(page.rest().matches("(?s).*Otsus: keeldumine .*nõusoleku tekst.*"), page.rest());
     }
 
     @Test
@@ -743,6 +746,132 @@ class StrictMainTest {
                             .rest()
                             .contains(line),
                     number);
+    }
+
+    /** The entry with this act, which decides on this party. */
+    private static String decision(String code, String party, String mark, String more) {
+        return "<entry typeCode=\"COMP\"><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"" + mark + "\">"
+                + (code.isEmpty() ? "" : "<code code=\"" + code + "\" displayName=\"Luba " + code + "\"/>")
+                + more
+                + (party.isEmpty()
+                        ? ""
+                        : "<participant typeCode=\"PRCP\"><participantRole classCode=\"SDLOC\">" + party
+                                + "</participantRole></participant>")
+                + "</act></entry>";
+    }
+
+    /** A consent and a refusal of one matter contradict each other, so nobody can tell which of the two holds. */
+    @Test
+    void aConsentBesideARefusalOfTheSameIsNone() throws Exception {
+        String austria = "<code code=\"AT\" displayName=\"Austria\"/>",
+                france = "<code code=\"FR\" displayName=\"Prantsusmaa\"/>";
+        String one = "<id root=\"1\" extension=\"7\"/>", other = "<id root=\"1\" extension=\"8\"/>";
+        for (String entry : List.of("3.0/main.xsl", "5.2/main.xsl", "8.0/main.xsl"))
+            for (String file : List.of(
+                    "8.0/CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_kudede_ja_elundi_siirdamine_JAH.xml",
+                    BLOOD,
+                    "8.0/CDA_Tahteavaldus_isikuandmete_tootlemiseks_KM_jah.xml")) {
+                for (String mark : List.of("true", "1", "ehk"))
+                    for (String[] pair : new String[][] {
+                        {decision("1", "", "false", ""), decision("1", "", mark, "")},
+                        {decision("1", one, "false", ""), decision("1", one, mark, "")},
+                        // The refusal has a code of its own, or none, or does not say to whom.
+                        {decision("1", one, "false", ""), decision("2", one, mark, "")},
+                        {decision("1", "", "false", ""), decision("", "", mark, "")},
+                        {decision("1", one, "false", ""), decision("1", "", mark, "")}
+                    })
+                        for (String both : List.of(pair[0] + pair[1], pair[1] + pair[0])) {
+                            Page page = render(entry, changed(file, "(?s)<entry .*</entry>", both));
+                            assertTrue(page.rest().contains("Luba 1: " + WORDS), entry + " " + both + page.rest());
+                            assertEquals(2, page.rest().split(Pattern.quote(WORDS), -1).length - 1, page.rest());
+                        }
+                // Decisions on two matters stand beside each other.
+                for (String both : List.of(
+                        decision("1", "", "false", "") + decision("2", "", "true", ""),
+                        decision("1", one, "false", "") + decision("1", other, "true", ""),
+                        decision("1", one, "false", "") + decision("1", one, "false", ""))) {
+                    Page page = render(entry, changed(file, "(?s)<entry .*</entry>", both));
+                    // Only the refusal itself has the words.
+                    int refused = both.contains("\"true\"") ? 1 : 0;
+                    assertEquals(
+                            refused,
+                            page.rest().split(Pattern.quote(WORDS), -1).length - 1,
+                            entry + " " + both + page.rest());
+                }
+            }
+        // Across the border: the country has no box with dates when it is refused too.
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        for (String entry : List.of("5.1/main.xsl", "8.0/main.xsl")) {
+            String at = decision("64292-6", austria, "false", dates), fr = decision("64292-6", france, "false", dates);
+            Page page = render(
+                    entry,
+                    changed(CONSENT, "(?s)<entry .*</entry>", at + fr + decision("64292-6", austria, "1", dates)));
+            assertEquals(List.of("Riik: Austria " + WORDS, "Riik: Austria " + WORDS), decisions(page));
+            assertEquals(1, page.page().split("Kehtivuse algus", -1).length - 1, page.page());
+            assertTrue(page.page().contains("Riik: Prantsusmaa Kehtivuse algus"), page.page());
+        }
+    }
+
+    /** Several wills in one document: the end of the document is that of the first one without an end of its own. */
+    @Test
+    void theEndOfTheDocumentIsNotLostBehindAnother() throws Exception {
+        String own = "<effectiveTime><high value=\"20300101\"/></effectiveTime>";
+        for (String both : List.of(
+                decision("1", "", "false", own) + decision("2", "", "false", ""),
+                decision("2", "", "false", "") + decision("1", "", "false", own))) {
+            Page page = render("8.0/main.xsl", changed(BLOOD, "(?s)<entry .*</entry>", both));
+            assertTrue(page.rest().contains("Otsus: kehtiv kuni 30.08.2025"), page.rest());
+        }
+    }
+
+    /** The side of a tooth stands beside a surface in the same way, and is none. */
+    @Test
+    void anotherQualifierOfAToothIsNoSurface() throws Exception {
+        String surface = "<value code=\"1\" codeSystem=\"1.3.6.1.4.1.28284.6.2.1.220.1\"/>";
+        String side = "<value code=\"7771000\" codeSystem=\"2.16.840.1.113883.6.96\" displayName=\"Vasak pool\"/>";
+        for (String order :
+                List.of(surface + "</qualifier><qualifier>" + side, side + "</qualifier><qualifier>" + surface)) {
+            String site = "<targetSiteCode code=\"17\"><qualifier>" + order + "</qualifier></targetSiteCode>";
+            String rest = render("8.0/main.xsl", with("X", "Hambad", "", observation("", "K", "Kaaries", site)))
+                    .rest();
+            assertTrue(rest.contains("17, pind 1"), rest);
+            assertTrue(rest.contains("Vasak pool"), rest);
+            assertFalse(rest.contains("7771000"), rest);
+        }
+    }
+
+    /** Up to 6.1 the decision stands directly above the whole text of a refusal; the page alone would leave out most of it. */
+    @Test
+    void aRefusalHasItsWholeTextBelowTheDecision() throws Exception {
+        String text =
+                "<text><paragraph><caption>Ainult pealkiri</caption></paragraph><paragraph><caption>Pealkiri</caption><content>Esimene lause</content> <content>Teine lause</content></paragraph>"
+                        + "<table><thead><tr><th>Riik</th><th>Algus</th></tr></thead><tbody><tr><td>Austria</td><td>täna</td></tr></tbody></table>lahtine sõna</text>";
+        String xml = changed(REFUSAL, "(?s)<text>.*?</text>", text);
+        String whole =
+                "Otsus: keeldumine Ainult pealkiri Pealkiri | Esimene lause Teine lause Riik | Algus Austria | täna lahtine sõna";
+        for (String version : List.of("4.0", "5.0", "5.1", "5.2", "6.0")) {
+            Page page = render(version + "/main.xsl", xml);
+            assertTrue(page.page().contains(whole), page.page());
+            assertEquals("", page.rest());
+        }
+        for (String version : List.of("2.0", "3.0")) {
+            Page page = render(version + "/main.xsl", xml);
+            assertTrue(page.rest().contains(whole), page.rest());
+        }
+        for (String version : List.of("7.0", "8.0", "9.0"))
+            assertFalse(render(version + "/main.xsl", xml).html().text().contains("lause"));
+        // The end stands beside the decision, above the text too.
+        String until = render(
+                        "5.1/main.xsl",
+                        changed(
+                                REFUSAL,
+                                "(<act [^>]*>)",
+                                "$1<effectiveTime><high value=\"20300101\"/></effectiveTime>"))
+                .page();
+        assertTrue(
+                until.matches(
+                        "(?s).*Otsus: keeldumine \\(kehtiv kuni 01\\.01\\.2030\\) .*Siia tuleb nõusoleku tekst.*"),
+                until);
     }
 
     /** The day on which it ends is the end of the time of the document, which the page does not show. */

@@ -208,7 +208,9 @@
     An entry whose yes or no the page itself writes beside the question: whether a finding is negative, a movement clicks, teeth are
     intact, the mouth is treated, a bitten person's animal is watched, a mother was treated. The page knows only "true" and "false";
     the copy has these words for 1 and 0 too. A finding of a tooth with a value is a diagnosis and no question: denied, it is no fact.
+    The dental pages write the yes or no of two questions about all the teeth, and never one of a finding (dental.xsl).
   -->
+  <xsl:variable name="fm:DENTAL" as="xs:boolean" select="false()"/>
   <xsl:function name="fm:own-mark" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="code" select="$e/ns:code/@code"/>
@@ -220,7 +222,8 @@
              or $code = '51481005' and $e/parent::ns:entryRelationship
              or $code = '276396009' and $e/ns:methodCode/@code = ('109638009', '1284000')
              or $over = '298376001' and $e/ns:targetSiteCode/@code = ('362626009', '362627000') and $e/ns:methodCode/@code = ('109638009', '1284000')
-             or $over = '270479002' and $code = ('278651003', '251333000') and empty($e/ns:value)
+             or (if ($fm:DENTAL) then $over = '34043003' and $code = ('163151002', '251333000')
+                 else $over = '270479002' and $code = ('278651003', '251333000') and empty($e/ns:value))
              or $section = 'SUM' and $code = '90910008'
              or $code = '278430006'
              or $over = ('95898004', '31986002') and $code = '159828007'
@@ -290,6 +293,29 @@
     or its act is unknown, planned, replaced, cancelled, stopped or paused, its end cannot be read, or something within it is denied. The certificates have the same rule.
   -->
   <xsl:function name="fm:decision" as="xs:string">
+    <xsl:param name="entry" as="element()"/>
+    <xsl:variable name="own" select="fm:own-decision($entry)"/>
+    <xsl:sequence select="if ($own != 'unclear' and (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies fm:own-decision($other) != $own)) then 'unclear' else $own"/>
+  </xsl:function>
+  <!--
+    Whether two entries decide on one matter: for the same country or institution, or by the same act when one of them names none.
+    When they do not agree, nobody can tell which of them holds. An act without a code may be on anything.
+  -->
+  <xsl:function name="fm:same-matter" as="xs:boolean">
+    <xsl:param name="a" as="element()"/>
+    <xsl:param name="b" as="element()"/>
+    <xsl:variable name="code-a" select="$a/ns:act/ns:code/@code/normalize-space(.)"/>
+    <xsl:variable name="code-b" select="$b/ns:act/ns:code/@code/normalize-space(.)"/>
+    <xsl:variable name="for-a" select="fm:parties($a)"/>
+    <xsl:variable name="for-b" select="fm:parties($b)"/>
+    <xsl:sequence select="if (exists($for-a) and exists($for-b)) then $for-a = $for-b else $code-a = $code-b or empty($code-a) or empty($code-b)"/>
+  </xsl:function>
+  <xsl:function name="fm:parties" as="xs:string*">
+    <xsl:param name="entry" as="element()"/>
+    <xsl:sequence select="$entry//ns:participantRole/(ns:code/@code | ns:id/@extension)/upper-case(normalize-space(.))[. != '']"/>
+  </xsl:function>
+  <!-- What an entry says itself. -->
+  <xsl:function name="fm:own-decision" as="xs:string">
     <xsl:param name="entry" as="element()"/>
     <xsl:variable name="act" select="$entry/*[fm:is-statement(.)]"/>
     <xsl:sequence select="
@@ -374,6 +400,7 @@
   <!-- What stands under the title: the decision, or for each entry without a plain consent its country and the words. -->
   <xsl:template name="fm:decision-lines">
     <xsl:param name="body" as="element()"/>
+    <xsl:param name="sections" as="element()*" select="$body//ns:section"/>
     <xsl:variable name="decision" select="fm:decided($body)"/>
     <xsl:choose>
       <xsl:when test="$decision = 'none'"><li>Otsus: <xsl:value-of select="$fm:NONE"/></li></xsl:when>
@@ -384,6 +411,10 @@
         <!-- The page has the end of a consent beside its country, and nothing of a refusal. -->
         <xsl:for-each select="$acts[not($agree)][$decision = 'true']">
           <li>Riik: <xsl:value-of select="fm:countries(.)"/><xsl:if test="not(fm:countries(.))"><xsl:copy-of select="$fm:UNREADABLE"/></xsl:if><xsl:value-of select="fm:until(.)"/></li>
+        </xsl:for-each>
+        <!-- The whole text of a refusal, below its decision; without that it would read as a consent. -->
+        <xsl:for-each select="$sections[$decision = 'true']">
+          <xsl:call-template name="fm:section-text"><xsl:with-param name="whole" select="true()"/></xsl:call-template>
         </xsl:for-each>
       </xsl:when>
       <xsl:when test="$decision = 'false'"/>
@@ -663,7 +694,7 @@
   <!-- The published page calls every finding of the code 278651003 "teeth intact: yes"; one with a value is a diagnosis. The list has it. -->
   <xsl:template match="tr[normalize-space(fm:untagged(string(td[1]))) = 'Intaktne hammaskond']" mode="fm:clean" priority="2">
     <xsl:param name="document" as="element()" tunnel="yes"/>
-    <xsl:if test="empty($document//ns:observation[ns:code/@code = '270479002']/ns:entryRelationship/ns:observation[ns:code/@code = '278651003'][ns:value])"><xsl:next-match/></xsl:if>
+    <xsl:if test="$fm:DENTAL or empty($document//ns:observation[ns:code/@code = '270479002']/ns:entryRelationship/ns:observation[ns:code/@code = '278651003'][ns:value])"><xsl:next-match/></xsl:if>
   </xsl:template>
   <xsl:function name="fm:is-lab" as="xs:boolean">
     <xsl:param name="table" as="element()"/>
@@ -818,6 +849,13 @@
     <xsl:variable name="medicine" select="fm:substance($s)"/>
     <xsl:sequence select="if ($medicine and not($code/(@displayName | ns:originalText)[normalize-space(.)])) then $medicine else fm:name($code)"/>
   </xsl:function>
+  <!-- What the dental pages say of work, a visit or a finding that is planned, or was begun and not finished. -->
+  <xsl:function name="fm:state" as="xs:string">
+    <xsl:param name="e" as="element()"/>
+    <xsl:variable name="status" select="$e/ns:statusCode/@code/lower-case(normalize-space(.))"/>
+    <xsl:variable name="words" select="'planeeritud'[$e/@moodCode != 'EVN'], 'katkestatud'[$status = 'aborted'], 'peatatud'[$status = ('held', 'suspended')]"/>
+    <xsl:sequence select="if ($fm:DENTAL and exists($words)) then ' (' || string-join($words, ', ') || ')' else ''"/>
+  </xsl:function>
   <!-- The name of the medicine or the vaccine in an entry. That of the European summary has a namespace of its own. -->
   <xsl:function name="fm:substance" as="xs:string">
     <xsl:param name="s" as="element()"/>
@@ -839,7 +877,12 @@
   <!-- A tooth with its surfaces is one fact: each surface has only a digit, which says nothing without the tooth. -->
   <xsl:function name="fm:has-surfaces" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="exists($e/self::ns:targetSiteCode[fm:has(@code)]/ns:qualifier/ns:value[@codeSystem = '1.3.6.1.4.1.28284.6.2.1.220.1'])"/>
+    <xsl:sequence select="exists($e/self::ns:targetSiteCode[fm:has(@code)]/ns:qualifier/ns:value[fm:is-surface(.)])"/>
+  </xsl:function>
+  <!-- Another qualifier of the tooth, such as its side, is a fact of its own. -->
+  <xsl:function name="fm:is-surface" as="xs:boolean">
+    <xsl:param name="value" as="element()"/>
+    <xsl:sequence select="$value/@codeSystem = '1.3.6.1.4.1.28284.6.2.1.220.1'"/>
   </xsl:function>
 
   <!-- What an element says itself and in its parts, without the statements within: text and the keys of its tags. -->
@@ -860,7 +903,7 @@
           <!-- The page writes the name of a country for its code. -->
           <xsl:sequence select="map{'text': string-join(($e/*, $e[not(*)])[normalize-space(.)] ! normalize-space(.), ', '), 'contact': (($e/*, $e[not(*)])[normalize-space(.)][not(self::*:country)], $e/*:country)[self::* and (not(self::*:country) or count($e/*[normalize-space(.)]) = 1)] ! string(.)}[normalize-space($e)]"/>
         </xsl:when>
-        <xsl:when test="fm:has-surfaces($e)"><xsl:sequence select="map{'text': fm:name($e) || (if (count($e/ns:qualifier/ns:value) gt 1) then ', pinnad ' else ', pind ') || string-join($e/ns:qualifier/ns:value ! (normalize-space(@code), $fm:NONE)[. != ''][1], ', '), 'keys': ()}"/></xsl:when>
+        <xsl:when test="fm:has-surfaces($e)"><xsl:sequence select="map{'text': fm:name($e) || (if (count($e/ns:qualifier/ns:value[fm:is-surface(.)]) gt 1) then ', pinnad ' else ', pind ') || string-join($e/ns:qualifier/ns:value[fm:is-surface(.)] ! (normalize-space(@code), $fm:NONE)[. != ''][1], ', '), 'keys': ()}"/></xsl:when>
         <xsl:when test="fm:has($e/@displayName) or normalize-space($e/ns:originalText[1])">
           <xsl:sequence select="map{'text': fm:name($e), 'keys': ($e/@displayName[fm:has(.)] ! fm:name-key(..), $e/ns:originalText[normalize-space(.)] ! fm:text-key(.))},
               map{'text': fm:number($e), 'keys': fm:number-keys($e)}[fm:has($e/@value)]"/>
@@ -898,6 +941,7 @@
     <xsl:sequence select="$says ! map:put(map:put(., 'label', ($fm:labels($name), $e/self::ns:value/fm:right(..), $e/parent::ns:observationRange ! $fm:labels('observationRange'))[1]),
         'value', exists($e/self::ns:value/parent::*[fm:is-statement(.)]))"/>
     <!-- The parts, unless they are said already. -->
+    <xsl:if test="fm:has-surfaces($e)"><xsl:sequence select="$e/ns:qualifier/ns:value[not(fm:is-surface(.))] ! fm:facts(.)"/></xsl:if>
     <xsl:if test="not(fm:is-text($e) or $name = ('name', 'addr') or $ends or fm:has-surfaces($e) or $e/ns:numerator)">
       <xsl:sequence select="$e/*[not(fm:is-statement(.) or self::ns:originalText or . is fm:kind($e))]
           [not((fm:is-statement($e) or fm:right($e)) and self::ns:code)] ! fm:facts(.)"/>
@@ -911,13 +955,13 @@
       <xsl:variable name="items" as="element()*">
         <!-- The older pages have no layout for a consent. -->
         <xsl:if test="fm:is-consent(root(.)/ns:ClinicalDocument) and not(map:contains($shown, 'decision'))">
-          <xsl:call-template name="fm:decision-lines"><xsl:with-param name="body" select="ancestor::ns:structuredBody"/></xsl:call-template>
+          <xsl:call-template name="fm:decision-lines"><xsl:with-param name="body" select="ancestor::ns:structuredBody"/><xsl:with-param name="sections" select="."/></xsl:call-template>
         </xsl:if>
         <xsl:variable name="entries" as="element()*"><xsl:for-each select="ns:entry"><xsl:call-template name="fm:items"/></xsl:for-each></xsl:variable>
         <xsl:sequence select="$entries"/>
         <xsl:if test="fm:is-will(root(.)/ns:ClinicalDocument) and empty(ns:entry/*[fm:is-statement(.)])"><li>Otsus: <xsl:value-of select="$fm:NONE"/></li></xsl:if>
         <xsl:variable name="wills" select="ns:entry/ns:act[fm:is-will(root(.)/ns:ClinicalDocument)][not(fm:withheld(.))]"/>
-        <xsl:for-each select="$wills[1][fm:end(.)][not(ns:effectiveTime/ns:high)]"><li>Otsus<xsl:value-of select="replace(fm:until(.), '^ \((.*)\)$', ': $1')"/></li></xsl:for-each>
+        <xsl:for-each select="$wills[not(ns:effectiveTime/ns:high)][1][fm:end(.)]"><li>Otsus<xsl:value-of select="replace(fm:until(.), '^ \((.*)\)$', ': $1')"/></li></xsl:for-each>
         <xsl:call-template name="fm:section-text"/>
       </xsl:variable>
       <xsl:if test="$items">
@@ -971,7 +1015,9 @@
   -->
   <xsl:variable name="fm:TEXT-OF-DENIED" as="xs:string" select="'Selles jaotises on eitatud või tühistatud kanne. Tekst on esitatud nii, nagu see on dokumendis.'"/>
   <xsl:template name="fm:section-text">
-    <xsl:param name="shown" as="map(*)" tunnel="yes"/>
+    <xsl:param name="shown" as="map(*)" tunnel="yes" select="map{}"/>
+    <!-- Every line of it, also one that the page has or an entry says. -->
+    <xsl:param name="whole" as="xs:boolean" select="false()"/>
     <xsl:variable name="denied" select="exists(ns:entry//*[fm:is-statement(.)][fm:withheld(.)][not(fm:is-no(.))][fm:cancelled(.) or not(fm:unanswered(.))] | ns:entry//ns:criterion[fm:is-unknown-criterion(.)])"/>
     <xsl:variable name="entries" as="map(*)*" select="ns:entry ! fm:said(.)"/>
     <xsl:variable name="lost" as="element()*">
@@ -985,7 +1031,7 @@
             </xsl:variable>
             <!-- Headings alone say nothing. -->
             <xsl:variable name="heading" select="every $part in current-group() satisfies $part/(ancestor::ns:th | ancestor::ns:caption)"/>
-            <xsl:sequence select="map{'cells': $cells, 'lost': not($heading) and $cells?shown = false()
+            <xsl:sequence select="map{'cells': $cells, 'lost': $whole or not($heading) and $cells?shown = false()
                 and not(some $entry in $entries satisfies fm:is-said($cells, $entry))}"/>
           </xsl:for-each-group>
         </xsl:variable>
@@ -996,7 +1042,8 @@
         </xsl:if>
       </xsl:for-each-group>
     </xsl:variable>
-    <xsl:if test="$lost and not(fm:all-refused(.))"><li><b>Tekst</b><xsl:if test="$denied"><xsl:text>: </xsl:text><xsl:value-of select="$fm:TEXT-OF-DENIED"/></xsl:if><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
+    <xsl:sequence select="$lost[$whole]"/>
+    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.))"><li><b>Tekst</b><xsl:if test="$denied"><xsl:text>: </xsl:text><xsl:value-of select="$fm:TEXT-OF-DENIED"/></xsl:if><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
   </xsl:template>
 
   <!--
@@ -1071,9 +1118,10 @@
           <xsl:variable name="kind" select="fm:kind(.)"/>
           <xsl:variable name="unnamed" select="if ($kind) then not(fm:is-of-kind($name, $facts, $headings)) else $name != '' and empty(($facts[not(?label = 'Aeg')], .//*[fm:is-statement(.)])) and not($names ! $shown(.) = true())
               or ns:code[1]/ns:originalText[normalize-space(.)] and not($shown(fm:text-key(ns:code[1]/ns:originalText[1])))"/>
-          <xsl:if test="exists(($lost, $below)) or $unnamed or fm:is-no(.)">
+          <xsl:variable name="state" select="fm:state(.)"/>
+          <xsl:if test="exists(($lost, $below)) or $unnamed or fm:is-no(.) or matches($state, 'katkestatud|peatatud')">
             <li>
-              <xsl:if test="$name"><b><xsl:value-of select="$name"/></b></xsl:if>
+              <xsl:if test="$name or $state"><b><xsl:value-of select="$name || $state"/></b></xsl:if>
               <!-- Over what is listed below it a name has its value, also one that the page shows. -->
               <xsl:for-each select="$answer ! map{'text': .}, if (empty($lost) and ($below or $kind)) then $facts else $facts[?value or subsequence($missing, position(), 1)]">
                 <xsl:value-of select="(if (position() = 1) then (if ($name) then ': ' else '') else '; ') || ?label ! (. || ': ')"/>
