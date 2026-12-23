@@ -141,7 +141,7 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:td>Põhidiagnoos</ns:td>
 									<ns:td>Arsti sõnaline diagnoos</ns:td>
 									<ns:td>korduvhaigestumine</ns:td>
-									<ns:td>Kaja Kivimäe, üldkirurgia</ns:td>
+									<ns:td>Sirje Sarapuu, üldkirurgia</ns:td>
 									<ns:td>Statsionaarne epikriis</ns:td>
 								</ns:tr>
 							</ns:tbody>
@@ -418,8 +418,8 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Kaja</ns:given>
-											<ns:family>Kivimäe</ns:family>
+											<ns:given>Sirje</ns:given>
+											<ns:family>Sarapuu</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -1794,8 +1794,8 @@ osteoporootiline murd.</ns:text>
 							<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 								<!--ees - ja perekonnanimi [1] -->
 								<ns:name>
-									<ns:given>Kaja</ns:given>
-									<ns:family>Kivimäe</ns:family>
+									<ns:given>Sirje</ns:given>
+									<ns:family>Sarapuu</ns:family>
 								</ns:name>
 							</ns:assignedPerson>
 							<!-- MALL: Tervishoiuasutus_autor [1]-->
@@ -5652,7 +5652,7 @@ fax:+3725000001
 </ns:td>
 								</ns:tr>
 								<ns:tr>
-									<ns:td>Kaja Kivimäe, D90003</ns:td>
+									<ns:td>Sirje Sarapuu, D90003</ns:td>
 									<ns:td>E420 - üldkirurgia</ns:td>
 									<ns:td>Tartu Ülikooli Kliinikum</ns:td>
 									<ns:td>
@@ -5826,8 +5826,8 @@ fax:+3725000001</ns:td>
 									<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 										<!--ees - ja perekonnanimi [1] -->
 										<ns:name>
-											<ns:given>Kaja</ns:given>
-											<ns:family>Kivimäe</ns:family>
+											<ns:given>Sirje</ns:given>
+											<ns:family>Sarapuu</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<!-- MALL: Tervishoiuasutus_autor [1]-->

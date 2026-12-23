@@ -140,7 +140,7 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:td>J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused</ns:td>
 									<ns:td>Põhidiagnoos</ns:td>
 									<ns:td>Arsti sõnaline diagnoos</ns:td>
-									<ns:td>Kaja Kivimäe, peremeditsiin</ns:td>
+									<ns:td>Sirje Sarapuu, peremeditsiin</ns:td>
 									<ns:td>+</ns:td>
 									<ns:td>Ambulatoorne epikriis</ns:td>
 								</ns:tr>
@@ -149,7 +149,7 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:td>J06.8 - Muud ägedad ülemiste hingamisteede hulgipaikmelised nakkused</ns:td>
 									<ns:td>Põhidiagnoos</ns:td>
 									<ns:td>Arsti sõnaline diagnoos</ns:td>
-									<ns:td>Kaja Kivimäe, peremeditsiin</ns:td>
+									<ns:td>Sirje Sarapuu, peremeditsiin</ns:td>
 									<ns:td>+</ns:td>
 									<ns:td>Ambulatoorne epikriis</ns:td>
 								</ns:tr>
@@ -367,8 +367,8 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Kaja</ns:given>
-											<ns:family>Kivimäe</ns:family>
+											<ns:given>Sirje</ns:given>
+											<ns:family>Sarapuu</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -427,8 +427,8 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Kaja</ns:given>
-											<ns:family>Kivimäe</ns:family>
+											<ns:given>Sirje</ns:given>
+											<ns:family>Sarapuu</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -3216,8 +3216,8 @@ Järgmine immuniseerimine: Immuniseerimine lõpetatud
 							<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 								<!--ees - ja perekonnanimi [1] -->
 								<ns:name>
-									<ns:given>Kaja</ns:given>
-									<ns:family>Kivimäe</ns:family>
+									<ns:given>Sirje</ns:given>
+									<ns:family>Sarapuu</ns:family>
 								</ns:name>
 							</ns:assignedPerson>
 							<!-- MALL: Tervishoiuasutus_autor [1]-->
@@ -7384,7 +7384,7 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:td>tel:+3725000010</ns:td>
 								</ns:tr>
 								<ns:tr>
-									<ns:td>Kaja Kivimäe, D90014</ns:td>
+									<ns:td>Sirje Sarapuu, D90014</ns:td>
 									<ns:td>üldkirurgia</ns:td>
 									<ns:td>Tartu Ülikooli Kliinikum</ns:td>
 									<ns:td>tel:+3725000010, mailto:asutus@example.org, fax:+3725000001</ns:td>
@@ -7517,9 +7517,9 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 										<ns:name>
 											<!-- tervishoiutöötaja eesnimi -->
-											<ns:given>Kaja</ns:given>
+											<ns:given>Sirje</ns:given>
 											<!-- tervishoiutöötaja perekonnanimi-->
-											<ns:family>Kivimäe</ns:family>
+											<ns:family>Sarapuu</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<!-- tervishoiutöötaja nime lõpp-->
