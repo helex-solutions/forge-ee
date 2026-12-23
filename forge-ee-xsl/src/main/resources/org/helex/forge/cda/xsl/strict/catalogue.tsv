@@ -2620,13 +2620,13 @@ select	8.0/tsk.xsl	id-prefix	div-
 select	8.0/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.0/tsk.xsl	id-prefix	div-visiidid-
 select	8.0/tsk.xsl	id-prefix	print-
-entry	8.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limit: the laboratory table shows an analysis that the document denies as a fact; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 has the unprocessable words; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; a vaccination that was denied, only planned or stopped, and a booking or a referral that was stopped, held or suspended, have the words for what cannot be processed; known limit: the laboratory table shows an analysis that the document denies as a fact; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 has the unprocessable words; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/tsk_t.xsl	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0
 resource	8.0/tsk_t.xsl	strict/labs-tsk.xsl	881ec27df0fb7d782ec6343246856ad30c33c663eb47e62a02813f2fb4e05e40
 resource	8.0/tsk_t.xsl	strict/labs.xsl	4df484ac6af2178963d03e2f67071b57d6e78fd91d18c4276da6fe6db7ca8758
 resource	8.0/tsk_t.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
 resource	8.0/tsk_t.xsl	strict/controls-tsk-t-8.0.xsl	cb5e557e8dffb11cab5d045c6129e4e0c9325b9bd0837d1fd0e948aaf27dad01
-resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	5842fef3187d7f0b846b87e1106dee43888248f1eae9d348c6d614db8541f618
+resource	8.0/tsk_t.xsl	strict/controls-tsk-t.xsl	74a65038670ad585e2cc3b57f7a2b8b185a3816fe2c843e3320e2616128463fe
 hide	8.0/tsk_t.xsl	id	print-select
 hide	8.0/tsk_t.xsl	class	show-in-print
 hide	8.0/tsk_t.xsl	class	show-text-in-print
@@ -3373,11 +3373,11 @@ select	8.1/tsk.xsl	id-prefix	div-
 select	8.1/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.1/tsk.xsl	id-prefix	div-visiidid-
 select	8.1/tsk.xsl	id-prefix	print-
-entry	8.1/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limit: the laboratory table shows an analysis that the document denies as a fact; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 has the unprocessable words; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.1/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; a vaccination that was denied, only planned or stopped, and a booking or a referral that was stopped, held or suspended, have the words for what cannot be processed; known limit: the laboratory table shows an analysis that the document denies as a fact; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 has the unprocessable words; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.1/tsk_t.xsl	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	8.1/tsk_t.xsl	strict/labs-tsk.xsl	881ec27df0fb7d782ec6343246856ad30c33c663eb47e62a02813f2fb4e05e40
 resource	8.1/tsk_t.xsl	strict/labs.xsl	4df484ac6af2178963d03e2f67071b57d6e78fd91d18c4276da6fe6db7ca8758
-resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	5842fef3187d7f0b846b87e1106dee43888248f1eae9d348c6d614db8541f618
+resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	74a65038670ad585e2cc3b57f7a2b8b185a3816fe2c843e3320e2616128463fe
 hide	8.1/tsk_t.xsl	id	print-select
 hide	8.1/tsk_t.xsl	class	show-in-print
 hide	8.1/tsk_t.xsl	class	show-text-in-print
@@ -3814,11 +3814,11 @@ select	8.2/tsk.xsl	id-prefix	div-
 select	8.2/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	8.2/tsk.xsl	id-prefix	div-visiidid-
 select	8.2/tsk.xsl	id-prefix	print-
-entry	8.2/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limit: the laboratory table shows an analysis that the document denies as a fact; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 has the unprocessable words; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.2/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; a vaccination that was denied, only planned or stopped, and a booking or a referral that was stopped, held or suspended, have the words for what cannot be processed; known limit: the laboratory table shows an analysis that the document denies as a fact; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 has the unprocessable words; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.2/tsk_t.xsl	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	8.2/tsk_t.xsl	strict/labs-tsk.xsl	881ec27df0fb7d782ec6343246856ad30c33c663eb47e62a02813f2fb4e05e40
 resource	8.2/tsk_t.xsl	strict/labs.xsl	4df484ac6af2178963d03e2f67071b57d6e78fd91d18c4276da6fe6db7ca8758
-resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	5842fef3187d7f0b846b87e1106dee43888248f1eae9d348c6d614db8541f618
+resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	74a65038670ad585e2cc3b57f7a2b8b185a3816fe2c843e3320e2616128463fe
 hide	8.2/tsk_t.xsl	id	print-select
 hide	8.2/tsk_t.xsl	class	show-in-print
 hide	8.2/tsk_t.xsl	class	show-text-in-print
@@ -4694,11 +4694,11 @@ select	9.0/tsk.xsl	id-prefix	div-
 select	9.0/tsk.xsl	id-prefix	div-haiglasviibimised-
 select	9.0/tsk.xsl	id-prefix	div-visiidid-
 select	9.0/tsk.xsl	id-prefix	print-
-entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; known limit: the laboratory table shows an analysis that the document denies as a fact; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 has the unprocessable words; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; a vaccination that was denied, only planned or stopped, and a booking or a referral that was stopped, held or suspended, have the words for what cannot be processed; known limit: the laboratory table shows an analysis that the document denies as a fact; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 has the unprocessable words; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/tsk_t.xsl	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	9.0/tsk_t.xsl	strict/labs-tsk.xsl	881ec27df0fb7d782ec6343246856ad30c33c663eb47e62a02813f2fb4e05e40
 resource	9.0/tsk_t.xsl	strict/labs.xsl	4df484ac6af2178963d03e2f67071b57d6e78fd91d18c4276da6fe6db7ca8758
-resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	5842fef3187d7f0b846b87e1106dee43888248f1eae9d348c6d614db8541f618
+resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	74a65038670ad585e2cc3b57f7a2b8b185a3816fe2c843e3320e2616128463fe
 hide	9.0/tsk_t.xsl	id	print-select
 hide	9.0/tsk_t.xsl	class	show-in-print
 hide	9.0/tsk_t.xsl	class	show-text-in-print
