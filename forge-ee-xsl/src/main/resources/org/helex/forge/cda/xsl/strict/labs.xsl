@@ -1003,7 +1003,7 @@
     <xsl:variable name="shown" select="fl:reference($ranges, $unit)"/>
     <xsl:variable name="texts" select="fl:notes((fl:ranges($holders) except $ranges) ! (fl:kids(., 'value')[1] ! (fl:attr(., 'displayName'), if (normalize-space(.) = '') then () else fl:text(.))[1],
          fl:first-text(fl:kids(., 'text'))))"/>
-    <xsl:variable name="read" select="fl:single(fl:kids($ranges, 'value'), 'reference values')"/>
+    <xsl:variable name="read" select="fl:single(fl:kids(fl:single($ranges, 'reference ranges'), 'value'), 'reference values')"/>
     <xsl:variable name="own" select="if (exists($results) and (every $v in $results satisfies exists(fl:own-texts($read, $v))))
         then fl:notes($results ! fl:own-texts($read, .) ! fl:first-text(.)) else ''"/>
     <xsl:sequence select="if ($own != '') then $own else $shown || (if ($texts = '' or $shown = '' or ends-with($shown, '&#10;')) then '' else '&#10;') || $texts"/>
