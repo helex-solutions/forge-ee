@@ -38,6 +38,13 @@
     <xsl:apply-templates select="node()" mode="forge-remarks"/>
   </xsl:template>
 
+  <!-- White space that lays out the document: one space between two words, and nothing round the remark. -->
+  <xsl:template match="text()[normalize-space(.) = '']" mode="forge-remarks">
+    <xsl:variable name="blank" select="."/>
+    <xsl:variable name="words" select="ancestor::urn:text[last()]//text()[normalize-space(.) != '']"/>
+    <xsl:if test="$words[. &lt;&lt; $blank] and $words[. &gt;&gt; $blank]"><xsl:text> </xsl:text></xsl:if>
+  </xsl:template>
+
   <xsl:template match="urn:renderMultiMedia" mode="forge-remarks">
     <xsl:text> </xsl:text>
     <span data-forge-strict="{$forge-strict-nonce}:part"/>
