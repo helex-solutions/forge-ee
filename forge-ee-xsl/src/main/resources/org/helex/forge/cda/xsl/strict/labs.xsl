@@ -652,10 +652,11 @@
     <xsl:sequence select="if ($a/ancestor-or-self::* ! fl:own-status(.) = 'nullified') then 'nullified' else fl:own-status($a)"/>
   </xsl:function>
 
-  <!-- As StrictDenied reads it: in any case of letters, with white space round it. -->
+  <!-- As StrictDenied reads it: in any case of letters, with white space round it. Withdrawn when one of several says so. -->
   <xsl:function name="fl:own-status" as="xs:string">
     <xsl:param name="a" as="element()"/>
-    <xsl:sequence select="lower-case(replace((fl:first-attr(fl:kids($a, 'statusCode'), 'code'), '')[1], '^[\s\p{Z}]+|[\s\p{Z}]+$', ''))"/>
+    <xsl:variable name="all" select="fl:kids($a, 'statusCode') ! lower-case(replace(string(fl:attr(., 'code')), '^[\s\p{Z}]+|[\s\p{Z}]+$', ''))"/>
+    <xsl:sequence select="if ($all = 'nullified') then 'nullified' else ($all[. != ''], '')[1]"/>
   </xsl:function>
 
   <xsl:function name="fl:ana" as="element()*">
@@ -916,14 +917,15 @@
 
   <!--
     Whether a reference has something to compare these results with: a value that is neither empty nor null, and for a
-    number one that gives a number. One that has only a text, or nothing, must not stand in the way of the reference of
+    number one that gives a number or a text with one, which has the last word also when nobody can tell what it means.
+    One that has only another text, or nothing, must not stand in the way of the reference of
     the analysis: an abnormal result would lose its mark or its range, and a normal one would be marked.
   -->
   <xsl:function name="fl:compares" as="xs:boolean">
     <xsl:param name="range" as="element()"/>
     <xsl:param name="results" as="element()*"/>
     <xsl:sequence select="some $v in fl:said($range)[not(@nullFlavor)] satisfies
-        (fl:has-number($v) or not(some $result in $results satisfies
+        (fl:has-number($v) or fl:in-words($v) or not(some $result in $results satisfies
             (fl:has-number($result) or fl:plain($result)) and not(fl:measured(fu:read-reference($v, $result)))))"/>
   </xsl:function>
 
@@ -1136,13 +1138,14 @@
     <xsl:attribute name="unit" select="$unit"/>
     <xsl:if test="exists($reference)"><xsl:attribute name="reference" select="$reference"/></xsl:if>
     <xsl:variable name="time" as="xs:string?">
-      <xsl:try select="fl:date(fl:bmp((fl:first-attr(fl:kids($a, 'effectiveTime'), 'value'), '')[1]), true())">
+      <xsl:try select="fl:first-attr(fl:kids($a, 'effectiveTime'), 'value')[1] ! (if (fu:impossible(.)) then fl:refuse('a day that no calendar has') else ()), fl:date(fl:bmp((fl:first-attr(fl:kids($a, 'effectiveTime'), 'value'), '')[1]), true())">
         <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
       </xsl:try>
     </xsl:variable>
     <xsl:if test="exists($time)"><xsl:attribute name="time" select="$time"/></xsl:if>
     <xsl:attribute name="procedure-text" select="(fl:first-text(fl:kids($a, 'text')), '')[1]"/>
-    <xsl:attribute name="text" select="$text"/>
+    <!-- "Anaemia" is a conclusion from the value that was withdrawn. A remark stays: it may say why it was. -->
+    <xsl:attribute name="text" select="if ($text != '' and fl:status($a) = 'nullified') then $fl:STATUS('nullified') else $text"/>
     <xsl:attribute name="remark" select="$remark"/>
   </xsl:template>
 
@@ -1508,7 +1511,7 @@
 
   <!--
     What these times say. An interval says both its ends, so one that begins and ends on one day has that day; when an
-    end is missing or is no date, nobody can tell its day.
+    end is missing or is no date, nobody can tell its day. Nor can anyone when no calendar has the day, as 20149999.
   -->
   <xsl:function name="fl:times" as="xs:string*">
     <xsl:param name="times" as="element()*"/>
@@ -1517,8 +1520,8 @@
       <xsl:variable name="end" select="function($names as xs:string*) as xs:string* { $names ! fl:kids($time, .) ! normalize-space(fl:attr(., 'value'))[. != ''] }"/>
       <xsl:variable name="ends" select="($end(('low', 'ext:low'))[1], $end(('high', 'ext:high'))[1])"/>
       <xsl:choose>
-        <xsl:when test="normalize-space(fl:attr(., 'value')) != ''"><xsl:sequence select="fl:attr(., 'value')"/></xsl:when>
-        <xsl:when test="count($ends) = 2 and (every $e in $ends satisfies matches($e, '^[0-9]{8}'))"><xsl:sequence select="$ends"/></xsl:when>
+        <xsl:when test="normalize-space(fl:attr(., 'value')) != ''"><xsl:sequence select="if (fu:impossible(fl:attr(., 'value'))) then $fl:SEVERAL else fl:attr(., 'value')"/></xsl:when>
+        <xsl:when test="count($ends) = 2 and (every $e in $ends satisfies matches($e, '^[0-9]{8}') and not(fu:impossible($e)))"><xsl:sequence select="$ends"/></xsl:when>
         <xsl:when test="exists(($ends, $end(('center', 'ext:center', 'width', 'ext:width'))))"><xsl:sequence select="$fl:SEVERAL"/></xsl:when>
       </xsl:choose>
     </xsl:for-each>

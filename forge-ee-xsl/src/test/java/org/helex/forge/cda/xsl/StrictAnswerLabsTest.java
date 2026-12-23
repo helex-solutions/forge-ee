@@ -250,13 +250,16 @@ class StrictAnswerLabsTest {
     @ParameterizedTest
     @MethodSource("answers")
     void aTimeThatCannotBeReadGivesWayAlone(String entry) throws Exception {
-        Document page = page(entry, analysis(TIME + specimen("P71", "2020ab"), result(NUMBER, "")));
+        // Letters, and a day that no calendar has.
+        for (String time : List.of("2020ab", "20149999")) {
+        Document page = page(entry, analysis(TIME + specimen("P71", time), result(NUMBER, "")));
         assertTrue(page.text().contains("Proovinõu ID: P71, Võetud: " + WORDS), page.text());
         assertTrue(cells(page).contains("7497"));
         Document confirmed = page(
-                entry, analysis("<effectiveTime value=\"2020ab\"/>" + specimen("P71", "20200403"), result(NUMBER, "")));
+                entry, analysis("<effectiveTime value=\"" + time + "\"/>" + specimen("P71", "20200403"), result(NUMBER, "")));
         assertTrue(cells(confirmed).contains("7497"));
         assertTrue(cells(confirmed).stream().anyMatch(cell -> cell.contains(WORDS)));
+        }
     }
 
     @ParameterizedTest

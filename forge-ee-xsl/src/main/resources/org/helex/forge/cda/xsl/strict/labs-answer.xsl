@@ -33,10 +33,11 @@
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:urn="urn:hl7-org:v3"
+    xmlns:fu="urn:forge-strict:units"
     xmlns:fl="urn:forge-strict:labs"
     xmlns:forge="urn:forge-strict"
     xmlns:map="http://www.w3.org/2005/xpath-functions/map"
-    exclude-result-prefixes="xs urn fl forge map">
+    exclude-result-prefixes="xs urn fl forge map fu">
 
   <xsl:import href="labs.xsl"/>
 
@@ -70,7 +71,7 @@
         <xsl:variable name="times" select="fl:specimen-times(.)"/>
         <xsl:variable name="time" as="xs:string?">
           <xsl:try>
-            <xsl:variable name="read" select="distinct-values($times ! fl:date(fl:bmp(.), true()))"/>
+            <xsl:variable name="read" select="distinct-values($times ! fl:sure-time(.))"/>
             <xsl:sequence select="if (count($read) le 1) then ($read, '')[1]
                 else if (count(distinct-values($read ! substring(., 1, 10))) = 1) then substring($read[1], 1, 10) else ()"/>
             <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
@@ -96,6 +97,12 @@
     <xsl:for-each select="$all">
       <xsl:copy><xsl:copy-of select="if ($days) then @* except @time else @*"/></xsl:copy>
     </xsl:for-each>
+  </xsl:function>
+
+  <!-- The day and the hour as shown. A day that no calendar has, as 20149999, is refused as one that cannot be read. -->
+  <xsl:function name="fl:sure-time" as="xs:string">
+    <xsl:param name="value" as="xs:string"/>
+    <xsl:sequence select="if (fu:impossible($value)) then fl:refuse('a day that no calendar has') else fl:date(fl:bmp($value), true())"/>
   </xsl:function>
 
   <!-- The times of one specimen; both ends of one that took a while. -->
@@ -181,9 +188,9 @@
     <xsl:variable name="own" select="(fl:first-attr(fl:path($a, 'performer/time'), 'value')[normalize-space(.)], fl:first-attr(fl:kids($a, 'effectiveTime'), 'value')[normalize-space(.)])[1]"/>
     <xsl:variable name="below" select="distinct-values($holders ! (fl:first-attr(fl:kids(., 'effectiveTime'), 'value')[normalize-space(.)], '')[1])"/>
     <xsl:variable name="confirmed" as="xs:string?">
-      <xsl:try select="if (exists($own)) then fl:date(fl:bmp($own), true())
+      <xsl:try select="if (exists($own)) then fl:sure-time($own)
           else if (count($below) gt 1) then ()
-          else fl:date(fl:bmp(($below, '')[1]), true())">
+          else fl:sure-time(($below, '')[1])">
         <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
       </xsl:try>
     </xsl:variable>

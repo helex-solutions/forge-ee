@@ -326,7 +326,9 @@ class StrictLabRowsTest {
     @ParameterizedTest
     @MethodSource("shared")
     void theResultsBelowANullifiedAnalysisAreNullified(String entry) throws Exception {
-        for (String status : new String[] {"nullified", " NULLIFIED "}) {
+        for (String status : new String[] {
+            "nullified", " NULLIFIED ", "\u00a0nullified\u202f", "completed\"/><statusCode code=\"nullified"
+        }) {
             String withdrawn = "<statusCode code=\"" + status + "\"/>";
             String parts = part(code("H", "Hemoglobiin"), range("1", "9", "g/L"), value("777", "g/L"))
                     + part(code("L", "Leukotsüüdid"), null, value("888", "g/L"));
@@ -362,6 +364,47 @@ class StrictLabRowsTest {
             assertFalse(text.contains("777"), entry + text);
             assertTrue(text.contains(WORDS), entry + text);
         }
+    }
+
+    /** The interpretation of a withdrawn result, as "anaemia", is withdrawn too; a remark may say why, and stays. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void theInterpretationOfAWithdrawnAnalysisSaysSo(String entry) throws Exception {
+        String remarks = "<text>MARKUS</text>",
+                meaning = "<interpretationCode><originalText>ANEEMIA</originalText></interpretationCode>";
+        String told = remarks + meaning + value("777", "g/L");
+        String own = remarks.replace("MARKUS", "PROTSEDUUR");
+        String label = entry.startsWith("8.0") ? "" : "Tulemuse tõlgendus: ";
+        for (String status : List.of("nullified", "completed", "aborted")) {
+            boolean withdrawn = status.equals("nullified");
+            String said = "<statusCode code=\"" + status + "\"/>";
+            for (String analysis : List.of(
+                    analysis("A", "Hemogramm", ONE, said, own, part(code("H", "Hemoglobiin"), null, told)),
+                    analysis("A", "Hemogramm", ONE, part(code("H", "Hemoglobiin"), null, told, said)))) {
+                String text = page(entry, analysis).text();
+                assertEquals(!withdrawn, text.contains("ANEEMIA"), entry + status + text);
+                assertTrue(text.contains(label + (withdrawn ? "tühistatud" : "ANEEMIA")), entry + status + text);
+                assertTrue(text.contains("MARKUS"), entry + status + text);
+                if (withdrawn) assertFalse(text.contains("777 g/L"), entry + text);
+            }
+        }
+    }
+
+    /** The own reference of a result has the last word, also when it is a text that nobody can compare with. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void anUncertainReferenceOfItsOwnIsNotPassedOver(String entry) throws Exception {
+        String round = range("100", "200", null), text = "<value xsi:type=\"ED\">100 - 200</value>";
+        for (String outer : List.of(round, text))
+            for (String result : List.of("5", "150")) {
+                String own = "<referenceRange><observationRange><value xsi:type=\"ED\">kuni 9</value>"
+                        + "</observationRange></referenceRange>";
+                String analysis = analysis("A", "Naatrium", ONE, part(OWN, outer, value(result, null) + own));
+                String page = page(entry, analysis).text();
+                assertTrue(page.contains(result + " [võrdlemata]"), entry + " " + outer + result + ": " + page);
+                page = page(entry, analysis.replace("kuni 9", "negatiivne")).text();
+                assertFalse(page.contains(result + " [võrdlemata]"), entry + " " + outer + result + ": " + page);
+            }
     }
 
     /** The tables that mark a result; those of the certificates have the comparison of the shared one. */
@@ -695,7 +738,15 @@ class StrictLabRowsTest {
             {both(THIRD), entry(panel, long1, "", part(one, null, r1), part(two, null, r2))},
             {both(THIRD), entry(panel, "", "", part(one, null, r1, long1), part(two, null, r2, long1))},
             {both(UNKNOWN), entry(panel, "", "", part(one, null, r1, unended), part(two, null, r2, unended))},
-            {both(fifth), entry(panel, time("20200405"), "", part(one, null, r1, long2), part(two, null, r2))}
+            {both(fifth), entry(panel, time("20200405"), "", part(one, null, r1, long2), part(two, null, r2))},
+            // Nobody can tell the day when no calendar has it.
+            {both(UNKNOWN), entry(panel, time(ONE), sample("20149999"), part(one, null, r1), part(two, null, r2))},
+            {both(UNKNOWN), entry(panel, time("20140229"), "", part(one, null, r1), part(two, null, r2))},
+            {
+                both(UNKNOWN),
+                entry(panel, time(ONE), took("20149999", "20149999"), part(one, null, r1), part(two, null, r2))
+            },
+            {both(FIRST), entry(panel, time("20149999"), sample(ONE), part(one, null, r1), part(two, null, r2))}
         };
         for (Object[] c : cases) assertEquals(c[0], groups(entry, (String) c[1]), entry + c[1]);
         // Those without a day hold one analysis alone and come last; the other analysis keeps its day.

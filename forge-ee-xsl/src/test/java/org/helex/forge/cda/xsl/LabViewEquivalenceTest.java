@@ -815,7 +815,7 @@ class LabViewEquivalenceTest {
             assertTrue(what.matches("'[^']+'"), "fl:single's second argument is a literal: " + what);
             module.add("several " + what.substring(1, what.length() - 1) + " where the script reads one");
         }
-        assertEquals(19, module.size(), "the module's reasons: " + module);
+        assertEquals(20, module.size(), "the module's reasons: " + module);
 
         java.util.Set<String> cased = new java.util.TreeSet<>();
         for (String[] line : expected.values()) if (line[1].equals("part")) cased.add(line[2]);

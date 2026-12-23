@@ -141,7 +141,7 @@ final class StrictDenied {
      * @param verdict the first of denied, cancelled, not given and unknown that applies
      * @param explained whether it is an analysis without a result that says what was wrong with the sample
      * @param unanswered whether it is a question whose answer is not known, and has no other mark
-     * @param more whether it has a value or a text besides, which gives way then
+     * @param more whether it has a value, a text or a place besides, which gives way then
      * @param undone whether it is only denied, and says why it was not done
      * @param inTable whether the table of an analysis has a row for it, and so for its status
      */
@@ -163,7 +163,7 @@ final class StrictDenied {
         final int element;
         final String name;
         String code = "";
-        String status;
+        String status = "";
         String negation;
         String mood = "";
         String unknown = "";
@@ -174,7 +174,7 @@ final class StrictDenied {
         boolean undone;
         /** Whether a value in it, at any depth, says something. That of a reference does not count. */
         boolean result;
-        /** Whether it has a text of its own. */
+        /** Whether it has a text or a place of its own. */
         boolean told;
         /** Whether it says what was wrong with a sample. */
         boolean flawed;
@@ -194,6 +194,9 @@ final class StrictDenied {
     private final Deque<Open> open = new ArrayDeque<>();
     private final List<Statement> statements = new ArrayList<>();
     private final Map<Integer, String> verdicts = new HashMap<>();
+    /** Of several status codes the last of these counts: what one of them withdraws does not hold. */
+    private static final List<String> ENDED = List.of("held", "aborted", "cancelled", "nullified");
+
     /** The ids of the narrative that a statement refers to, by the statements that are open there. */
     private final Map<String, Set<Integer>> references = new HashMap<>();
 
@@ -203,8 +206,13 @@ final class StrictDenied {
         if (attributes.getValue(NAMESPACE, "verdict") != null) verdicts.put(element, "");
         if (parent != null && !one.name.isEmpty()) {
             if (one.name.equals("code") && parent.code.isEmpty()) parent.code = value(attributes, "code");
-            if (one.name.equals("statusCode") && parent.status == null)
-                parent.status = StrictHtmlReconstructor.asciiLower(value(attributes, "code"));
+            if (one.name.equals("code") && open.size() == 1) codes.add(value(attributes, "code"));
+            if (one.name.equals("statusCode")) {
+                String status = StrictHtmlReconstructor.asciiLower(value(attributes, "code"))
+                        .replaceAll("^[\\s\\p{Z}]+|[\\s\\p{Z}]+$", "");
+                if (parent.status.isEmpty() || ENDED.indexOf(status) > ENDED.indexOf(parent.status))
+                    parent.status = status;
+            }
             if (one.name.equals("reference") && value(attributes, "value").startsWith("#"))
                 for (Open round : open)
                     if (STATEMENTS.contains(round.name))
@@ -214,12 +222,15 @@ final class StrictDenied {
         }
         if (open.size() == 1 && one.name.equals("templateId")) {
             String type = value(attributes, "extension");
+            if (version == null) version = type.isEmpty() ? "" : type.substring(type.length() - 1);
             if (type.startsWith(TYPE) && type.length() >= TYPE.length() + 3) {
                 type = type.substring(TYPE.length(), TYPE.length() + 3);
                 consent |= CONSENTS.contains(type);
                 certificate |= CERTIFICATES.contains(type);
             }
         }
+        // The place of a finding says that there is one.
+        if (one.name.equals("targetSiteCode") && parent != null) parent.told |= says(attributes);
         if (one.name.equals("value")) {
             one.value = says(attributes);
             if (parent != null)
@@ -242,14 +253,16 @@ final class StrictDenied {
         Open one = open.peek();
         if (one == null || new String(text, start, length).isBlank()) return;
         if (one.name.equals("value")) one.value = true;
-        if (one.name.equals("text")) one.told = true;
+        if (Set.of("text", "targetSiteCode", "originalText").contains(one.name)) one.told = true;
     }
 
     void end() {
         Open one = open.pop();
         Open parent = open.peek();
         if (one.name.equals("value") && one.value && parent != null) parent.value = true;
-        if (one.name.equals("text") && one.told && parent != null) parent.told = true;
+        if (one.name.equals("originalText") && parent != null && parent.name.equals("targetSiteCode"))
+            parent.told |= one.told;
+        if (Set.of("text", "targetSiteCode").contains(one.name) && one.told && parent != null) parent.told = true;
         if (parent != null && !one.name.equals("referenceRange")) {
             parent.result |= one.result || one.name.equals("value") && one.value;
             parent.flawed |= one.flawed;
@@ -267,7 +280,7 @@ final class StrictDenied {
         Read kind = new Read(section, one.name, section.equals("REASON") ? "" : one.code);
         boolean direct = parent.name.equals("entry");
         boolean substance = one.name.equals("substanceAdministration");
-        String status = one.status == null ? "" : one.status.strip();
+        String status = one.status;
         boolean end = one.code.equals(END),
                 withdrawn = Set.of("cancelled", "nullified").contains(status);
         boolean denied = denies(one.negation) && !(end && one.negation.equals("true"));
@@ -368,6 +381,7 @@ final class StrictDenied {
             boolean denialRead = s.byTrue() && READ.contains(s.kind());
             boolean statusRead = "nullified".equals(s.status())
                     && s.kind().section().equals("ANA")
+                    && !oldestTable(entry)
                     && (s.inTable() && showsStatus(entry) || s.explained() && REASON_SHOWN.contains(entry.name()));
             if (s.otherwise() || s.byTrue() && !denialRead || s.status() != null && !statusRead)
                 elements.put(s.element(), saysItsSource(s.kind()));
@@ -428,6 +442,34 @@ final class StrictDenied {
      * has a rejected analysis there without a result, and the line says why.
      */
     private static final Set<String> REASON_SHOWN = Set.of("6.0/vastusSaatekirjale.xsl", "7.0/vastusSaatekirjale.xsl");
+
+    /**
+     * The pages that draw another laboratory table, which says nothing of a status, when the last digit of the document's
+     * template is below this. The stylesheets look at that digit too, so version 10 counts as 0. In the referrals it is
+     * the table of the narrative.
+     */
+    private static final Map<String, Integer> OLDEST_TABLE = Map.of(
+            "8.0/saatekiri.xsl", 3,
+            "8.1/saatekiri.xsl", 3,
+            "8.2/saatekiri.xsl", 3,
+            "8.1/paevaravi.xsl", 4,
+            "9.0/paevaravi.xsl", 4);
+
+    /** The referrals for which {@code saatekiri.xsl} 9.0 draws the table of the narrative, by the code of the document. */
+    private static final Set<String> NARRATIVE_TABLE = Set.of("63.5", "63.6", "63.7");
+
+    /** The last character of the document's first template. */
+    private String version;
+
+    /** The codes of the document itself. */
+    private final Set<String> codes = new HashSet<>();
+
+    private boolean oldestTable(StrictCatalogue.Entry entry) {
+        if (entry.name().equals("9.0/saatekiri.xsl")) return codes.stream().anyMatch(NARRATIVE_TABLE::contains);
+        return version != null
+                && version.matches("[0-9]")
+                && Integer.parseInt(version) < OLDEST_TABLE.getOrDefault(entry.name(), 0);
+    }
 
     /** The table of {@code strict/labs.xsl} gives the status of an analysis in words. */
     private static boolean showsStatus(StrictCatalogue.Entry entry) {

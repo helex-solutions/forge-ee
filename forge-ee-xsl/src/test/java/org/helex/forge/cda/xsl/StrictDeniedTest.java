@@ -441,6 +441,31 @@ class StrictDeniedTest {
         assertTrue(asked.size() > 12, asked.toString());
     }
 
+    /** Where an oedema is says that there is one, so the place goes with an answer that is not known. */
+    @Test
+    void thePlaceOfAFindingThatIsNotKnownIsNotSaid() throws Exception {
+        Set<String> seen = new ConcurrentSkipListSet<>();
+        eachDrawn((file, entry, bytes) -> {
+            for (Element e : parse(bytes).select("observation:has(> code[code=267038008]):has(> targetSiteCode)")) {
+                try {
+                    Document cda = parse(bytes);
+                    Element finding = cda.select("observation:has(> code[code=267038008]):has(> targetSiteCode)")
+                            .get(0);
+                    finding.selectFirst("> targetSiteCode").html("<originalText>PAHKLUUD</originalText>");
+                    if (!text(cda).contains("PAHKLUUD")) return;
+                    finding.attr("nullFlavor", "UNK");
+                    assertTrue(!text(cda).contains("PAHKLUUD"), entry + " " + file.getFileName());
+                    assertTrue(text(cda).contains("[ei ole märgitud]"), entry + " " + file.getFileName());
+                    seen.add(entry);
+                    return;
+                } catch (Exception ex) {
+                    throw new AssertionError(file.toString(), ex);
+                }
+            }
+        });
+        assertTrue(seen.contains("8.0/oendusepikriis.xsl") && seen.contains("8.2/oendusepikriis.xsl"), seen.toString());
+    }
+
     /** Every question of the list has its own answer on the page: "no" is no denial, and is not the answer for yes. */
     @Test
     void thePageAnswersEveryQuestionOfTheListItself() throws Exception {
