@@ -195,13 +195,19 @@
 
   <!--
     An entry that says itself that it is not known, and has a value all the same. "Not applicable" and "no information" also stand on
-    entries without one, whose text the page shows.
+    entries without one, whose text the page shows; but a procedure or a medicine has no value, and would read as done or given
+    as soon as it says which or when. The European summary writes an empty one for "no data".
   -->
+  <xsl:function name="fm:is-named-work" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="exists(($e/self::ns:procedure | $e/self::ns:substanceAdministration)/(descendant::*[not(self::ns:templateId or self::ns:statusCode or self::ns:reference)]/(@code | @displayName | @value)[normalize-space(.)]
+        | descendant::ns:originalText[normalize-space(.)] | ns:consumable//*:name[normalize-space(.)]))"/>
+  </xsl:function>
   <xsl:function name="fm:unknown" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="reason" select="normalize-space($e/@nullFlavor)"/>
     <xsl:sequence select="$reason != '' and not(fm:own-mark($e))
-        and (not($reason = ('NA', 'NI')) or fm:is-question($e) or exists($e/ns:value[@value or @code or * or normalize-space(.)]))"/>
+        and (not($reason = ('NA', 'NI')) or fm:is-question($e) or fm:is-named-work($e) or exists($e/ns:value[@value or @code or * or normalize-space(.)]))"/>
   </xsl:function>
 
   <!--
@@ -291,11 +297,15 @@
   <!--
     The decision of one entry: false is the consent and true the refusal. It is unclear when the entry has not one act with one mark,
     or its act is unknown, planned, replaced, cancelled, stopped or paused, its end cannot be read, or something within it is denied. The certificates have the same rule.
+    A consent to share data across the border must say "true" or "false" there: the page knows no other mark, so 1 and 0 are unclear,
+    but they still contradict another entry. An entry that is itself unclear contradicts nothing: a cancelled refusal leaves a consent as it is.
   -->
   <xsl:function name="fm:decision" as="xs:string">
     <xsl:param name="entry" as="element()"/>
     <xsl:variable name="own" select="fm:own-decision($entry)"/>
-    <xsl:sequence select="if ($own != 'unclear' and (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies fm:own-decision($other) != $own)) then 'unclear' else $own"/>
+    <xsl:variable name="against" select="if ($own = 'true') then 'false' else 'true'"/>
+    <xsl:sequence select="if ($own = 'unclear' or fm:is-consent(root($entry)/ns:ClinicalDocument) and not($entry/ns:act/@negationInd/normalize-space(.) = ('true', 'false'))
+        or (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies fm:own-decision($other) = $against)) then 'unclear' else $own"/>
   </xsl:function>
   <!--
     Whether two entries decide on one matter: for the same country or institution, or by the same act when one of them names none.
@@ -428,14 +438,34 @@
     </xsl:choose>
   </xsl:template>
 
-  <!-- The page of the published template: a refusal has the title alone, since the text of the page would read as a consent. -->
+  <!--
+    Whether the page would cut the text. It has only what stands in the content of a paragraph itself, so of "I do <b>not</b> agree" it
+    would have "I do agree". The lists and tables of the text repeat the entries; what they say beyond these stands in the list after the page.
+  -->
+  <xsl:function name="fm:is-cut" as="xs:boolean">
+    <xsl:param name="body" as="element()"/>
+    <xsl:sequence select="exists($body//ns:section/ns:text//text()[normalize-space(.)][not(ancestor::ns:list or ancestor::ns:table)]
+        [not(parent::ns:content/parent::ns:paragraph/parent::ns:text)])"/>
+  </xsl:function>
+
+  <!--
+    The page of the published template: a refusal has the title alone, since the text of the page would read as a consent. A text that
+    the page would cut stands there as a whole, in place of its rows.
+  -->
   <xsl:template match="ns:structuredBody[@fm-decision]" mode="willhealthcare_epSOS" priority="5">
     <xsl:param name="fm:document" as="element()" tunnel="yes"/>
     <xsl:variable name="drawn"><xsl:next-match/></xsl:variable>
     <xsl:variable name="lines" as="element()*">
       <xsl:call-template name="fm:decision-lines"><xsl:with-param name="body" select="($fm:document//ns:structuredBody)[1]"/></xsl:call-template>
     </xsl:variable>
+    <xsl:variable name="body" select="($fm:document//ns:structuredBody)[1]"/>
+    <xsl:variable name="text" as="element()*">
+      <xsl:for-each select="$body[not(current()/@fm-decision = 'true')][fm:is-cut(.)]//ns:section">
+        <xsl:call-template name="fm:section-text"><xsl:with-param name="whole" select="true()"/></xsl:call-template>
+      </xsl:for-each>
+    </xsl:variable>
     <xsl:apply-templates select="$drawn" mode="fm:decided">
+      <xsl:with-param name="text" select="$text" tunnel="yes"/>
       <xsl:with-param name="title" select="($drawn//tr[td/span[@class = 'title']])[1]" tunnel="yes"/>
       <xsl:with-param name="lines" select="$lines" tunnel="yes"/>
       <xsl:with-param name="refused" select="@fm-decision = 'true'" tunnel="yes"/>
@@ -446,9 +476,14 @@
     <xsl:param name="title" as="element()?" tunnel="yes"/>
     <xsl:param name="lines" as="element()*" tunnel="yes"/>
     <xsl:param name="refused" as="xs:boolean" tunnel="yes"/>
-    <xsl:if test="not($refused) or . is $title or .//tr[. is $title]"><xsl:next-match/></xsl:if>
+    <xsl:param name="text" as="element()*" tunnel="yes"/>
+    <!-- A row of the text, and the empty one above it. -->
+    <xsl:variable name="is-text" select="function($row) {exists($row[.. is $title/..]/td[@class = 'rowValue'][not(.//table)])}"/>
+    <xsl:variable name="replaced" select="exists($text) and ($is-text(.) or not(matches(., '[^\s\p{Zs}]')) and $is-text(following-sibling::tr[1]))"/>
+    <xsl:if test="not($refused or $replaced) or . is $title or .//tr[. is $title]"><xsl:next-match/></xsl:if>
     <xsl:if test=". is $title">
       <xsl:for-each select="$lines"><tr><td><xsl:copy-of select="node()"/><xsl:value-of select="fm:tag('decision')"/></td></tr></xsl:for-each>
+      <xsl:for-each select="$text"><tr><td class="rowValue"><xsl:copy-of select="node()"/><xsl:value-of select="fm:tag('whole')"/></td></tr></xsl:for-each>
     </xsl:if>
   </xsl:template>
 
@@ -849,11 +884,11 @@
     <xsl:variable name="medicine" select="fm:substance($s)"/>
     <xsl:sequence select="if ($medicine and not($code/(@displayName | ns:originalText)[normalize-space(.)])) then $medicine else fm:name($code)"/>
   </xsl:function>
-  <!-- What the dental pages say of work, a visit or a finding that is planned, or was begun and not finished. -->
+  <!-- What the dental pages say of work, a visit or a finding that is planned or not begun (new), or was begun and not finished. -->
   <xsl:function name="fm:state" as="xs:string">
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="status" select="$e/ns:statusCode/@code/lower-case(normalize-space(.))"/>
-    <xsl:variable name="words" select="'planeeritud'[$e/@moodCode != 'EVN'], 'katkestatud'[$status = 'aborted'], 'peatatud'[$status = ('held', 'suspended')]"/>
+    <xsl:variable name="words" select="'planeeritud'[$e/@moodCode != 'EVN' or $status = 'new'], 'katkestatud'[$status = 'aborted'], 'peatatud'[$status = ('held', 'suspended')]"/>
     <xsl:sequence select="if ($fm:DENTAL and exists($words)) then ' (' || string-join($words, ', ') || ')' else ''"/>
   </xsl:function>
   <!-- The name of the medicine or the vaccine in an entry. That of the European summary has a namespace of its own. -->
@@ -1043,7 +1078,7 @@
       </xsl:for-each-group>
     </xsl:variable>
     <xsl:sequence select="$lost[$whole]"/>
-    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.))"><li><b>Tekst</b><xsl:if test="$denied"><xsl:text>: </xsl:text><xsl:value-of select="$fm:TEXT-OF-DENIED"/></xsl:if><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
+    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:if test="$denied"><xsl:text>: </xsl:text><xsl:value-of select="$fm:TEXT-OF-DENIED"/></xsl:if><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
   </xsl:template>
 
   <!--

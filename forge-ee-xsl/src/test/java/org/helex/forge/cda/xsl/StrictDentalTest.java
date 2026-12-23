@@ -480,6 +480,47 @@ class StrictDentalTest {
                 document(RECORD, entry("16", "", finding("80967001", "", site("17") + CARIES)), ""));
         assertEquals("16 Ce1 16 " + WORDS, place(html, "16").text());
         assertEquals("17 17 " + WORDS, place(html, "17").text());
+        for (String version : VERSIONS)
+            for (String page : List.of(RECORD, STATUS)) {
+                html = render(
+                        version + "/" + page + ".xsl",
+                        document(page, entry("16", "", finding("80967001", "", site("17") + CARIES)), ""));
+                assertEquals("16 Ce1 - Emailikaaries (hammas 17) " + WORDS, rowOf(html));
+                // One of the same tooth, with its surface, has no remark.
+                html = render(
+                        version + "/" + page + ".xsl",
+                        document(page, entry("16", "", finding("80967001", "", site("16", "4") + CARIES)), ""));
+                assertFalse(rowOf(html).contains("hammas"), rowOf(html));
+            }
+    }
+
+    /** Work that the document does not know is not done, for whatever reason it is not known. */
+    @ParameterizedTest
+    @ValueSource(strings = {"NA", "NI", "UNK"})
+    void workThatIsNotKnownIsNotDone(String reason) throws Exception {
+        String done = work("EVN", "Täidis", "Sisu", site("17"));
+        String unknown = done.replace("moodCode=\"EVN\"", "moodCode=\"EVN\" nullFlavor=\"" + reason + "\"");
+        assertFalse(done.equals(unknown));
+        for (String version : VERSIONS) {
+            var html =
+                    render(version + "/hambakaart.xsl", document(RECORD, "", visit("moodCode=\"EVN\"", TIME, unknown)));
+            assertTrue(rest(html).contains("Täidis: Sisu: " + WORDS), rest(html).toString());
+            assertFalse(html.text().contains("5437 - Täidis"), html.text());
+            assertTrue(place(html, "17").text().contains("17 " + WORDS));
+        }
+    }
+
+    /** A stopped finding with a code and no name. */
+    @Test
+    void aStoppedFindingWithoutANameSaysSo() throws Exception {
+        for (String name : List.of("", " displayName=\"\"")) {
+            String caries = finding("80967001", "", CARIES.replace(" displayName=\"Emailikaaries\"", name))
+                    .replace("completed", "aborted");
+            for (String page : List.of(RECORD, STATUS)) {
+                var html = render("8.0/" + page + ".xsl", document(page, entry("17", "", caries), ""));
+                assertEquals("17 Ce1 - (katkestatud)", rowOf(html, "Ce1 - "));
+            }
+        }
     }
 
     /** Held back above or below what names the tooth: work in a cancelled visit, a denied finding without a tooth of its own. */
@@ -605,6 +646,13 @@ class StrictDentalTest {
         "1 7, 17",
         "17-16, 17 16",
         "17 tooth-image-18, 17 18",
+        "1L7, 17 L17",
+        "17L, 17 L17",
+        "LL17, 17 L17",
+        "017, 17",
+        "117, 11 17",
+        "11-13, 11 12 13",
+        "12-21, 12 11 21",
         "active-tooth-image-18, 18",
         "'', ''"
     })
@@ -617,6 +665,7 @@ class StrictDentalTest {
                         version + "/" + page + ".xsl",
                         document(page, status + entry("15", "", finding("80967001", "", CARIES)), ""));
                 assertEquals(List.of((code.strip() + " " + WORDS).strip()), besideChart(html), at);
+                if (code.equals("11-13")) assertFalse(place(html, "14").text().contains(WORDS), at);
                 for (String tooth : meant.isEmpty() ? List.<String>of() : List.of(meant.split(" "))) {
                     var place = place(html, tooth.replace("L", ""));
                     assertTrue(place.text().contains(tooth + " " + WORDS), at + ": " + place.text());
@@ -634,6 +683,11 @@ class StrictDentalTest {
                 assertEquals((code.strip() + " " + WORDS + " Ce1 - Emailikaaries").strip(), row.text(), at);
                 assertEquals(List.of(), pictures(row), at);
             }
+        // From one milk tooth to another stand milk teeth.
+        String milk = chartText(render(
+                "8.0/hambakaart.xsl", document(RECORD, entry("53-51", "", finding("80967001", "", CARIES)), "")));
+        for (String tooth : List.of("53", "52", "51")) assertTrue(milk.contains(tooth + " " + WORDS), milk);
+        for (String tooth : List.of("13", "12", "11", "54")) assertFalse(milk.contains(tooth + " " + WORDS), milk);
         // One that is no fact has its words in the list and no row.
         var denied = render(
                 "8.0/hambastaatus.xsl",
@@ -657,11 +711,35 @@ class StrictDentalTest {
                         place(html, tooth).text());
                 assertFalse(pictures(place(html, tooth)).toString().contains("andmeteta"));
             }
-            assertTrue(html.text().contains("Ce1 - Emailikaaries"));
+            assertEquals("17, 16 " + WORDS + " Ce1 - Emailikaaries", rowOf(html));
+            // The finding says itself of which of the two it is.
+            var one = render("8.0/" + page + ".xsl", document(page, two.replace(CARIES, site("16") + CARIES), ""));
+            assertEquals("17, 16 " + WORDS + " Ce1 - Emailikaaries (hammas 16)", rowOf(one));
+            var other = render("8.0/" + page + ".xsl", document(page, two.replace(CARIES, site("15") + CARIES), ""));
+            assertEquals("17, 16 " + WORDS + " Ce1 - Emailikaaries (hammas 15) " + WORDS, rowOf(other));
         }
         // The samples have no such line.
         for (String page : List.of(RECORD, STATUS))
             assertEquals(List.of(), besideChart(render("8.0/" + page + ".xsl", sample(page))));
+    }
+
+    private static String chartText(Document html) {
+        return chart(html).stream().map(Element::text).collect(java.util.stream.Collectors.joining(" | "));
+    }
+
+    /** The row of the table of the teeth with the only finding. */
+    private static String rowOf(Document html) {
+        return rowOf(html, "Emailikaaries");
+    }
+
+    private static String rowOf(Document html, String text) {
+        // The record has the table of every tooth and one for each kind of finding; the row is the same.
+        var rows = html.select("tr:has(> td:containsOwn(" + text + "))").stream()
+                .map(Element::text)
+                .distinct()
+                .toList();
+        assertEquals(1, rows.size(), rows.toString());
+        return rows.get(0);
     }
 
     /** A finding below another one, or in a group: the page does not read it, so a healthy tooth would hide it. */
@@ -707,7 +785,13 @@ class StrictDentalTest {
 
     /** Work or a finding that was begun and not finished says so, as planned work does. */
     @ParameterizedTest
-    @CsvSource({"aborted, katkestatud", "Aborted, katkestatud", "held, peatatud", "suspended, peatatud"})
+    @CsvSource({
+        "aborted, katkestatud",
+        "Aborted, katkestatud",
+        "held, peatatud",
+        "suspended, peatatud",
+        "new, planeeritud"
+    })
     void whatWasStoppedSaysSo(String status, String word) throws Exception {
         String label = " (" + word + ")",
                 code = "<statusCode code=\"" + status + "\"/>",
@@ -754,7 +838,7 @@ class StrictDentalTest {
                         workTable(html).select("tr:has(td)").eachText());
             }
         // Another page has no such label.
-        assertFalse(render("8.0/main.xsl", document(RECORD, "", visits)).text().contains(word));
+        assertFalse(render("8.0/main.xsl", document(RECORD, "", visits)).text().contains(label));
     }
 
     /** A good status of a tooth does not cover one that may mean the same tooth. */

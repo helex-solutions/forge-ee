@@ -538,9 +538,17 @@ class StrictMainTest {
                     "Riik: Prantsusmaa " + WORDS,
                     "Riik: Itaalia " + WORDS);
         }
-        isARefusal(
-                render("5.1/main.xsl", changed(CONSENT, "negationInd=\"false\"", "negationInd=\"1\"")),
-                "Otsus: keeldumine");
+        // The page knows "true" and "false" alone, so another mark is no clear decision, also a valid one.
+        for (String mark : List.of("1", "0"))
+            for (String version : List.of("5.1", "9.0")) {
+                Page page = render(
+                        version + "/main.xsl",
+                        changed(CONSENT, "negationInd=\"false\"", "negationInd=\"" + mark + "\""));
+                assertEquals(
+                        List.of("Riik: Austria " + WORDS, "Riik: Prantsusmaa " + WORDS, "Riik: Itaalia " + WORDS),
+                        decisions(page));
+                assertFalse(page.page().contains("Kehtivuse algus"), page.page());
+            }
         // Either says what it is: the code of the document or its template.
         String template = "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.270[.\\d]*";
         for (String xml :
@@ -771,7 +779,7 @@ class StrictMainTest {
                     "8.0/CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_kudede_ja_elundi_siirdamine_JAH.xml",
                     BLOOD,
                     "8.0/CDA_Tahteavaldus_isikuandmete_tootlemiseks_KM_jah.xml")) {
-                for (String mark : List.of("true", "1", "ehk"))
+                for (String mark : List.of("true", "1"))
                     for (String[] pair : new String[][] {
                         {decision("1", "", "false", ""), decision("1", "", mark, "")},
                         {decision("1", one, "false", ""), decision("1", one, mark, "")},
@@ -785,6 +793,19 @@ class StrictMainTest {
                             assertTrue(page.rest().contains("Luba 1: " + WORDS), entry + " " + both + page.rest());
                             assertEquals(2, page.rest().split(Pattern.quote(WORDS), -1).length - 1, page.rest());
                         }
+                // A refusal that is itself in doubt, or was cancelled, contradicts nothing.
+                String until = "<effectiveTime><high value=\"20300830\"/></effectiveTime>";
+                for (String doubtful : List.of(
+                        decision("1", one, "ehk", ""),
+                        decision("1", one, "true", "<statusCode code=\"cancelled\"/>"),
+                        decision("1", one, "true", "<statusCode code=\"obsolete\"/>")))
+                    for (String both : List.of(
+                            decision("1", one, "false", until) + doubtful,
+                            doubtful + decision("1", one, "false", until))) {
+                        Page page = render(entry, changed(file, "(?s)<entry .*</entry>", both));
+                        assertEquals(1, page.rest().split(Pattern.quote(WORDS), -1).length - 1, page.rest());
+                        assertTrue(page.html().text().contains("30.08.2030"), page.rest());
+                    }
                 // Decisions on two matters stand beside each other.
                 for (String both : List.of(
                         decision("1", "", "false", "") + decision("2", "", "true", ""),
@@ -809,6 +830,61 @@ class StrictMainTest {
             assertEquals(List.of("Riik: Austria " + WORDS, "Riik: Austria " + WORDS), decisions(page));
             assertEquals(1, page.page().split("Kehtivuse algus", -1).length - 1, page.page());
             assertTrue(page.page().contains("Riik: Prantsusmaa Kehtivuse algus"), page.page());
+            // Whoever withdrew the refusal has given a consent.
+            String gone = decision("64292-6", austria, "true", "<statusCode code=\"cancelled\"/>" + dates);
+            for (String both : List.of(at + gone, gone + at)) {
+                page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", both));
+                assertEquals(List.of("Riik: Austria " + WORDS), decisions(page));
+                assertTrue(page.page().contains("Riik: Austria Kehtivuse algus: 22.03.2011"), page.page());
+            }
+        }
+    }
+
+    /** The page has only the text that stands in a paragraph itself: without its inner parts a no can be a yes. */
+    @Test
+    void theTextOfAConsentIsNeverCut() throws Exception {
+        String said = "AAA <content styleCode=\"Bold\">EI</content> LUBA";
+        String text = "<text><paragraph><content>" + said + "</content></paragraph>"
+                + "<paragraph>Lahtine lause</paragraph></text>";
+        String cut = changed(CONSENT, "(?s)<text>.*?</text>", text);
+        for (String version : List.of("4.0", "5.1", "6.0", "7.0", "8.0", "9.0"))
+            for (String xml : List.of(cut, cut.replaceFirst("negationInd=\"false\"", "negationInd=\"ehk\""))) {
+                Page page = render(version + "/main.xsl", xml);
+                String shown = page.page();
+                assertTrue(shown.contains("AAA EI LUBA Lahtine lause"), shown);
+                assertFalse(page.html().text().contains("AAA LUBA"), shown);
+                assertTrue(shown.contains("Riik: Itaalia Kehtivuse algus"), shown);
+                if (xml.equals(cut)) assertEquals("", page.rest());
+            }
+        // The oldest pages have no layout for it, so the text stands in the list.
+        Page page = render("3.0/main.xsl", cut);
+        assertTrue(page.rest().contains("AAA EI LUBA"), page.rest());
+        // A text that the page has as a whole stays as published.
+        page = render("8.0/main.xsl", sample(CONSENT));
+        assertEquals(2, page.page().split("Annan nõusoleku", -1).length - 1);
+        assertFalse(page.html().text().contains(" | "), page.page());
+    }
+
+    /** A procedure or a medicine has no value: its name alone reads as done or given, whatever the reason it is not known. */
+    @ParameterizedTest
+    @ValueSource(strings = {"NA", "NI", "UNK"})
+    void workThatIsNotKnownIsNotDone(String reason) throws Exception {
+        String procedure = "<procedure classCode=\"PROC\" moodCode=\"EVN\" nullFlavor=\"" + reason
+                + "\"><code code=\"1\" displayName=\"Toiming 7\"/></procedure>";
+        String medicine = "<substanceAdministration classCode=\"SBADM\" moodCode=\"EVN\" nullFlavor=\"" + reason
+                + "\"><code code=\"1\" displayName=\"Ravim 7\"/></substanceAdministration>";
+        for (String version : List.of("3.0", "6.0", "9.0")) {
+            Page page = render(version + "/main.xsl", with("PROC", "Toimingud", "", procedure, medicine));
+            assertEquals("Toiming 7: " + WORDS, page.item("Toiming 7"));
+            assertEquals("Ravim 7: " + WORDS, page.item("Ravim 7"));
+            assertFalse(page.page().contains("Toiming 7"), page.page());
+            // An empty one says that there is no data, and nothing that could be taken for done.
+            String empty = procedure.replaceAll("<code [^>]*/>", "<id nullFlavor=\"NI\"/><code nullFlavor=\"NI\"/>");
+            if (!reason.equals("UNK"))
+                assertEquals(
+                        0,
+                        render(version + "/main.xsl", with("PROC", "Toimingud", "Andmed puuduvad", empty))
+                                .parts());
         }
     }
 

@@ -146,11 +146,27 @@
     <xsl:sequence select="$codes[1], $codes[3], $codes[position() gt 1] ! ($codes[1] || '(' || . || ')')"/>
   </xsl:function>
 
-  <!-- What the document says of this tooth. A code that is written in another way (l18, " 17", 16-17) may mean it. -->
+  <!-- What the document says of this tooth. A code that is written in another way may mean it (fd:meant). -->
   <xsl:function name="fd:about" as="element()*">
     <xsl:param name="code" as="xs:string"/>
     <xsl:param name="document" as="element()"/>
-    <xsl:sequence select="$document//ns:structuredBody//*[fm:is-statement(.)][ns:targetSiteCode/@code/(replace(upper-case(.), '[^L0-9]', ''), tokenize(upper-case(.), '[^L0-9]+')) = $code]"/>
+    <xsl:sequence select="$document//ns:structuredBody//*[fm:is-statement(.)][ns:targetSiteCode/@code/fd:meant(.) = $code]"/>
+  </xsl:function>
+  <xsl:variable name="fd:all" as="xs:string+" select="(1 to 32) ! fd:codes(.)"/>
+  <!--
+    The teeth that a code may mean: the code of a tooth that tooth alone. Any other has every tooth whose two digits stand in it (l18,
+    " 17", 017, 17,18), also the additional one when it has an L (1L7), and from one tooth to another all between them (11-13).
+  -->
+  <xsl:function name="fd:meant" as="xs:string*">
+    <xsl:param name="written" as="xs:string"/>
+    <xsl:variable name="code" select="upper-case(replace($written, '[\s\p{Zs}]', ''))"/>
+    <xsl:variable name="digits" select="tokenize(translate($code, 'L', ''), '[^0-9]+'), replace($code, '[^0-9]', '')[not(matches($code, '[^L0-9]'))]"/>
+    <xsl:variable name="pairs" select="distinct-values(for $d in $digits, $i in 1 to string-length($d) - 1 return substring($d, $i, 2))"/>
+    <xsl:variable name="ends" select="if (matches($code, '^[1-8][1-8]\p{Pd}[1-8][1-8]$')) then for $end in (substring($code, 1, 2), substring($code, 4)) return (1 to 32)[fd:codes(.) = $end] else ()"/>
+    <xsl:variable name="milk" select="matches($code, '^[5-8]')"/>
+    <xsl:sequence select="if ($written = $fd:all) then $written else distinct-values((
+        ($pairs, $pairs[contains($code, 'L')] ! ('L' || .))[. = $fd:all],
+        if (count($ends) = 2) then (min($ends) to max($ends)) ! fd:codes(.)[matches(., if ($milk) then '^[5-8]' else '^[1-4]')] else ()))"/>
   </xsl:function>
   <!-- Whether the chart has a place for this status: that of one tooth. -->
   <xsl:function name="fd:is-of-one-tooth" as="xs:boolean">
@@ -292,10 +308,44 @@
     <xsl:param name="finding" as="element()"/>
     <xsl:sequence select="string((fm:state($finding), $finding/parent::ns:entryRelationship/parent::ns:observation[fd:is-status(.)] ! fm:state(.))[. != ''][1])"/>
   </xsl:function>
-  <!-- The findings of the table of the teeth, with what the page does not say: that one was stopped, or its whole status. -->
-  <xsl:template match="ns:section[ns:code/@code = 'DENTCLINOBS']/ns:entry/descendant-or-self::*/ns:observation[fd:state(.) != '']/(ns:value[not($fd:named-by-code = ../ns:code/@code)] | ns:code[$fd:named-by-code = @code])/@displayName[normalize-space(.)]" mode="fm:copy" priority="6">
+  <!--
+    The table of the teeth has each finding beside the first tooth of its status. So a status of two teeth has all its codes there: the
+    table takes the first code, which here is that of all, while the chart still finds each of them.
+  -->
+  <xsl:template match="ns:section[ns:code/@code = 'DENTCLINOBS']/ns:entry/ns:observation[ns:code/@code = '270479002'][count(ns:targetSiteCode) gt 1]/ns:targetSiteCode[1]" mode="fm:copy" priority="6">
+    <targetSiteCode xmlns="urn:hl7-org:v3" code="{string-join(../ns:targetSiteCode ! (if (fm:has(@code)) then string(@code) else '?'), ', ')}"/>
+    <xsl:next-match/>
+  </xsl:template>
+  <!-- What the row of a finding does not say: that it was stopped, or that it names not exactly the tooth of its status, with the words when that is another one. -->
+  <xsl:function name="fd:remark" as="xs:string">
+    <xsl:param name="finding" as="element()"/>
+    <xsl:variable name="status" select="$finding/parent::ns:entryRelationship/parent::ns:observation[fd:is-status(.)]"/>
+    <xsl:variable name="own" select="distinct-values($finding/ns:targetSiteCode/@code[fm:has(.)])"/>
+    <xsl:variable name="over" select="distinct-values($status/ns:targetSiteCode/@code)"/>
+    <xsl:sequence select="fd:state($finding) || (if (empty($status) or empty($own) or deep-equal($own, $over)) then ''
+        else ' (hammas ' || string-join($own, ', ') || (if ($own = $over and (every $o in $own satisfies $o = $over)) then ')' else ') ' || $fd:other))"/>
+  </xsl:function>
+  <!-- A tag after which the words stand. -->
+  <xsl:variable name="fd:other" as="xs:string" select="fm:tag('other')"/>
+  <xsl:template match="text()[contains(., $fd:other)]" mode="fm:clean" priority="5">
+    <xsl:analyze-string select="." regex="{$fd:other}">
+      <xsl:matching-substring><xsl:copy-of select="$fm:UNREADABLE"/></xsl:matching-substring>
+      <xsl:non-matching-substring><xsl:value-of select="fm:untagged(.)"/></xsl:non-matching-substring>
+    </xsl:analyze-string>
+  </xsl:template>
+  <!-- The findings of the table of the teeth, with that remark after the name. -->
+  <xsl:template match="ns:section[ns:code/@code = 'DENTCLINOBS']/ns:entry/descendant-or-self::*/ns:observation[fd:remark(.) != '']/(ns:value[not($fd:named-by-code = ../ns:code/@code)] | ns:code[$fd:named-by-code = @code])/@displayName[normalize-space(.)]" mode="fm:copy" priority="6">
     <xsl:variable name="named" as="attribute()"><xsl:next-match/></xsl:variable>
-    <xsl:attribute name="displayName" select="$named || fd:state(../..)"/>
+    <xsl:attribute name="displayName" select="$named || fd:remark(../..)"/>
+  </xsl:template>
+  <!-- A finding that has a code and no name. -->
+  <xsl:template match="ns:section[ns:code/@code = 'DENTCLINOBS']/ns:entry/descendant-or-self::*/ns:observation[fd:remark(.) != '']/(ns:value[not($fd:named-by-code = ../ns:code/@code)][@code][not(@displayName[normalize-space(.)])] | ns:code[$fd:named-by-code = @code][not(@displayName[normalize-space(.)])])" mode="fm:copy" priority="6">
+    <xsl:variable name="drawn" as="element()"><xsl:next-match/></xsl:variable>
+    <xsl:copy>
+      <xsl:copy-of select="$drawn/@*"/>
+      <xsl:attribute name="displayName" select="normalize-space(fd:remark(..))"/>
+      <xsl:copy-of select="$drawn/node()"/>
+    </xsl:copy>
   </xsl:template>
 
   <!-- The time of a visit; the page has none for a visit from one day to another. -->
