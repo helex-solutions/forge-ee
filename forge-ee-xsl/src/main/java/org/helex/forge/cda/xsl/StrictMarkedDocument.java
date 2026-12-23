@@ -24,7 +24,8 @@ import org.xml.sax.helpers.XMLFilterImpl;
  * 26) each name, code, value, unit and text has the mark. A code that the stylesheet names stays, since the page decides by
  * it whether it draws the statement at all; so do dates, authors and sources. An element of the header is never changed.
  *
- * <p>In a text of a section it also writes the signs of {@link StrictLostMarks}.
+ * <p>In a text of a section it also writes the signs of {@link StrictLostMarks}. A text that the document marks as deleted
+ * is one of them alone, so no page can draw it, copy it or read it for an entry that refers to it.
  */
 final class StrictMarkedDocument extends XMLFilterImpl {
     /**
@@ -88,6 +89,9 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private int written = -1;
 
     private boolean raised;
+    /** How many elements are open from one whose text is deleted, itself included. */
+    private int deleted;
+
     private int ordinal = -1;
     /** How many elements are open from the one that gives way, itself included. */
     private int inside;
@@ -129,7 +133,9 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     public void startElement(String uri, String localName, String qName, Attributes attributes) throws SAXException {
         ordinal++;
         if (lost.before().contains(ordinal)) sign(signs.line());
-        if (lost.joined().contains(ordinal)) sign(signs.goesOn());
+        if (deleted > 0 || lost.deleted().contains(ordinal)) deleted++;
+        boolean marks = deleted == 0;
+        if (marks && lost.joined().contains(ordinal)) sign(signs.goesOn());
         ordinals.push(ordinal);
         String verdict = verdicts.get(ordinal);
         if (verdict != null) attributes = with(verdict, attributes);
@@ -165,9 +171,9 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         Boolean group = elements.get(ordinal);
         if (inside == 0 && group == null) {
             super.startElement(uri, localName, qName, attributes);
-            if (lost.joined().contains(ordinal)) sign(signs.joins());
-            if (lost.lost().contains(ordinal)) sign(signs.lost());
-            if (lost.raised().containsKey(ordinal)) {
+            if (marks && lost.joined().contains(ordinal)) sign(signs.joins());
+            if (marks && lost.lost().contains(ordinal)) sign(signs.lost());
+            if (marks && lost.raised().containsKey(ordinal)) {
                 written = ordinal;
                 raised = lost.raised().get(ordinal);
             }
@@ -268,6 +274,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         int place = ordinals.pop();
         if (lost.after().contains(place)) sign(signs.line());
         if (place == written) written = -1;
+        if (deleted > 0) deleted--;
         open.pop();
         if (localName.equals("section")) sections.pop();
         if (statement > 0) {
@@ -300,6 +307,8 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             if (result > 0) return;
             if (source > 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
             else super.characters(new char[] {mark.line()}, 0, 1);
+        } else if (inside == 0 && deleted > 0 && !new String(ch, start, length).isBlank()) {
+            sign(signs.deleted());
         } else if (inside == 0 && written >= 0) {
             char[] signed = signs.of(raised, new String(ch, start, length)).toCharArray();
             super.characters(signed, 0, signed.length);

@@ -242,6 +242,10 @@ final class StrictResultTree extends DefaultHandler2 {
     private char visible = ' ';
     /** Where a line of the document ended in the text since then, or null. */
     private TextNode ended;
+    /** Whether nothing but a line break stands between a deleted text and here, so that one place of the words is enough. */
+    private boolean deleted;
+    /** Whether a word that follows directly needs a space. */
+    private boolean apart;
     /** Where a text goes on in a mark, until the mark is seen, or null. */
     private TextNode open;
 
@@ -261,6 +265,7 @@ final class StrictResultTree extends DefaultHandler2 {
         String local = name.substring(name.indexOf(':') + 1);
         boolean line = !IN_A_LINE.contains(local);
         if (line) lineEnds();
+        if (line && !local.equals("br")) deleted = false;
         inSup |= local.equals("sup");
         inSub |= local.equals("sub");
         if (element instanceof Named named) settleAttributes(named);
@@ -269,6 +274,7 @@ final class StrictResultTree extends DefaultHandler2 {
             else if (child instanceof TextNode text) settle(text, inSup, inSub);
         }
         if (line) lineEnds();
+        if (line && !local.equals("br")) deleted = false;
     }
 
     /** The page took a text without the mark that it goes on in, and maybe without all that follows. */
@@ -307,7 +313,11 @@ final class StrictResultTree extends DefaultHandler2 {
                     if (at + 1 == value.length() || value.charAt(at + 1) != signs.joins()) out.append(mark.part());
                 } else
                     out.append(
-                            c == signs.line() ? ' ' : c == signs.lost() ? mark.part() : signs.shown(c, false, false));
+                            c == signs.line()
+                                    ? ' '
+                                    : c == signs.lost() || c == signs.deleted()
+                                            ? mark.part()
+                                            : signs.shown(c, false, false));
             }
             element.change(i, out.toString().strip());
         }
@@ -317,6 +327,7 @@ final class StrictResultTree extends DefaultHandler2 {
         String whole = text.getWholeText();
         boolean signed = signs.in(whole);
         if (signed) problems.removeIf(problem -> problem.node() == text);
+        boolean spaced = false;
         TextNode part = text;
         StringBuilder out = new StringBuilder();
         for (char c : whole.toCharArray()) {
@@ -348,13 +359,29 @@ final class StrictResultTree extends DefaultHandler2 {
                 if (!inSup && !inSub) out.append(mark.part());
                 continue;
             }
+            if (c == signs.deleted()) {
+                if (deleted) continue;
+                if (!breakLine('[') && !Character.isWhitespace(previous) && !Character.isSpaceChar(previous))
+                    out.append(' ');
+                part = divided(part, out.toString());
+                out.setLength(0);
+                part.before(StrictParts.place(nonce));
+                previous = ']';
+                visible = ']';
+                deleted = true;
+                apart = true;
+                continue;
+            }
             char shown = signs.shown(c, inSup, inSub);
             boolean space = Character.isWhitespace(shown) || Character.isSpaceChar(shown);
-            // A page closes a bracket, or ends a sentence, after the last line; no line starts so.
-            if (!space && ended != null && ").,;:]".indexOf(shown) < 0) {
-                boolean joined = !Character.isWhitespace(previous) && !Character.isSpaceChar(previous);
-                if (joined || Character.isDigit(visible) && Character.isDigit(shown)) ended.before(new Element("br"));
-                ended = null;
+            if (!space) {
+                boolean broken = breakLine(shown);
+                if (apart && !broken && previous == ']' && !CLOSES.contains(shown)) {
+                    out.append(' ');
+                    spaced = true;
+                }
+                apart = false;
+                deleted = false;
             }
             out.append(shown);
             previous = shown;
@@ -363,7 +390,20 @@ final class StrictResultTree extends DefaultHandler2 {
         if (signed) {
             part.text(out.toString());
             note(part);
-        }
+        } else if (spaced) text.text(out.toString());
+    }
+
+    /** A page closes a bracket, or ends a sentence, after the last line; no line starts so. */
+    private static final Set<Character> CLOSES = Set.of(')', '.', ',', ';', ':', ']');
+
+    /** Writes the line break that is due before this character, and says whether it did. */
+    private boolean breakLine(char shown) {
+        if (ended == null || CLOSES.contains(shown)) return false;
+        boolean joined = !Character.isWhitespace(previous) && !Character.isSpaceChar(previous);
+        boolean breaks = joined || Character.isDigit(visible) && Character.isDigit(shown);
+        if (breaks) ended.before(new Element("br"));
+        ended = null;
+        return breaks;
     }
 
     /** Puts the place of the words where a part cannot be shown, until every part can be. */
