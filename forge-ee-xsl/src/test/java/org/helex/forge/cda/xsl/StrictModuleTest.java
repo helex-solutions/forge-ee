@@ -35,6 +35,7 @@ class StrictModuleTest {
             "controls-declaration-6.1.xsl",
             "controls-health-certificate.xsl",
             "controls-passport.xsl",
+            "controls-remarks.xsl",
             "controls-resuscitation.xsl",
             "controls-withheld.xsl",
             "controls-main.xsl",

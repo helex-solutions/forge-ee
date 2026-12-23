@@ -1617,8 +1617,9 @@ select	6.0/hambastaatus.xsl	id-prefix	div-status-
 select	6.0/hambastaatus.xsl	id-prefix	div-statusSource-
 select	6.0/hambastaatus.xsl	id-prefix	print-
 select	6.0/hambastaatus.xsl	id-prefix	status-tooth-
-entry	6.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); PROPOSED 2026-12-22 for the clinical owner's approval
+entry	6.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); the whole text of the remarks, where the published page writes its first part alone (HTML policy rule 33); PROPOSED 2026-12-22 for the clinical owner's approval
 resource	6.0/immuniseerimiseTeatis.xsl	6.0/immuniseerimiseTeatis.xsl	243684c61c8a0244cd368655b96e4f00b3bc09262aa8b809f7f045665b23a37d
+resource	6.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	9d46bc688ee7c7d865df2f2206df1497c54ea54fe66619bdfff56b01c92b44ff
 hide	6.0/immuniseerimiseTeatis.xsl	id	print-select
 hide	6.0/immuniseerimiseTeatis.xsl	class	show-in-print
 hide	6.0/immuniseerimiseTeatis.xsl	class	show-text-in-print
@@ -1628,6 +1629,7 @@ hide	6.0/immuniseerimiseTeatis.xsl	id	print-version-part
 hide	6.0/immuniseerimiseTeatis.xsl	class	openable
 hide	6.0/immuniseerimiseTeatis.xsl	class	show-cell-only-in-print
 preline	6.0/immuniseerimiseTeatis.xsl	class	text_content
+module	6.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl
 select	6.0/immuniseerimiseTeatis.xsl	id	header-table
 select	6.0/immuniseerimiseTeatis.xsl	id	main-container
 select	6.0/immuniseerimiseTeatis.xsl	id	menu-list
@@ -2505,8 +2507,9 @@ select	7.0/hambastaatus.xsl	id-prefix	div-status-
 select	7.0/hambastaatus.xsl	id-prefix	div-statusSource-
 select	7.0/hambastaatus.xsl	id-prefix	print-
 select	7.0/hambastaatus.xsl	id-prefix	status-tooth-
-entry	7.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); PROPOSED 2026-12-22 for the clinical owner's approval
+entry	7.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); the whole text of the remarks, where the published page writes its first part alone (HTML policy rule 33); PROPOSED 2026-12-22 for the clinical owner's approval
 resource	7.0/immuniseerimiseTeatis.xsl	7.0/immuniseerimiseTeatis.xsl	295cece3c80112510207d9b240c8f0981e46572c6b4eb9b103dbd9dfdbac5c06
+resource	7.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	9d46bc688ee7c7d865df2f2206df1497c54ea54fe66619bdfff56b01c92b44ff
 hide	7.0/immuniseerimiseTeatis.xsl	id	print-select
 hide	7.0/immuniseerimiseTeatis.xsl	class	show-in-print
 hide	7.0/immuniseerimiseTeatis.xsl	class	show-text-in-print
@@ -2516,6 +2519,7 @@ hide	7.0/immuniseerimiseTeatis.xsl	id	print-version-part
 hide	7.0/immuniseerimiseTeatis.xsl	class	openable
 hide	7.0/immuniseerimiseTeatis.xsl	class	show-cell-only-in-print
 preline	7.0/immuniseerimiseTeatis.xsl	class	text_content
+module	7.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl
 select	7.0/immuniseerimiseTeatis.xsl	id	header-table
 select	7.0/immuniseerimiseTeatis.xsl	id	main-container
 select	7.0/immuniseerimiseTeatis.xsl	id	menu-list
@@ -3334,8 +3338,9 @@ select	8.0/hambastaatus.xsl	id-prefix	div-status-
 select	8.0/hambastaatus.xsl	id-prefix	div-statusSource-
 select	8.0/hambastaatus.xsl	id-prefix	print-
 select	8.0/hambastaatus.xsl	id-prefix	status-tooth-
-entry	8.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); the whole text of the remarks, where the published page writes its first part alone (HTML policy rule 33); PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/immuniseerimiseTeatis.xsl	8.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d
+resource	8.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	9d46bc688ee7c7d865df2f2206df1497c54ea54fe66619bdfff56b01c92b44ff
 hide	8.0/immuniseerimiseTeatis.xsl	id	print-select
 hide	8.0/immuniseerimiseTeatis.xsl	class	show-in-print
 hide	8.0/immuniseerimiseTeatis.xsl	class	show-text-in-print
@@ -3345,6 +3350,7 @@ hide	8.0/immuniseerimiseTeatis.xsl	id	print-version-part
 hide	8.0/immuniseerimiseTeatis.xsl	class	openable
 hide	8.0/immuniseerimiseTeatis.xsl	class	show-cell-only-in-print
 preline	8.0/immuniseerimiseTeatis.xsl	class	text_content
+module	8.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl
 select	8.0/immuniseerimiseTeatis.xsl	id	header-table
 select	8.0/immuniseerimiseTeatis.xsl	id	main-container
 select	8.0/immuniseerimiseTeatis.xsl	id	menu-list
@@ -5791,8 +5797,9 @@ select	9.0/hambastaatus.xsl	id-prefix	div-status-
 select	9.0/hambastaatus.xsl	id-prefix	div-statusSource-
 select	9.0/hambastaatus.xsl	id-prefix	print-
 select	9.0/hambastaatus.xsl	id-prefix	status-tooth-
-entry	9.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); PROPOSED 2026-12-22 for the clinical owner's approval
+entry	9.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); the whole text of the remarks, where the published page writes its first part alone (HTML policy rule 33); PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/immuniseerimiseTeatis.xsl	9.0/immuniseerimiseTeatis.xsl	29bdea2e042fbb56d43f3ca4233196ab7faac2e20a61aef034ee5bec8d662b4d
+resource	9.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl	9d46bc688ee7c7d865df2f2206df1497c54ea54fe66619bdfff56b01c92b44ff
 hide	9.0/immuniseerimiseTeatis.xsl	id	print-select
 hide	9.0/immuniseerimiseTeatis.xsl	class	show-in-print
 hide	9.0/immuniseerimiseTeatis.xsl	class	show-text-in-print
@@ -5802,6 +5809,7 @@ hide	9.0/immuniseerimiseTeatis.xsl	id	print-version-part
 hide	9.0/immuniseerimiseTeatis.xsl	class	openable
 hide	9.0/immuniseerimiseTeatis.xsl	class	show-cell-only-in-print
 preline	9.0/immuniseerimiseTeatis.xsl	class	text_content
+module	9.0/immuniseerimiseTeatis.xsl	strict/controls-remarks.xsl
 select	9.0/immuniseerimiseTeatis.xsl	id	header-table
 select	9.0/immuniseerimiseTeatis.xsl	id	main-container
 select	9.0/immuniseerimiseTeatis.xsl	id	menu-list

@@ -44,11 +44,14 @@
 8.0/main.xsl	DIR REGIME REM STATE SUM
 8.0/oendusepikriis.xsl	STATE
 8.0/saatekiri.xsl	ANA INFO
+8.0/vastusSaatekirjale.xsl	DEC INFO
 8.1/ambulatoorne.xsl	DIR REGIME STATE SUM
 8.1/epikriis.xsl	DIR REGIME STATE
 8.1/oendusepikriis.xsl	STATE
 8.1/paevaravi.xsl	DIR REGIME STATE
 8.1/saatekiri.xsl	INFO
+8.1/synniepikriis.xsl	BSTATE PRGN SPEC
+8.1/vastusSaatekirjale.xsl	DEC INFO
 8.2/oendusepikriis.xsl	STATE
 8.2/saatekiri.xsl	INFO
 9.0/ambulatoorne.xsl	DIR REGIME STATE SUM
@@ -60,3 +63,5 @@
 9.0/oendusepikriis.xsl	STATE
 9.0/paevaravi.xsl	DIR REGIME STATE
 9.0/saatekiri.xsl	ANA INFO
+9.0/synniepikriis.xsl	BSTATE PRGN SPEC
+9.0/vastusSaatekirjale.xsl	DEC INFO

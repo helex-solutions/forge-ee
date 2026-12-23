@@ -246,21 +246,104 @@ class StrictLostMarksTest {
         }
     }
 
-    /** The notice shows only the first text of a line: {@code 10} of {@code 10<sup>9</sup>/L}, and none of what follows. */
-    @Test
-    void aTextThatStopsBeforeItsMarkGivesWay() throws Exception {
+    /** The notice writes only the first text of its remarks: a second line, part or paragraph was gone without a word. */
+    @ParameterizedTest
+    @CsvSource(
+            delimiter = '|',
+            value = {
+                "<paragraph><content>ESIMENE<br/>TEINE rida</content></paragraph> | ESIMENE~TEINE rida",
+                "<paragraph><content>ESIMENE</content><content>TEINE rida</content></paragraph> | ESIMENE TEINE rida",
+                "<paragraph><content>ESIMENE</content> <content>TEINE</content> rida</paragraph> | ESIMENE TEINE rida",
+                "<paragraph><content>ESIMENE</content></paragraph><paragraph>TEINE</paragraph> | ESIMENE~TEINE",
+                "<paragraph>ESIMENE</paragraph><paragraph><content>TEINE</content></paragraph> | ESIMENE~TEINE",
+                "<paragraph><content>ESIMENE <content>TEINE</content> rida</content></paragraph> | ESIMENE TEINE rida",
+                "ESIMENE<list><item>TEINE</item><item>KOLMAS</item></list> | ESIMENE~TEINE~KOLMAS",
+                "<table><tbody><tr><td>ESIMENE</td><td>TEINE</td></tr></tbody></table> | ESIMENE~TEINE",
+                "<paragraph><content>10<sup>9</sup>/L</content></paragraph> | 10⁹/L",
+                "<paragraph><content>ESIMENE</content></paragraph><renderMultiMedia referencedObject='x'/> | ESIMENE [ei saa töödelda]"
+            })
+    void aRemarkOnTheNoticeIsWhole(String text, String shown) throws Exception {
         for (String version : List.of("6.0", "7.0", "8.0", "9.0")) {
-            String entry = version + "/immuniseerimiseTeatis.xsl";
-            String line = "<paragraph><content>ALGUS %s</content></paragraph>";
-            byte[] plain = with(entry, "REM", line.formatted("10 LÕPP"));
-            var whole = CdaStylesheets.renderStrict(plain, StrictEvidence.OPTIONS);
-            assertTrue(page(whole.html()).text().contains("ALGUS 10 LÕPP"), entry);
-            byte[] marked = with(entry, "REM", line.formatted("10<sup>9</sup>/L LÕPP"));
-            assertTrue(page(StrictPages.published(marked)).text().contains("ALGUS 10"), entry);
-            var strict = CdaStylesheets.renderStrict(marked, StrictEvidence.OPTIONS);
-            assertTrue(!strict.html().contains("ALGUS"), entry);
-            assertEquals(whole.unprocessedParts() + 1, strict.unprocessedParts(), entry);
+            var result = CdaStylesheets.renderStrict(
+                    with(version + "/immuniseerimiseTeatis.xsl", "REM", text), StrictEvidence.OPTIONS);
+            var page = page(result.html());
+            page.select("br").forEach(e -> e.replaceWith(new org.jsoup.nodes.TextNode("~")));
+            String whole = page.body().text().replaceAll(" ?~ ?", "~");
+            assertTrue(whole.contains("Märkused " + shown), version + " " + whole);
         }
+    }
+
+    /** Texts of several parts, each with a letter of its own: lines, elements beside each other, and more paragraphs. */
+    private static final String PARTS =
+            "<paragraph%1$s><content>%2$sa<br/>%2$sb</content><content>%2$sc</content> %2$sd"
+                    + "</paragraph><paragraph%1$s><content>%2$se</content></paragraph><list><item%1$s><caption>%2$sf<br/>%2$sg"
+                    + "</caption><content>%2$sh<br/>%2$si</content><content>%2$sj</content></item></list>";
+
+    /** The document with these parts as the text of every section that it has or its stylesheet names. */
+    private static Marked inParts(byte[] cda, Set<String> named, Set<String> ids) throws Exception {
+        Marked whole = marked(cda, named, Set.of());
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setNamespaceAware(true);
+        var document = factory.newDocumentBuilder().parse(new ByteArrayInputStream(whole.cda()));
+        var found = document.getElementsByTagNameNS(HL7, "section");
+        int number = 10;
+        for (int i = 0; i < found.getLength(); i++) {
+            Element text = child((Element) found.item(i), "text");
+            if (text == null) continue;
+            StringBuilder parts = new StringBuilder(PARTS.formatted("", "Zq" + ++number + "-"));
+            for (String id : ids) parts.append(PARTS.formatted(" ID='" + id + "'", "Zq" + number + "-" + id + "-"));
+            var parsed = factory.newDocumentBuilder()
+                    .parse(new ByteArrayInputStream(
+                            ("<text xmlns='" + HL7 + "'>" + parts + "</text>").getBytes(StandardCharsets.UTF_8)));
+            text.getParentNode().replaceChild(document.importNode(parsed.getDocumentElement(), true), text);
+        }
+        var out = new ByteArrayOutputStream();
+        TransformerFactory.newInstance().newTransformer().transform(new DOMSource(document), new StreamResult(out));
+        return new Marked(out.toByteArray(), whole.sections());
+    }
+
+    /** Whether a page with these letters leaves out a part of a paragraph or of an item that it shows. */
+    private static boolean stops(String letters) {
+        boolean paragraph = letters.contains("a") && !letters.contains("bcde");
+        boolean item =
+                letters.contains("h") && !letters.contains("hij") || letters.contains("f") && !letters.contains("fg");
+        return paragraph || item;
+    }
+
+    /**
+     * Where a page writes a part of a paragraph or of an item and leaves the rest out without a word, by the letters that
+     * it shows: {@code ab} is the first element alone, {@code abce} all but the text beside the elements. A text without
+     * any element beside it is not among them. The list is a known limit, and nothing may join it unseen.
+     */
+    @Test
+    void onlyTheseTextsLoseAPart() throws Exception {
+        var pages = new StrictPages(Path.of(System.getProperty("forge.cda.samples")), resource("strict-pages"));
+        Set<String> seen = new TreeSet<>();
+        Set<String> list = new TreeSet<>();
+        Pattern part = Pattern.compile("Zq(\\d+)-(?:([A-Z]+)-)?([a-j])");
+        for (var page : pages.pages) {
+            var entry = StrictCatalogue.pinned().entry(page.entry());
+            boolean one = seen.add(page.entry());
+            Marked parts =
+                    inParts(page.cda(), one ? named(entry, SECTION) : Set.of(), one ? named(entry, ID) : Set.of());
+            var shown = new java.util.TreeMap<String, Set<String>>();
+            var m = part.matcher(page(CdaStylesheets.renderStrict(parts.cda(), StrictEvidence.OPTIONS)
+                            .html())
+                    .text());
+            while (m.find())
+                shown.computeIfAbsent(
+                                parts.sections().get(Integer.parseInt(m.group(1)) - 11)
+                                        + (m.group(2) == null ? "" : ":" + m.group(2)),
+                                k -> new TreeSet<>())
+                        .add(m.group(3));
+            shown.forEach((at, letters) -> {
+                String all = String.join("", letters);
+                if (stops(all)) list.add(page.entry() + "\t" + at + "\t" + all);
+            });
+        }
+        String found = String.join("\n", list) + "\n";
+        Files.writeString(Path.of("build/left-out.tsv"), found);
+        assertEquals(Files.readString(resource("strict-lost-marks/left-out.tsv")), found);
     }
 
     /**
