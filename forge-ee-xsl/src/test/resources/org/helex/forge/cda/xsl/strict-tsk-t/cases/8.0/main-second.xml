@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/8.0/XSL/tsk_t.xsl"?>
+<ns:ClinicalDocument xmlns:sch="http://www.ascc.net/xml/schematron" xmlns:ns="urn:hl7-org:v3" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mif="urn:hl7-org:v3/mif" xmlns="urn:hl7-org:v3" xsi:schemaLocation="urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<ns:typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<ns:templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.320.3"/>
+	<ns:id root="1.3.6.1.4.1.28284.6.2.4.106" extension="20190301114723379"/>
+	<ns:code code="95" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.9" codeSystemName="Dokumendi tüüp" displayName="TSK Tervishoiutöötajale"/>
+	<ns:title>Terviseseisundi kirjeldus tervishoiutöötajale</ns:title>
+	<ns:effectiveTime value="20190301114723"/>
+	<ns:confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud">
+		<ns:translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.37.1" codeSystemName="Konfidentsiaalsus eestkostjale" displayName="avatud"/>
+		<ns:translation code="N" codeSystem="1.3.6.1.4.1.28284.6.2.2.39.1" codeSystemName="Konfidentsiaalsus arstile" displayName="avatud"/>
+	</ns:confidentialityCode>
+	<ns:languageCode code="EST"/>
+	<ns:recordTarget typeCode="RCT">
+		<ns:realmCode code="PAT"/>
+		<ns:patientRole classCode="PAT">
+			<ns:id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<ns:patient classCode="PSN" determinerCode="INSTANCE">
+				<ns:name>
+					<ns:given>Ly</ns:given>
+					<ns:family>Cuusk</ns:family>
+				</ns:name>
+				<ext:patientPerson ext:HL7-ClassName="PSN" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:asEmployment>
+						<ext:jobCode code="712" codeSystem="1.3.6.1.4.1.28284.6.2.3.1.1" codeSystemName="Amet" displayName="üldehitustöölised"/>
+					</ext:asEmployment>
+				</ext:patientPerson>
+			</ns:patient>
+		</ns:patientRole>
+	</ns:recordTarget>
+	<ns:author typeCode="AUT">
+		<ns:time value="20190301114723"/>
+		<ns:assignedAuthor classCode="ASSIGNED">
+			<ns:id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			<ns:representedOrganization classCode="ORG" determinerCode="INSTANCE">
+				<ns:id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+			</ns:representedOrganization>
+		</ns:assignedAuthor>
+	</ns:author>
+	<ns:custodian typeCode="CST">
+		<ns:assignedCustodian>
+			<ns:representedCustodianOrganization>
+				<ns:id root="1.3.6.1.4.1.28284.6.2.4.32" extension="DL"/>
+				<ns:name>DL</ns:name>
+			</ns:representedCustodianOrganization>
+		</ns:assignedCustodian>
+	</ns:custodian>
+	<ext:completionCode ext:code="TTSK-003" ext:codeSystem="1.3.6.1.4.1.28284.6.2.2.19.1">
+		<ext:originalText>Patsient on osa andmeid tervishoiutöötajale sulgenud!</ext:originalText>
+	</ext:completionCode>
+	<ns:component typeCode="COMP">
+		<ns:structuredBody classCode="DOCBODY" moodCode="EVN">
+<!-- The main diagnosis after another, two of them, none -->
+<component><section><code code="HOSP" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="HOSP"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author>
+<entry><act><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" displayName="Epikriis"/></externalDocument></reference></act></entry>
+<component><section><code code="HOSP" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="HOSP"/>
+<entry><encounter><effectiveTime><low value="20240110"/><high value="20240115"/></effectiveTime></encounter></entry></section></component>
+<component><section><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="DGN"/>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="E10" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Diabeet"/><interpretationCode code="BY_ILLNESS" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Kaasuv haigus"/></observation></entry>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="C18" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Vähk"/><interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Põhihaigus"/></observation></entry></section></component></section></component>
+<component><section><code code="HOSP" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="HOSP"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author>
+<entry><act><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" displayName="Epikriis"/></externalDocument></reference></act></entry>
+<component><section><code code="HOSP" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="HOSP"/>
+<entry><encounter><effectiveTime><low value="20240110"/><high value="20240115"/></effectiveTime></encounter></entry></section></component>
+<component><section><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="DGN"/>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="E10" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Diabeet"/><interpretationCode code="BY_ILLNESS" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Kaasuv haigus"/></observation></entry>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="C18" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Vähk A"/><interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Põhihaigus"/></observation></entry>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="C50" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Vähk B"/><interpretationCode code="MAIN" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Põhihaigus"/></observation></entry></section></component></section></component>
+<component><section><code code="AMBS" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="AMBS"/><author><assignedAuthor><assignedPerson><name><given>Mari</given><family>Maasikas</family></name></assignedPerson><representedOrganization><name>Haigla</name></representedOrganization></assignedAuthor></author>
+<entry><act><reference><externalDocument><code code="1" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" displayName="Epikriis"/></externalDocument></reference></act></entry>
+<component><section><code code="AMBS" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="AMBS"/>
+<entry><encounter><effectiveTime><low value="20240110"/><high value="20240115"/></effectiveTime></encounter></entry></section></component>
+<component><section><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="DGN"/>
+<entry><observation><code code="DGN" codeSystem="1.3.6.1.4.1.28284.6.2.2.5.1" displayName="Diagnoos"/><value xsi:type="CD" code="E10" codeSystem="1.3.6.1.4.1.28284.6.2.1.13.3" displayName="Diabeet"/><interpretationCode code="BY_ILLNESS" codeSystem="1.3.6.1.4.1.28284.6.2.1.16.1" displayName="Kaasuv haigus"/></observation></entry></section></component></section></component>
+</ns:structuredBody>
+	</ns:component>
+</ns:ClinicalDocument>

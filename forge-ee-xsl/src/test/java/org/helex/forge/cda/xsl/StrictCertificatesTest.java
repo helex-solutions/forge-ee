@@ -11,10 +11,12 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -108,11 +110,59 @@ class StrictCertificatesTest {
     }
 
     /**
-     * The published sample of each version; that of 6.1 without the abnormal mark of its two psychiatric findings, which
-     * its stylesheet cannot draw.
+     * The published sample of each version; that of 6.1 without the abnormal mark of its two psychiatric findings, on
+     * which its published page stops. {@link #marked61} has them. 8.1 and 9.0 have no sample and take that of 8.2.
      */
     private static byte[] tsk(String version) throws Exception {
+        if (version.compareTo("8") > 0) {
+            String folder = version.equals("8.0") ? version : "8.2";
+            return StrictEvidence.naming(pageCase(folder + "/CDA_TSK_KM_1"), version + "/tsk.xsl");
+        }
         return StrictEvidence.read("certificate/CDA_TSK_KM_1-" + version + ".xml");
+    }
+
+    private static byte[] pageCase(String name) throws Exception {
+        try (var in = StrictCertificatesTest.class.getResourceAsStream("strict-pages/cases/" + name + ".xml")) {
+            return in.readAllBytes();
+        }
+    }
+
+    private static byte[] marked61(String sample) throws Exception {
+        return pageCase("6.1/" + sample);
+    }
+
+    /**
+     * From 8.0 on a script draws the laboratory table, so the page without its script has none to compare. {@link
+     * LabTskViewTest} compares the table and its place; here the document has no laboratory section.
+     */
+    private static byte[] tskWithoutLabs(String version) throws Exception {
+        byte[] cda = tsk(version);
+        if (version.compareTo("8") < 0) return cda;
+        String xml = new String(cda, StandardCharsets.UTF_8);
+        int code = xml.indexOf("code=\"ANA\" codeSystem=\"1.3.6.1.4.1.28284.6.2.2.11.");
+        int start = xml.lastIndexOf("<ns:component ", code);
+        String end = "</ns:component>";
+        assertTrue(start > 0 && code > start, "a laboratory section");
+        return (xml.substring(0, start) + xml.substring(xml.indexOf(end, code) + end.length()))
+                .getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The repaired template of 6.1 leaves out the word that the published one writes before a psychiatric finding. */
+    private static final Map<StrictCatalogue.Action, StrictEvidence.SiteText> REPAIRED =
+            Map.of(StrictCatalogue.Action.UNSUPPORTED, (site, record) -> {
+                var word = (org.jsoup.nodes.TextNode) site.childNode(0);
+                assertTrue(word.text().strip().startsWith("Diagn "), word.text());
+                word.text(word.text().replaceFirst("Diagn ", ""));
+            });
+
+    /** What strict corrects in the published text of this entry. */
+    static Map<StrictCatalogue.Action, StrictEvidence.SiteText> corrections(String entry) {
+        return entry.equals("6.1/tsk.xsl") ? REPAIRED : Map.of();
+    }
+
+    private static void compareTsk(String version, byte[] cda) throws Exception {
+        String entry = version + "/tsk.xsl";
+        StrictEvidence.compare(entry, cda, corrections(entry));
     }
 
     private static int findings(String cda) {
@@ -121,25 +171,54 @@ class StrictCertificatesTest {
 
     /**
      * 6.1 writes the text "Diagn" into the cell of an abnormal psychiatric finding before the attribute that marks it,
-     * which is an error in XSLT; 7.0 repaired it. The document is refused, as the ordinary renderer refuses it.
+     * which is an error in XSLT, so the published page stops. The product owner decided on 2026-12-22 to draw it with the
+     * template as corrected in the published 7.0. There is no page of 6.1 to compare with, so that of 7.0 stands for it.
      */
-    @Test
-    void anAbnormalPsychiatricFindingIsRefusedIn61() throws Exception {
-        String sample = new String(tsk("6.1"), StandardCharsets.UTF_8);
-        String text = "<ns:text>Psüühilise seisundi kirjeldus</ns:text>";
-        assertTrue(sample.contains(text));
-        // The one mark the sample was relieved of, so that nothing else tells this document from the one shown.
-        byte[] cda = sample.replaceFirst(text, text + "<ns:interpretationCode code=\"FINDING\"/>")
-                .getBytes(StandardCharsets.UTF_8);
+    @ParameterizedTest
+    @ValueSource(strings = {"CDA_TSK_KM_1", "CDA_TSK_KM_3"})
+    void anAbnormalPsychiatricFindingIsDrawnIn61(String sample) throws Exception {
+        byte[] cda = marked61(sample);
         var published =
                 assertThrows(CdaXmlException.class, () -> CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP));
         var reasons = new StringBuilder();
         for (Throwable cause = published; cause != null; cause = cause.getCause())
             reasons.append(cause).append('\n');
         assertTrue(reasons.toString().contains("line 3518 of module tsk.xsl"), reasons.toString());
-        var refusal =
-                assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
-        assertEquals("RENDER_FAILED", refusal.getMessage());
+
+        Document doc = strict(cda);
+        String text = doc.body().text();
+        assertEquals(24, findings(new String(cda, StandardCharsets.UTF_8)), "two of them psychiatric");
+        assertEquals(24, text.split("\\(!\\)", -1).length - 1, "every abnormal finding keeps its mark");
+        byte[] later = StrictEvidence.naming(cda, "7.0/tsk.xsl");
+        StrictEvidence.compare("7.0/tsk.xsl", later);
+        assertEquals(strict(later).body().text(), text);
+
+        // The two marks are all that the document without them lacks.
+        String unmarked = strict(tsk("6.1")).body().text();
+        assertEquals(22, unmarked.split("\\(!\\)", -1).length - 1);
+        if (sample.endsWith("1")) assertEquals(unmarked.replace(" (!)", ""), text.replace(" (!)", ""));
+    }
+
+    /** The repair is the published template of 7.0, which differs from that of 6.1 in one word. */
+    @Test
+    void theRepairIsTheTemplateOf70() throws Exception {
+        String name = "<xsl:template name=\"ObjektiivneLeidPsyh\">";
+        var texts = new ArrayList<String>();
+        for (String file : List.of("strict/repair-tsk-6.1.xsl", "7.0/tsk.xsl", "6.1/tsk.xsl")) {
+            try (var in = CdaStylesheets.class.getResourceAsStream(file)) {
+                String xsl = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                int start = xsl.indexOf(name);
+                texts.add(xsl.substring(start, xsl.indexOf("</xsl:template>", start))
+                        .replaceAll("\\s*\\R\\s*", "\n"));
+                assertEquals(
+                        1,
+                        xsl.split("<xsl:stylesheet[^>]* version=\"1.0\"|<xsl:stylesheet version=\"1.0\"", -1).length
+                                - 1,
+                        file);
+            }
+        }
+        assertEquals(texts.get(1), texts.get(0));
+        assertEquals(texts.get(2).replace("<td>Diagn <xsl:if", "<td><xsl:if"), texts.get(0));
     }
 
     /**
@@ -147,15 +226,15 @@ class StrictCertificatesTest {
      * lines together and draws 10 to the ninth as 109. In strict such a text gives way; unprefixed marks are shown.
      */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void aFreeTextWithAPrefixedMarkGivesWay(String version) throws Exception {
-        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        String sample = new String(tskWithoutLabs(version), StandardCharsets.UTF_8);
         String content = "<ns:content>Anamneesi tekst</ns:content>";
         assertTrue(sample.contains(content));
         for (String mark : List.of("esimene<%sbr/>teine", "10<%ssup>9</%ssup>")) {
             byte[] plain = sample.replace(content, "<ns:content>" + mark.replace("%s", "") + "</ns:content>")
                     .getBytes(StandardCharsets.UTF_8);
-            StrictEvidence.compare(version + "/tsk.xsl", plain);
+            compareTsk(version, plain);
             byte[] prefixed = sample.replace(content, "<ns:content>" + mark.replace("%s", "ns:") + "</ns:content>")
                     .getBytes(StandardCharsets.UTF_8);
             var page = CdaStylesheets.renderStrict(prefixed, StrictEvidence.OPTIONS);
@@ -174,12 +253,16 @@ class StrictCertificatesTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void theStateOfHealthShowsWhatItsPublishedPageShows(String version) throws Exception {
-        byte[] cda = tsk(version);
+        byte[] cda = tskWithoutLabs(version);
         String name = version + "/tsk.xsl";
-        StrictEvidence.compare(name, cda);
-        assertEquals(Set.of(), StrictEvidence.unreached(name, List.of(cda)), name);
+        compareTsk(version, cda);
+        // The page read here is the published one, without the cell that the repair of 6.1 draws.
+        assertEquals(
+                version.equals("6.1") ? 1 : 0,
+                StrictEvidence.unreached(name, List.of(cda)).size(),
+                name);
 
         Document doc = strict(cda);
         String text = doc.body().text();
@@ -203,7 +286,7 @@ class StrictCertificatesTest {
         Document doc = strict(tsk(version));
         var table = doc.selectFirst("h2:containsOwn(Laboratoorsed uuringud) ~ table");
         assertEquals(
-                "Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.",
+                "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.",
                 table.previousElementSibling().text());
         var row = table.selectFirst("tr:has(td:contains(B-HGB))");
         assertTrue(row.text().contains("75") && row.text().contains("130"), row.text());
@@ -225,7 +308,7 @@ class StrictCertificatesTest {
         assertTrue(start > 0 && first > start && last > first);
         byte[] cda = (sample.substring(0, first) + sample.substring(last)).getBytes(StandardCharsets.UTF_8);
         assertTrue(StrictPages.published(cda).contains("rowspan=\"0\""));
-        StrictEvidence.compare(version + "/tsk.xsl", cda);
+        compareTsk(version, cda);
         StrictEvidence.compareColumns(version + "/tsk.xsl", cda);
 
         Document doc = strict(cda);
@@ -511,10 +594,12 @@ class StrictCertificatesTest {
 
     /** Each source document of an analysis or a colonoscopy has a line of its own, with its own number. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void severalSourceDocumentsHaveALineEach(String version) throws Exception {
+        // From 8.0 on a lab module draws the analyses.
+        var names = version.compareTo("8") < 0 ? List.of("keskmine", "skoopia2") : List.of("skoopia2");
         String cda = new String(units(version), StandardCharsets.UTF_8);
-        for (String name : List.of("keskmine", "skoopia2")) {
+        for (String name : names) {
             int at = cda.indexOf("extension=\"" + name + "-allikas\"");
             int start = cda.lastIndexOf("<reference", at);
             int end = cda.indexOf("</reference>", at) + "</reference>".length();
@@ -524,7 +609,7 @@ class StrictCertificatesTest {
             cda = cda.substring(0, end) + other + cda.substring(end);
         }
         Document doc = strict(cda.getBytes(StandardCharsets.UTF_8));
-        for (String name : List.of("keskmine", "skoopia2")) {
+        for (String name : names) {
             var cell = doc.selectFirst("td:contains(nr " + name + "-allikas)");
             assertEquals("Ambulatoorne epikriis nr " + name + "-allikas Statsionaarne epikriis nr teine", cell.text());
             assertEquals(1, cell.select("br").size(), name);
@@ -614,7 +699,7 @@ class StrictCertificatesTest {
 
     /** The page writes a pulse of 65 with the unit 1/min as 651/min, on the published sample itself. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void aSpaceStandsBetweenAPulseOrBloodPressureAndItsUnit(String version) throws Exception {
         String page = Jsoup.parse(StrictPages.published(tsk(version))).text();
         String text = strict(tsk(version)).text();
@@ -628,7 +713,7 @@ class StrictCertificatesTest {
 
     /** The repair is the published template of each version but for the two spaces. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void theRepairOfThePulseChangesNothingElse(String version) throws Exception {
         String space = "<xsl:text> </xsl:text>";
         String repaired = template("strict/repair-tsk-pulse.xsl");
@@ -648,14 +733,14 @@ class StrictCertificatesTest {
 
     /** Of several numbers in one finding the page writes the first, beside the first unit it finds. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void anObjectiveFindingWithSeveralNumbersIsRefused(String version) throws Exception {
         String body = "<section><code code=\"OBJFIND\"/><entry><observation classCode=\"OBS\" moodCode=\"EVN\">"
                 + "<code code=\"%s\"/><effectiveTime value=\"20160601\"/>%s</observation></entry></section>";
         String cda = new String(units(version), StandardCharsets.UTF_8);
         String unitless = value("80", "");
         String index =
-                "<value xsi:type=\"RTO\"><numerator value=\"80\" unit=\"kg\"/><denominator value=\"3\"/></value>";
+                "<value xsi:type=\"RTO\"><numerator value=\"80\" unit=\"kg\"/><denominator value=\"3\" unit=\"m2\"/></value>";
         for (String code : List.of("363809009", "50373000", "276361009", "420236003", "60621009", "364075005")) {
             for (String values : List.of(
                     unitless + value("176", "cm"),
@@ -701,7 +786,7 @@ class StrictCertificatesTest {
 
     /** Every kind of value at every measurement of the page: a number is drawn, anything else refuses the document. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void aMeasurementThatIsNoNumberIsRefused(String version) throws Exception {
         String sample = new String(tsk(version), StandardCharsets.UTF_8);
         String type = "<ns:value xsi:type=\"";
@@ -761,12 +846,20 @@ class StrictCertificatesTest {
                 ratio.formatted("<ns:numerator unit=\"kg\"/><ns:denominator value=\"2\" unit=\"m2\"/>"),
                 ratio.formatted(mass + "<ns:denominator value=\"0\" unit=\"m2\"/>"),
                 ratio.formatted(mass + "<ns:denominator value=\"2,28\" unit=\"m2\"/>"),
-                ratio.formatted(mass + "<ns:denominator value=\"22801\" unit=\"cm2\"/>")))
+                ratio.formatted(mass + "<ns:denominator value=\"22801\" unit=\"cm2\"/>"),
+                ratio.formatted(mass + "<ns:denominator value=\"22801\"/>"),
+                ratio.formatted(mass + "<ns:denominator value=\"2.25\"/>"),
+                // The height itself: the page writes 30.00 kg/m2 where 20.00 is right.
+                ratio.formatted(mass + "<ns:denominator value=\"1.5\" unit=\"m\"/>")))
             assertRefused(measured(sample, index, value), index + " " + value);
-        String drawn = strict(
-                        measured(sample, index, ratio.formatted(mass + "<ns:denominator value=\"2.25\" unit=\"m2\"/>")))
-                .text();
-        assertTrue(drawn.contains("20.00"), version);
+        for (String unit : List.of("m2", " m2 ", "m^2", "m\u00b2")) {
+            String drawn = strict(measured(
+                            sample,
+                            index,
+                            ratio.formatted(mass + "<ns:denominator value=\"2.25\" unit=\"" + unit + "\"/>")))
+                    .text();
+            assertTrue(drawn.contains("20.00"), version + unit);
+        }
     }
 
     /** The sample with another value of the first measurement of the code. */
@@ -784,7 +877,7 @@ class StrictCertificatesTest {
 
     /** Each finding of a colonoscopy has a row, beside its own site and detail; the page writes the names as one word. */
     @ParameterizedTest
-    @ValueSource(strings = {"6.1", "7.0"})
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
     void eachFindingOfAColonoscopyHasARow(String version) throws Exception {
         byte[] cda = units(version);
         String heading = "h2:containsOwn(Koloskoopia uuringud) + table";
@@ -825,6 +918,65 @@ class StrictCertificatesTest {
                         .toList());
     }
 
+    /** An operation has its side and its other further codes on lines below its name; the page writes the name alone. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})
+    void anOperationHasItsSide(String version) throws Exception {
+        String heading = "h2:containsOwn(Operatsioonid) + table";
+        byte[] cda = operation(version, "");
+        assertFalse(Jsoup.parse(StrictPages.published(cda)).body().text().contains("Parem pool"));
+        List<String> row = cells(strict(cda).selectFirst(heading)).get(1);
+        assertEquals("Konhoplastika Parem pool Kuumuse kasutamine", row.get(1));
+        assertEquals("Operatsiooni kirjeldus", row.get(2));
+        assertEquals("Statsionaarne epikriis nr 1110", row.get(3));
+        assertEquals(
+                2,
+                strict(cda)
+                        .selectFirst(heading)
+                        .select("tr")
+                        .get(1)
+                        .select("br")
+                        .size());
+
+        // Everything but the further codes is as on the published page.
+        List<String> published = cells(Jsoup.parse(StrictPages.published(cda)).selectFirst(heading))
+                .get(1);
+        assertEquals("Konhoplastika", published.get(1));
+        assertEquals(published.get(0), row.get(0));
+        assertEquals(published.subList(2, 4), row.subList(2, 4));
+
+        // The site of the body, with a side of its own; a code without a name; a side that is not known.
+        for (var one : java.util.Map.of(
+                        "<ns:targetSiteCode code=\"K1\" displayName=\"põlv\"><ns:qualifier><ns:value code=\"V\""
+                                + " displayName=\"vasak\"/></ns:qualifier></ns:targetSiteCode>",
+                        "põlv vasak",
+                        "<ns:approachSiteCode code=\"K2\"/>",
+                        "K2",
+                        "<ns:targetSiteCode><ns:originalText>parem silm</ns:originalText></ns:targetSiteCode>",
+                        "parem silm",
+                        "<ns:targetSiteCode nullFlavor=\"UNK\"/>",
+                        "[ei ole märgitud]",
+                        "<ns:targetSiteCode/>",
+                        "")
+                .entrySet())
+            assertEquals(
+                    ("Konhoplastika Parem pool Kuumuse kasutamine " + one.getValue()).strip(),
+                    cells(strict(operation(version, one.getKey())).selectFirst(heading))
+                            .get(1)
+                            .get(1),
+                    one.getKey());
+    }
+
+    /** The published sample as this version, with a site beside the first operation. */
+    private static byte[] operation(String version, String site) throws Exception {
+        String sample = new String(tsk(version), StandardCharsets.UTF_8);
+        int operation = sample.indexOf("displayName=\"Konhoplastika\"");
+        int end = sample.indexOf("</ns:procedure>", operation);
+        int before = sample.indexOf("<ns:author>", operation);
+        assertTrue(operation > 0 && before < end, "the operation of the sample");
+        return (sample.substring(0, before) + site + sample.substring(before)).getBytes(StandardCharsets.UTF_8);
+    }
+
     /** Two references of one result stand on a line each, every text beside its own values. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0"})
@@ -855,8 +1007,11 @@ class StrictCertificatesTest {
         var notes = new ArrayList<Boolean>();
         for (String cda : List.of(first, later, none)) {
             var before = labTable(strict(cda.getBytes(StandardCharsets.UTF_8))).previousElementSibling();
-            notes.add(before != null
-                    && before.text().equals("Selles dokumendis ei ole normist erinevad laboritulemused märgistatud."));
+            notes.add(
+                    before != null
+                            && before.text()
+                                    .equals(
+                                            "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud."));
         }
         assertEquals(List.of(true, true, false), notes);
     }
@@ -958,23 +1113,223 @@ class StrictCertificatesTest {
         assertEquals("05.06.2015", english.child(1).text());
     }
 
+    /** The passport with the first vaccination given twice and the second, against three diseases, this many times. */
+    private static byte[] repeatedVaccinations(String version, int times) throws Exception {
+        String cda = new String(passport(version), StandardCharsets.UTF_8);
+        var entries = java.util.regex.Pattern.compile("(?s)<entry typeCode=\"COMP\">.*?</entry>")
+                .matcher(cda)
+                .results()
+                .map(java.util.regex.MatchResult::group)
+                .toList();
+        String first = entries.get(0), second = entries.get(1);
+        assertTrue(first.contains(TUBERCULOSIS) && second.contains("Difteeria"));
+        String again = first.replace("\"20150605\"", "\"20160606\"")
+                .replace("sequenceNumber value=\"1\"", "sequenceNumber value=\"2\"")
+                .replace("ABS32413", "ABS2");
+        var more = new StringBuilder(second);
+        for (int i = 2; i <= times; i++)
+            more.append(second.replace("\"20151010\"", "\"%d1010\"".formatted(2014 + i))
+                    .replace("sequenceNumber value=\"2\"", "sequenceNumber value=\"%d\"".formatted(i + 1))
+                    .replace("DIF00028", "DIF" + i));
+        return cda.replace(first, first + again).replace(second, more).getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** Each vaccination of the table by disease, as a browser lays it out: disease, date, number and batch. */
+    private static List<String> byDisease(Element table) {
+        var out = new ArrayList<String>();
+        String disease = null;
+        int left = 0;
+        for (var row : table.select("tr:has(> td)")) {
+            var cells = new ArrayList<>(row.select("> td").eachText());
+            if (left == 0) {
+                disease = cells.removeFirst();
+                left = Integer.parseInt(row.child(0).attr("rowspan"));
+            }
+            left--;
+            if (cells.size() == 1) continue;
+            out.add(String.join(" ", disease, cells.get(0), cells.get(2), cells.getLast()));
+        }
+        assertEquals(0, left);
+        return out;
+    }
+
+    /** What strict does to the table by disease: the spanned name stands in each vaccination's own cell. */
+    private static final Map<StrictCatalogue.Action, StrictEvidence.SiteText> DISEASE_IN_EVERY_ROW =
+            Map.of(StrictCatalogue.Action.KEEP, (site, record) -> {
+                if (!site.id().equals("immunization-additional-table")) return;
+                String disease = null;
+                for (var row : site.select("tr.info-row")) {
+                    var name = row.selectFirst("> td[rowspan]");
+                    if (name != null) disease = name.text();
+                    else row.prependElement("td").text(disease);
+                }
+            });
+
+    /**
+     * The published page names a disease once, in a cell over all its rows. The product owner decided on 2026-12-22 that
+     * strict names it in every vaccination row; nothing else in the table changes.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
+    void theDiseaseStandsInEveryRowOfTheTableByDisease(String version) throws Exception {
+        String name = version + "/immuniseerimispass.xsl";
+        byte[] cda = repeatedVaccinations(version, 3);
+        var expected = new ArrayList<String>();
+        for (String disease : List.of("Difteeria", "Läkaköha", "Teetanus"))
+            expected.addAll(List.of(
+                    disease + " 10.10.2015 2 DIF00028",
+                    disease + " 10.10.2016 3 DIF2",
+                    disease + " 10.10.2017 4 DIF3"));
+        expected.addAll(List.of("Tuberkuloos 05.06.2015 1 ABS32413", "Tuberkuloos 06.06.2016 2 ABS2"));
+
+        var published = org.jsoup.Jsoup.parse(
+                        CdaStylesheets.render(cda, CdaStylesheets.Scripts.KEEP).html())
+                .getElementById("immunization-additional-table");
+        assertEquals(expected, byDisease(published));
+        assertEquals(4, published.select("td[rowspan]").size(), "the page names each disease once");
+
+        var table = strict(cda).select("table").get(1);
+        assertEquals(expected, byDisease(table));
+        var rows = table.select("tr:has(> td)");
+        assertEquals(2 * expected.size(), rows.size());
+        for (int i = 0; i < expected.size(); i++) {
+            var cell = rows.get(2 * i).child(0);
+            assertEquals(expected.get(i).split(" ")[0], cell.text());
+            assertEquals("2", cell.attr("rowspan"), "its row and the row of its source");
+        }
+        StrictEvidence.compare(name, cda, DISEASE_IN_EVERY_ROW);
+        // One row for each disease, as in the published sample, is as it was.
+        StrictEvidence.compare(name, passport(version));
+
+        // The published cell of 51 vaccinations spans 102 rows, more than strict takes; none of ours does.
+        assertEquals(
+                3 * 51 + 2,
+                byDisease(strict(repeatedVaccinations(version, 51))
+                                .select("table")
+                                .get(1))
+                        .size());
+    }
+
+    private static final String WORDS = "[ei saa töödelda]";
+    private static final String TOP_LINE = "Osa sellest dokumendist ei saanud töödelda.";
+
+    /** The page of a document of which this many parts give way: the words as often, and the line at the top. */
+    private static Document marked(byte[] cda, int parts, String why) {
+        var rendered = CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS);
+        Document doc = Jsoup.parse(rendered.html());
+        String text = doc.body().text();
+        assertEquals(parts, rendered.unprocessedParts(), why + ": " + text);
+        assertTrue(text.startsWith(TOP_LINE), why + ": " + text);
+        assertEquals(parts + 1, text.split(java.util.regex.Pattern.quote(WORDS), -1).length - 1, why + ": " + text);
+        return doc;
+    }
+
+    /** The text of each cell of each row of each table, cells and tables apart. */
+    private static List<List<List<String>>> cells(Document doc) {
+        return doc.select("table").stream()
+                .map(table -> table.select("tr").stream()
+                        .map(tr -> tr.children().stream()
+                                .map(td -> td.text().strip())
+                                .toList())
+                        .toList())
+                .toList();
+    }
+
     /** A disease given without a name is on no part of the published page: the vaccination would show against nothing. */
     @ParameterizedTest
     @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
-    void aDiseaseWithoutANameIsRefused(String version) throws Exception {
+    void aDiseaseWithoutANameHasTheWordsInItsPlace(String version) throws Exception {
         for (String name : List.of("", "displayName=\" \"")) {
-            byte[] cda = passportFor(version, "999", name);
-            var refusal =
-                    assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
-            assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+            Document doc = marked(passportFor(version, "110", name), 2, version);
+            for (int table : List.of(0, 1)) {
+                var row = doc.select("table").get(table).select("tr:contains(BCG VACCINE SSI)");
+                assertEquals(WORDS, row.first().child(0).text(), version);
+                assertEquals("05.06.2015", row.first().child(1).text(), version);
+            }
+            assertEquals(
+                    "Tuberculosis",
+                    doc.select("table")
+                            .get(2)
+                            .select("tr:contains(BCG VACCINE SSI)")
+                            .first()
+                            .child(0)
+                            .text());
         }
         // The sample's second vaccination, against three diseases, with none of them given.
         byte[] none = replaced(passport(version), "<methodCode code=\"(?:102|105|109)\"[^>]*/>", "");
         String page = CdaStylesheets.render(none, CdaStylesheets.Scripts.KEEP).html();
         assertTrue(page.contains("10.10.2015") && !page.contains("Difteeria"), "the published page names no disease");
-        var refusal =
-                assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(none, StrictEvidence.OPTIONS));
-        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+        Document doc = marked(none, 2, version);
+        for (int table : List.of(0, 1))
+            assertEquals(
+                    WORDS,
+                    doc.select("table")
+                            .get(table)
+                            .select("tr:contains(10.10.2015)")
+                            .first()
+                            .child(0)
+                            .text());
+    }
+
+    /**
+     * The passport with the parts of its first vaccination, against tuberculosis, in this order: v its vaccine, n its next
+     * vaccination, o something else with a number of its own.
+     */
+    private static byte[] parts(String version, String order) throws Exception {
+        String xml = new String(passport(version), StandardCharsets.UTF_8).replaceAll("(?s)<!--.*?-->", "");
+        var part = java.util.regex.Pattern.compile("(?s)<entryRelationship\\b.*?</entryRelationship>\\s*")
+                .matcher(xml);
+        assertTrue(part.find());
+        String vaccine = part.group();
+        int start = part.start();
+        assertTrue(part.find());
+        String next = part.group();
+        assertTrue(vaccine.contains("<substanceAdministration") && next.contains("<procedure"));
+        var parts = new StringBuilder();
+        for (char c : order.toCharArray())
+            parts.append(
+                    c == 'v'
+                            ? vaccine
+                            : c == 'n'
+                                    ? next
+                                    : "<entryRelationship typeCode=\"REFR\"><sequenceNumber value=\"7\"/></entryRelationship>");
+        return (xml.substring(0, start) + parts + xml.substring(part.end())).getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** BT-57: the words in the cells of the part that the page does not find, and no value of the other part. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.0", "7.0", "8.0", "9.0"})
+    void aPartOfAVaccinationThatStandsElsewhereGivesWay(String version) throws Exception {
+        var published = cells(strict(parts(version, "vn")));
+        assertEquals(cells(strict(passport(version))), published);
+        // The cells of the vaccine, and that of the next vaccination, in each table; the second has no dose.
+        var vaccine = List.of(List.of(2, 3, 4, 5), List.of(2, 3, 7), List.of(2, 3, 4, 5));
+        var next = List.of(6, 4, 6);
+        for (String order : List.of("nv", "n", "ov", "ovn", "on", "von", "v", "o", "", "vv", "nn", "vnn")) {
+            boolean lostVaccine = order.lastIndexOf('v') > 0;
+            boolean lostNext = order.startsWith("n") || order.lastIndexOf('n') > 1;
+            boolean noVaccine = !order.contains("v");
+            boolean noNext = !order.contains("n");
+            byte[] cda = parts(version, order);
+            String what = version + " " + order;
+            int words = (lostVaccine ? 11 : 0) + (lostNext ? 3 : 0);
+            Document doc = words == 0 ? strict(cda) : marked(cda, words, what);
+            var expected = new ArrayList<List<List<String>>>();
+            for (int table = 0; table < 3; table++) {
+                var rows = new ArrayList<List<String>>();
+                for (var row : published.get(table)) {
+                    var cells = new ArrayList<>(row);
+                    if (row.contains("BCG VACCINE SSI")) {
+                        for (int cell : vaccine.get(table))
+                            if (lostVaccine || noVaccine) cells.set(cell, lostVaccine ? WORDS : "");
+                        if (lostNext || noNext) cells.set(next.get(table), lostNext ? WORDS : "");
+                    }
+                    rows.add(cells);
+                }
+                expected.add(rows);
+            }
+            assertEquals(expected, cells(doc), what);
+        }
     }
 
     /** The heading of the regrouped table is ours and of a lower level, so the published ones still name the parts. */
@@ -999,6 +1354,55 @@ class StrictCertificatesTest {
         String changed = xml.replaceAll(pattern, by);
         assertFalse(changed.equals(xml), pattern);
         return changed.getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** BT-58: the words once for each cause that the page leaves out, after its last table of causes. */
+    @ParameterizedTest
+    @ValueSource(strings = {"7.0", "8.0", "9.0"})
+    void aCauseOfDeathThatThePageLeavesOutHasTheWords(String version) throws Exception {
+        String cause = "<observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"x\"/>"
+                + "<value xsi:type=\"CD\" code=\"I99\" displayName=\"kadunud\"/>%s</observation>";
+        String kind = "<interpretationCode code=\"%s\"/>";
+        String organizer =
+                "<entry><organizer classCode=\"CLUSTER\" moodCode=\"EVN\"><component>%s</component></organizer></entry>";
+        for (String sample : DEATH_NOTICES) {
+            byte[] cda = deathNotice(version, sample);
+            assertFalse(strict(cda).body().text().contains(WORDS), sample);
+            if (sample.equals("CDA_Surmateatis")) continue;
+            String unknown = cause.formatted(kind.formatted("UUS"));
+            String lost = "<entry>" + unknown + "</entry><entry>" + cause.formatted("") + "</entry>"
+                    + organizer.formatted(unknown);
+            // Known, but in a place where the page does not look for that kind.
+            String misplaced = "<entry>" + cause.formatted(kind.formatted("DEATH_OTHER_COND")) + "</entry>"
+                    + organizer.formatted(cause.formatted(kind.formatted("DEATH_DIR_CAUSE")));
+            String known = "<entry>" + cause.formatted(kind.formatted("DEATH_DIR_CAUSE")) + "</entry>"
+                    + organizer.formatted(cause.formatted(kind.formatted("DEATH_OTHER_COND")));
+            String at = "(?s)(<code code=\"P?_?DEATH_CAUSE\".*?)(</section>)";
+            assertFalse(
+                    strict(replaced(cda, at, "$1" + known + "$2")).body().text().contains(WORDS), sample);
+            for (var added : List.of(java.util.Map.entry(lost, 3), java.util.Map.entry(misplaced, 2))) {
+                String what = version + " " + sample + " " + added.getValue();
+                byte[] with = replaced(cda, at, "$1" + added.getKey() + "$2");
+                Document doc = marked(with, added.getValue(), what);
+                assertFalse(doc.body().text().contains("kadunud"), what);
+                var block = doc.select("h2:containsOwn(Surma põhjuse andmed)")
+                        .first()
+                        .parent();
+                int parts = added.getValue();
+                var last = block.children().subList(block.childrenSize() - parts, block.childrenSize());
+                for (var paragraph : last) {
+                    assertEquals("p", paragraph.normalName(), what);
+                    assertEquals(WORDS, paragraph.text(), what);
+                }
+                last.forEach(org.jsoup.nodes.Node::remove);
+                String page = doc.body().text();
+                assertEquals(
+                        strict(cda).body().text(),
+                        page.substring(page.indexOf(WORDS + ".") + WORDS.length() + 1)
+                                .strip(),
+                        what);
+            }
+        }
     }
 
     /** The perinatal notice of a patient whose identifier is of no kind the page knows, so it shows the OID too. */
@@ -1151,8 +1555,10 @@ class StrictCertificatesTest {
             cases.put(folder.resolve("CDA_Tervisekontroll_immuniseerimise_teatis.html"), formerNotice(version));
             cases.put(root.resolve(version + "-immuniseerimispass/CDA_Immuniseerimispass.html"), passport(version));
         }
-        cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_1.html"), tsk("6.1"));
-        cases.put(root.resolve("7.0-tsk/CDA_TSK_KM_1.html"), tsk("7.0"));
+        cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_1.html"), marked61("CDA_TSK_KM_1"));
+        cases.put(root.resolve("6.1-tsk/CDA_TSK_KM_3.html"), marked61("CDA_TSK_KM_3"));
+        for (String version : List.of("7.0", "8.0", "8.1", "8.2", "9.0"))
+            cases.put(root.resolve(version + "-tsk/CDA_TSK_KM_1.html"), tsk(version));
         for (String version : List.of("7.0", "8.0", "9.0")) {
             for (String sample : DEATH_NOTICES) {
                 cases.put(root.resolve(version + "-surmateatis/" + sample + ".html"), deathNotice(version, sample));

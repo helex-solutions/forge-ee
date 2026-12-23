@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/certificatemain.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Standard: ST_Tahteavaldus tervishoiuteenuse osutamiseks -->
+	<!-- dokumendi tüüp (tehniline) -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Standardi versiooni number: Nõusolek vere ja verekomponentide ülekandmiseks, versioon nr 1-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.267.1"/>
+	<!-- dokumendi number -->
+	<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="999"/>
+	<!-- dokumendi tüüp: Nõusolek vere ja verekomponentide ülekandmiseks -->
+	<code code="18.3" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Nõusolek vere ja verekomponentide ülekandmiseks"/>
+	<!-- dokumendi nimetus -->
+	<title>Tervishoiuteenuse tahteavaldus</title>
+	<!-- dokumendi koostamise kuupäev-->
+	<!-- Kuupäeva vahemiku puhul näitab low koostamise aega ja high value tahteavalduse vaikimisi kehtimise kuupäeva. -->
+	<effectiveTime xsi:type="IVL_TS">
+		<low value="20120326114723"/>
+		<!-- Kui element high puudub, siis tahteavaldusel ei ole kehtimise lõpukuupäeva. 
+						 Kui element high on olemas, siis tahteavaldusel on kehtimise lõpukuupäev ja sel kuupäeval kesksüsteem tühistab aktiivse tahteavalduse. 
+						 -->
+		<high value="20250830"/>
+					 
+	</effectiveTime>
+	<!-- konfidentsiaalsuse tunnus -->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud"/>
+	<!-- dokumendi keel -->
+	<languageCode code="EST"/>
+	<!-- -dokumendi versiooni number -->
+	<versionNumber value="1"/>
+	<!-- PATSIENDI ANDMED ALGUS-->
+	<recordTarget typeCode="RCT">
+		<!-- dokumendiga seotud patsiendi roll -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi isikukood -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="50708319990"/>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- patsiendi nimi algus -->
+				<name>
+					<!-- eesnimi -->
+					<given>Tiit Priit</given>
+					<!-- perenimi -->
+					<family>Võsaülane</family>
+				</name>
+				<!-- patsiendi nimi lõpp-->
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- PATSIENDI JA USALDUSISIKU ANDMED LÕPP-->
+	<!-- DOKUMENDI AUTOR ALGUS -->
+	<author typeCode="AUT">
+		<!-- dokumendi koostamise aeg-->
+		<time value="200705051755"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- dokumendi vastutav autor (patsient, patsiendi esindaja) isikukood-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48512159978"/>
+			<!--  nime algus-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Mirjam</given>
+					<!--  perekonnanimi-->
+					<family>Võsaülane</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+         	<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+			<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+		</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- DOKUMENDI AUTOR LÕPP-->
+	<!--DOKUMENDI SISESTAJA ALGUS-->
+	<dataEnterer>
+		<!-- dokumendi koostamise aeg-->
+		<time value="200705051755"/>
+		<assignedEntity>
+			<!-- dokumendi sisestaja (patsient, patsiendi esindaja või volitatud töötaja) isikukood-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48512159978"/>
+			<assignedPerson>
+			<name>
+					<!-- eesnimi -->
+					<given>Mirjam</given>
+					<!--  perekonnanimi-->
+					<family>Võsaülane</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+				<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+				<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+				</representedOrganization>
+		</assignedEntity>
+	</dataEnterer>
+	<!--DOKUMENDI SISESTAJA LÕPP-->
+	<!-- VASTUTAJA ANDMED - vastutav autor-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja isikukood-->
+				<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48512159978"/>
+				<!-- vastutaja nimi-->
+				<name>Mirjam Võsaülane</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- VASTUTAJA ANDMED LÕPP-->
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!--Tahteavaldus tervishoiuteenuse osutamiseks algus-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- mis tüüpi sektsiooniga on tegu, tervishoiuteenuse tahteavaldus "WILL"-->
+					<code code="WILL" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Tahteavaldus tervishoiuteenuse osutamiseks"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Tervishoiuteenuse tahteavalduse otsus</title>
+					<text>
+						<list>
+							<item>
+								<caption>Nõusolek täisvere ja verekomponentide ülekandeks</caption>
+								<content>Olen lugenud infolehte. Olen aru saanud täisvere ja verekomponentide ülekande olemusest, eesmärgist,  tagajärgedest ja  alternatiividest. Tean, et mul on õigus nõusolek  igal ajal tagasi võtta, tehes seda tervise infosüsteemis patsiendiportaalis, kirjalikult või teatades sellest tervishoiuteenuse osutajale enne operatsiooni või protseduuri algust, mille käigus võib tekkida vajadus täisvere ja verekomponentide ülekandeks. Eelöeldule tuginedes annan oma nõusoleku mulle täisvere ja verekomponentide ülekandeks tervishoiuteenuse osutamise käigus.</content>							
+							</item>
+						</list>
+					</text>
+					<!--negationInd=true näitab eitust-->
+					<entry typeCode="COMP">
+						<act classCode="ACT" moodCode="EVN" negationInd="false">
+								<code code="116859006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED" displayName="Vere ja verekomponentide ülekanne">
+							<qualifier>
+								<value code="408835000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED" displayName="nõusolek protseduuriks antud"/>						
+							</qualifier>
+							</code>
+						</act>
+					</entry>
+				</section>
+			</component>
+			<!--tervishoiuteenuse tahteavaldus "WILL" lõpp-->
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>

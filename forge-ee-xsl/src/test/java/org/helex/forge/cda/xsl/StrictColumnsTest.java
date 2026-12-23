@@ -56,7 +56,7 @@ class StrictColumnsTest {
                             + cda.substring(end))
                     .getBytes(StandardCharsets.UTF_8);
             StrictEvidence.compareColumns(page.entry(), bare);
-            StrictEvidence.compare(page.entry(), bare);
+            StrictEvidence.compare(page.entry(), bare, StrictCertificatesTest.corrections(page.entry()));
             if (StrictPages.published(bare).contains("rowspan=\"0\"")) withZero.add(page.entry());
         }
         // The tsk pages have such a row in their lab table alone, which no document here reaches. If their pathology
@@ -356,6 +356,12 @@ class StrictColumnsTest {
         Path root = Path.of(StrictColumnsTest.class
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());
-        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root).pages;
+        // The module of elustamine.xsl adds cells the published page lacks: StrictResuscitationTest compares its rows.
+        // Before its script runs, tsk_t.xsl holds templates and no value: StrictTskTTest has the drawn page.
+        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root)
+                .pages.stream()
+                        .filter(page -> !page.entry().endsWith("/tsk_t.xsl"))
+                        .filter(page -> !page.entry().endsWith("/elustamine.xsl"))
+                        .toList();
     }
 }

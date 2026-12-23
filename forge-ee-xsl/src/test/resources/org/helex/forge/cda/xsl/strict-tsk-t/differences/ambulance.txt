@@ -1,0 +1,8 @@
+# All hospitals stand there, the latest first; the page leaves out the latest of several.
+# The ambulance's own words and an assessment of an unknown kind are shown.
+- Põhidiagnoos: R07 - Valu rinnus
++ Põhidiagnoos: R07 - Valu rinnus / pigistav valu
+- Visiidi tulemus: hospitaliseeriti / Vahepealne haigla / Esimene haigla
++ Visiidi tulemus: hospitaliseeriti / Teine haigla / Vahepealne haigla / Esimene haigla
++ Visiidi tulemus: Hinnang: muu hinnang
+== lab

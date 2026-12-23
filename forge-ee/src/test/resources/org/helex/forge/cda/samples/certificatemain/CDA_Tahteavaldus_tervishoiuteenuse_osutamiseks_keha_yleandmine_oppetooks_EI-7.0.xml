@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/certificatemain.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:mif="urn:hl7-org:v3/mif" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="urn:hl7-EE-DL-Ext:v1" xsi:schemaLocation="
+	urn:hl7-org:v3 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2005-NORMATIVE-EE-DL-Ext-V1/infrastructure/cda/CDA_EE01.xsd
+	urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006-NORMATIVE-EE-DL-Ext-V1/processable/multicacheschemas/POCD_MT000040_EE01_Extension.xsd">
+	<!-- Standard: ST_Tahteavaldus tervishoiuteenuse osutamiseks -->
+	<!-- dokumendi tüüp (tehniline) -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- Standardi versiooni number: Nõusolek surnukeha üleandmiseks õppe- ja teadustööks, versioon nr 1-->
+	<templateId root="1.3.6.1.4.1.28284.6.1.1" extension="1.3.6.1.4.1.28284.6.1.1.266.1"/>
+	<!-- dokumendi number -->
+	<id root="1.3.6.1.4.1.28284.6.2.4.2" extension="999"/>
+	<!-- dokumendi tüüp -->
+	<code code="18.2" codeSystem="1.3.6.1.4.1.28284.6.2.1.3.1" codeSystemName="Dokumendi tüüp" displayName="Tahteavaldus tervishoiuteenuse osutamiseks"/>
+	<!-- dokumendi nimetus -->
+	<title>Tervishoiuteenuse tahteavaldus</title>
+	<!-- dokumendi koostamise kuupäev-->
+	<!-- Kuupäeva vahemiku puhul näitab low koostamise aega ja high value tahteavalduse vaikimisi kehtimise kuupäeva. -->
+	<effectiveTime xsi:type="IVL_TS">
+		<low value="200705051755"/>
+		<!-- Kui element high puudub, siis tahteavaldusel ei ole kehtimise lõpukuupäeva. 
+						 Kui element high on olemas, siis tahteavaldusel on kehtimise lõpukuupäev ja sel kuupäeval kesksüsteem tühistab aktiivse tahteavalduse. 
+		<high value="201402161755"/>
+		-->
+	</effectiveTime>
+	<!-- konfidentsiaalsuse tunnus -->
+	<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Konfidentsiaalsus" displayName="avatud"/>
+	<!-- dokumendi keel -->
+	<languageCode code="EST"/>
+	<!-- -dokumendi versiooni number -->
+	<versionNumber value="1"/>
+	<!-- PATSIENDI ANDMED ALGUS-->
+	<recordTarget typeCode="RCT">
+		<!-- dokumendiga seotud patsiendi roll -->
+		<realmCode code="PAT"/>
+		<patientRole classCode="PAT">
+			<!-- patsiendi isikukood -->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48905059995"/>
+			<addr>
+				<country>EST</country>
+				<county>Harju</county>
+				<city>Tallinn</city>
+				<!--aadress struktureerimata kujul
+							<ns:streetAddressLine>J.Sütiste 19</ns:streetAddressLine>-->
+				<streetName>J.Sütiste</streetName>
+				<houseNumber>19</houseNumber>
+				<!--EHAKi kood-->
+				<unitID>0784</unitID>
+				<postalCode>50700</postalCode>
+			</addr>
+			<patient classCode="PSN" determinerCode="INSTANCE">
+				<!-- patsiendi nimi algus -->
+				<name>
+					<!-- eesnimi -->
+					<given>Ly</given>
+					<!-- perenimi -->
+					<family>Cuusk</family>
+				</name>
+				<!-- patsiendi nimi lõpp-->
+				<birthTime value="19890505"/>
+				<!-- perearsti algus-->
+				<ext:asPatientOfOtherProvider ext:HL7-ClassName="PAT" ext:HL7-Domain="PRPA_RM000000" ext:realmCode="EE">
+					<ext:providerOrganization>
+						<!-- praksise registrikood. Kui ei ole teada, siis jääb tühjaks-->
+						<ext:id/>
+						<!-- praksise nimetus-->
+						<ext:name>Näidise perearstikeskus</ext:name>
+						<ext:contactParty classCode="CON">
+							<!-- perearsti tervishoiutöötaja registreerimiskood-->
+							<ext:id root="1.3.6.1.4.1.28284.6.2.4.9" extension="D90007"/>
+							<!-- praksise tegevuskoha aadress 1 -->
+							<ext:addr use="PHYS">
+								<!-- riigi kood-->
+								<ext:country>EST</ext:country>
+								<!-- maakond-->
+								<ext:county>Tartumaa</ext:county>
+								<!-- vald/linn-->
+								<ext:city>Tartu</ext:city>
+								<!-- kasutatakse struktureerimata aadressi korral-->
+								<!--<ext:streetAddressLine>
+									Näidise 13, Tartu, Tartumaa, Eesti
+								</ext:streetAddressLine>-->
+								<!-- tänav-->
+								<ext:streetName>Näidise</ext:streetName>
+								<!-- maja number-->
+								<ext:houseNumber>13</ext:houseNumber>
+								<!-- EHAK kood-->
+								<ext:unitID>49576</ext:unitID>
+								<!-- postiindeks-->
+								<ext:postalCode>50708</ext:postalCode>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 1 lõpp-->
+							<!-- praksise tegevuskoha aadress 2 -->
+							<ext:addr use="PHYS">
+								<!-- struktureerimata aadress-->
+								<ext:streetAddressLine>
+									Näidise 7, Tartu, Tartumaa, Eesti, 51009
+								</ext:streetAddressLine>
+							</ext:addr>
+							<!-- praksise tegevuskoha aadress 2 lõpp-->
+							<!-- praksise kontaktandmed algus -->
+							<ext:telecom value="tel:+3725000005"/>
+							<ext:telecom value="fax:+3725000009"/>
+							<ext:telecom value="mailto:asutus@example.org"/>
+							<!-- praksise kontaktandmed lõpp -->
+							<!-- perearsti andmed algus-->
+							<ext:contactPerson>
+								<ext:name>
+									<!-- eesnimi-->
+									<ext:given>Mari</ext:given>
+									<!-- perenimi-->
+									<ext:family>Mänd</ext:family>
+								</ext:name>
+							</ext:contactPerson>
+							<!-- perearsti andmed lõpp-->
+						</ext:contactParty>
+					</ext:providerOrganization>
+				</ext:asPatientOfOtherProvider>
+				<!-- perearsti lõpp-->
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- PATSIENDI JA USALDUSISIKU ANDMED LÕPP-->
+	<!-- DOKUMENDI AUTOR ALGUS -->
+	<author typeCode="AUT">
+		<!-- dokumendi koostamise aeg-->
+		<time value="200705051755"/>
+		<assignedAuthor classCode="ASSIGNED">
+			<!-- dokumendi vastutav autor (patsient, patsiendi esindaja) isikukood-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+			<!--  nime algus-->
+			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+				<name>
+					<!-- eesnimi -->
+					<given>Katy</given>
+					<!--  perekonnanimi-->
+					<family>Cuusk</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+         	<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+			<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+		</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- DOKUMENDI AUTOR LÕPP-->
+	<!--DOKUMENDI SISESTAJA ALGUS-->
+	<dataEnterer>
+		<!-- dokumendi koostamise aeg-->
+		<time value="200705051755"/>
+		<assignedEntity>
+			<!-- dokumendi sisestaja (patsient, patsiendi esindaja või volitatud töötaja) isikukood-->
+			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48512159978"/>
+			<assignedPerson>
+			<name>
+					<!-- eesnimi -->
+					<given>Mirjam</given>
+					<!--  perekonnanimi-->
+					<family>Võsaülane</family>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+				<id root="1.3.6.1.4.1.28284.6.2.4.1" extension="70009770"/>
+				<name>Tervise ja Heaolu Infosüsteemide Keskus</name>
+				</representedOrganization>
+		</assignedEntity>
+	</dataEnterer>
+	<!--DOKUMENDI SISESTAJA LÕPP-->
+	<!-- VASTUTAJA ANDMED - vastutav autor-->
+	<custodian typeCode="CST">
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- vastutaja isikukood-->
+				<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="45002280288"/>
+				<!-- vastutaja nimi-->
+				<name>Katy Cuusk</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- VASTUTAJA ANDMED LÕPP-->
+	<!-- SISUOSA ALGUS-->
+	<component typeCode="COMP">
+		<structuredBody classCode="DOCBODY" moodCode="EVN">
+			<!--Tahteavaldus tervishoiuteenuse osutamiseks algus-->
+			<component typeCode="COMP">
+				<section classCode="DOCSECT" moodCode="EVN">
+					<!-- mis tüüpi sektsiooniga on tegu, tervishoiuteenuse tahteavaldus "WILL"-->
+					<code code="WILL" codeSystem="1.3.6.1.4.1.28284.6.2.2.11.2" codeSystemName="Sektsiooni kodeering" displayName="Tahteavaldus tervishoiuteenuse osutamiseks"/>
+					<!-- sektsiooni pealkiri -->
+					<title>Tervishoiuteenuse tahteavalduse otsus</title>
+					<text>
+						<list>
+							<item>
+								<caption>Keeldumine keha  surmajärgsest annetamisest</caption>
+								<content>Keeldun oma  keha annetamisest  õppe- ja teadustööks minu surma järel. Tean, et ma võin igal ajal oma otsust muuta, vormistades nõusoleku  keha surmajärgseks annetamiseks  tervise infosüsteemi patsiendiportaalis.</content>							
+							</item>
+						</list>
+					</text>
+					<entry typeCode="COMP">
+					<!--negationInd=false näitab nõusolekut-->
+						<act classCode="ACT" moodCode="EVN" negationInd="true">
+							<code code="160658008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED" displayName="Nõusolek surnukeha üleandmiseks õppe- ja teadustööks"/>
+						</act>
+					</entry>
+				</section>
+			</component>
+			<!--tervishoiuteenuse tahteavaldus "WILL" lõpp-->
+		</structuredBody>
+	</component>
+	<!-- SISUOSA LÕPP-->
+</ClinicalDocument>

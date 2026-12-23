@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  The blood pressure and the pulse of the description of the state of health (tsk.xsl 6.1 and 7.0), with a space between
+  The blood pressure and the pulse of the description of the state of health (tsk.xsl 6.1 to 9.0), with a space between
   the number and its unit.
 
-  The published template ObjektiivneLeidSyda (7.0/tsk.xsl:3245 to 3296, the same in 6.1) writes them without one, so a
+  The published template ObjektiivneLeidSyda (7.0/tsk.xsl:3245 to 3296, the same in the others) writes them without one, so a
   pulse of 65 with the unit 1/min reads 651/min. The publisher put the space into the same two lines of ambulatoorne.xsl
   6.0. This is the template of tsk.xsl 7.0 word for word but for the two spaces.
 -->

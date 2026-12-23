@@ -219,14 +219,7 @@ class StrictVisitsAndAnswersTest {
     private static final String LAB_NOTE =
             "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.";
 
-    /** The note of the health certificate, whose table is the same for every version of the document. */
-    private static final String TSK_LAB_NOTE = "Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.";
-
     private static final String LAB_HEADING = "h2:matchesOwn(^(Analüüsid|Laboratoorsed uuringud)$)";
-
-    private static String labNote(String entry) {
-        return entry.endsWith("/tsk.xsl") ? TSK_LAB_NOTE : LAB_NOTE;
-    }
 
     /**
      * Which lab table a page draws depends on the version of the document, and not all of them mark an abnormal result.
@@ -240,7 +233,7 @@ class StrictVisitsAndAnswersTest {
         for (StrictPages.Page page : allPages()) {
             var document = withoutPrefix(page.cda());
             if (!hasLabResults(page, document, true)) continue;
-            String labNote = labNote(page.entry());
+            String labNote = LAB_NOTE;
             for (String type : types(page.entry(), document)) {
                 if (!type.isEmpty())
                     document.selectFirst("ClinicalDocument > code").attr("code", type);
@@ -319,7 +312,7 @@ class StrictVisitsAndAnswersTest {
                 assertEquals(1, html.select(LAB_HEADING).size(), page.name());
                 if (html.select(LAB_HEADING + " ~ * td").stream()
                         .anyMatch(cell -> !cell.text().isBlank())) listed++;
-                assertFalse(html.text().contains(labNote(page.entry())), page.name() + ", version " + version);
+                assertFalse(html.text().contains(LAB_NOTE), page.name() + ", version " + version);
             }
         }
         assertTrue(listed > 20, "pages that list analyses: " + listed);
