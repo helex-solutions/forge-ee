@@ -491,7 +491,7 @@
   -->
   <xsl:function name="forge:high" as="element()?">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="($act/urn:effectiveTime/urn:high, root($act)/urn:ClinicalDocument[starts-with(urn:code/@code, '18')]/urn:effectiveTime/urn:high)[1]"/>
+    <xsl:sequence select="($act/urn:effectiveTime/urn:high[@value or not(@nullFlavor = ('NA', 'NI', 'PINF'))], root($act)/urn:ClinicalDocument[starts-with(urn:code/@code, '18')]/urn:effectiveTime/urn:high)[1]"/>
   </xsl:function>
   <xsl:function name="forge:end" as="xs:string">
     <xsl:param name="act" as="element()"/>
@@ -499,7 +499,7 @@
   </xsl:function>
 
   <!-- Whether an end is there that nobody can read: one said to be unknown, an empty one, or no date of the calendar. NA, NI
-       and PINF say that there is none. -->
+       and PINF say that the act has none, so that of the document counts where it is read. -->
   <xsl:function name="forge:unread-end" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
     <xsl:variable name="end" select="forge:end($act)"/>
@@ -621,8 +621,10 @@
   -->
   <xsl:template name="forge-ends">
     <xsl:param name="acts" as="element()*"/>
+    <!-- Beside one in doubt each has a line in any case: one without a country would speak for both. -->
+    <xsl:param name="each" as="xs:boolean" select="false()"/>
     <xsl:choose>
-      <xsl:when test="count(distinct-values($acts/forge:end(.))) gt 1">
+      <xsl:when test="$each or count(distinct-values($acts/forge:end(.))) gt 1">
         <xsl:for-each select="$acts">
           <tr>
             <td>
@@ -799,9 +801,10 @@
               <xsl:with-param name="lines" select="$lines[ancestor-or-self::urn:section intersect current()]"/>
               <xsl:with-param name="all" select="$lines"/>
             </xsl:call-template>
-            <!-- A declaration with its countries and dates below the text has the ends there. -->
-            <xsl:if test="forge:type(.) = $forge-from-text and not($undecided) and not($entries and ends-with(forge:type(.), '.270'))">
+            <xsl:variable name="ends" select="forge:type(.) = $forge-from-text and not($undecided)"/>
+            <xsl:if test="$ends">
               <xsl:call-template name="forge-ends">
+                <xsl:with-param name="each" select="exists($marked)"/>
                 <xsl:with-param name="acts" select="urn:entry[not(forge:doubtful(.))]/urn:act[@negationInd = 'false']"/>
               </xsl:call-template>
             </xsl:if>
@@ -832,7 +835,8 @@
                 </xsl:if>
               </xsl:variable>
               <xsl:variable name="until">
-                <xsl:if test="urn:effectiveTime/urn:high/@value">
+                <!-- One that has its end above the text has none here. -->
+                <xsl:if test="urn:effectiveTime/urn:high/@value and not($ends)">
                   <xsl:call-template name="dateFormat">
                     <xsl:with-param name="date" select="urn:effectiveTime/urn:high/@value"/>
                     <xsl:with-param name="format" select="'time'"/>

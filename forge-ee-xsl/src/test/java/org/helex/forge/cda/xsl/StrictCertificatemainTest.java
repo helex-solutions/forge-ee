@@ -1070,7 +1070,7 @@ class StrictCertificatemainTest {
                 replaced(none, "<act ", "<act nullFlavor=\"NI\" "),
                 replaced(none, "</act>", "<statusCode code=\"cancelled\"/></act>")))
             assertTrue(marked(cda, 1, version).contains("Otsus: " + WORDS), version);
-        // An end that is said to be none is none, also where the document has one.
+        // An act that says it has none leaves that of the document.
         for (String open : List.of("NA", "NI", "PINF")) {
             byte[] cda = all(
                     ending(
@@ -1081,7 +1081,10 @@ class StrictCertificatemainTest {
                             "X"),
                     "<high value=\"X\"/>",
                     "<high nullFlavor=\"" + open + "\"/>");
-            assertTrue(page(cda).contains("Otsus: nõusolek ") && !page(cda).contains("nõusolek ("), page(cda));
+            assertTrue(page(cda).contains("Otsus: nõusolek (kehtiv kuni 01.04.2027)"), page(cda));
+            byte[] endless = all(cda, "<high value=\"20270401\"/>", "");
+            assertTrue(
+                    page(endless).contains("Otsus: nõusolek ") && !page(endless).contains("nõusolek ("), page(endless));
         }
     }
 
@@ -1141,7 +1144,19 @@ class StrictCertificatemainTest {
                     cda,
                     "(?s)<entry\\b.*</entry>",
                     france + act.formatted("<statusCode code=\"cancelled\"/>", " displayName=\"Soome\"")));
-            assertTrue(page.contains(WORDS) && page.contains("01.04.2025"), page);
+            assertTrue(page.contains(label + "Prantsusmaa (kehtis kuni 01.04.2025) "), page);
+            assertEquals(1, count(page, "01.04.2025"), page);
+            // One without an end, too; and without a country nobody can say which of the two holds.
+            String cancelled = act.formatted("<statusCode code=\"cancelled\"/>", " displayName=\"Soome\"");
+            page = marked(
+                    replaced(cda, "(?s)<entry\\b.*</entry>", cancelled + act.formatted("", " displayName=\"Eesti\"")),
+                    1,
+                    version);
+            assertTrue(
+                    page.contains(title + " " + label + (abroad ? "Soome " : "") + WORDS + " " + label + "Eesti "),
+                    page);
+            page = marked(replaced(cda, "(?s)<entry\\b.*</entry>", cancelled + act.formatted(until, "")), 2, version);
+            assertFalse(page.contains("01.04.2025"), page);
         }
     }
 
@@ -1192,8 +1207,9 @@ class StrictCertificatemainTest {
         // Beside an entry with a decision: without any, the page says that none is recorded.
         String second = "</entry><entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\">"
                 + "<code code=\"64292-6\"/></act></entry>";
-        String page = marked(replaced(consent, "(?s)</entry>", second), 1, version);
-        assertTrue(page.contains("Riik: Soome " + WORDS), page);
+        String page = marked(replaced(consent, "(?s)</entry>", second), 2, version);
+        // The valid one names no country, so nobody can say which of the two holds (rule 9j).
+        assertTrue(page.contains("Riik: Soome " + WORDS + " Riik: " + WORDS), page);
     }
 
     /** Up to 6.1 the published page of a cross-border refusal has its whole text, which can read as a consent. */
@@ -1462,7 +1478,9 @@ class StrictCertificatemainTest {
                         replaced(organs, "(<act [^>]*?negationInd=)\"[^\"]*\"", "$1\"" + other + "\""));
             for (var will : unclear.entrySet()) {
                 String what = version + " " + will.getKey();
-                String text = marked(will.getValue(), 1, what);
+                // The three valid ones of the sample from 7.0 on name no institution, so they have the words as well.
+                int parts = will.getKey().equals("sharing") && !before(version, "7.0") ? 4 : 1;
+                String text = marked(will.getValue(), parts, what);
                 assertWholeText(will.getValue(), what);
                 String own = Jsoup.parse(
                                 new String(will.getValue(), StandardCharsets.UTF_8),
