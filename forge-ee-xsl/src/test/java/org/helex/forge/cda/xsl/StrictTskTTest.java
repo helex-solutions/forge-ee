@@ -3,7 +3,6 @@ package org.helex.forge.cda.xsl;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -14,7 +13,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
-import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.junit.jupiter.api.Test;
@@ -149,14 +147,6 @@ class StrictTskTTest {
         try (var files = Files.list(path("../strict-labs-tsk/cases/" + version).normalize())) {
             for (Path file : files.sorted().toList()) {
                 byte[] cda = Files.readAllBytes(file), other = StrictEvidence.naming(cda, version + "/tsk_t.xsl");
-                if (file.getFileName().toString().equals("refused-two-specimens.xml")) {
-                    var refusal = assertThrows(
-                            CdaXmlException.class,
-                            () -> CdaStylesheets.renderStrict(other, StrictEvidence.OPTIONS),
-                            file.toString());
-                    assertEquals("UNSAFE_FIDELITY", refusal.getMessage(), file.toString());
-                    continue;
-                }
                 List<String> wanted = LabTskTable.lines(LabTskTable.strict(page(cda)));
                 // Without a readable day the words stand for the table.
                 assertEquals(

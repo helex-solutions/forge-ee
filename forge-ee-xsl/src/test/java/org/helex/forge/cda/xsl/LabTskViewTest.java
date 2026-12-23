@@ -44,7 +44,7 @@ class LabTskViewTest {
             "sample-dates",
             "sample-day-in-two-groups",
             "own-days-differ",
-            "refused-two-specimens",
+            "two-specimens",
             "result-not-given",
             "note-main",
             "note-sub",
@@ -210,7 +210,7 @@ class LabTskViewTest {
                 strict(version, "own-days-differ"));
         assertEquals(
                 List.of(first, "1 sampled twice: 1, mmol/L", "1 sampled on the third: 2, mmol/L"),
-                published(version, "refused-two-specimens"));
+                published(version, "two-specimens"));
     }
 
     /** HTML policy rule 12: a mark alone would call a missing result abnormal. */
@@ -541,18 +541,76 @@ class LabTskViewTest {
         }
     }
 
-    /** One analysis with samples of two days has no one date to stand under, and one time of day more is the same day. */
+    /** Nobody can say of which day a result is; one time of day more is the same day. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
-    void anAnalysisWithSamplesOfTwoDaysIsRefused(String version) throws Exception {
-        String end = "</ext:productOf></ext:specimen>";
+    void anAnalysisWithSamplesOfTwoDaysHasTheWordsForItsDate(String version) throws Exception {
+        List<String> parted = List.of(
+                "# 03.04.2014 | VERI",
+                "1 sampled on the third: 2, mmol/L",
+                "# " + WORDS + " | VERI",
+                "1 sampled twice: 1, mmol/L");
+        assertEquals(parted, words(document(version, "two-specimens"), 1));
+        // In the other order of the samples the page is the same.
+        assertEquals(
+                parted,
+                words(
+                        bytes(string(document(version, "two-specimens"))
+                                .replace("201404010800", "FIRST")
+                                .replaceFirst("201404030800", "201404010800")
+                                .replace("FIRST", "201404030800")),
+                        1));
+        // Two such analyses are two groups, in the order of the document.
+        String twice = string(document(version, "two-specimens"));
+        int start = twice.lastIndexOf("<entry", twice.indexOf("sampled twice"));
+        int end = twice.indexOf("</entry>", start) + "</entry>".length();
+        String other = twice.substring(start, end).replace("sampled twice", "sampled again");
+        assertEquals(
+                List.of(
+                        "# 03.04.2014 | VERI",
+                        "1 sampled on the third: 2, mmol/L",
+                        "# " + WORDS + " | VERI",
+                        "1 sampled twice: 1, mmol/L",
+                        "# " + WORDS + " | VERI",
+                        "1 sampled again: 1, mmol/L"),
+                words(bytes(twice.substring(0, end) + other + twice.substring(end)), 2));
         String more = "</ext:productOf><ext:productOf><ext:process moodCode=\"EVN\"><ext:effectiveTime value=\"%s\"/>"
                 + "</ext:process></ext:productOf></ext:specimen>";
+        String last = "</ext:productOf></ext:specimen>";
+        List<String> one = strict(version, "unit-first");
+        assertEquals(one, words(changed(version, "unit-first", last, more.formatted("201405161700")), 0));
+        List<String> two = words(changed(version, "unit-first", last, more.formatted("201405170900")), 1);
+        assertEquals("# " + WORDS + " | VERI", two.get(0));
+        assertEquals(one.subList(1, one.size()), two.subList(1, two.size()));
+    }
+
+    /** The page takes no notice of a sample below the analysis, so its result stood under another day and material. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aSampleBelowTheAnalysisCounts(String version) throws Exception {
+        String at = "</observationRange></referenceRange>";
+        String sample = at + "<ext:specimen><ext:specimenNatural><ext:code code=\"%s\" displayName=\"%s\"/>"
+                + "</ext:specimenNatural><ext:productOf><ext:process moodCode=\"EVN\"><ext:effectiveTime value=\"%s\"/>"
+                + "</ext:process></ext:productOf></ext:specimen>";
+        List<String> one = strict(version, "unit-first");
+        String code =
+                string(document(version, "unit-first")).replaceFirst("(?s).*?<ext:code code=\"([^\"]*)\".*", "$1");
+        assertEquals(one, words(changed(version, "unit-first", at, sample.formatted(code, "Veri", "201405160700")), 0));
+        List<String> day = words(changed(version, "unit-first", at, sample.formatted(code, "Veri", "201405190700")), 1);
+        assertEquals("# " + WORDS + " | VERI", day.get(0));
+        assertEquals(one.subList(1, one.size()), day.subList(1, day.size()));
         assertEquals(
-                strict(version, "unit-first"),
-                LabTskTable.lines(
-                        LabTskTable.strict(page(changed(version, "unit-first", end, more.formatted("201405161700"))))));
-        assertUnsafe(changed(version, "unit-first", end, more.formatted("201405170900")));
+                "# 16.05.2014 | VERI, URIIN",
+                words(changed(version, "unit-first", at, sample.formatted("U", "Uriin", "")), 0)
+                        .get(0));
+    }
+
+    private static String string(byte[] cda) {
+        return new String(cda, StandardCharsets.UTF_8);
+    }
+
+    private static byte[] bytes(String cda) {
+        return cda.getBytes(StandardCharsets.UTF_8);
     }
 
     /** An analysis of two materials names both, once each: its result does not say which it comes from. */
@@ -727,8 +785,8 @@ class LabTskViewTest {
     }
 
     /**
-     * The page shows "NaN.NaN.NaN" for the date, and joins the two numbers of "5, line break, 10" to 510. An analysis
-     * with samples of two days, and a number that the script reads in part, still refuse the document.
+     * The page shows "NaN.NaN.NaN" for the date, and joins the two numbers of "5, line break, 10" to 510. A number
+     * that the script reads in part still refuses the document.
      */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
@@ -737,7 +795,6 @@ class LabTskViewTest {
                 "# NaN.NaN.NaN | VERI", published(version, "refused-short-date").get(0));
         assertEquals(
                 "1 markup: 510", published(version, "refused-markup-in-result").get(1));
-        assertUnsafe(document(version, "refused-two-specimens"));
         String value = " value=\"4\" unit=\"mmol/L\"";
         for (String number : List.of("3,5", "1 000"))
             assertUnsafe(changed(version, "several-results", value, value.replace("4", number)));

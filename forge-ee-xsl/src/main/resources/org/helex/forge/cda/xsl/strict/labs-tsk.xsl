@@ -17,14 +17,16 @@
     calls ext:specimen, and groups by the time of the analysis instead: two samples of different days stand under the
     date of the first. Here each result stands under the date of its own sample. An analysis without one stands under its
     own time, else under the last time below it. The page groups by the last of these times and heads the group with the
-    first, so a result can stand under the date of another; here one date is both.
+    first, so a result can stand under the date of another; here one date is both. An analysis with samples of different
+    days, its own or below it, has the unprocessable words in the place of the date: nobody can say there which result has
+    which day. It stands alone, after all others. Two samples of one day are of that day.
   - Notes (product owner, 2026-12-22). The page repeats the note of a main analysis under each analysis below it and
     leaves their own notes out. Here each note stands at its own analysis alone; one with several results has a row for
     each, and the note after each.
   - Long texts (product owner, 2026-12-22). The page cuts a result and an interpretation after 250 characters. Here
     they are whole; a run without a break may go on to the next line (wbr), which adds no character.
   - Material. The page names the material of a group's first analysis for all of them, though it groups by the
-    material's code alone. Here two names are two groups. Product owner, 2026-12-22. An analysis of several materials has
+    material's code alone. Here two names are two groups. Product owner, 2026-12-22. An analysis of several materials, its own or below it, has
     all their names in the heading, where the page has the first: its results do not say which one they come from. One with a code and no name has the
     unprocessable words there.
   - Results one level deeper than their analysis: as in labs.xsl (its correction row 14), which has the whole rule.
@@ -76,37 +78,40 @@
     <xsl:variable name="keyed" as="element(fl:p)*">
       <xsl:for-each select="$procedures">
         <xsl:variable name="p" select="."/>
-        <xsl:variable name="material" select="fl:path($p, 'ext:specimen/ext:specimenNatural/ext:code')"/>
+        <xsl:variable name="below" select="$p/descendant::*[fl:is(., 'ext:specimen')] except fl:kids($p, 'ext:specimen')"/>
+        <xsl:variable name="material" select="fl:path($p, 'ext:specimen/ext:specimenNatural/ext:code'), fl:path($below, 'ext:specimenNatural/ext:code')"/>
         <xsl:variable name="sampled" select="fl:path($p, 'ext:specimen/ext:productOf/ext:process/ext:effectiveTime')"/>
         <!-- getTime: the analysis' first sample, else its own time, else the last time below it. Its day is the key of the group
-             and the heading, so that no result stands under the date of another. Samples of different days have no one
-             date: refused, as in labs.xsl. -->
+             and the heading, so that no result stands under the date of another. Samples of different days have no one date. -->
         <xsl:variable name="time" select="fl:bmp((
             fl:first-attr($sampled, 'value'),
             fl:first-attr(fl:kids($p, 'effectiveTime'), 'value'),
             fl:attr-list(fl:path($p, 'entryRelationship/*/effectiveTime'), 'value')[last()],
             fl:attr-list(fl:path($p, 'entryRelationship/*/entryRelationship/*/effectiveTime'), 'value')[last()])[. != ''][1] || '')"/>
-        <xsl:if test="count(distinct-values(fl:attr-list($sampled, 'value')[. != ''] ! substring(., 1, 8))) gt 1">
-          <xsl:sequence select="fl:refuse-document('an analysis with samples of different days')"/>
-        </xsl:if>
-        <fl:p index="{position()}" material="{string-join(distinct-values(fl:attr-list($material, 'displayName')[normalize-space(.) != ''] ! upper-case(.)), ', ')}"
-            code="{string-join(fl:attr-list($material, 'code'), ' ')}" nameless="{exists($material[fl:attr(., 'code') != ''][normalize-space(fl:attr(., 'displayName')) = ''])}" time="{$time}" day="{substring($time, 1, 8)}"
+        <xsl:variable name="days" select="distinct-values((($time, fl:attr-list($sampled, 'value'),
+            fl:attr-list(fl:path($below, 'ext:productOf/ext:process/ext:effectiveTime'), 'value')) ! normalize-space(.))[. != ''] ! substring(., 1, 8))"/>
+        <!-- The place in the document of an analysis that has no one day; 0 for all others. -->
+        <xsl:variable name="undated" select="if (count($days) gt 1) then position() else 0"/>
+        <fl:p index="{position()}" undated="{$undated}" material="{string-join(distinct-values(fl:attr-list($material, 'displayName')[normalize-space(.) != ''] ! upper-case(.)), ', ')}"
+            code="{string-join(distinct-values(fl:attr-list($material, 'code')), ' ')}" nameless="{exists($material[fl:attr(., 'code') != ''][normalize-space(fl:attr(., 'displayName')) = ''])}" time="{$time}" day="{substring($time, 1, 8)}"
             report="{(fl:first-attr(fl:path($p, 'reference/externalDocument/id'), 'extension'), '')[1]}"/>
       </xsl:for-each>
     </xsl:variable>
     <xsl:variable name="groups" as="element(fl:group)*">
-      <xsl:for-each-group select="$keyed" group-by="@day, @code, @material, @nameless, @report" composite="yes"
+      <xsl:for-each-group select="$keyed" group-by="@undated, @day, @code, @material, @nameless, @report" composite="yes"
           collation="http://www.w3.org/2005/xpath-functions/collation/codepoint">
         <xsl:variable name="time" select="string(current-group()[1]/@time)"/>
-        <fl:group time="{$time}" order="{position()}" date="{fl:day($time)}" material="{current-group()[1]/@material}" nameless="{current-group()[1]/@nameless}">
+        <fl:group undated="{current-group()[1]/@undated}" time="{$time}" order="{position()}" date="{fl:day($time)}" material="{current-group()[1]/@material}" nameless="{current-group()[1]/@nameless}">
           <xsl:for-each select="current-group()">
             <xsl:call-template name="fl:level1"><xsl:with-param name="p" select="$procedures[xs:integer(current()/@index)]"/></xsl:call-template>
           </xsl:for-each>
         </fl:group>
       </xsl:for-each-group>
     </xsl:variable>
-    <!-- The page's order, as in labs.xsl: newest first by text, ties in reverse. -->
+    <!-- The page's order, as in labs.xsl: newest first by text, ties in reverse. Those without one day come last, in the
+         order of the document. -->
     <xsl:perform-sort select="$groups">
+      <xsl:sort select="xs:integer(@undated)"/>
       <xsl:sort select="@time" order="descending" collation="http://www.w3.org/2005/xpath-functions/collation/codepoint"/>
       <xsl:sort select="xs:integer(@order)" order="descending"/>
     </xsl:perform-sort>
@@ -138,7 +143,7 @@
                 </thead>
                 <xsl:for-each select="$groups">
                   <tbody>
-                    <tr><th colspan="4">Kuupäev: <xsl:value-of select="@date"/><xsl:if test="@material != '' or @nameless = 'true'">, Materjal: <xsl:call-template name="fl:long"><xsl:with-param name="text" select="@material"/></xsl:call-template></xsl:if><xsl:if test="@nameless = 'true'"><xsl:if test="@material != ''">, </xsl:if><xsl:call-template name="fl:words"/></xsl:if></th></tr>
+                    <tr><th colspan="4">Kuupäev: <xsl:choose><xsl:when test="@undated = '0'"><xsl:value-of select="@date"/></xsl:when><xsl:otherwise><xsl:call-template name="fl:words"/></xsl:otherwise></xsl:choose><xsl:if test="@material != '' or @nameless = 'true'">, Materjal: <xsl:call-template name="fl:long"><xsl:with-param name="text" select="@material"/></xsl:call-template></xsl:if><xsl:if test="@nameless = 'true'"><xsl:if test="@material != ''">, </xsl:if><xsl:call-template name="fl:words"/></xsl:if></th></tr>
                     <xsl:apply-templates select="fl:row" mode="fl:row"/>
                   </tbody>
                 </xsl:for-each>
