@@ -623,34 +623,38 @@ class LabViewEquivalenceTest {
 
     /** The heading of a group has one date, and every result below it is of that day. */
     @Test
-    void aResultOfAnotherDayThanItsHeadingHasTheWordsForADate() throws Exception {
-        String own = sampled("20140516");
+    void eachResultStandsUnderItsOwnDay() throws Exception {
+        String own = sampled("20140516"), split = "[16.05.2014 93.3, 14.05.2014 92.2 94.4]";
         for (String[] analysis : new String[][] {
             // Samples below: of another day than the analysis, or of two days.
-            {own, sampled("20140514"), sampled("20140516")},
-            {DAY, sampled("20140514"), ""},
-            {"", sampled("20140514"), sampled("20140516")},
-            {"", sampled("20140514"), ""},
-            // No sample at all: parts of two days, by their own times or by those of their results.
-            {"", time("20140514"), time("20140516")},
-            // Nor is the day of one part that of another without any.
-            {"", "", time("20140516")}
+            {own, sampled("20140514"), sampled("20140516"), split},
+            {DAY, sampled("20140514"), "", split},
+            {"", sampled("20140514"), sampled("20140516"), split},
+            {"", sampled("20140514"), "", "[14.05.2014 92.2 94.4, [ei ole märgitud] 93.3]"},
+            // No sample at all: parts of two days.
+            {"", time("20140514"), time("20140516"), split},
+            // The day of one part is not that of another without any.
+            {"", "", time("20140516"), "[16.05.2014 93.3, 14.05.2014 94.4, [ei ole märgitud] 92.2]"},
+            // Two samples in one place: the words, after another analysis.
+            {own + sampled("20140514"), "", "", "[14.05.2014 94.4, " + LabTable.WORDS + " 92.2 93.3]"}
         }) {
-            // The heading says nothing, and both results stay. Another analysis keeps its own date, before this one.
             String both = days(analysis)
                     + "</entry><entry typeCode=\"COMP\">"
                     + procedure("muu", sampled("20140514") + observation("muu tulemus", number("94.4")));
             var page = Jsoup.parse(run(withEntry("<entry typeCode=\"COMP\">" + both + "</entry>"))
                             .html())
                     .body();
-            var groups = LabTable.fromStrict(page, List.of()).get(0).groups();
             assertEquals(
-                    List.of("14.05.2014", LabTable.WORDS),
-                    groups.stream().map(LabTable.Group::date).toList(),
+                    analysis[3],
+                    LabTable.fromStrict(page, List.of()).get(0).groups().stream()
+                            .map(g -> g.date()
+                                    + Stream.of("92.2", "93.3", "94.4")
+                                            .filter(g.rows().toString()::contains)
+                                            .map(v -> " " + v)
+                                            .collect(java.util.stream.Collectors.joining()))
+                            .toList()
+                            .toString(),
                     String.join(" ", analysis));
-            assertTrue(groups.get(0).rows().toString().contains("94.4"), groups.toString());
-            String unsure = groups.get(1).rows().toString();
-            assertTrue(unsure.contains("92.2") && unsure.contains("93.3") && !unsure.contains("94.4"), unsure);
         }
         for (String[] analysis : new String[][] {
             {own, sampled("20140516").replace("0900", "1200"), ""},
@@ -675,7 +679,7 @@ class LabViewEquivalenceTest {
             assertTrue(page.contains("92.2") && page.contains("93.3"), page);
         }
         // Two such analyses have a group each: nothing says that their results are of one day.
-        String unsure = days(new String[] {"", sampled("20140514"), sampled("20140516")});
+        String unsure = days(new String[] {sampled("20140514") + sampled("20140516"), "", ""});
         String two = run(withEntry("<entry typeCode=\"COMP\">" + unsure + "</entry><entry typeCode=\"COMP\">"
                         + unsure.replace("92.2", "94.4") + "</entry>"))
                 .html();

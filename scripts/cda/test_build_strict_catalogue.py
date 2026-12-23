@@ -266,6 +266,23 @@ class RunTogether(unittest.TestCase):
         self.assertIn('SINGLE, SPACE, UNITS are for', errors_at(entry, 2855, 'td\tSINGLE\tx')[0][0])
 
 
+class AttributeResult(unittest.TestCase):
+    def test_only_a_kept_cell_of_results_alone_reads_attributes(self):
+        entry = '5.0/vastusSaatekirjale.xsl'
+        line = f'attribute-result\t{entry}\t1318\n'
+        errors, out = errors_at(entry, 1318, 'td\tKEEP\tx', line)
+        self.assertEqual([], errors)
+        self.assertRegex(out, r'\nattribute-result\tR[0-9a-f]{12}\n')
+        for site in ('td\tDROP\tx', None):
+            self.assertIn('no cell that writes results alone', ' '.join(errors_at(entry, 1318, site, line)[0]))
+        xsl = 'xmlns:xsl="http://www.w3.org/1999/XSL/Transform"'
+        value = '<xsl:value-of select="$a/urn:value"/>'
+        for inside, fits in ((value, True), (value * 2, True), ('', False), ('x' + value, False), (value + '<b/>', False),
+                             ('<xsl:value-of select="urn:value/@value"/>', False),
+                             ('<xsl:for-each select="$a/urn:value"/>', False)):
+            self.assertEqual(fits, builder.writes_only_results(builder.parse(f'<td {xsl}>{inside}</td>'.encode())), inside)
+
+
 class AlwaysDrawn(unittest.TestCase):
     ENTRY = '7.0/vastusSaatekirjale.xsl'
 

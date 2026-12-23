@@ -126,8 +126,8 @@ case__defect-units	correct	base: case__twin-units
 case__defect-units-two-bounds	part	bounds in two units	reference: 136 - 145 => 136 mmol/L - 145 g/L; unshown: kaks => result
 case__defect-text-results	correct	base: case__twin-text-results
 case__defect-dates	correct	base: case__twin-dates
-case__defect-two-sample-days	part	an analysis of different days	unshown: 01.04.2014 => date
-case__defect-sub-sample-days	part	an analysis of different days	unshown: 16.05.2014 => date
+case__defect-two-sample-days	part	a result of an unknown day	unshown: 01.04.2014 => date
+case__defect-sub-sample-days	correct	base: case__twin-sub-sample-days
 case__defect-nested-too-deep	part	a result deeper than the script reads	unshown: üks => result
 case__defect-nested-too-deep-2	part	a result deeper than the script reads	unshown: kaks => result
 case__defect-nested-too-deep-3	part	a result deeper than the script reads	unshown: kolm => result

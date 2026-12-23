@@ -364,7 +364,8 @@ class StrictDatedTest {
                 null,
                 java.util.Set.of(),
                 false,
-                java.util.Set.of());
+                java.util.Set.of(),
+                false);
         String module = "<xsl:stylesheet version=\"1.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">" + key
                 + "<xsl:template match=\"/\">" + variable + "</xsl:template></xsl:stylesheet>";
         try {

@@ -52,13 +52,14 @@
     <xsl:variable name="v" select="fu:result($values)"/>
     <xsl:variable name="own" select="$v/../../../urn:referenceRange/urn:observationRange/urn:value"/>
     <xsl:variable name="unit" select="fu:counted-unit($v)"/>
-    <xsl:variable name="in-words" select="fu:in-words($own[1]) and fu:says($v)"/>
+    <xsl:variable name="read" select="fu:read-reference($own, $v)"/>
+    <xsl:variable name="in-words" select="fu:in-words($read[1]) and fu:says($v) and not(fu:wordless($v))"/>
     <xsl:variable name="apart" select="fu:other-units($own[1], $v)"/>
     <xsl:sequence select="string-join((
         if ($unit != '' and ($apart or fu:gives-way(if (exists($results)) then $shown else $own)
             or $unit != fu:trim(if (exists($results)) then fu:reference-unit($shown, $results) else fu:reference-unit($own, $v)))) then ' ' || $unit else (),
         if ($apart) then ' ' || fu:words($v, $fu:WORDS)
-        else if ($in-words or fu:unread($v) and fu:measured($own[1])) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
+        else if ($in-words or fu:unread($v) and fu:measured($read[1])) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
   </xsl:function>
 
   <!--
@@ -166,18 +167,35 @@
   <!-- The times of the samples that an analysis or a part of it has itself. -->
   <xsl:function name="fu:sampled" as="xs:string*">
     <xsl:param name="holder" as="element()?"/>
-    <xsl:sequence select="distinct-values($holder/ext:specimen/ext:productOf/ext:process/ext:effectiveTime/@value ! fu:trim(.)[. != ''])"/>
+    <xsl:sequence select="distinct-values($holder/ext:specimen/ext:productOf/ext:process/ext:effectiveTime ! fu:moment(.))"/>
+  </xsl:function>
+
+  <!--
+    The time that a sample was taken. One that took a while has the day alone when it began and ended on that day; when
+    it did not, or when an end is missing or is no date, nobody can tell its day, and it has none.
+  -->
+  <xsl:function name="fu:moment" as="xs:string?">
+    <xsl:param name="time" as="element()"/>
+    <xsl:variable name="days" select="($time/(urn:low | ext:low)[1], $time/(urn:high | ext:high)[1]) ! fu:trim(@value)[matches(., '^[0-9]{8}')] ! substring(., 1, 8)"/>
+    <xsl:sequence select="if (fu:trim($time/@value) != '') then fu:trim($time/@value)
+        else if (count($days) = 2 and $days[1] = $days[2]) then $days[1] else ()"/>
+  </xsl:function>
+
+  <!-- Whether a sample of an analysis or of a part has a time and nobody can tell its day. -->
+  <xsl:function name="fu:no-day" as="xs:boolean">
+    <xsl:param name="holder" as="element()?"/>
+    <xsl:sequence select="exists($holder/ext:specimen/ext:productOf/ext:process/ext:effectiveTime[empty(fu:moment(.))][*/@value ! fu:trim(.) != ''])"/>
   </xsl:function>
 
   <!--
     Whether these results stand under a date that need not be theirs, in a table with a column for each sample: their
-    analysis has samples of two times, or a part round them has one of another time.
+    analysis has samples of two times, or a part round them has one of another time or of a time without a day.
   -->
   <xsl:function name="fu:date-in-doubt" as="xs:boolean">
     <xsl:param name="values" as="element()*"/>
     <xsl:sequence select="some $v in $values satisfies (let $analysis := $v/ancestor::urn:procedure[1],
-        $times := fu:sampled($analysis), $parts := $v/ancestor::*[ancestor::*[. is $analysis]] ! fu:sampled(.)
-        return count($times) gt 1 or $parts[not(. = $times)] != '')"/>
+        $times := fu:sampled($analysis), $parts := $v/ancestor::*[ancestor::*[. is $analysis]]
+        return count($times) gt 1 or ($parts ! fu:sampled(.))[not(. = $times)] != '' or ($analysis, $parts) ! fu:no-day(.) = true())"/>
   </xsl:function>
 
   <!-- What stands before the words for a result without a place: the names of its analysis and its parameter. -->
@@ -259,8 +277,13 @@
   -->
   <xsl:function name="fu:plain" as="xs:boolean">
     <xsl:param name="v" as="element()?"/>
-    <xsl:sequence select="fu:written($v) and matches(fu:trim($v), '^[+\-]?[0-9]+([.,][0-9]+)?$')
-        and not(matches(fu:trim($v), ',[0-9]{3}$') and not(matches(fu:trim($v), '^[+\-]?0,')))"/>
+    <xsl:sequence select="fu:written($v) and fu:number(fu:trim($v))"/>
+  </xsl:function>
+
+  <xsl:function name="fu:number" as="xs:boolean">
+    <xsl:param name="text" as="xs:string"/>
+    <xsl:sequence select="matches($text, '^[+\-]?[0-9]+([.,][0-9]+)?$')
+        and not(matches($text, ',[0-9]{3}$') and not(matches($text, '^[+\-]?0,')))"/>
   </xsl:function>
 
   <!-- Whether it is another text with a digit in it, such as "<5" or "1 000", which cannot be compared. -->
@@ -269,9 +292,77 @@
     <xsl:sequence select="fu:written($v) and matches($v, '[0-9]') and not(fu:plain($v))"/>
   </xsl:function>
 
+  <!-- ===== A reference written as text ===== -->
+
   <!--
-    Whether a reference is written as text and holds a number, such as "3.5 - 7.5": the page compares the two as texts and
-    marks a normal 5.0. Nothing is compared with it.
+    The bounds that a reference written as text names for this result, or the reference itself (HTML policy rule 28). The
+    page compares the two as texts and marks even a normal 5.0. A text is read only when it can mean one thing: two
+    numbers with "-", "–" or ".." between them, the lower one first, or one number after a sign or after "alla" (below) or
+    "üle" (above). Any other text stays as it is, and nothing is compared with it, also "kuni 5", which does not say
+    whether 5 is inside, and a text with a unit in it. So does the reference beside a ratio: beside "< 40" the result
+    1:80 could be 80 or an eightieth.
+
+    What is returned stands in a small copy of the analysis with this one result, because the published templates look
+    for an interval from the reference on.
+  -->
+  <xsl:function name="fu:read-reference" as="element()*">
+    <xsl:param name="references" as="element()*"/>
+    <xsl:param name="values" as="element()*"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:variable name="ref" select="fu:result($references)"/>
+    <xsl:variable name="bounds" select="if (fu:plain($v) or fu:measured($v) and not(fu:ratio($v))) then fu:bounds($ref) else ()"/>
+    <xsl:choose>
+      <xsl:when test="empty($bounds)"><xsl:sequence select="$references"/></xsl:when>
+      <xsl:otherwise>
+        <xsl:variable name="copy">
+          <analysis xmlns="urn:hl7-org:v3">
+            <referenceRange><observationRange>
+              <value unit="{(($ref, fu:unit-holders($ref/..))/@unit[fu:trim(.) != ''])[1]}"><xsl:sequence select="$bounds"/></value>
+            </observationRange></referenceRange>
+            <entryRelationship><observation><xsl:sequence select="$v"/></observation></entryRelationship>
+          </analysis>
+        </xsl:variable>
+        <xsl:sequence select="$copy/urn:analysis/urn:referenceRange/urn:observationRange/urn:value"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
+
+  <xsl:variable name="fu:NUMBER" as="xs:string" select="'([+\-]?[0-9]+(?:[.,][0-9]+)?)'"/>
+
+  <!-- The bounds that a text names, as "low" and "high"; nothing when it is not certain. -->
+  <xsl:function name="fu:bounds" as="element()*">
+    <xsl:param name="ref" as="element()?"/>
+    <xsl:variable name="text" select="if (fu:written($ref) and not($ref/@nullFlavor))
+        then lower-case(normalize-space(normalize-unicode(translate($ref, '&#xA0;', ' ')))) else ''"/>
+    <xsl:variable name="between" select="'^' || $fu:NUMBER || ' ?(?:-|–|\.\.) ?' || $fu:NUMBER || '$'"/>
+    <xsl:variable name="one" select="'^(&lt;=|&gt;=|[&lt;&gt;≤≥] ?|(?:alla|üle) )' || ' ?' || $fu:NUMBER || '$'"/>
+    <xsl:choose>
+      <xsl:when test="matches($text, $between)">
+        <xsl:variable name="ends" select="('$1', '$2') ! replace($text, $between, .)"/>
+        <xsl:if test="(every $end in $ends satisfies fu:number($end)) and fu:decimal($ends[1]) le fu:decimal($ends[2])">
+          <low xmlns="urn:hl7-org:v3" value="{fu:decimal($ends[1])}" inclusive="true"/>
+          <high xmlns="urn:hl7-org:v3" value="{fu:decimal($ends[2])}" inclusive="true"/>
+        </xsl:if>
+      </xsl:when>
+      <xsl:when test="matches($text, $one) and fu:number(replace($text, $one, '$2'))">
+        <xsl:variable name="sign" select="normalize-space(replace($text, $one, '$1'))"/>
+        <xsl:variable name="end" select="fu:decimal(replace($text, $one, '$2'))"/>
+        <xsl:choose>
+          <xsl:when test="$sign = ('&lt;', '&lt;=', '≤', 'alla')"><high xmlns="urn:hl7-org:v3" value="{$end}" inclusive="{$sign = ('&lt;=', '≤')}"/></xsl:when>
+          <xsl:otherwise><low xmlns="urn:hl7-org:v3" value="{$end}" inclusive="{$sign = ('&gt;=', '≥')}"/></xsl:otherwise>
+        </xsl:choose>
+      </xsl:when>
+    </xsl:choose>
+  </xsl:function>
+
+  <xsl:function name="fu:decimal" as="xs:decimal">
+    <xsl:param name="number" as="xs:string"/>
+    <xsl:sequence select="xs:decimal(translate($number, ',', '.'))"/>
+  </xsl:function>
+
+  <!--
+    Whether a reference is written as text and holds a number. When fu:read-reference has left it so, nothing is compared
+    with it.
   -->
   <xsl:function name="fu:in-words" as="xs:boolean">
     <xsl:param name="ref" as="element()?"/>
@@ -333,9 +424,15 @@
     <xsl:param name="results" as="element()*"/>
     <xsl:variable name="beside" select="fu:beside($values, $shown, $results)"/>
     <xsl:variable name="v" select="fu:result($values)"/>
-    <xsl:variable name="ref" select="($v/../../../urn:referenceRange/urn:observationRange/urn:value)[1]"/>
+    <xsl:variable name="ref" select="fu:read-reference($v/../../../urn:referenceRange/urn:observationRange/urn:value, $v)[1]"/>
     <xsl:sequence select="$beside || (if (not(fu:other-units($ref, $v)) and fu:no-comparison($ref, $v))
         then ' ' || fu:words($v, $fu:UNCOMPARED) else '')"/>
+  </xsl:function>
+
+  <!-- Whether a result is a text without a digit, such as "negatiivne": no words say that it was not compared. -->
+  <xsl:function name="fu:wordless" as="xs:boolean">
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="fu:written($v) and not(matches($v, '[0-9]'))"/>
   </xsl:function>
 
   <!--
@@ -411,9 +508,10 @@
     result is compared with: refused.
   -->
   <xsl:function name="fu:other-units" as="xs:boolean">
-    <xsl:param name="ref" as="element()?"/>
+    <xsl:param name="reference" as="element()?"/>
     <xsl:param name="values" as="element()*"/>
     <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:variable name="ref" select="fu:read-reference($reference, $v)[1]"/>
     <xsl:variable name="parts" select="($ref, $v) ! (if (fu:ratio(.)) then (urn:numerator[1], urn:denominator[1]) else .)"/>
     <xsl:choose>
       <xsl:when test="not(fu:measured($ref)) or not(fu:measured($v) or fu:plain($v) or fu:unread($v))">

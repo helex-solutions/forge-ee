@@ -420,7 +420,8 @@ final class StrictDenied {
             "strict/controls-resuscitation.xsl",
             "strict/controls-tsk-t.xsl",
             "strict/controls-tsk-t-8.0.xsl",
-            "strict/controls-withheld.xsl");
+            "strict/controls-withheld.xsl",
+            "strict/dental.xsl");
 
     /**
      * The answers whose table has a line "Proovimaterjali mitteadekvaatsuse põhjus" below an analysis. The published answer

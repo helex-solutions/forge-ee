@@ -145,10 +145,10 @@ class StrictUnitsTest {
             new Case(text("&lt;5", "g/L"), range("3.5", "7.5", "%"), "<5 g/L" + DIFFERENT, "3.5 - 7.5 %"),
             // Beside a text the page compares the two as texts.
             new Case(text("&lt;5", null), "<value xsi:type=\"ED\">vt markust</value>", "<5 (!)", "vt markust"),
-            // A reference written as text that holds numbers is compared with nothing.
-            new Case(number("5.0", "%"), IN_WORDS, "5.0 %" + UNCOMPARED, "3.5 - 7.5"),
-            new Case(number("9.5", ""), IN_WORDS, "9.5" + UNCOMPARED, "3.5 - 7.5"),
-            new Case(text("5.0", "%"), IN_WORDS, "5.0 %" + UNCOMPARED, "3.5 - 7.5"),
+            // A reference written as text; StrictLabRowsTest has the texts that are certain and those that are not.
+            new Case(number("5.0", "%"), IN_WORDS, "5.0 %", "3.5 - 7.5"),
+            new Case(number("9.5", ""), IN_WORDS, "9.5 (!)", "3.5 - 7.5"),
+            new Case(text("5.0", "%"), IN_WORDS, "5.0 %", "3.5 - 7.5"),
             new Case(text("&lt;5", null), IN_WORDS, "<5" + UNCOMPARED, "3.5 - 7.5"),
             new Case(text("4\u00A05", null), range("3.5", "7.5", "%"), "4~5" + UNCOMPARED, "3.5 - 7.5 %"),
             new Case(text("4\u200B5", null), range("3.5", "7.5", "%"), "4|5" + UNCOMPARED, "3.5 - 7.5 %"),
@@ -248,8 +248,9 @@ class StrictUnitsTest {
                 } else if (!cells.contains(c.result()) || !cells.contains(c.shown()))
                     wrong.add(c.result() + " | " + c.shown() + " reads "
                             + cells.stream()
-                                    .filter(x -> x.matches("(?s).*(" + c.shown().replaceAll("[^0-9.].*", "") + "|"
-                                            + c.result().replaceAll("[ (\\[].*", "") + ").{0,60}"))
+                                    .filter(x ->
+                                            x.matches("(?s)[<>=]*(" + c.shown().replaceAll("[^0-9.].*", "") + "|"
+                                                    + c.result().replaceAll("[ (\\[].*", "") + ").{0,60}"))
                                     .limit(6)
                                     .toList());
             } catch (CdaXmlException refusal) {
