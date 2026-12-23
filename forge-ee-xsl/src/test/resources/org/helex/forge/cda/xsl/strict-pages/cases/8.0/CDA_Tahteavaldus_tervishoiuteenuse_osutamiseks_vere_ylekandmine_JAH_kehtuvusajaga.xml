@@ -33,8 +33,8 @@
 			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48512159978"/>
 			<assignedPerson classCode="PSN" determinerCode="INSTANCE">
 				<name>
-					<given>Mirjam</given>
-					<family>Võsaülane</family>
+					<given>Kadri</given>
+					<family>Kask</family>
 				</name>
 			</assignedPerson>
 			<representedOrganization>
@@ -49,8 +49,8 @@
 			<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48512159978"/>
 			<assignedPerson>
 			<name>
-					<given>Mirjam</given>
-					<family>Võsaülane</family>
+					<given>Kadri</given>
+					<family>Kask</family>
 				</name>
 			</assignedPerson>
 			<representedOrganization>
@@ -63,7 +63,7 @@
 		<assignedCustodian>
 			<representedCustodianOrganization>
 				<id root="1.3.6.1.4.1.28284.6.2.2.1" extension="48512159978"/>
-				<name>Mirjam Võsaülane</name>
+				<name>Kadri Kask</name>
 			</representedCustodianOrganization>
 		</assignedCustodian>
 	</custodian>

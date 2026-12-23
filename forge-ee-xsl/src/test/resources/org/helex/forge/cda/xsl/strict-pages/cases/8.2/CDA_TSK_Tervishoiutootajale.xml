@@ -132,7 +132,7 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:td>J26 - Kopsuveresoonte emboolia</ns:td>
 									<ns:td>Põhihaiguse tüsistus</ns:td>
 									<ns:td>Arsti sõnaline diagnoos</ns:td>
-									<ns:td>Heldur Loogus, üldkirurgia</ns:td>
+									<ns:td>Jaan Kuusk, üldkirurgia</ns:td>
 									<ns:td/>
 									<ns:td>Statsionaarne epikriis</ns:td>
 								</ns:tr>
@@ -308,8 +308,8 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -1145,8 +1145,8 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:assignedPerson>
 										<!-- dokumendi koostaja nimi-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<!-- dokumendi koostaja TTO asutus-->
@@ -2490,8 +2490,8 @@ urn:hl7-EE-DL-Ext:v1 http://pub.e-tervis.ee/standards2/Schema/V3/HL7-ORG-V3-2006
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -4202,8 +4202,8 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 							<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 								<!--ees - ja perekonnanimi [1] -->
 								<ns:name>
-									<ns:given>Heldur</ns:given>
-									<ns:family>Loogus</ns:family>
+									<ns:given>Jaan</ns:given>
+									<ns:family>Kuusk</ns:family>
 								</ns:name>
 							</ns:assignedPerson>
 							<!-- MALL: Tervishoiuasutus_autor [1]-->
@@ -6201,8 +6201,8 @@ vasak käsi	Entire left hand (body structure) 	368456002-->
 							<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 								<!--ees - ja perekonnanimi [1] -->
 								<ns:name>
-									<ns:given>Heldur</ns:given>
-									<ns:family>Loogus</ns:family>
+									<ns:given>Jaan</ns:given>
+									<ns:family>Kuusk</ns:family>
 								</ns:name>
 							</ns:assignedPerson>
 							<!-- MALL: Tervishoiuasutus_autor [1]-->
@@ -6887,8 +6887,8 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees-ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -6943,8 +6943,8 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:assignedPerson>
 										<!-- dokumendi koostaja nimi-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<!-- dokumendi koostaja TTO asutus-->
@@ -7008,8 +7008,8 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:assignedPerson>
 										<!-- dokumendi koostaja nimi-->
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<!-- dokumendi koostaja TTO asutus-->
@@ -7240,7 +7240,7 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:td>1.5.2011</ns:td>
 									<ns:td>10.5.2011</ns:td>
 									<ns:td>K31.9 - Mao ja kaksteistsõrmiku täpsustamata haigus</ns:td>
-									<ns:td>Heldur Loogus, OÜ Järveotsa Perearstikeskus</ns:td>
+									<ns:td>Jaan Kuusk, OÜ Järveotsa Perearstikeskus</ns:td>
 								</ns:tr>
 							</ns:tbody>
 						</ns:table>
@@ -7318,8 +7318,8 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:assignedPerson>
 										<!-- tervishoiutöötaja ees- ja perekonnanimi [0..1]-->
 										<ns:name>
-											<ns:family>Loogus</ns:family>
-											<ns:given>Heldur</ns:given>
+											<ns:family>Kuusk</ns:family>
+											<ns:given>Jaan</ns:given>
 										</ns:name>
 									</ns:assignedPerson>
 									<ns:representedOrganization>
@@ -7387,7 +7387,7 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<ns:td>mailto:asutus@example.org, tel:+3725000010, fax:+3725000001 tel:+3725000010, mailto:asutus@example.org</ns:td>
 								</ns:tr>
 								<ns:tr>
-									<ns:td>Heldur Loogus</ns:td>
+									<ns:td>Jaan Kuusk</ns:td>
 									<ns:td>peremeditsiin</ns:td>
 									<ns:td>OÜ Järveotsa Perearstikeskus</ns:td>
 									<ns:td>tel:+3725000010</ns:td>
@@ -7476,8 +7476,8 @@ Tekstiline osa võetakse muutmata kujul epirkiisil olevast diagnooside sektsioon
 									<!-- ees-ja perekonnanimi [1]-->
 									<ns:assignedPerson classCode="PSN" determinerCode="INSTANCE">
 										<ns:name>
-											<ns:given>Heldur</ns:given>
-											<ns:family>Loogus</ns:family>
+											<ns:given>Jaan</ns:given>
+											<ns:family>Kuusk</ns:family>
 										</ns:name>
 									</ns:assignedPerson>
 									<!-- Mall: Tervishoiuasutus_autor-->
