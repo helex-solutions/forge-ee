@@ -294,11 +294,8 @@ final class StrictInstrumenter {
                 String shown = text(site) ? null : shownReference(site);
                 // The reference shown can be that of an analysis without a result.
                 String row = shown == null ? row(site) : "(" + shown + "/../../.. | " + row(site) + ")";
-                // 4.0 has a row for each reference already; a table that marks nothing keeps its rows.
-                if (shown != null
-                        && shown.endsWith(OF_ITS_ANALYSIS)
-                        && marksByComparing(site)
-                        && !row.contains(SAME_ROW)) {
+                // 4.0 has a row for each reference already.
+                if (shown != null && shown.endsWith(OF_ITS_ANALYSIS) && !row.contains(SAME_ROW)) {
                     row = rowForEachReference(site, shown, row(site));
                     shown = OF_ITS_ANALYSIS;
                 }
@@ -351,21 +348,29 @@ final class StrictInstrumenter {
 
     /**
      * Puts the row of this variable in a loop, so that each reference has a row of its own (rule 7a of the specification,
-     * rule 28 here): first the one that the page shows, then the others in the order of the document. One without a result
+     * rule 28 here): first the one that the page shows, then the others in the order of the document, or all in the order of their first day. One without a result
      * is left out, unless the row has none at all. Returns the analyses of the row.
      */
     private static String rowForEachReference(Element site, String shown, String row) {
         String page =
                 shown.substring(0, shown.length() - OF_ITS_ANALYSIS.length()).replaceFirst("/$", "");
         String key = REFERENCE_OR_NONE;
+        // Where nothing is compared, the rows stand in the order of their first day.
+        boolean byDay = !marksByComparing(site);
+        String order = byDay ? "sort(" : "";
+        String end = byDay
+                ? ", (), function($forge-row) { min($forge-all[" + key + " = $forge-row/" + key
+                        + "]/ancestor::urn:procedure[1]/urn:effectiveTime/@value/string()) })"
+                : "";
         Element loop = site.getOwnerDocument().createElementNS(XSL, "xsl:for-each");
         loop.setAttribute(
                 "select",
                 "let $forge-all := " + row + "[" + RESULT + "[" + SAYS + "]], $forge-list := (("
                         + (page.isEmpty() ? "." : page) + ")[1], $forge-all), $forge-keys := $forge-list ! " + key
-                        + " return if (empty($forge-all)) then $forge-list else for $forge-i in 1 to count($forge-list)"
+                        + " return if (empty($forge-all)) then $forge-list else " + order
+                        + "for $forge-i in 1 to count($forge-list)"
                         + " return $forge-list[$forge-i][index-of($forge-keys, $forge-keys[$forge-i])[1] = $forge-i"
-                        + " and $forge-keys[$forge-i] = subsequence($forge-keys, 2)]");
+                        + " and $forge-keys[$forge-i] = subsequence($forge-keys, 2)]" + end);
         Node parent = site.getParentNode();
         parent.insertBefore(loop, site);
         Element own = site.getOwnerDocument().createElementNS(XSL, "xsl:variable");
