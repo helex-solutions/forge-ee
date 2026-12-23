@@ -15,7 +15,7 @@ resource	1.0/0.9/main.xsl	1.0/0.9/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96
 resource	1.0/0.9/main.xsl	1.0/0.9/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/0.9/main.xsl	1.0/0.9/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/0.9/main.xsl	1.0/0.9/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/0.9/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	1.0/0.9/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 module	1.0/0.9/main.xsl	strict/controls-main.xsl
 select	1.0/0.9/main.xsl	id	mainTable
 entry	1.0/0.91/main.xsl	pilot	general stylesheet of the documents without a stylesheet of their own; strict shows a denied or cancelled entry as no fact and lists after the page what it leaves out (HTML policy rule 30); limits: only the structured body is compared, no sample exists for the types 18, 22 to 27, 29 to 33, 35, 82 and 83; PROPOSED 2026-12-23 for the clinical owner's approval
@@ -33,7 +33,7 @@ resource	1.0/0.91/main.xsl	1.0/0.91/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e
 resource	1.0/0.91/main.xsl	1.0/0.91/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/0.91/main.xsl	1.0/0.91/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/0.91/main.xsl	1.0/0.91/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/0.91/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	1.0/0.91/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 module	1.0/0.91/main.xsl	strict/controls-main.xsl
 select	1.0/0.91/main.xsl	id	mainTable
 entry	1.0/1.0/main.xsl	pilot	general stylesheet of the documents without a stylesheet of their own; strict shows a denied or cancelled entry as no fact and lists after the page what it leaves out (HTML policy rule 30); limits: only the structured body is compared, no sample exists for the types 18, 22 to 27, 29 to 33, 35, 82 and 83; PROPOSED 2026-12-23 for the clinical owner's approval
@@ -51,7 +51,7 @@ resource	1.0/1.0/main.xsl	1.0/1.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96
 resource	1.0/1.0/main.xsl	1.0/1.0/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/1.0/main.xsl	1.0/1.0/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/1.0/main.xsl	1.0/1.0/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/1.0/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	1.0/1.0/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 module	1.0/1.0/main.xsl	strict/controls-main.xsl
 select	1.0/1.0/main.xsl	id	mainTable
 entry	2.0/main.xsl	pilot	general stylesheet of the documents without a stylesheet of their own; strict shows a denied or cancelled entry as no fact and lists after the page what it leaves out (HTML policy rule 30); limits: only the structured body is compared, no sample exists for the types 18, 22 to 27, 29 to 33, 35, 82 and 83; PROPOSED 2026-12-23 for the clinical owner's approval
@@ -79,7 +79,7 @@ resource	2.0/main.xsl	2.0/referralAnswer.xsl	4bfdb8f558e2818d89d3e7a7fe2c4ee559f
 resource	2.0/main.xsl	2.0/stat.xsl	df1161fd09bc47c4aa9b88b735f235b0b55f07e22800e481330036f3122ec1e8
 resource	2.0/main.xsl	2.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8fe734f8c035cb4009a359039d53fd620
 resource	2.0/main.xsl	2.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
-resource	2.0/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	2.0/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 preline	2.0/main.xsl	class	text_content
 module	2.0/main.xsl	strict/controls-main.xsl
 select	2.0/main.xsl	id	mainTable
@@ -113,7 +113,7 @@ resource	3.0/main.xsl	3.0/stat.xsl	df1161fd09bc47c4aa9b88b735f235b0b55f07e22800e
 resource	3.0/main.xsl	3.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8fe734f8c035cb4009a359039d53fd620
 resource	3.0/main.xsl	3.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	3.0/main.xsl	3.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
-resource	3.0/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	3.0/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 preline	3.0/main.xsl	class	text_content
 module	3.0/main.xsl	strict/controls-main.xsl
 select	3.0/main.xsl	id	mainTable
@@ -258,7 +258,7 @@ resource	4.0/main.xsl	4.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	4.0/main.xsl	4.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	4.0/main.xsl	4.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	4.0/main.xsl	4.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	4.0/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	4.0/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 resource	4.0/main.xsl	strict/vocabularies-4.0.xsl	71a54e2721a4ae8020a514bdcfdb0a22465a2fce09d74dbdba86ed28c5eb8db1
 resource	4.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 preline	4.0/main.xsl	class	text_content
@@ -395,7 +395,7 @@ resource	5.0/main.xsl	5.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.0/main.xsl	5.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.0/main.xsl	5.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.0/main.xsl	5.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.0/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	5.0/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 resource	5.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.0/main.xsl	5.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.0/main.xsl	class	text_content
@@ -677,7 +677,7 @@ resource	5.1/main.xsl	5.1/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.1/main.xsl	5.1/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.1/main.xsl	5.1/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.1/main.xsl	5.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.1/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	5.1/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 resource	5.1/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.1/main.xsl	5.1/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.1/main.xsl	class	text_content
@@ -959,7 +959,7 @@ resource	5.2/main.xsl	5.2/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.2/main.xsl	5.2/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.2/main.xsl	5.2/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.2/main.xsl	5.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.2/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	5.2/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 resource	5.2/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.2/main.xsl	5.2/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.2/main.xsl	class	text_content
@@ -1346,7 +1346,7 @@ resource	6.0/main.xsl	6.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	6.0/main.xsl	6.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	6.0/main.xsl	6.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	6.0/main.xsl	6.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	6.0/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	6.0/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 resource	6.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	6.0/main.xsl	6.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	6.0/main.xsl	class	text_content
@@ -2024,7 +2024,7 @@ resource	7.0/main.xsl	7.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	7.0/main.xsl	7.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	7.0/main.xsl	7.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	7.0/main.xsl	7.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	7.0/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	7.0/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 resource	7.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	7.0/main.xsl	7.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	7.0/main.xsl	class	text_content
@@ -2669,7 +2669,7 @@ resource	8.0/main.xsl	8.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	8.0/main.xsl	8.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	8.0/main.xsl	8.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	8.0/main.xsl	8.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	8.0/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	8.0/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 resource	8.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	8.0/main.xsl	8.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	8.0/main.xsl	class	text_content
@@ -4107,7 +4107,7 @@ resource	9.0/main.xsl	9.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	9.0/main.xsl	9.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	9.0/main.xsl	9.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	9.0/main.xsl	9.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	9.0/main.xsl	strict/controls-main.xsl	b9b7d8dc3e3875e03b226b8f32be33e71981c8a1e8cece2c49ab0995ca660426
+resource	9.0/main.xsl	strict/controls-main.xsl	cb580f5f812a20604de3b8d87117431d2275a25c946b81cd479e86ead4fe7be7
 resource	9.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	9.0/main.xsl	9.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	9.0/main.xsl	class	text_content

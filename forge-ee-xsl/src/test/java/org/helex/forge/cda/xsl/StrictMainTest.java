@@ -9,7 +9,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -36,6 +39,9 @@ class StrictMainTest {
     private static final String AIDS = "6.0/CDA_NAKIS_AIDS_teatis.xml";
     private static final String SUMMARY = "4.0/CDA_epSOS_PatientSummary_Friendly.xml";
     private static final String AUTHORIZATION = "7.0/CDA_Patsiendi_volitus_usaldusisikule.xml";
+
+    private static final String REFUSAL = "8.0/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis_ei.xml";
+    private static final String CONSENT = "5.1/CDA_Tahteavaldus_isikuandmete_tootlemiseks_valisriigis.xml";
 
     private static final String INVITATION = "5.0/Kutse_RV_skriiningus_osalemiseks.xml";
     private static final String IMAGE = "2.0/CDA_Pildiviit.xml";
@@ -78,6 +84,12 @@ class StrictMainTest {
         /** What is listed after the page. */
         String rest() {
             return html.select("div:has(> h3)").text();
+        }
+
+        /** What is listed of the section with this title. */
+        String rest(String title) {
+            Element heading = html.selectFirst("div:has(> h3) > h4:matchesOwn(^" + title + "$)");
+            return heading == null ? "" : heading.nextElementSibling().text();
         }
 
         /** The one item of the list that starts so. */
@@ -178,7 +190,7 @@ class StrictMainTest {
                 "$1" + mood + "$2<statusCode code=\"" + status + "\" />");
         Page page = render("5.1/main.xsl", xml);
         assertEquals(given, page.page().contains("BCG VACCINE SSI"), page.page());
-        assertEquals(!given, page.rest().contains("Immuniseerimine: " + WORDS), page.rest());
+        assertEquals(!given, page.rest().contains("Immuniseerimine 09.07.2007: " + WORDS), page.rest());
     }
 
     @Test
@@ -209,7 +221,8 @@ class StrictMainTest {
         Page page = render(
                 "8.0/main.xsl", changed(GROWTH, WEIGHT, WEIGHT + "<value xsi:type=\"PQ\" value=\"9999\" unit=\"g\"/>"));
         assertTrue(page.row("Kaal").endsWith("Kaal 4500 g"), page.row("Kaal"));
-        assertEquals("Kaal: 9999 g", page.item("Kaal:"));
+        // Both, so that the second does not read as the only one.
+        assertEquals("Kaal: 4500 g; 9999 g", page.item("Kaal:"));
     }
 
     @Test
@@ -466,5 +479,537 @@ class StrictMainTest {
             assertTrue(html.codePoints().noneMatch(c -> c >= 0xE000 && c <= 0xF8FF), name);
             assertFalse(html.contains("fm-"), name);
         }
+    }
+
+    /** The growth notice with one more section. */
+    private static String with(String code, String title, String text, String... entries) throws Exception {
+        String section = "<component><section><code code=\"" + code + "\" displayName=\"" + title + "\"/><title>"
+                + title
+                + "</title><text>" + text + "</text>"
+                + Stream.of(entries).map(e -> "<entry>" + e + "</entry>").collect(Collectors.joining())
+                + "</section></component>";
+        return changed(GROWTH, "</structuredBody>", Matcher.quoteReplacement(section) + "</structuredBody>");
+    }
+
+    private static String asType(String xml, String type) {
+        return xml.replaceFirst("<code code=\"12\"", "<code code=\"" + type + "\"");
+    }
+
+    private static String observation(String attributes, String code, String name, String within) {
+        return "<observation classCode=\"OBS\" moodCode=\"EVN\" " + attributes + "><code code=\"" + code
+                + "\" displayName=\"" + name + "\"/>" + within + "</observation>";
+    }
+
+    /** The lines under the title of the declaration, without its text. */
+    private static List<String> decisions(Page page) {
+        return page.html().select("td").stream()
+                .filter(td -> td.selectFirst("table") == null)
+                .map(Element::text)
+                .filter(text -> text.startsWith("Otsus:") || text.contains(WORDS))
+                .toList();
+    }
+
+    private static void isARefusal(Page page) {
+        assertEquals(List.of("Otsus: keeldumine"), decisions(page));
+        assertFalse(
+                page.html().text().matches(".*(?i)(annan nõusole|Riik:|Kehtivuse algus|nõusoleku tekst).*"),
+                page.html().text());
+        assertEquals("", page.rest());
+        assertEquals(0, page.parts());
+    }
+
+    @Test
+    void aRefusalToShareDataIsNoConsent() throws Exception {
+        for (String version : List.of("4.0", "5.0", "6.0", "7.0", "8.0", "9.0")) {
+            isARefusal(render(version + "/main.xsl", sample(REFUSAL)));
+            isARefusal(
+                    render(version + "/main.xsl", changed(CONSENT, "negationInd=\"false\"", "negationInd=\"true\"")));
+        }
+        isARefusal(render("8.0/main.xsl", changed(CONSENT, "negationInd=\"false\"", "negationInd=\"1\"")));
+        // Either says what it is: the code of the document or its template.
+        String template = "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.270[.\\d]*";
+        for (String xml :
+                List.of(changed(REFUSAL, template, "9"), changed(REFUSAL, "code=\"57016-8\"", "code=\"9999\""))) {
+            Page page = render("3.0/main.xsl", xml);
+            assertEquals("Otsus: keeldumine", page.item("Otsus"));
+            assertFalse(page.html().text().contains("nõusoleku tekst"));
+        }
+        // The oldest pages have no layout for it.
+        Page page = render("3.0/main.xsl", sample(REFUSAL));
+        assertEquals("Otsus: keeldumine", page.item("Otsus"));
+        assertFalse(page.html().text().contains("nõusoleku tekst"));
+    }
+
+    @Test
+    void aConsentToShareDataHasItsDecision() throws Exception {
+        Page page = render("5.1/main.xsl", sample(CONSENT));
+        assertEquals(List.of("Otsus: nõusolek"), decisions(page));
+        assertTrue(
+                page.page().contains("Riik: Austria Kehtivuse algus: 22.03.2011 Kehtiv kuni: 23.03.2011"), page.page());
+        assertTrue(page.page().contains("Annan nõusoleku"), page.page());
+        assertEquals("", page.rest());
+    }
+
+    @Test
+    void aDecisionThatIsNotClearHasNone() throws Exception {
+        String austria = "negationInd=\"false\"(>(?:(?!negationInd).)*?displayName=\"Austria\")";
+        String words = "Riik: Austria " + WORDS;
+        var ways = new java.util.LinkedHashMap<String, String>();
+        ways.put("refused", changed(CONSENT, austria, "negationInd=\"true\"$1"));
+        ways.put("unclear", changed(CONSENT, austria, "negationInd=\"ehk\"$1"));
+        ways.put("no mark", changed(CONSENT, austria, "$1"));
+        ways.put("unknown", changed(CONSENT, austria, "negationInd=\"false\" nullFlavor=\"UNK\"$1"));
+        for (String status : List.of("aborted", "cancelled", "held", "suspended"))
+            ways.put(
+                    status,
+                    changed(CONSENT, "completed(\"/>(?:(?!completed).)*?displayName=\"Austria\")", status + "$1"));
+        ways.put(
+                "refused within",
+                changed(
+                        CONSENT,
+                        "(displayName=\"Austria\"/>\\s*</participantRole>\\s*</participant>)",
+                        "$1<entryRelationship><act negationInd=\"true\"><code code=\"x\"/></act></entryRelationship>"));
+        ways.put(
+                "two acts",
+                changed(
+                        CONSENT,
+                        "(displayName=\"Austria\"/>\\s*</participantRole>\\s*</participant>\\s*</act>)",
+                        "$1<act negationInd=\"false\"><code code=\"64292-6\"/></act>"));
+        ways.put(
+                "an act within",
+                changed(
+                        CONSENT,
+                        "(displayName=\"Austria\"/>\\s*</participantRole>\\s*</participant>)",
+                        "$1<entryRelationship><act><code code=\"x\"/></act></entryRelationship>"));
+        ways.put(
+                "a mark within",
+                changed(
+                        CONSENT,
+                        "(displayName=\"Austria\"/>\\s*</participantRole>\\s*</participant>)",
+                        "$1<entryRelationship><observation negationInd=\"true\"><code code=\"x\"/></observation></entryRelationship>"));
+        for (var way : ways.entrySet()) {
+            Page page = render("8.0/main.xsl", way.getValue());
+            assertEquals(List.of(words), decisions(page), way.getKey());
+            assertFalse(page.page().contains("Riik: Austria Kehtivuse"), way.getKey());
+            assertTrue(page.page().contains("Riik: Itaalia Kehtivuse"), way.getKey());
+            assertEquals(1, page.parts(), way.getKey());
+        }
+        Page page = render("8.0/main.xsl", changed(CONSENT, "negationInd=\"false\"", ""));
+        assertEquals(List.of("Otsus: " + NONE), decisions(page));
+        // A mark outside the entries, and a section of which nobody can tell the decision.
+        for (String xml : List.of(
+                changed(CONSENT, "<component typeCode=\"COMP\">", "<component typeCode=\"COMP\" negationInd=\"true\">"),
+                changed(
+                        CONSENT,
+                        "</structuredBody>",
+                        "<component><section><title>Lisa</title><text>tekst</text></section></component></structuredBody>"))) {
+            page = render("8.0/main.xsl", xml);
+            assertEquals(List.of("Otsus: " + WORDS), decisions(page));
+        }
+    }
+
+    /** A remark on the page that names the medicine does not say that the patient is allergic to it. */
+    @Test
+    void anAllergyIsNeverLeftOutForItsWords() throws Exception {
+        String remark = "Saab ravi: penitsilliin 7 päeva. Raske anafülaksia riskist teavitatud.";
+        String xml = with(
+                        "ALLERGIAD",
+                        "Allergiad",
+                        "<list><item>Allergia: penitsilliin</item><item>Allergia: arahhis</item><item>Raskusaste: anafülaksia</item></list>"
+                                + "<paragraph>penitsilliin</paragraph>")
+                .replace("Kabuste kirjeldus", remark);
+        Page page = render("8.0/main.xsl", xml);
+        assertTrue(page.page().contains(remark), page.page());
+        assertTrue(
+                page.rest().contains("Allergia: penitsilliin Allergia: arahhis Raskusaste: anafülaksia penitsilliin"),
+                page.rest());
+        // Data of the section itself do say it, but not those of another entry, nor without the no.
+        String allergy = observation("", "A", "Allergia", "<value code=\"P\" displayName=\"penitsilliin\"/>");
+        String table = "<table><tbody><tr><td>Allergia</td><td>%s</td></tr></tbody></table>";
+        page = render("8.0/main.xsl", with("ALLERGIAD", "Allergiad", table.formatted("penitsilliin"), allergy));
+        assertFalse(page.rest("Allergiad").contains("Tekst"), page.rest());
+        for (String line : List.of("ei ole penitsilliin", "arahhis", "penitsilliin; arahhis")) {
+            page = render("8.0/main.xsl", with("ALLERGIAD", "Allergiad", table.formatted(line), allergy));
+            assertTrue(page.rest().contains("Allergia | " + line), page.rest());
+        }
+        String other = observation("", "B", "Kaebus", "<value code=\"K\" displayName=\"penitsilliin\"/>");
+        page = render("8.0/main.xsl", with("ALLERGIAD", "Allergiad", table.formatted("penitsilliin"), other));
+        assertTrue(page.rest().contains("Allergia | penitsilliin"), page.rest());
+    }
+
+    /** The medicine of one allergy with the severity of another is what no entry says. */
+    @Test
+    void aLineOfTheTextIsComparedWithOneEntry() throws Exception {
+        String severity = "<entryRelationship>"
+                + observation("", "R", "Raskusaste", "<value code=\"S\" displayName=\"%s\"/>") + "</entryRelationship>";
+        String
+                mild =
+                        observation(
+                                "",
+                                "A",
+                                "Allergia",
+                                "<value code=\"P\" displayName=\"penitsilliin\"/>" + severity.formatted("kerge köha")),
+                grave =
+                        observation(
+                                "",
+                                "A",
+                                "Allergia",
+                                "<value code=\"Q\" displayName=\"arahhis\"/>" + severity.formatted("anafülaksia"));
+        String text = "<list><item>%s</item></list>";
+        Page page = render("8.0/main.xsl", with("X", "Lisa", text.formatted("penitsilliin; kerge köha"), mild, grave));
+        assertFalse(page.rest("Lisa").contains("Tekst"), page.rest("Lisa"));
+        page = render("8.0/main.xsl", with("X", "Lisa", text.formatted("penitsilliin; anafülaksia"), mild, grave));
+        assertTrue(page.rest("Lisa").endsWith("Tekst penitsilliin; anafülaksia"), page.rest("Lisa"));
+        // What denies something does not say what: it needs its name.
+        String smoking = observation("", "S", "Suitsetamine", "<value code=\"N\" displayName=\"ei ole kunagi\"/>");
+        page = render("8.0/main.xsl", with("X", "Lisa", text.formatted("ei ole kunagi"), smoking));
+        assertTrue(page.rest("Lisa").endsWith("Tekst ei ole kunagi"), page.rest("Lisa"));
+        page = render("8.0/main.xsl", with("X", "Lisa", text.formatted("Suitsetamine: ei ole kunagi"), smoking));
+        assertFalse(page.rest("Lisa").contains("Tekst"), page.rest("Lisa"));
+    }
+
+    /** One line that is missing brings the whole table, with its headings. */
+    @Test
+    void aTableOfTheTextStandsAsAWhole() throws Exception {
+        String table =
+                "<table><caption>Uuringud</caption><thead><tr><th>Küsimus</th><th>Vastus</th></tr></thead><tbody>"
+                        + "<tr><th>Kas suitsetab</th><td>Ei</td></tr><tr><th>Kaal</th><td>4500 g</td></tr></tbody></table>"
+                        + "<list><item><caption>Liikumine</caption>Jah</item></list>";
+        Page page = render(
+                "8.0/main.xsl",
+                with("X", "Küsitlus", table, observation("", "K", "Kaal", "<value value=\"4500\" unit=\"g\"/>")));
+        assertTrue(
+                page.rest().contains("Uuringud Küsimus | Vastus Kas suitsetab | Ei Kaal | 4500 g Liikumine | Jah"),
+                page.rest());
+    }
+
+    /** A number, or a no, says nothing without its question. */
+    @Test
+    void aShortPartOfTheTextNeedsItsName() throws Exception {
+        String weight = observation("", "K", "Kaal", "<value value=\"4500\" unit=\"g\"/>");
+        Page page = render("8.0/main.xsl", with("X", "Lisa", "<list><item>Kaal: 4500 g</item></list>", weight));
+        assertFalse(page.rest("Lisa").contains("Tekst"), page.rest());
+        for (String line : List.of("7 g", "g", "51 cm")) {
+            page = render("8.0/main.xsl", with("X", "Lisa", "<list><item>" + line + "</item></list>", weight));
+            assertTrue(page.rest().endsWith("Tekst " + line), page.rest());
+        }
+        String snores = observation("negationInd=\"true\"", "SNOR", "Vali norskamine", "");
+        page = render("8.0/main.xsl", with("X", "Lisa", "<list><item>Vali norskamine: Ei</item></list>", snores));
+        assertTrue(page.rest().endsWith("Lisa Vali norskamine: Ei"), page.rest());
+        page = render("8.0/main.xsl", with("X", "Lisa", "<list><item>Suitsetamine: Ei</item></list>", snores));
+        assertTrue(page.rest().endsWith("Tekst Suitsetamine: Ei"), page.rest());
+    }
+
+    @Test
+    void theListGivesADeniedAnswerWithItsNo() throws Exception {
+        for (String xml : List.of(
+                sample(AIDS),
+                sample(AIDS)
+                        .replaceAll(
+                                "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.1\\d\\d",
+                                "1.3.6.1.4.1.28284.6.1.1.999"))) {
+            Page page = render("6.0/main.xsl", xml);
+            assertTrue(
+                    page.rest().contains("Vastsündinu saab praegu/sai spetsiifilist profülaktikat: Ei"), page.rest());
+            assertTrue(
+                    page.rest().contains("Ema toidab/toitis vastsündinut rinnaga: Ei; Bioloogiline ema"), page.rest());
+        }
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "observation, SNOR", "observation, TIRED", "observation, BRHALTS", "observation, VMR",
+        "observation, REACH_CECUM", "observation, 163151002", "observation, 251333000", "observation, 228366006",
+        "observation, 432415000", "observation, 762988003", "act, 168395004", "act, 18629005"
+    })
+    void thePlainNoOfAQuestionIsNamed(String kind, String code) throws Exception {
+        String entry = "<" + kind + " classCode=\"X\" moodCode=\"EVN\" MARK><code code=\"" + code
+                + "\" displayName=\"Küsimus 7\"><qualifier><value code=\"L\" displayName=\"Lõuna\"/></qualifier></code></"
+                + kind + ">";
+        for (var way : java.util.Map.of(
+                        "negationInd=\"true\"",
+                        "Ei; Lõuna",
+                        "negationInd=\"1\"",
+                        "Ei; Lõuna",
+                        "negationInd=\"false\"",
+                        "Jah; Lõuna",
+                        "nullFlavor=\"NI\"",
+                        NONE,
+                        "nullFlavor=\"UNK\"",
+                        NONE,
+                        "negationInd=\"ehk\"",
+                        WORDS)
+                .entrySet()) {
+            Page page = render("8.0/main.xsl", with("OBJFIND", "Leid", "", entry.replace("MARK", way.getKey())));
+            assertEquals("Küsimus 7: " + way.getValue(), page.item("Küsimus 7"), way.getKey());
+            assertFalse(page.page().contains("Küsimus 7"), way.getKey());
+            assertEquals(way.getValue().equals(WORDS) ? 1 : 0, page.parts(), way.getKey());
+        }
+    }
+
+    /** Whether there is an orthodontic appliance: the page writes yes or no itself. */
+    @ParameterizedTest
+    @CsvSource({"true, EI", "false, JAH"})
+    void theAnswerAboutAnApplianceStaysOnThePage(String mark, String answer) throws Exception {
+        String xml = asType(
+                with(
+                        "43341003",
+                        "Ortodontia",
+                        "",
+                        observation("negationInd=\"" + mark + "\"", "278430006", "Ortodontiline aparaat", "")),
+                "28");
+        Page page = render("8.0/main.xsl", xml);
+        assertTrue(page.page().contains("Ortodontiline aparaat : " + answer), page.page());
+        assertEquals(0, page.parts());
+    }
+
+    /** Whether the infection was treated to prevent it. */
+    @ParameterizedTest
+    @CsvSource({"true, Ei", "false, Jah"})
+    void theAnswerAboutPreventionStaysOnThePage(String mark, String answer) throws Exception {
+        String xml = with(
+                        "64572001",
+                        "Haigus",
+                        "",
+                        "<procedure classCode=\"PROC\" moodCode=\"EVN\" negationInd=\"" + mark
+                                + "\"><code code=\"171074006\" displayName=\"Kemoprofülaktika\"/></procedure>")
+                .replace("1.3.6.1.4.1.28284.6.1.1.58.3", "1.3.6.1.4.1.28284.6.1.1.180.1");
+        Page page = render("8.0/main.xsl", xml);
+        assertEquals("Kemoprofülaktika " + answer, page.row("Kemoprofülaktika"));
+        assertEquals(0, page.parts());
+        assertTrue(page.rest().contains("Kemoprofülaktika: " + answer), page.rest());
+    }
+
+    /** The page gives an analysis one cell over its results: one that is denied may not leave a row for the next analysis. */
+    @Test
+    void aDeniedResultDoesNotMoveTheNextAnalysis() throws Exception {
+        Page before = render("5.1/main.xsl", sample(BIRTH));
+        Page page = render(
+                "5.1/main.xsl",
+                changed(
+                        BIRTH,
+                        "(<observation classCode=\"OBS\" moodCode=\"EVN\")(>\\s*<code [^>]*displayName=\"B-HGB\")",
+                        "$1 negationInd=\"true\"$2"));
+        List<String> next = rowsAfterTheCount(before, 9);
+        assertEquals(2, next.size());
+        assertTrue(next.get(0).contains("S,P-Na"), next.get(0));
+        assertEquals(next, rowsAfterTheCount(page, 8));
+        assertTrue(page.rest().contains("B-HGB: " + WORDS), page.rest());
+    }
+
+    /** The cells of the row after each blood count that has so many results. */
+    private static List<String> rowsAfterTheCount(Page page, int results) {
+        return page.html().select("td[rowspan]:matches(B-CBC)").stream()
+                .map(name -> {
+                    assertEquals(results + "", name.attr("rowspan"));
+                    Element row = name.parent();
+                    for (int i = 0; i < results; i++) row = row.nextElementSibling();
+                    return row.children().eachText() + "";
+                })
+                .toList();
+    }
+
+    /** The text of a section with a denied entry stands there as a whole, also what the entries say. */
+    @Test
+    void theTextOfADeniedEntryIsNotFiltered() throws Exception {
+        String text = "<list><item>Kaal: 4500 g</item></list><list><item>Pikkus: 51 cm</item></list>";
+        String weight = observation("MARK", "K", "Kaal", "<value value=\"4500\" unit=\"g\"/>"),
+                height = observation("", "P", "Pikkus", "<value value=\"51\" unit=\"cm\"/>");
+        Page page = render("8.0/main.xsl", with("X", "Lisa", text, weight.replace("MARK", ""), height));
+        assertFalse(page.rest("Lisa").contains("Tekst"), page.rest());
+        page = render("8.0/main.xsl", with("X", "Lisa", text, weight.replace("MARK", "negationInd=\"true\""), height));
+        assertTrue(page.rest().endsWith("Tekst: " + DENIED + " Kaal: 4500 g Pikkus: 51 cm"), page.rest());
+        // A plain no is an answer, and a question without an answer is not denied.
+        page = render(
+                "8.0/main.xsl",
+                with(
+                        "X",
+                        "Lisa",
+                        text,
+                        weight.replace("MARK", ""),
+                        height,
+                        observation("negationInd=\"true\"", "SNOR", "Norskamine", "")));
+        assertFalse(page.rest().contains(DENIED), page.rest());
+    }
+
+    /** The dose tells whether a vaccine was given, as well as the vaccination above it. */
+    @ParameterizedTest
+    @CsvSource({
+        "moodCode=\"INT\", , IMM",
+        "moodCode=\"EVN\", aborted, IMM",
+        "moodCode=\"EVN\", suspended, IMM",
+        "moodCode=\"EVN\" negationInd=\"true\", , IMM",
+        "moodCode=\"EVN\" nullFlavor=\"UNK\", , IMM",
+        "moodCode=\"INT\", , 11369-6",
+        "moodCode=\"EVN\", aborted, 11369-6"
+    })
+    void aDoseThatWasNotGivenIsNoVaccination(String mark, String status, String section) throws Exception {
+        String dose =
+                "<substanceAdministration classCode=\"SBADM\" MARK>STATUS<effectiveTime value=\"20300101\"/><doseQuantity value=\"7497\"/>"
+                        + "<consumable><manufacturedProduct><manufacturedMaterial><name>Teetanus 7</name><lotNumberText>LOT7</lotNumberText>"
+                        + "</manufacturedMaterial></manufacturedProduct></consumable></substanceAdministration>";
+        String entry = section.equals("IMM")
+                ? "<procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"IMMUNIZ\" displayName=\"Immuniseerimine\"/>"
+                        + "<statusCode code=\"active\"/><effectiveTime value=\"20300101\"/><entryRelationship typeCode=\"SUBJ\">"
+                        + dose
+                        + "</entryRelationship><entryRelationship typeCode=\"RSON\"><observation><value code=\"X\" "
+                        + "displayName=\"vanem keeldus\"/></observation></entryRelationship></procedure>"
+                : dose;
+        String type = section.equals("IMM") ? "11" : "12";
+        Page given = render(
+                "8.0/main.xsl",
+                asType(
+                        with(
+                                section,
+                                "Immuniseerimised",
+                                "",
+                                entry.replace("MARK", "moodCode=\"EVN\"")
+                                        .replace("STATUS", "<statusCode code=\"active\"/>")),
+                        type));
+        assertTrue(given.html().text().contains("LOT7"));
+        assertEquals(0, given.parts());
+        Page page = render(
+                "8.0/main.xsl",
+                asType(
+                        with(
+                                section,
+                                "Immuniseerimised",
+                                "",
+                                entry.replace("MARK", mark)
+                                        .replace(
+                                                "STATUS",
+                                                status == null ? "" : "<statusCode code=\"" + status + "\"/>")),
+                        type));
+        assertFalse(page.html().text().contains("LOT7"), page.html().text());
+        assertFalse(page.html().text().contains("7497"), page.html().text());
+        assertEquals(
+                section.equals("IMM")
+                        ? "Immuniseerimine 01.01.2030: " + WORDS + "; vanem keeldus"
+                        : "Teetanus 7 01.01.2030: " + WORDS,
+                page.item(section.equals("IMM") ? "Immuniseerimine 01" : "Teetanus"));
+        assertEquals(1, page.parts());
+    }
+
+    /** That the vaccinations have ended is written as planned and denied; it is no denied vaccination. */
+    @Test
+    void theEndOfTheVaccinationsStaysOnThePage() throws Exception {
+        String end =
+                "<procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"IMMUNIZ\" displayName=\"Immuniseerimine\"/><effectiveTime "
+                        + "value=\"20300101\"/><entryRelationship><procedure classCode=\"PROC\" moodCode=\"INT\" MARK><code code=\"171258008\" "
+                        + "displayName=\"Immuniseerimine lõpetatud\"/><text>Vaktsineerimine lõpetatud</text></procedure></entryRelationship></procedure>";
+        String xml = asType(with("IMM", "Immuniseerimised", "", end), "11");
+        Page page = render("8.0/main.xsl", xml.replace("MARK", "negationInd=\"true\""));
+        assertTrue(page.page().contains("Vaktsineerimine lõpetatud"), page.page());
+        assertEquals(0, page.parts());
+        page = render("8.0/main.xsl", xml.replace("MARK", "negationInd=\"false\""));
+        assertFalse(page.page().contains("Vaktsineerimine lõpetatud"), page.page());
+        assertTrue(page.rest().contains("Immuniseerimine lõpetatud: " + WORDS), page.rest());
+    }
+
+    /** A date counts as shown only when it stands above the value of its own entry. */
+    @Test
+    void theDateOfAnotherEntryIsNotThatOfThisOne() throws Exception {
+        assertFalse(render("8.0/main.xsl", sample(GROWTH)).rest().contains("Kaal: Aeg"));
+        // The health card shows the length of a cycle in the row of another entry, two days older.
+        Page page = render("3.0/main.xsl", sample("3.0/CDA_Tervisekontrolli_kaart_2.xml"));
+        assertFalse(page.page().contains("07.07.2003"), page.page());
+        assertTrue(page.rest().contains("Tsükli pikkus: Aeg: 07.07.2003; 28 d - 30 d"), page.rest());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"low, false, >", "low, true, >=", "high, false, <", "high, true, <="})
+    void anOpenIntervalKeepsItsSign(String end, String inclusive, String sign) throws Exception {
+        Page page = render(
+                "8.0/main.xsl",
+                changed(
+                        GROWTH,
+                        WEIGHT,
+                        "<value xsi:type=\"IVL_PQ\"><" + end + " value=\"4400\" unit=\"g\" inclusive=\"" + inclusive
+                                + "\"/></value>"));
+        assertEquals("Kaal: " + sign + "4400 g", page.item("Kaal:"));
+    }
+
+    @Test
+    void anIntervalFromHighToLowIsNoValue() throws Exception {
+        Page page = render(
+                "8.0/main.xsl",
+                changed(
+                        GROWTH,
+                        WEIGHT,
+                        "<value xsi:type=\"IVL_PQ\"><low value=\"100\" unit=\"g\"/><high value=\"5\" unit=\"g\"/></value>"));
+        assertEquals("Kaal: " + WORDS, page.item("Kaal:"));
+        assertEquals(1, page.parts());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"true, Jah", "false, Ei"})
+    void aTrueOrFalseValueIsWritten(String value, String word) throws Exception {
+        Page page = render(
+                "8.0/main.xsl",
+                with(
+                        "X",
+                        "Lisa",
+                        "",
+                        observation("", "Q", "Küsimus 7", "<value xsi:type=\"BL\" value=\"" + value + "\"/>")));
+        assertEquals("Küsimus 7: " + word, page.item("Küsimus 7"));
+    }
+
+    @Test
+    void aDeniedRelationDeniesWhatItHolds() throws Exception {
+        String within = "<entryRelationship negationInd=\"MARK\">"
+                + observation("", "R", "Raskusaste", "<value code=\"A\" displayName=\"anafülaksia\"/>")
+                + "</entryRelationship>";
+        String xml = with(
+                "X",
+                "Lisa",
+                "",
+                observation("", "A", "Allergia", "<value code=\"P\" displayName=\"pähkel\"/>" + within));
+        assertEquals(
+                "Raskusaste: anafülaksia",
+                render("8.0/main.xsl", xml.replace("MARK", "false")).item("Raskusaste"));
+        assertEquals(
+                "Raskusaste: " + WORDS,
+                render("8.0/main.xsl", xml.replace("MARK", "true")).item("Raskusaste"));
+    }
+
+    /** The kind of a diagnosis counts as shown only when the page writes it before this diagnosis. */
+    @Test
+    void theKindOfAnotherDiagnosisIsNotThatOfThisOne() throws Exception {
+        String diagnosis =
+                "<observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"DGN\" codeSystem=\"1.3.6.1.4.1.28284.6.2.2.5.1\" "
+                        + "displayName=\"Diagnoos\"/><value code=\"Z7\" displayName=\"Haigus 7\"/><interpretationCode code=\"X\" "
+                        + "codeSystem=\"1.3.6.1.4.1.28284.6.2.1.2.1\" displayName=\"Kaebuste kirjeldus\"/></observation>";
+        String xml = with("X", "Lisa", "", diagnosis).replace("Kabuste kirjeldus", "Kaebuste kirjeldus");
+        assertEquals(
+                "Diagnoos: Haigus 7; Hinnang: Kaebuste kirjeldus",
+                render("8.0/main.xsl", xml).item("Diagnoos"));
+    }
+
+    /** A second result of an analysis is named by it. */
+    @Test
+    void aResultIsNamedByItsAnalysis() throws Exception {
+        String result = "<observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"ANA\" displayName=\"Analüüs\"/>"
+                + "<value value=\"9.1\" unit=\"mmol/L\"/></observation>";
+        Page page = render(
+                "8.0/main.xsl",
+                with(
+                        "X",
+                        "Lisa",
+                        "",
+                        observation("", "K", "Kaalium 7", "<entryRelationship>" + result + "</entryRelationship>")));
+        assertTrue(page.rest().contains("Kaalium 7: 9.1 mmol/L"), page.rest());
+        assertFalse(page.rest().contains("Analüüs"), page.rest());
+    }
+
+    /** The medicines of the European summary have their name in an element of another namespace. */
+    @Test
+    void aDeniedMedicineOfTheEuropeanSummaryIsNamed() throws Exception {
+        Page page = render(
+                "6.0/main.xsl",
+                changed(
+                        "6.0/CDA_epSOS_PatientSummary_Friendly.xml",
+                        "(<substanceAdministration classCode=\"SBADM\" moodCode=\"EVN\")(>(?:(?!</substanceAdministration>).)*?displayName=\"amoksitsiliin\")",
+                        "$1 negationInd=\"true\"$2"));
+        assertTrue(page.rest().contains("amoksitsiliin: " + WORDS), page.rest());
     }
 }
