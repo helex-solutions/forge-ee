@@ -360,8 +360,9 @@ final class StrictDenied {
     /** The statements whose content gives way on the page of this entry, each with whether its date and source do too. */
     Map<Integer, Boolean> givingWay(StrictCatalogue.Entry entry) {
         Map<Integer, Boolean> elements = new HashMap<>();
-        if (ownWay(entry) || will(entry)) return elements;
+        if (will(entry)) return elements;
         for (Statement s : statements) {
+            if (ownWay(entry, s)) continue;
             if (s.undone() && literals(entry).contains(NOT_DONE)) continue;
             if (s.unanswered() && !s.more()) continue;
             boolean denialRead = s.byTrue() && READ.contains(s.kind());
@@ -380,13 +381,16 @@ final class StrictDenied {
      */
     Set<Integer> unanswered(StrictCatalogue.Entry entry) {
         Set<Integer> elements = new HashSet<>();
-        if (!ownWay(entry) && !will(entry))
-            for (Statement s : statements) if (s.unanswered()) elements.add(s.element());
+        if (!will(entry))
+            for (Statement s : statements) if (s.unanswered() && !ownWay(entry, s)) elements.add(s.element());
         return elements;
     }
 
-    private boolean ownWay(StrictCatalogue.Entry entry) {
-        return entry.modules().stream().anyMatch(OWN_WAY::contains);
+    /** The laboratory table of {@code tsk_t.xsl} is the shared one, which its own module does not draw. */
+    private boolean ownWay(StrictCatalogue.Entry entry, Statement s) {
+        return entry.modules().stream().anyMatch(OWN_WAY::contains)
+                && !(s.kind().section().equals("ANA")
+                        && entry.modules().stream().anyMatch(m -> m.startsWith("strict/controls-tsk-t")));
     }
 
     /**

@@ -1,6 +1,7 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
@@ -231,6 +232,43 @@ class StrictTskTVerdictTest {
         }
         assertEquals("", String.join("\n", wrong));
         assertTrue(kinds.size() > 60, "kinds of entries: " + kinds.size());
+    }
+
+    /** The laboratory table is that of the certificate, so a result that does not hold gives way as it does there. */
+    @ParameterizedTest
+    @CsvSource({
+        "8.0,negationInd=true",
+        "9.0,negationInd=true",
+        "9.0,negationInd=1",
+        "9.0,nullFlavor=UNK",
+        "9.0,status=cancelled",
+        "9.0,status=nullified",
+        "9.0,relation=true"
+    })
+    void aLaboratoryResultThatDoesNotHoldGivesWay(String version, String mark) throws Exception {
+        int seen = 0;
+        for (Path file : documents(version)) {
+            byte[] cda = Files.readAllBytes(file);
+            Document document = parse(StrictEvidence.naming(cda, version + "/tsk_t.xsl"));
+            List<Element> results = new ArrayList<>();
+            var all = document.getElementsByTagNameNS("*", "observation");
+            for (int i = 0; i < all.getLength(); i++) {
+                Element e = (Element) all.item(i);
+                if (!kind(e).startsWith("ANA/") || child(e, "value") == null) continue;
+                child(e, "value").setAttribute("value", "" + (70001 + results.size()));
+                results.add(e);
+            }
+            String before = page(document);
+            for (Element e : results) mark(e, mark);
+            String after = page(document);
+            for (int i = 0; i < results.size(); i++) {
+                String value = "" + (70001 + i);
+                if (!before.contains(value)) continue;
+                seen++;
+                assertFalse(after.contains(value), file.getFileName() + " " + mark + context(after, value));
+            }
+        }
+        assertTrue(seen > 4, "results: " + seen);
     }
 
     private static String context(String page, String word) {
