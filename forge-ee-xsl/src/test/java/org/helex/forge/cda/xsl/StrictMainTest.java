@@ -509,23 +509,35 @@ class StrictMainTest {
                 .toList();
     }
 
-    private static void isARefusal(Page page) {
-        assertEquals(List.of("Otsus: keeldumine"), decisions(page));
+    private static void isARefusal(Page page, String... lines) {
+        assertEquals(List.of(lines), decisions(page));
         assertFalse(
-                page.html().text().matches(".*(?i)(annan nõusole|Riik:|Kehtivuse algus|nõusoleku tekst).*"),
+                page.html().text().matches(".*(?i)(annan nõusole|Kehtivuse algus|nõusoleku tekst).*"),
                 page.html().text());
         assertEquals("", page.rest());
-        assertEquals(0, page.parts());
     }
 
     @Test
     void aRefusalToShareDataIsNoConsent() throws Exception {
-        for (String version : List.of("4.0", "5.0", "6.0", "7.0", "8.0", "9.0")) {
-            isARefusal(render(version + "/main.xsl", sample(REFUSAL)));
-            isARefusal(
-                    render(version + "/main.xsl", changed(CONSENT, "negationInd=\"false\"", "negationInd=\"true\"")));
+        String refused = changed(CONSENT, "negationInd=\"false\"", "negationInd=\"true\"");
+        for (String version : List.of("4.0", "5.0", "5.1", "5.2", "6.0")) {
+            Page page = render(version + "/main.xsl", sample(REFUSAL));
+            isARefusal(page, "Otsus: keeldumine");
+            assertEquals(0, page.parts());
+            isARefusal(render(version + "/main.xsl", refused), "Otsus: keeldumine");
         }
-        isARefusal(render("8.0/main.xsl", changed(CONSENT, "negationInd=\"false\"", "negationInd=\"1\"")));
+        // From 7.0 on the certificates have no such line: the words, beside each country.
+        for (String version : List.of("7.0", "8.0", "9.0")) {
+            isARefusal(render(version + "/main.xsl", sample(REFUSAL)), "Otsus: " + WORDS);
+            isARefusal(
+                    render(version + "/main.xsl", refused),
+                    "Riik: Austria " + WORDS,
+                    "Riik: Prantsusmaa " + WORDS,
+                    "Riik: Itaalia " + WORDS);
+        }
+        isARefusal(
+                render("5.1/main.xsl", changed(CONSENT, "negationInd=\"false\"", "negationInd=\"1\"")),
+                "Otsus: keeldumine");
         // Either says what it is: the code of the document or its template.
         String template = "1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\\.270[.\\d]*";
         for (String xml :
@@ -548,6 +560,47 @@ class StrictMainTest {
                 page.page().contains("Riik: Austria Kehtivuse algus: 22.03.2011 Kehtiv kuni: 23.03.2011"), page.page());
         assertTrue(page.page().contains("Annan nõusoleku"), page.page());
         assertEquals("", page.rest());
+        for (String version : List.of("7.0", "8.0", "9.0")) {
+            page = render(version + "/main.xsl", sample(CONSENT));
+            assertEquals(List.of(), decisions(page));
+            assertTrue(page.page().contains("Annan nõusoleku"), page.page());
+            assertTrue(page.page().contains("Kehtiv kuni: 23.03.2011"), page.page());
+        }
+    }
+
+    /** An ended decision reads as one that holds; whether it has ended is seen from the day of the document. */
+    @Test
+    void theEndOfADecisionStandsBesideIt() throws Exception {
+        String high = "(<low value=\"20110322\\d*\"\\s*/>)(\\s*<high[^>]*/>)?";
+        String written = "<effectiveTime value=\"20070505";
+        assertTrue(sample(CONSENT).contains(written));
+        for (var way :
+                java.util.Map.of("false", "nõusolek", "true", "keeldumine").entrySet()) {
+            String xml = sample(CONSENT).replace("negationInd=\"false\"", "negationInd=\"" + way.getKey() + "\"");
+            for (var end : java.util.Map.of(
+                            "20070504", "(kehtis kuni 04.05.2007)",
+                            "20070505", "(kehtiv kuni 05.05.2007)",
+                            "20250401", "(kehtiv kuni 01.04.2025)")
+                    .entrySet())
+                assertEquals(
+                        List.of("Otsus: " + way.getValue() + " " + end.getValue()),
+                        decisions(render(
+                                "6.0/main.xsl", xml.replaceAll(high, "$1<high value=\"" + end.getKey() + "\"/>"))));
+            // An end that nobody can read leaves the decision open.
+            for (String end : List.of("value=\"20251399\"", "nullFlavor=\"UNK\"", "value=\"\"")) {
+                Page page = render("6.0/main.xsl", xml.replaceAll(high, "$1<high " + end + "/>"));
+                assertEquals(
+                        List.of("Riik: Austria " + WORDS, "Riik: Prantsusmaa " + WORDS, "Riik: Itaalia " + WORDS),
+                        decisions(page));
+            }
+        }
+        // Countries whose refusals end on different days have a line each, also the one without an end.
+        String page = render("5.1/main.xsl", changed(CONSENT, "negationInd=\"false\"", "negationInd=\"true\""))
+                .page();
+        assertTrue(
+                page.contains("Otsus: keeldumine Riik: Austria (kehtiv kuni 23.03.2011) Riik: Prantsusmaa"
+                        + " Riik: Itaalia (kehtiv kuni 23.03.2016)"),
+                page);
     }
 
     @Test
@@ -558,8 +611,14 @@ class StrictMainTest {
         ways.put("refused", changed(CONSENT, austria, "negationInd=\"true\"$1"));
         ways.put("unclear", changed(CONSENT, austria, "negationInd=\"ehk\"$1"));
         ways.put("no mark", changed(CONSENT, austria, "$1"));
+        ways.put(
+                "planned",
+                changed(
+                        CONSENT,
+                        "moodCode=\"EVN\"( negationInd=\"false\">(?:(?!negationInd).)*?displayName=\"Austria\")",
+                        "moodCode=\"INT\"$1"));
         ways.put("unknown", changed(CONSENT, austria, "negationInd=\"false\" nullFlavor=\"UNK\"$1"));
-        for (String status : List.of("aborted", "cancelled", "held", "suspended"))
+        for (String status : List.of("aborted", "cancelled", "held", "suspended", "obsolete"))
             ways.put(
                     status,
                     changed(CONSENT, "completed(\"/>(?:(?!completed).)*?displayName=\"Austria\")", status + "$1"));
@@ -1023,5 +1082,70 @@ class StrictMainTest {
                 .replace("<low value=\"20071502\"/>", "<low value=\"20070215\"/>")
                 .replace("<high value=\"20071507\"/>", "<high value=\"20070715\"/>");
         assertFalse(render("9.0/main.xsl", real).rest().contains("Otsus: Aeg"));
+    }
+
+    private static String teeth(String type, String mark, String value) throws Exception {
+        String within = "<entryRelationship>";
+        String diagnosis =
+                observation(mark, "278651003", "Mittekarioosne diagnoos", "<targetSiteCode code=\"17\"/>" + value);
+        String questions = within + observation(mark, "163151002", "Intaktne hammaskond", "") + "</entryRelationship>"
+                + within + observation(mark, "251333000", "Kõrge kaariese risk", "") + "</entryRelationship>";
+        return with("SUM", "Kokkuvõte", "", observation(mark, "90910008", "Saneeritud", ""))
+                .replaceFirst(
+                        "</structuredBody>",
+                        "<component><section><code code=\"43341003\"/><title>Hambad</title><entry>"
+                                + observation("", "34043003", "Hambumus", questions) + "</entry><entry>"
+                                + observation(
+                                        "", "270479002", "Hamba staatus", within + diagnosis + "</entryRelationship>")
+                                + "</entry></section></component></structuredBody>")
+                .replaceFirst("<code code=\"12\"", "<code code=\"" + type + "\"")
+                .replaceAll(
+                        "(<templateId root=\"1\\.3\\.6\\.1\\.4\\.1\\.28284\\.6\\.1\\.1\" extension=\")[^\"]*",
+                        "$1" + "1.3.6.1.4.1.28284.6.1.1.999.1");
+    }
+
+    /** No question about the teeth stands by its name alone when its answer is no, whether the page draws it or not. */
+    @ParameterizedTest
+    @ValueSource(strings = {"2.0", "3.0", "4.0", "5.0", "5.1", "5.2", "6.0", "7.0", "8.0", "9.0"})
+    void aDeniedAnswerAboutTheTeethIsNeverABareName(String version) throws Exception {
+        for (String type : List.of("1", "22", "27", "28", "29", "32", "34"))
+            for (var answer : java.util.Map.of("true", "Ei", "false", "Jah").entrySet()) {
+                Page page = render(version + "/main.xsl", teeth(type, "negationInd=\"" + answer.getKey() + "\"", ""));
+                for (String name :
+                        List.of("Saneeritud", "Intaktne hammaskond", "Kõrge kaariese risk", "Mittekarioosne diagnoos"))
+                    assertEquals(
+                            1,
+                            page.rest().split(name + ": " + answer.getValue(), -1).length - 1,
+                            version + " " + type + " " + name + ": " + page.rest());
+            }
+    }
+
+    /** The page has its own "Saneeritud: ei" for the records of dental care. */
+    @Test
+    void thePageSaysThatTheMouthIsNotTreated() throws Exception {
+        assertTrue(render("8.0/main.xsl", teeth("29", "negationInd=\"true\"", ""))
+                .page()
+                .contains("Saneeritud: ei"));
+        assertTrue(render("8.0/main.xsl", teeth("29", "nullFlavor=\"UNK\"", ""))
+                .rest()
+                .contains("Saneeritud: " + NONE));
+    }
+
+    /** A finding of a tooth with a value is a diagnosis: denied it is no fact, and it never says that the teeth are intact. */
+    @ParameterizedTest
+    @ValueSource(strings = {"28", "32", "34"})
+    void aDiagnosisOfAToothDoesNotSayThatTheTeethAreIntact(String type) throws Exception {
+        String value = "<value xsi:type=\"CD\" code=\"AH4\" displayName=\"Hamba arenguhäire\"/>";
+        assertTrue(render("8.0/main.xsl", teeth(type, "negationInd=\"false\"", ""))
+                .page()
+                .contains("Intaktne hammaskond jah"));
+        Page page = render("8.0/main.xsl", teeth(type, "negationInd=\"false\"", value));
+        assertFalse(page.page().contains("Intaktne hammaskond"), page.page());
+        assertTrue(page.rest().contains("Hamba arenguhäire"), page.rest());
+        page = render("8.0/main.xsl", teeth(type, "negationInd=\"true\"", value));
+        assertFalse(
+                page.html().text().contains("Hamba arenguhäire"), page.html().text());
+        assertFalse(page.page().contains("Intaktne hammaskond"), page.page());
+        assertTrue(page.rest().contains("Mittekarioosne diagnoos: " + WORDS), page.rest());
     }
 }

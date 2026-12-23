@@ -206,8 +206,8 @@
 
   <!--
     An entry whose yes or no the page itself writes beside the question: whether a finding is negative, a movement clicks, teeth are
-    intact, a bitten person's animal is watched, a mother was treated. The page knows only "true" and "false"; the copy has these
-    words for 1 and 0 too.
+    intact, the mouth is treated, a bitten person's animal is watched, a mother was treated. The page knows only "true" and "false";
+    the copy has these words for 1 and 0 too. A finding of a tooth with a value is a diagnosis and no question: denied, it is no fact.
   -->
   <xsl:function name="fm:own-mark" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
@@ -220,7 +220,8 @@
              or $code = '51481005' and $e/parent::ns:entryRelationship
              or $code = '276396009' and $e/ns:methodCode/@code = ('109638009', '1284000')
              or $over = '298376001' and $e/ns:targetSiteCode/@code = ('362626009', '362627000') and $e/ns:methodCode/@code = ('109638009', '1284000')
-             or $over = '270479002' and $code = ('278651003', '251333000')
+             or $over = '270479002' and $code = ('278651003', '251333000') and empty($e/ns:value)
+             or $section = 'SUM' and $code = '90910008'
              or $code = '278430006'
              or $over = ('95898004', '31986002') and $code = '159828007'
              or $over = '288252009' and $code = ('416234007', '129429009', '69840006')
@@ -286,17 +287,44 @@
 
   <!--
     The decision of one entry: false is the consent and true the refusal. It is unclear when the entry has not one act with one mark,
-    or its act is unknown, planned, cancelled, stopped or paused, or something within it is denied. The certificates have the same rule.
+    or its act is unknown, planned, replaced, cancelled, stopped or paused, its end cannot be read, or something within it is denied. The certificates have the same rule.
   -->
   <xsl:function name="fm:decision" as="xs:string">
     <xsl:param name="entry" as="element()"/>
     <xsl:variable name="act" select="$entry/*[fm:is-statement(.)]"/>
     <xsl:sequence select="
         if (count($act) = 1 and count($entry//ns:act) = 1 and $act/self::ns:act[normalize-space(@negationInd) = ('true', 'false', '1', '0')] and not($entry//@nullFlavor[parent::ns:act or parent::ns:entry])
-            and not($act/@moodCode != 'EVN') and not($entry//ns:statusCode/@code/lower-case(normalize-space(.)) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'new'))
-            and (every $mark in $entry//@negationInd except $act/@negationInd satisfies fm:negation($mark/..) = fm:negation($act)))
+            and not($act/@moodCode != 'EVN') and not($entry//ns:statusCode/@code/lower-case(normalize-space(.)) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete', 'new'))
+            and not(fm:unread-end($act)) and (every $mark in $entry//@negationInd except $act/@negationInd satisfies fm:negation($mark/..) = fm:negation($act)))
         then fm:negation($act) else 'unclear'"/>
   </xsl:function>
+
+  <!-- The end of a decision, and whether there is one that nobody can read. NA, NI and PINF say that it has none. -->
+  <xsl:function name="fm:end" as="xs:string">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="normalize-space($act/ns:effectiveTime[1]/ns:high[1]/@value)"/>
+  </xsl:function>
+  <xsl:function name="fm:unread-end" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="exists($act/ns:effectiveTime/ns:high[if (fm:has(@value)) then not(fm:is-moment(@value)) else not(@nullFlavor = ('NA', 'NI', 'PINF'))])"/>
+  </xsl:function>
+  <!-- The page may be read on any day, so only a decision that had ended before the day of its document is said to have held. -->
+  <xsl:function name="fm:until" as="xs:string">
+    <xsl:param name="act" as="element()"/>
+    <xsl:variable name="end" select="fm:end($act)"/>
+    <xsl:variable name="written" select="substring(root($act)/ns:ClinicalDocument/ns:effectiveTime/(@value, ns:low/@value)[1], 1, 8)"/>
+    <xsl:sequence select="if ($end = '') then '' else (if (substring($end, 1, 8) lt $written) then ' (kehtis kuni ' else ' (kehtiv kuni ') || fm:time($end) || ')'"/>
+  </xsl:function>
+  <xsl:function name="fm:countries" as="xs:string">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="string-join(($e//ns:participantRole/ns:code/@displayName)[normalize-space(.)] ! normalize-space(.), ', ')"/>
+  </xsl:function>
+
+  <!--
+    Whether the decision has its line. From 7.0 on the certificates have none, and a refusal has the words, with its country, until
+    the publisher has said how it is to be read (controls-main-7.0.xsl). The page has the end of each consent beside its country.
+  -->
+  <xsl:variable name="fm:SAYS-DECISION" as="xs:boolean" select="true()"/>
 
   <!-- The decision of the document: that of all its entries, none when it has no mark at all, else unclear. -->
   <xsl:function name="fm:decided" as="xs:string">
@@ -329,11 +357,20 @@
     <xsl:variable name="decision" select="fm:decided($body)"/>
     <xsl:choose>
       <xsl:when test="$decision = 'none'"><li>Otsus: <xsl:value-of select="$fm:NONE"/></li></xsl:when>
-      <xsl:when test="$decision != 'unclear'"><li>Otsus: <xsl:value-of select="if ($decision = 'true') then 'keeldumine' else 'nõusolek'"/></li></xsl:when>
+      <xsl:when test="$decision != 'unclear' and $fm:SAYS-DECISION">
+        <xsl:variable name="acts" select="$body//ns:entry/ns:act"/>
+        <xsl:variable name="agree" select="count(distinct-values($acts ! fm:end(.))) = 1"/>
+        <li>Otsus: <xsl:value-of select="(if ($decision = 'true') then 'keeldumine' else 'nõusolek') || (if ($agree) then fm:until($acts[1]) else '')"/></li>
+        <!-- The page has the end of a consent beside its country, and nothing of a refusal. -->
+        <xsl:for-each select="$acts[not($agree)][$decision = 'true']">
+          <li>Riik: <xsl:value-of select="fm:countries(.)"/><xsl:if test="not(fm:countries(.))"><xsl:copy-of select="$fm:UNREADABLE"/></xsl:if><xsl:value-of select="fm:until(.)"/></li>
+        </xsl:for-each>
+      </xsl:when>
+      <xsl:when test="$decision = 'false'"/>
       <xsl:otherwise>
         <xsl:variable name="unclear" select="$body//ns:entry[fm:decision(.) != 'false']"/>
         <xsl:for-each select="$unclear, $body[empty($unclear)]">
-          <xsl:variable name="country" select="string-join((self::ns:entry//ns:participantRole/ns:code/@displayName)[normalize-space(.)] ! normalize-space(.), ', ')"/>
+          <xsl:variable name="country" select="string(self::ns:entry/fm:countries(.))"/>
           <li><xsl:value-of select="if ($country) then 'Riik: ' || $country || ' ' else 'Otsus: '"/><xsl:copy-of select="$fm:UNREADABLE"/></li>
         </xsl:for-each>
       </xsl:otherwise>
@@ -595,6 +632,11 @@
   <xsl:template match="table[fm:is-lab(.)]" mode="fm:clean" priority="2">
     <p><xsl:value-of select="$fm:UNMARKED"/></p>
     <xsl:next-match/>
+  </xsl:template>
+  <!-- The published page calls every finding of the code 278651003 "teeth intact: yes"; one with a value is a diagnosis. The list has it. -->
+  <xsl:template match="tr[normalize-space(fm:untagged(string(td[1]))) = 'Intaktne hammaskond']" mode="fm:clean" priority="2">
+    <xsl:param name="document" as="element()" tunnel="yes"/>
+    <xsl:if test="empty($document//ns:observation[ns:code/@code = '270479002']/ns:entryRelationship/ns:observation[ns:code/@code = '278651003'][ns:value])"><xsl:next-match/></xsl:if>
   </xsl:template>
   <xsl:function name="fm:is-lab" as="xs:boolean">
     <xsl:param name="table" as="element()"/>

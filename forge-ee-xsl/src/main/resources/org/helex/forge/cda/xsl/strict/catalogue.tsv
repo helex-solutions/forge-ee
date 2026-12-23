@@ -25,7 +25,7 @@ resource	2.0/main.xsl	2.0/referralAnswer.xsl	4bfdb8f558e2818d89d3e7a7fe2c4ee559f
 resource	2.0/main.xsl	2.0/stat.xsl	df1161fd09bc47c4aa9b88b735f235b0b55f07e22800e481330036f3122ec1e8
 resource	2.0/main.xsl	2.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8fe734f8c035cb4009a359039d53fd620
 resource	2.0/main.xsl	2.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
-resource	2.0/main.xsl	strict/controls-main.xsl	2833a960d1014d28c0435107a74920c09695006cc8d8db7b0b14c240a26a07dc
+resource	2.0/main.xsl	strict/controls-main.xsl	d07a205e97c9eef90a9ce81d6c6af65b4d89cf3fb824c11cc12856a965f73b66
 preline	2.0/main.xsl	class	text_content
 module	2.0/main.xsl	strict/controls-main.xsl
 select	2.0/main.xsl	id	mainTable
@@ -59,7 +59,7 @@ resource	3.0/main.xsl	3.0/stat.xsl	df1161fd09bc47c4aa9b88b735f235b0b55f07e22800e
 resource	3.0/main.xsl	3.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8fe734f8c035cb4009a359039d53fd620
 resource	3.0/main.xsl	3.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	3.0/main.xsl	3.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
-resource	3.0/main.xsl	strict/controls-main.xsl	2833a960d1014d28c0435107a74920c09695006cc8d8db7b0b14c240a26a07dc
+resource	3.0/main.xsl	strict/controls-main.xsl	d07a205e97c9eef90a9ce81d6c6af65b4d89cf3fb824c11cc12856a965f73b66
 preline	3.0/main.xsl	class	text_content
 module	3.0/main.xsl	strict/controls-main.xsl
 select	3.0/main.xsl	id	mainTable
@@ -204,7 +204,7 @@ resource	4.0/main.xsl	4.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	4.0/main.xsl	4.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	4.0/main.xsl	4.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	4.0/main.xsl	4.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	4.0/main.xsl	strict/controls-main.xsl	2833a960d1014d28c0435107a74920c09695006cc8d8db7b0b14c240a26a07dc
+resource	4.0/main.xsl	strict/controls-main.xsl	d07a205e97c9eef90a9ce81d6c6af65b4d89cf3fb824c11cc12856a965f73b66
 resource	4.0/main.xsl	strict/vocabularies-4.0.xsl	71a54e2721a4ae8020a514bdcfdb0a22465a2fce09d74dbdba86ed28c5eb8db1
 resource	4.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 preline	4.0/main.xsl	class	text_content
@@ -341,7 +341,7 @@ resource	5.0/main.xsl	5.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.0/main.xsl	5.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.0/main.xsl	5.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.0/main.xsl	5.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.0/main.xsl	strict/controls-main.xsl	2833a960d1014d28c0435107a74920c09695006cc8d8db7b0b14c240a26a07dc
+resource	5.0/main.xsl	strict/controls-main.xsl	d07a205e97c9eef90a9ce81d6c6af65b4d89cf3fb824c11cc12856a965f73b66
 resource	5.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.0/main.xsl	5.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.0/main.xsl	class	text_content
@@ -623,7 +623,7 @@ resource	5.1/main.xsl	5.1/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.1/main.xsl	5.1/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.1/main.xsl	5.1/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.1/main.xsl	5.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.1/main.xsl	strict/controls-main.xsl	2833a960d1014d28c0435107a74920c09695006cc8d8db7b0b14c240a26a07dc
+resource	5.1/main.xsl	strict/controls-main.xsl	d07a205e97c9eef90a9ce81d6c6af65b4d89cf3fb824c11cc12856a965f73b66
 resource	5.1/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.1/main.xsl	5.1/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.1/main.xsl	class	text_content
@@ -905,7 +905,7 @@ resource	5.2/main.xsl	5.2/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.2/main.xsl	5.2/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.2/main.xsl	5.2/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.2/main.xsl	5.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.2/main.xsl	strict/controls-main.xsl	2833a960d1014d28c0435107a74920c09695006cc8d8db7b0b14c240a26a07dc
+resource	5.2/main.xsl	strict/controls-main.xsl	d07a205e97c9eef90a9ce81d6c6af65b4d89cf3fb824c11cc12856a965f73b66
 resource	5.2/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.2/main.xsl	5.2/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	5.2/main.xsl	class	text_content
@@ -1292,7 +1292,7 @@ resource	6.0/main.xsl	6.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	6.0/main.xsl	6.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	6.0/main.xsl	6.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	6.0/main.xsl	6.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	6.0/main.xsl	strict/controls-main.xsl	2833a960d1014d28c0435107a74920c09695006cc8d8db7b0b14c240a26a07dc
+resource	6.0/main.xsl	strict/controls-main.xsl	d07a205e97c9eef90a9ce81d6c6af65b4d89cf3fb824c11cc12856a965f73b66
 resource	6.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	6.0/main.xsl	6.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	6.0/main.xsl	class	text_content
@@ -1970,11 +1970,12 @@ resource	7.0/main.xsl	7.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	7.0/main.xsl	7.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	7.0/main.xsl	7.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	7.0/main.xsl	7.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	7.0/main.xsl	strict/controls-main.xsl	2833a960d1014d28c0435107a74920c09695006cc8d8db7b0b14c240a26a07dc
+resource	7.0/main.xsl	strict/controls-main-7.0.xsl	e8adb8f5ce2da132fff5f188629f028f769e8a1860acd740b266484ebfcb000e
+resource	7.0/main.xsl	strict/controls-main.xsl	d07a205e97c9eef90a9ce81d6c6af65b4d89cf3fb824c11cc12856a965f73b66
 resource	7.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	7.0/main.xsl	7.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	7.0/main.xsl	class	text_content
-module	7.0/main.xsl	strict/controls-main.xsl
+module	7.0/main.xsl	strict/controls-main-7.0.xsl
 module	7.0/main.xsl	strict/vocabularies.xsl
 select	7.0/main.xsl	id	mainTable
 entry	7.0/saatekiri.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination with neither an alternative code nor a coded result has a row of its own, where the page gives its cells rowspan 0; the coded pathology result, the name of its examination and the adequacy of the specimen are shown for every document, for the clinical owner's approval (HTML policy rules 17 to 19)
@@ -2615,11 +2616,12 @@ resource	8.0/main.xsl	8.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	8.0/main.xsl	8.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	8.0/main.xsl	8.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	8.0/main.xsl	8.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	8.0/main.xsl	strict/controls-main.xsl	2833a960d1014d28c0435107a74920c09695006cc8d8db7b0b14c240a26a07dc
+resource	8.0/main.xsl	strict/controls-main-7.0.xsl	e8adb8f5ce2da132fff5f188629f028f769e8a1860acd740b266484ebfcb000e
+resource	8.0/main.xsl	strict/controls-main.xsl	d07a205e97c9eef90a9ce81d6c6af65b4d89cf3fb824c11cc12856a965f73b66
 resource	8.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	8.0/main.xsl	8.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	8.0/main.xsl	class	text_content
-module	8.0/main.xsl	strict/controls-main.xsl
+module	8.0/main.xsl	strict/controls-main-7.0.xsl
 module	8.0/main.xsl	strict/vocabularies.xsl
 select	8.0/main.xsl	id	mainTable
 entry	8.0/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample; a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25)
@@ -4053,11 +4055,12 @@ resource	9.0/main.xsl	9.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	9.0/main.xsl	9.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	9.0/main.xsl	9.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	9.0/main.xsl	9.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	9.0/main.xsl	strict/controls-main.xsl	2833a960d1014d28c0435107a74920c09695006cc8d8db7b0b14c240a26a07dc
+resource	9.0/main.xsl	strict/controls-main-7.0.xsl	e8adb8f5ce2da132fff5f188629f028f769e8a1860acd740b266484ebfcb000e
+resource	9.0/main.xsl	strict/controls-main.xsl	d07a205e97c9eef90a9ce81d6c6af65b4d89cf3fb824c11cc12856a965f73b66
 resource	9.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	9.0/main.xsl	9.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
 preline	9.0/main.xsl	class	text_content
-module	9.0/main.xsl	strict/controls-main.xsl
+module	9.0/main.xsl	strict/controls-main-7.0.xsl
 module	9.0/main.xsl	strict/vocabularies.xsl
 select	9.0/main.xsl	id	mainTable
 entry	9.0/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25)
