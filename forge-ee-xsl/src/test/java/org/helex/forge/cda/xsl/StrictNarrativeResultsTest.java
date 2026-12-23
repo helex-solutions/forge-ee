@@ -1,6 +1,7 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -143,7 +144,15 @@ class StrictNarrativeResultsTest {
                                 + withdrawn.replace(
                                         "<effectiveTime", "<statusCode code=\"nullified\"/><effectiveTime")),
                 entry);
-        assertEquals(MORE, below(entry, table(GASES) + withdrawn.replace("completed", "cancelled")), entry);
+        for (String result : new String[] {
+            withdrawn.replace("completed", "cancelled"),
+            withdrawn.replace("completed", "nullified"),
+            withdrawn.replace("completed", "canc\u200Belled"),
+            withdrawn.replaceFirst("(<observation\\b)(?=[^<]*>(?:(?!<observation).)*21\\.0)", "$1 negationInd=\"true\"")
+        }) {
+            assertNotEquals(withdrawn, result);
+            assertEquals("Vere gaasid: " + WORDS, below(entry, table(GASES) + result), entry + result);
+        }
         // Both at once.
         assertEquals(
                 "Naatrium: " + WORDS + " / " + MORE,

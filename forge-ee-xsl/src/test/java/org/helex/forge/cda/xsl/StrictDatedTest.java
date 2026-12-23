@@ -258,9 +258,20 @@ class StrictDatedTest {
             var page = page(table, change);
             assertEquals("03.04.2020", dayOf(page, "777"));
             assertEquals("10.04.2020", dayOf(page, "888"));
+            // Or the reader would take that day for the day of the sample.
+            assertEquals(1, page.text().split(OF_THE_DOCUMENT, -1).length - 1, page.text());
         }
         if (!oldest) return;
         assertEquals("05.04.2020", dayOf(page(table, dated), "888"));
+        assertFalse(page(table, dated).text().contains("dokumendi kuupäev."));
+        // Another result of the same parameter with that very day: the two would read as one.
+        if (table.time().equals(RESULT))
+            assertEquals("777 words", outcome(table, without.andThen(second -> {
+                Element relation = result(second).closest("entryRelationship"), other = relation.clone();
+                relation.after(other);
+                Element value = other.selectFirst("observation > value").text("999");
+                value.before("<effectiveTime value=\"20200410\"/>");
+            })));
         for (String none : List.of("", "20149999", "2020"))
             assertEquals("UNSAFE_FIDELITY", outcome(table, without.andThen(second -> date(second, none))), none);
         for (String other : List.of(SAMPLE, ANALYSIS, RESULT))
@@ -273,6 +284,8 @@ class StrictDatedTest {
                         }),
                         "with the time of the " + other);
     }
+
+    private static final String OF_THE_DOCUMENT = "kuupäev \\[ei ole märgitud\\]; tabelis on dokumendi kuupäev\\.";
 
     private static void date(Element entry, String date) {
         entry.ownerDocument().selectFirst("ClinicalDocument > effectiveTime").attr("value", date);

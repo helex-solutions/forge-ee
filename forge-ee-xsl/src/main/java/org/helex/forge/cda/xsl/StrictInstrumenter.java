@@ -713,6 +713,7 @@ final class StrictInstrumenter {
         if (undated != null) {
             fromTheDatedDocument(site, data.isEmpty());
             refuseWhen(next, undated, "a lab result without one time that its table is ordered by");
+            writeDated(table(site), read);
             writeAfterTable(
                     table(site), data + "urn:entry//urn:observation[urn:value[" + SAYS + "]] except (" + read + ")");
             return false;
@@ -956,6 +957,19 @@ final class StrictInstrumenter {
 
     private static void writeUnplaced(Element table, String sections, String by) {
         writeAfterTable(table, UNITS + "unplaced(" + sections + ", '" + by + "')");
+    }
+
+    /** After a table for the oldest documents, a line for each result that stands there under the date of the document. */
+    private static void writeDated(Element table, String results) {
+        Document doc = table.getOwnerDocument();
+        Element each = doc.createElementNS(XSL, "xsl:for-each");
+        each.setAttribute("select", UNITS + "dated-lines(" + results + ")");
+        Element line = doc.createElementNS(null, "p");
+        Element text = doc.createElementNS(XSL, "xsl:value-of");
+        text.setAttribute("select", ".");
+        line.appendChild(text);
+        each.appendChild(line);
+        table.getParentNode().insertBefore(each, table.getNextSibling());
     }
 
     /** After a lab table, the words for each of these results, with the name of its analysis (rule 26). */
