@@ -87,13 +87,18 @@
   <!-- What a time says. One given as a range is there, but the column has no place for it, unless both ends are on one day. -->
   <xsl:function name="ft:moment" as="xs:string">
     <xsl:param name="time" as="element()?"/>
-    <xsl:sequence select="if (normalize-space($time/@value)) then string($time/@value)
+    <xsl:sequence select="if (normalize-space($time/@value)) then (if (ft:no-day(normalize-space($time/@value))) then $ft:MANY else string($time/@value))
         else if ($time/*[local-name() = ('low', 'high', 'center', 'width')]/@value[normalize-space(.)]) then (ft:one-day($time), $ft:MANY)[1] else ''"/>
+  </xsl:function>
+  <!-- Whether a time of eight digits or more begins with no day of the calendar, such as 20149999. -->
+  <xsl:function name="ft:no-day" as="xs:boolean">
+    <xsl:param name="value" as="xs:string"/>
+    <xsl:sequence select="matches($value, '^[0-9]{8}') and not(replace(substring($value, 1, 8), '(....)(..)(..)', '$1-$2-$3') castable as xs:date)"/>
   </xsl:function>
   <xsl:function name="ft:one-day" as="xs:string?">
     <xsl:param name="time" as="element()"/>
     <xsl:variable name="ends" select="for $end in ('low', 'high') return normalize-space($time/*[local-name() = $end][1]/@value)"/>
-    <xsl:sequence select="$ends[1][matches(., '^[0-9]{8}')][substring(., 1, 8) = substring($ends[2], 1, 8)] ! substring(., 1, 8)"/>
+    <xsl:sequence select="$ends[1][matches(., '^[0-9]{8}') and not(ft:no-day(.))][substring(., 1, 8) = substring($ends[2], 1, 8)] ! substring(., 1, 8)"/>
   </xsl:function>
 
   <!-- The time of the sample nearest to a row: at an observation round it, from the inside out, else at the analysis. -->

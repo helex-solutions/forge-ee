@@ -684,7 +684,11 @@ class StrictCertificatesTest {
                 span,
                 "<effectiveTime><low value=\"20160701\"/></effectiveTime>",
                 "<effectiveTime><high value=\"20160701\"/></effectiveTime>",
-                "<effectiveTime><center value=\"20160701\"/></effectiveTime>")) {
+                "<effectiveTime><center value=\"20160701\"/></effectiveTime>",
+                // No day of the calendar, alone or as both ends.
+                "<effectiveTime value=\"20149999\"/>",
+                "<effectiveTime value=\"201402290800\"/>",
+                "<effectiveTime><low value=\"20149999\"/><high value=\"20149999\"/></effectiveTime>")) {
             String ranged = whole.replace("<effectiveTime value=\"20160602\"/>", range);
             assertEquals(words, cells(labTable(strict(utf8(ranged)))).get(4).get(0), range);
         }

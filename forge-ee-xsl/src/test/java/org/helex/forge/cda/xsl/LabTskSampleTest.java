@@ -274,6 +274,8 @@ class LabTskSampleTest {
                 "<ext:low value=\"20140401\"/><ext:high value=\"20140401235959\"/>", "01.04.2014",
                 "<ext:low value=\"201404012300\"/><ext:high value=\"201404020100\"/>", WORDS,
                 "<ext:low value=\"201404\"/><ext:high value=\"201404\"/>", WORDS,
+                "<ext:low value=\"20149999\"/><ext:high value=\"20149999\"/>", WORDS,
+                "<ext:low value=\"20140229\"/><ext:high value=\"201402291000\"/>", WORDS,
                 "<ext:low value=\"20140401\"/><ext:high nullFlavor=\"UNK\"/>", WORDS,
                 "<ext:high value=\"20140401\"/>", WORDS);
         for (String time : times.keySet()) {
@@ -286,6 +288,27 @@ class LabTskSampleTest {
             String own = "<effectiveTime>" + time.replace("ext:", "") + "</effectiveTime>";
             shown = lines(version, day.equals(WORDS) ? 1 : 0, undated("panel", sub("a", own + result("1", ""))));
             assertEquals("# " + day + " |", shown.get(0), own);
+        }
+    }
+
+    /** A time whose digits are no day of the calendar has the words, wherever it stands; the last of February is one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aTimeThatIsNoDateHasTheWords(String version) throws Exception {
+        Map<String, String> times =
+                Map.of("20149999", WORDS, "201402290800", WORDS, "00000000", WORDS, "20160229", "29.02.2016");
+        for (var time : times.entrySet()) {
+            int marked = time.getValue().equals(WORDS) ? 1 : 0;
+            String own = "<effectiveTime value=\"" + time.getKey() + "\"/>";
+            assertEquals(
+                    "# " + time.getValue() + " | VERI",
+                    lines(version, marked, analysis("panel", sample(time.getKey(), "B", "Veri") + result("1", "")))
+                            .get(0));
+            for (String parts : List.of(own + sub("a", result("1", "")), sub("a", own + result("1", ""))))
+                assertEquals(
+                        "# " + time.getValue() + " |",
+                        lines(version, marked, undated("panel", parts)).get(0),
+                        parts);
         }
     }
 

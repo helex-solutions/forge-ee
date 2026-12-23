@@ -141,19 +141,24 @@
     <xsl:param name="specimens" as="element()*"/>
     <xsl:sequence select="fl:moments(fl:path($specimens, 'ext:productOf/ext:process/ext:effectiveTime'))"/>
   </xsl:function>
-  <!-- What times say. One given as a range with both ends on one day is that day. Any other is there, but names no day: like
-       samples of several days it has the words. -->
+  <!-- What times say. One given as a range with both ends on one day is that day. Any other, and a time that is no day of the
+       calendar, is there but names no day: like samples of several days it has the words. -->
   <xsl:function name="fl:moments" as="xs:string*">
     <xsl:param name="times" as="element()*"/>
     <xsl:sequence select="for $time in $times return
-        if (normalize-space(fl:attr($time, 'value')) != '') then fl:attr($time, 'value')
+        if (normalize-space(fl:attr($time, 'value')) != '') then (if (fl:no-day(normalize-space(fl:attr($time, 'value')))) then $fl:RANGE else fl:attr($time, 'value'))
         else if ($time/*[local-name() = ('low', 'high', 'center', 'width')] ! normalize-space(fl:attr(., 'value')) != '') then (fl:one-day($time), $fl:RANGE)[1]
         else ()"/>
   </xsl:function>
   <xsl:function name="fl:one-day" as="xs:string?">
     <xsl:param name="time" as="element()"/>
     <xsl:variable name="ends" select="for $end in ('low', 'high') return string(($time/*[local-name() = $end] ! fl:attr(., 'value'))[1]) ! normalize-space(.)"/>
-    <xsl:sequence select="$ends[1][matches(., '^[0-9]{8}')][substring(., 1, 8) = substring($ends[2], 1, 8)] ! substring(., 1, 8)"/>
+    <xsl:sequence select="$ends[1][matches(., '^[0-9]{8}') and not(fl:no-day(.))][substring(., 1, 8) = substring($ends[2], 1, 8)] ! substring(., 1, 8)"/>
+  </xsl:function>
+  <!-- Whether a time of eight digits or more begins with no day of the calendar, such as 20149999. -->
+  <xsl:function name="fl:no-day" as="xs:boolean">
+    <xsl:param name="value" as="xs:string"/>
+    <xsl:sequence select="matches($value, '^[0-9]{8}') and not(replace(substring($value, 1, 8), '(....)(..)(..)', '$1-$2-$3') castable as xs:date)"/>
   </xsl:function>
   <xsl:variable name="fl:RANGE" as="xs:string" select="'a range'"/>
   <xsl:function name="fl:days" as="xs:string*">
