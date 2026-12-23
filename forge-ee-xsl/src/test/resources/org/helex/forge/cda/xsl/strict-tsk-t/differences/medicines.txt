@@ -1,0 +1,12 @@
+# A length has the unit of the document; the page always says days. One day is "päev".
+# Moments of the day stand in the order of the day, one the page does not know included.
+# A second course says its own length.
+- Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 1 päeva / Periood: 2 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Öösel: ei Hommikul: jah
++ Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 1 päev / Periood: 2 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Hommikul: jah / Öösel: ei / Pärast sööki: jah
+- Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 6 päeva / Periood: 1 päev / Perioodi kirjeldus: kuni valu möödub / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV
++ Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 6 wk / Periood: 1 mo / Perioodi kirjeldus: kuni valu möödub / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV
+- Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 10 päeva / Periood: 8 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV
++ Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 10 [ei ole märgitud] / Periood: 8 [ei ole märgitud] / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV
+- Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Ühekordne annus: 2 tbl / Manustamiskordi: 2 PV / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV
++ Annustamine: Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 7 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV / Ühekordne annus: 2 tbl / Manustamiskordi: 2 PV / Ravikuuri tüüp: Fikseeritud / Ravikuuri pikkus: 3 päeva / Ühekordne annus: 1 tbl / Manustamiskordi: 2 PV
+== lab

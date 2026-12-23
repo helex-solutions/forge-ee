@@ -1,0 +1,46 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "lines",
+        "raw": "lines"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "rida 01 tekstiga rida 02 tekstiga rida 03 tekstiga rida 04 tekstiga rida 05 teksti...",
+          "raw": "rida 01 tekstiga\n                                          rida 02 tekstiga\n                                          rida 03 tekstiga\n                                          rida 04 tekstiga\n                                          rida 05 teksti..."
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "time": null
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse tõlgendus: rida 01 tekstiga rida 02 tekstiga rida 03 tekstiga rida 04 tekstiga ri...",
+        "raw": "Tulemuse tõlgendus: rida 01 tekstiga\n                                             rida 02 tekstiga\n                                             rida 03 tekstiga\n                                             rida 04 tekstiga\n                                             ri..."
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

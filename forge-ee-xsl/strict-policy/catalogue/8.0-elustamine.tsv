@@ -1,0 +1,158 @@
+# 8.0/elustamine.xsl strict classification: read site by site against the page CSS. The page has no laboratory table, no clinical control and
+# no abnormal mark, so it needs no flag. The classes that the page uses hide nothing.
+# Proposed 2026-12-22 for the owner's approval with the pull request that adds it.
+entry	8.0/elustamine.xsl	pilot	ambulance card with the resuscitation card, single-file version; the same stylesheet in 6.1 to 9.0 but for its output setting. No published sample names it, so it is compared on the ambulance card that the standard publishes for 8.0. A module gives every measurement a column, puts paralysis, the witness of the arrest and the date of a handover right, has one shock, pacing, state and blood pressure where the page would mix two, dates the times of another day, and shows after the page what it leaves out; known limits: the text of a section stands there whole, also when it says what the entries say or have denied; the page writes the print time, which the strict page leaves out; PROPOSED 2026-12-22 for the clinical owner's approval
+module	strict/controls-resuscitation.xsl	forge-owned: the published templates draw the page from a copy of the document; the header names each place where the page differs
+site	8.0/elustamine.xsl	27	meta	DROP	page metadata
+site	8.0/elustamine.xsl	28	script	DROP	print function; strict output runs no script
+site	8.0/elustamine.xsl	29	style	DROP	page stylesheet; it hides nothing
+site	8.0/elustamine.xsl	44	style	DROP	page stylesheet for print; it hides nothing
+site	8.0/elustamine.xsl	58	div	KEEP	second title of the card	font-size:8px	the title is short and stands in full; only its letters are small
+site	8.0/elustamine.xsl	60	td	KEEP	place of the number of the card in its cell	vertical-align:middle
+site	8.0/elustamine.xsl	102	span	KEEP	space after a label	padding-right:5px;
+site	8.0/elustamine.xsl	120	div	KEEP	layout width of a part of the page	width:100%
+site	8.0/elustamine.xsl	124	div	KEEP	least height of a part of the page	min-height:120px;
+site	8.0/elustamine.xsl	405	table	KEEP	line between two parts of the page	border-bottom:1px solid #000
+site	8.0/elustamine.xsl	407	td	KEEP	layout width of a column	width:55px
+site	8.0/elustamine.xsl	453	td	KEEP	layout width of a column	width:300px
+site	8.0/elustamine.xsl	454	span	KEEP	label and value of the resuscitation; layout size	width:35px;height:14px !important;	the height is that of one line; the strict page lets a longer value grow
+site	8.0/elustamine.xsl	469	span	KEEP	label and value of the resuscitation; layout size	width:25px;height:14px !important;	the height is that of one line; the strict page lets a longer value grow
+site	8.0/elustamine.xsl	476	td	KEEP	layout width of a column	width:300px
+site	8.0/elustamine.xsl	477	span	KEEP	label or value; layout width	width:35px
+site	8.0/elustamine.xsl	483	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	501	td	KEEP	layout width of a column	width:300px
+site	8.0/elustamine.xsl	502	span	KEEP	label or value; layout width	width:60px
+site	8.0/elustamine.xsl	521	span	KEEP	label or value; layout width	width:55px
+site	8.0/elustamine.xsl	537	span	KEEP	space after a label	padding-right:3px;
+site	8.0/elustamine.xsl	565	span	KEEP	space after a label	padding-right:3px;
+site	8.0/elustamine.xsl	610	td	KEEP	layout width of a column	width:23px
+site	8.0/elustamine.xsl	618	td	KEEP	layout width of a column	width:70px
+site	8.0/elustamine.xsl	628	td	KEEP	layout width of a column	width:20px
+site	8.0/elustamine.xsl	728	td	KEEP	layout width of a column	width:50px
+site	8.0/elustamine.xsl	738	td	KEEP	layout width of a column	width:23px
+site	8.0/elustamine.xsl	748	td	KEEP	layout width of a column	width:25px
+site	8.0/elustamine.xsl	800	span	KEEP	space after a label	padding-right:3px;
+site	8.0/elustamine.xsl	876	table	KEEP	layout width of a table	width: 291px;
+site	8.0/elustamine.xsl	878	td	KEEP	layout width of a column	width:86px
+site	8.0/elustamine.xsl	1117	table	KEEP	layout width of a table	width: 291px;
+site	8.0/elustamine.xsl	1419	table	KEEP	layout width of a table	width: 291px;
+site	8.0/elustamine.xsl	1605	table	KEEP	layout width of a table	width: 291px;
+site	8.0/elustamine.xsl	1820	table	KEEP	layout width of a table	width: 291px;
+site	8.0/elustamine.xsl	2065	table	KEEP	layout width of a table	width: 291px;
+site	8.0/elustamine.xsl	2067	td	KEEP	layout width of a column	width:86px
+site	8.0/elustamine.xsl	2205	table	KEEP	layout width of a table	width: 291px;
+site	8.0/elustamine.xsl	2395	table	KEEP	layout width of a table	width: 292px
+site	8.0/elustamine.xsl	2397	td	KEEP	layout width of a column	width:86px
+site	8.0/elustamine.xsl	2457	span	KEEP	space after a label	padding-right:5px;
+site	8.0/elustamine.xsl	2599	table	KEEP	least height of a part of the page	min-height:45px;
+site	8.0/elustamine.xsl	2601	td	KEEP	layout width of a column	width:15px
+site	8.0/elustamine.xsl	2703	span	KEEP	space after a label	padding-right:3px;
+site	8.0/elustamine.xsl	2728	span	KEEP	label or value; layout width	width:100%
+site	8.0/elustamine.xsl	2738	span	KEEP	label or value; layout width	width:115px
+site	8.0/elustamine.xsl	2746	span	KEEP	label and value of the resuscitation; layout size	width:286px;display:inline-block;height:12px	the height is that of one line; the strict page lets a longer value grow
+site	8.0/elustamine.xsl	2747	span	KEEP	label or value; layout width	width:115px
+site	8.0/elustamine.xsl	2754	span	KEEP	label or value; layout width	width:80px
+site	8.0/elustamine.xsl	2764	span	KEEP	label and value of the resuscitation; layout size	width:286px;display:inline-block;height:12px	the height is that of one line; the strict page lets a longer value grow
+site	8.0/elustamine.xsl	2765	span	KEEP	label or value; layout width	width:115px
+site	8.0/elustamine.xsl	2772	span	KEEP	label or value; layout width	width:80px
+site	8.0/elustamine.xsl	2782	span	KEEP	label and value of the resuscitation; layout size	width:286px;display:inline-table;height:12px	the height is that of one line; the strict page lets a longer value grow
+site	8.0/elustamine.xsl	2790	span	KEEP	label or value; layout width	width:300px;display:inline-table
+site	8.0/elustamine.xsl	2791	span	KEEP	label or value; layout width	width:80px
+site	8.0/elustamine.xsl	2803	table	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	2806	span	KEEP	space after a label	padding-right:3px
+site	8.0/elustamine.xsl	2815	table	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	2818	span	KEEP	label or value; layout width	width:85px
+site	8.0/elustamine.xsl	2824	span	KEEP	space after a label	padding-right:3px
+site	8.0/elustamine.xsl	2830	span	KEEP	space after a label	padding-right:3px
+site	8.0/elustamine.xsl	2840	table	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	2842	td	KEEP	layout width of a column	width:330px
+site	8.0/elustamine.xsl	2843	span	KEEP	label and value of the resuscitation; layout size	width:240px;height:13px !important	the height is that of one line; the strict page lets a longer value grow
+site	8.0/elustamine.xsl	2848	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	2853	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	2854	span	KEEP	label or value; layout width	width:85px
+site	8.0/elustamine.xsl	2859	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	2864	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	2865	span	KEEP	label or value; layout width	width:85px
+site	8.0/elustamine.xsl	2870	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	2875	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	2880	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	2885	td	KEEP	line between two parts of the page	border-left:1px solid #000
+site	8.0/elustamine.xsl	2886	table	KEEP	layout width of a table	width:270px
+site	8.0/elustamine.xsl	2895	tr	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	2897	span	KEEP	label or value; layout width	width:80px
+site	8.0/elustamine.xsl	2898	span	KEEP	label or value; layout width	width:60px
+site	8.0/elustamine.xsl	2904	span	KEEP	label or value; layout width	width:55px
+site	8.0/elustamine.xsl	2911	span	KEEP	label or value; layout width	width:55px
+site	8.0/elustamine.xsl	2913	span	KEEP	label or value; layout width	width:35px
+site	8.0/elustamine.xsl	2919	span	KEEP	label or value; layout width	width:25px
+site	8.0/elustamine.xsl	2926	span	KEEP	label or value; layout width	width:55px
+site	8.0/elustamine.xsl	2938	td	KEEP	line between two parts of the page	border-left:1px solid #000
+site	8.0/elustamine.xsl	2939	span	KEEP	space after a label	padding-right:5px
+site	8.0/elustamine.xsl	2955	span	KEEP	label or value; layout width	width:60px
+site	8.0/elustamine.xsl	2960	span	KEEP	label or value; layout width	width:60px
+site	8.0/elustamine.xsl	2965	span	KEEP	label or value; layout width	width:60px
+site	8.0/elustamine.xsl	2977	table	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	2980	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	2989	table	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	2992	span	KEEP	label or value; layout width	width:80px
+site	8.0/elustamine.xsl	3024	table	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	3027	span	KEEP	label or value; layout width	width:170px
+site	8.0/elustamine.xsl	3028	span	KEEP	label or value; layout width	width:100px
+site	8.0/elustamine.xsl	3029	span	KEEP	label or value; layout width	width:80px
+site	8.0/elustamine.xsl	3034	span	KEEP	label or value; layout width	width:40px
+site	8.0/elustamine.xsl	3042	span	KEEP	label or value; layout width	width:95px
+site	8.0/elustamine.xsl	3043	span	KEEP	label or value; layout width	width:80px
+site	8.0/elustamine.xsl	3053	span	KEEP	label or value; layout width	width:70px
+site	8.0/elustamine.xsl	3054	span	KEEP	label or value; layout width	width:190px
+site	8.0/elustamine.xsl	3067	span	KEEP	label or value; layout width	width:80px
+site	8.0/elustamine.xsl	3076	table	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	3079	span	KEEP	label or value; layout width	width:90px
+site	8.0/elustamine.xsl	3080	span	KEEP	label or value; layout width	width:40px
+site	8.0/elustamine.xsl	3092	span	KEEP	label or value; layout width	width:70px
+site	8.0/elustamine.xsl	3093	span	KEEP	label or value; layout width	width:40px
+site	8.0/elustamine.xsl	3098	span	KEEP	label or value; layout width	width:105px
+site	8.0/elustamine.xsl	3099	span	KEEP	label or value; layout width	width:40px
+site	8.0/elustamine.xsl	3104	span	KEEP	label or value; layout width	width:110px
+site	8.0/elustamine.xsl	3113	table	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	3116	span	KEEP	label or value; layout width	width:70px
+site	8.0/elustamine.xsl	3120	span	KEEP	question about help called, at the right of the line	float:right;height:12px	the text only moves within its line; nothing overlaps
+site	8.0/elustamine.xsl	3121	span	KEEP	space after a label	padding-right:3px
+site	8.0/elustamine.xsl	3122	span	KEEP	label or value; layout width	width:20px
+site	8.0/elustamine.xsl	3132	span	KEEP	label or value; layout width	width:70px
+site	8.0/elustamine.xsl	3144	table	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	3147	span	KEEP	label or value; layout width	width:200px
+site	8.0/elustamine.xsl	3152	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3153	span	KEEP	label or value; layout width	width:70px
+site	8.0/elustamine.xsl	3158	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3165	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3166	span	KEEP	label or value; layout width	width:70px
+site	8.0/elustamine.xsl	3171	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3178	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3185	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3192	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3193	span	KEEP	label or value; layout width	width:70px
+site	8.0/elustamine.xsl	3204	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3211	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3218	td	KEEP	line between two parts of the page	border-left:1px solid #000
+site	8.0/elustamine.xsl	3219	span	KEEP	label or value; layout width	width:190px
+site	8.0/elustamine.xsl	3224	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3225	span	KEEP	label or value; layout width	width:70px
+site	8.0/elustamine.xsl	3230	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3237	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3238	span	KEEP	label or value; layout width	width:70px
+site	8.0/elustamine.xsl	3243	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3250	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3257	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3264	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3265	span	KEEP	label or value; layout width	width:70px
+site	8.0/elustamine.xsl	3276	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3283	span	KEEP	label or value; layout width	width:75px
+site	8.0/elustamine.xsl	3301	table	KEEP	least height of a part of the page	min-height:45px;
+site	8.0/elustamine.xsl	3303	td	KEEP	layout width of a column	width:15px
+site	8.0/elustamine.xsl	3304	div	KEEP	label of the medicines given in the resuscitation; colour of a label	background-color:#EBF1DE	the colour marks labels alone and no value
+site	8.0/elustamine.xsl	3422	table	KEEP	line between two parts of the page	border-top:1px solid #000
+site	8.0/elustamine.xsl	3425	span	KEEP	label or value; layout width	width:80px
+site	8.0/elustamine.xsl	3565	table	KEEP	layout width of a table	width: 455px;
+site	8.0/elustamine.xsl	3568	span	KEEP	space after a label	padding-right:3px;
+site	8.0/elustamine.xsl	3705	table	KEEP	layout width of a table	width: 140px;
+site	strict/controls-resuscitation.xsl	128	element	KEEP	an element of the copy of the document, which is no part of the page

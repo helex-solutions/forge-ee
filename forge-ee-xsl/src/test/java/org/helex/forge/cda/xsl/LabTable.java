@@ -30,6 +30,9 @@ final class LabTable {
 
     record Result(String value, boolean abnormal, boolean bold) {}
 
+    /** What the renderer writes for a part that cannot be shown; every document of these tests is Estonian. */
+    static final String WORDS = StrictParts.Words.EST.part;
+
     private static final String MARKER = " (!)";
     private static final String INDENT = "    ";
     static final List<String> HEADER = List.of("Analüüs", "Tulemus", "Ühik", "Ref.väärtus", "Kinnitamise aeg");
@@ -118,7 +121,7 @@ final class LabTable {
                     int shape = result.hasAttr("colspan") ? Integer.parseInt(result.attr("colspan")) : 1;
                     boolean preline = preline(result, prelineClasses);
                     List<Result> results = new ArrayList<>();
-                    if (level == 3) {
+                    if (level == 3 || seen(result, preline).equals(WORDS)) {
                         results.add(result(result, preline));
                     } else {
                         for (Element div : result.children()) {
@@ -298,7 +301,8 @@ final class LabTable {
     }
 
     /** Field edits a correction may declare: {@code FIELD: FROM => TO}. */
-    static final List<String> FIELDS = List.of("date", "time", "result", "flag", "remark", "name");
+    static final List<String> FIELDS =
+            List.of("date", "time", "result", "flag", "remark", "name", "reference", "unshown");
 
     /** One declared edit of the published table. */
     record Edit(String field, String from, String to) {}
@@ -317,6 +321,10 @@ final class LabTable {
             String item = raw.strip();
             int colon = item.indexOf(": ");
             String field = colon < 0 ? "" : item.substring(0, colon);
+            if (item.equals("unshown table")) {
+                edits.add(new Edit("table", "", ""));
+                continue;
+            }
             if (field.equals("base")) {
                 base = item.substring(colon + 2).strip();
             } else if (FIELDS.contains(field)) {
@@ -340,11 +348,16 @@ final class LabTable {
     /**
      * The table with each edit applied to every field equal to its {@code from}: a group date, a row time, a result
      * value, a result's flag (by its value), a remark ({@code -} removes the row) or a row name. An edit that matches
-     * nothing is an error, so a stale declaration cannot pass.
+     * nothing is an error, so a stale declaration cannot pass. {@code unshown: ROW => result, reference, time} puts the
+     * words into those cells of the row with that name, without a mark; {@code unshown table} takes the tables away.
      */
     static List<Block> edited(List<Block> blocks, List<Edit> edits) {
         List<Block> out = blocks;
         for (Edit edit : edits) {
+            if (edit.field().equals("table")) {
+                out = List.of();
+                continue;
+            }
             int[] hits = {0};
             List<Block> next = new ArrayList<>();
             for (Block block : out) {
@@ -374,7 +387,11 @@ final class LabTable {
                             }
                             continue;
                         }
-                        String name = row.name(), time = row.time();
+                        String name = row.name(), time = row.time(), reference = row.reference();
+                        if (edit.field().equals("reference") && edit.from().equals(reference)) {
+                            reference = edit.to();
+                            hits[0]++;
+                        }
                         if (edit.field().equals("name") && edit.from().equals(name)) {
                             name = edit.to();
                             hits[0]++;
@@ -395,7 +412,18 @@ final class LabTable {
                             }
                             results.add(r);
                         }
-                        rows.add(new Row(row.level(), row.shape(), name, results, row.unit(), row.reference(), time));
+                        if (edit.field().equals("unshown") && edit.from().equals(row.name())) {
+                            for (String cell : edit.to().split(", ")) {
+                                hits[0]++;
+                                switch (cell) {
+                                    case "result" -> results = List.of(new Result(WORDS, false, false));
+                                    case "reference" -> reference = WORDS;
+                                    case "time" -> time = WORDS;
+                                    default -> throw new IllegalArgumentException("no such cell: " + cell);
+                                }
+                            }
+                        }
+                        rows.add(new Row(row.level(), row.shape(), name, results, row.unit(), reference, time));
                     }
                     groups.add(new Group(date, rows));
                 }
@@ -405,6 +433,18 @@ final class LabTable {
             out = next;
         }
         return out;
+    }
+
+    /** How many cells hold the words. */
+    static int unshown(List<Block> blocks) {
+        int count = 0;
+        for (Block block : blocks)
+            for (Group group : block.groups())
+                for (Row row : group.rows())
+                    for (String cell : new String[] {
+                        row.results().isEmpty() ? null : row.results().get(0).value(), row.reference(), row.time()
+                    }) if (WORDS.equals(cell)) count++;
+        return count;
     }
 
     static String describe(List<Block> blocks) {

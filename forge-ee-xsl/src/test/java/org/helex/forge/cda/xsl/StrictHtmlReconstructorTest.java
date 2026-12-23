@@ -48,12 +48,30 @@ class StrictHtmlReconstructorTest {
     }
 
     private static String reconstruct(String input) {
-        return StrictHtmlReconstructor.reconstruct(
-                input.getBytes(StandardCharsets.UTF_8), 1 << 16, 1 << 16, NONCE, ENTRY);
+        return page(input).html();
     }
 
+    private static StrictHtmlReconstructor.Page page(String input) {
+        return StrictHtmlReconstructor.reconstruct(
+                input.getBytes(StandardCharsets.UTF_8), 1 << 16, 1 << 16, NONCE, ENTRY, StrictParts.Words.EST);
+    }
+
+    /** What {@link #failure} answers when a part of the page gave way and the rest is shown. */
+    private static final String PART = "PART";
+
+    /** Why a page was refused, or {@link #PART}. Most problems of a page are found before this step (StrictRenderTest). */
     private static String failure(String input) {
-        return assertThrows(CdaXmlException.class, () -> reconstruct(input)).getMessage();
+        StrictHtmlReconstructor.Page page;
+        try {
+            page = page(input);
+        } catch (CdaXmlException ex) {
+            return ex.getMessage();
+        }
+        assertTrue(page.parts() > 0, () -> "shown: " + page.html());
+        String text = Jsoup.parse(page.html()).body().text();
+        assertTrue(text.startsWith(StrictParts.Words.EST.topLine), text);
+        assertEquals(page.parts() + 2, text.split(java.util.regex.Pattern.quote("[ei saa töödelda]"), -1).length, text);
+        return PART;
     }
 
     @Test
@@ -97,13 +115,17 @@ class StrictHtmlReconstructorTest {
             "<p data-forge-strict='R000000000002'>x</p>",
             "<p" + mark("R00000000000f") + ">x</p>",
             // a record moved to another tag
-            "<span" + mark("R000000000002") + ">x</span>",
+            "<span" + mark("R000000000002") + ">x</span>"
+        }) {
+            assertEquals("UNSAFE_FIDELITY", failure(forged), forged);
+        }
+        for (String other : new String[] {
             // a CONTROL record on something other than a checkbox or radio
             "<input type=text" + mark("R000000000003") + ">",
             "<img alt=x src='data:image/png;base64,AAAA'" + mark("R000000000004") + ">",
             "<img alt=x src='https://example.test/x.png'" + mark("R000000000004") + ">"
         }) {
-            assertEquals("UNSAFE_FIDELITY", failure(forged), forged);
+            assertEquals(PART, failure(other), other);
         }
     }
 
@@ -112,26 +134,31 @@ class StrictHtmlReconstructorTest {
         for (String value : new String[] {
             "<input type='checkbox'>",
             "<img src='data:image/png;base64," + PNG + "'>",
+            "<details>clinical text</details>",
+            "<select><option>a</select>",
+            "<p>before<plaintext>after</p>",
+            "<textarea>clinical text</textarea>"
+        }) {
+            assertEquals("UNSAFE_FIDELITY", failure(value), value);
+        }
+        for (String hidden : new String[] {
             "<p class='show-in-print'>clinical text</p>",
             "<p style='display: NONE'>clinical text</p>",
             "<p style='visibility:hidden'>clinical text</p>",
             "<p id='print-select'>clinical text</p>",
             "<p hidden>clinical text</p>",
-            "<details>clinical text</details>",
-            "<select><option>a</select>",
-            "<p>before<plaintext>after</p>",
-            "<textarea>clinical text</textarea>",
             // A CSS comment or escape hides as well as the plain declaration: such a style counts as hiding.
             "<p style='display:/**/none'>clinical text</p>",
             "<p style='display:\\6e one'>clinical text</p>",
             "<p style='content-visibility:\thidden'>clinical text</p>"
         }) {
-            assertEquals("UNSAFE_FIDELITY", failure(value), value);
+            assertEquals(PART, failure(hidden), hidden);
+            assertFalse(reconstruct(hidden).contains("clinical text"), hidden);
         }
     }
 
     @Test
-    void aTableSpanIsCarriedExactlyOrTheRenderFails() {
+    void aTableSpanIsCarriedExactlyOrTheTableGivesWay() {
         var cell = Jsoup.parse(reconstruct("<table><tr><td rowspan=' 3 ' colspan='02'>x</td></tr></table>"))
                 .selectFirst("td");
         assertEquals("3", cell.attr("rowspan"));
@@ -146,7 +173,8 @@ class StrictHtmlReconstructorTest {
                     span[0]);
         }
         for (String span : new String[] {"0", "000", "101", "0101", "1000", "", "2x", "-1", "1e2", "\u20032"}) {
-            assertEquals("UNSAFE_FIDELITY", failure("<table><tr><td rowspan='" + span + "'>x</td></tr></table>"), span);
+            // Which column a later value stands under depends on it, so no cell of the table can stay.
+            assertEquals(PART, failure("<table><tr><td rowspan='" + span + "'>x</td></tr></table>"), span);
         }
     }
 
@@ -250,14 +278,14 @@ class StrictHtmlReconstructorTest {
         String cell = "<table><tr><td class='red-left-border'" + mark("R00000000000b") + ">Süda</td></tr></table>";
         assertTrue(reconstruct(cell).contains("<td>Süda (!)</td>"));
         assertTrue(reconstruct(cell.replace("red-left-border", "x")).contains("<td>Süda</td>"));
-        assertEquals("UNSAFE_FIDELITY", failure(cell.replace(mark("R00000000000b"), "")));
+        assertEquals(PART, failure(cell.replace(mark("R00000000000b"), "")));
         // The older epicrises mark a lab result on a span inside its cell.
         String span = "<table><tr><td>1 <span class='red-left-border'" + mark("R00000000000c")
                 + "><b>361</b></span></td></tr></table>";
         assertEquals(
                 "1 361 (!)", Jsoup.parse(reconstruct(span)).selectFirst("td").text());
-        assertEquals("UNSAFE_FIDELITY", failure(span.replace(mark("R00000000000c"), "")));
-        assertEquals("UNSAFE_FIDELITY", failure("<p class='red-left-border'" + mark("R000000000002") + ">x</p>"));
+        assertEquals(PART, failure(span.replace(mark("R00000000000c"), "")));
+        assertEquals(PART, failure("<p class='red-left-border'" + mark("R000000000002") + ">x</p>"));
         // The lab module writes the same marker.
         try (var in = CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + "strict/labs.xsl")) {
             assertTrue(new String(in.readAllBytes(), StandardCharsets.UTF_8)
@@ -298,27 +326,24 @@ class StrictHtmlReconstructorTest {
                             + java.util.Base64.getEncoder().encodeToString(png) + "'" + mark("R000000000004") + "></p>")
                     .getBytes(StandardCharsets.UTF_8);
             if (size == 262_144) {
-                String html = StrictHtmlReconstructor.reconstruct(input, 1 << 20, 1 << 20, NONCE, ENTRY);
+                String html = StrictHtmlReconstructor.reconstruct(
+                                input, 1 << 20, 1 << 20, NONCE, ENTRY, StrictParts.Words.EST)
+                        .html();
                 assertEquals(1, Jsoup.parse(html).select("img").size());
             } else {
                 assertEquals(
-                        "UNSAFE_FIDELITY",
-                        assertThrows(
-                                        CdaXmlException.class,
-                                        () -> StrictHtmlReconstructor.reconstruct(
-                                                input, 1 << 20, 1 << 20, NONCE, ENTRY))
-                                .getMessage());
+                        1,
+                        StrictHtmlReconstructor.reconstruct(
+                                        input, 1 << 20, 1 << 20, NONCE, ENTRY, StrictParts.Words.EST)
+                                .parts());
             }
         }
-        // A JPEG signature under a PNG type, and a PNG with non-canonical Base64 padding, fail.
+        // A JPEG signature under a PNG type, and a PNG with non-canonical Base64 padding, give way.
         for (String src : new String[] {
             "data:image/png;base64," + java.util.Base64.getEncoder().encodeToString(jpeg),
             "data:image/png;base64," + PNG.replace("==", "=")
         }) {
-            assertEquals(
-                    "UNSAFE_FIDELITY",
-                    failure("<p><img alt=x src='" + src + "'" + mark("R000000000004") + "></p>"),
-                    src);
+            assertEquals(PART, failure("<p><img alt=x src='" + src + "'" + mark("R000000000004") + "></p>"), src);
         }
     }
 
@@ -330,20 +355,21 @@ class StrictHtmlReconstructorTest {
                 assertThrows(
                                 CdaXmlException.class,
                                 () -> StrictHtmlReconstructor.reconstruct(
-                                        source, source.length - 1, 8192, NONCE, ENTRY))
+                                        source, source.length - 1, 8192, NONCE, ENTRY, StrictParts.Words.EST))
                         .getMessage());
         assertEquals(
                 "LIMIT_EXCEEDED",
                 assertThrows(
                                 CdaXmlException.class,
-                                () -> StrictHtmlReconstructor.reconstruct(source, 8192, 20, NONCE, ENTRY))
+                                () -> StrictHtmlReconstructor.reconstruct(
+                                        source, 8192, 20, NONCE, ENTRY, StrictParts.Words.EST))
                         .getMessage());
         assertEquals(
                 "RENDER_FAILED",
                 assertThrows(
                                 CdaXmlException.class,
                                 () -> StrictHtmlReconstructor.reconstruct(
-                                        new byte[] {(byte) 0xc3}, 8192, 8192, NONCE, ENTRY))
+                                        new byte[] {(byte) 0xc3}, 8192, 8192, NONCE, ENTRY, StrictParts.Words.EST))
                         .getMessage());
         assertEquals("LIMIT_EXCEEDED", failure("<div>".repeat(300) + "deep"));
     }
@@ -369,7 +395,7 @@ class StrictHtmlReconstructorTest {
                 doc.selectFirst("p > b").text());
         assertTrue(doc.select("[style]").isEmpty());
         for (String style : new String[] {"padding-top:-20px", "padding:0px", "color:brown;background:brown"})
-            assertEquals("UNSAFE_FIDELITY", failure("<p style='" + style + "'>1</p>"), style);
+            assertEquals(PART, failure("<p style='" + style + "'>1</p>"), style);
     }
 
     /** A missing result compared with a reference "differs" from it, but a red colour on no text shows nothing. */
@@ -420,7 +446,7 @@ class StrictHtmlReconstructorTest {
             "<ns:table>1</ns:table>",
             "<a:b:content>1</a:b:content>"
         }) assertEquals("UNSAFE_FIDELITY", failure("<p>" + joined + "</p>"), joined);
-        assertEquals("UNSAFE_FIDELITY", failure("<p><ns:content style='display:none'>1</ns:content></p>"));
+        assertEquals(PART, failure("<p><ns:content style='display:none'>1</ns:content></p>"));
     }
 
     @Test
@@ -430,11 +456,11 @@ class StrictHtmlReconstructorTest {
         assertEquals("Sugu: naine", doc.selectFirst("table td").text());
         assertTrue(doc.select("[style]").isEmpty());
         for (String style : new String[] {"font-size:1px", "font-size:12%", "line-height:0", "line-height:1px"})
-            assertEquals("UNSAFE_FIDELITY", failure("<p style='" + style + "'>1</p>"), style);
+            assertEquals(PART, failure("<p style='" + style + "'>1</p>"), style);
     }
 
     @Test
-    void anInlineStyleOutsideTheAllowlistFails() {
+    void aPartWithAnInlineStyleOutsideTheAllowlistGivesWay() {
         for (String style : new String[] {
             "font-size:0",
             "opacity:0",
@@ -463,10 +489,9 @@ class StrictHtmlReconstructorTest {
             "x[;display:block;]",
             "display:block;x]"
         }) {
-            assertEquals("UNSAFE_FIDELITY", failure("<p>1<span style='" + style + "'>0</span></p>"), style);
+            assertEquals(PART, failure("<p>1<span style='" + style + "'>0</span></p>"), style);
             // On a KEEP site as well: a template-built style reaches the page there.
-            assertEquals(
-                    "UNSAFE_FIDELITY", failure("<p" + mark("R000000000002") + " style='" + style + "'>1</p>"), style);
+            assertEquals(PART, failure("<p" + mark("R000000000002") + " style='" + style + "'>1</p>"), style);
         }
     }
 
@@ -503,21 +528,21 @@ class StrictHtmlReconstructorTest {
                 Jsoup.parse(reconstruct("<p style='display:block'>1</p>"))
                         .body()
                         .html());
-        // A list item would lose its marker, a cell would leave its row: these fail.
+        // A list item would lose its marker, a cell would leave its row: these give way.
         for (String input : new String[] {
             "<ul><li style='display:block'>1</li></ul>",
             "<table><tr><td style='display:block'>1</td></tr></table>",
             "<p>1<br style='display:block'>0</p>",
             "<ruby>a<rt style='display:block'>b</rt></ruby>"
         }) {
-            assertEquals("UNSAFE_FIDELITY", failure(input), input);
+            assertEquals(PART, failure(input), input);
         }
     }
 
     @Test
-    void aPopoverIsHiddenAndFails() {
-        assertEquals("UNSAFE_FIDELITY", failure("<p>1<span popover>0</span></p>"));
-        assertEquals("UNSAFE_FIDELITY", failure("<p>1<span popover='manual'>0</span></p>"));
+    void aPopoverIsHiddenAndItsPartGivesWay() {
+        assertEquals(PART, failure("<p>1<span popover>0</span></p>"));
+        assertEquals(PART, failure("<p>1<span popover='manual'>0</span></p>"));
     }
 
     @Test
@@ -612,7 +637,7 @@ class StrictHtmlReconstructorTest {
     }
 
     @Test
-    void aLineInsideABdoInsideAnOpenParagraphFails() {
+    void aParagraphWithALineInsideABdoGivesWay() {
         // On the page the line is a block, which the bdo does not reverse (56); between breaks inside the bdo strict
         // would reverse it (65).
         for (String line : new String[] {
@@ -621,7 +646,7 @@ class StrictHtmlReconstructorTest {
             "<content><content style='display:block'>56</content></content>",
             "<span style='display:block'>AB</span>"
         }) {
-            assertEquals("UNSAFE_FIDELITY", failure("<p>Kaalium <bdo dir='rtl'>12" + line + "34</bdo> mmol</p>"), line);
+            assertEquals(PART, failure("<p>Kaalium <bdo dir='rtl'>12" + line + "34</bdo> mmol</p>"), line);
         }
         // Outside a paragraph the line is a div inside the bdo, a block as on the page.
         assertEquals(
@@ -630,16 +655,14 @@ class StrictHtmlReconstructorTest {
     }
 
     @Test
-    void aSizeResetInsideSmallerTextFails() {
+    void aPartWithASizeResetInsideSmallerTextGivesWay() {
         // small, sub and sup are kept and shrink the text at every level; big and a font size, which undo that on
         // the page, are unwrapped, so strict would draw MITTE at 6px where the page draws it at 16px.
         String small = "<small>".repeat(10);
         String closed = "</small>".repeat(10);
-        assertEquals(
-                "UNSAFE_FIDELITY",
-                failure("<p>Kaalium " + small + "<font size='3'>MITTE</font>" + closed + " 1 mmol</p>"));
-        assertEquals("UNSAFE_FIDELITY", failure("<p>Kaalium <small><big>MITTE</big></small> 1 mmol</p>"));
-        assertEquals("UNSAFE_FIDELITY", failure("<p>Kaalium <sub><sup><font size='3'>MITTE</font></sup></sub></p>"));
+        assertEquals(PART, failure("<p>Kaalium " + small + "<font size='3'>MITTE</font>" + closed + " 1 mmol</p>"));
+        assertEquals(PART, failure("<p>Kaalium <small><big>MITTE</big></small> 1 mmol</p>"));
+        assertEquals(PART, failure("<p>Kaalium <sub><sup><font size='3'>MITTE</font></sup></sub></p>"));
         // Outside smaller text, or a font without a size, it is unwrapped as before.
         assertEquals(
                 "<p>Kaalium MITTE <small>1</small> mmol</p>",

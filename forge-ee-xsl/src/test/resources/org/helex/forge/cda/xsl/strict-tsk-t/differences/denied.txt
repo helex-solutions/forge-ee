@@ -1,0 +1,79 @@
+# What the document denies or has cancelled has a mark in place of its name and results; the page shows it as a fact.
+# The page says that lymphovascular invasion is present under diagnoses that record none.
+# A vaccination that is denied keeps its place in the order. The mark stands for the whole of it, beside its date.
++ Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
++ Diagnoos: [ei saa töödelda]
+- Diagnoos: J45 - Astma
++ Diagnoos: [ei saa töödelda]
+- Nimetus: kompuuter
+- Uuringu tulemus: kasvaja
++ Nimetus: [ei saa töödelda]
++ Uuringu kirjeldus: [ei saa töödelda]
+- Uuringu kirjeldus: murd
++ Uuringu kirjeldus: [ei saa töödelda]
+- Nimetus: lõikus
++ Nimetus: [ei saa töödelda]
+- Toimeaine: Paratsetamool
+- Diagnoosi kood: J10
++ Toimeaine: [ei saa töödelda]
++ Diagnoosi kood: [ei saa töödelda]
+- Toimeaine: Ibuprofeen
+- Diagnoosi kood: J10
++ Toimeaine: [ei saa töödelda]
++ Diagnoosi kood: [ei saa töödelda]
+- Diagnoosi kood: J10
++ Meditsiiniseadme rühm: [ei saa töödelda]
++ Diagnoosi kood: [ei saa töödelda]
+- Mille vastu immuniseeriti: Leetrid
+- Immuun-preparaat: Vaktsiin Leetrid
+- Partii number: L1
+- Manustatud annus: 0.5 ml
+- Manustamise kordsus: 1
++ Mille vastu immuniseeriti: [ei saa töödelda]
+- Põhidiagnoos: C18 - Vähk
++ Põhidiagnoos: [ei saa töödelda], C50 - Vähk B
++ ### DGN
+- Kliiniline diagnoos: pahaloomuline
+- RHK-10 kood ja nimetus: C18 - Vähk
++ RHK-10 kood ja nimetus: [ei saa töödelda]
+- Kasvaja andmed
+- [Pahaloomulise kasvaja levik | Lümfovaskulaarne invasioon]
+- Pahaloomulise kasvaja levik: pT4 pT1
+- Lümfovaskulaarne invasioon: esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Kasvaja andmed: C50 - Vähk B
++ Pahaloomulise kasvaja levik
++ [ei saa töödelda]
++ Objektiivne leid
++ [Kuupäev | Üldseisund | Üldseisundi kirjeldus]
++ Kuupäev: 10.01.2024
++ Üldseisund: Üldseisund
++ Üldseisundi kirjeldus: [ei saa töödelda]
++ Antropomeetrilised näitajad
++ [Kuupäev | Antropomeetrilised näitajad | Tulem | Kirjeldus]
++ Kuupäev: 10.01.2024
++ Antropomeetrilised näitajad: Kehakaal
++ Tulem: [ei saa töödelda]
+- Põhidiagnoos: I21 - Infarkt
+- Prioriteet: A
++ Põhidiagnoos: [ei saa töödelda]
++ Prioriteet: [ei saa töödelda]
+- Teenus: silmaarst
++ Teenus: [ei saa töödelda]
+- Teenus: günekoloog
++ Teenus: [ei saa töödelda]
+- Kehtivuse periood: -
++ Kehtivuse periood: 12.03.2024
+- Kehakaal: 80 kg, 81 kg
++ Kehakaal: [ei saa töödelda], 81 kg
+- Vastus: Jah
++ Vastus: [ei saa töödelda]
+- TVL alguskuupäev: 01.01.2024
+- TVL lõpukuupäev: 10.01.2024
++ TVL alguskuupäev: [ei saa töödelda]
++ TVL lõpukuupäev: [ei saa töödelda]
+- Nimi: Mari Maasikas
++ Nimi: [ei saa töödelda]
+== lab

@@ -33,6 +33,9 @@ import org.xml.sax.SAXException;
 final class StrictInstrumenter {
     static final String MARKER = "data-forge-strict";
     static final String NONCE_PARAM = "forge-strict-nonce";
+    /** The processing instruction that stands for a doctype the stylesheet writes itself; its data is the nonce. */
+    static final String DOCTYPE = "forge-strict-doctype";
+
     static final String XSL = "http://www.w3.org/1999/XSL/Transform";
     static final String REFERRAL_TYPE =
             "(urn:code/@code ='63.5') or (urn:code/@code ='63.6') or (urn:code/@code ='63.7')";
@@ -103,23 +106,29 @@ final class StrictInstrumenter {
             {"^\\s*[x*]\\s*10", "10"},
             {"10[\\^E]([0-9])", "10*$1"},
             {"(^|/)(mcg|ug)", "$1\u00B5g"},
-            {"(^|/)u([A-Za-z])", "$1\u00B5$2"},
+            {"(^|/)u([A-Za-z\\[])", "$1\u00B5$2"},
             {"^\\s*/", "1/"},
             {"mm\\[Hg\\]", "mmHg"},
             {"\u00B0C", "CeL"},
-            {"\\[iU\\]", "IU"},
-            {"^\\s*1\\s*$", ""}
+            {"\\[iU\\]", "IU"}
         }) unit = "replace(" + unit + ", '" + one[0] + "', '" + one[1] + "')";
         return "normalize-space(translate(" + unit
                 + ", '\u2070\u00B9\u00B2\u00B3\u2074\u2075\u2076\u2077\u2078\u2079', '0123456789'))";
     }
 
-    /** The reference of an analysis as one text; 5 and 5.0 are one number. */
+    /** A unit that only names a pure number, so that the unit "1" beside it is no difference. */
+    private static final String PURE = "matches(., '^(\\{[^{}]*\\}|INR|pH|\\[pH\\])$', 'i')";
+
+    /** The reference of an analysis as one text; 5 and 5.0 are one number, and the unit "1" is none. */
     private static final String REFERENCE = "string-join(for $v in urn:referenceRange/urn:observationRange/urn:value"
-            + " return (string-join($v//@unit/" + UNIT + ", '+'), string-join($v//@displayName, '+'),"
+            + " return (string-join($v//@unit/" + UNIT + "[. != '1'], '+'), string-join($v//@displayName, '+'),"
             + " for $b in $v//*[@value] | $v[@value] return concat(local-name($b), $b/@inclusive = 'true',"
             + " if (number($b/@value) = number($b/@value)) then string(number($b/@value)) else $b/@value),"
             + " normalize-space($v)), '|')";
+
+    /** The same with one text for every reference that says nothing. */
+    private static final String REFERENCE_OR_NONE =
+            "(" + REFERENCE + " ! (if (translate(., '|', '') = '') then '' else .))";
 
     /**
      * Whether the page leaves a result unmarked without having compared it. The result is a number, an interval or a
@@ -153,6 +162,16 @@ final class StrictInstrumenter {
     private static final String LAB_SECTION =
             "urn:component/urn:structuredBody/urn:component/urn:section[urn:code/@code='ANA']";
 
+    /** The name of a coded value. */
+    private static final String NAME = "@displayName";
+
+    private static final java.util.regex.Pattern HTML_DOCTYPE =
+            java.util.regex.Pattern.compile("[ \t\r\n]*<!DOCTYPE html>[ \t\r\n]*");
+
+    /** The instructions whose content is a value or a text, not a part of the page: a doctype there is left as it is. */
+    private static final java.util.Set<String> VALUES = java.util.Set.of(
+            "variable", "param", "with-param", "attribute", "comment", "message", "processing-instruction");
+
     private static final String PATHOLOGY = "PatoloogiaUuringud";
     private static final java.util.Set<String> CHOOSES =
             java.util.Set.of("if", "choose", "when", "otherwise", "for-each");
@@ -180,6 +199,7 @@ final class StrictInstrumenter {
         Map<String, Element> byPath = new HashMap<>();
         index(root, "/" + clark(root) + "[1]", byPath);
         Map<StrictCatalogue.Record, Element> named = new java.util.LinkedHashMap<>();
+        Map<StrictCatalogue.Record, Element> units = new java.util.LinkedHashMap<>();
         for (StrictCatalogue.Record record : records) {
             Element site = byPath.get(record.path());
             if (site == null || !record.tag().equals(site.getLocalName())) {
@@ -187,6 +207,7 @@ final class StrictInstrumenter {
             }
             if (record.action().addsToThePage()
                     && record.action() != StrictCatalogue.Action.SPACE
+                    && record.action() != StrictCatalogue.Action.UNITS
                     && !inPathology(site))
                 throw new IllegalStateException("catalogue record " + record.id() + " is not in the pathology table");
             String value = "{$" + NONCE_PARAM + "}:" + record.id();
@@ -197,8 +218,11 @@ final class StrictInstrumenter {
                     throw new IllegalStateException("catalogue record " + record.id() + " names another condition");
                 }
                 site.setAttribute("test", "true()");
+                nameUnnamed(site);
             } else if (record.action() == StrictCatalogue.Action.NAME) {
                 named.put(record, site);
+            } else if (record.action() == StrictCatalogue.Action.UNITS) {
+                units.put(record, site);
             } else if (record.action() == StrictCatalogue.Action.ADEQUACY) {
                 addAdequacy(site, record);
             } else if (record.action() == StrictCatalogue.Action.SPACE) {
@@ -233,8 +257,13 @@ final class StrictInstrumenter {
         }
         // Last: the heading it copies has its own markers by now.
         named.forEach((record, site) -> addName(site, record));
+        // After the variables of each row.
+        units.forEach((record, site) -> units(site, record));
         guardPairs(root);
-        if (entryModule) declareNonce(doc, root);
+        if (entryModule) {
+            nameDoctypes(root);
+            declareNonce(doc, root);
+        }
         return doc;
     }
 
@@ -251,10 +280,23 @@ final class StrictInstrumenter {
             if (param) {
                 test = MIXED.replace("REF", values);
             } else {
-                String row = row(site);
+                String shown = text(site) ? null : shownReference(site);
+                // The reference shown can be that of an analysis without a result.
+                String row = shown == null ? row(site) : "(" + shown + "/../../.. | " + row(site) + ")";
                 String reference = row + "/" + (text(site) ? REFERENCE_TEXT : REFERENCE);
-                test = "count(distinct-values(" + reference + "[translate(., '|', '') != ''])) > 1 or "
-                        + severalUnits(row, text(site) ? "urn:value" : RESULT);
+                if (!text(site) && marksByComparing(site)) {
+                    // Each result is compared with its own reference, so the row must show that one (rule 28).
+                    test = "count(distinct-values(" + row + "/" + REFERENCE_OR_NONE + ")) > 1";
+                    declareRow(site, shown, row + "/" + RESULT);
+                } else {
+                    String says = "[translate(., '|', '') != '']";
+                    String first = shown == null ? "(" + row + ")[1]" : shown + "/../../..";
+                    test = "count(distinct-values(" + reference + says + ")) > 1"
+                            // The row shows no reference, and a later result has one.
+                            + " or (exists(" + reference + says + ") and empty(" + first
+                            + reference.substring(row.length()) + says + "))"
+                            + " or " + severalUnits(row, text(site) ? "urn:value" : RESULT);
+                }
             }
         } else if (record.action() == StrictCatalogue.Action.APART) {
             if (before(site, "for-each") instanceof Element loop)
@@ -271,7 +313,7 @@ final class StrictInstrumenter {
             test = "count(" + values + "[" + SAYS + "]) > 1";
             // The result of a row in an answer to a referral, which shows the unit of the reference alone.
             String select = site.getAttribute("select");
-            if (select.endsWith("urn:observation/" + RESULT))
+            if (select.endsWith("urn:observation/" + RESULT) && !marksByComparing(site))
                 test += " or " + severalUnits(select.substring(0, select.length() - RESULT.length() - 1), RESULT);
         }
         Node at = site;
@@ -318,7 +360,131 @@ final class StrictInstrumenter {
                 || !"choose".equals(choose.getLocalName())) {
             throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
         }
-        refuseWhen(choose, UNCOMPARED, "a result that cannot be compared with its reference");
+        // A text such as "3,5" is a number, which number(..) cannot read (rule 28).
+        Element read = site.getOwnerDocument().createElementNS(XSL, "xsl:variable");
+        read.setAttribute("name", "väärtus");
+        read.setAttribute("select", UNITS + "read($andmed, $väärtus, $referents)");
+        site.getParentNode().insertBefore(read, choose);
+        String otherUnits = UNITS + "other-units($referents[1], $andmed)";
+        refuseWhen(
+                choose,
+                "not(" + otherUnits + ") and " + UNCOMPARED,
+                "a result that cannot be compared with its reference");
+        // Numbers in two units are not compared (rule 28).
+        Element unmarked = site.getOwnerDocument().createElementNS(XSL, "xsl:when");
+        unmarked.setAttribute("test", otherUnits);
+        choose.insertBefore(unmarked, choose.getFirstChild());
+        // The unit of a result written as text stands in a value of its own, which can be the first.
+        for (Element written : instructions(site.getOwnerDocument().getDocumentElement(), "value-of"))
+            if (written.getAttribute("select").equals("$andmed"))
+                written.setAttribute("select", UNITS + "result($andmed)");
+    }
+
+    private static final String UNITS = "Q{urn:forge-strict:units}";
+
+    private static final String OF_THE_ROW = "forge-results";
+    private static final String SHOWN = "forge-shown";
+
+    /** Whether the stylesheet marks a result by comparing it, so that a result in another unit can say so (rule 28). */
+    private static boolean marksByComparing(Element site) {
+        return instructions(site.getOwnerDocument().getDocumentElement(), "template").stream()
+                .anyMatch(t -> "LaboriVäärtusNormistVäljas".equals(t.getAttribute("name")));
+    }
+
+    private static List<Element> instructions(Element in, String kind) {
+        var found = new java.util.ArrayList<Element>();
+        for (Node n = in.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e) {
+                if (XSL.equals(e.getNamespaceURI()) && kind.equals(e.getLocalName())) found.add(e);
+                found.addAll(instructions(e, kind));
+            }
+        return found;
+    }
+
+    /** The parameter of this name that an {@code xsl:call-template} passes, or null. */
+    private static String passed(Element call, String name) {
+        for (Element param : instructions(call, "with-param"))
+            if (name.equals(param.getAttribute("name"))) return param.getAttribute("select");
+        return null;
+    }
+
+    /** The reference that the row of this variable shows. */
+    private static String shownReference(Element variable) {
+        for (Element call : instructions(variable, "call-template"))
+            if ("Referents".equals(call.getAttribute("name"))) return passed(call, "ref");
+        return declares((Element) variable.getParentNode(), "abnormal")
+                ? "$param/urn:referenceRange/urn:observationRange/urn:value"
+                : null;
+    }
+
+    /** Before the row of this variable, its reference and all its results, which each result and the unit go by. */
+    private static void declareRow(Element site, String shown, String results) {
+        Element at = site;
+        for (Node n = site.getParentNode(); n instanceof Element e; n = n.getParentNode())
+            if ("tr".equals(e.getLocalName())) at = e;
+        for (String[] one : new String[][] {{SHOWN, shown}, {OF_THE_ROW, results}}) {
+            Element variable = site.getOwnerDocument().createElementNS(XSL, "xsl:variable");
+            variable.setAttribute("name", one[0]);
+            variable.setAttribute("select", one[1]);
+            at.getParentNode().insertBefore(variable, at);
+        }
+        for (Element call : instructions((Element) at.getParentNode(), "call-template"))
+            if ("Referents".equals(call.getAttribute("name"))) {
+                Element param = site.getOwnerDocument().createElementNS(XSL, "xsl:with-param");
+                param.setAttribute("name", OF_THE_ROW);
+                param.setAttribute("select", "$" + OF_THE_ROW);
+                call.appendChild(param);
+            }
+    }
+
+    /** Whether an instruction stands where the variables of a row can be read. */
+    private static boolean inARow(Element instruction) {
+        for (Node n = instruction; n instanceof Element e; n = n.getParentNode())
+            for (Node before = e.getPreviousSibling(); before != null; before = before.getPreviousSibling())
+                if (before instanceof Element v
+                        && "variable".equals(v.getLocalName())
+                        && OF_THE_ROW.equals(v.getAttribute("name"))) return true;
+        return false;
+    }
+
+    /**
+     * The units of a result and of a reference where the page shows one unit for both (rule 28): after a result its own
+     * and the words, and in the template of the reference the unit that the page does not show.
+     */
+    private static void units(Element site, StrictCatalogue.Record record) {
+        String select = site.getAttribute("select");
+        boolean call = "call-template".equals(site.getLocalName());
+        if (!XSL.equals(site.getNamespaceURI()) || !marksByComparing(site))
+            throw new IllegalStateException("catalogue record " + record.id() + " is in no table that marks results");
+        if (!call && select.equals("$ref/@unit")) {
+            Element template = (Element) site.getParentNode();
+            Element ref = instructions(template, "param").stream()
+                    .filter(p -> "ref".equals(p.getAttribute("name")))
+                    .findFirst()
+                    .orElseThrow();
+            Element results = site.getOwnerDocument().createElementNS(XSL, "xsl:param");
+            results.setAttribute("name", OF_THE_ROW);
+            results.setAttribute("select", "$ref/../../../" + RESULT);
+            template.insertBefore(results, ref.getNextSibling());
+            site.setAttribute("select", UNITS + "reference-unit($ref, $" + OF_THE_ROW + ")");
+            for (Element low : instructions(template, "value-of"))
+                if (low.getAttribute("select").equals("$ref/urn:low/@value")) writeAfter(low, UNITS + "low-unit($ref)");
+            return;
+        }
+        String values = call
+                ? "LaboriVäärtus".equals(site.getAttribute("name")) ? passed(site, "andmed") : null
+                : select.endsWith("/" + RESULT + "/@value") ? select.substring(0, select.length() - 7) : null;
+        if (values == null)
+            throw new IllegalStateException("catalogue record " + record.id() + " writes no result and no unit");
+        writeAfter(
+                site,
+                UNITS + "beside(" + values + ", " + (inARow(site) ? "$" + SHOWN + ", $" + OF_THE_ROW : "(), ()") + ")");
+    }
+
+    private static void writeAfter(Element instruction, String select) {
+        Element written = instruction.getOwnerDocument().createElementNS(XSL, "xsl:value-of");
+        written.setAttribute("select", select);
+        instruction.getParentNode().insertBefore(written, instruction.getNextSibling());
     }
 
     /**
@@ -326,16 +492,42 @@ final class StrictInstrumenter {
      * (rule 26). Which time that is, the stylesheet says: in its {@code TimeKey}, or in the list of times it collects.
      */
     private static void dated(Element site, StrictCatalogue.Record record) {
-        String test = null;
+        String test = null, rowless = null;
         if (XSL.equals(site.getNamespaceURI()) && nextElement(site) != null) {
-            if ("data".equals(site.getAttribute("name")) && LAB_SECTION.equals(site.getAttribute("select")))
+            if ("data".equals(site.getAttribute("name")) && LAB_SECTION.equals(site.getAttribute("select"))) {
                 test = undatedByKey(site);
-            else if ("allTimeList".equals(site.getAttribute("name"))) test = undatedInList(site);
+                rowless = ROWLESS_BY_KEY;
+            } else if ("allTimeList".equals(site.getAttribute("name"))) {
+                test = undatedInList(site);
+                // The table for the oldest documents goes by the times of results, and has a row for each.
+                if (instructions(site, "for-each").stream()
+                        .allMatch(e -> e.getAttribute("select").equals("urn:entry/urn:procedure/urn:effectiveTime")))
+                    rowless = ROWLESS_IN_LIST;
+            }
         }
         if (test == null)
             throw new IllegalStateException("catalogue record " + record.id() + " names another variable");
-        refuseWhen((Element) nextElement(site), test, "a lab result without one time that its table is ordered by");
+        Element next = (Element) nextElement(site);
+        refuseWhen(next, test, "a lab result without one time that its table is ordered by");
+        if (rowless != null) refuseWhen(next, rowless, "a lab result that no row of its table shows");
     }
+
+    private static final String RESULT_BELOW = "//urn:observation/urn:value[" + SAYS + "]";
+
+    /**
+     * Whether no row shows a result (rule 26). These tables have a row for each code of an analysis. When the first
+     * analysis of a code has a parameter "ANA", which stands for none, all results of that code are in that row; else
+     * there is a row for each code of a parameter, but not for "ANA".
+     */
+    private static final String ROWLESS_BY_KEY = "$data/urn:entry/urn:procedure[not(urn:code/@code)]" + RESULT_BELOW
+            + " or (some $forge-a in $data/urn:entry/urn:procedure/urn:entryRelationship/urn:observation"
+            + "[not(urn:code/@code != 'ANA')][." + RESULT_BELOW + "] satisfies"
+            + " not(key('AnalysisKey', $forge-a/../../urn:code/@code, root($forge-a))[1]/ancestor::urn:entry[1]"
+            + "/urn:procedure/urn:entryRelationship/urn:observation/urn:code/@code = 'ANA'))";
+
+    /** The table of 4.0 finds the results of a row by the codes of the analysis and of the parameter. */
+    private static final String ROWLESS_IN_LIST = "urn:entry/urn:procedure[not(urn:code/@code)]" + RESULT_BELOW
+            + " or urn:entry/urn:procedure/urn:entryRelationship/urn:observation[not(urn:code/@code)]" + RESULT_BELOW;
 
     private static String undatedByKey(Element data) {
         String analyses = LAB_SECTION + "/urn:entry/urn:procedure/";
@@ -392,8 +584,9 @@ final class StrictInstrumenter {
 
     /** Whether the results of a row, or one of them and its reference, are in different units (rule 22). */
     private static String severalUnits(String row, String result) {
-        return "count(distinct-values(" + row + "/(urn:referenceRange | " + result + ")//@unit/" + UNIT
-                + "[. != ''])) > 1";
+        String units = row + "/(urn:referenceRange | " + result + ")//@unit/" + UNIT;
+        return "count(distinct-values(" + units + "[not(. = ('', '1'))])) > 1 or (" + units + " = '1' and exists("
+                + units + "[not(. = ('', '1') or " + PURE + ")]))";
     }
 
     /** The analyses whose results the row of this variable shows. */
@@ -493,6 +686,31 @@ final class StrictInstrumenter {
         before.getParentNode().insertBefore(check, before);
     }
 
+    /**
+     * Puts the {@link #DOCTYPE} instruction in place of a constant {@code <!DOCTYPE html>} written without escaping. In
+     * the result tree such a text looks the same whether the stylesheet or the document wrote it; the nonce tells.
+     */
+    private static void nameDoctypes(Element parent) {
+        for (Node n = parent.getFirstChild(), next; n != null; n = next) {
+            next = n.getNextSibling();
+            if (!(n instanceof Element e)) continue;
+            if (XSL.equals(e.getNamespaceURI()) && VALUES.contains(e.getLocalName())) continue;
+            if (!XSL.equals(e.getNamespaceURI())
+                    || !"text".equals(e.getLocalName())
+                    || !"yes".equals(e.getAttribute("disable-output-escaping"))
+                    || !HTML_DOCTYPE.matcher(e.getTextContent()).matches()) {
+                nameDoctypes(e);
+                continue;
+            }
+            Element instruction = e.getOwnerDocument().createElementNS(XSL, "xsl:processing-instruction");
+            instruction.setAttribute("name", DOCTYPE);
+            Element nonce = e.getOwnerDocument().createElementNS(XSL, "xsl:value-of");
+            nonce.setAttribute("select", "$" + NONCE_PARAM);
+            instruction.appendChild(nonce);
+            parent.replaceChild(instruction, e);
+        }
+    }
+
     /** Whether the site stands in the template that draws the pathology table. */
     private static boolean inPathology(Element site) {
         Node n = site;
@@ -569,10 +787,39 @@ final class StrictInstrumenter {
         Element each = doc.createElementNS(XSL, "xsl:for-each");
         each.setAttribute("select", select);
         Element value = doc.createElementNS(XSL, "xsl:value-of");
-        value.setAttribute("select", "@displayName");
+        value.setAttribute("select", NAME);
         each.appendChild(value);
+        each.appendChild(unnamed(doc, "."));
         td.appendChild(each);
         return td;
+    }
+
+    /**
+     * After each name in the cells of a result, the unprocessable words for a value that has none (HTML policy rule 20):
+     * an empty cell would say that no result was given.
+     */
+    private static void nameUnnamed(Element site) {
+        for (Node n = site.getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (!(n instanceof Element e)) continue;
+            String select = e.getAttribute("select");
+            if (XSL.equals(e.getNamespaceURI())
+                    && "value-of".equals(e.getLocalName())
+                    && site.getNamespaceURI() == null
+                    && (select.equals(NAME) || select.endsWith("/" + NAME))) {
+                String value = select.equals(NAME) ? "." : select.substring(0, select.length() - NAME.length() - 1);
+                site.insertBefore(unnamed(site.getOwnerDocument(), value), e.getNextSibling());
+            } else nameUnnamed(e);
+        }
+    }
+
+    /** The place of the words when the element at this path has no name to show; nothing when there is no element. */
+    private static Element unnamed(Document doc, String path) {
+        Element when = doc.createElementNS(XSL, "xsl:if");
+        when.setAttribute("test", path + "/self::*[not(normalize-space(" + NAME + "))]");
+        Element place = doc.createElementNS(null, "span");
+        place.setAttributeNS(null, MARKER, "{$" + NONCE_PARAM + "}:" + StrictParts.PLACE);
+        when.appendChild(place);
+        return when;
     }
 
     private static Element onlyChild(Element site) {

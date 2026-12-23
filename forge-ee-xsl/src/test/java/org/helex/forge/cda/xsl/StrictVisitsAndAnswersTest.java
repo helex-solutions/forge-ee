@@ -9,13 +9,11 @@ import static org.helex.forge.cda.xsl.StrictEvidence.read;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
-import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
 
@@ -221,14 +219,7 @@ class StrictVisitsAndAnswersTest {
     private static final String LAB_NOTE =
             "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.";
 
-    /** The note of the health certificate, whose table is the same for every version of the document. */
-    private static final String TSK_LAB_NOTE = "Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.";
-
     private static final String LAB_HEADING = "h2:matchesOwn(^(Analüüsid|Laboratoorsed uuringud)$)";
-
-    private static String labNote(String entry) {
-        return entry.endsWith("/tsk.xsl") ? TSK_LAB_NOTE : LAB_NOTE;
-    }
 
     /**
      * Which lab table a page draws depends on the version of the document, and not all of them mark an abnormal result.
@@ -242,7 +233,7 @@ class StrictVisitsAndAnswersTest {
         for (StrictPages.Page page : allPages()) {
             var document = withoutPrefix(page.cda());
             if (!hasLabResults(page, document, true)) continue;
-            String labNote = labNote(page.entry());
+            String labNote = LAB_NOTE;
             for (String type : types(page.entry(), document)) {
                 if (!type.isEmpty())
                     document.selectFirst("ClinicalDocument > code").attr("code", type);
@@ -321,7 +312,7 @@ class StrictVisitsAndAnswersTest {
                 assertEquals(1, html.select(LAB_HEADING).size(), page.name());
                 if (html.select(LAB_HEADING + " ~ * td").stream()
                         .anyMatch(cell -> !cell.text().isBlank())) listed++;
-                assertFalse(html.text().contains(labNote(page.entry())), page.name() + ", version " + version);
+                assertFalse(html.text().contains(LAB_NOTE), page.name() + ", version " + version);
             }
         }
         assertTrue(listed > 20, "pages that list analyses: " + listed);
@@ -386,6 +377,9 @@ class StrictVisitsAndAnswersTest {
                 var analysis = observation.parent().closest("observation");
                 if (observation.select("observation").size() > 1
                         || analysis != null && analysis.selectFirst("value[value=99999]") != null) continue;
+                // The table of 4.0 is refused when only some results of an analysis have a reference (rule 28).
+                if (analysis != null && analysis.selectFirst("> referenceRange") == null)
+                    analysis.append("<referenceRange><observationRange></observationRange></referenceRange>");
                 if (observation.selectFirst("> effectiveTime") == null)
                     observation.selectFirst("> code").after("<effectiveTime value=\"201401010101\"/>");
                 observation
@@ -462,7 +456,7 @@ class StrictVisitsAndAnswersTest {
 
     /** A document written under a prefix has it in its narrative too, which this page copies as it is. */
     @Test
-    void boldTextUnderAPrefixIsShownAndALineBreakUnderOneIsRefused() throws Exception {
+    void boldTextUnderAPrefixIsShownAndALineBreakUnderOneGivesWay() throws Exception {
         String sample = null;
         for (StrictPages.Page page : pages())
             if (page.entry().equals("5.1/ambulatoorne.xsl")) sample = new String(page.cda(), StandardCharsets.UTF_8);
@@ -476,9 +470,10 @@ class StrictVisitsAndAnswersTest {
                 .eachText()
                 .contains("Anamneesi oluline tekst"));
         byte[] broken = prefixed.replace("Anamneesi tekst ", "1<ns:br/>0").getBytes(StandardCharsets.UTF_8);
-        assertEquals(
-                "UNSAFE_FIDELITY",
-                assertThrows(CdaXmlException.class, () -> strict(broken)).getMessage());
+        var page = CdaStylesheets.renderStrict(broken, OPTIONS);
+        assertEquals(1, page.unprocessedParts());
+        assertFalse(
+                Jsoup.parse(page.html()).select("p").eachText().contains("10"), "the page would read 1 and 0 as 10");
     }
 
     private static org.jsoup.nodes.Document strict(byte[] cda) {

@@ -37,13 +37,15 @@ import tools.jackson.databind.ObjectMapper;
  * {@code strict-labs/baseline}: the logical table headless Chrome drew from the published page
  * ({@code scripts/cda/lab-view-baseline.py}). A test-only driver runs the module's {@code Analüüsid} template alone over
  * the same document, so documents of entries the strict renderer does not support yet are checked too. Each document
- * must read the same, be refused for the reason {@code strict-labs/expected.tsv} names, or read the same apart from
- * the correction it declares. A refused or corrected case has a twin that differs only in its trigger and must read
- * the same.
+ * must read the same, or the same apart from what {@code strict-labs/expected.tsv} declares: a correction, or the cells
+ * that hold the unprocessable words and the reason for them. Such a case has a twin that differs only in its trigger and
+ * must read the same.
  */
 class LabViewEquivalenceTest {
     private static final String ROOT = "/org/helex/forge/cda/xsl/strict-labs/";
     private static final Pattern STYLESHEET = Pattern.compile("<\\?xml-stylesheet[^>]*href=\"([^\"]*)\"");
+
+    private static final String PLACE = "<span data-forge-strict=\":part\"></span>";
 
     private static Path samples;
     private static Path cases;
@@ -51,6 +53,8 @@ class LabViewEquivalenceTest {
     private static Templates driver;
     /** The module of the 8.0 entries, whose lab script and template are older. */
     private static Templates driver80;
+    /** The module with a refusal that nothing catches, so that a test reads its reason. */
+    private static Templates reasons;
 
     private static Map<String, String[]> expected;
 
@@ -67,15 +71,26 @@ class LabViewEquivalenceTest {
         }
         driver = driver("strict/labs.xsl");
         driver80 = driver("strict/labs-8.0.xsl");
+        reasons = driver("strict/labs.xsl", """
+                <xsl:function name="fl:refuse" xmlns:fl="urn:forge-strict:labs">
+                  <xsl:param name="reason"/>
+                  <xsl:sequence select="error(QName('urn:forge-strict', 'forge:REASON'), $reason)"/>
+                </xsl:function>
+                """);
     }
 
     private static Templates driver(String module) throws Exception {
+        return driver(module, "");
+    }
+
+    private static Templates driver(String module, String override) throws Exception {
         String labs = LabViewEquivalenceTest.class
                 .getResource(CdaStylesheets.XSL_ROOT + module)
                 .toString();
         String source = """
                 <xsl:stylesheet version="3.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-                  <xsl:include href="%s"/>
+                  <xsl:import href="%s"/>
+                  %s
                   <!-- As in the entries: analysis-template.xsl strips white space from the whole source. -->
                   <xsl:strip-space elements="*"/>
                   <!-- Not indented, as the strict pipeline serializes: Saxon's indenter wraps long text at a space,
@@ -85,7 +100,7 @@ class LabViewEquivalenceTest {
                     <html><body><xsl:for-each select="*"><xsl:call-template name="Analüüsid"/></xsl:for-each></body></html>
                   </xsl:template>
                 </xsl:stylesheet>
-                """.formatted(labs);
+                """.formatted(labs, override);
         TransformerFactoryImpl factory = new TransformerFactoryImpl();
         factory.setErrorListener(SILENT);
         factory.getConfiguration().setErrorReporterFactory(config -> error -> {});
@@ -100,7 +115,11 @@ class LabViewEquivalenceTest {
     record Outcome(String html, String refusal) {}
 
     static Outcome run(byte[] cda) throws TransformerException {
-        var transformer = (names(cda, "/8.0/") ? driver80 : driver).newTransformer();
+        return run(names(cda, "/8.0/") ? driver80 : driver, cda);
+    }
+
+    private static Outcome run(Templates module, byte[] cda) throws TransformerException {
+        var transformer = module.newTransformer();
         transformer.setErrorListener(SILENT);
         StringWriter out = new StringWriter();
         try {
@@ -115,7 +134,8 @@ class LabViewEquivalenceTest {
             }
             throw ex;
         }
-        return new Outcome(out.toString(), null);
+        // The renderer writes the words there; here the module runs alone.
+        return new Outcome(out.toString().replace(PLACE, LabTable.WORDS), null);
     }
 
     /** Whether the document names a stylesheet of this version ({@code /8.0/}). */
@@ -141,11 +161,11 @@ class LabViewEquivalenceTest {
     }
 
     @Test
-    void theModuleDrawsWhatThePublishedScriptDrawsOrRefusesForItsReason() throws Exception {
+    void theModuleDrawsWhatThePublishedScriptDrawsOrSaysWhereItCannot() throws Exception {
         ObjectMapper json = new ObjectMapper();
         Map<String, Path> documents = documents();
         List<String> failures = new ArrayList<>();
-        int matched = 0, refused = 0, skipped = 0, corrected = 0;
+        int matched = 0, unshown = 0, refused = 0, skipped = 0, corrected = 0;
         List<Path> baselines;
         try (Stream<Path> files = Files.list(baseline)) {
             baselines =
@@ -166,13 +186,17 @@ class LabViewEquivalenceTest {
             byte[] cda = Files.readAllBytes(document);
             Outcome outcome = run(cda);
             JsonNode page = json.readTree(file.toFile());
+            if (expectation[1].equals("part")) {
+                String reason = run(reasons, cda).refusal();
+                if (reason == null || !reason.contains(expectation[2]))
+                    failures.add(name + ": expected the reason '" + expectation[2] + "', got '" + reason + "'");
+                unshown++;
+            }
             if (expectation[1].equals("refuse")) {
-                if (outcome.refusal() == null || !outcome.refusal().contains(expectation[2])) {
-                    failures.add(name + ": expected the refusal '" + expectation[2] + "', got "
-                            + (outcome.refusal() != null ? "'" + outcome.refusal() + "'" : "a table"));
-                } else {
-                    refused++;
-                }
+                if (outcome.refusal() == null || !outcome.refusal().contains(expectation[2]))
+                    failures.add(
+                            name + ": expected the refusal '" + expectation[2] + "', got '" + outcome.refusal() + "'");
+                else refused++;
                 continue;
             }
             if (outcome.refusal() != null) {
@@ -186,10 +210,10 @@ class LabViewEquivalenceTest {
             else matched++;
         }
         System.out.printf(
-                "lab view: %d matched (%d of them with a declared correction), %d refused as expected, %d skipped%n",
-                matched, corrected, refused, skipped);
+                "lab view: %d matched (%d of them with a declared correction), %d with a part that cannot be shown, %d refused, %d skipped%n",
+                matched, corrected, unshown, refused, skipped);
         assertTrue(failures.isEmpty(), failures.size() + " document(s) differ:\n" + String.join("\n\n", failures));
-        assertTrue(matched > 0 && refused > 0 && corrected > 0, "the comparison examined nothing");
+        assertTrue(matched > 0 && unshown > 0 && refused > 0 && corrected > 0, "the comparison examined nothing");
     }
 
     /**
@@ -199,8 +223,8 @@ class LabViewEquivalenceTest {
     private static String difference(String name, JsonNode page, String[] expectation, List<LabTable.Block> actual)
             throws Exception {
         var wanted = LabTable.fromBaseline(page);
-        if (expectation[1].equals("correct")) {
-            var correction = LabTable.correction(expectation[2]);
+        if (List.of("correct", "part").contains(expectation[1])) {
+            var correction = LabTable.correction(expectation[expectation[1].equals("part") ? 3 : 2]);
             if (correction.base() != null) {
                 wanted = LabTable.fromBaseline(new ObjectMapper()
                         .readTree(baseline.resolve(correction.base() + ".json").toFile()));
@@ -208,7 +232,7 @@ class LabViewEquivalenceTest {
             if (!correction.undefined().isEmpty()) wanted = LabTable.corrected(wanted, correction.undefined());
             wanted = LabTable.edited(wanted, correction.edits());
         }
-        if (expectation.length > 3) {
+        if (expectation.length > 3 && !expectation[1].equals("part")) {
             var unwrapped = LabTable.unwrapped(wanted, actual);
             int declared = Integer.parseInt(expectation[3].substring("wrapped ".length()));
             if (unwrapped.breaks() != declared) {
@@ -224,7 +248,7 @@ class LabViewEquivalenceTest {
 
     /**
      * The same documents through the whole strict pipeline, wherever their entry renders: the catalogue's module
-     * wiring, the refusal's mapping to {@code UNSAFE_FIDELITY}, and reconstruction (which drops the module's classes
+     * wiring, the words and their count, and reconstruction (which drops the module's classes
      * and turns kept line breaks into {@code br}) leave the table a reader sees unchanged.
      */
     @Test
@@ -243,13 +267,19 @@ class LabViewEquivalenceTest {
             String name = file.getFileName().toString().replaceFirst("\\.json$", "");
             byte[] cda = Files.readAllBytes(documents.get(name));
             String[] expectation = expected.getOrDefault(name, new String[] {name, "match"});
+            if (expectation[1].equals("skip")) continue;
             String outcome;
             try {
                 var result = CdaStylesheets.renderStrict(cda, options);
                 var actual = LabTable.fromStrict(Jsoup.parse(result.html()).body(), List.of());
                 String difference = difference(name, json.readTree(file.toFile()), expectation, actual);
                 if (difference != null) failures.add(name + ": " + difference);
-                outcome = "rendered";
+                boolean table = expectation[1].equals("part") && expectation[3].contains("unshown table");
+                int words = LabTable.unshown(actual) + (table ? 1 : 0);
+                if (result.unprocessedParts() != words)
+                    failures.add(name + ": " + result.unprocessedParts() + " parts counted, " + words + " shown");
+                if ((words > 0) != expectation[1].equals("part")) failures.add(name + ": " + words + " parts");
+                outcome = words > 0 ? "rendered with a part" : "rendered";
             } catch (org.helex.forge.cda.CdaXmlException ex) {
                 outcome = ex.getMessage();
             }
@@ -257,14 +287,14 @@ class LabViewEquivalenceTest {
             boolean refused = expectation[1].equals("refuse");
             if (outcome.equals("UNSUPPORTED_STYLESHEET")) {
                 if (name.startsWith("case__")) failures.add(name + ": every case is in a pilot frame");
-            } else if (refused != outcome.equals("UNSAFE_FIDELITY") || (!refused && !outcome.equals("rendered"))) {
+            } else if (refused ? !outcome.equals("UNSAFE_FIDELITY") : !outcome.startsWith("rendered")) {
                 failures.add(name + ": " + outcome + " where the lab module " + (refused ? "refuses" : "draws"));
             }
         }
         System.out.println("strict lab view: " + outcomes);
         assertTrue(failures.isEmpty(), failures.size() + " document(s) differ:\n" + String.join("\n\n", failures));
         assertTrue(
-                outcomes.getOrDefault("rendered", 0) > 20 && outcomes.getOrDefault("UNSAFE_FIDELITY", 0) >= 5,
+                outcomes.getOrDefault("rendered", 0) > 20 && outcomes.getOrDefault("rendered with a part", 0) >= 19,
                 "the pipeline comparison examined too little: " + outcomes);
     }
 
@@ -293,19 +323,23 @@ class LabViewEquivalenceTest {
     }
 
     @Test
-    void everyRefusalHasATwinThatReadsTheSameAndEveryLineNamesABaseline() throws Exception {
+    void everyDefectHasATwinThatReadsTheSameAndEveryLineNamesABaseline() throws Exception {
         for (var entry : expected.entrySet()) {
             assertTrue(Files.exists(baseline.resolve(entry.getKey() + ".json")), entry.getKey() + " has no baseline");
             String[] line = entry.getValue();
             assertTrue(
-                    List.of("refuse", "correct", "skip").contains(line[1]),
+                    List.of("part", "refuse", "correct", "skip").contains(line[1]),
                     entry.getKey() + ": unknown outcome " + line[1]);
             assertTrue(
-                    line.length == 3
-                            || (line.length == 4 && line[3].matches("wrapped [1-9][0-9]*") && !line[1].equals("skip")),
-                    entry.getKey() + ": a reason is required, and the only option is wrapped N");
-            if (line[1].equals("correct")) {
-                var correction = LabTable.correction(line[2]);
+                    (line.length == 3 && !line[1].equals("part"))
+                            || (line.length == 4 && line[1].equals("part") && line[3].contains("unshown"))
+                            || (line.length == 4
+                                    && line[3].matches("wrapped [1-9][0-9]*")
+                                    && line[1].equals("correct")),
+                    entry.getKey()
+                            + ": a reason is required, a part names its cells, and the only option is wrapped N");
+            if (List.of("part", "correct").contains(line[1])) {
+                var correction = LabTable.correction(line[line[1].equals("part") ? 3 : 2]);
                 assertTrue(
                         !correction.undefined().isEmpty() || !correction.edits().isEmpty() || correction.base() != null,
                         entry.getKey() + ": a correction declares something");
@@ -319,11 +353,181 @@ class LabViewEquivalenceTest {
                 }
             }
             if (entry.getKey().startsWith("case__defect-")) {
-                assertTrue(!line[1].equals("skip"), entry.getKey() + ": a defect case is refused or corrected");
+                assertTrue(
+                        !line[1].equals("skip"),
+                        entry.getKey() + ": a defect case has a part, a refusal or a correction");
                 String twin = entry.getKey().replace("case__defect-", "case__twin-");
                 assertTrue(Files.exists(baseline.resolve(twin + ".json")), entry.getKey() + " has no twin");
-                assertTrue(!expected.containsKey(twin), twin + " must read the same, not be refused or skipped");
+                assertTrue(!expected.containsKey(twin), twin + " must read the same, not be skipped");
             }
+        }
+    }
+
+    /** A plain number written as text is compared, so a bound that the script reads only in part refuses it too. */
+    @Test
+    void aTextComparedWithABoundReadInPartIsRefused() throws Exception {
+        String document = Files.readString(documents().get("case__twin-number-in-part"));
+        String text = document.replaceFirst(
+                "<value xsi:type=\"PQ\" value=\"3.2\"[^>]*/>", "<value xsi:type=\"ST\">3.2</value>");
+        assertTrue(text.contains(">3.2<"), "the case has the result");
+        var shown = run(text.getBytes(StandardCharsets.UTF_8));
+        assertTrue(shown.html().contains("<strong>3.2</strong> (!)"), "below its range");
+        String comma = text.replace("value=\"3.5\"", "value=\"3,5\"");
+        assertTrue(!comma.equals(text), "the case has the bound");
+        String refusal = run(comma.getBytes(StandardCharsets.UTF_8)).refusal();
+        assertTrue(refusal != null && refusal.contains("a result or a bound that is not a plain number"), refusal);
+    }
+
+    /** Two units beside one result written as text: nobody can say which is its own, and only that cell gives way. */
+    @Test
+    void aTextWithTwoUnitsGivesWayAlone() throws Exception {
+        String document = Files.readString(documents().get("case__defect-text-results"));
+        var holder = Pattern.compile(
+                        "(<value xsi:type=\"ED\">21\\.0</value>\\s*)(<value xsi:type=\"PQ\" unit=\"[^\"]+\"/>)")
+                .matcher(document);
+        assertTrue(holder.find(), "the case has such a result");
+        String two = document.substring(0, holder.end())
+                + holder.group(2).replaceFirst("unit=\"[^\"]+\"", "unit=\"mol/L\"")
+                + document.substring(holder.end());
+        var one = LabTable.fromStrict(
+                Jsoup.parse(run(document.getBytes(StandardCharsets.UTF_8)).html())
+                        .body(),
+                List.of());
+        var gone = LabTable.fromStrict(
+                Jsoup.parse(run(two.getBytes(StandardCharsets.UTF_8)).html()).body(), List.of());
+        assertEquals(0, LabTable.unshown(one));
+        assertEquals(1, LabTable.unshown(gone));
+    }
+
+    /** A document whose lab section has this entry alone. */
+    private static byte[] withEntry(String entry) throws Exception {
+        String document = Files.readString(documents().get("case__twin-number-in-part"));
+        int from = document.indexOf("<entry typeCode=\"COMP\">"), to = document.lastIndexOf("</entry>") + 8;
+        assertTrue(from > 0 && to > from, "the case has an entry");
+        return (document.substring(0, from) + entry + document.substring(to)).getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** An analysis of this status at each of the three levels of the table, with these values, and one beside it. */
+    private static List<String> atEachLevel(String status, String values) {
+        String code = "<code code=\"X\" displayName=\"uuritav\"/>", ana = "<code code=\"ANA\"/>";
+        String state = "<statusCode code=\"" + status + "\"/>", time = "<effectiveTime value=\"201405161030\"/>";
+        String panel = "<procedure>" + "<code code=\"Y\" displayName=\"paneel\"/><statusCode code=\"completed\"/>";
+        String open = "<entryRelationship><observation>", close = "</observation></entryRelationship>";
+        String inner = open + ana + values + close;
+        String beside = "<entry typeCode=\"COMP\"><procedure><code code=\"Z\" displayName=\"teine\"/>"
+                + "<statusCode code=\"completed\"/>" + time + open + ana
+                + "<value xsi:type=\"PQ\" value=\"77.7\" unit=\"g/L\"/>" + close + "</procedure></entry>";
+        return List.of(
+                "<entry typeCode=\"COMP\"><procedure>" + code + state + time + inner + "</procedure></entry>" + beside,
+                "<entry typeCode=\"COMP\">" + panel + time + open + code + state + inner + close
+                        + "</procedure></entry>" + beside,
+                "<entry typeCode=\"COMP\">" + panel + time + "<entryRelationship>" + panel
+                        + "<entryRelationship><procedure>"
+                        + code + state + inner + "</procedure></entryRelationship></procedure></entryRelationship>"
+                        + "</procedure></entry>" + beside);
+    }
+
+    private static final String TWO_UNITS =
+            "<value xsi:type=\"ED\">21.0</value><value xsi:type=\"PQ\" unit=\"%\"/><value xsi:type=\"PQ\" unit=\"g/L\"/>";
+
+    private static final String RANGE =
+            "<value xsi:type=\"IVL_PQ\" unit=\"%\"><low value=\"3\"/><high value=\"5\"/></value>";
+
+    /** It is no fault of the module: the words stand for the reference, and the rest of the table is drawn. */
+    @Test
+    void anAnalysisWithoutAResultMayHaveTwoReferences() throws Exception {
+        String one = "<referenceRange><observationRange>" + RANGE, end = "</observationRange></referenceRange>";
+        for (String two : List.of(one + RANGE + end, one + end + one + end))
+            for (String entry : atEachLevel("completed", two)) {
+                String html = run(withEntry(entry)).html();
+                assertTrue(html.contains("77.7"), entry);
+                assertEquals(
+                        1,
+                        LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())),
+                        entry);
+            }
+    }
+
+    /** The word stands for the status, which can be read whatever the results are. */
+    @Test
+    void aCancelledAnalysisSaysSoAlsoWhenItsResultsCannotBeRead() throws Exception {
+        for (String entry : atEachLevel("nullified", TWO_UNITS)) {
+            String html = run(withEntry(entry)).html();
+            assertTrue(html.contains("t\u00FChistatud"), entry);
+            assertEquals(
+                    0, LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())), entry);
+        }
+        for (String status : List.of("completed", "active", "aborted"))
+            for (String entry : atEachLevel(status, TWO_UNITS)) {
+                String html = run(withEntry(entry)).html();
+                assertTrue(html.contains("77.7"), "only that result gives way: " + entry);
+                assertEquals(
+                        1,
+                        LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())),
+                        entry);
+            }
+    }
+
+    /** A result between the part of a bound that is read and the whole of it would have the wrong mark, or none. */
+    @Test
+    void aBoundOnOneSideThatIsReadInPartIsRefused() throws Exception {
+        for (String[] side : new String[][] {{"low", "3,5", "3.2"}, {"high", "5,1", "5.05"}})
+            for (String result : List.of(
+                    "<value xsi:type=\"PQ\" value=\"" + side[2] + "\"/>",
+                    "<value xsi:type=\"ST\">" + side[2] + "</value>")) {
+                String values = result + "<referenceRange><observationRange><value xsi:type=\"IVL_PQ\"><" + side[0]
+                        + " value=\"" + side[1] + "\"/></value></observationRange></referenceRange>";
+                String refusal =
+                        run(withEntry(atEachLevel("completed", values).get(0))).refusal();
+                assertTrue(
+                        refusal != null && refusal.contains("a result or a bound that is not a plain number"),
+                        values + refusal);
+            }
+    }
+
+    /** The published health certificates write a result of a sub-analysis into it, as a text and a value for its unit. */
+    @Test
+    void aSubAnalysisMayHoldAResultAndItsUnitItself() throws Exception {
+        String values = "<value xsi:type=\"ED\">21.0</value><value xsi:type=\"PQ\" unit=\"%\"/>"
+                + "<referenceRange><observationRange>" + RANGE + "</observationRange></referenceRange>";
+        String entry = atEachLevel("completed", "")
+                .get(1)
+                .replace(
+                        "<entryRelationship><observation><code code=\"ANA\"/></observation></entryRelationship>",
+                        values);
+        assertTrue(entry.contains("21.0"), entry);
+        String html = run(withEntry(entry)).html();
+        assertTrue(html.contains("<strong>21.0</strong> (!)"), html);
+        assertEquals(0, LabTable.unshown(LabTable.fromStrict(Jsoup.parse(html).body(), List.of())));
+    }
+
+    /** The words for a result in another unit: Estonian, unless the document is Russian or English. */
+    @Test
+    void theWordsForAnotherUnitFollowTheLanguageOfTheDocument() throws Exception {
+        String document = Files.readString(documents().get("case__defect-units"));
+        String code = "<languageCode code=\"";
+        int at = document.indexOf(code) + code.length();
+        assertTrue(at > code.length(), "the document has a language");
+        for (var language : Map.of(
+                        "EST", "[võrdlemata: erinev ühik]",
+                        "FIN", "[võrdlemata: erinev ühik]",
+                        "RUS", "[не сравнивалось: другая единица]",
+                        "eng", "[not compared: different unit]")
+                .entrySet()) {
+            String html = run((document.substring(0, at)
+                                    + language.getKey()
+                                    + document.substring(document.indexOf('"', at)))
+                            .getBytes(StandardCharsets.UTF_8))
+                    .html();
+            assertTrue(html.contains("4.0 " + language.getValue()), language.getKey());
+            for (String other : List.of("[võrdlemata", "[не сравнивалось", "[not compared"))
+                assertEquals(language.getValue().startsWith(other), html.contains(other), language + " " + other);
+            String less = Files.readString(documents().get("case__defect-text-results"));
+            int from = less.indexOf(code) + code.length();
+            html = run((less.substring(0, from) + language.getKey() + less.substring(less.indexOf('"', from)))
+                            .getBytes(StandardCharsets.UTF_8))
+                    .html();
+            assertTrue(html.contains("1 000 " + language.getValue().replaceFirst(":[^]]*", "")), language.getKey());
         }
     }
 
@@ -338,7 +542,8 @@ class LabViewEquivalenceTest {
                 .getResource(CdaStylesheets.XSL_ROOT + "strict/labs.xsl")
                 .toURI()));
         java.util.Set<String> module = new java.util.TreeSet<>();
-        Matcher literal = Pattern.compile("fl:refuse\\('([^']*)'\\)").matcher(labs);
+        Matcher literal =
+                Pattern.compile("fl:refuse(?:-document)?\\('([^']*)'\\)").matcher(labs);
         while (literal.find()) module.add(literal.group(1));
         // fl:single names what there are several of; its one refusal builds the reason around that name.
         assertTrue(
@@ -350,11 +555,12 @@ class LabViewEquivalenceTest {
             assertTrue(what.matches("'[^']+'"), "fl:single's second argument is a literal: " + what);
             module.add("several " + what.substring(1, what.length() - 1) + " where the script reads one");
         }
-        assertEquals(16, module.size(), "the module's reasons: " + module);
+        assertEquals(19, module.size(), "the module's reasons: " + module);
 
         java.util.Set<String> cased = new java.util.TreeSet<>();
-        for (String[] line : expected.values()) if (line[1].equals("refuse")) cased.add(line[2]);
-        assertEquals(module, cased, "every reason has a refuse line naming it whole, and no line names another");
+        for (String[] line : expected.values()) if (List.of("part", "refuse").contains(line[1])) cased.add(line[2]);
+        assertEquals(
+                module, cased, "every reason has a part or a refuse line naming it whole, and no line names another");
 
         Path spec = Path.of(System.getProperty("forge.cda.reference")).getParent();
         List<String> lines = Files.readAllLines(spec.resolve("PROVENANCE-AND-FIDELITY.md"));
@@ -369,7 +575,7 @@ class LabViewEquivalenceTest {
             if (!row.startsWith("| ") || row.startsWith("| Shape") || row.startsWith("|---")) continue;
             rows++;
             String[] cells = row.split("\\|", -1);
-            assertEquals(6, cells.length, "a refusal row has four cells: " + row);
+            assertEquals(7, cells.length, "a refusal row has five cells: " + row);
             List<String> reasons = spans(cells[3]);
             List<String> named = spans(cells[4]);
             assertEquals(1, reasons.size(), "one reason per row: " + row);
@@ -378,8 +584,15 @@ class LabViewEquivalenceTest {
             for (String name : named) {
                 String[] line = expected.get("case__" + name);
                 assertTrue(
-                        line != null && line[1].equals("refuse") && line[2].equals(reasons.get(0)),
-                        name + " is refused for " + reasons.get(0) + " in expected.tsv");
+                        line != null && List.of("part", "refuse").contains(line[1]) && line[2].equals(reasons.get(0)),
+                        name + " has a part or a refusal for " + reasons.get(0) + " in expected.tsv");
+                if (line[1].equals("refuse")) {
+                    assertTrue(cells[5].contains("the document is refused"), name);
+                    continue;
+                }
+                for (String cell : List.of("result", "reference", "time", "table"))
+                    if (line[3].matches(".*unshown.*\\b" + cell + "\\b.*"))
+                        assertTrue(cells[5].contains(cell), name + ": the table names the " + cell);
             }
         }
         assertEquals(module, table, "the canonical refusal table lists exactly the module's reasons");

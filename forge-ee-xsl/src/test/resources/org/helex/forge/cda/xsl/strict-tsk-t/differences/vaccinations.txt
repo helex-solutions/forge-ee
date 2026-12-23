@@ -1,0 +1,10 @@
+# The second substance of a vaccination, one named by its code alone and "completed" are shown.
++ Järgmine immuniseerimine alates: Immuniseerimine on lõpetatud.
++ Immuniseerimise kuupäev: 01.01.2020
++ Mille vastu immuniseeriti: Teetanus
++ Immuun-preparaat: Kaks B
++ Partii number: L2
++ Manustatud annus: 0.5 ml
++ Manustamise kordsus: 2
++ Immuun-preparaat: koodiga vaktsiin
+== lab

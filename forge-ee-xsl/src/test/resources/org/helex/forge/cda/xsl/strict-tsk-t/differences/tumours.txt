@@ -1,0 +1,54 @@
+# Tumour data stand under the diagnosis they belong to; the page puts those of all diagnoses in one row.
+# Invasion is said to be present, absent or not recorded as the document has it, and nothing is said where it has nothing.
+# Each TNM value has its own prefix.
+# The text of the section, a diagnosis without a kind or of another kind and the clinical stage are shown.
+# Several main diagnoses all stand in the first line of the epicrisis.
+- Põhidiagnoos: C18 - Vähk A
++ Põhidiagnoos: C18 - Vähk A, C50 - Vähk B, C61 - Vähk C, C73 - Vähk D, C34 - Vähk E
++ ### DGN
++ Diagnoosi vaba tekst.
+- Kasvaja andmed
+- [Diferentseerumise aste | Pahaloomulise kasvaja levik | Residuaaltuumor | Lümfovaskulaarne invasioon | Staadium]
++ Kasvaja andmed: C18 - Vähk A
++ [Diferentseerumise aste | Pahaloomulise kasvaja levik | Lümfovaskulaarne invasioon | Staadium]
+- Pahaloomulise kasvaja levik: cT2 cN1 cT1 cT3 cT4 cT1
+- Residuaaltuumor: R0
++ Pahaloomulise kasvaja levik: cT2 / pN1 / M0
+- Patomorfoloogiline diagnoos
++ Kasvaja andmed: C50 - Vähk B
++ [Pahaloomulise kasvaja levik | Lümfovaskulaarne invasioon]
++ Pahaloomulise kasvaja levik: pT1
++ Lümfovaskulaarne invasioon: ei esine
++ Kasvaja andmed: C61 - Vähk C
++ [Pahaloomulise kasvaja levik | Lümfovaskulaarne invasioon]
++ Pahaloomulise kasvaja levik: pT3
++ Lümfovaskulaarne invasioon: [ei ole märgitud]
++ Kasvaja andmed: C73 - Vähk D
++ Pahaloomulise kasvaja levik
++ pT4
++ Patomorfoloogiline diagnoos: C73 - Vähk D
++ Kasvaja andmed: C34 - Vähk E
++ [Pahaloomulise kasvaja levik | Residuaaltuumor | kasvaja suurus]
++ Pahaloomulise kasvaja levik: pT1
++ Residuaaltuumor: R0
++ kasvaja suurus: 12 mm
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
++ Diagnoosi liik [ei ole märgitud]
++ [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
++ RHK-10 kood ja nimetus: Z01 - Liiguta liik
++ Varasem haigus
++ [Kliiniline diagnoos | RHK-10 kood ja nimetus | Statistiline liik]
++ RHK-10 kood ja nimetus: Z02 - Muu liigiga
++ ### DGN
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- Kasvaja andmed
+- Lümfovaskulaarne invasioon
+- esineb lümfovaskulaarne invasioon
+- [Paikmed | Kliinilne TNM | Patoloogiline TNM | Patoloogiline staadium | Diferentseerumisaste]
++ [Paikmed | Kliinilne TNM | Kliinilne staadium | Patoloogiline TNM | Patoloogiline staadium | Diferentseerumisaste]
++ Kliinilne staadium: II_T1_N1
+== lab

@@ -1,7 +1,7 @@
 # 9.0/immuniseerimispass.xsl strict classification: read site by site against the page CSS and script. Proposed 2026-12-22 for the owner's approval
 # with the pull request that adds it. The page has no clinical control, no laboratory table and no abnormal mark, so it needs no
-# lab module and no flag; its one module only checks the document. The product owner decided on 2026-12-22 to keep the two blocks that repeat the first table.
-entry	9.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; a disease with more than 50 vaccinations is refused; a vaccination whose next one is written first loses its vaccine, batch, dose and dose number, as on the published page; PROPOSED 2026-12-22 for the clinical owner's approval
+# lab module and no flag; one module draws the published templates and adds only the unprocessable words, and one repeats the name of a disease. The product owner decided on 2026-12-22 to keep the two blocks that repeat the first table.
+entry	9.0/immuniseerimispass.xsl	pilot	immunisation passport, single-file version; known limits: the English "Next booster" reads "Vaccination completed" whenever the Estonian field holds any text; the English table names no disease whose code the page does not know; the table by disease shows no dose and no number of the source document; known limit, as on the published page: a disease whose code the page does not know has no name in the English table; PROPOSED 2026-12-22 for the clinical owner's approval
 hide	id	print-select
 hide	id	immunization-additional-table
 hide	class	show-in-print
@@ -12,7 +12,8 @@ hide	id	print-version-part
 hide	class	openable
 hide	class	show-cell-only-in-print
 preline	class	text_content
-module	strict/controls-passport.xsl	forge-owned check: refuses a passport with a vaccination against no disease or against one that has no name, which no part of the published page would show; draws nothing itself
+module	strict/controls-passport.xsl	forge-owned: draws the published page with the unprocessable words where that page leaves out, without a word, a disease without a name or a part of a vaccination that does not stand where it looks for it, by the product owner's decisions of 2026-12-22
+module	strict/controls-passport-rows.xsl	forge-owned: writes the name of the disease in every vaccination row of the table by disease, where the published page writes it once for all of them; product owner, 2026-12-22 (CDR.73.1 rule 16)
 site	9.0/immuniseerimispass.xsl	21	meta	DROP	page metadata
 site	9.0/immuniseerimispass.xsl	22	meta	DROP	page metadata
 site	9.0/immuniseerimispass.xsl	23	script	DROP	page script; strict output runs no script

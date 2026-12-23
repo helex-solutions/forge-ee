@@ -22,14 +22,32 @@ class StrictModuleTest {
      * Modules beside the lab ones that draw, each by a decision of the product owner (PROVENANCE-AND-FIDELITY.md §
      * Forge-owned modules). By name, so that another one needs a decision of its own.
      */
-    private static final java.util.Set<String> DRAWS = java.util.Set.of("controls-tsk-units.xsl");
+    private static final java.util.Set<String> DRAWS = java.util.Set.of(
+            "controls-passport-rows.xsl",
+            "controls-tsk-t.xsl",
+            "controls-tsk-t-8.0.xsl",
+            "controls-tsk-colonoscopy.xsl",
+            "controls-tsk-operations.xsl",
+            "controls-tsk-units.xsl",
+            "controls-causes.xsl",
+            "controls-declaration.xsl",
+            "controls-declaration-4.0.xsl",
+            "controls-declaration-6.1.xsl",
+            "controls-health-certificate.xsl",
+            "controls-passport.xsl",
+            "controls-resuscitation.xsl");
 
     /** Modules that replace a faulty published template by its corrected later version, listed there too. */
-    private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-pulse.xsl");
+    private static final java.util.Set<String> REPAIRS = java.util.Set.of("repair-tsk-6.1.xsl", "repair-tsk-pulse.xsl");
+
+    /** Modules of functions alone: they replace no template, and nothing calls them but the renderer's own places. */
+    private static final java.util.Set<String> FUNCTIONS = java.util.Set.of("units.xsl");
 
     private static final Pattern MATCH = Pattern.compile("/|/(?:[a-z0-9]+:)?ClinicalDocument");
     private static final Pattern REFUSAL =
             Pattern.compile("error\\(QName\\('urn:forge-strict', 'forge:UNSAFE_FIDELITY'\\), '[^']+'\\)");
+
+    private static final String NONCE = "forge-strict-nonce";
 
     private static String check(String templates) {
         return "<xsl:stylesheet version='3.0' xmlns:xsl='http://www.w3.org/1999/XSL/Transform'"
@@ -54,6 +72,10 @@ class StrictModuleTest {
                 seen++;
                 String name = file.getFileName().toString();
                 if (name.startsWith("labs") || DRAWS.contains(name) || REPAIRS.contains(name)) continue;
+                if (FUNCTIONS.contains(name)) {
+                    onlyFunctions(file);
+                    continue;
+                }
                 assertEquals(
                         List.of(),
                         problems(Files.readAllBytes(file)),
@@ -61,6 +83,17 @@ class StrictModuleTest {
             }
         }
         assertTrue(seen >= 2, "the lab modules at least");
+    }
+
+    private static void onlyFunctions(Path file) throws Exception {
+        var module = org.jsoup.Jsoup.parse(Files.readString(file), "", org.jsoup.parser.Parser.xmlParser());
+        for (var e : module.firstElementChild().children())
+            assertTrue(e.normalName().matches("xsl:(function|variable)"), file + " " + e.normalName());
+        for (var e : module.getAllElements())
+            if (e != module && !e.normalName().startsWith("xsl:"))
+                throw new AssertionError(file + " writes " + e.normalName());
+        for (var e : module.select("xsl|element, xsl|attribute, xsl|copy, xsl|copy-of, xsl|result-document"))
+            throw new AssertionError(file + " writes with " + e.normalName());
     }
 
     /**
@@ -110,6 +143,39 @@ class StrictModuleTest {
             "<xsl:strip-space elements='*'/>" + OPEN + IF + CLOSE,
             "<xsl:variable name='x' select='1'/>" + OPEN + IF + CLOSE,
             "<xsl:import href='labs.xsl'/>" + OPEN + IF + CLOSE
+        }) assertTrue(!problems(check(templates)).isEmpty(), templates);
+    }
+
+    private static final String PARAM = "<xsl:param name='forge-strict-nonce'/>";
+    private static final String PLACE = "<span data-forge-strict='{$forge-strict-nonce}:part'/>";
+
+    /** HTML policy rule 20: beside refusing, a checking module may put the unprocessable words in place of a node. */
+    @Test
+    void aModuleThatPutsTheWordsInPlaceOfANodeOnlyChecks() throws Exception {
+        for (String templates : new String[] {
+            PARAM + "<xsl:template match='urn:value[not(@value)]'>" + PLACE + "</xsl:template>",
+            PARAM + "<xsl:template match='urn:value' mode='m' priority='2'><xsl:choose><xsl:when test='@value'>" + PLACE
+                    + "</xsl:when><xsl:when test='@code'>" + REFUSE
+                    + "</xsl:when><xsl:otherwise><xsl:apply-imports/></xsl:otherwise></xsl:choose></xsl:template>",
+            PARAM + OPEN + IF + CLOSE + "<xsl:template match='urn:value[1]'>" + PLACE + "</xsl:template>"
+        }) assertEquals(List.of(), problems(check(templates)), templates);
+        for (String templates : new String[] {
+            PARAM,
+            "<xsl:param name='other'/>" + OPEN + IF + CLOSE,
+            "<xsl:param name='forge-strict-nonce' select='1'/>" + OPEN + IF + CLOSE,
+            PARAM + "<xsl:template name='Nimi'>" + PLACE + "</xsl:template>",
+            PARAM + "<xsl:template match='urn:value'>" + PLACE + "x</xsl:template>",
+            PARAM + "<xsl:template match='urn:value'>" + PLACE + PLACE + "</xsl:template>",
+            PARAM + "<xsl:template match='urn:value'><td>" + PLACE + "</td></xsl:template>",
+            PARAM + "<xsl:template match='urn:value'>" + PLACE.replace("/>", ">x</span>") + "</xsl:template>",
+            PARAM + "<xsl:template match='urn:value'>" + PLACE.replace("part", "R1") + "</xsl:template>",
+            PARAM + "<xsl:template match='urn:value'>" + PLACE.replace("/>", " class='x'/>") + "</xsl:template>",
+            PARAM + "<xsl:template match='urn:value'><xsl:choose><xsl:when test='@value'>" + PLACE
+                    + "</xsl:when></xsl:choose></xsl:template>",
+            PARAM + "<xsl:template match='urn:value'><xsl:choose><xsl:when test='@value'>" + PLACE
+                    + "</xsl:when><xsl:otherwise/></xsl:choose></xsl:template>",
+            PARAM + "<xsl:template match='urn:value'><xsl:choose><xsl:when test='@value'/>"
+                    + "<xsl:otherwise><xsl:apply-imports/></xsl:otherwise></xsl:choose></xsl:template>"
         }) assertTrue(!problems(check(templates)).isEmpty(), templates);
     }
 
@@ -167,8 +233,13 @@ class StrictModuleTest {
                 .getDocumentElement();
         List<String> out = new ArrayList<>();
         List<Element> templates = children(root, out);
+        templates.removeIf(e -> is(e, "param")
+                && e.getAttributes().getLength() == 1
+                && e.getAttribute("name").equals(NONCE)
+                && !e.hasChildNodes());
         if (templates.isEmpty()) out.add("no template");
         for (Element template : templates) {
+            if (marks(template)) continue;
             if (!is(template, "template")
                     || template.getAttributes().getLength() != 1
                     || !MATCH.matcher(template.getAttribute("match")).matches()) {
@@ -194,6 +265,49 @@ class StrictModuleTest {
             }
         }
         return out;
+    }
+
+    /** Whether a template puts the words in place of what it matches, always or under conditions, and no more. */
+    private static boolean marks(Element template) {
+        if (!is(template, "template") || !template.hasAttribute("match") || template.hasAttribute("name")) return false;
+        for (int i = 0; i < template.getAttributes().getLength(); i++)
+            if (!List.of("match", "mode", "priority")
+                    .contains(template.getAttributes().item(i).getNodeName())) return false;
+        Element only = only(template);
+        if (only == null || isPlace(only)) return only != null;
+        if (!is(only, "choose")) return false;
+        List<String> text = new ArrayList<>();
+        List<Element> ways = children(only, text);
+        int last = ways.size() - 1;
+        if (last < 1 || !text.isEmpty() || !is(ways.get(last), "otherwise")) return false;
+        Element handsOver = only(ways.get(last));
+        if (handsOver == null || !is(handsOver, "apply-imports") || handsOver.hasChildNodes()) return false;
+        for (Element way : ways.subList(0, last)) {
+            Element then = only(way);
+            if (!is(way, "when") || then == null || !isPlace(then) && !refuses(then)) return false;
+        }
+        return true;
+    }
+
+    private static boolean isPlace(Element element) {
+        return element.getNamespaceURI() == null
+                && element.getLocalName().equals("span")
+                && element.getAttributes().getLength() == 1
+                && element.getAttribute("data-forge-strict").equals("{$" + NONCE + "}:part")
+                && !element.hasChildNodes();
+    }
+
+    private static boolean refuses(Element element) {
+        return is(element, "sequence")
+                && !element.hasChildNodes()
+                && REFUSAL.matcher(element.getAttribute("select")).matches();
+    }
+
+    /** The one element in this one, or null when there are several, none, or text. */
+    private static Element only(Element parent) {
+        List<String> text = new ArrayList<>();
+        List<Element> all = children(parent, text);
+        return all.size() == 1 && text.isEmpty() ? all.get(0) : null;
     }
 
     private static boolean is(Element element, String name) {

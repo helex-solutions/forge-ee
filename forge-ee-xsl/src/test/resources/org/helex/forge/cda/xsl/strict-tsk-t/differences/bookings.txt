@@ -1,0 +1,4 @@
+# A time without hours is a date; the page says NaN.
+- Vastuvõtuaeg: NaN.NaN.NaN NaN:NaN
++ Vastuvõtuaeg: 13.03.2024
+== lab

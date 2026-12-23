@@ -1,0 +1,49 @@
+# 8.0/tsk_t.xsl strict classification. The published page is drawn by its script from a copy of the document; a module draws the
+# whole page here, and none of the sites of the published markup is reached. Without that module each of them fails the render.
+# Proposed 2026-12-22 for the owner's approval with the pull request that adds it.
+entry	8.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; a vaccination that was denied, only planned or stopped, and a booking or a referral that was stopped, held or suspended, have the words for what cannot be processed; known limit: the laboratory table shows an analysis that the document denies as a fact; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 has the unprocessable words; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000, and an analysis with samples of different days refuse the document; PROPOSED 2026-12-22 for the clinical owner's approval
+hide	id	print-select
+hide	class	show-in-print
+hide	class	show-text-in-print
+hide	class	show-cell-in-print
+hide	class	hide-in-browser
+hide	class	openable
+hide	id	print-version-part
+hide	class	show-cell-only-in-print
+preline	class	text-content
+module	strict/labs-tsk.xsl	forge-owned lab view: the laboratory table, which the published page fills with its script, drawn on the server
+module	strict/labs-tsk-8.0.xsl	forge-owned lab view: the labels of the 8.0 template, for strict/labs-tsk.xsl
+module	strict/controls-tsk-t-8.0.xsl	forge-owned: replaces the template TSK with the same page drawn from the document (strict-tsk-t/baseline holds the published pages), through strict/controls-tsk-t.xsl, with the 8.0 heading of the medicines
+site	8.0/tsk_t.xsl	41	meta	DROP	page metadata
+site	8.0/tsk_t.xsl	42	meta	DROP	page metadata
+site	8.0/tsk_t.xsl	43	script	DROP	page script; strict output runs no script
+site	8.0/tsk_t.xsl	3503	style	DROP	page stylesheet; the module writes no class of it
+site	8.0/tsk_t.xsl	4438	style	DROP	page stylesheet; the module writes no class of it
+site	8.0/tsk_t.xsl	4604	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	4641	div	UNSUPPORTED	raw copy of the document for the script; never displayed. Reached only without the module that draws the page
+site	8.0/tsk_t.xsl	4657	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	4699	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	4781	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	4815	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	4882	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	4913	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5047	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5086	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5130	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5170	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5223	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5261	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5290	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5323	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5421	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5519	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5559	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5566	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5573	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5580	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5584	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5857	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5873	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5907	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5916	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
+site	8.0/tsk_t.xsl	5928	div	UNSUPPORTED	markup the page's script fills; the module draws the page, so the site is reached only without that module
