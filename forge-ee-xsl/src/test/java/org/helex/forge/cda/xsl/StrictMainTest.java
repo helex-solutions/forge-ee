@@ -1012,4 +1012,16 @@ class StrictMainTest {
                         "$1 negationInd=\"true\"$2"));
         assertTrue(page.rest().contains("amoksitsiliin: " + WORDS), page.rest());
     }
+
+    /** A period of two days that do not exist is only a dash, which stands above many values: it is no date found there. */
+    @Test
+    void aPeriodThatCannotBeReadIsNeverTakenForShown() throws Exception {
+        String decision = "Otsus: Aeg: " + WORDS + " - " + WORDS + "; töökorralduse muutmise vajaduse kirjeldus";
+        assertTrue(render("9.0/main.xsl", sample(TEXT)).rest().contains(decision));
+        // With two real days the page has all of it.
+        String real = sample(TEXT)
+                .replace("<low value=\"20071502\"/>", "<low value=\"20070215\"/>")
+                .replace("<high value=\"20071507\"/>", "<high value=\"20070715\"/>");
+        assertFalse(render("9.0/main.xsl", real).rest().contains("Otsus: Aeg"));
+    }
 }

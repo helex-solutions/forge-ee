@@ -922,8 +922,9 @@
     <xsl:param name="facts" as="map(*)*"/>
     <xsl:param name="headings" as="map(*)"/>
     <xsl:variable name="values" select="$facts[not(?group)]?keys"/>
-    <xsl:sequence select="boolean($fact?group) and exists($values) and (every $key in $values satisfies
-        contains($headings($key) ! fm:words(.), fm:words(string-join($fact?text ! string(.)))))"/>
+    <!-- A date that cannot be read has no words by which to find it: a dash of a period stands above every other value. -->
+    <xsl:sequence select="boolean($fact?group) and not($fact?text ! (. instance of element()) = true()) and exists($values)
+        and (every $key in $values satisfies contains($headings($key) ! fm:words(.), fm:words(string-join($fact?text ! string(.)))))"/>
   </xsl:function>
 
   <!-- Whether the last kind that the page writes before a value of this entry is its own. The same words elsewhere are another entry's. -->
