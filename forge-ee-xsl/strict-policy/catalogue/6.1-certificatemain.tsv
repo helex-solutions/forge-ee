@@ -2,7 +2,7 @@
 # the pull request that adds it. The page has no script, no image, no hidden class or id, no abnormal mark. Its only
 # clinical controls are the answers of the health declaration, which strict/controls-declaration.xsl draws in place of the published templates.
 entry	6.1/certificatemain.xsl	pilot	health declaration, health certificates and declarations of will; the clinical blood count of a health certificate marks no abnormal result, which a note before the table says; known limits, as on the published page and not marked yet, among others: which contraindication or limit the words beside a result or disease of a health certificate in the form of 4.0 stand for; the unit of an answer in the health declaration; the dates and institutions in the entries of a declaration for the Ministry of Defence, where they are not in its text; PROPOSED 2026-12-22 for the clinical owner's approval
-module	strict/controls-declaration-6.1.xsl	forge-owned: draws the answers of the health declaration and what the published page shows wrongly, in part or not at all: an unknown answer, a type without a layout, and the recorded decision of a declaration on organs, the body or blood or on data abroad, a declaration of will without a clear decision, that refuses the sharing of data or whose text is not on the page as a whole, by the product owner's decisions of 2026-12-22
+module	strict/controls-declaration-6.1.xsl	forge-owned: draws the answers of the health declaration and what the published page shows wrongly, in part or not at all: an unknown answer, a type without a layout, and the recorded decision of a declaration on organs, the body or blood or on data abroad, a declaration of will without a clear decision or with one that is in doubt or was withdrawn, that refuses the sharing of data or whose text is not on the page as a whole, by the product owner's decisions of 2026-12-22
 module	strict/controls-health-certificate.xsl	forge-owned: the results of a health certificate that the published page would lose, join or give the wrong reading: a second blood pressure, a second value, the result of an examination that the page does not know, the kind of a contraindication, an exceeded limit, and the clinical blood count
 site	6.1/certificatemain.xsl	30	meta	DROP	page metadata
 site	6.1/certificatemain.xsl	36	style	DROP	page stylesheet; it hides nothing
@@ -44,6 +44,6 @@ site	strict/controls-declaration.xsl	230	input	CONTROL	answer of the health decl
 site	strict/controls-declaration.xsl	247	input	CONTROL	answer of the health declaration
 site	strict/controls-declaration.xsl	250	input	CONTROL	answer of the health declaration
 site	strict/controls-declaration.xsl	260	input	CONTROL	answer of the health declaration
-site	strict/controls-health-certificate.xsl	202	table	KEEP	clinical blood count of a health certificate; the page marks no abnormal result, which a note before the table says (HTML policy rule 14)
-site	strict/controls-health-certificate.xsl	222	td	KEEP	a result of the clinical blood count; the note before the table is about it
-note	strict/controls-health-certificate.xsl	202	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	222
+site	strict/controls-health-certificate.xsl	226	table	KEEP	clinical blood count of a health certificate; the page marks no abnormal result, which a note before the table says (HTML policy rule 14)
+site	strict/controls-health-certificate.xsl	246	td	KEEP	a result of the clinical blood count; the note before the table is about it
+note	strict/controls-health-certificate.xsl	226	Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.	246

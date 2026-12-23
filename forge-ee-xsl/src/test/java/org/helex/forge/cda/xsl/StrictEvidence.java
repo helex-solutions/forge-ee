@@ -221,7 +221,7 @@ final class StrictEvidence {
                 .forEach(Element::remove);
         // The recorded decision of a declaration of will has a cell of its own too.
         strict.select("td").stream()
-                .filter(cell -> cell.text().matches("Otsus: (nõusolek|keeldumine)"))
+                .filter(cell -> cell.text().matches("Otsus: (nõusolek|keeldumine)( \\(keht(is|iv) kuni [^)]*\\))?"))
                 .toList()
                 .forEach(Element::remove);
         // HTML policy rules 17 to 19: without the columns strict adds, the rest of the table is the published one.
