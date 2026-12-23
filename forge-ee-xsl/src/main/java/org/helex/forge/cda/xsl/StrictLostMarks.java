@@ -33,7 +33,7 @@ final class StrictLostMarks {
     /** The parts of a table that hold no text themselves, so a character between their children changes no cell. */
     private static final Set<String> ROWS = Set.of("table", "thead", "tbody", "tfoot", "tr");
 
-    /** The elements that start and end a line of their own. */
+    /** The elements that start and end a line of their own, and a footnote, which is no part of the line that it stands in. */
     private static final Set<String> BLOCKS = Set.of(
             "paragraph",
             "list",
@@ -47,7 +47,8 @@ final class StrictLostMarks {
             "td",
             "th",
             "colgroup",
-            "col");
+            "col",
+            "footnote");
 
     /**
      * The characters that stand for these places in one document; it has none of them itself.

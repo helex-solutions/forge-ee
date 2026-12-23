@@ -224,7 +224,9 @@ class StrictLostMarksTest {
                 "<table><tbody><tr><td>5</td><td>120</td></tr><tr><td>Naatrium</td><td/></tr></tbody></table> | 5~120~Naatrium",
                 "<table><tbody><tr><td>5</td> <td>120</td></tr></tbody></table> | 5~ 120",
                 "a<list/>b | a~b",
-                "<content>a</content><content>b</content> | ab"
+                "<content>a</content><content>b</content> | ab",
+                "10<footnote>5 korda</footnote> mg | 10~5 korda mg",
+                "10 <footnote><paragraph>5 korda</paragraph></footnote>20 | 10~5 korda~20"
             })
     void aTextWithoutItsMarksReadsAsWritten(String text, String shown) throws Exception {
         for (String entry : List.of("5.1/epikriis.xsl", "7.0/ambulatoorne.xsl", "9.0/epikriis.xsl")) {
@@ -260,7 +262,9 @@ class StrictLostMarksTest {
                 "ESIMENE<list><item>TEINE</item><item>KOLMAS</item></list> | ESIMENE~TEINE~KOLMAS",
                 "<table><tbody><tr><td>ESIMENE</td><td>TEINE</td></tr></tbody></table> | ESIMENE~TEINE",
                 "<paragraph><content>10<sup>9</sup>/L</content></paragraph> | 10⁹/L",
-                "<paragraph><content>ESIMENE</content></paragraph><renderMultiMedia referencedObject='x'/> | ESIMENE [ei saa töödelda]"
+                "<paragraph><content>ESIMENE</content></paragraph><renderMultiMedia referencedObject='x'/> | ESIMENE [ei saa töödelda]",
+                "<paragraph><content>annus 10<footnote>5 korda</footnote> mg</content></paragraph> | annus 10~5 korda mg",
+                "<paragraph><content>ESIMENE <content revised='delete'>TEINE</content> rida</content></paragraph> | ESIMENE [ei saa töödelda] rida"
             })
     void aRemarkOnTheNoticeIsWhole(String text, String shown) throws Exception {
         for (String version : List.of("6.0", "7.0", "8.0", "9.0")) {

@@ -548,7 +548,7 @@
             satisfies not($other = '' or forge:same(forge:matter($line)) = ($other, '')))"/>
   </xsl:function>
 
-  <!-- Whether a consent of a cross-border declaration and a refusal in another entry are for one country, or one of them names
+  <!-- Whether a consent of a cross-border declaration, or of one for the Ministry of Defence, and a refusal in another entry are for one country or institution, or one of them names
        none. Nobody can say which holds, as for one name in forge:clear. A consent in an entry that is denied is a refusal here.
        A refusal that is itself in doubt may still hold; one that is withdrawn or replaced does not (product owner, 2026-12-23). -->
   <xsl:function name="forge:contradicted" as="xs:boolean">
@@ -563,12 +563,12 @@
     <xsl:param name="one" as="attribute()*"/>
     <xsl:param name="other" as="attribute()*"/>
     <xsl:sequence select="empty($one) or empty($other) or $one/forge:same(.) = $other/forge:same(.)
-        or empty(($one[name() = 'code'], $other[name() = 'displayName'])) or empty(($one[name() = 'displayName'], $other[name() = 'code']))"/>
+        or empty(($one[name() != 'displayName'], $other[name() = 'displayName'])) or empty(($one[name() = 'displayName'], $other[name() != 'displayName']))"/>
   </xsl:function>
   <xsl:function name="forge:places" as="attribute()*">
     <xsl:param name="act" as="element()"/>
     <!-- An act within another is for the country of its entry, unless it names one. -->
-    <xsl:sequence select="($act[.//urn:participant], $act/ancestor::urn:entry[1])[1]//urn:participant/urn:participantRole/urn:code/(@code, @displayName)[forge:same(.) != '']"/>
+    <xsl:sequence select="($act[.//urn:participant], $act/ancestor::urn:entry[1])[1]//urn:participant/urn:participantRole/(urn:code/(@code, @displayName), urn:id[ends-with(forge:type(.), '.298')]/@extension)[forge:same(.) != '']"/>
   </xsl:function>
 
   <xsl:template name="forge-lines">
@@ -868,7 +868,7 @@
             <xsl:variable name="marked" select="
                 (if ($undecided or exists($lines)) then ()
                  else if ($cross-border) then (urn:entry[not($decided and .//@negationInd = 'true' and not(.//@negationInd != 'true') and not(forge:doubtful(.)))][not(urn:act[urn:code/@code = '64292-6']/@negationInd = 'false') or .//@negationInd != 'false' or forge:doubtful(.) or urn:act/forge:contradicted(.) = true()], .[not(urn:entry)][$unclear])
-                 else if ($unclear) then (urn:entry/urn:act[not(@negationInd = ('true', 'false'))], .[not(urn:entry/urn:act)],
+                 else if ($unclear) then (urn:entry/urn:act[not(@negationInd = ('true', 'false')) or forge:type(.) = $forge-from-text and not(forge:doubtful(..)) and forge:contradicted(.)], .[not(urn:entry/urn:act)],
                      .[urn:entry/urn:act]/urn:entry[not(urn:act[not(@negationInd = ('true', 'false'))])][forge:doubtful(.)])
                  else ()), urn:component//urn:section[empty($lines)]"/>
             <xsl:for-each select="$marked, .[empty($marked) and $unclear and forge:astray(.)]">
@@ -889,7 +889,7 @@
             <xsl:if test="$ends">
               <xsl:call-template name="forge-ends">
                 <xsl:with-param name="each" select="exists($marked)"/>
-                <xsl:with-param name="acts" select="urn:entry[not(forge:doubtful(.))]/urn:act[@negationInd = 'false']"/>
+                <xsl:with-param name="acts" select="urn:entry[not(forge:doubtful(.))]/urn:act[@negationInd = 'false'][not(forge:contradicted(.))]"/>
               </xsl:call-template>
             </xsl:if>
             <xsl:if test="$decided">
@@ -912,7 +912,7 @@
             <!-- A cross-border declaration has its countries and dates in the entries as well. An entry is added unless
               the text has a table that says the same, so a reader sees both where they differ. -->
             <xsl:variable name="tables" select="urn:text//urn:table/replace(forge:said(.), $forge-spaces, '')"/>
-            <xsl:for-each select="urn:entry[$undecided or not(forge:doubtful(.))]/urn:act[$entries and ($undecided or @negationInd = 'false' and not(.//@negationInd != 'false')) and (not($cross-border) or $undecided or urn:code/@code = '64292-6' and not(forge:contradicted(.))) and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
+            <xsl:for-each select="urn:entry[$undecided or not(forge:doubtful(.))]/urn:act[$entries and ($undecided or @negationInd = 'false' and not(.//@negationInd != 'false')) and ($undecided or not(forge:contradicted(.))) and (not($cross-border) or $undecided or urn:code/@code = '64292-6') and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
               <xsl:variable name="country" select="forge:country(.)"/>
               <xsl:variable name="document" select="/"/>
               <xsl:variable name="codes" select="forge:country-codes(.)"/>

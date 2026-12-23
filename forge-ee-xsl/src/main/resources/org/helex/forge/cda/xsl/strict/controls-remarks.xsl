@@ -9,7 +9,8 @@
 
   This is the published template but for what it writes of the text: all its words, with a space between two parts that
   touch. The renderer sets lines, cells and raised characters apart, as in every text that a page takes by its words. A
-  picture in the text has the unprocessable words in its place, since the page does not draw it.
+  picture in the text has the unprocessable words in its place, since the page does not draw it, and so has a deleted part,
+  which would read as valid.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -36,6 +37,12 @@
   <xsl:template match="urn:content[preceding-sibling::node()[1][self::urn:content]]" mode="forge-remarks">
     <xsl:text> </xsl:text>
     <xsl:apply-templates select="node()" mode="forge-remarks"/>
+  </xsl:template>
+
+  <xsl:template match="urn:content[lower-case(normalize-space(@revised)) = 'delete']" mode="forge-remarks" priority="2">
+    <xsl:text> </xsl:text>
+    <span data-forge-strict="{$forge-strict-nonce}:part"/>
+    <xsl:text> </xsl:text>
   </xsl:template>
 
   <!-- White space that lays out the document: one space between two words, and nothing round the remark. -->

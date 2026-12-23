@@ -42,8 +42,12 @@ class StrictCertificatemainTest {
             "(?s)<component\\b[^>]*>\\s*<section\\b[^>]*>(?:(?!<section\\b).)*?<code code=\"22\".*(?=</structuredBody>)";
 
     private static byte[] whole(String version, String name) throws Exception {
+        // Without the comments, which repeat attributes and elements: a test that changes one would change the comment.
         return StrictEvidence.naming(
-                StrictEvidence.read("certificatemain/" + name + ".xml"), version + "/certificatemain.xsl");
+                new String(StrictEvidence.read("certificatemain/" + name + ".xml"), StandardCharsets.UTF_8)
+                        .replaceAll("(?s)<!--.*?-->", "")
+                        .getBytes(StandardCharsets.UTF_8),
+                version + "/certificatemain.xsl");
     }
 
     private static boolean before(String version, String other) {
@@ -1154,7 +1158,15 @@ class StrictCertificatemainTest {
                             .body()
                             .text());
                     String what = version + " " + name + " " + other.getKey() + ": " + page;
-                    if (textOnly(name)) assertTrue(page.endsWith(WORDS), what);
+                    // Without a mark the page has a line for each entry, and the text stays (product owner,
+                    // 2026-12-23).
+                    if (textOnly(name) && other.getKey().equals("no mark")) {
+                        boolean defence = name.contains("_KM_");
+                        String at = defence ? "70007647 " : "";
+                        assertTrue(page.contains(at + WORDS + " " + at + WORDS + " "), what);
+                        assertEquals(defence ? 2 : 0, count(page, defence ? at : "Riik: "), what);
+                        if (defence) assertTrue(page.contains(WORDS + " 70008641 70004502 "), what);
+                    } else if (textOnly(name)) assertTrue(page.endsWith(WORDS), what);
                     else {
                         String line = (name.equals(ORGANS) ? ORGANS_NAME + ": " : "Riik: Austria ") + WORDS;
                         assertEquals(2, count(page, line), what);
@@ -1428,7 +1440,16 @@ class StrictCertificatemainTest {
                 + "<code code=\"64292-6\"/></act></entry>";
         String page = marked(replaced(consent, "(?s)</entry>", second), 2, version);
         // The valid one names no country, so nobody can say which of the two holds (rule 9j).
-        assertTrue(page.contains("Riik: Soome " + WORDS + " Riik: " + WORDS), page);
+        assertTrue(page.contains("Riik: Soome " + WORDS + " " + WORDS), page);
+        // A consent for the same country has the words too, and one for another country stands.
+        for (String[] other : new String[][] {{"FI", "Soome", WORDS + " Tekst"}, {"SE", "Rootsi", "Tekst"}}) {
+            String at = second.replace(
+                    "</act>",
+                    "<participant typeCode=\"PRCP\"><participantRole classCode=\"SDLOC\"><code code=\"" + other[0]
+                            + "\" displayName=\"" + other[1] + "\"/></participantRole></participant></act>");
+            page = squeezed(strict(replaced(consent, "(?s)</entry>", at)).body().text());
+            assertTrue(page.contains("Riik: Soome " + WORDS + " Riik: " + other[1] + " " + other[2]), page);
+        }
     }
 
     /** Up to 6.1 the published page of a cross-border refusal has its whole text, which can read as a consent. */
@@ -1803,10 +1824,8 @@ class StrictCertificatemainTest {
                         replaced(organs, "(<act [^>]*?negationInd=)\"[^\"]*\"", "$1\"" + other + "\""));
             for (var will : unclear.entrySet()) {
                 String what = version + " " + will.getKey();
-                // An act without a mark and a name may refuse any of them: the one consent, or those for three
-                // countries.
-                boolean open = will.getKey().equals("sharing") && before(version, "7.0");
-                int words = open ? 4 : will.getKey().equals("organs") ? 2 : 1;
+                // An act without a mark and a name may refuse any of them: the one consent, or those for three places.
+                int words = will.getKey().equals("sharing") ? 4 : will.getKey().equals("organs") ? 2 : 1;
                 String text = marked(will.getValue(), words, what);
                 assertWholeText(will.getValue(), what);
                 String own = Jsoup.parse(
