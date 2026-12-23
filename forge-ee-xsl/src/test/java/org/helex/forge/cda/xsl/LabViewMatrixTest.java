@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.jsoup.Jsoup;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import tools.jackson.databind.ObjectMapper;
@@ -25,6 +26,11 @@ import tools.jackson.databind.ObjectMapper;
  * table, so it is checked whole.
  */
 class LabViewMatrixTest {
+    @BeforeAll
+    static void load() throws Exception {
+        LabViewEquivalenceTest.load();
+    }
+
     private static final Set<String> BOUNDS = Set.of("one", "two");
     private static final Set<String> SAY = Set.of("ed", "coded", "one", "two");
     private static final Set<String> NUMBERS = Set.of("147", "140", "interval");

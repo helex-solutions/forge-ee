@@ -205,6 +205,15 @@ class StrictDatedTest {
                 outcome(
                         table,
                         second -> time(second, table.time()).removeAttr("value").attr("nullFlavor", "UNK")));
+        // Nor is a day that no calendar has. The tables for the oldest documents and answers show it as the page does.
+        if (!unplaced(table).equals("UNSAFE_FIDELITY")) {
+            assertEquals(
+                    unplaced(table),
+                    outcome(table, second -> time(second, table.time()).attr("value", "20149999")));
+            assertTrue(!page(table, second -> time(second, table.time()).attr("value", "20149999"))
+                    .text()
+                    .contains("99.99"));
+        }
         assertEquals(unplaced(table), outcome(table, second -> {
             time(second, table.time()).remove();
             Element value = result(second);
@@ -217,6 +226,63 @@ class StrictDatedTest {
                         "777 888",
                         outcome(table, second -> time(second, other).remove()),
                         "without the time of the " + other);
+    }
+
+    /** A time without a value took the column from the one after it, and a result stood under the day of another. */
+    @Test
+    void aTimeWithoutAValueMovesNoColumn() throws Exception {
+        var compared = new java.util.TreeSet<String>();
+        for (Table table : tables().toList()) if (keepsItsColumns(table)) compared.add(table.entry());
+        assertTrue(
+                compared.containsAll(List.of("4.0/epikriis.xsl", "5.2/ambulatoorne.xsl", "7.0/epikriis.xsl")),
+                compared.toString());
+    }
+
+    /** False for a table without a column for each time. */
+    private static boolean keepsItsColumns(Table table) throws Exception {
+        if (unplaced(table).equals("UNSAFE_FIDELITY")) return false;
+        for (String unknown : List.of("nullFlavor=\"UNK\"/>", "><low value=\"20200404\"/></effectiveTime>")) {
+            var page = page(table, second -> {
+                // Into the document first: a detached copy would read the new time as HTML, in small letters.
+                Element between = second.clone();
+                second.before(between);
+                Element result = result(between);
+                if (result.hasAttr("value")) result.attr("value", "999");
+                else result.text("999");
+                Element time = time(between, table.time());
+                String name = time.tagName();
+                time.after("<" + name + " " + unknown.replace("effectiveTime", name));
+                time.remove();
+            });
+            var grid = page.select("table").stream()
+                    .filter(t -> t.select("table").size() == 1 && t.text().contains("777"))
+                    .findFirst()
+                    .orElseThrow();
+            var heads = grid.select("tr").stream()
+                    .map(row -> row.children().eachText().stream()
+                            .filter(h -> h.matches(".*\\(.*\\)|.*\\d\\d\\.\\d\\d\\.\\d{4}.*"))
+                            .toList())
+                    .filter(row -> !row.isEmpty())
+                    .findFirst()
+                    .orElse(List.of());
+            if (heads.isEmpty()) return false;
+            int first = -1, second = -1;
+            for (int i = 0; i < heads.size(); i++) {
+                if (heads.get(i).contains("03.04.2020")) first = i;
+                if (heads.get(i).contains("05.04.2020")) second = i;
+            }
+            assertTrue(first >= 0 && second > first, table + " " + heads);
+            assertTrue(!grid.text().contains("999"), table + " " + grid.text());
+            for (Element row : grid.select("tr")) {
+                var cells = row.children().stream().map(Element::text).toList();
+                int extra = cells.size() - heads.size();
+                for (int i = Math.max(0, extra); i < cells.size(); i++) {
+                    if (cells.get(i).contains("777")) assertEquals(first, i - extra, table + " " + heads + cells);
+                    if (cells.get(i).contains("888")) assertEquals(second, i - extra, table + " " + heads + cells);
+                }
+            }
+        }
+        return true;
     }
 
     /** The rows go by the names of the analysis and of its parameter; "ANA" or no code stands for no parameter. */

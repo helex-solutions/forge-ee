@@ -159,7 +159,7 @@
     <xsl:param name="sections" as="element()*"/>
     <xsl:param name="by" as="xs:string"/>
     <xsl:variable name="analyses" select="$sections/urn:entry/urn:procedure[$by = '' or exists(fu:named(urn:code))
-        and exists(if ($by = 'sample') then fu:sampled(.) else urn:effectiveTime/@value ! fu:trim(.)[. != ''])]"/>
+        and exists(if ($by = 'sample') then fu:sampled(.) else urn:effectiveTime/@value ! fu:trim(.)[. != ''][not(fu:impossible(.))])]"/>
     <xsl:sequence select="$sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
         except $analyses/urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation"/>
   </xsl:function>
@@ -172,19 +172,27 @@
 
   <!--
     The time that a sample was taken. One that took a while has the day alone when it began and ended on that day; when
-    it did not, or when an end is missing or is no date, nobody can tell its day, and it has none.
+    it did not, or when an end is missing or is no date, nobody can tell its day, and it has none. So it is for a day that
+    no calendar has, as 20149999.
   -->
   <xsl:function name="fu:moment" as="xs:string?">
     <xsl:param name="time" as="element()"/>
-    <xsl:variable name="days" select="($time/(urn:low | ext:low)[1], $time/(urn:high | ext:high)[1]) ! fu:trim(@value)[matches(., '^[0-9]{8}')] ! substring(., 1, 8)"/>
-    <xsl:sequence select="if (fu:trim($time/@value) != '') then fu:trim($time/@value)
+    <xsl:variable name="days" select="($time/(urn:low | ext:low)[1], $time/(urn:high | ext:high)[1]) ! fu:trim(@value)[matches(., '^[0-9]{8}')][not(fu:impossible(.))] ! substring(., 1, 8)"/>
+    <xsl:sequence select="if (fu:trim($time/@value) != '') then fu:trim($time/@value)[not(fu:impossible(.))]
         else if (count($days) = 2 and $days[1] = $days[2]) then $days[1] else ()"/>
+  </xsl:function>
+
+  <!-- Whether a time names a day, and no calendar has it. A shorter time, as a month, is not judged here. -->
+  <xsl:function name="fu:impossible" as="xs:boolean">
+    <xsl:param name="time" as="xs:string"/>
+    <xsl:variable name="day" select="substring(normalize-space($time), 1, 8)"/>
+    <xsl:sequence select="matches($day, '^[0-9]{8}$') and not(replace($day, '^(....)(..)(..)$', '$1-$2-$3') castable as xs:date)"/>
   </xsl:function>
 
   <!-- Whether a sample of an analysis or of a part has a time and nobody can tell its day. -->
   <xsl:function name="fu:no-day" as="xs:boolean">
     <xsl:param name="holder" as="element()?"/>
-    <xsl:sequence select="exists($holder/ext:specimen/ext:productOf/ext:process/ext:effectiveTime[empty(fu:moment(.))][*/@value ! fu:trim(.) != ''])"/>
+    <xsl:sequence select="exists($holder/ext:specimen/ext:productOf/ext:process/ext:effectiveTime[empty(fu:moment(.))][(@value, */@value) ! fu:trim(.) != ''])"/>
   </xsl:function>
 
   <!--

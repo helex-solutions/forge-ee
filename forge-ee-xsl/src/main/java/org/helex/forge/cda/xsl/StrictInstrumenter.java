@@ -733,12 +733,17 @@ final class StrictInstrumenter {
         Document doc = site.getOwnerDocument();
         if ("allTimeList".equals(site.getAttribute("name"))) {
             writeUnplaced(table(site), ".", "analysis");
+            // A time without a value takes the column from the one after it: nothing is unequal to no value.
+            for (Element times : instructions(site, "for-each"))
+                times.setAttribute(
+                        "select", times.getAttribute("select") + "[normalize-space(@value)][" + POSSIBLE + "]");
             for (Element rows : instructions(doc.getDocumentElement(), "template"))
                 if ("AnalüüsidSisu".equals(rows.getAttribute("name"))) rowForEachName40(rows);
             return;
         }
         boolean samples = timeOfKey(site).contains("ext:");
         writeUnplaced(table(site), "$data", samples ? "sample" : "analysis");
+        if (!samples) noColumnForAnImpossibleDay(template);
         String of = "$data/urn:entry/urn:procedure", mine = of + "[" + UNITS + "named(urn:code) = $ThisAnalysis]";
         int loops = 0;
         for (Element loop : instructions(template, "for-each")) {
@@ -829,6 +834,21 @@ final class StrictInstrumenter {
         }
         choose.getParentNode().removeChild(choose);
         return true;
+    }
+
+    /** Whether the time in the context is no day that every calendar lacks, as 20149999. */
+    private static final String POSSIBLE = "not(" + UNITS + "impossible(string(@value)))";
+
+    /** The columns of a table that goes by the time of the analysis; a result without one has a line after it. */
+    private static void noColumnForAnImpossibleDay(Element template) {
+        int columns = 0;
+        for (Element loop : instructions(template.getOwnerDocument().getDocumentElement(), "for-each")) {
+            String select = loop.getAttribute("select"), time = "urn:procedure/urn:effectiveTime";
+            if (!select.contains("key('TimeKey'") || !select.contains(time)) continue;
+            loop.setAttribute("select", select.replace(time, time + "[" + POSSIBLE + "]"));
+            columns++;
+        }
+        if (columns < 4) throw new IllegalStateException("a lab table with " + columns + " loops for its columns");
     }
 
     /** A column for each time of a sample: the page has one for each analysis that comes first with one of its times. */
