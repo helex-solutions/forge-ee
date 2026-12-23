@@ -1,15 +1,18 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
+import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 /**
  * HTML policy rules 26, 28 and 29: which row and which date a lab result stands under, in the older tables with a column
@@ -259,6 +262,39 @@ class StrictLabRowsTest {
                 entry);
     }
 
+    /** The answers of all versions but the first do the same, in a table that has the result before the reference. */
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "5.0/vastusSaatekirjale.xsl",
+                "5.1/vastusSaatekirjale.xsl",
+                "5.2/vastusSaatekirjale.xsl",
+                "6.0/vastusSaatekirjale.xsl",
+                "7.0/vastusSaatekirjale.xsl"
+            })
+    void anAnswerShowsTheUnitThatItsReferenceHasNot(String entry) throws Exception {
+        for (String reference : new String[] {null, range("100", "900", null)}) {
+            String text = page(entry, analysis("A", "Naatrium", ONE, part(OWN, reference, value("777", "g/L"))))
+                    .text();
+            assertTrue(text.contains("777 g/L"), entry + " " + reference + ": " + text);
+        }
+        String text = page(entry, analysis("A", "Naatrium", ONE, part(OWN, range("1", "9", "g/L"), value("777", "%"))))
+                .text();
+        assertTrue(text.contains("777 % [võrdlemata: erinev ühik]") && text.contains("1 - 9 g/L"), entry + text);
+    }
+
+    /** A document entry with two analyses is against the format, and the table could write one below the other. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void anEntryWithTwoAnalysesIsNotDrawn(String entry) throws Exception {
+        String one = analysis("A", "Naatrium", ONE, part(OWN, null, value("777", null)));
+        String two = analysis("B", "Kaalium", ONE, part(OWN, null, value("888", null)));
+        assertEquals(2, rows(entry, one, two).size(), entry);
+        String both = one.replace("</entry>", "") + two.replace("<entry>", "");
+        var refusal = assertThrows(CdaXmlException.class, () -> page(entry, both), entry);
+        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+    }
+
     /** Units that cannot be read refuse the document in their own words, also where they make the key of a row. */
     @ParameterizedTest
     @MethodSource("grids")
@@ -279,7 +315,10 @@ class StrictLabRowsTest {
         }
     }
 
-    /** A result without a place stands after the table with its name, and the others keep theirs. */
+    private static final String MATERIAL = "<specimen><specimenRole><specimenPlayingEntity>" + code("S", "Veri")
+            + "</specimenPlayingEntity></specimenRole></specimen>";
+
+    /** A result without a place stands after the table with its name, not its material, and the others keep theirs. */
     @ParameterizedTest
     @MethodSource("grids")
     void aResultWithoutADateIsNamedAfterTheTable(String entry) throws Exception {
@@ -288,7 +327,7 @@ class StrictLabRowsTest {
                 rows(
                                 entry,
                                 analysis("A", "Naatrium", ONE, part(OWN, null, value("2", null))),
-                                analysis("B", "Kaalium", null, part(OWN, null, value("3", null))),
+                                analysis("B", "Kaalium", null, MATERIAL, part(OWN, null, value("3", null))),
                                 analysis("C", "Paneel", ONE, part(code("P", "osa"), null, null, value("4", null))))
                         .stream()
                         .filter(r -> !r.startsWith("Paneel |") && !r.startsWith("Kaalium |"))
@@ -384,11 +423,12 @@ class StrictLabRowsTest {
     @MethodSource("shared")
     void aResultInNoAnalysisIsNamedAfterTheTable(String entry) throws Exception {
         assertEquals(
-                List.of(FIRST, "Naatrium 3", "Kaalium: " + WORDS, WORDS),
+                List.of(FIRST, "Naatrium 3", "Kaalium: Kalium: " + WORDS, WORDS),
                 groups(
                         entry,
                         analysis("B", "Naatrium", ONE, part(OWN, null, value("3", null))),
-                        "<entry><observation>" + code("K", "Kaalium") + value("4", null) + "</observation></entry>",
+                        "<entry><observation>" + code("K", "Kaalium") + code("K", "Kalium") + value("4", null)
+                                + "</observation></entry>",
                         "<entry><organizer><component><observation>" + value("5", null)
                                 + "</observation></component></organizer></entry>"),
                 entry);
@@ -404,5 +444,10 @@ class StrictLabRowsTest {
                 List.of(FIRST, "Paneel", "osa: suhkur 92"),
                 groups(entry, analysis("A", "Paneel", ONE, part(code("P", "osa"), null, null, deeper))),
                 entry);
+        // The same below an analysis within the analysis.
+        String within = "<entryRelationship><procedure>" + code("S", "alla")
+                + part(code("P", "osa"), null, null, value("91", null)) + "</procedure></entryRelationship>";
+        assertEquals(
+                List.of(FIRST, "Paneel", "alla: osa 91"), groups(entry, analysis("A", "Paneel", ONE, within)), entry);
     }
 }

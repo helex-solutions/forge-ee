@@ -132,3 +132,8 @@ site	7.0/vastusSaatekirjale.xsl	3153	variable	REFERENCE	the row shows several re
 site	7.0/vastusSaatekirjale.xsl	3320	for-each	APART	several remarks would follow each other with nothing between them; refused when their numbers would touch (HTML policy rule 22)
 site	7.0/vastusSaatekirjale.xsl	3356	for-each	APART	several remarks would follow each other with nothing between them; refused when their numbers would touch (HTML policy rule 22)
 site	7.0/vastusSaatekirjale.xsl	3484	param	REFERENCE	text, bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)
+site	7.0/vastusSaatekirjale.xsl	3134	call-template	UNITS	the unit of a result that the reference beside it does not show, and that the two are in different units (HTML policy rule 28)
+site	7.0/vastusSaatekirjale.xsl	3189	call-template	UNITS	the unit of a result that the reference beside it does not show, and that the two are in different units (HTML policy rule 28)
+site	7.0/vastusSaatekirjale.xsl	3290	call-template	UNITS	the unit of a result that the reference beside it does not show, and that the two are in different units (HTML policy rule 28)
+site	7.0/vastusSaatekirjale.xsl	3342	call-template	UNITS	the unit of a result that the reference beside it does not show, and that the two are in different units (HTML policy rule 28)
+site	7.0/vastusSaatekirjale.xsl	3530	value-of	UNITS	the unit of a reference, which the page does not show when it stands on the bounds (HTML policy rule 28)

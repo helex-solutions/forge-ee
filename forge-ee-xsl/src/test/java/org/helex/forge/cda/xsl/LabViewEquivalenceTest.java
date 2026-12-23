@@ -542,7 +542,7 @@ class LabViewEquivalenceTest {
             var rows = rows(procedure("paneel", DAY + both));
             assertEquals(3, rows.size(), rows.toString());
             int first = both.startsWith("<entryRelationship><procedure>") ? 1 : 2;
-            assertTrue(rows.get(first).containsAll(List.of("esimene", "92.2")), rows.toString());
+            assertTrue(rows.get(first).containsAll(List.of("esimene: tulemus", "92.2")), rows.toString());
             assertTrue(rows.get(3 - first).containsAll(List.of("teine", "93.3")), rows.toString());
         }
     }

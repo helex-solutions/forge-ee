@@ -1040,7 +1040,8 @@
     <xsl:param name="a" as="element()"/>
     <xsl:param name="part" as="element()?"/>
     <!-- Several results share a row only when they have one name. The parts of an analysis have rows of their own. -->
-    <xsl:variable name="read" select="if (fl:is($a, 'procedure')) then fl:ana($a) else $a"/>
+    <!-- A procedure within an analysis has its result under any code. -->
+    <xsl:variable name="read" select="if (not(fl:is($a, 'procedure'))) then $a else if (fl:is($a/.., 'entry')) then fl:ana($a) else fl:inner($a)"/>
     <xsl:variable name="own" select="(if (exists($part)) then fl:own-name($a, $part/..)
         else ($read | fl:inner($read))[exists(fl:said(.))] ! fl:own-name($a, .)[. != ''], '')[1]"/>
     <xsl:sequence select="(fl:first-attr(fl:kids($a, 'code'), 'displayName'), '')[1] || (if ($own = '') then '' else ': ' || $own)"/>
@@ -1604,7 +1605,7 @@
   -->
   <xsl:template name="fl:unplaced">
     <xsl:for-each select="fl:path(., 'entry')/descendant::*[fl:is(., 'observation')][fl:said(.)] except fl:path(., 'entry/procedure')/descendant::*">
-      <xsl:variable name="names" select="ancestor-or-self::*[ancestor::*[fl:is(., 'entry')]] ! fl:first-attr(fl:kids(., 'code')[not(fl:attr(., 'code') = 'ANA')], 'displayName')[normalize-space(.) != '']"/>
+      <xsl:variable name="names" select="ancestor-or-self::*[ancestor::*[fl:is(., 'entry')]] ! fl:kids(., 'code')[not(fl:attr(., 'code') = 'ANA')] ! fl:attr(., 'displayName')[normalize-space(.) != '']"/>
       <p><xsl:value-of select="fl:out(string-join(distinct-values($names) ! (. || ': ')))"/><xsl:call-template name="fl:words"/></p>
     </xsl:for-each>
   </xsl:template>

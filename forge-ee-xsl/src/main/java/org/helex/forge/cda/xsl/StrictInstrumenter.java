@@ -315,8 +315,7 @@ final class StrictInstrumenter {
                     test = "count(distinct-values(" + reference + says + ")) > 1"
                             // The row shows no reference, and a later result has one.
                             + " or (exists(" + reference + says + ") and empty(" + first
-                            + reference.substring(row.length()) + says + "))"
-                            + " or " + severalUnits(row, text(site) ? "urn:value" : RESULT);
+                            + reference.substring(row.length()) + says + "))";
                 }
             }
         } else if (record.action() == StrictCatalogue.Action.APART) {
@@ -332,13 +331,6 @@ final class StrictInstrumenter {
             test = "count(" + values + "[normalize-space(.)]) > 1";
         } else {
             test = "count(" + values + "[" + SAYS + "]) > 1";
-            // The result of a row in an answer to a referral.
-            String select = site.getAttribute("select");
-            if (select.endsWith("urn:observation/" + RESULT)) {
-                String analysis = select.substring(0, select.length() - RESULT.length() - 1);
-                // The row shows the unit of the reference alone.
-                if (!marksByComparing(site)) test += " or " + severalUnits(analysis, RESULT);
-            }
         }
         Node at = site;
         while (param && at instanceof Element e && "param".equals(e.getLocalName())) at = nextElement(at);
@@ -594,10 +586,15 @@ final class StrictInstrumenter {
         if (!call) showEveryKind(site, values, record);
         values = values.replace(SAME_BOUNDS_40, SAME_ROW);
         if (!marksByComparing(site)) {
-            if (!inARow(site))
-                throw new IllegalStateException(
-                        "catalogue record " + record.id() + " stands in no row with a reference");
             writeTheResult(site);
+            // A row of its own, or the results of the first answers beside a reference in words.
+            if (!inARow(site)) {
+                writeAfter(
+                        site,
+                        UNITS + "unit-beside(" + values + ", " + values
+                                + "/../../../urn:referenceRange/urn:observationRange/urn:value, " + values + ")");
+                return;
+            }
             writeAfter(site, UNITS + "unit-beside(" + values + ", $" + SHOWN + ", $" + OF_THE_ROW + ")");
             return;
         }
@@ -982,13 +979,6 @@ final class StrictInstrumenter {
         do n = n.getNextSibling();
         while (n != null && !(n instanceof Element));
         return n;
-    }
-
-    /** Whether the results of a row, or one of them and its reference, are in different units (rule 22). */
-    private static String severalUnits(String row, String result) {
-        String units = row + "/(urn:referenceRange | " + result + ")//@unit/" + UNIT;
-        return "count(distinct-values(" + units + "[not(. = ('', '1'))])) > 1 or (" + units + " = '1' and exists("
-                + units + "[not(. = ('', '1') or " + PURE + ")]))";
     }
 
     /** The analyses whose results the row of this variable shows. */

@@ -172,7 +172,9 @@
   <xsl:function name="fu:title" as="xs:string">
     <xsl:param name="result" as="element()"/>
     <xsl:variable name="names" select="$result/ancestor-or-self::*[ancestor::urn:entry]
-        /(urn:code[not(@code = 'ANA')] | urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:code)/@displayName ! fu:trim(.)[. != '']"/>
+        ! (let $own := urn:code[not(@code = 'ANA')]/@displayName[fu:trim(.) != '']
+           return if ($own) then $own else urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:code/@displayName)
+        ! fu:trim(.)[. != '']"/>
     <xsl:sequence select="string-join(distinct-values($names) ! (. || ': '))"/>
   </xsl:function>
 
@@ -319,7 +321,8 @@
     <xsl:param name="results" as="element()*"/>
     <xsl:variable name="beside" select="fu:beside($values, $shown, $results)"/>
     <xsl:variable name="v" select="fu:result($values)"/>
-    <xsl:sequence select="$beside || (if (not(fu:other-units($v/../../../urn:referenceRange/urn:observationRange/urn:value[1], $v)) and fu:no-comparison($v/../../../urn:referenceRange/urn:observationRange/urn:value[1], $v))
+    <xsl:variable name="ref" select="($v/../../../urn:referenceRange/urn:observationRange/urn:value)[1]"/>
+    <xsl:sequence select="$beside || (if (not(fu:other-units($ref, $v)) and fu:no-comparison($ref, $v))
         then ' ' || fu:words($v, $fu:UNCOMPARED) else '')"/>
   </xsl:function>
 

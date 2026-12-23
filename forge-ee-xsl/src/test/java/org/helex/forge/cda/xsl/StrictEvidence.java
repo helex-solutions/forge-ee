@@ -100,7 +100,27 @@ final class StrictEvidence {
         StringWriter out = new StringWriter();
         transformer.transform(new StreamSource(new ByteArrayInputStream(cda)), new StreamResult(out));
         // A text straight in a row, which a parser would move out of the table: strict gives it a cell (rule 30).
-        return Jsoup.parse(out.toString().replaceAll("(<tr\\b[^>]*>)([^<]*[^<\\s][^<]*)(</tr>)", "$1<td>$2</td>$3"));
+        Document page =
+                Jsoup.parse(out.toString().replaceAll("(<tr\\b[^>]*>)([^<]*[^<\\s][^<]*)(</tr>)", "$1<td>$2</td>$3"));
+        // The lines after a lab table for the results that the page leaves out (rule 26): StrictLabRowsTest reads them.
+        page.select("p:has(> [" + StrictInstrumenter.MARKER + "=" + nonce + ":" + StrictParts.PLACE + "])")
+                .remove();
+        return page;
+    }
+
+    /** Takes these lines from the strict page, with the line at the top that tells of them. */
+    private static void removeLinesOfResults(Document strict) {
+        for (var words : StrictParts.Words.values()) {
+            var lines = strict.select("p").stream()
+                    .filter(p -> p.childrenSize() == 0 && p.text().endsWith(": " + words.part))
+                    .toList();
+            if (lines.isEmpty()) continue;
+            lines.forEach(Element::remove);
+            strict.select("p").stream()
+                    .filter(p -> p.text().equals(words.topLine))
+                    .toList()
+                    .forEach(Element::remove);
+        }
     }
 
     /** The last few compiled audits: many tests draw one page after another with the same entry. */
@@ -218,6 +238,7 @@ final class StrictEvidence {
         assertEquals(name, result.entry());
         var strict = Jsoup.parse(result.html());
         removeLabTables(strict);
+        removeLinesOfResults(strict);
         assertEquals(audit.body().text(), strict.body().text(), name);
     }
 
@@ -237,6 +258,7 @@ final class StrictEvidence {
         }
         var strict = Jsoup.parse(CdaStylesheets.renderStrict(cda, OPTIONS).html());
         removeLabTables(strict);
+        removeLinesOfResults(strict);
         // A part that the page leaves out without a word has a cell of its own, with its name and the words for it.
         strict.select("td").stream()
                 .filter(cell -> java.util.Arrays.stream(StrictParts.Words.values())
