@@ -413,7 +413,7 @@ class StrictResuscitationTest {
                         "esimene rida teine rida",
                         "Tabel"),
                 shown.select("p").eachText());
-        assertEquals(2, shown.select("br").size());
+        assertEquals(2, shown.select("br").size(), shown.outerHtml());
         assertTrue(shown.text().startsWith("enne Loend "), shown.text());
         assertTrue(page.body().text().startsWith("Osa sellest dokumendist ei saanud töödelda."));
     }

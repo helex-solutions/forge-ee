@@ -464,7 +464,7 @@
       <xsl:next-match/>
     </xsl:variable>
     <xsl:choose>
-      <xsl:when test="some $text in urn:component/urn:section/urn:text satisfies not(forge:holds(string($published), $text))">
+      <xsl:when test="some $text in urn:component/urn:section/urn:text satisfies not(forge:holds(forge:said($published), $text))">
         <xsl:call-template name="forge-will"/>
       </xsl:when>
       <xsl:otherwise>
@@ -491,7 +491,7 @@
     <xsl:variable name="lines" select="forge:lines(.)"/>
     <xsl:choose>
       <xsl:when test="count($lines) = 1 and $lines/forge:clear(.) = true()
-          and (every $text in urn:component/urn:section/urn:text satisfies forge:holds(string($published), $text))">
+          and (every $text in urn:component/urn:section/urn:text satisfies forge:holds(forge:said($published), $text))">
         <xsl:apply-templates select="$published" mode="forge:decided">
           <xsl:with-param name="heading" select="$published/tr/td/table/tr[1]" tunnel="yes"/>
           <xsl:with-param name="lines" select="$lines" tunnel="yes"/>
@@ -669,14 +669,14 @@
     <xsl:variable name="published">
       <xsl:next-match/>
     </xsl:variable>
-    <xsl:variable name="tables" select="$published//table[not(.//table)]/replace(string(.), $forge-spaces, '')"/>
+    <xsl:variable name="tables" select="$published//table[not(.//table)]/replace(forge:said(.), $forge-spaces, '')"/>
     <xsl:variable name="text" select="urn:component/urn:section/urn:text"/>
     <!-- One value when the acts agree; anything else has the words elsewhere, or no line. -->
     <xsl:variable name="decision" as="xs:string*" select="distinct-values(urn:component/urn:section/urn:entry/string(urn:act[urn:code/@code = '64292-6'][1]/@negationInd))[. = ('true', 'false')]
         [not(current()/urn:component/urn:section/urn:entry[not(urn:act[urn:code/@code = '64292-6']/@negationInd = ('true', 'false'))])]"/>
     <xsl:choose>
-      <xsl:when test="count($decision) gt 1 or $text//text()[normalize-space()] except $text/(urn:paragraph/urn:content/text() | urn:table//text() | urn:list/urn:item/urn:table//text())
-          or (some $table in $text//urn:table/replace(string(.), $forge-spaces, '') satisfies not($table = $tables))">
+      <xsl:when test="count($decision) gt 1 or $text//text()[normalize-space()][not(forge:between(.))] except $text/(urn:paragraph/urn:content/text() | urn:table//text() | urn:list/urn:item/urn:table//text())
+          or (some $table in $text//urn:table/replace(forge:said(.), $forge-spaces, '') satisfies not($table = $tables))">
         <xsl:call-template name="forge-will">
           <xsl:with-param name="entries" select="true()"/>
           <xsl:with-param name="decided" select="count($decision) = 1"/>
@@ -806,7 +806,7 @@
     <xsl:param name="page" as="xs:string"/>
     <xsl:param name="text" as="element()"/>
     <xsl:variable name="words" select="replace($page, $forge-spaces, '')"/>
-    <xsl:sequence select="some $order in (string($text), forge:drawn($text)) satisfies contains($words, replace($order, $forge-spaces, ''))"/>
+    <xsl:sequence select="some $order in (forge:said($text), forge:drawn($text)) satisfies contains($words, replace($order, $forge-spaces, ''))"/>
   </xsl:function>
 
   <!-- The caption of a list twice, the foot of a table below its body, and the title of a link before it. -->
@@ -814,7 +814,7 @@
     <xsl:param name="node" as="node()"/>
     <xsl:sequence select="
         if ($node[self::comment() or self::processing-instruction()]) then ''
-        else if ($node[self::text()]) then string($node)
+        else if ($node[self::text()]) then string($node[not(forge:between(.))])
         else string-join((
             $node/self::urn:list/urn:caption/forge:drawn(.),
             $node/self::urn:linkHtml/string(@title),
@@ -843,7 +843,7 @@
       <xsl:apply-templates select="urn:component/urn:section/urn:text" mode="text"/>
     </xsl:variable>
     <xsl:variable name="cross-border" select="ends-with(forge:type(.), '.270') and not(forge:type(.) = $forge-from-text)"/>
-    <xsl:variable name="whole" select="every $text in urn:component/urn:section/urn:text satisfies forge:holds(string($drawn), $text)"/>
+    <xsl:variable name="whole" select="every $text in urn:component/urn:section/urn:text satisfies forge:holds(forge:said($drawn), $text)"/>
     <tr>
       <td class="rowValue">
         <xsl:for-each select="urn:component/urn:section">
@@ -911,7 +911,7 @@
             </tr>
             <!-- A cross-border declaration has its countries and dates in the entries as well. An entry is added unless
               the text has a table that says the same, so a reader sees both where they differ. -->
-            <xsl:variable name="tables" select="urn:text//urn:table/replace(string(.), $forge-spaces, '')"/>
+            <xsl:variable name="tables" select="urn:text//urn:table/replace(forge:said(.), $forge-spaces, '')"/>
             <xsl:for-each select="urn:entry[$undecided or not(forge:doubtful(.))]/urn:act[$entries and ($undecided or @negationInd = 'false' and not(.//@negationInd != 'false')) and (not($cross-border) or $undecided or urn:code/@code = '64292-6' and not(forge:contradicted(.))) and /urn:ClinicalDocument/urn:templateId/substring(@extension, 1, 27) = '1.3.6.1.4.1.28284.6.1.1.270']">
               <xsl:variable name="country" select="forge:country(.)"/>
               <xsl:variable name="document" select="/"/>
@@ -979,4 +979,17 @@
         else '[ei ole märgitud]'"/>
   </xsl:template>
 
+  <!--
+    The sign that the renderer writes between two cells, or two rows, whose words a page could run together (HTML policy
+    rule 33). It is no word of the text, and a template that takes the cells alone leaves it out.
+  -->
+  <xsl:function name="forge:between" as="xs:boolean">
+    <xsl:param name="text" as="text()"/>
+    <xsl:sequence select="matches($text, '^\s*\p{Co}\s*$') and local-name($text/..) = ('table', 'thead', 'tbody', 'tfoot', 'tr')"/>
+  </xsl:function>
+  <!-- The words of a text or of a page, without these signs. -->
+  <xsl:function name="forge:said" as="xs:string">
+    <xsl:param name="node" as="node()"/>
+    <xsl:sequence select="string-join($node//text()[not(forge:between(.))])"/>
+  </xsl:function>
 </xsl:stylesheet>

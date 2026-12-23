@@ -273,9 +273,11 @@ class StrictCertificatemainTest {
                         + "<tfoot><tr><td>J1</td><td>J2</td></tr></tfoot>"
                         + "<tbody><tr><td>12</td><td>34</td></tr></tbody></table></text>";
         byte[] cda = replaced(sample(version, ORGANS), "(?s)(<structuredBody.*?)<text>.*?</text>", "$1" + text);
-        assertPublishedButForTheDecision(cda, version);
+        // The published page loses both marks here: ours alone says that the numbers are lowered and raised.
+        assertPublishedButForTheDecision(replaced(cda, "Sisu<sub>1</sub><sup>2</sup>", "Sisu₁²"), version);
         Document doc = strict(cda);
         String shown = doc.body().text();
+        assertTrue(shown.contains("Sisu₁² lisa"), shown);
         for (String part : List.of(
                 "Pealkiri", "lisa rida", "Joonealune", "Punkt", "Viide", "Loend", "Tabel", "Leht", "P1 P2 12 34 J1 J2"))
             assertTrue(shown.contains(part), part + ": " + shown);
@@ -541,7 +543,7 @@ class StrictCertificatemainTest {
                 {"</item>", "<footnote>joonealune</footnote><titleFootnote>lisatingimus</titleFootnote></item>"},
                 {"</item>", "<renderMultimedia><caption>lisatingimus</caption></renderMultimedia></item>"},
                 {"(?s)<content>(.*?)</content>", "<paragraph><content>$1</content></paragraph>"},
-                {"(?s)<content>(.*?)</content>", "<content>$1<sup>lisatingimus</sup></content>"},
+                {"(?s)<content>(.*?)</content>", "<content>$1 <sup>lisatingimus</sup></content>"},
                 {"<list\\b", "<paragraph><sup><content>lisatingimus</content></sup></paragraph><list"}
             }) {
                 String what = version + " " + sample + " " + change[1];
@@ -630,7 +632,7 @@ class StrictCertificatemainTest {
         byte[] will = replaced(
                 sample(version, ORGANS),
                 "(?s)<list>(.*?)<content>(.*?)</content>",
-                "<list><caption>Pikk pealkiri</caption>$1<paragraph><content>$2<sup><content>ei</content></sup></content></paragraph>");
+                "<list><caption>Pikk pealkiri</caption>$1<paragraph><content>$2 <sup><content>ei</content></sup></content></paragraph>");
         assertWholeText(will, version);
     }
 

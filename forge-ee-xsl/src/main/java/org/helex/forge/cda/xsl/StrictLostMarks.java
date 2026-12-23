@@ -257,7 +257,7 @@ final class StrictLostMarks {
     /**
      * Notes that a line ended between the last text and this one. The place is chosen so that it changes no answer of a
      * stylesheet: whether an element is empty, or has a text of its own. So it is at the end of the last text, or
-     * between two parts of a table, whose cells some pages compare with a name.
+     * between two parts of a table or at the end of a row, since some pages compare a cell with a name.
      */
     private void separate() {
         int same = 0;
@@ -266,8 +266,15 @@ final class StrictLostMarks {
                 && last.get(same).ordinal() == path.get(same).ordinal()) same++;
         if (block && ROWS.contains(path.get(same - 1).name()) && same < path.size())
             places.before().add(path.get(same).ordinal());
-        else if (last.size() > same) places.after().add(last.getLast().ordinal());
+        else if (last.size() > same) places.after().add(endOf(last, same));
         else if (lineBreak >= 0) places.before().add(lineBreak);
+    }
+
+    /** The element at whose end the line ends: the one that holds the text, or for a cell its row, by the same rule. */
+    private static int endOf(List<Open> text, int from) {
+        for (int i = text.size() - 1; i >= from; i--)
+            if (text.get(i).name().equals("tr")) return text.get(i).ordinal();
+        return text.getLast().ordinal();
     }
 
     Places places() {

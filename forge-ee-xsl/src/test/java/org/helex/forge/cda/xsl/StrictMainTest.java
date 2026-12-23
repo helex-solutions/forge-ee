@@ -415,11 +415,11 @@ class StrictMainTest {
         assertTrue(page.item("vaatamisõiguslik").endsWith(WORDS), page.rest());
     }
 
-    /** H2O and m2 are one word each; the page may set values apart, but not the parts of a line of the text. */
+    /** A lowered and a raised number stay in their word; the page may set values apart, but not the parts of a line of the text. */
     @ParameterizedTest
     @ValueSource(strings = {"2.0", "5.0", "9.0"})
     void aLineOfTheTextStandsAsItIsWritten(String version) throws Exception {
-        String line = "Lõik sisu H2O ja m2 viidejoonealune märkus";
+        String line = "Lõik sisu H₂O ja m² viidejoonealune märkus";
         assertTrue(render(version + "/main.xsl", sample(TEXT)).page().contains(line));
     }
 
@@ -428,7 +428,7 @@ class StrictMainTest {
     void aLineOfTheTextStandsInTheListAsItIsWritten() throws Exception {
         Page page = render(
                 "2.0/main.xsl", changed(TEXT, "(<ClinicalDocument(?:(?!<code ).)*<code [^>]*?code=\")[^\"]+", "$1999"));
-        assertTrue(page.rest().contains("Lõik sisu H2O ja m2 viidejoonealune märkus"), page.rest());
+        assertTrue(page.rest().contains("Lõik sisu H₂O ja m² viidejoonealune märkus"), page.rest());
     }
 
     @Test

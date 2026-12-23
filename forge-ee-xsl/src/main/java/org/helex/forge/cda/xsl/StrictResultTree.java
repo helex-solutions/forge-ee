@@ -311,6 +311,10 @@ final class StrictResultTree extends DefaultHandler2 {
         StringBuilder out = new StringBuilder();
         for (char c : whole.toCharArray()) {
             if (c == signs.line()) {
+                // A module that breaks the lines of a text itself took the sign for one more line.
+                if (out.toString().isBlank()
+                        && part.previousSibling() instanceof Element br
+                        && br.normalName().equals("br")) br.remove();
                 // The rest of the text becomes one of its own, so that a line break can stand before it.
                 part = divided(part, out.toString());
                 out.setLength(0);
@@ -336,7 +340,8 @@ final class StrictResultTree extends DefaultHandler2 {
             }
             char shown = signs.shown(c, inSup, inSub);
             boolean space = Character.isWhitespace(shown) || Character.isSpaceChar(shown);
-            if (!space && ended != null) {
+            // A page closes a bracket, or ends a sentence, after the last line; no line starts so.
+            if (!space && ended != null && ").,;:]".indexOf(shown) < 0) {
                 boolean joined = !Character.isWhitespace(previous) && !Character.isSpaceChar(previous);
                 if (joined || Character.isDigit(visible) && Character.isDigit(shown)) ended.before(new Element("br"));
                 ended = null;

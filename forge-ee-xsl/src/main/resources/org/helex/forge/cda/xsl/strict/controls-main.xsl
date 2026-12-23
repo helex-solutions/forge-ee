@@ -1021,7 +1021,7 @@
     <xsl:variable name="denied" select="exists(ns:entry//*[fm:is-statement(.)][fm:withheld(.)][not(fm:is-no(.))][fm:cancelled(.) or not(fm:unanswered(.))] | ns:entry//ns:criterion[fm:is-unknown-criterion(.)])"/>
     <xsl:variable name="entries" as="map(*)*" select="ns:entry ! fm:said(.)"/>
     <xsl:variable name="lost" as="element()*">
-      <xsl:for-each-group select="ns:text//text()[normalize-space(.)]" group-adjacent="generate-id((ancestor::*[parent::ns:text][self::ns:paragraph or self::ns:list or self::ns:table], ancestor::ns:text[last()])[1])">
+      <xsl:for-each-group select="ns:text//text()[normalize-space(.)][not(fm:between(.))]" group-adjacent="generate-id((ancestor::*[parent::ns:text][self::ns:paragraph or self::ns:list or self::ns:table], ancestor::ns:text[last()])[1])">
         <xsl:variable name="lines" as="map(*)*">
           <xsl:for-each-group select="current-group()" group-adjacent="generate-id((ancestor::*[self::ns:paragraph or self::ns:item or self::ns:tr or self::ns:caption[parent::ns:table or parent::ns:list]][1], ancestor::ns:text[last()])[1]) || count(let $here := . return ancestor::ns:text[last()]//ns:br[. &lt;&lt; $here][not(ancestor::ns:td)])">
             <xsl:variable name="cells" as="map(*)*">
@@ -1135,4 +1135,13 @@
     </xsl:for-each>
   </xsl:template>
 
+  <!--
+    The sign that the renderer writes between two cells, or two rows, whose words a page could run together (HTML policy
+    rule 33). This page sets its values apart itself, so it does not get the sign.
+  -->
+  <xsl:function name="fm:between" as="xs:boolean">
+    <xsl:param name="text" as="text()"/>
+    <xsl:sequence select="matches($text, '^\s*\p{Co}\s*$') and local-name($text/..) = ('table', 'thead', 'tbody', 'tfoot', 'tr')"/>
+  </xsl:function>
+  <xsl:template match="ns:structuredBody//text()[fm:between(.)]" mode="fm:copy" priority="5"/>
 </xsl:stylesheet>
