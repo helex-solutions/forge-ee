@@ -228,9 +228,9 @@ class StrictDeniedTest {
                             default -> e.parent().attr("negationInd", "true");
                         }
                     }
-                    String said = text(cda);
+                    String said = beforeTheRest(cda);
                     sayOtherwise(cda);
-                    String otherwise = text(cda);
+                    String otherwise = beforeTheRest(cda);
                     entries.add(entry);
                     if (!said.equals(otherwise))
                         left.add(entry + " " + file.getFileName() + " " + how + ": " + difference(said, otherwise));
@@ -310,6 +310,14 @@ class StrictDeniedTest {
         return String.join(
                 "\n",
                 page(cda).body().getAllElements().stream().map(Element::ownText).toList());
+    }
+
+    /** Without what stands after the page, where some pages name what they leave out (HTML policy rule 31). */
+    private static String beforeTheRest(Document cda) throws Exception {
+        Document page = page(cda);
+        StrictEvidence.removeRest(page);
+        return String.join(
+                "\n", page.body().getAllElements().stream().map(Element::ownText).toList());
     }
 
     private static String difference(String one, String other) {

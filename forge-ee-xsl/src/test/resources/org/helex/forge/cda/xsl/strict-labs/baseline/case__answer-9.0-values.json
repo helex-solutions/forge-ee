@@ -1,0 +1,792 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "specimen": [
+      {
+       "text": "Proovimaterjal: , Proovinõu ID: , Võetud: 16.05.2014 09:00",
+       "raw": "Proovimaterjal: , Proovinõu ID: ,\n                           Võetud: 16.05.2014 09:00"
+      }
+     ],
+     "rows": [
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "within",
+        "raw": "within"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "5.5",
+          "raw": "5.5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "above",
+        "raw": "above"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "8",
+          "raw": "8"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "low-inclusive-equal",
+        "raw": "low-inclusive-equal"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3.5",
+          "raw": "3.5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "low-exclusive-equal",
+        "raw": "low-exclusive-equal"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "3.5",
+          "raw": "3.5"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "high-inclusive-equal",
+        "raw": "high-inclusive-equal"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "7.5",
+          "raw": "7.5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "3.5 - 7.5",
+        "raw": "3.5 - 7.5"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "low-only",
+        "raw": "low-only"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "12",
+          "raw": "12"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": ">10",
+        "raw": " >10"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "low-only-below",
+        "raw": "low-only-below"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "8",
+          "raw": "8"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": ">=10",
+        "raw": " >=10"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "high-only",
+        "raw": "high-only"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "12",
+          "raw": "12"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "<10",
+        "raw": " <10"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "high-only-inclusive-equal",
+        "raw": "high-only-inclusive-equal"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "10",
+          "raw": "10"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "<=10",
+        "raw": " <=10"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "interval-high-only",
+        "raw": "interval-high-only"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "<0.5",
+          "raw": " <0.5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "<1",
+        "raw": " <1"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "interval-low-exclusive",
+        "raw": "interval-low-exclusive"
+       },
+       "results": [
+        {
+         "value": {
+          "text": ">5",
+          "raw": " >5"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "coded",
+        "raw": "coded"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "positiivne",
+          "raw": "positiivne"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "negatiivne",
+        "raw": "negatiivne"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "coded-match",
+        "raw": "coded-match"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "negatiivne",
+          "raw": "negatiivne"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "negatiivne",
+        "raw": "negatiivne"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "code-only",
+        "raw": "code-only"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "A12",
+          "raw": "A12"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "ratio",
+        "raw": "ratio"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1:100",
+          "raw": "1:100"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "1:80",
+        "raw": "1:80"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "ratio-against-high",
+        "raw": "ratio-against-high"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "1:20",
+          "raw": "1:20"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "<=1:40",
+        "raw": " <=1:40"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "text-value",
+        "raw": "text-value"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "kollakas, hägune",
+          "raw": "kollakas, hägune"
+         },
+         "abnormal": true,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "läbipaistev",
+        "raw": "läbipaistev"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "ed-value",
+        "raw": "ed-value"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "vaata kirjeldust",
+          "raw": "vaata kirjeldust"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "1 - 2",
+        "raw": "1 - 2"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "reference-text-only",
+        "raw": "reference-text-only"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "vanuse järgi",
+        "raw": "\nvanuse järgi"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "reference-and-text",
+        "raw": "reference-and-text"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5 täiskasvanu",
+        "raw": "1 - 5\ntäiskasvanu"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "no-reference",
+        "raw": "no-reference"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "",
+        "raw": ""
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "no-unit-reference",
+        "raw": "no-unit-reference"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "0.8",
+          "raw": "0.8"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "0.5 - 1",
+        "raw": "0.5 - 1"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 3,
+       "name": {
+        "text": "no-unit-no-reference",
+        "raw": "no-unit-no-reference"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "rida üks\nrida kaks",
+          "raw": "rida üks\n                                          rida kaks"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": null,
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "shape": 1,
+       "name": {
+        "text": "remarks",
+        "raw": "remarks"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "4",
+          "raw": "4"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": {
+        "text": "mmol/L",
+        "raw": "mmol/L"
+       },
+       "reference": {
+        "text": "1 - 5",
+        "raw": "1 - 5"
+       },
+       "box": {
+        "lines": [
+         "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
+         "Võetud: 16.05.2014 09:00"
+        ],
+        "stale": false
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Analüüsi märkus: analüüsi märkus\nteine rida",
+        "raw": "Analüüsi märkus: analüüsi märkus\n                                    teine rida"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse tõlgendus: normi piires",
+        "raw": "Tulemuse tõlgendus: normi piires"
+       }
+      },
+      {
+       "level": 1,
+       "remark": {
+        "text": "Tulemuse märkus: tulemuse märkus\nteine rida",
+        "raw": "Tulemuse märkus: tulemuse märkus\n                                          teine rida"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

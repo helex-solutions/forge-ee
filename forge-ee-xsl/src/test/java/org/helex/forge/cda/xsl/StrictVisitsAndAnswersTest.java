@@ -18,13 +18,13 @@ import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
 
 /**
- * The outpatient, day care and nursing epicrises and the older referral answers against their published pages. Each
+ * The outpatient, day care, nursing and birth epicrises and the referral answers against their published pages. Each
  * document is one the national standard publishes for that version; for 9.0, which has none, it is the 8.x one made to
  * name it, which is no evidence about real 9.0 documents.
  */
 class StrictVisitsAndAnswersTest {
-    private static final List<String> FAMILIES =
-            List.of("ambulatoorne.xsl", "paevaravi.xsl", "oendusepikriis.xsl", "vastusSaatekirjale.xsl");
+    private static final List<String> FAMILIES = List.of(
+            "ambulatoorne.xsl", "paevaravi.xsl", "oendusepikriis.xsl", "synniepikriis.xsl", "vastusSaatekirjale.xsl");
 
     /** What the 5.x page marks by a red border or a computed class. */
     private static final String MARKED = "td.red-left-border, .abnormal-analysis-value";
@@ -231,6 +231,8 @@ class StrictVisitsAndAnswersTest {
         var noted = new java.util.TreeMap<String, java.util.TreeSet<Integer>>();
         var marked = new java.util.TreeMap<String, java.util.TreeSet<Integer>>();
         for (StrictPages.Page page : allPages()) {
+            // A birth summary has the mother's results and the newborn's; its test is below.
+            if (page.entry().endsWith("/synniepikriis.xsl")) continue;
             var document = withoutPrefix(page.cda());
             if (!hasLabResults(page, document, true)) continue;
             String labNote = LAB_NOTE;
@@ -298,14 +300,17 @@ class StrictVisitsAndAnswersTest {
                 7.0/vastusSaatekirjale [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 8.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 8.0/saatekiri [1, 2, 10]
+                8.0/vastusSaatekirjale [1, 2]
                 8.1/paevaravi [1, 2, 3, 10]
                 8.1/saatekiri [1, 2, 10]
+                8.1/vastusSaatekirjale [1, 2]
                 8.2/saatekiri [1, 2, 10]
                 9.0/main [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 9.0/paevaravi [1, 2, 3, 10]
                 9.0/saatekiri 63.5 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 9.0/saatekiri 63.6 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
                 9.0/saatekiri 63.7 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                9.0/vastusSaatekirjale [1, 2]
                 """,
                 noted.entrySet().stream()
                         .map(e -> e.getKey() + " " + e.getValue() + "\n")
@@ -361,9 +366,10 @@ class StrictVisitsAndAnswersTest {
     /** The older tables show a result at one level alone, and are refused for one at the other (HTML policy rule 26). */
     private static org.jsoup.nodes.Document whereItIsRead(
             org.jsoup.nodes.Document document, String entry, int version) {
-        if (!entry.matches("[4-7].*") || entry.matches(".*/(tsk|main)\\.xsl")) return document;
+        boolean oldAnswer = entry.matches("[89].*/vastusSaatekirjale\\.xsl") && version < 3;
+        if (!oldAnswer && !entry.matches("[4-7].*") || entry.matches(".*/(tsk|main)\\.xsl")) return document;
         var copy = document.clone();
-        boolean first = entry.matches("[67].*/vastusSaatekirjale\\.xsl") && version % 10 < 3;
+        boolean first = oldAnswer || entry.matches("[67].*/vastusSaatekirjale\\.xsl") && version % 10 < 3;
         for (var analysis :
                 copy.select("section:has(> code[code=ANA]) > entry > procedure > entryRelationship > observation")) {
             if (!first) analysis.select("> value").remove();
@@ -403,6 +409,29 @@ class StrictVisitsAndAnswersTest {
         assertEquals(
                 "", strict(page.cda()).select(LAB_HEADING + " ~ * td").text().strip(), page.name());
         return false;
+    }
+
+    /** Below template version 4 a birth summary marks no abnormal result, neither the mother's nor the newborn's. */
+    @Test
+    void anOldBirthSummarySaysThatItMarksNoLabResult() throws Exception {
+        String note = LAB_NOTE;
+        int old = 0;
+        for (StrictPages.Page page : pages()) {
+            if (!page.entry().endsWith("/synniepikriis.xsl")) continue;
+            String cda = new String(page.cda(), StandardCharsets.UTF_8);
+            if (!page.name().contains("birth_old")) {
+                assertFalse(strict(page.cda()).text().contains(note), page.name());
+                continue;
+            }
+            var tables = strict(page.cda()).select("p:containsOwn(" + note + ") + table");
+            assertEquals(2, tables.size(), page.name());
+            assertTrue(
+                    tables.get(0).text().contains("75") && tables.get(1).text().contains("260"), page.name());
+            String none = cda.replaceAll("(?s)(<code code=\"[MB]ANA\".*?)<entry[ >].*?(</section>)", "$1$2");
+            assertFalse(strict(none.getBytes(StandardCharsets.UTF_8)).text().contains(note), page.name());
+            old++;
+        }
+        assertEquals(2, old);
     }
 
     /**

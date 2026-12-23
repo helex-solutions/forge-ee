@@ -147,7 +147,7 @@
 
   <xsl:function name="fm:cancelled" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
-    <xsl:variable name="status" select="$e/ns:statusCode/@code/lower-case(normalize-space(.))"/>
+    <xsl:variable name="status" select="$e/ns:statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', ''))"/>
     <xsl:sequence select="$status = ('cancelled', 'nullified')
         or $status = ('aborted', 'held') and $e[not(self::ns:substanceAdministration)][@moodCode = ('INT', 'RQO', 'APT', 'ARQ', 'PRP', 'PRMS')]"/>
   </xsl:function>
@@ -174,7 +174,7 @@
   <xsl:function name="fm:not-given" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="fm:is-vaccination($e)
-        and ($e/@moodCode != 'EVN' or $e/ns:statusCode/@code/lower-case(normalize-space(.)) = ('aborted', 'held', 'suspended', 'new'))"/>
+        and ($e/@moodCode != 'EVN' or $e/ns:statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', '')) = ('aborted', 'held', 'suspended', 'new'))"/>
   </xsl:function>
 
   <!--
@@ -852,7 +852,7 @@
   <!-- What the dental pages say of work, a visit or a finding that is planned, or was begun and not finished. -->
   <xsl:function name="fm:state" as="xs:string">
     <xsl:param name="e" as="element()"/>
-    <xsl:variable name="status" select="$e/ns:statusCode/@code/lower-case(normalize-space(.))"/>
+    <xsl:variable name="status" select="$e/ns:statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', ''))"/>
     <xsl:variable name="words" select="'planeeritud'[$e/@moodCode != 'EVN'], 'katkestatud'[$status = 'aborted'], 'peatatud'[$status = ('held', 'suspended')]"/>
     <xsl:sequence select="if ($fm:DENTAL and exists($words)) then ' (' || string-join($words, ', ') || ')' else ''"/>
   </xsl:function>

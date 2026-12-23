@@ -256,8 +256,10 @@
 
   <xsl:template name="fl:groups" as="element(fl:group)*">
     <xsl:param name="root" as="element()"/>
+    <!-- labs.xsl gives the code of the section, which it draws under other codes too. Here it is always this one. -->
+    <xsl:param name="code" as="xs:string" select="'ANA'"/>
     <xsl:variable name="sections" select="$root/descendant::*[fl:is(., 'section')][not(ancestor::*[fl:is(., 'text')])]
-        [fl:kids(., 'code')[fl:attr(., 'code') = 'ANA']]"/>
+        [fl:kids(., 'code')[fl:attr(., 'code') = $code]]"/>
     <!-- Each analysis once for each group that it has results in. -->
     <xsl:variable name="keyed" as="element(fl:p)*">
       <xsl:for-each select="fl:path($sections, 'entry/procedure')">

@@ -40,13 +40,13 @@ class StrictDatedTest {
         for (String entry :
                 StrictRunTogetherTest.entries(StrictCatalogue.Action.DATED).toList()) {
             boolean answer = entry.contains("vastusSaatekirjale"), five = entry.startsWith("5.");
-            // The day care epicrisis has such a table for its oldest documents alone.
-            if (entry.contains("paevaravi")) {
+            // The day care epicrisis and the birth summary have such a table for their oldest documents alone.
+            if (entry.contains("paevaravi") || entry.contains("synniepikriis")) {
                 tables.add(new Table(entry, 2, RESULT));
                 continue;
             }
             // Others of 8.1 and 9.0 share its file and never draw that table.
-            if (entry.matches("[89].*")) continue;
+            if (entry.matches("[89].*") && !answer) continue;
             // The answers of later versions are drawn in tables without times.
             if (answer) tables.add(new Table(entry, 2, five ? RESULT : ANALYSIS));
             else tables.add(new Table(entry, 5, five ? SAMPLE : ANALYSIS));
@@ -69,12 +69,12 @@ class StrictDatedTest {
     }
 
     static org.jsoup.nodes.Document page(Table table, Consumer<Element> change) throws Exception {
-        // The answers of 6.0 and 7.0 show the result of the analysis itself.
+        // The answers of 6.0 to 9.0 show the result of the analysis itself.
         return page(
                 table.entry(),
                 table.version(),
                 table.time().equals(RESULT) ? Form.TEXT : Form.NUMBER,
-                table.entry().matches("[67].*vastus.*"),
+                table.entry().matches("[6-9].*vastus.*"),
                 change);
     }
 
@@ -100,8 +100,14 @@ class StrictDatedTest {
 
     private static org.jsoup.nodes.Document page(
             String entry, int version, Form form, boolean own, Consumer<Element> change) throws Exception {
+        boolean birth = entry.contains("synniepikriis");
         Consumer<Element> two = value -> {
             Element first = value.closest("entry");
+            // The sample has results of the mother too, some of them deeper than the oldest table reads.
+            if (birth)
+                for (Element other :
+                        List.copyOf(value.ownerDocument().select("section:has(> code[code~=^[MB]ANA$]) > entry")))
+                    if (other != first) other.remove();
             first.siblingElements()
                     .select("> procedure")
                     .forEach(p -> p.parent().remove());
@@ -116,7 +122,7 @@ class StrictDatedTest {
             if (form != Form.TEXT) value.attr("value", "777");
             else value.removeAttr("value");
             if (form != Form.NUMBER) value.text("777");
-            value.closest("section").selectFirst("> code").attr("code", "ANA");
+            value.closest("section").selectFirst("> code").attr("code", birth ? "BANA" : "ANA");
             analysis.selectFirst("> code").attr("code", "ANA");
             for (Element time : List.copyOf(times(first))) time.remove();
             Element procedure = first.selectFirst("> procedure");
@@ -142,7 +148,7 @@ class StrictDatedTest {
         };
         String results = entry.contains("vastusSaatekirjale")
                 ? StrictRunTogetherTest.LAB + " > value[value]"
-                : StrictRunTogetherTest.GRID;
+                : birth ? StrictRunTogetherTest.GRID.replace("=ANA]", "=BANA]") : StrictRunTogetherTest.GRID;
         byte[] cda = StrictRunTogetherTest.at(entry, version, results, two);
         assertTrue(new String(cda, StandardCharsets.UTF_8).contains("777"));
         return Jsoup.parse(
@@ -155,7 +161,7 @@ class StrictDatedTest {
      */
     static void date(Element document) {
         for (Element result :
-                document.select("section:has(> code[code=ANA]) > entry > procedure observation > value")) {
+                document.select("section:has(> code[code~=^[MB]?ANA$]) > entry > procedure observation > value")) {
             Element holder = result.parent();
             if (!holder.select("> effectiveTime[value]").isEmpty()) continue;
             holder.select("> effectiveTime").remove();
@@ -387,7 +393,8 @@ class StrictDatedTest {
     void noResultIsLostForItsTimeInAnyVersion() {
         // With results in the published sample, or in that of 8.0 with the same templates.
         var entries = StrictCatalogue.pinned().entries().keySet().stream()
-                .filter(e -> e.matches(".*/(epikriis|ambulatoorne|paevaravi|saatekiri|vastusSaatekirjale)\\.xsl"))
+                .filter(e -> e.matches(
+                        ".*/(epikriis|ambulatoorne|paevaravi|saatekiri|synniepikriis|vastusSaatekirjale)\\.xsl"))
                 .toList();
         var wrong = new java.util.concurrent.ConcurrentSkipListSet<String>();
         var compared = new java.util.concurrent.ConcurrentSkipListSet<String>();
@@ -416,9 +423,9 @@ class StrictDatedTest {
         });
         assertEquals(java.util.Set.of(), wrong);
         assertEquals(java.util.Set.copyOf(entries), compared);
-        assertEquals(30, entries.size());
+        assertEquals(35, entries.size());
         // Of 600; the rest draw the table of the narrative, or never the result of the analysis itself.
-        assertEquals(405, drawn.get());
+        assertEquals(499, drawn.get());
     }
 
     /** No catalogued page has a lab table with a column for each time and no check. */
@@ -434,8 +441,9 @@ class StrictDatedTest {
             for (String template : xsl.split("<xsl:template "))
                 if (template.contains("key('TimeKey'") && !template.startsWith("name=\"AllTimes\"")) expected++;
             // The table for the oldest documents of the day care epicrisis, in a file that others include and never
-            // use.
-            if (entry.getKey().matches("(8\\.1|9\\.0)/(epikriis|ambulatoorne|paevaravi|saatekiri)\\.xsl")) expected++;
+            // use, and that of the birth summary.
+            if (entry.getKey().matches("(8\\.1|9\\.0)/(epikriis|ambulatoorne|paevaravi|saatekiri|synniepikriis)\\.xsl"))
+                expected++;
             assertEquals(
                     expected,
                     entry.getValue().records().values().stream()
@@ -444,6 +452,6 @@ class StrictDatedTest {
                     entry.getKey());
             tables += expected;
         }
-        assertEquals(36, tables);
+        assertEquals(41, tables);
     }
 }

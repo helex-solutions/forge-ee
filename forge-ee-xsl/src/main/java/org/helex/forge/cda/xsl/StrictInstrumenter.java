@@ -335,6 +335,10 @@ final class StrictInstrumenter {
             test = "count(" + values + "[normalize-space(.)]) > 1";
         } else {
             test = "count(" + values + "[" + SAYS + "]) > 1";
+            // In the answers it writes the text of the first, also when only a later one has a text.
+            if (param && record.file().endsWith("/vastusSaatekirjale.xsl"))
+                test += " or normalize-space(" + values + "[1]) = '' and exists(" + values
+                        + "[normalize-space(.)][not(@value or @code or @displayName or .//@value)])";
         }
         Node at = site;
         while (param && at instanceof Element e && "param".equals(e.getLocalName())) at = nextElement(at);
