@@ -1,6 +1,7 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -281,6 +282,86 @@ class StrictLabRowsTest {
         String text = page(entry, analysis("A", "Naatrium", ONE, part(OWN, range("1", "9", "g/L"), value("777", "%"))))
                 .text();
         assertTrue(text.contains("777 % [võrdlemata: erinev ühik]") && text.contains("1 - 9 g/L"), entry + text);
+    }
+
+    /** The unit of a reference that gives way is not on the page, so the result has its own, also when they are the same. */
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "4.0/epikriis.xsl",
+                "5.2/epikriis.xsl",
+                "7.0/epikriis.xsl",
+                "5.0/vastusSaatekirjale.xsl",
+                "5.2/vastusSaatekirjale.xsl",
+                "6.0/vastusSaatekirjale.xsl",
+                "7.0/vastusSaatekirjale.xsl"
+            })
+    void aResultKeepsItsUnitWhenItsReferenceGivesWay(String entry) throws Exception {
+        String one = range("100", "500", "g/L"), other = range("600", "700", "g/L");
+        String mixed = one.replace("</value>", "3 - 9</value>");
+        for (String reference : new String[] {
+            one + "</observationRange></referenceRange><referenceRange><observationRange>" + other, one + other, mixed
+        }) {
+            String text = page(entry, analysis("A", "Naatrium", ONE, part(OWN, reference, value("444", "g/L"))))
+                    .text();
+            assertTrue(!text.contains("444") || text.contains("444 g/L"), entry + " " + reference + ": " + text);
+            assertTrue(text.contains("444") || text.contains(WORDS), entry + " " + reference + ": " + text);
+        }
+    }
+
+    /** A reference that gives way says nothing in the cell of a day without a result. */
+    @ParameterizedTest
+    @ValueSource(strings = {"5.2/epikriis.xsl", "7.0/epikriis.xsl"})
+    void aDayWithoutAResultHasNoWords(String entry) throws Exception {
+        String mixed = range("100", "500", "g/L").replace("</value>", "3 - 9</value>");
+        var rows = rows(
+                entry,
+                analysis("A", "Naatrium", ONE, part(OWN, range("100", "500", "g/L"), value("444", "g/L"))),
+                analysis("A", "Naatrium", TWO, part(OWN, mixed, value("445", "g/L"))));
+        assertEquals(2, rows.size(), entry + rows);
+        assertEquals("Naatrium |  | " + WORDS + " |  | " + WORDS, rows.get(1), entry);
+    }
+
+    /** What was withdrawn with all in it: no part of it reads as valid, in any spelling of the status. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void theResultsBelowANullifiedAnalysisAreNullified(String entry) throws Exception {
+        for (String status : new String[] {"nullified", " NULLIFIED "}) {
+            String withdrawn = "<statusCode code=\"" + status + "\"/>";
+            String parts = part(code("H", "Hemoglobiin"), range("1", "9", "g/L"), value("777", "g/L"))
+                    + part(code("L", "Leukotsüüdid"), null, value("888", "g/L"));
+            String other = analysis("B", "Kaalium", ONE, part(OWN, null, value("999", "g/L")));
+            String text = String.join("\n", groups(entry, analysis("A", "Hemogramm", ONE, withdrawn, parts), other));
+            assertFalse(text.contains("777") || text.contains("888"), entry + text);
+            for (String name : new String[] {"Hemogramm", "Hemoglobiin", "Leukotsüüdid"})
+                assertTrue(text.contains(name + " tühistatud"), entry + text);
+            assertTrue(text.contains("999"), entry + text);
+            // One parameter of an analysis that holds: only it.
+            text = String.join(
+                    "\n",
+                    groups(
+                            entry,
+                            analysis(
+                                    "A",
+                                    "Hemogramm",
+                                    ONE,
+                                    part(code("H", "Hemoglobiin"), null, value("777", "g/L"), withdrawn),
+                                    part(code("L", "Leukotsüüdid"), null, value("888", "g/L")))));
+            assertFalse(text.contains("777"), entry + text);
+            assertTrue(text.contains("Hemoglobiin tühistatud") && text.contains("888"), entry + text);
+            // A result that is nullified itself has no row that says so, and has the words.
+            text = String.join(
+                    "\n",
+                    groups(
+                            entry,
+                            analysis(
+                                    "A",
+                                    "Hemogramm",
+                                    ONE,
+                                    part(code("H", "Hemoglobiin"), null, withdrawn + value("777", "g/L")))));
+            assertFalse(text.contains("777"), entry + text);
+            assertTrue(text.contains(WORDS), entry + text);
+        }
     }
 
     /** A document entry with two analyses is against the format, and the table could write one below the other. */

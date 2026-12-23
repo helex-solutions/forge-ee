@@ -1370,6 +1370,7 @@ final class StrictInstrumenter {
                     negation.group(1) + "@negationInd[. = '" + StrictMarkedDocument.UNANSWERED + "']",
                     none);
         }
+        for (Element asks : instructions(root, "if")) wordsBelowAHeading(asks);
         for (Element choose : instructions(root, "choose")) {
             Element first = (Element) nextElement(choose.getFirstChild(), true);
             if (!namesACode(choose)) continue;
@@ -1379,6 +1380,37 @@ final class StrictInstrumenter {
             choose.insertBefore(when, first);
         }
         writeDeath(root);
+    }
+
+    /** A block that the page draws when a statement is not denied. */
+    private static final Pattern NOT_DENIED = Pattern.compile("(.*)@negationInd\\s*!=\\s*'true'", Pattern.DOTALL);
+
+    /**
+     * Such a block has a heading that states a fact, and below it the parts of the statement, of which there can be none.
+     * When the statement has given way or has no answer, that stands first below the heading.
+     */
+    private static void wordsBelowAHeading(Element asks) {
+        var negation = NOT_DENIED.matcher(asks.getAttribute("test"));
+        if (!negation.matches()) return;
+        Document doc = asks.getOwnerDocument();
+        Element parts = instructions(asks, "for-each").get(0);
+        String statement = negation.group(1).replaceFirst("/$", "");
+        if (!parts.getAttribute("select").startsWith(statement + "/"))
+            throw new IllegalStateException("a block for a statement that lists the parts of another");
+        String nothing = "empty(" + parts.getAttribute("select") + ")";
+        Element choose = doc.createElementNS(XSL, "xsl:choose");
+        Element unanswered = doc.createElementNS(XSL, "xsl:when"), denied = doc.createElementNS(XSL, "xsl:when");
+        unanswered.setAttribute("test", negation.group(1) + "@negationInd = '" + StrictMarkedDocument.UNANSWERED + "'");
+        Element none = doc.createElementNS(XSL, "xsl:value-of");
+        none.setAttribute("select", NOT_RECORDED);
+        Element line = doc.createElementNS(null, "p");
+        line.appendChild(none);
+        unanswered.appendChild(line);
+        denied.setAttribute("test", "exists(" + negation.group(1) + MARKED + ") and " + nothing);
+        denied.appendChild(place(doc));
+        choose.appendChild(unanswered);
+        choose.appendChild(denied);
+        parts.getParentNode().insertBefore(choose, parts);
     }
 
     /** What the document does not record, in its language. */

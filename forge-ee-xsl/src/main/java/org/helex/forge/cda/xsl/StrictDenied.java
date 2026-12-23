@@ -46,6 +46,9 @@ final class StrictDenied {
             new Read("KOLO", "act", "168395004"),
             new Read("DGN", "observation", "395553001"),
             new Read("PAT_DGN", "observation", "395553001"),
+            // Whether a child was macerated, in the notice of a death.
+            new Read("DEATH", "observation", "198901003"),
+            new Read("P_DEATH", "observation", "198901003"),
             // Findings of the objective status.
             new Read("OBJFIND", "observation", "SNOR"),
             new Read("OBJFIND", "observation", "TIRED"),
@@ -102,7 +105,7 @@ final class StrictDenied {
         return READ.contains(kind) && !kind.section().equals("REASON") && !SAID_UNKNOWN.contains(kind.code());
     }
 
-    /** That an examination was not done; with a reason, the page has a table for it that says so. */
+    /** That an examination was not done; with a reason, some pages have a table for it that says so. */
     private static final String NOT_DONE = "416237000";
 
     /** Of a statement that was only planned, a stopped or suspended one does not hold. */
@@ -139,6 +142,8 @@ final class StrictDenied {
      * @param explained whether it is an analysis without a result that says what was wrong with the sample
      * @param unanswered whether it is a question whose answer is not known, and has no other mark
      * @param more whether it has a value or a text besides, which gives way then
+     * @param undone whether it is only denied, and says why it was not done
+     * @param inTable whether the table of an analysis has a row for it, and so for its status
      */
     record Statement(
             int element,
@@ -149,7 +154,9 @@ final class StrictDenied {
             String verdict,
             boolean explained,
             boolean unanswered,
-            boolean more) {}
+            boolean more,
+            boolean undone,
+            boolean inTable) {}
 
     /** An open element of the body. */
     private static final class Open {
@@ -175,6 +182,8 @@ final class StrictDenied {
         int substances;
 
         int substancesLost;
+        /** How many of these were not given, and are neither denied nor unknown. */
+        int substancesNotGiven;
 
         Open(int element, String name) {
             this.element = element;
@@ -205,8 +214,11 @@ final class StrictDenied {
         }
         if (open.size() == 1 && one.name.equals("templateId")) {
             String type = value(attributes, "extension");
-            if (type.startsWith(TYPE) && type.length() >= TYPE.length() + 3)
-                consent |= CONSENTS.contains(type.substring(TYPE.length(), TYPE.length() + 3));
+            if (type.startsWith(TYPE) && type.length() >= TYPE.length() + 3) {
+                type = type.substring(TYPE.length(), TYPE.length() + 3);
+                consent |= CONSENTS.contains(type);
+                certificate |= CERTIFICATES.contains(type);
+            }
         }
         if (one.name.equals("value")) {
             one.value = says(attributes);
@@ -245,7 +257,9 @@ final class StrictDenied {
         if (!STATEMENTS.contains(one.name)) return;
         String section = null;
         Open above = null;
+        String path = "";
         for (Open round : open) {
+            if (STATEMENTS.contains(round.name)) path = round.name + " " + path;
             if (above == null && STATEMENTS.contains(round.name)) above = round;
             if (section == null && round.name.equals("section")) section = round.code;
         }
@@ -256,8 +270,7 @@ final class StrictDenied {
         String status = one.status == null ? "" : one.status.strip();
         boolean end = one.code.equals(END),
                 withdrawn = Set.of("cancelled", "nullified").contains(status);
-        boolean denied =
-                denies(one.negation) && !(end && Set.of("true", "1").contains(one.negation.strip())) && !one.undone;
+        boolean denied = denies(one.negation) && !(end && one.negation.equals("true"));
         boolean byTrue = denied && one.negation.equals("true");
         // A stopped or suspended booking or referral does not hold; a medicine or an examination was at least begun.
         boolean booked = Set.of("DIR", "REF").contains(section)
@@ -269,7 +282,6 @@ final class StrictDenied {
                 && (!one.mood.isEmpty() && !one.mood.equals("EVN")
                         || Set.of("aborted", "held", "suspended", "new").contains(status));
         boolean unknown = !one.unknown.isEmpty()
-                && !one.undone
                 && !(READ.contains(kind) && SAID_UNKNOWN.contains(kind.code()))
                 && (!Set.of("NA", "NI").contains(one.unknown)
                         || one.value
@@ -281,11 +293,11 @@ final class StrictDenied {
                 && Set.of("observation", "procedure").contains(one.name)
                 && one.substances > 0
                 && one.substances == one.substancesLost;
-        notGiven |= emptied && section.equals("IMM");
+        notGiven |= emptied && section.equals("IMM") && one.substancesNotGiven == one.substancesLost;
         boolean unanswered = unknown && question(kind) && !(denied && !byTrue || cancelled || relation);
         boolean otherwise = denied && !byTrue || notGiven || unknown || relation || emptied;
         if (denied || cancelled || otherwise) {
-            String verdict = cancelled ? CANCELLED : notGiven ? NOT_GIVEN : unknown ? UNKNOWN : DENIED;
+            String verdict = cancelled ? CANCELLED : unknown ? UNKNOWN : notGiven ? NOT_GIVEN : DENIED;
             if ((denied || relation) && !unanswered) verdict = DENIED;
             verdicts.put(one.element, verdict);
             statements.add(new Statement(
@@ -297,7 +309,10 @@ final class StrictDenied {
                     verdict,
                     one.flawed && !one.result,
                     unanswered,
-                    one.result || one.told));
+                    one.result || one.told,
+                    one.undone && !(cancelled || notGiven || unknown || relation || emptied),
+                    ROWS.contains(path + one.name) && !one.code.equals("ANA")));
+            if (substance && above != null && verdict.equals(NOT_GIVEN)) above.substancesNotGiven++;
         }
         // The reason counts only when it holds itself.
         if (one.name.equals("observation")
@@ -319,6 +334,14 @@ final class StrictDenied {
         return Map.copyOf(verdicts);
     }
 
+    /** Where the statements stand that have a row of their own in the table of {@code strict/labs.xsl}. */
+    private static final Set<String> ROWS = Set.of(
+            "procedure",
+            "procedure observation",
+            "procedure procedure",
+            "procedure observation procedure",
+            "procedure procedure procedure");
+
     private static boolean denies(String negation) {
         return negation != null && !Set.of("false", "0").contains(negation.strip());
     }
@@ -337,13 +360,14 @@ final class StrictDenied {
     /** The statements whose content gives way on the page of this entry, each with whether its date and source do too. */
     Map<Integer, Boolean> givingWay(StrictCatalogue.Entry entry) {
         Map<Integer, Boolean> elements = new HashMap<>();
-        if (ownWay(entry)) return elements;
+        if (ownWay(entry) || will(entry)) return elements;
         for (Statement s : statements) {
+            if (s.undone() && literals(entry).contains(NOT_DONE)) continue;
             if (s.unanswered() && !s.more()) continue;
             boolean denialRead = s.byTrue() && READ.contains(s.kind());
             boolean statusRead = "nullified".equals(s.status())
                     && s.kind().section().equals("ANA")
-                    && (showsStatus(entry) || s.explained() && REASON_SHOWN.contains(entry.name()));
+                    && (s.inTable() && showsStatus(entry) || s.explained() && REASON_SHOWN.contains(entry.name()));
             if (s.otherwise() || s.byTrue() && !denialRead || s.status() != null && !statusRead)
                 elements.put(s.element(), saysItsSource(s.kind()));
         }
@@ -356,20 +380,34 @@ final class StrictDenied {
      */
     Set<Integer> unanswered(StrictCatalogue.Entry entry) {
         Set<Integer> elements = new HashSet<>();
-        if (!ownWay(entry)) for (Statement s : statements) if (s.unanswered()) elements.add(s.element());
+        if (!ownWay(entry) && !will(entry))
+            for (Statement s : statements) if (s.unanswered()) elements.add(s.element());
         return elements;
     }
 
     private boolean ownWay(StrictCatalogue.Entry entry) {
-        return entry.modules().stream().anyMatch(OWN_WAY::contains)
-                || consent && entry.modules().stream().anyMatch(m -> m.startsWith("strict/controls-declaration"));
+        return entry.modules().stream().anyMatch(OWN_WAY::contains);
+    }
+
+    /**
+     * Whether the page draws the document as a declaration of will. Its rules look for a decision that contradicts
+     * another one everywhere in it, so no refusal may be taken from their sight, wherever it stands.
+     */
+    private boolean will(StrictCatalogue.Entry entry) {
+        return consent
+                && !certificate
+                && entry.modules().stream().anyMatch(m -> m.startsWith("strict/controls-declaration"));
     }
 
     /** The declarations of will, for which rules 9a to 9j decide: on organs, a body, blood, and the sharing of data. */
     private static final Set<String> CONSENTS = Set.of("265", "266", "267", "270", "298");
 
+    /** The certificates that the same page draws; it asks for them first, so one with both types is no declaration. */
+    private static final Set<String> CERTIFICATES = Set.of("249", "250", "251");
+
     private static final String TYPE = "1.3.6.1.4.1.28284.6.1.1.";
     private boolean consent;
+    private boolean certificate;
 
     /** The modules that find the denied and cancelled statements of their pages themselves, and name some of them. */
     private static final Set<String> OWN_WAY = Set.of(

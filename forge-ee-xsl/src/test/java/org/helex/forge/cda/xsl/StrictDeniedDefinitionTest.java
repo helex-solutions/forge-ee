@@ -117,6 +117,11 @@ class StrictDeniedDefinitionTest {
             KOLO | <procedure ID='x' negationInd='true'><entryRelationship><observation nullFlavor='UNK'><code code='416237000'/><value displayName='keeldus'/></observation></entryRelationship></procedure> | true
             KOLO | <procedure ID='x' negationInd='true'><entryRelationship negationInd='true'><observation><code code='416237000'/><value displayName='keeldus'/></observation></entryRelationship></procedure> | true
             PROC | <procedure ID='x' negationInd='true'><entryRelationship><observation><code code='416237000'/><value displayName='keeldus'/></observation></entryRelationship></procedure> | true
+            KOLO | <procedure ID='x' nullFlavor='UNK'><entryRelationship><observation><code code='416237000'/><value displayName='keeldus'/></observation></entryRelationship></procedure> | true
+            KOLO | <procedure ID='x' negationInd='true' nullFlavor='UNK'><entryRelationship><observation><code code='416237000'/><value displayName='keeldus'/></observation></entryRelationship></procedure> | true
+            DEATH | <observation ID='x' negationInd='true'><code code='198901003'/></observation>        | false
+            P_DEATH | <observation ID='x' negationInd='true'><code code='198901003'/></observation>      | false
+            P_DEATH | <observation ID='x' negationInd='1'><code code='198901003'/></observation>         | true
             REASON | <act ID='x' negationInd='true'><code code='7'/></act>                              | false
             # A vaccination that was not given, whole or by one dose; a given one is often marked as active.
             IMM  | <procedure ID='x' moodCode='EVN'><statusCode code='active'/></procedure>             | false
@@ -135,6 +140,7 @@ class StrictDeniedDefinitionTest {
             IMM  | <procedure><entryRelationship><procedure ID='x' moodCode='INT' negationInd='true'><code code='171258008'/><statusCode code='aborted'/></procedure></entryRelationship></procedure> | false
             IMM  | <procedure><entryRelationship><procedure ID='x' moodCode='INT' negationInd='true'><code code='171258008'/><statusCode code='nullified'/></procedure></entryRelationship></procedure> | true
             IMM  | <procedure><entryRelationship><procedure ID='x' negationInd='true'><code code='171279008'/></procedure></entryRelationship></procedure> | true
+            IMM  | <procedure><entryRelationship><procedure ID='x' moodCode='INT' negationInd='1'><code code='171258008'/></procedure></entryRelationship></procedure> | true
             """)
     void whatCounts(String section, String statement, boolean expected) throws Exception {
         assertEquals(expected, givesWay(PAGE, "x", section, statement), section + " " + statement);
@@ -174,6 +180,37 @@ class StrictDeniedDefinitionTest {
         assertTrue(givesWay(entry, "x", "ANA", analysis.formatted(" nullFlavor='UNK'")));
     }
 
+    /** It names the status of an analysis and of a parameter, which have a row, but not that of a result alone. */
+    @ParameterizedTest
+    @CsvSource({"nullified", "NULLIFIED", "' Nullified '"})
+    void aTableNamesTheStatusOfWhatHasARow(String status) throws Exception {
+        String nullified = "<statusCode code='" + status + "'/>";
+        String parameter = "<procedure><entryRelationship><observation%s><code code='%s'/>%s</observation>"
+                + "</entryRelationship></procedure>";
+        String id = " ID='x'";
+        assertFalse(givesWay(PAGE, "x", "ANA", "<procedure ID='x'>" + nullified + "</procedure>"));
+        assertFalse(givesWay(PAGE, "x", "ANA", parameter.formatted(id, "HGB", nullified)));
+        assertTrue(givesWay(PAGE, "x", "ANA", parameter.formatted(id, "ANA", nullified)));
+        String result = "<entryRelationship><observation ID='x'><code code='HGB'/>" + nullified
+                + "</observation></entryRelationship>";
+        assertTrue(givesWay(PAGE, "x", "ANA", parameter.formatted("", "HGB", result)));
+        assertTrue(givesWay(
+                PAGE,
+                "x",
+                "ANA",
+                "<organizer>" + nullified + "<component>" + "<observation ID='x'>" + nullified
+                        + "</observation></component></organizer>"));
+    }
+
+    /** Only the pages that have a table for the reason keep an examination that was not done. */
+    @ParameterizedTest
+    @CsvSource({PAGE + ",false", "9.0/epikriis.xsl,false", "9.0/tsk.xsl,true", "6.1/tsk.xsl,true"})
+    void anExaminationNotDoneStaysWhereThePageSaysSo(String entry, boolean expected) throws Exception {
+        String undone = "<procedure ID='x' negationInd='true'><entryRelationship><observation><code code='416237000'/>"
+                + "<value displayName='keeldus'/></observation></entryRelationship></procedure>";
+        assertEquals(expected, givesWay(entry, "x", "KOLO", undone));
+    }
+
     /** Two answers have a line for the reason why a sample was rejected; without a reason or with a result it is no such line. */
     @Test
     void aRejectedAnalysisWithItsReasonStays() throws Exception {
@@ -210,6 +247,33 @@ class StrictDeniedDefinitionTest {
                     version);
     }
 
+    /** The page draws a document of both types as a certificate, in any order, so there nothing is spared. */
+    @Test
+    void aCertificateThatIsADeclarationTooIsACertificate() throws Exception {
+        String of = "1.3.6.1.4.1.28284.6.1.1.";
+        for (String certificate : new String[] {"249", "250", "251"})
+            for (String types : new String[] {
+                of + certificate + ".1'/><templateId extension='" + of + "265.1",
+                of + "265.1'/><templateId extension='" + of + certificate + ".1"
+            })
+                assertTrue(
+                        givesWay("9.0/certificatemain.xsl", types, "TTPROC", "<act ID='x' negationInd='true'/>"),
+                        types);
+    }
+
+    /** The rules of a declaration see a refusal in whatever section it stands, for it contradicts a consent. */
+    @Test
+    void noRefusalInADeclarationIsHiddenFromItsRules() throws Exception {
+        for (String section : new String[] {"WILL", "DGN", "TTPROC", ""})
+            assertFalse(
+                    givesWay(
+                            "9.0/certificatemain.xsl",
+                            "1.3.6.1.4.1.28284.6.1.1.265.1",
+                            section,
+                            "<act ID='x' negationInd='true'/>"),
+                    section);
+    }
+
     /** One word for each statement, the same for every entry, and never one that the document wrote itself. */
     @ParameterizedTest
     @CsvSource(delimiter = '|', quoteCharacter = '"', textBlock = """
@@ -224,6 +288,8 @@ class StrictDeniedDefinitionTest {
             IMM  | <procedure ID='x' moodCode='INT'/>                                                  | not-given
             IMM  | <procedure ID='x'><entryRelationship><substanceAdministration moodCode='INT'/></entryRelationship></procedure> | not-given
             ALL  | <observation ID='x'><entryRelationship><substanceAdministration negationInd='1'/></entryRelationship></observation> | denied
+            IMM  | <procedure ID='x' moodCode='INT' nullFlavor='UNK'/>                                 | unknown
+            IMM  | <procedure ID='x'><entryRelationship><substanceAdministration negationInd='1'/></entryRelationship></procedure> | denied
             DGN  | <observation ID='x'/>                                                               |
             DGN  | <observation ID='x' f:verdict='denied' xmlns:f='urn:forge-strict'/>                 | ""
             """)

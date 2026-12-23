@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentSkipListSet;
 import org.jsoup.Jsoup;
@@ -105,22 +106,52 @@ class StrictDeniedTest {
                 || StrictCatalogue.pinned().entry(entry).modules().stream().anyMatch(m -> m.contains("controls-main"));
     }
 
+    private interface Drawn {
+        void accept(Path file, String entry, byte[] bytes);
+    }
+
+    private record Page(Path file, byte[] bytes) {}
+
+    /** The documents that a page shows and for which this definition decides, by their entry. */
+    private static Map<String, List<Page>> drawn;
+
+    /**
+     * One entry after the other in each thread, and fewer threads than the renderer keeps compiled stylesheets: else
+     * nearly every page compiles its own again, and these tests take many times as long.
+     */
+    private static void eachDrawn(Drawn test) throws Exception {
+        synchronized (StrictDeniedTest.class) {
+            if (drawn == null) {
+                Map<String, List<Page>> found = new java.util.TreeMap<>();
+                for (Path file : documents()) {
+                    byte[] bytes = Files.readAllBytes(file);
+                    try {
+                        String entry = CdaStylesheets.renderStrict(bytes, StrictEvidence.OPTIONS)
+                                .entry();
+                        if (!ownWay(entry) && !consent(bytes))
+                            found.computeIfAbsent(entry, e -> new ArrayList<>()).add(new Page(file, bytes));
+                    } catch (org.helex.forge.cda.CdaXmlException ex) {
+                        // No page, so nothing to compare.
+                    }
+                }
+                drawn = found;
+            }
+        }
+        try (var pool = new java.util.concurrent.ForkJoinPool(StrictRender.CACHED - 1)) {
+            pool.submit(() -> drawn.entrySet().parallelStream()
+                            .forEach(entry -> entry.getValue()
+                                    .forEach(page -> test.accept(page.file(), entry.getKey(), page.bytes()))))
+                    .get();
+        }
+    }
+
     /** With every statement of a document denied, cancelled or unknown, its page is the same whatever they say. */
     @Test
     void nothingOnThePageDependsOnWhatADeniedStatementSays() throws Exception {
         Set<String> left = new ConcurrentSkipListSet<>();
         Set<String> entries = new ConcurrentSkipListSet<>();
-        documents().parallelStream().forEach(file -> {
+        eachDrawn((file, entry, bytes) -> {
             try {
-                byte[] bytes = Files.readAllBytes(file);
-                String entry;
-                try {
-                    entry = CdaStylesheets.renderStrict(bytes, StrictEvidence.OPTIONS)
-                            .entry();
-                } catch (org.helex.forge.cda.CdaXmlException ex) {
-                    return;
-                }
-                if (ownWay(entry) || consent(bytes)) return;
                 for (String how : new String[] {"1", "cancelled", "unknown", "relation"}) {
                     Document cda = parse(bytes);
                     for (Element e : statements(cda)) {
@@ -151,17 +182,8 @@ class StrictDeniedTest {
     @Test
     void noStatementGoesWithoutAWord() throws Exception {
         Set<String> left = new ConcurrentSkipListSet<>();
-        documents().parallelStream().forEach(file -> {
+        eachDrawn((file, entry, bytes) -> {
             try {
-                byte[] bytes = Files.readAllBytes(file);
-                String entry;
-                try {
-                    entry = CdaStylesheets.renderStrict(bytes, StrictEvidence.OPTIONS)
-                            .entry();
-                } catch (org.helex.forge.cda.CdaXmlException ex) {
-                    return;
-                }
-                if (ownWay(entry) || consent(bytes)) return;
                 Document plain = parse(bytes);
                 String before = text(plain);
                 int count = statements(plain).size();
@@ -284,17 +306,8 @@ class StrictDeniedTest {
     void noPageAnswersADeniedStatementItself() throws Exception {
         Set<String> left = new ConcurrentSkipListSet<>();
         Set<String> written = new ConcurrentSkipListSet<>();
-        documents().parallelStream().forEach(file -> {
+        eachDrawn((file, entry, bytes) -> {
             try {
-                byte[] bytes = Files.readAllBytes(file);
-                String entry;
-                try {
-                    entry = CdaStylesheets.renderStrict(bytes, StrictEvidence.OPTIONS)
-                            .entry();
-                } catch (org.helex.forge.cda.CdaXmlException ex) {
-                    return;
-                }
-                if (ownWay(entry) || consent(bytes)) return;
                 Document cda = parse(bytes);
                 for (String line : text(cda).toLowerCase().split("\n")) if (OWN_WORDS.contains(line)) written.add(line);
                 for (Element e : statements(cda)) if (e.parent().closest(KIND) == null) e.attr("negationInd", "1");
@@ -316,17 +329,8 @@ class StrictDeniedTest {
     void aQuestionWithoutAnAnswerIsNotAnsweredWithYes() throws Exception {
         Set<String> wrong = new ConcurrentSkipListSet<>();
         Set<String> asked = new ConcurrentSkipListSet<>();
-        documents().parallelStream().forEach(file -> {
+        eachDrawn((file, entry, bytes) -> {
             try {
-                byte[] bytes = Files.readAllBytes(file);
-                String entry;
-                try {
-                    entry = CdaStylesheets.renderStrict(bytes, StrictEvidence.OPTIONS)
-                            .entry();
-                } catch (org.helex.forge.cda.CdaXmlException ex) {
-                    return;
-                }
-                if (ownWay(entry) || consent(bytes)) return;
                 int count = statements(parse(bytes)).size();
                 for (int i = 0; i < count; i++) {
                     Document cda = parse(bytes);
@@ -349,8 +353,10 @@ class StrictDeniedTest {
                             String page = text(cda);
                             String where = entry + " " + kind + " " + denial + " " + unknown;
                             if (known
-                                    ? !page.equals(before)
-                                    : !page.contains("[ei ole märgitud]") && words(page) == words) wrong.add(where);
+                                    ? !page.equals(before) // A medicine has its own place, where the words stand.
+                                    : !page.contains("[ei ole märgitud]")
+                                            && !(kind.section().equals("DRUGSCH") && words(page) > words))
+                                wrong.add(where);
                             asked.add(kind.section() + " " + kind.code());
                         }
                 }
@@ -360,6 +366,145 @@ class StrictDeniedTest {
         });
         assertEquals("", String.join("\n", wrong));
         assertTrue(asked.size() > 12, asked.toString());
+    }
+
+    /** Every question of the list has its own answer on the page: "no" is no denial, and is not the answer for yes. */
+    @Test
+    void thePageAnswersEveryQuestionOfTheListItself() throws Exception {
+        Set<String> wrong = new ConcurrentSkipListSet<>();
+        Set<StrictDenied.Read> asked = java.util.concurrent.ConcurrentHashMap.newKeySet();
+        eachDrawn((file, entry, bytes) -> {
+            try {
+                Document plain = parse(bytes);
+                List<Integer> places = new ArrayList<>();
+                List<Element> all = statements(plain);
+                for (int i = 0; i < all.size(); i++) if (StrictDenied.question(kind(all.get(i)))) places.add(i);
+                if (places.isEmpty()) return;
+                for (int place : places) {
+                    Document cda = parse(bytes);
+                    Element one = statements(cda).get(place);
+                    one.removeAttr("nullFlavor");
+                    one.attr("negationInd", "false");
+                    String yes = text(cda);
+                    one.attr("negationInd", "true");
+                    String no = text(cda);
+                    if (yes.equals(no)) continue;
+                    asked.add(kind(one));
+                    if (words(no) > words(yes)) wrong.add(entry + " " + kind(one));
+                }
+            } catch (Exception ex) {
+                wrong.add(file.getFileName() + ": " + ex);
+            }
+        });
+        assertEquals("", String.join("\n", wrong));
+        // What is in no sample cannot tell a wrong code from a right one. The page reads this one in both notices of a
+        // death, and the sample of one has it.
+        Set<String> untold = new java.util.TreeSet<>();
+        for (var one : StrictDenied.READ)
+            if (StrictDenied.question(one) && !asked.contains(one)) untold.add(one.section() + " " + one.code());
+        assertEquals("DEATH 198901003", String.join("\n", untold));
+    }
+
+    /** Whatever the published page writes otherwise for a denied statement is in the list, or is known here. */
+    @Test
+    void theListHasEveryStatementWhoseDenialThePublishedPageReads() throws Exception {
+        Set<StrictDenied.Read> seen = java.util.concurrent.ConcurrentHashMap.newKeySet();
+        Set<String> missing = new ConcurrentSkipListSet<>(), tried = new ConcurrentSkipListSet<>();
+        eachDrawn((file, entry, bytes) -> {
+            try {
+                List<Element> all = statements(parse(bytes));
+                for (int i = 0; i < all.size(); i++) {
+                    var kind = kind(all.get(i));
+                    if (!tried.add(entry + kind)) continue;
+                    String[] page = new String[2];
+                    for (int no = 0; no < 2; no++) {
+                        Document cda = parse(bytes);
+                        statements(cda).get(i).attr("negationInd", no == 1 ? "true" : "false");
+                        byte[] said = cda.outerHtml().getBytes(StandardCharsets.UTF_8);
+                        page[no] =
+                                Jsoup.parse(CdaStylesheets.render(said).html()).text();
+                    }
+                    if (page[0].equals(page[1])) continue;
+                    seen.add(kind);
+                    if (!StrictDenied.READ.contains(kind)) missing.add(entry + " " + kind);
+                }
+            } catch (Exception ex) {
+                missing.add(file.getFileName() + ": " + ex);
+            }
+        });
+        assertEquals("", String.join("\n", missing));
+        assertTrue(seen.size() > 15, seen.toString());
+    }
+
+    /** One denied finding does not take the others of its block with it. */
+    @Test
+    void theLinesBesideADeniedFindingStay() throws Exception {
+        for (String how : new String[] {"negationInd", "nullFlavor", "status"}) {
+            Document cda = cda("CDA_Ambulatoorne.xml");
+            List<Element> findings = statements(cda).stream()
+                    .filter(e ->
+                            e.closest("section").select("> code").attr("code").equals("OBJFIND"))
+                    .filter(e -> e.select("> value[value]").size() == 1)
+                    .toList();
+            for (Element e : findings) e.selectFirst("> value").attr("value", number(findings.indexOf(e)));
+            String before = page(cda).text();
+            // The systolic pressure of the right arm; beside it stand the diastolic one and those of the left.
+            Element one = findings.stream()
+                    .filter(e -> e.select("> code").attr("code").equals("271649006"))
+                    .findFirst()
+                    .orElseThrow();
+            int denied = findings.indexOf(one);
+            for (int i = denied; i < denied + 4; i++) assertTrue(before.contains(number(i)), before);
+            if (how.equals("status")) status(one, "cancelled");
+            else one.attr(how, how.equals("negationInd") ? "true" : "UNK");
+            String page = page(cda).text();
+            assertTrue(page.contains(WORDS), how);
+            for (int i = 0; i < findings.size(); i++)
+                assertEquals(i != denied && before.contains(number(i)), page.contains(number(i)), how + " " + i);
+        }
+    }
+
+    private static String number(int of) {
+        return "78" + (100 + of);
+    }
+
+    /** "No pressure ulcers" is a block that the page leaves out; with another mark its heading does not stand alone. */
+    @Test
+    void theHeadingOfADeniedBlockHasTheWordsBelowIt() throws Exception {
+        String heading = "Teenuse käigus tekkinud lamatised";
+        Set<String> entries = new java.util.TreeSet<>();
+        for (Path file : documents()) {
+            byte[] bytes = Files.readAllBytes(file);
+            if (!new String(bytes, StandardCharsets.UTF_8).contains("446262006")) continue;
+            String entry;
+            try {
+                entry = CdaStylesheets.renderStrict(bytes, StrictEvidence.OPTIONS)
+                        .entry();
+            } catch (org.helex.forge.cda.CdaXmlException ex) {
+                continue;
+            }
+            if (!entry.endsWith("oendusepikriis.xsl")) continue;
+            entries.add(entry);
+            for (String[] one : new String[][] {
+                {"true", null, null, null},
+                {"true", "cancelled", null, WORDS},
+                {"1", null, null, WORDS},
+                {"true", null, "UNK", "[ei ole märgitud]"},
+                {null, null, "UNK", "[ei ole märgitud]"}
+            }) {
+                Document cda = parse(bytes);
+                Element ulcers = statement(cda, "446262006", "446262006");
+                ulcers.select("> entryRelationship").remove();
+                ulcers.removeAttr("negationInd");
+                if (one[0] != null) ulcers.attr("negationInd", one[0]);
+                if (one[1] != null) status(ulcers, one[1]);
+                if (one[2] != null) ulcers.attr("nullFlavor", one[2]);
+                String page = page(cda).text(), where = entry + String.join(" ", one[0], one[1], one[2]);
+                if (one[3] == null) assertFalse(page.contains(heading), where);
+                else assertTrue(page.contains(heading + " " + one[3]), where);
+            }
+        }
+        assertFalse(entries.isEmpty());
     }
 
     private static StrictDenied.Read kind(Element statement) {
