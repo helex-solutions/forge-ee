@@ -61,8 +61,16 @@ class StrictDatedTest {
      * changed, and whether it has the words for a part it cannot show.
      */
     static String outcome(Table table, Consumer<Element> change) throws Exception {
+        try {
+            return shown(page(table, change));
+        } catch (CdaXmlException refusal) {
+            return refusal.getMessage();
+        }
+    }
+
+    static org.jsoup.nodes.Document page(Table table, Consumer<Element> change) throws Exception {
         // The answers of 6.0 and 7.0 show the result of the analysis itself.
-        return outcome(
+        return page(
                 table.entry(),
                 table.version(),
                 table.time().equals(RESULT) ? Form.TEXT : Form.NUMBER,
@@ -72,6 +80,26 @@ class StrictDatedTest {
 
     private static String outcome(String entry, int version, Form form, boolean own, Consumer<Element> change)
             throws Exception {
+        try {
+            return shown(page(entry, version, form, own, change));
+        } catch (CdaXmlException refusal) {
+            return refusal.getMessage();
+        }
+    }
+
+    /** Which of the two results stand in a cell, and whether something has given way to the words. */
+    private static String shown(org.jsoup.nodes.Document page) {
+        var cells = page.select("td").eachText();
+        var shown = new ArrayList<String>();
+        for (String result : List.of("777", "888"))
+            if (cells.stream().anyMatch(cell -> cell.replace(" (!)", "").matches(result + "( \\S+/\\S+)?")))
+                shown.add(result);
+        if (page.text().contains("[ei saa töödelda]")) shown.add("words");
+        return String.join(" ", shown);
+    }
+
+    private static org.jsoup.nodes.Document page(
+            String entry, int version, Form form, boolean own, Consumer<Element> change) throws Exception {
         Consumer<Element> two = value -> {
             Element first = value.closest("entry");
             first.siblingElements()
@@ -117,19 +145,8 @@ class StrictDatedTest {
                 : StrictRunTogetherTest.GRID;
         byte[] cda = StrictRunTogetherTest.at(entry, version, results, two);
         assertTrue(new String(cda, StandardCharsets.UTF_8).contains("777"));
-        try {
-            var page = Jsoup.parse(
-                    CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html());
-            var cells = page.select("td").eachText();
-            var shown = new ArrayList<String>();
-            for (String result : List.of("777", "888"))
-                if (cells.stream().anyMatch(cell -> cell.replace(" (!)", "").matches(result + "( \\S+/\\S+)?")))
-                    shown.add(result);
-            if (page.text().contains("[ei saa töödelda]")) shown.add("words");
-            return String.join(" ", shown);
-        } catch (CdaXmlException refusal) {
-            return refusal.getMessage();
-        }
+        return Jsoup.parse(
+                CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html());
     }
 
     /**

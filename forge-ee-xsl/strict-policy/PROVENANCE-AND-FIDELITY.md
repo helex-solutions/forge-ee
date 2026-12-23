@@ -143,7 +143,7 @@ A forge-owned module is a stylesheet under `strict/` in `forge-ee-xsl`, written 
   8. Each such element is counted in `unprocessedParts`, and the line at the top follows by itself.
   9. No document can write one: it cannot know the nonce, and a marker it guesses is an unknown attribute that gives way itself.
   10. `error()` still refuses the whole document. It is for a problem that has no place on the page.
-- A module refuses a document by raising `forge:UNSAFE_FIDELITY` in the namespace `urn:forge-strict`. The renderer maps that to `UNSAFE_FIDELITY` and discards the module's reason. The lab modules raise the same error and catch it round the smallest part, so there it never reaches the renderer; only tests read its reason. Where a lab module must refuse the whole document, it raises `forge:UNSAFE_DOCUMENT`, which nothing catches and the renderer maps to the same category (`strict/labs.xsl`, HTML policy rule 24).
+- A module refuses a document by raising `forge:UNSAFE_FIDELITY` in the namespace `urn:forge-strict`. The renderer maps that to `UNSAFE_FIDELITY` and discards the module's reason. The lab modules raise the same error and catch it round the smallest part, so there it never reaches the renderer; only tests read its reason.
 - A drawing module's output is forge-authored. It is not national stylesheet output, and its fidelity is measured against what the published page shows (§ Script-filled lab results).
 
 ## Script-filled lab results
@@ -233,7 +233,7 @@ A single result of a parameter that has another name itself shows both, `osa: su
 | 21 | a reference whose value is a text with a digit in it, such as `3.5 - 7.5` | a number beside it is compared as text, so a normal `5.0` is flagged; a text is not compared and has no sign of it | no mark, and `[võrdlemata]` after the result | `defect-text-results` |
 | 22 | an analysis for which the document has no time at all, neither of a sample nor of its own nor of a part | `Proovi kuupäev:` and nothing after it, so below another group it can be read as of that day | `[ei ole märgitud]` after it, in the language of the document (decided 2026-12-23, as in the tables of the health certificates) | `groups` |
 
-**Canonical table: refusals.** What the module cannot show, and where the unprocessable words then stand. Two of them still refuse the whole document: a number that the script reads only in part (HTML policy rule 24) and bounds in two units. The reason is what the module names; it is not returned to the caller.
+**Canonical table: refusals.** What the module cannot show, and where the unprocessable words then stand. The reason is what the module names; it is not returned to the caller.
 
 | Shape | Published page shows | Module reason | Case | Words in |
 |---|---|---|---|---|
@@ -244,7 +244,7 @@ A single result of a parameter that has another name itself shows both, `osa: su
 | a ratio bound result against a reference bound the other way, or a plain reference (row 8) | flagged | `a ratio bound result against a reference that is not a bound the same way` | `defect-ratio-opposite` | result |
 | a result or bound in radix notation, where the script compares it as a JavaScript number (at an inclusive bound) | `0x10`, flagged | `a number in radix notation` | `defect-radix` | result |
 | a result at an inclusive bound of a two-sided range, or a plain ratio result's denominator at an inclusive reference ratio bound, equal to it only in another number notation (`1e2` at `100`, `1:1e2` at `<=1:100`) | the result as written (`1e2`, `1:1e2`), flagged | `a result at an inclusive bound is equal to it only in another number notation` | `defect-bound-notation`, `defect-ratio-bound-notation` | result |
-| a result or a bound that the script reads only in part (`3,5` as 3, `1 000` as 1) or not at all (`abc`), beside each other; a coded result, a text and a blank are not meant | a flag, or none, against a bound nobody wrote: `3.2` beside `3,5 - 5.1` has none | `a result or a bound that is not a plain number` | `defect-number-in-part` | none: the document is refused |
+| a result or a bound that the script reads only in part (`3,5` as 3, `1 000` as 1) or not at all (`abc`), beside each other; a coded result, a text and a blank are not meant | a flag, or none, against a bound nobody wrote: `3.2` beside `3,5 - 5.1` has none | `a result or a bound that is not a plain number` | `defect-number-in-part` | result |
 | an interval result against a two-sided range (row 7), or a ratio bound result (row 8), where a bound the answer depends on is not a plain decimal (`2e1`) | flagged | `a bound that is not a plain number` | `defect-bound-not-number` | result |
 | a ratio result whose denominator is an interval, against a reference ratio | its high bound only (`<1:80`), flagged | `an interval ratio result is compared as text` | `defect-interval-ratio` | result |
 | a result without a denominator value (a number) against a reference ratio | the number, flagged | `a ratio result without a denominator value is compared as NaN` | `defect-ratio-no-denominator` | result |
@@ -253,7 +253,7 @@ A single result of a parameter that has another name itself shows both, `osa: su
 | a time other than a full time or a date alone (row 1), such as `2014051610` | `NaN.NaN.NaN NaN:NaN` | `a time the script shows as NaN` | `defect-time-nan`, `defect-group-time` | time; the table when it is the date of the sample |
 | a result or reference value holding markup (`5<br/>10`) | its text joined across the markup (`510`) | `a lab text field holds markup` | `defect-value-markup`, `defect-part-among-results`, `defect-reference-markup` | result, or result and reference |
 | several reference values, in one reference range or in several | the first | `several reference values where the script reads one` | `defect-two-reference-values`, `defect-two-ranges`, `defect-refusal-wins` | result and reference |
-| a result or a reference whose two bounds have different units (row 15) | the bare numbers compared | `bounds in two units` | `defect-units-two-bounds` | none: the document is refused |
+| a result or a reference whose two bounds have different units (row 15) | the bare numbers compared | `bounds in two units` | `defect-units-two-bounds` | result; the reference has each bound with its unit |
 | an analysis of different days or of an unknown one, by its samples or, without any, by the times of its parts with a result (row 16) | one date alone | `an analysis of different days` | `defect-two-sample-days`, `defect-sub-sample-days` | the date in the heading of its group |
 | a level-3 procedure with several results that need no row of their own (row 14) | the first | `several lab results where the script reads one` | `defect-two-results-level3` | result |
 | a result in an observation deeper than the page reads: two levels below the analysis, or below the observations of a level 2 or 3 row (row 14) | no result | `a result deeper than the script reads` | `defect-nested-too-deep`, `defect-nested-too-deep-2`, `defect-nested-too-deep-3`, `defect-nested-two-steps` | result |

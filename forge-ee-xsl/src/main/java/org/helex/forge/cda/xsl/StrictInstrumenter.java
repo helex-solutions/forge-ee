@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -43,8 +45,8 @@ final class StrictInstrumenter {
      * The conditions an {@code ALWAYS} or {@code NAME} record may name: that the document is of an older version, or the
      * one {@code saatekiri.xsl} 9.0 has in its place, which compares the wrong code and never holds.
      */
-    static final java.util.regex.Pattern VERSION = java.util.regex.Pattern.compile(
-            "number\\(\\$documentVersion\\) < [1-9]|" + java.util.regex.Pattern.quote(REFERRAL_TYPE));
+    static final Pattern VERSION =
+            Pattern.compile("number\\(\\$documentVersion\\) < [1-9]|" + Pattern.quote(REFERRAL_TYPE));
 
     /** Whether the row of a pathology examination does not name it by an alternative code. */
     private static final String UNNAMED = "[not(urn:code/urn:translation[normalize-space(@displayName)])]";
@@ -173,8 +175,7 @@ final class StrictInstrumenter {
     /** The name of a coded value. */
     private static final String NAME = "@displayName";
 
-    private static final java.util.regex.Pattern HTML_DOCTYPE =
-            java.util.regex.Pattern.compile("[ \t\r\n]*<!DOCTYPE html>[ \t\r\n]*");
+    private static final Pattern HTML_DOCTYPE = Pattern.compile("[ \t\r\n]*<!DOCTYPE html>[ \t\r\n]*");
 
     /** The instructions whose content is a value or a text, not a part of the page: a doctype there is left as it is. */
     private static final java.util.Set<String> VALUES = java.util.Set.of(
@@ -203,7 +204,6 @@ final class StrictInstrumenter {
                 || !("stylesheet".equals(root.getLocalName()) || "transform".equals(root.getLocalName()))) {
             throw new IllegalStateException("not a stylesheet module");
         }
-        if (records.isEmpty() && !entryModule) return doc;
         Map<String, Element> byPath = new HashMap<>();
         index(root, "/" + clark(root) + "[1]", byPath);
         Map<StrictCatalogue.Record, Element> named = new java.util.LinkedHashMap<>();
@@ -269,6 +269,9 @@ final class StrictInstrumenter {
         // After the variables of each row.
         units.forEach((record, site) -> units(site, record));
         guardPairs(root);
+        guardFirst(root);
+        wordsForDenied(root);
+        catchRefusals(root);
         // Those of the answers have no date to go by, and so no record.
         for (Element loop : instructions(root, "for-each"))
             if (loop.getAttribute("select").startsWith("urn:entry/urn:procedure[urn:entryRelationship/urn:observation")
@@ -315,8 +318,7 @@ final class StrictInstrumenter {
                     test = "count(distinct-values(" + reference + says + ")) > 1"
                             // The row shows no reference, and a later result has one.
                             + " or (exists(" + reference + says + ") and empty(" + first
-                            + reference.substring(row.length()) + says + "))"
-                            + " or " + severalUnits(row, text(site) ? "urn:value" : RESULT);
+                            + reference.substring(row.length()) + says + "))";
                 }
             }
         } else if (record.action() == StrictCatalogue.Action.APART) {
@@ -332,20 +334,13 @@ final class StrictInstrumenter {
             test = "count(" + values + "[normalize-space(.)]) > 1";
         } else {
             test = "count(" + values + "[" + SAYS + "]) > 1";
-            // The result of a row in an answer to a referral.
-            String select = site.getAttribute("select");
-            if (select.endsWith("urn:observation/" + RESULT)) {
-                String analysis = select.substring(0, select.length() - RESULT.length() - 1);
-                // The row shows the unit of the reference alone.
-                if (!marksByComparing(site)) test += " or " + severalUnits(analysis, RESULT);
-            }
         }
         Node at = site;
         while (param && at instanceof Element e && "param".equals(e.getLocalName())) at = nextElement(at);
         if (!(at instanceof Element first))
             throw new IllegalStateException(
                     "catalogue record " + record.id() + " names a template that writes nothing");
-        refuseWhen(first, test, "values would run together or be mixed");
+        giveWayWhen(first, test, "values would run together or be mixed");
     }
 
     /** An observation that stands for the analysis itself. */
@@ -471,12 +466,19 @@ final class StrictInstrumenter {
                 "select",
                 UNITS + "read($andmed, " + (numbers ? UNITS + "shown($andmed)" : "$väärtus") + ", $referents)");
         site.getParentNode().insertBefore(read, choose);
-        String otherUnits = "(" + UNITS + "other-units($referents[1], $andmed) or " + UNITS + "in-words($referents[1])"
-                + (numbers ? " or " + UNITS + "no-comparison($referents[1], $andmed)" : "") + ")";
-        refuseWhen(
+        // The class of the result is the nonce where it cannot be compared, and its cell gives way.
+        Element apart = site.getOwnerDocument().createElementNS(XSL, "xsl:variable");
+        apart.setAttribute("name", "forge-apart");
+        apart.setAttribute(
+                "select",
+                "string(" + UNITS + "other-units($referents[1], $andmed) or " + UNITS + "in-words($referents[1])"
+                        + (numbers ? " or " + UNITS + "no-comparison($referents[1], $andmed)" : "") + ")");
+        site.getParentNode().insertBefore(apart, choose);
+        String otherUnits = "$forge-apart = 'true'";
+        writeWhen(
                 choose,
-                "not(" + otherUnits + ") and " + UNCOMPARED,
-                "a result that cannot be compared with its reference");
+                "not(" + otherUnits + ") and ($forge-apart != 'false' or " + UNCOMPARED + ")",
+                "$" + NONCE_PARAM);
         // Numbers in two units are not compared (rule 28).
         Element unmarked = site.getOwnerDocument().createElementNS(XSL, "xsl:when");
         unmarked.setAttribute("test", otherUnits);
@@ -594,10 +596,15 @@ final class StrictInstrumenter {
         if (!call) showEveryKind(site, values, record);
         values = values.replace(SAME_BOUNDS_40, SAME_ROW);
         if (!marksByComparing(site)) {
-            if (!inARow(site))
-                throw new IllegalStateException(
-                        "catalogue record " + record.id() + " stands in no row with a reference");
             writeTheResult(site);
+            // A row of its own, or the results of the first answers beside a reference in words.
+            if (!inARow(site)) {
+                writeAfter(
+                        site,
+                        UNITS + "unit-beside(" + values + ", " + values
+                                + "/../../../urn:referenceRange/urn:observationRange/urn:value, " + values + ")");
+                return;
+            }
             writeAfter(site, UNITS + "unit-beside(" + values + ", $" + SHOWN + ", $" + OF_THE_ROW + ")");
             return;
         }
@@ -984,13 +991,6 @@ final class StrictInstrumenter {
         return n;
     }
 
-    /** Whether the results of a row, or one of them and its reference, are in different units (rule 22). */
-    private static String severalUnits(String row, String result) {
-        String units = row + "/(urn:referenceRange | " + result + ")//@unit/" + UNIT;
-        return "count(distinct-values(" + units + "[not(. = ('', '1'))])) > 1 or (" + units + " = '1' and exists("
-                + units + "[not(. = ('', '1') or " + PURE + ")]))";
-    }
-
     /** The analyses whose results the row of this variable shows. */
     private static String row(Element variable) {
         for (Node n = variable.getParentNode(); n instanceof Element e; n = n.getParentNode()) {
@@ -1053,13 +1053,54 @@ final class StrictInstrumenter {
                         .anyMatch(first -> first.getValue().equals(path + "/" + pair[0])
                                 && context(first.getKey()) == context(second));
                 if (both) {
-                    refuseWhen(
+                    giveWayWhen(
                             second,
                             "count((" + path + ")[" + pair[0] + "][1] | (" + path + ")[" + pair[1] + "][1]) > 1"
                                     + ("@unit".equals(pair[1]) ? " or count((" + path + ")[" + SAYS + "]) > 1" : ""),
                             "a value and its " + pair[1] + " are of different elements, or one of several values");
                 }
             }
+        });
+    }
+
+    /** The way to the one vaccine that a row or a line on a vaccination shows, and to its number in the series. */
+    private static final Pattern FIRST_VACCINE =
+            Pattern.compile("(.*)urn:entryRelationship\\[1]/urn:(?:substanceAdministration|sequenceNumber)/.*");
+
+    /** The way to the date of the next vaccination, which stands after the vaccine. */
+    private static final Pattern NEXT_DATE = Pattern.compile("(.*)urn:entryRelationship\\[2]/urn:procedure/.*");
+
+    /** The way to what is said of a performer or of a method. */
+    private static final Pattern PERFORMER_OR_METHOD =
+            Pattern.compile("([^\\[\\]]*?urn:(?:performer|methodCode))/(.*)");
+
+    /**
+     * Where a page writes of several vaccines, performers or methods only the first one and says nothing of the others, the
+     * words stand in that place (rule 22). A second performer counts only for what is said of both and is not the same.
+     */
+    private static void guardFirst(Element root) {
+        var written = new java.util.LinkedHashMap<Element, String>();
+        collectValues(root, written);
+        written.forEach((site, select) -> {
+            if (select.contains("|") || select.contains(",") || !select.matches("(?:\\.\\./|urn:|ext:|\\./).*")) return;
+            Element place = "with-param".equals(site.getLocalName()) ? (Element) site.getParentNode() : site;
+            if (!holdsWhatItWrites(place)) return;
+            Matcher vaccine = FIRST_VACCINE.matcher(select), next = NEXT_DATE.matcher(select);
+            Matcher performer = PERFORMER_OR_METHOD.matcher(select);
+            String another = "exists(%surn:entryRelationship[position() gt 1]/urn:substanceAdministration)";
+            if (vaccine.matches()) giveWayWhen(place, another.formatted(vaccine.group(1)), "one of several vaccines");
+            else if (next.matches())
+                giveWayWhen(
+                        place,
+                        another.formatted(next.group(1)) + " and exists(" + next.group(1)
+                                + "urn:entryRelationship[position() gt 2]/urn:procedure)",
+                        "a next vaccination after several vaccines");
+            else if (performer.matches() && "value-of".equals(site.getLocalName()))
+                giveWayWhen(
+                        place,
+                        "count(distinct-values((" + performer.group(1) + ")/normalize-space(string-join("
+                                + performer.group(2) + ", ' '))[. != ''])) > 1",
+                        "one of several performers or methods");
         });
     }
 
@@ -1080,12 +1121,100 @@ final class StrictInstrumenter {
         return n;
     }
 
+    /** Where a function of the units refuses what an instruction asks, the nonce, and the part round it gives way. */
+    private static void catchRefusals(Element root) {
+        for (String kind : new String[] {"value-of", "variable"})
+            for (Element found : instructions(root, kind)) {
+                Element asks = found;
+                String select = asks.getAttribute("select");
+                if (!select.contains(UNITS)
+                        || kind.equals("variable")
+                                && !java.util.Set.of("väärtus", "forge-apart").contains(asks.getAttribute("name")))
+                    continue;
+                // The try writes the text itself: Saxon may compute what a try selects only after it has left it.
+                Document doc = root.getOwnerDocument();
+                Element attempt = doc.createElementNS(XSL, "xsl:try");
+                if (kind.equals("variable")) {
+                    asks.removeAttribute("select");
+                    asks.appendChild(attempt);
+                    asks = doc.createElementNS(XSL, "xsl:value-of");
+                    asks.setAttribute("select", select);
+                } else asks.getParentNode().replaceChild(attempt, asks);
+                attempt.appendChild(asks);
+                Element refused = doc.createElementNS(XSL, "xsl:catch");
+                refused.setAttribute("errors", "*:UNSAFE_FIDELITY");
+                refused.setAttribute("select", "$" + NONCE_PARAM);
+                attempt.appendChild(refused);
+            }
+    }
+
+    /** Refuses the document when the test holds. */
     private static void refuseWhen(Element before, String test, String reason) {
+        writeWhen(before, test, "error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), '" + reason + "')");
+    }
+
+    private static void writeWhen(Element before, String test, String select) {
         Element check = condition(before, test);
-        Element refusal = before.getOwnerDocument().createElementNS(XSL, "xsl:value-of");
-        refusal.setAttribute("select", "error(QName('urn:forge-strict', 'forge:UNSAFE_FIDELITY'), '" + reason + "')");
-        check.appendChild(refusal);
+        Element written = before.getOwnerDocument().createElementNS(XSL, "xsl:value-of");
+        written.setAttribute("select", select);
+        check.appendChild(written);
         before.getParentNode().insertBefore(check, before);
+    }
+
+    /**
+     * When the test holds, the part of the page round this instruction gives way to the unprocessable words (rule 20): the
+     * nonce stands there, and {@link StrictResultTree} replaces the smallest part round it. Where what the instruction
+     * writes would stand outside that part, the document is refused.
+     */
+    private static void giveWayWhen(Element before, String test, String reason) {
+        List<Element> rows = "variable".equals(before.getLocalName()) ? rowsAfter(before) : List.of();
+        if (!rows.isEmpty())
+            for (Element row : rows)
+                writeWhen((Element) nextElement(row.getFirstChild(), true), test, "$" + NONCE_PARAM);
+        else if (holdsWhatItWrites(before)) writeWhen(before, test, "$" + NONCE_PARAM);
+        else refuseWhen(before, test, reason);
+    }
+
+    /** The rows that follow a variable and are drawn for what it was read from. */
+    private static List<Element> rowsAfter(Element variable) {
+        var rows = new java.util.ArrayList<Element>();
+        for (Node n = nextElement(variable); n != null; n = nextElement(n)) rows(n, rows);
+        return rows;
+    }
+
+    private static void rows(Node in, List<Element> rows) {
+        if (!(in instanceof Element e)) return;
+        if ("tr".equals(e.getLocalName()) && !XSL.equals(e.getNamespaceURI())) rows.add(e);
+        else if (XSL.equals(e.getNamespaceURI())
+                && java.util.Set.of("if", "choose", "when", "otherwise").contains(e.getLocalName()))
+            for (Node n = e.getFirstChild(); n != null; n = n.getNextSibling()) rows(n, rows);
+    }
+
+    /** The variables whose text the page shows, or takes a class from: a reference, a result and its mark. */
+    private static final java.util.Set<String> SHOWN_LATER =
+            java.util.Set.of("spec", "väärtus", "abnormal", "abnormalTulem");
+
+    private static boolean holdsWhatItWrites(Element site) {
+        String round = null;
+        for (Node n = site.getParentNode(); n instanceof Element e; n = n.getParentNode()) {
+            if (!XSL.equals(e.getNamespaceURI())) {
+                if (round == null) round = e.getLocalName();
+            } else if (VALUES.contains(e.getLocalName())
+                    && !("variable".equals(e.getLocalName()) && SHOWN_LATER.contains(e.getAttribute("name"))))
+                return false;
+        }
+        if (round != null && java.util.Set.of("table", "tbody", "thead", "tr").contains(round)) return true;
+        return !"variable".equals(site.getLocalName()) && !writesBlocks(site);
+    }
+
+    private static boolean writesBlocks(Element in) {
+        for (Node n = in.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e
+                    && (!XSL.equals(e.getNamespaceURI())
+                                    && !java.util.Set.of("b", "i", "u", "span", "br", "font", "sup", "sub")
+                                            .contains(e.getLocalName())
+                            || writesBlocks(e))) return true;
+        return false;
     }
 
     /**
@@ -1211,6 +1340,101 @@ final class StrictInstrumenter {
                 String value = select.equals(NAME) ? "." : select.substring(0, select.length() - NAME.length() - 1);
                 site.insertBefore(unnamed(site.getOwnerDocument(), value), e.getNextSibling());
             } else nameUnnamed(e);
+        }
+    }
+
+    /** The mark of a denied or cancelled statement in its {@code negationInd} ({@link StrictMarkedDocument}). */
+    private static final String MARKED = "@negationInd[matches(., '^\\p{Co}$')]";
+
+    private static final Pattern NEGATION =
+            Pattern.compile("(.*)@negationInd\\s*=\\s*'(?:true|false)'", Pattern.DOTALL);
+
+    /** By the text of a statement the passport writes in English that the vaccinations have ended. */
+    private static final Pattern BY_TEXT = Pattern.compile("(urn:procedure/.*/urn:procedure/)urn:text");
+
+    /**
+     * Where the page writes a word of its own for a statement, the place of the unprocessable words when that statement
+     * has given way (rule 32): an answer by {@code negationInd}, and the heading of a death.
+     */
+    private static void wordsForDenied(Element root) {
+        for (Element choose : instructions(root, "choose")) {
+            Element first = (Element) nextElement(choose.getFirstChild(), true);
+            var negation = NEGATION.matcher(first.getAttribute("test"));
+            if (!negation.matches() && !(negation = BY_TEXT.matcher(first.getAttribute("test"))).matches()) continue;
+            Element none = root.getOwnerDocument().createElementNS(XSL, "xsl:value-of");
+            none.setAttribute("select", NOT_RECORDED);
+            answer(choose, first, negation.group(1) + MARKED, place(root.getOwnerDocument()));
+            answer(
+                    choose,
+                    first,
+                    negation.group(1) + "@negationInd[. = '" + StrictMarkedDocument.UNANSWERED + "']",
+                    none);
+        }
+        for (Element choose : instructions(root, "choose")) {
+            Element first = (Element) nextElement(choose.getFirstChild(), true);
+            if (!namesACode(choose)) continue;
+            Element when = root.getOwnerDocument().createElementNS(XSL, "xsl:when");
+            when.setAttribute("test", "ancestor::*/" + MARKED);
+            when.appendChild(place(root.getOwnerDocument()));
+            choose.insertBefore(when, first);
+        }
+        writeDeath(root);
+    }
+
+    /** What the document does not record, in its language. */
+    private static final String NOT_RECORDED =
+            "for $l in upper-case(string(/urn:ClinicalDocument/urn:languageCode/@code))"
+                    + " return if ($l = 'RUS') then '[не указано]' else if ($l = 'ENG') then '[not recorded]'"
+                    + " else '[ei ole märgitud]'";
+
+    /** Writes this before the first answer when the test holds, in a cell when the answers are cells. */
+    private static void answer(Element choose, Element first, String test, Element written) {
+        Document doc = choose.getOwnerDocument();
+        Element when = doc.createElementNS(XSL, "xsl:when");
+        when.setAttribute("test", test);
+        Node cell = nextElement(first.getFirstChild(), true);
+        Element in = when;
+        if (cell instanceof Element e && "td".equals(e.getLocalName()) && e.getNamespaceURI() == null) {
+            in = doc.createElementNS(null, "td");
+            when.appendChild(in);
+        }
+        in.appendChild(written);
+        choose.insertBefore(when, first);
+    }
+
+    /** Whether the page only writes a text of its own for each code, such as a disease in English. */
+    private static boolean namesACode(Element choose) {
+        for (Node n = nextElement(choose.getFirstChild(), true); n != null; n = nextElement(n.getNextSibling(), true)) {
+            if (!((Element) n).getLocalName().equals("when")
+                    || !((Element) n).getAttribute("test").matches("@code\\s*=\\s*'[^']*'")) return false;
+            Node text = nextElement(n.getFirstChild(), true);
+            if (text == null || !"text".equals(text.getLocalName()) || nextElement(text.getNextSibling(), true) != null)
+                return false;
+        }
+        return true;
+    }
+
+    private static void writeDeath(Element in) {
+        for (Node n = in.getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (!(n instanceof Element e)) continue;
+            if (!"b".equals(e.getLocalName())
+                    || !"SURM".equals(e.getTextContent().strip())) {
+                writeDeath(e);
+                continue;
+            }
+            Document doc = in.getOwnerDocument();
+            Element choose = doc.createElementNS(XSL, "xsl:choose");
+            Element when = doc.createElementNS(XSL, "xsl:when");
+            when.setAttribute(
+                    "test",
+                    "descendant-or-self::*[urn:code/@code = ('399753006', '15355001', 'DEATHDOC', 'DEATH')]/" + MARKED);
+            when.appendChild(place(doc));
+            Element otherwise = doc.createElementNS(XSL, "xsl:otherwise");
+            in.replaceChild(choose, e);
+            choose.appendChild(when);
+            choose.appendChild(otherwise);
+            otherwise.appendChild(e);
+            n = choose;
         }
     }
 

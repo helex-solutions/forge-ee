@@ -125,6 +125,8 @@ final class StrictResultTree extends DefaultHandler2 {
         if (mark != null && mark.isGroup(text.getWholeText()))
             problems.add(new StrictParts.Problem(text, StrictParts.Reach.GROUP));
         else if (raw || mark != null && mark.in(text.getWholeText())) problem(text);
+        // A check of the renderer itself found that what stands here cannot be read.
+        else if (text.getWholeText().contains(nonce)) problem(roundText(text));
     }
 
     @Override
@@ -150,6 +152,11 @@ final class StrictResultTree extends DefaultHandler2 {
             doctype = true;
         } else if (Result.PI_DISABLE_OUTPUT_ESCAPING.equals(target)) raw = true;
         else if (Result.PI_ENABLE_OUTPUT_ESCAPING.equals(target)) raw = false;
+    }
+
+    /** The row, for a text of ours directly in one: it is about the whole row. */
+    private static Node roundText(TextNode text) {
+        return text.parent() instanceof Element e && e.normalName().equals("tr") ? e : text;
     }
 
     private void problem(Node node) {
@@ -233,7 +240,11 @@ final class StrictResultTree extends DefaultHandler2 {
 
     /** Whether the reconstruction can take the element, as far as its name and its marker say. */
     private boolean fits(Element element, String name, boolean inHead) {
-        if (mark != null) for (var attribute : element.attributes()) if (mark.in(attribute.getValue())) return false;
+        for (var attribute : element.attributes()) {
+            if (mark != null && mark.in(attribute.getValue())) return false;
+            if (!attribute.getKey().equals(StrictInstrumenter.MARKER)
+                    && attribute.getValue().contains(nonce)) return false;
+        }
         boolean unsafe = StrictHtmlReconstructor.UNSAFE.contains(name)
                 || StrictHtmlReconstructor.CONTAINERS.contains(name)
                 || StrictHtmlReconstructor.VOID_DROPPED.contains(name);

@@ -1,7 +1,7 @@
 # 8.0/immuniseerimiseTeatis.xsl strict classification: read site by site against the page CSS and script.
 # Proposed 2026-12-22 for the owner's approval with the pull request that adds it. The page has no clinical control, no
 # laboratory table and no abnormal mark, so it needs no module and no flag.
-entry	8.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; PROPOSED 2026-12-22 for the clinical owner's approval
+entry	8.0/immuniseerimiseTeatis.xsl	pilot	immunisation notice, single-file version; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); PROPOSED 2026-12-22 for the clinical owner's approval
 hide	id	print-select
 hide	class	show-in-print
 hide	class	show-text-in-print

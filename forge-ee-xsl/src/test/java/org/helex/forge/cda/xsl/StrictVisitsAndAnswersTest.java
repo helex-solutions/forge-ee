@@ -455,8 +455,7 @@ class StrictVisitsAndAnswersTest {
     void anAbnormalResultOfAnOldAnswerIsMarkedInText() throws Exception {
         var entries = new java.util.TreeSet<String>();
         for (StrictPages.Page page : pages()) {
-            if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")
-                    || page.name().endsWith("pathology")) continue;
+            if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")) continue;
             assertTrue(compareMarks(page.entry(), page.cda(), ".abnormal_analysis_value") > 0, page.name());
             entries.add(page.entry());
         }

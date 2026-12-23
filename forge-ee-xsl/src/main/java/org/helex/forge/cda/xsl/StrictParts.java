@@ -174,9 +174,15 @@ final class StrictParts {
         return false;
     }
 
-    /** Whether this element has given way: it holds the place of the words and nothing else. */
+    /**
+     * Whether this element has given way: it holds the place of the words and nothing else. One with a style has not: that
+     * is an element of a module which writes the words in it.
+     */
     static boolean isReplaced(Element element, String nonce) {
-        return element.childNodeSize() == 1 && element.childNode(0) instanceof Element e && isPlace(e, nonce);
+        return !element.hasAttr("style")
+                && element.childNodeSize() == 1
+                && element.childNode(0) instanceof Element e
+                && isPlace(e, nonce);
     }
 
     /** What gives way to the words: one element, or the nodes of a text run with the node the words stand before. */
@@ -201,13 +207,15 @@ final class StrictParts {
             Part part = part(problem);
             if (part.element() != null ? gone.add(part.element()) : gone.addAll(part.run())) parts.add(part);
         }
+        List<Part> runs = new ArrayList<>();
         for (Part part : parts) {
             Node node = part.element() != null ? part.element() : part.before();
             if (within(node.parent())) continue;
-            if (part.element() == null) replaceRun(part);
+            if (part.element() == null) runs.add(part);
             else if (part.alone()) part.element().replaceWith(place());
             else replaceElement(part.element());
         }
+        replaceRuns(runs);
     }
 
     private static Node firstLeaf(Node node) {
@@ -347,17 +355,34 @@ final class StrictParts {
         return true;
     }
 
-    private void replaceRun(Part part) {
-        part.before().before(place());
-        for (Node node : part.run()) remove(node);
-    }
-
-    /** Removes a node, and each inline element left empty by that: its attributes were part of the text. */
-    private static void remove(Node node) {
-        Node parent = node.parent();
-        if (parent == null) return;
-        node.remove();
-        if (parent instanceof Element e && e.childNodeSize() == 0 && !isBound(e)) remove(e);
+    /**
+     * Puts the words in the place of each run, and takes out each inline element that this leaves empty: its attributes
+     * were part of the text. The children of an element are written anew once for all its runs; taking them out one by one
+     * costs time by the square of their number.
+     */
+    private void replaceRuns(List<Part> runs) {
+        Set<Node> before = Collections.newSetFromMap(new IdentityHashMap<>());
+        Set<Node> out = Collections.newSetFromMap(new IdentityHashMap<>());
+        Map<Element, Integer> left = new IdentityHashMap<>();
+        for (Part part : runs) {
+            before.add(part.before());
+            if (part.before().parent() instanceof Element parent) left.merge(parent, 1, Integer::sum);
+        }
+        for (Part part : runs)
+            for (Node node : part.run())
+                for (Node n = node; n.parent() instanceof Element parent && out.add(n); n = parent) {
+                    // One more for each place of the words that comes in.
+                    left.putIfAbsent(parent, 0);
+                    if (left.merge(parent, -1, Integer::sum) + parent.childNodeSize() > 0 || isBound(parent)) break;
+                }
+        for (Element parent : left.keySet()) {
+            List<Node> children = new ArrayList<>(parent.childNodes());
+            parent.empty();
+            for (Node child : children) {
+                if (before.contains(child)) parent.appendChild(place());
+                if (!out.contains(child)) parent.appendChild(child);
+            }
+        }
     }
 
     private void replaceElement(Element element) {

@@ -2,7 +2,6 @@ package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -11,7 +10,6 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.junit.jupiter.api.Test;
@@ -777,12 +775,6 @@ class LabTskViewTest {
         return cda.getBytes(StandardCharsets.UTF_8);
     }
 
-    private static void assertUnsafe(byte[] cda) {
-        var refusal =
-                assertThrows(CdaXmlException.class, () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS));
-        assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
-    }
-
     private static final String WORDS = StrictParts.Words.EST.part;
 
     /** The lines of the lab table of a page with this many parts that give way, the same on both descriptions. */
@@ -823,7 +815,7 @@ class LabTskViewTest {
 
     /**
      * The page shows "NaN.NaN.NaN" for the date, and joins the two numbers of "5, line break, 10" to 510. A number
-     * that the script reads in part still refuses the document.
+     * that the script reads in part has the words in its place.
      */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
@@ -833,8 +825,10 @@ class LabTskViewTest {
         assertEquals(
                 "1 markup: 510", published(version, "refused-markup-in-result").get(1));
         String value = " value=\"4\" unit=\"mmol/L\"";
-        for (String number : List.of("3,5", "1 000"))
-            assertUnsafe(changed(version, "several-results", value, value.replace("4", number)));
+        for (String number : List.of("3,5", "1 000")) {
+            List<String> lines = words(changed(version, "several-results", value, value.replace("4", number)), 1);
+            assertTrue(lines.stream().noneMatch(l -> l.contains(number)), lines.toString());
+        }
     }
 
     @Test

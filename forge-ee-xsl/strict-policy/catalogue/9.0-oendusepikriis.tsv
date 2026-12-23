@@ -1,6 +1,6 @@
 # 9.0/oendusepikriis.xsl strict classification, proposed 2026-12-22 for the owner's approval with the pull request that adds it. The file is the same in 8.0 to
 # 9.0. A single file without laboratory results; its script only opens rows, so it needs no module.
-entry	9.0/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25)
+entry	9.0/oendusepikriis.xsl	pilot	single-file entry; classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on a published sample made to name this version; a space stands between a number and its unit where the page has none, for the owner's approval (HTML policy rule 25); changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22), for the clinical owner's approval
 hide	class	show-in-print
 hide	class	show-text-in-print
 hide	class	show-cell-in-print
