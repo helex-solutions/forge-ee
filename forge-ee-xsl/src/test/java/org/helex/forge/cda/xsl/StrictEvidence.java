@@ -73,6 +73,9 @@ final class StrictEvidence {
     /** Likewise, unless a colonoscopy has several findings. */
     private static final String COLONOSCOPY = "strict/controls-tsk-colonoscopy.xsl";
 
+    /** Likewise, unless an operation has further codes or a site. */
+    private static final String OPERATIONS = "strict/controls-tsk-operations.xsl";
+
     /** The published blood pressure and pulse but for a space before the unit, which strict adds to the page. */
     private static final String PULSE = "strict/repair-tsk-pulse.xsl";
 
@@ -105,6 +108,7 @@ final class StrictEvidence {
                                         + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
                                         + file
                                         + "\"/><xsl:include href=\"../" + COLONOSCOPY + "\"/>"
+                                        + (always ? "<xsl:include href=\"../" + OPERATIONS + "\"/>" : "")
                                         + (entry.modules().contains(UNITS)
                                                 ? "<xsl:include href=\"../" + UNITS + "\"/>"
                                                 : "")

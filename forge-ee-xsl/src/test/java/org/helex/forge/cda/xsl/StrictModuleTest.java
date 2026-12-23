@@ -27,6 +27,7 @@ class StrictModuleTest {
             "controls-tsk-t.xsl",
             "controls-tsk-t-8.0.xsl",
             "controls-tsk-colonoscopy.xsl",
+            "controls-tsk-operations.xsl",
             "controls-tsk-units.xsl",
             "controls-causes.xsl",
             "controls-declaration.xsl",
