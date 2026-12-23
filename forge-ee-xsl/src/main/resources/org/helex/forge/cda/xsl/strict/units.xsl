@@ -263,7 +263,9 @@
   -->
   <xsl:function name="fu:result" as="element()?">
     <xsl:param name="values" as="element()*"/>
-    <xsl:sequence select="($values except $values/.. ! fu:unit-holders(.))[1]"/>
+    <!-- One that says nothing must not hide the one after it. -->
+    <xsl:variable name="results" select="$values except $values/.. ! fu:unit-holders(.)"/>
+    <xsl:sequence select="($results[fu:says(.)], $results)[1]"/>
   </xsl:function>
 
   <xsl:function name="fu:unit-holders" as="element()*">
@@ -398,6 +400,38 @@
         else if (exists($high)) then '&lt;' || $sign($high) || $of($high)
         else if ($v/urn:numerator/@value and $v/urn:denominator/@value) then $v/urn:numerator/@value || ':' || $v/urn:denominator/@value
         else if (fu:says($v)) then fu:refuse('a result that its table cannot show') else ''"/>
+  </xsl:function>
+
+  <!--
+    The reference of the oldest tables, which print only a text: the bounds with their unit, "3.5 - 7.5 g/L", "< 5" or
+    "> 60"; of a ratio "< 1:100". '' when there is none, nothing when it is of a kind that this table has no form for or when several differ.
+  -->
+  <xsl:function name="fu:bounds-shown" as="xs:string?">
+    <xsl:param name="references" as="element()*"/>
+    <xsl:variable name="each" as="xs:string*">
+      <xsl:for-each select="$references[fu:says(.)]">
+        <xsl:variable name="unit" select="function($unit as item()?) as xs:string { if (fu:no-unit($unit)) then '' else ' ' || fu:trim($unit) }"/>
+        <xsl:variable name="low" select="urn:low[fu:trim(@value) != ''][1]"/>
+        <xsl:variable name="high" select="urn:high[fu:trim(@value) != ''][1]"/>
+        <xsl:variable name="units" select="($low, $high) ! (@unit, ../@unit)[not(fu:no-unit(.))][1] ! fu:trim(.)"/>
+        <xsl:variable name="one" select="$unit($units[1])"/>
+        <xsl:variable name="sign" select="function($side as element()) as xs:string { if ($side/@inclusive = 'true') then '= ' else ' ' }"/>
+        <xsl:variable name="sides" select="urn:numerator[1], urn:denominator[1]"/>
+        <xsl:variable name="ratio" select="function($side as xs:string) as xs:string {
+            string-join(let $ends := $sides/*[local-name() = $side][fu:trim(@value) != ''] return if (count($ends) = 2) then $ends/@value else (), ':')}"/>
+        <xsl:sequence select="if (fu:written(.)) then fu:trim(.)
+            else if (count(distinct-values($units)) gt 1) then $low/@value || $unit($units[1]) || ' - ' || $high/@value || $unit($units[2])
+            else if (exists($low) and exists($high)) then $low/@value || ' - ' || $high/@value || $one
+            else if (exists($low)) then '>' || $sign($low) || $low/@value || $one
+            else if (exists($high)) then '&lt;' || $sign($high) || $high/@value || $one
+            else if ($ratio('low') != '' and $ratio('high') = '') then '>' || $sign(urn:numerator[1]/urn:low[1]) || $ratio('low')
+            else if ($ratio('high') != '' and $ratio('low') = '') then '&lt;' || $sign(urn:numerator[1]/urn:high[1]) || $ratio('high')
+            else if (fu:trim(@value) != '') then fu:trim(@value) || $unit(@unit)
+            else ((@displayName, @code) ! fu:trim(.))[. != ''][1]"/>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:sequence select="if (empty($references[fu:says(.)])) then ''
+        else if (count($each) = count($references[fu:says(.)]) and count(distinct-values($each)) = 1) then $each[1] else ()"/>
   </xsl:function>
 
   <xsl:function name="fu:says" as="xs:boolean">

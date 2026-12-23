@@ -209,6 +209,7 @@ final class StrictInstrumenter {
         Map<StrictCatalogue.Record, Element> named = new java.util.LinkedHashMap<>();
         Map<StrictCatalogue.Record, Element> units = new java.util.LinkedHashMap<>();
         var tables = new java.util.ArrayList<Element>();
+        Map<Element, String> oneTime = resultsOfOneTime(root);
         for (StrictCatalogue.Record record : records) {
             Element site = byPath.get(record.path());
             if (site == null || !record.tag().equals(site.getLocalName())) {
@@ -269,6 +270,7 @@ final class StrictInstrumenter {
         named.forEach((record, site) -> addName(site, record));
         // After the variables of each row.
         units.forEach((record, site) -> units(site, record));
+        guardOneTime(oneTime);
         guardPairs(root);
         guardFirst(root);
         wordsForDenied(root);
@@ -1514,48 +1516,111 @@ final class StrictInstrumenter {
 
     /**
      * After each result this cell writes, that result where it has no text: its value and unit, or the unprocessable
-     * words when it says something else, such as a code (HTML policy rule 21). As the page does, of the first value only.
+     * words when it says something else, such as a code (HTML policy rule 21). For two of one time the words too.
      */
     private static void addAttributeResults(Element site, StrictCatalogue.Record record) {
-        List<Element> written = new java.util.ArrayList<>();
-        for (Node n = site.getFirstChild(); n != null; n = n.getNextSibling()) {
-            if (n instanceof Element e
-                    && XSL.equals(e.getNamespaceURI())
-                    && "value-of".equals(e.getLocalName())
-                    && e.getAttribute("select").endsWith("/urn:value")) written.add(e);
-            else if (n instanceof Element
-                    || n instanceof org.w3c.dom.Text text && !text.getData().isBlank()) written.add(null);
-        }
-        if (written.isEmpty() || written.contains(null))
+        List<Element> written = resultsAlone(site);
+        if (written == null)
             throw new IllegalStateException("catalogue record " + record.id() + " names no cell of results alone");
         for (Element result : written) {
-            Element first = instruction(site, "for-each", "select", "(" + result.getAttribute("select") + ")[1]");
-            Element bare = instruction(site, "if", "test", "not(normalize-space(.))");
+            Element first = instruction(site, "for-each", "select", result.getAttribute("select"));
+            Element bare = instruction(site, "if", "test", "not(" + VISIBLE.formatted(".") + ")");
             first.appendChild(bare);
             Element choose = instruction(site, "choose", null, null);
             bare.appendChild(choose);
-            Element number = instruction(site, "when", "test", "normalize-space(@value)");
+            Element number = instruction(site, "when", "test", VISIBLE.formatted("@value"));
             choose.appendChild(number);
-            // The cell may write two results. A space keeps this one apart from the other.
-            if (written.size() > 1) number.appendChild(space(site));
             number.appendChild(instruction(site, "value-of", "select", "@value"));
-            Element unit = instruction(site, "if", "test", "normalize-space(@unit) and normalize-space(@unit) != '1'");
+            Element unit = instruction(site, "if", "test", "not(" + UNITS + "no-unit(@unit))");
             unit.appendChild(space(site));
             unit.appendChild(instruction(site, "value-of", "select", "@unit"));
             number.appendChild(unit);
-            if (written.size() > 1) number.appendChild(space(site));
-            Element other = instruction(
-                    site,
-                    "when",
-                    "test",
-                    "descendant-or-self::*/@*[local-name() = 'value' or local-name() = 'code' or local-name() = 'displayName']"
-                            + "[normalize-space(.)]");
+            Element other = instruction(site, "otherwise", null, null);
             Element place = site.getOwnerDocument().createElementNS(null, "span");
             place.setAttributeNS(null, MARKER, "{$" + NONCE_PARAM + "}:" + StrictParts.PLACE);
             other.appendChild(place);
             choose.appendChild(other);
             site.insertBefore(first, result.getNextSibling());
         }
+        addReference(site, record);
+    }
+
+    /** What a cell writes when it writes results of the oldest tables and nothing else, else null. */
+    private static List<Element> resultsAlone(Element cell) {
+        List<Element> written = new java.util.ArrayList<>();
+        for (Node n = cell.getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (n instanceof Element e) {
+                if (!XSL.equals(e.getNamespaceURI())
+                        || !"value-of".equals(e.getLocalName())
+                        || !OF_ONE_TIME.matcher(e.getAttribute("select")).matches()) return null;
+                written.add(e);
+            } else if (n instanceof org.w3c.dom.Text text && !text.getData().isBlank()) return null;
+        }
+        return written.isEmpty() ? null : written;
+    }
+
+    private static final Pattern OF_ONE_TIME = Pattern.compile("\\$param\\b.*\\$time/@value\\]/urn:value|"
+            + "\\(\\$param\\b.*\\$time/@value\\]/urn:value\\)\\[.*\\]\\[1\\]");
+
+    /**
+     * Of two results of one time the oldest tables show the first, or both as one number: 3 and 500 read as 3500. The
+     * words stand there (rule 22), and one that says nothing does not hide the other. This needs no record, so it holds
+     * for every page with such a cell. Returns the tests; {@link #guardOneTime} writes them when the cells are ready.
+     */
+    private static Map<Element, String> resultsOfOneTime(Element root) {
+        Map<Element, String> tests = new java.util.LinkedHashMap<>();
+        var cells = root.getElementsByTagNameNS("*", "td");
+        for (int i = 0; i < cells.getLength(); i++) {
+            Element cell = (Element) cells.item(i);
+            List<Element> written = resultsAlone(cell);
+            if (written == null) continue;
+            String results = written.stream()
+                    .map(e -> "(" + e.getAttribute("select") + ")")
+                    .collect(java.util.stream.Collectors.joining(" | "));
+            for (Element e : written)
+                e.setAttribute("select", "(" + e.getAttribute("select") + ")[" + SOMETHING + "][1]");
+            tests.put(cell, "count((" + results + ")[" + SOMETHING + "]) > 1");
+        }
+        return tests;
+    }
+
+    private static void guardOneTime(Map<Element, String> tests) {
+        tests.forEach((cell, test) -> giveWayWhen(
+                (Element) nextElement(cell.getFirstChild(), true), test, "values would run together or be mixed"));
+    }
+
+    /** Whether there is a character that a reader sees. */
+    private static final String VISIBLE = "matches(%s, '[^\\s\\p{Z}\\p{Cf}]')";
+
+    /** Whether a result says something, as its text or in an attribute. A unit alone is no result. */
+    private static final String SOMETHING = VISIBLE.formatted("string(.)")
+            + " or (some $said in descendant-or-self::*/@*[local-name() = ('value', 'code', 'displayName')] satisfies "
+            + VISIBLE.formatted("$said") + ")";
+
+    /** The reference of the row of this cell: the page prints its text alone, and not one that is written as bounds. */
+    private static void addReference(Element cell, StrictCatalogue.Record record) {
+        Element text = null;
+        for (Node n = cell; n != null && text == null; n = n.getParentNode())
+            for (Node m = n.getPreviousSibling(); m != null && text == null; m = m.getPreviousSibling())
+                if (m instanceof Element e
+                        && XSL.equals(e.getNamespaceURI())
+                        && "variable".equals(e.getLocalName())
+                        && "spec".equals(e.getAttribute("name"))) text = (Element) nextElement(e.getFirstChild(), true);
+        if (text == null || !"urn:referenceRange/urn:observationRange/urn:text".equals(text.getAttribute("select")))
+            throw new IllegalStateException("catalogue record " + record.id() + " names a row without a reference");
+        String shown = UNITS + "bounds-shown(urn:referenceRange/urn:observationRange/urn:value)";
+        Element bare = instruction(
+                cell,
+                "if",
+                "test",
+                "not(" + VISIBLE.formatted("string((" + text.getAttribute("select") + ")[1])") + ")");
+        Element bounds = instruction(cell, "value-of", "select", shown);
+        bare.appendChild(bounds);
+        text.getParentNode().insertBefore(bare, text.getNextSibling());
+        giveWayWhen(bounds, "empty(" + shown + ")", "a reference that its table cannot show");
+        // The cell of a result repeats the reference as its title; the words there would take the result with them.
+        if ("{$spec}".equals(cell.getAttribute("title")))
+            cell.setAttribute("title", "{if (contains($spec, $" + NONCE_PARAM + ")) then '' else $spec}");
     }
 
     private static Element instruction(Element site, String name, String attribute, String expression) {

@@ -194,10 +194,10 @@ final class StrictDenied {
     private final Deque<Open> open = new ArrayDeque<>();
     private final List<Statement> statements = new ArrayList<>();
     private final Map<Integer, String> verdicts = new HashMap<>();
-    /** The ids of the narrative that a statement refers to, by the statements that are open there. */
     /** Of several status codes the last of these counts: what one of them withdraws does not hold. */
     private static final List<String> ENDED = List.of("held", "aborted", "cancelled", "nullified");
 
+    /** The ids of the narrative that a statement refers to, by the statements that are open there. */
     private final Map<String, Set<Integer>> references = new HashMap<>();
 
     void start(int element, String uri, String name, Attributes attributes) {
@@ -206,6 +206,7 @@ final class StrictDenied {
         if (attributes.getValue(NAMESPACE, "verdict") != null) verdicts.put(element, "");
         if (parent != null && !one.name.isEmpty()) {
             if (one.name.equals("code") && parent.code.isEmpty()) parent.code = value(attributes, "code");
+            if (one.name.equals("code") && open.size() == 1) codes.add(value(attributes, "code"));
             if (one.name.equals("statusCode")) {
                 String status = StrictHtmlReconstructor.asciiLower(value(attributes, "code"))
                         .replaceAll("^[\\s\\p{Z}]+|[\\s\\p{Z}]+$", "");
@@ -221,6 +222,7 @@ final class StrictDenied {
         }
         if (open.size() == 1 && one.name.equals("templateId")) {
             String type = value(attributes, "extension");
+            if (version == null) version = type.isEmpty() ? "" : type.substring(type.length() - 1);
             if (type.startsWith(TYPE) && type.length() >= TYPE.length() + 3) {
                 type = type.substring(TYPE.length(), TYPE.length() + 3);
                 consent |= CONSENTS.contains(type);
@@ -379,6 +381,7 @@ final class StrictDenied {
             boolean denialRead = s.byTrue() && READ.contains(s.kind());
             boolean statusRead = "nullified".equals(s.status())
                     && s.kind().section().equals("ANA")
+                    && !oldestTable(entry)
                     && (s.inTable() && showsStatus(entry) || s.explained() && REASON_SHOWN.contains(entry.name()));
             if (s.otherwise() || s.byTrue() && !denialRead || s.status() != null && !statusRead)
                 elements.put(s.element(), saysItsSource(s.kind()));
@@ -439,6 +442,34 @@ final class StrictDenied {
      * has a rejected analysis there without a result, and the line says why.
      */
     private static final Set<String> REASON_SHOWN = Set.of("6.0/vastusSaatekirjale.xsl", "7.0/vastusSaatekirjale.xsl");
+
+    /**
+     * The pages that draw another laboratory table, which says nothing of a status, when the last digit of the document's
+     * template is below this. The stylesheets look at that digit too, so version 10 counts as 0. In the referrals it is
+     * the table of the narrative.
+     */
+    private static final Map<String, Integer> OLDEST_TABLE = Map.of(
+            "8.0/saatekiri.xsl", 3,
+            "8.1/saatekiri.xsl", 3,
+            "8.2/saatekiri.xsl", 3,
+            "8.1/paevaravi.xsl", 4,
+            "9.0/paevaravi.xsl", 4);
+
+    /** The referrals for which {@code saatekiri.xsl} 9.0 draws the table of the narrative, by the code of the document. */
+    private static final Set<String> NARRATIVE_TABLE = Set.of("63.5", "63.6", "63.7");
+
+    /** The last character of the document's first template. */
+    private String version;
+
+    /** The codes of the document itself. */
+    private final Set<String> codes = new HashSet<>();
+
+    private boolean oldestTable(StrictCatalogue.Entry entry) {
+        if (entry.name().equals("9.0/saatekiri.xsl")) return codes.stream().anyMatch(NARRATIVE_TABLE::contains);
+        return version != null
+                && version.matches("[0-9]")
+                && Integer.parseInt(version) < OLDEST_TABLE.getOrDefault(entry.name(), 0);
+    }
 
     /** The table of {@code strict/labs.xsl} gives the status of an analysis in words. */
     private static boolean showsStatus(StrictCatalogue.Entry entry) {
