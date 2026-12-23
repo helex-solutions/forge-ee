@@ -1,0 +1,319 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.regex.Pattern;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import org.jsoup.Jsoup;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+
+/** A page that takes only the words of a section's text loses its raised characters and its lines (HTML policy rule 33). */
+class StrictLostMarksTest {
+    private static final String HL7 = "urn:hl7-org:v3";
+
+    /** The sections that a stylesheet names. */
+    private static final Pattern SECTION = Pattern.compile(
+            "section(?:\\[|/)(?:\\w+:)?code/@code ?= ?['\"]([^'\"]+)['\"]|section/\\w+:code\\[@code ?= ?'([^']+)'");
+
+    /** The texts that it finds by their id. */
+    private static final Pattern ID = Pattern.compile("(?:paragraph|item|content)\\[@ID ?= ?'([^']+)'");
+
+    private record Marked(byte[] cda, List<String> sections) {}
+
+    private static Path resource(String name) throws Exception {
+        return Path.of(StrictLostMarksTest.class
+                .getResource("/org/helex/forge/cda/xsl/" + name)
+                .toURI());
+    }
+
+    /**
+     * The document with a raised number and two lines at the start of every text of its sections, and with each section that
+     * its stylesheet names and it lacks. The number tells the section.
+     */
+    private static Marked marked(byte[] cda, Set<String> named, Set<String> ids) throws Exception {
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setNamespaceAware(true);
+        var document = factory.newDocumentBuilder().parse(new ByteArrayInputStream(cda));
+        List<String> sections = new ArrayList<>();
+        var found = document.getElementsByTagNameNS(HL7, "section");
+        List<Element> present = new ArrayList<>();
+        for (int i = 0; i < found.getLength(); i++) present.add((Element) found.item(i));
+        for (Element section : present) {
+            Element code = child(section, "code"), text = child(section, "text");
+            if (text == null) continue;
+            sections.add(code == null ? "-" : code.getAttribute("code"));
+            addLines(text, ids);
+            mark(text, sections.size() + 10);
+        }
+        Element body =
+                (Element) document.getElementsByTagNameNS(HL7, "structuredBody").item(0);
+        for (String code : named) {
+            if (sections.contains(code)) continue;
+            sections.add(code);
+            Element section = add(add(body, "component"), "section");
+            add(section, "code").setAttribute("code", code);
+            add(section, "title").setTextContent("Jaotis " + code);
+            Element text = add(section, "text");
+            add(add(text, "paragraph"), "content").setTextContent("x");
+            Element item = add(add(text, "list"), "item");
+            add(item, "caption").setTextContent("x");
+            add(item, "content").setTextContent("x");
+            Element row = add(add(add(text, "table"), "tbody"), "tr");
+            add(row, "td").setTextContent("x");
+            add(row, "td").setTextContent("x");
+            addLines(text, ids);
+            mark(text, sections.size() + 10);
+        }
+        var out = new ByteArrayOutputStream();
+        TransformerFactory.newInstance().newTransformer().transform(new DOMSource(document), new StreamResult(out));
+        return new Marked(out.toByteArray(), sections);
+    }
+
+    /** A paragraph and an item for each id: some pages find a text by it. */
+    private static void addLines(Element text, Set<String> ids) {
+        for (String id : ids) {
+            Element paragraph = add(text, "paragraph");
+            paragraph.setAttribute("ID", id);
+            add(paragraph, "content").setTextContent("x");
+            Element item = add(add(text, "list"), "item");
+            item.setAttribute("ID", id);
+            add(item, "caption").setTextContent("x");
+            add(item, "content").setTextContent("x");
+        }
+    }
+
+    private static Element child(Element parent, String name) {
+        for (Node n = parent.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e && name.equals(e.getLocalName())) return e;
+        return null;
+    }
+
+    private static Element add(Element parent, String name) {
+        String prefix = parent.getPrefix() == null ? "" : parent.getPrefix() + ":";
+        return (Element) parent.appendChild(parent.getOwnerDocument().createElementNS(HL7, prefix + name));
+    }
+
+    private static void mark(Element element, int number) {
+        boolean said = false;
+        List<Element> children = new ArrayList<>();
+        for (Node n = element.getFirstChild(); n != null; n = n.getNextSibling())
+            if (n instanceof Element e) children.add(e);
+            else if (n.getNodeType() == Node.TEXT_NODE)
+                said |= !n.getNodeValue().isBlank();
+        for (Element e : children) mark(e, number);
+        if (!said || Set.of("sup", "sub", "br").contains(element.getLocalName())) return;
+        var document = element.getOwnerDocument();
+        Node first = element.getFirstChild();
+        element.insertBefore(document.createTextNode("7310"), first);
+        Element sup = add(element, "sup");
+        sup.setTextContent(String.valueOf(number));
+        element.insertBefore(sup, first);
+        element.insertBefore(document.createTextNode("/Zq Aq" + number), first);
+        element.insertBefore(add(element, "br"), first);
+        element.insertBefore(document.createTextNode("Bq" + number + " "), first);
+    }
+
+    private static org.jsoup.nodes.Document page(String html) {
+        return Jsoup.parse(html);
+    }
+
+    /** The text of a page, with a sign where a mark is kept. */
+    private static String text(String html) {
+        var page = page(html);
+        page.select("sup, .text_sup").forEach(e -> e.prependText("^"));
+        return page.body().text();
+    }
+
+    /** The 7310 of a marked text without what follows it. */
+    private static final Pattern CUT = Pattern.compile("7310(?![0-9^⁰¹²³⁴⁵⁶⁷⁸⁹])");
+
+    private static String raised(int number) {
+        StringBuilder out = new StringBuilder("7310");
+        for (char c : String.valueOf(number).toCharArray()) out.append("⁰¹²³⁴⁵⁶⁷⁸⁹".charAt(c - '0'));
+        return out + "/Zq";
+    }
+
+    private static Set<String> named(StrictCatalogue.Entry entry, Pattern pattern) throws Exception {
+        Set<String> codes = new TreeSet<>();
+        for (String path : entry.resources().keySet())
+            if (path.endsWith(".xsl") && !path.startsWith("strict/"))
+                try (var in = CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + path)) {
+                    var m = pattern.matcher(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+                    while (m.find()) codes.add(m.group(1) != null ? m.group(1) : m.group(m.groupCount()));
+                }
+        return codes;
+    }
+
+    /** The document with this as the text of one section, which it gets when it has none. */
+    private static byte[] with(String entry, String section, String text) throws Exception {
+        var pages = new StrictPages(Path.of(System.getProperty("forge.cda.samples")), resource("strict-pages"));
+        byte[] cda = pages.pages.stream()
+                .filter(p -> p.entry().equals(entry))
+                .findFirst()
+                .orElseThrow()
+                .cda();
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setNamespaceAware(true);
+        var document = factory.newDocumentBuilder().parse(new ByteArrayInputStream(cda));
+        var body =
+                (Element) document.getElementsByTagNameNS(HL7, "structuredBody").item(0);
+        var found = document.getElementsByTagNameNS(HL7, "section");
+        for (int i = found.getLength() - 1; i >= 0; i--) {
+            Element code = child((Element) found.item(i), "code");
+            if (code != null && code.getAttribute("code").equals(section))
+                found.item(i)
+                        .getParentNode()
+                        .getParentNode()
+                        .removeChild(found.item(i).getParentNode());
+        }
+        Element made = add(add(body, "component"), "section");
+        add(made, "code").setAttribute("code", section);
+        add(made, "title").setTextContent("Jaotis");
+        var parsed = factory.newDocumentBuilder()
+                .parse(new ByteArrayInputStream(
+                        ("<text xmlns='" + HL7 + "'>" + text + "</text>").getBytes(StandardCharsets.UTF_8)));
+        made.appendChild(document.importNode(parsed.getDocumentElement(), true));
+        var out = new ByteArrayOutputStream();
+        TransformerFactory.newInstance().newTransformer().transform(new DOMSource(document), new StreamResult(out));
+        return out.toByteArray();
+    }
+
+    /** Treatment advice, where every version of the epicrisis takes the words alone. */
+    @ParameterizedTest
+    @CsvSource(
+            delimiter = '|',
+            value = {
+                "10<sup>9</sup>/L | 10⁹/L",
+                "10<sup>-3</sup> ja 10<sup>+12</sup> | 10⁻³ ja 10⁺¹²",
+                "10<sup>\u22123</sup> | 10⁻³",
+                "H<sub>2</sub>O, 70 m<sup>2</sup> | H₂O, 70 m²",
+                "10<sup><content>9</content></sup>/L | 10⁹/L",
+                "HCO<sub>3</sub><sup>-</sup> | HCO₃⁻",
+                "10<sup>n</sup> | WORDS",
+                "10<sup>1,5</sup> | WORDS",
+                "10<sup>2<sup>3</sup></sup> | WORDS",
+                "<sup>a</sup>10 | WORDS",
+                "Vaata <sup>a</sup> ka | Vaata a ka",
+                "Zinnat<sup>®</sup> 500 mg | Zinnat® 500 mg",
+                "20<sup>o</sup>C | WORDS",
+                "1<br/>0 | 1~0",
+                "1 <br/> 000 | 1 ~ 000",
+                "puhata <br/> ja juua | puhata ja juua",
+                "puhata<br/>juua | puhata~juua",
+                "<paragraph>Esimene</paragraph><paragraph>teine</paragraph> | Esimene~teine",
+                "<list><item>5</item><item>7</item></list> | 5~7",
+                "<table><tbody><tr><td>5</td><td>120</td></tr><tr><td>Naatrium</td><td/></tr></tbody></table> | 5~120~Naatrium",
+                "<table><tbody><tr><td>5</td> <td>120</td></tr></tbody></table> | 5~ 120",
+                "a<list/>b | a~b",
+                "<content>a</content><content>b</content> | ab"
+            })
+    void aTextWithoutItsMarksReadsAsWritten(String text, String shown) throws Exception {
+        for (String entry : List.of("5.1/epikriis.xsl", "7.0/ambulatoorne.xsl", "9.0/epikriis.xsl")) {
+            var result = CdaStylesheets.renderStrict(
+                    with(entry, "REGIME", "<paragraph><content>ALGUS " + text + " LÕPP</content></paragraph>"),
+                    StrictEvidence.OPTIONS);
+            var page = page(result.html());
+            page.select("br").forEach(e -> e.replaceWith(new org.jsoup.nodes.TextNode("~")));
+            String whole = page.body().text();
+            String at = entry + " " + whole.substring(Math.max(0, whole.indexOf("ALGUS")));
+            if (shown.equals("WORDS")) {
+                assertTrue(!whole.contains("ALGUS") && result.unprocessedParts() == 1, at);
+            } else {
+                assertEquals(0, result.unprocessedParts(), at);
+                assertTrue(
+                        whole.replaceAll(" ?~ ?", "~").contains(("ALGUS " + shown + " LÕPP").replaceAll(" ?~ ?", "~")),
+                        at);
+            }
+        }
+    }
+
+    /** The notice shows only the first text of a line: {@code 10} of {@code 10<sup>9</sup>/L}, and none of what follows. */
+    @Test
+    void aTextThatStopsBeforeItsMarkGivesWay() throws Exception {
+        for (String version : List.of("6.0", "7.0", "8.0", "9.0")) {
+            String entry = version + "/immuniseerimiseTeatis.xsl";
+            String line = "<paragraph><content>ALGUS %s</content></paragraph>";
+            byte[] plain = with(entry, "REM", line.formatted("10 LÕPP"));
+            var whole = CdaStylesheets.renderStrict(plain, StrictEvidence.OPTIONS);
+            assertTrue(page(whole.html()).text().contains("ALGUS 10 LÕPP"), entry);
+            byte[] marked = with(entry, "REM", line.formatted("10<sup>9</sup>/L LÕPP"));
+            assertTrue(page(StrictPages.published(marked)).text().contains("ALGUS 10"), entry);
+            var strict = CdaStylesheets.renderStrict(marked, StrictEvidence.OPTIONS);
+            assertTrue(!strict.html().contains("ALGUS"), entry);
+            assertEquals(whole.unprocessedParts() + 1, strict.unprocessedParts(), entry);
+        }
+    }
+
+    /**
+     * Every section of every stylesheet, by going through the stylesheets for the sections they name. The list holds where
+     * the published page loses a raised number; ours loses it nowhere.
+     */
+    @Test
+    void noPageLosesARaisedNumberOrALine() throws Exception {
+        var pages = new StrictPages(Path.of(System.getProperty("forge.cda.samples")), resource("strict-pages"));
+        Map<String, StrictPages.Page> first = new LinkedHashMap<>();
+        for (var page : pages.pages) first.putIfAbsent(page.entry(), page);
+        Map<String, Set<String>> lost = new java.util.TreeMap<>();
+        List<String> failures = new ArrayList<>();
+        Set<String> cut = new TreeSet<>();
+        for (var page : pages.pages) {
+            var entry = StrictCatalogue.pinned().entry(page.entry());
+            boolean one = first.get(page.entry()) == page;
+            Marked marked =
+                    marked(page.cda(), one ? named(entry, SECTION) : Set.of(), one ? named(entry, ID) : Set.of());
+            String strict;
+            try {
+                strict = text(CdaStylesheets.renderStrict(marked.cda(), StrictEvidence.OPTIONS)
+                        .html());
+            } catch (org.helex.forge.cda.CdaXmlException ex) {
+                failures.add(page.name() + ": " + ex.getMessage());
+                continue;
+            }
+            String published = StrictPages.published(marked.cda());
+            // A page that takes the first text of an element stops before the mark.
+            if (CUT.matcher(text(published)).find()) cut.add(page.name() + " published");
+            if (CUT.matcher(strict).find()) failures.add(page.name() + ": stops before the mark");
+            for (int i = 0; i < marked.sections().size(); i++) {
+                String at = page.name() + " " + marked.sections().get(i);
+                String run = "7310" + (i + 11) + "/Zq", lines = "Aq" + (i + 11) + "Bq" + (i + 11);
+                String kept = "7310^" + (i + 11) + "/Zq";
+                // Copied with its prefix, which no browser knows: the text gives way (HTML policy rule 1).
+                boolean copied = page(published).select("ns|sup").eachText().contains(String.valueOf(i + 11));
+                if (!copied && text(published).contains(run))
+                    lost.computeIfAbsent(page.entry(), k -> new TreeSet<>())
+                            .add(marked.sections().get(i));
+                boolean shown = text(published).contains(run) || text(published).contains(kept);
+                if (shown && !copied && !strict.contains(raised(i + 11)) && !strict.contains(kept))
+                    failures.add(at + ": not shown");
+                if (strict.contains(run)) failures.add(at + ": " + run);
+                if (strict.contains(lines)) failures.add(at + ": " + lines);
+            }
+        }
+        StringBuilder list = new StringBuilder();
+        lost.forEach((entry, codes) ->
+                list.append(entry).append('\t').append(String.join(" ", codes)).append('\n'));
+        Files.writeString(Path.of("build/lost-marks.tsv"), list);
+        Files.writeString(Path.of("build/cut.txt"), String.join("\n", cut));
+        assertEquals(List.of(), failures.stream().limit(40).toList(), failures.size() + " failures");
+        assertEquals(Files.readString(resource("strict-lost-marks/places.tsv")), list.toString());
+    }
+}
