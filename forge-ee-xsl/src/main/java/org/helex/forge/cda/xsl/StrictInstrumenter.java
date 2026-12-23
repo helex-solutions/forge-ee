@@ -480,6 +480,7 @@ final class StrictInstrumenter {
         apart.setAttribute(
                 "select",
                 "string(" + UNITS + "other-units($referents[1], $andmed) or " + UNITS + "in-words($referents[1])"
+                        + " or " + UNITS + "other-reference($andmed)"
                         + (numbers ? " or " + UNITS + "no-comparison($referents[1], $andmed)" : "") + ")");
         site.getParentNode().insertBefore(apart, choose);
         String otherUnits = "$forge-apart = 'true'";
@@ -1531,15 +1532,13 @@ final class StrictInstrumenter {
             Element number = instruction(site, "when", "test", VISIBLE.formatted("@value"));
             choose.appendChild(number);
             number.appendChild(instruction(site, "value-of", "select", "@value"));
-            Element unit = instruction(site, "if", "test", "not(" + UNITS + "no-unit(@unit))");
-            unit.appendChild(space(site));
-            unit.appendChild(instruction(site, "value-of", "select", "@unit"));
-            number.appendChild(unit);
             Element other = instruction(site, "otherwise", null, null);
             Element place = site.getOwnerDocument().createElementNS(null, "span");
             place.setAttributeNS(null, MARKER, "{$" + NONCE_PARAM + "}:" + StrictParts.PLACE);
             other.appendChild(place);
             choose.appendChild(other);
+            // Its unit, which can stand in a value of its own, and whether it has another reference than its row.
+            first.appendChild(instruction(site, "value-of", "select", UNITS + "beside-alone(.)"));
             site.insertBefore(first, result.getNextSibling());
         }
         addReference(site, record);
