@@ -327,6 +327,7 @@ class StrictCertificatemainTest {
                         "forge-will",
                         "forge-whole-will",
                         "forge-decision",
+                        "forge-ends",
                         "forge-lines",
                         "node() mode forge:decided priority ",
                         "forge-refused",
@@ -938,7 +939,11 @@ class StrictCertificatemainTest {
             // Planned or asked for, not given.
             for (String mood : List.of("INT", "RQO"))
                 shapes.put(mood, replaced(consent, act, "<act moodCode=\"" + mood + "\" negationInd=\"false\">"));
-            shapes.put("an end that nobody can read", ending(consent, "false", "2025"));
+            for (String end : List.of("2025", "", "20251399", "20250401abc", "202504019999"))
+                shapes.put("an end that nobody can read: " + end, ending(consent, "false", end));
+            shapes.put(
+                    "an end that is unknown",
+                    all(ending(consent, "false", "UNK"), "<high value=\"UNK\"/>", "<high nullFlavor=\"UNK\"/>"));
             // Two acts in one entry, the refusal second.
             shapes.put(
                     "two acts",
@@ -1053,6 +1058,91 @@ class StrictCertificatemainTest {
                 String lines = "Tervishoiuteenuse tahteavalduse otsus " + one.line(two) + two.line(one);
                 assertTrue(page.contains(lines), one + " " + two + ": " + page);
             }
+    }
+
+    /** An act that records no decision and is in doubt has the words; without a doubt nothing is recorded (BT-79). */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "6.1", "7.0", "9.0"})
+    void anActInDoubtWithoutADecisionIsNotUnrecorded(String version) throws Exception {
+        byte[] none = all(sample(version, ORGANS), " negationInd=\"false\"", "");
+        assertTrue(page(none).contains("Otsus: [ei ole märgitud]"), page(none));
+        for (byte[] cda : List.of(
+                replaced(none, "<act ", "<act nullFlavor=\"NI\" "),
+                replaced(none, "</act>", "<statusCode code=\"cancelled\"/></act>")))
+            assertTrue(marked(cda, 1, version).contains("Otsus: " + WORDS), version);
+        // An end that is said to be none is none, also where the document has one.
+        for (String open : List.of("NA", "NI", "PINF")) {
+            byte[] cda = all(
+                    ending(
+                            written(
+                                    sample(version, ORGANS),
+                                    "><low value=\"20250601\"/><high value=\"20270401\"/></effectiveTime>"),
+                            "false",
+                            "X"),
+                    "<high value=\"X\"/>",
+                    "<high nullFlavor=\"" + open + "\"/>");
+            assertTrue(page(cda).contains("Otsus: nõusolek ") && !page(cda).contains("nõusolek ("), page(cda));
+        }
+    }
+
+    /** A declaration that the page draws from its text alone has no line with the decision, so its end has one (BT-92). */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.2", "9.0"})
+    void theEndOfAConsentWithoutADecisionLineStandsUnderTheTitle(String version) throws Exception {
+        var wills = new ArrayList<>(List.of(SHARING + "KM_jah-7.0"));
+        if (!before(version, "7.0")) wills.add(SHARING + "valisriigis_jah-7.0");
+        for (String name : wills) {
+            byte[] cda = written(sample(version, name), "value=\"20260301120000\"/>");
+            String title = Jsoup.parse(new String(cda, StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser())
+                    .select("structuredBody section > title")
+                    .text();
+            assertFalse(page(cda).matches(".*[Kk]eht(is|iv) kuni.*"), page(cda));
+            for (var end : List.of(
+                    List.of("20250401", "Kehtis kuni: 01.04.2025"),
+                    List.of("20260301", "Kehtiv kuni: 01.03.2026"),
+                    List.of("20270401", "Kehtiv kuni: 01.04.2027"))) {
+                byte[] ended = ending(cda, "false", end.get(0));
+                assertEquals(1, count(page(ended), title + " " + end.get(1) + " "), page(ended));
+                assertEquals(1, count(page(ended), end.get(1)), page(ended));
+                assertWholeText(ended, version + name);
+                // Also when the page leaves a part of the text out, and the module draws all of it.
+                byte[] whole = replaced(ended, "</text>", "<paragraph>lisatingimus</paragraph></text>");
+                assertTrue(page(whole).contains(title + " " + end.get(1) + " "), page(whole));
+                assertTrue(page(whole).contains("lisatingimus"), page(whole));
+            }
+            // The end of the document is not that of the decision here.
+            byte[] document = written(cda, "><low value=\"20260301\"/><high value=\"20270401\"/></effectiveTime>");
+            assertFalse(page(document).contains("01.04.2027"), page(document));
+            // In a refusal the words stand alone, without a date.
+            byte[] refused = all(ending(cda, "false", "20250401"), " negationInd=\"false\"", " negationInd=\"true\"");
+            assertFalse(page(refused).contains("01.04.2025"), page(refused));
+            // Different ends: each with its country, or the words.
+            boolean abroad = name.contains("valisriigis");
+            String act =
+                    "<entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\"><code code=\"64292-6\"/>%s"
+                            + "<participant typeCode=\"PRCP\"><participantRole><code code=\"X\"%s/></participantRole></participant></act></entry>";
+            String until = "<effectiveTime><high value=\"20250401\"/></effectiveTime>";
+            String france = act.formatted(until, " displayName=\"Prantsusmaa\"");
+            String page = page(
+                    replaced(cda, "(?s)<entry\\b.*</entry>", france + act.formatted("", " displayName=\"Soome\"")));
+            String label = abroad ? "Riik: " : "";
+            assertTrue(
+                    page.contains(title + " " + label + "Prantsusmaa (kehtis kuni 01.04.2025) " + label + "Soome "),
+                    page);
+            page = page(replaced(cda, "(?s)<entry\\b.*</entry>", france + france.replace("Prantsusmaa", "Soome")));
+            assertTrue(page.contains(title + " Kehtis kuni: 01.04.2025 "), page);
+            page = marked(
+                    replaced(cda, "(?s)<entry\\b.*</entry>", act.formatted(until, "") + act.formatted("", "")),
+                    2,
+                    version);
+            assertTrue(page.contains(title + " " + label + WORDS + " " + label + WORDS), page);
+            // Beside one in doubt, a consent that has ended says so.
+            page = page(replaced(
+                    cda,
+                    "(?s)<entry\\b.*</entry>",
+                    france + act.formatted("<statusCode code=\"cancelled\"/>", " displayName=\"Soome\"")));
+            assertTrue(page.contains(WORDS) && page.contains("01.04.2025"), page);
+        }
     }
 
     /** The words of a decision and of its end are in the language of the document, also of a cross-border one. */
@@ -1262,6 +1352,10 @@ class StrictCertificatemainTest {
         page = page(refusal);
         assertTrue(page.contains("Otsus: keeldumine Riik: "), page);
         assertEquals(1, count(page, "Riik: Prantsusmaa (kehtis kuni 01.04.2025)"), page);
+        assertEquals(1, count(page, "Riik: Austria (kehtiv kuni 01.01.2030)"), page);
+        // One that still holds, without an end, is named too.
+        page = page(nth(refusal, 1, high.formatted("20250401"), ""));
+        assertTrue(page.matches(".*Riik: Prantsusmaa (Riik|Kehtivuse|Tekst).*"), page);
         assertEquals(1, count(page, "Riik: Austria (kehtiv kuni 01.01.2030)"), page);
         // Without a country nobody can say whose end it is.
         page = marked(all(refusal, "(?s)<participant\\b.*?</participant>", ""), 3, version);

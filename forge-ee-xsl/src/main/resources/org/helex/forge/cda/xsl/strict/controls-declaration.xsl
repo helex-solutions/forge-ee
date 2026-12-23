@@ -357,7 +357,7 @@
   <xsl:function name="forge:void" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
     <xsl:sequence select="exists($act[@nullFlavor or urn:statusCode/lower-case(normalize-space(@code)) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete')
-            or @moodCode[upper-case(normalize-space(.)) != 'EVN'] or string(forge:end(.))[. != '' and not(matches(., '^\d{8}'))]])"/>
+            or @moodCode[upper-case(normalize-space(.)) != 'EVN'] or forge:unread-end(.)])"/>
   </xsl:function>
 
   <!--
@@ -395,7 +395,10 @@
         <xsl:call-template name="forge-will"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:next-match/>
+        <xsl:apply-templates select="$published" mode="forge:decided">
+          <xsl:with-param name="heading" select="$published/tr/td/table/tr[1]" tunnel="yes"/>
+          <xsl:with-param name="ending" select="urn:component/urn:section/urn:entry/urn:act" tunnel="yes"/>
+        </xsl:apply-templates>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
@@ -406,7 +409,8 @@
     have a line each, in the order of the document. The published page stays when it has one clear decision and the whole
     text; it repeats the text for each act, so with several the text stands once below the lines.
   -->
-  <xsl:template match="urn:structuredBody[.//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')]]" mode="willhealthcare" priority="7">
+  <xsl:template match="urn:structuredBody[.//urn:act[lower-case(normalize-space(@negationInd)) = ('true', 'false', '1', '0')] or urn:component/urn:section/urn:entry/urn:act/forge:void(.) = true()]"
+      mode="willhealthcare" priority="7">
     <xsl:variable name="published">
       <xsl:next-match/>
     </xsl:variable>
@@ -485,9 +489,24 @@
     says so of the declarations on organs, the body and blood alone (code 18); of a cross-border one it does not show the
     end of the document, which may mean something else there, so it is not read.
   -->
+  <xsl:function name="forge:high" as="element()?">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="($act/urn:effectiveTime/urn:high, root($act)/urn:ClinicalDocument[starts-with(urn:code/@code, '18')]/urn:effectiveTime/urn:high)[1]"/>
+  </xsl:function>
   <xsl:function name="forge:end" as="xs:string">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="string(($act/urn:effectiveTime/urn:high/@value, root($act)/urn:ClinicalDocument[starts-with(urn:code/@code, '18')]/urn:effectiveTime/urn:high/@value)[1])"/>
+    <xsl:sequence select="string(forge:high($act)/@value)"/>
+  </xsl:function>
+
+  <!-- Whether an end is there that nobody can read: one said to be unknown, an empty one, or no date of the calendar. NA, NI
+       and PINF say that there is none. -->
+  <xsl:function name="forge:unread-end" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:variable name="end" select="forge:end($act)"/>
+    <xsl:sequence select="if ($end = '') then exists(forge:high($act)[@value or not(@nullFlavor = ('NA', 'NI', 'PINF'))])
+        else not(matches($end, '^\d{8}(\d\d){0,3}(\.\d+)?([+\-]\d{4})?$')
+          and replace($end, '^(\d{4})(\d\d)(\d\d).*$', '$1-$2-$3') castable as xs:date
+          and (not(matches($end, '^\d{12}')) or replace($end, '^\d{8}(\d\d)(\d\d)(\d\d)?.*$', '$1:$2:00') castable as xs:time))"/>
   </xsl:function>
 
   <!--
@@ -498,16 +517,25 @@
   <xsl:function name="forge:until" as="xs:string">
     <xsl:param name="act" as="element()"/>
     <xsl:variable name="end" select="forge:end($act)"/>
+    <xsl:variable name="date" select="forge:date($end)"/>
+    <xsl:sequence select="if ($end = '') then ''
+        else concat(' (', lower-case(forge:until-label($act)), ' ', $date, ')')"/>
+  </xsl:function>
+  <xsl:function name="forge:date" as="xs:string">
+    <xsl:param name="value" as="xs:string"/>
     <xsl:variable name="date">
       <xsl:call-template name="dateFormat">
-        <xsl:with-param name="date" select="$end"/>
+        <xsl:with-param name="date" select="$value"/>
         <xsl:with-param name="format" select="'time'"/>
       </xsl:call-template>
     </xsl:variable>
+    <xsl:sequence select="string($date)"/>
+  </xsl:function>
+  <xsl:function name="forge:until-label" as="xs:string">
+    <xsl:param name="act" as="element()"/>
     <xsl:variable name="written" select="substring(string((root($act)/urn:ClinicalDocument/urn:effectiveTime/(@value, urn:low/@value))[1]), 1, 8)"/>
-    <xsl:sequence select="if ($end = '') then ''
-        else concat(' (', forge:in-language($act, if (substring($end, 1, 8) lt $written) then ('kehtis kuni', 'срок действия истёк', 'was valid until')
-            else ('kehtiv kuni', 'срок действия до', 'valid until')), ' ', $date, ')')"/>
+    <xsl:sequence select="forge:in-language($act, if (substring(forge:end($act), 1, 8) lt $written) then ('Kehtis kuni', 'Срок действия истёк', 'Was valid until')
+        else ('Kehtiv kuni', 'Срок действия до', 'Valid until'))"/>
   </xsl:function>
 
   <!-- The words of a decision, in the language of the document: in all published declarations false is the consent and true
@@ -564,6 +592,7 @@
     <xsl:param name="heading" as="element()*" tunnel="yes"/>
     <xsl:param name="acts" as="element()*" tunnel="yes"/>
     <xsl:param name="lines" as="element()*" tunnel="yes"/>
+    <xsl:param name="ending" as="element()*" tunnel="yes"/>
     <xsl:copy>
       <xsl:copy-of select="@*"/>
       <xsl:apply-templates mode="#current"/>
@@ -574,6 +603,11 @@
         <xsl:with-param name="all" select="$lines"/>
       </xsl:call-template>
     </xsl:if>
+    <xsl:if test="exists(. intersect $heading)">
+      <xsl:call-template name="forge-ends">
+        <xsl:with-param name="acts" select="$ending"/>
+      </xsl:call-template>
+    </xsl:if>
     <xsl:if test="exists(. intersect $heading) and exists($acts)">
       <xsl:call-template name="forge-decision">
         <xsl:with-param name="acts" select="$acts"/>
@@ -581,8 +615,39 @@
     </xsl:if>
   </xsl:template>
   <!--
+    The end of the consents of a declaration that the page draws from its text alone, which has no line with the decision: a
+    consent that has ended reads as one that holds. When not all have the same end each has a line, with its country; one
+    without a country has the words, since nobody can say whose end it is.
+  -->
+  <xsl:template name="forge-ends">
+    <xsl:param name="acts" as="element()*"/>
+    <xsl:choose>
+      <xsl:when test="count(distinct-values($acts/forge:end(.))) gt 1">
+        <xsl:for-each select="$acts">
+          <tr>
+            <td>
+              <xsl:value-of select="if (ends-with(forge:type(.), '.270')) then 'Riik: ' else ''"/>
+              <xsl:choose>
+                <xsl:when test="normalize-space(forge:country(.))"><xsl:value-of select="forge:country(.) || forge:until(.)"/></xsl:when>
+                <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>
+              </xsl:choose>
+            </td>
+          </tr>
+        </xsl:for-each>
+      </xsl:when>
+      <xsl:when test="$acts[1]/forge:end(.) != ''">
+        <tr>
+          <td>
+            <xsl:value-of select="forge:until-label($acts[1]) || ': ' || forge:date(forge:end($acts[1]))"/>
+          </td>
+        </tr>
+      </xsl:when>
+    </xsl:choose>
+  </xsl:template>
+
+  <!--
     The decision of a cross-border declaration, with its end when all acts have the same. Else the page has the end of a
-    consent beside its country; that of a refusal stands here, a line each.
+    consent beside its country. Each refusal has a line here, also one without an end, so that none that still holds is left out.
   -->
   <xsl:template name="forge-decision">
     <xsl:param name="acts" as="element()*"/>
@@ -593,7 +658,7 @@
         <xsl:value-of select="forge:decision($acts[1]) || (if ($agree) then forge:until($acts[1]) else '')"/>
       </td>
     </tr>
-    <xsl:for-each select="$acts[not($agree)][forge:end(.) != ''][@negationInd = 'true']">
+    <xsl:for-each select="$acts[not($agree)][@negationInd = 'true']">
       <tr>
         <td>
           <xsl:text>Riik: </xsl:text>
@@ -734,6 +799,12 @@
               <xsl:with-param name="lines" select="$lines[ancestor-or-self::urn:section intersect current()]"/>
               <xsl:with-param name="all" select="$lines"/>
             </xsl:call-template>
+            <!-- A declaration with its countries and dates below the text has the ends there. -->
+            <xsl:if test="forge:type(.) = $forge-from-text and not($undecided) and not($entries and ends-with(forge:type(.), '.270'))">
+              <xsl:call-template name="forge-ends">
+                <xsl:with-param name="acts" select="urn:entry[not(forge:doubtful(.))]/urn:act[@negationInd = 'false']"/>
+              </xsl:call-template>
+            </xsl:if>
             <xsl:if test="$decided">
               <xsl:call-template name="forge-decision">
                 <xsl:with-param name="acts" select="../../urn:component/urn:section/urn:entry/urn:act"/>
