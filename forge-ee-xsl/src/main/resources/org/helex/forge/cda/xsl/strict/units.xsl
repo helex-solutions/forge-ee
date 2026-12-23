@@ -55,7 +55,8 @@
     <xsl:variable name="in-words" select="fu:in-words($own[1]) and fu:says($v)"/>
     <xsl:variable name="apart" select="fu:other-units($own[1], $v)"/>
     <xsl:sequence select="string-join((
-        if ($unit != '' and ($apart or $unit != fu:trim(if (exists($results)) then fu:reference-unit($shown, $results) else fu:reference-unit($own, $v)))) then ' ' || $unit else (),
+        if ($unit != '' and ($apart or fu:gives-way(if (exists($results)) then $shown else $own)
+            or $unit != fu:trim(if (exists($results)) then fu:reference-unit($shown, $results) else fu:reference-unit($own, $v)))) then ' ' || $unit else (),
         if ($apart) then ' ' || fu:words($v, $fu:WORDS)
         else if ($in-words or fu:unread($v) and fu:measured($own[1])) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
   </xsl:function>
@@ -72,8 +73,19 @@
     <xsl:variable name="unit" select="fu:counted-unit($v)"/>
     <xsl:variable name="apart" select="fu:other-units($shown[1], $v)"/>
     <xsl:sequence select="string-join((
-        if ($unit != '' and ($apart or $unit != fu:trim(fu:reference-unit($shown, $results)))) then ' ' || $unit else (),
+        if ($unit != '' and ($apart or fu:gives-way($shown) or $unit != fu:trim(fu:reference-unit($shown, $results)))) then ' ' || $unit else (),
         if ($apart) then ' ' || fu:words($v, $fu:WORDS) else ()))"/>
+  </xsl:function>
+
+  <!--
+    Whether the page may not show this reference: there are several, or it is given in two ways at once, such as a text
+    beside bounds. Then its unit is not on the page either, and stands after the result.
+  -->
+  <xsl:function name="fu:gives-way" as="xs:boolean">
+    <xsl:param name="reference" as="element()*"/>
+    <xsl:variable name="said" select="$reference[fu:says(.)]"/>
+    <xsl:sequence select="count($said) gt 1 or exists($said[normalize-space(.) != ''][descendant-or-self::*/@value])
+        or count($said ! (urn:low/@value or urn:high/@value, exists(urn:numerator), exists(@displayName))[.]) gt 1"/>
   </xsl:function>
 
   <!--

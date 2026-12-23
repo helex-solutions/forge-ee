@@ -31,7 +31,7 @@ final class StrictResultTree extends DefaultHandler2 {
         private final String uri;
         private final String localName;
         private final String qName;
-        private final Attributes attributes;
+        private final AttributesImpl attributes;
         private final List<String[]> prefixes;
 
         Named(String uri, String localName, String qName, Attributes attributes, List<String[]> prefixes) {
@@ -43,6 +43,12 @@ final class StrictResultTree extends DefaultHandler2 {
             this.prefixes = prefixes;
             for (int i = 0; i < attributes.getLength(); i++)
                 if (attributes.getURI(i).isEmpty()) attr(attributes.getQName(i), attributes.getValue(i));
+        }
+
+        void dropTitle() {
+            removeAttr("title");
+            int title = attributes.getIndex("", "title");
+            if (title >= 0) attributes.removeAttribute(title);
         }
 
         /** As an HTML parser reads it: with its prefix, in lower case. */
@@ -124,6 +130,8 @@ final class StrictResultTree extends DefaultHandler2 {
         // Text written as markup becomes markup only when it is serialized: nothing here could vouch for it.
         if (mark != null && mark.isGroup(text.getWholeText()))
             problems.add(new StrictParts.Problem(text, StrictParts.Reach.GROUP));
+        else if (!raw && mark != null && isLine(text.getWholeText()))
+            problems.add(new StrictParts.Problem(text, StrictParts.Reach.LINE));
         else if (raw || mark != null && mark.in(text.getWholeText())) problem(text);
         // A check of the renderer itself found that what stands here cannot be read.
         else if (text.getWholeText().contains(nonce)) problem(roundText(text));
@@ -161,6 +169,11 @@ final class StrictResultTree extends DefaultHandler2 {
 
     private void problem(Node node) {
         problems.add(new StrictParts.Problem(node, StrictParts.Reach.PART));
+    }
+
+    /** Whether the text is one of a denied statement, and nothing else is wrong with it. */
+    private boolean isLine(String text) {
+        return mark.isLine(text) && text.indexOf(mark.part()) < 0 && !text.contains(nonce);
     }
 
     /** Puts the place of the words where a part cannot be shown, until every part can be. */
@@ -231,11 +244,37 @@ final class StrictResultTree extends DefaultHandler2 {
             else if (StrictParts.isBesideCells(element))
                 problems.add(new StrictParts.Problem(element, StrictParts.Reach.TABLE));
             return;
-        } else if (!fits(element, name, inHead)) {
-            problem(element);
-            return;
+        } else {
+            dropRepeatedTitle(element, name);
+            if (!fits(element, name, inHead)) {
+                problem(element);
+                return;
+            }
         }
         for (int i = 0; i < element.childNodeSize(); i++) check(element.childNode(i), shell, depth + 1, inHead);
+    }
+
+    /**
+     * The title of an empty cell, when another cell of its row has the words for the same text: the lab tables write the
+     * reference of a row as the title of every day. Words in the cell of a day without a result would say that one was
+     * lost there.
+     */
+    private void dropRepeatedTitle(Element element, String name) {
+        if (!name.equals("td")
+                || !(element instanceof Named cell)
+                || element.childrenSize() > 0
+                || element.hasText()
+                || !isProblem(element.attr("title"))
+                || !(element.parent() instanceof Element row)) return;
+        for (Element other : row.children())
+            if (other != element && isProblem(other.wholeText())) {
+                cell.dropTitle();
+                return;
+            }
+    }
+
+    private boolean isProblem(String text) {
+        return text.contains(nonce) || mark != null && mark.in(text);
     }
 
     /** Whether the reconstruction can take the element, as far as its name and its marker say. */

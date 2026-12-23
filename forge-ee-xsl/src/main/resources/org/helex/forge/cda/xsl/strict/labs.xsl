@@ -632,9 +632,19 @@
 
   <!-- ===== Levels ===== -->
 
+  <!--
+    The status of an analysis. What was withdrawn with all in it is not valid in any part, so the analyses in it are
+    nullified too (product owner, 2026-12-23). The page says so for the outer one alone.
+  -->
   <xsl:function name="fl:status" as="xs:string">
     <xsl:param name="a" as="element()"/>
-    <xsl:sequence select="(fl:first-attr(fl:kids($a, 'statusCode'), 'code'), '')[1]"/>
+    <xsl:sequence select="if ($a/ancestor-or-self::* ! fl:own-status(.) = 'nullified') then 'nullified' else fl:own-status($a)"/>
+  </xsl:function>
+
+  <!-- As StrictDenied reads it: in any case of letters, with white space round it. -->
+  <xsl:function name="fl:own-status" as="xs:string">
+    <xsl:param name="a" as="element()"/>
+    <xsl:sequence select="lower-case(replace((fl:first-attr(fl:kids($a, 'statusCode'), 'code'), '')[1], '^[\s\p{Z}]+|[\s\p{Z}]+$', ''))"/>
   </xsl:function>
 
   <xsl:function name="fl:ana" as="element()*">
@@ -1217,10 +1227,11 @@
     </xsl:variable>
     <xsl:variable name="shown" as="element(fl:result)*">
       <xsl:try>
-        <xsl:sequence select="fl:nothing-below($inner)"/>
+        <xsl:sequence select="if ($status = 'nullified') then () else fl:nothing-below($inner)"/>
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
-          <xsl:when test="empty($read) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
+          <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="false" bold="false"/></xsl:when>
+          <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="map:contains($fl:STATUS, $status)">
             <xsl:call-template name="fl:status-result">
               <xsl:with-param name="status" select="$status"/>
@@ -1315,10 +1326,11 @@
     </xsl:variable>
     <xsl:variable name="shown" as="element(fl:result)*">
       <xsl:try>
-        <xsl:sequence select="fl:nothing-below($inner)"/>
+        <xsl:sequence select="if ($status = 'nullified') then () else fl:nothing-below($inner)"/>
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
-          <xsl:when test="empty($read) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
+          <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="false" bold="false"/></xsl:when>
+          <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="map:contains($fl:STATUS, $status)">
             <xsl:call-template name="fl:status-result">
               <xsl:with-param name="status" select="$status"/>
@@ -1421,10 +1433,11 @@
     </xsl:variable>
     <xsl:variable name="shown" as="element(fl:result)*">
       <xsl:try>
-        <xsl:sequence select="fl:nothing-below($inner)"/>
+        <xsl:sequence select="if ($status = 'nullified') then () else fl:nothing-below($inner)"/>
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
-          <xsl:when test="empty($read) and $status != 'nullified'"><fl:result unshown="true"/></xsl:when>
+          <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="false" bold="false"/></xsl:when>
+          <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:otherwise>
             <xsl:variable name="v" select="fl:single($results, 'lab results')"/>
             <!-- Without a result there is none to compare. The page flags the empty cell beside a reference; nobody sees it. -->

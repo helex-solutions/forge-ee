@@ -30,16 +30,20 @@ final class StrictMarkedDocument extends XMLFilterImpl {
      *
      * @param part for the smallest part round it
      * @param group for the table or list round it
+     * @param line for its line alone, where the part has other lines: a denied finding stands beside others that hold
      */
-    record Mark(char part, char group) {
+    record Mark(char part, char group, char line) {
         private static final char FIRST = '\uE000';
         private static final char LAST = '\uF8FF';
 
-        /** Two characters for private use that the document does not have, or null when it has them all. */
+        /** Three characters for private use that the document does not have, or null when it has them all. */
         static Mark notIn(BitSet privateUse) {
             int part = privateUse.nextClearBit(0);
             int group = privateUse.nextClearBit(part + 1);
-            return group > LAST - FIRST ? null : new Mark((char) (FIRST + part), (char) (FIRST + group));
+            int line = privateUse.nextClearBit(group + 1);
+            return line > LAST - FIRST
+                    ? null
+                    : new Mark((char) (FIRST + part), (char) (FIRST + group), (char) (FIRST + line));
         }
 
         /** Notes the characters for private use in a text. */
@@ -49,7 +53,11 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         }
 
         boolean in(String text) {
-            return text.indexOf(part) >= 0 || isGroup(text);
+            return text.indexOf(part) >= 0 || isGroup(text) || isLine(text);
+        }
+
+        boolean isLine(String text) {
+            return text.indexOf(line) >= 0;
         }
 
         boolean isGroup(String text) {
@@ -130,7 +138,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
                 // write.
                 result = 1;
                 super.startElement(uri, localName, qName, new AttributesImpl());
-                super.characters(new char[] {mark.part()}, 0, 1);
+                super.characters(new char[] {mark.line()}, 0, 1);
             } else
                 super.startElement(
                         uri,
@@ -175,24 +183,24 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             String value = unsaid.getValue(i);
             if (value.isBlank()) continue;
             switch (unsaid.getLocalName(i)) {
-                case "displayName" -> unsaid.setValue(i, mark.part() + value);
+                case "displayName" -> unsaid.setValue(i, mark.line() + value);
                 case "code" -> {
                     if (localName.equals("priorityCode") || !codes.contains(value) && !localName.equals("statusCode"))
-                        unsaid.setValue(i, mark.part() + value);
+                        unsaid.setValue(i, mark.line() + value);
                 }
                 case "value" -> {
                     if (!(value.startsWith("#")
                             || all == 0 && DATES.contains(localName) && value.matches("[0-9]{4}[0-9.+-]*")))
-                        unsaid.setValue(i, String.valueOf(mark.part()));
+                        unsaid.setValue(i, String.valueOf(mark.line()));
                 }
-                case "extension" -> unsaid.setValue(i, mark.part() + value);
-                case "unit" -> unsaid.setValue(i, String.valueOf(mark.part()));
+                case "extension" -> unsaid.setValue(i, mark.line() + value);
+                case "unit" -> unsaid.setValue(i, String.valueOf(mark.line()));
                 default -> {}
             }
         }
         // For the places where the page writes a word of its own by this attribute.
         if (StrictDenied.STATEMENTS.contains(localName)) {
-            return negation(unsaid, question ? UNANSWERED : String.valueOf(mark.part()));
+            return negation(unsaid, question ? UNANSWERED : String.valueOf(mark.line()));
         }
         return unsaid;
     }
@@ -262,7 +270,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         if (statement > 0) {
             if (result > 0) return;
             if (source > 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
-            else super.characters(new char[] {mark.part()}, 0, 1);
+            else super.characters(new char[] {mark.line()}, 0, 1);
         } else if (inside == 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
         else mark();
     }
