@@ -344,10 +344,12 @@ class StrictColumnsTest {
         Path root = Path.of(StrictColumnsTest.class
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());
+        // The module of elustamine.xsl adds cells the published page lacks: StrictResuscitationTest compares its rows.
         // Before its script runs, tsk_t.xsl holds templates and no value: StrictTskTTest has the drawn page.
         return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root)
                 .pages.stream()
                         .filter(page -> !page.entry().endsWith("/tsk_t.xsl"))
+                        .filter(page -> !page.entry().endsWith("/elustamine.xsl"))
                         .toList();
     }
 }

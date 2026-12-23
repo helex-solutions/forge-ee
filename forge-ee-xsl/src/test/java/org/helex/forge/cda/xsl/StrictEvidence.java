@@ -73,6 +73,9 @@ final class StrictEvidence {
     /** Likewise, unless a colonoscopy has several findings. */
     private static final String COLONOSCOPY = "strict/controls-tsk-colonoscopy.xsl";
 
+    /** Likewise, unless an operation has further codes or a site. */
+    private static final String OPERATIONS = "strict/controls-tsk-operations.xsl";
+
     /** The published blood pressure and pulse but for a space before the unit, which strict adds to the page. */
     private static final String PULSE = "strict/repair-tsk-pulse.xsl";
 
@@ -105,6 +108,7 @@ final class StrictEvidence {
                                         + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import href=\""
                                         + file
                                         + "\"/><xsl:include href=\"../" + COLONOSCOPY + "\"/>"
+                                        + (always ? "<xsl:include href=\"../" + OPERATIONS + "\"/>" : "")
                                         + (entry.modules().contains(UNITS)
                                                 ? "<xsl:include href=\"../" + UNITS + "\"/>"
                                                 : "")
@@ -221,7 +225,7 @@ final class StrictEvidence {
                 .forEach(Element::remove);
         // The recorded decision of a declaration of will has a cell of its own too.
         strict.select("td").stream()
-                .filter(cell -> cell.text().matches("Otsus: (nõusolek|keeldumine)"))
+                .filter(cell -> cell.text().matches("Otsus: (nõusolek|keeldumine)( \\(keht(is|iv) kuni [^)]*\\))?"))
                 .toList()
                 .forEach(Element::remove);
         // HTML policy rules 17 to 19: without the columns strict adds, the rest of the table is the published one.

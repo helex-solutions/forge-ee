@@ -1,6 +1,6 @@
 # What the document denies or has cancelled has a mark in place of its name and results; the page shows it as a fact.
 # The page says that lymphovascular invasion is present under diagnoses that record none.
-# A vaccination that is denied keeps its place in the order.
+# A vaccination that is denied keeps its place in the order. The mark stands for the whole of it, beside its date.
 # The 8.0 page has no place for ambulance cards, bookings and referrals.
 + Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].
 + Diagnoos: [ei saa töödelda]
@@ -27,8 +27,10 @@
 + Diagnoosi kood: [ei saa töödelda]
 - Mille vastu immuniseeriti: Leetrid
 - Immuun-preparaat: Vaktsiin Leetrid
+- Partii number: L1
+- Manustatud annus: 0.5 ml
+- Manustamise kordsus: 1
 + Mille vastu immuniseeriti: [ei saa töödelda]
-+ Immuun-preparaat: [ei saa töödelda]
 - Põhidiagnoos: C18 - Vähk
 + Põhidiagnoos: [ei saa töödelda], C50 - Vähk B
 + ### DGN
