@@ -172,8 +172,8 @@ def apart(v, unit):
 
 
 def marked(v, unit, reference):
-    """Drawn with a mark beside this reference: the page marks a number beside a text that says something else."""
-    return ana(pq(v, unit), rng(f'<value xsi:type="ED">{reference}</value>'))
+    """Drawn with a mark beside this reference: the page marks a number beside a name."""
+    return ana(pq(v, unit), rng(f'<value xsi:type="CD" code="N" displayName="{reference}"/>'))
 
 
 def unmarked(v, unit, reference):
@@ -202,10 +202,11 @@ def ratio(numerator, denominator, one='', other=''):
             f' unit="{other}"/></value>').replace(' unit=""', '')
 
 
+FIO2 = rng(ivl('3.5', '7.5', unit='%'))
 # Pairs of a result and a range in one unit, as the page takes them all to be: compared, the unit of the range shown
 # only where it is written otherwise. A line for each kind of spelling that does not count, and for no unit.
-ONE_UNIT = [('mmol/L', 'mmol/L', ''), ('', 'mmol/L', ''), ('1', 'mmol/L', ''), (' ', 'mmol/L', ''), ('mmol/L', '', ''),
-            ('mmol/L', '1', ''), (' mmol/L ', 'mmol/L', '')] + [(u, r, r) for u, r in (
+ONE_UNIT = [('mmol/L', 'mmol/L', ''), ('', 'mmol/L', ''), (' ', 'mmol/L', ''), ('mmol/L', '', ''),
+            (' mmol/L ', 'mmol/L', '')] + [(u, r, r) for u, r in (
                 ('mmol / L', 'mmol/L'), ('mmol/l', 'mmol/L'), ('G/L', 'g/L'), ('10^9/L', '10*9/L'),
                 ('10E9/L', '10*9/L'), ('10⁹/L', '10*9/L'), ('x10^9/L', '10*9/L'), ('×10⁹/L', '10*9/L'),
                 ('*10^12/L', '10*12/L'), ('\u00b5mol/L', '\u03bcmol/L'), ('umol/L', '\u00b5mol/L'), ('mcg/L', '\u00b5g/L'),
@@ -219,6 +220,17 @@ UNITS = [(f'{u} ja {r}', ana(pq('150', u), rng(ivl('136', '145', unit=r))),
           marked('150', u, '136 - 145' + (f' {shown}' if shown else ''))) for u, r, shown in ONE_UNIT]
 UNITS += [(f'{v} {u} ja {r}', ana(pq(v, u), rng(ivl('136', '145', unit=r))), uncompared(v, u, f'136 - 145 {r}'))
           for u, r in TWO_UNITS for v in ('4.0', '140')]
+# The unit "1" is another unit than a real one, but not than one that names a pure number.
+UNITS += [
+    ('1 ja mmol/L', ana(pq('150', '1'), NA), uncompared('150', '1', '136 - 145 mmol/L')),
+    ('mmol/L ja 1', ana(pq('140'), rng(ivl('136', '145', unit='1'))), uncompared('140', 'mmol/L', '136 - 145')),
+    ('1 ja 1', ana(pq('150', '1'), rng(ivl('136', '145', unit='1'))), marked('150', '1', '136 - 145')),
+    ('1 ja ühikuta', ana(pq('150', '1'), rng(ivl('136', '145', unit=''))), marked('150', '1', '136 - 145')),
+    ('1 ja {ratio}', ana(pq('1.3', '1'), rng(ivl('0.9', '1.2', unit='{ratio}'))), marked('1.3', '1', '0.9 - 1.2')),
+    ('pH ja 1', ana(pq('7.4', 'pH'), rng(ivl('7.35', '7.45', unit='1'))), unmarked('7.4', 'pH', '7.35 - 7.45')),
+    ('piir 1', ana(pq('5'), rng(bounds('1', '1'))), uncompared('5', 'mmol/L', '136 - 145')),
+    ('tekst ja 1', ana(apart('21.0', '1'), FIO2), uncompared('21.0', '1', '3.5 - 7.5 %')),
+]
 UNITS += [
     ('piirides', ana(pq('4.0', 'g/L'), rng(bounds('mmol/L', 'mmol/L'))), uncompared('4.0', 'g/L', '136 - 145 mmol/L')),
     ('piirides aste', ana(pq('150', '10^9/L'), rng(bounds('10*9/L', '10*9/L'))), marked('150', '10^9/L', '136 - 145 10*9/L')),
@@ -239,11 +251,18 @@ UNITS += [
     ('suhe ja viide, nimetaja', ana(ratio(1, 80, 'mg', 'L'), rng(ratio(1, 40, 'mg', 'mL'))), uncompared('1:80', 'mg / L', '1:40 mg / mL')),
     ('suhe ja viide, üks ühik', ana(ratio(1, 80, 'mg', 'ml'), rng(ratio(1, 40, 'mg', 'mL'))), marked('1:80', 'mg / ml', '1:40 mg / mL')),
     # What says nothing, or is no quantity, is not compared by its unit, and there is nothing to add to it.
-    ('tulemuseta', ana('<value xsi:type="PQ" unit="g/L"/>', NA), ana('<value xsi:type="PQ" unit="g/L"/>', rng('<value xsi:type="ED">136 - 145 mmol/L</value>'))),
+    ('tulemuseta', ana('<value xsi:type="PQ" unit="g/L"/>', NA), ana('<value xsi:type="PQ" unit="g/L"/>', rng('<value xsi:type="CD" code="N" displayName="136 - 145 mmol/L"/>'))),
     ('kood', ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', NA),
-     ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', rng('<value xsi:type="ED">136 - 145</value>'))),
+     ana('<value xsi:type="CD" code="NEG" displayName="negatiivne"/>', rng('<value xsi:type="CD" code="N" displayName="136 - 145"/>'))),
 ]
-FIO2 = rng(ivl('3.5', '7.5', unit='%'))
+IN_WORDS = rng('<value xsi:type="ED">3.5 - 7.5</value>')
+
+
+def beside_words(v, unit=''):
+    """Drawn with the words for a result that is not compared, beside a reference written as text."""
+    return ana(text(v + ' [võrdlemata]', unit), rng(text='3.5 - 7.5'))
+
+
 TEXTS = [
     ('üle', ana(apart('21.0', '%'), FIO2), marked('21.0', '%', '3.5 - 7.5')),
     ('normis', ana(apart('5.0', '%'), FIO2), unmarked('5.0', '%', '3.5 - 7.5')),
@@ -269,6 +288,15 @@ TEXTS = [
     ('üle piiri', ana(text('&gt;100').replace('ED', 'ST'), FIO2), unread('&gt;100')),
     ('tühik', ana(text('1 000'), FIO2), unread('1 000')),
     ('alla teises ühikus', ana(apart('&lt;5', 'g/L'), FIO2), uncompared('&lt;5', 'g/L', '3.5 - 7.5 %')),
+    # A no-break space between two numbers stays a space; "INF" is a word; nothing is compared with numbers in a text.
+    ('kõva tühik', ana(text('4&#xA0;5'), FIO2), unread('4 5')),
+    ('kõva tühik arvus', ana('<value xsi:type="PQ" value="4&#xA0;5"/>'), ana('<value xsi:type="PQ" value="4 5"/>')),
+    ('kitsas tühik', ana(text('4&#x2009;5'), FIO2), unread('4&#x2009;5')),
+    ('nähtamatu', ana(text('4&#x200B;5'), FIO2), unread('4&#x200B;5')),
+    ('lõpmatus', ana(text('INF'), FIO2), unmarked('INF', '', '3.5 - 7.5')),
+    ('sõnades', ana(pq('5.0', '%'), IN_WORDS), beside_words('5.0', '%')),
+    ('sõnades tekst', ana(text('9.5'), IN_WORDS), beside_words('9.5')),
+    ('sõnades tulemuseta', ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS), ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS)),
     ('alla tekstväärtusega', ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>')),
      ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>'))),
     ('alla tekstiga', ana(text('&lt;5'), rng(text='vt markust')), ana(text('&lt;5'), rng(text='vt markust'))),
@@ -357,16 +385,14 @@ LEVELS = [
          '<entryRelationship typeCode="COMP"><procedure classCode="PROC" moodCode="EVN">'
          '<code code="AB3" codeSystem="2.16.840.1.113883.6.1" displayName="Tsiprofloksatsiin"/>'
          '<statusCode code="nullified"/>' + ana(pq('1', 'mg/L')) + '</procedure></entryRelationship>'
-         '</procedure></entryRelationship>'
-         '<entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN">'
-         '<code code="IGNORED" displayName="observation next to a procedure"/>' + ana(pq('9')) + '</observation></entryRelationship>'),
+         '</procedure></entryRelationship>'),
     proc('level-2 own value', param('bold by translation',
          '<value xsi:type="CD" code="Q" displayName="kvalitatiivne"><translation code="T" codeSystem="1.3.6.1.4.1.28284.6.2.1.267.9"/></value>',
          extra='<text>level 2 note</text>')),
 ]
 
 TEXT = [
-    proc('nbsp name', ana(pq('1 2', 'g L')), ptext='märkus nbsp'),
+    proc('nbsp name', ana(pq('12', 'g L')), ptext='märkus nbsp'),
     proc('markup &lt;b&gt; &amp; {braces}', ana(pq('3'), text='a &lt; b &amp;&amp; c &gt; d')),
     proc('quote &quot;x&quot; \'y\'', ana('<value xsi:type="ST">5 &lt; 6</value>')),
     proc('narrative', ana(pq('4'), text='rida <content>sees</content> ja <br/>edasi')),
@@ -485,6 +511,7 @@ def statuses(*codes):
 
 # Portal defects (the port refuses or corrects these, as the owner decided on 2026-12-16) and the twin each one is
 # checked beside.
+POSITIVE = '<value xsi:type="CD" code="POS" displayName="positiivne"/>'
 DEFECTS = {
     'defect-status-level1': ([proc('aborted', ana(pq('1')), status='aborted')],
                              [proc('aborted', ana(pq('1')), status='completed')]),
@@ -668,6 +695,9 @@ DEFECTS = {
     # Each analysis under its own date (row 16), whichever comes first.
     'defect-dates': (dated('AB') + dated('BA') + dated('AC') + dated('CA'), dated('AB', 1) + dated('BA', 1) + dated('AC', 1) + dated('CA', 1)),
     'defect-two-sample-days': ([twice('201404010800', '201404030800')], [twice('201404030800', '201404031200')]),
+    'defect-sub-sample-days': (
+        [proc('paneel', param('üks', ana(pq('1')), spec('201405140900')) + param('kaks', ana(pq('2')), spec('201405160900')), sample=None)],
+        [proc('paneel', param('üks', ana(pq('1')), spec('201405160800')) + param('kaks', ana(pq('2')), spec('201405160900')), sample=None)]),
     'defect-nested-units': (
         [proc('ühikud', ana(inner=deeper(pq('5')) + deeper(pq('90', 'mg/dL')) + deeper('<value xsi:type="INT" value="7"/>'))),
          proc('üks ühikuta', ana(inner=deeper(pq('5')) + deeper('<value xsi:type="INT" value="8"/>'))),
@@ -741,6 +771,18 @@ DEFECTS = {
     'defect-nested-named': (
         [proc('paneel', ana(inner=named('Naatrium', deeper(pq('147'), NA)) + named('Kaalium', deeper(pq('4.0'), K))))],
         [proc('paneel: Naatrium', ana(pq('147'), NA)), proc('paneel: Kaalium', ana(pq('4.0'), K))]),
+    # Different names are a difference too, when unit, reference and remarks are the same.
+    'defect-nested-names': (
+        [proc('paneel', ana(inner=named('DX', deeper(pq('92.2'))) + named('EX', deeper(pq('4.4')))))],
+        [proc('paneel: DX', ana(pq('92.2'))), proc('paneel: EX', ana(pq('4.4')))]),
+    # Beside a sub-analysis written as a procedure, the page leaves out one that is an observation.
+    'defect-both-kinds': (
+        [proc('paneel', antibiotic('esimene', ana(pq('140'), NA)) + param('teine', ana(pq('147'), NA)))],
+        [proc('paneel', param('esimene', ana(pq('140'), NA)) + param('teine', ana(pq('147'), NA)))]),
+    # A coded result has no place for its unit, as a text has none; "1" beside a text is no unit.
+    'defect-coded-unit': (
+        [proc('kood', ana(POSITIVE + '<value xsi:type="PQ" unit="%"/>')), proc('tekst', ana(text('21.0') + '<value xsi:type="PQ" unit="1"/>'))],
+        [proc('kood', ana(POSITIVE.replace('/>', ' unit="%"/>'))), proc('tekst', ana(text('21.0', '1')))]),
     # The analyses below follow the last of the rows, once.
     'defect-nested-once': (
         [proc('paneel', param('kaks', ana(pq('147'), NA) + ana(pq('4.0'), K) + antibiotic('all', ana(pq('1')))))],
@@ -791,9 +833,9 @@ DEFECTS = {
                                  proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
                                  culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
                                          antibiotic('mitu', ana(ref=NA + rng(text='mehed'))))],
-                                [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">5 10</value>'))),
-                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5 10</value>'))),
-                                 culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5 10</value>'))),
+                                [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">viis kuni kümme</value>'))),
+                                 proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">viis kuni kümme</value>'))),
+                                 culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">viis kuni kümme</value>'))),
                                          antibiotic('mitu', ana(ref=rng(ivl('136', '145'), 'mehed'))))]),
     # The copy is serialized with indentation, which the script reads as text inside markup.
     # The same, in a document indented at its source: the interpretation holds only white space around its markup.

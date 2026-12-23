@@ -1,0 +1,408 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Element;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
+/**
+ * HTML policy rules 26, 28 and 29: which row and which date a lab result stands under, in the older tables with a column
+ * for each day and in the shared table that has a group for each.
+ */
+class StrictLabRowsTest {
+    private static final String WORDS = "[ei saa töödelda]";
+    private static final String ONE = "20200401", TWO = "20200403";
+
+    /** The tables with a row for each analysis and parameter. */
+    static Stream<String> grids() {
+        return StrictUnitsTest.grids();
+    }
+
+    /** Those that go by the sample. */
+    static Stream<String> samples() {
+        return grids().filter(e -> e.startsWith("5."));
+    }
+
+    /** One entry of each kind that draws the shared table. */
+    static Stream<String> shared() {
+        return Stream.of("8.0/epikriis.xsl", "8.1/epikriis.xsl", "8.1/ambulatoorne.xsl", "9.0/paevaravi.xsl");
+    }
+
+    private static String sample(String day) {
+        return day == null
+                ? ""
+                : "<ext:specimen><ext:productOf><ext:process><ext:effectiveTime value=\"" + day
+                        + "\"/></ext:process></ext:productOf></ext:specimen>";
+    }
+
+    private static String time(String day) {
+        return day == null ? "" : "<effectiveTime value=\"" + day + "\"/>";
+    }
+
+    private static String code(String code, String name) {
+        return "<code" + (code == null ? "" : " code=\"" + code + "\"")
+                + (name == null ? "" : " displayName=\"" + name + "\"") + "/>";
+    }
+
+    /** An analysis of this day, with its sample of the same. */
+    private static String analysis(String code, String name, String day, String... parts) {
+        return entry(code(code, name), time(day), sample(day), parts);
+    }
+
+    private static String entry(String code, String time, String sample, String... parts) {
+        return "<entry><procedure>" + code + time + sample + String.join("", parts) + "</procedure></entry>";
+    }
+
+    /** A parameter with its reference, its result and what else it has. */
+    private static String part(String code, String reference, String value, String... more) {
+        return "<entryRelationship><observation>" + code + String.join("", more)
+                + (value == null
+                        ? ""
+                        : "<entryRelationship><observation>" + value + "</observation></entryRelationship>")
+                + (reference == null
+                        ? ""
+                        : "<referenceRange><observationRange>" + reference + "</observationRange></referenceRange>")
+                + "</observation></entryRelationship>";
+    }
+
+    private static String value(String number, String unit) {
+        return "<value value=\"" + number + "\"" + (unit == null ? "" : " unit=\"" + unit + "\"") + "/>";
+    }
+
+    private static String range(String low, String high, String unit) {
+        return "<value" + (unit == null ? "" : " unit=\"" + unit + "\"") + "><low value=\"" + low
+                + "\" inclusive=\"true\"/><high value=\"" + high + "\" inclusive=\"true\"/></value>";
+    }
+
+    private static final String OWN = code("ANA", "Analüüs");
+
+    private static org.jsoup.nodes.Document page(String entry, String... entries) throws Exception {
+        byte[] cda = StrictOwnResultTest.document(entry, entry.matches("[45].*|[67].*") ? 5 : 9, analysis -> {
+            Element first = analysis.closest("entry");
+            first.after(String.join("", entries));
+            first.remove();
+        });
+        return Jsoup.parse(
+                CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html());
+    }
+
+    /** The rows of the older table, each cell but the first between bars, and the lines after it. */
+    private static List<String> rows(String entry, String... entries) throws Exception {
+        var page = page(entry, entries);
+        Element table = null;
+        for (Element t : page.select("table"))
+            if (t.select("table").size() == 1 && t.text().contains("Referentsväärtus ja ühik")) table = t;
+        var rows = new ArrayList<String>();
+        for (Element row : table.select("tr")) {
+            List<String> cells = row.select("> td").stream().map(Element::text).toList();
+            if (cells.size() > 3 && !String.join("", cells).isBlank())
+                rows.add(String.join(" | ", cells.subList(1, cells.size()))
+                        .replace(" (!)", "")
+                        .strip());
+        }
+        for (Element line = table.nextElementSibling();
+                line != null && line.normalName().equals("p");
+                line = line.nextElementSibling()) rows.add(line.text());
+        return rows;
+    }
+
+    /** The lines of the shared table and those after it. */
+    private static List<String> groups(String entry, String... entries) throws Exception {
+        var page = page(entry, entries);
+        Element table = page.select("table").stream()
+                .filter(t -> t.select("table").size() == 1 && t.text().contains("Kinnitamise aeg"))
+                .findFirst()
+                .orElseThrow();
+        var lines = new ArrayList<String>();
+        for (Element row : table.select("tbody tr"))
+            if (row.selectFirst("th") != null) lines.add(row.text());
+            else {
+                List<String> cells =
+                        row.select("> td").stream().map(Element::text).toList();
+                lines.add(cells.get(0).replaceAll("[\\s\\u00A0]+", " ").strip()
+                        + (cells.get(1).isEmpty() ? "" : " " + cells.get(1)));
+            }
+        for (Element line = table.nextElementSibling();
+                line != null && line.normalName().equals("p");
+                line = line.nextElementSibling()) lines.add(line.text());
+        return lines;
+    }
+
+    @ParameterizedTest
+    @MethodSource("grids")
+    void anAnalysisWithAResultOfItsOwnAlsoHasARowForEachParameter(String entry) throws Exception {
+        for (String[] ranges : new String[][] {{"100", "500"}, {"100", "600"}}) {
+            var rows = rows(
+                    entry,
+                    analysis(
+                            "A",
+                            "Paneel",
+                            ONE,
+                            part(OWN, range("100", "500", "U/L"), value("700", "U/L")),
+                            part(code("X1", "Üks"), range(ranges[0], ranges[1], "U/L"), value("300", "U/L")),
+                            part(code("X2", "Kaks"), null, value("450", "U/L"))));
+            assertEquals(3, rows.size(), entry + rows);
+            assertTrue(rows.contains("Paneel |  | 100 - 500 U/L | 700"), entry + rows);
+            assertTrue(rows.contains("Paneel | Üks | " + ranges[0] + " - " + ranges[1] + " U/L | 300"), entry + rows);
+            assertTrue(rows.contains("Paneel | Kaks |  | 450 U/L"), entry + rows);
+        }
+    }
+
+    /** Also when it has no code, and when the first analysis of the code has parameters alone. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void aResultWithoutAParameterHasTheRowOfItsAnalysis(String entry) throws Exception {
+        var rows = rows(
+                entry,
+                analysis("A", "Paneel", ONE, part(code("X1", "Üks"), null, value("300", null))),
+                analysis("A", "Paneel", TWO, part(code(null, null), null, value("700", null))));
+        assertEquals(2, rows.size(), entry + rows);
+        assertTrue(rows.contains("Paneel | Üks |  | 300 |"), entry + rows);
+        assertTrue(rows.contains("Paneel |  |  |  | 700"), entry + rows);
+    }
+
+    @ParameterizedTest
+    @MethodSource("grids")
+    void eachNameOfACodeHasItsRows(String entry) throws Exception {
+        String reference = range("1", "9", "g/L");
+        var rows = rows(
+                entry,
+                analysis("A", "Naatrium", ONE, part(OWN, reference, value("2", "g/L"))),
+                analysis("A", "Kaalium", TWO, part(OWN, reference, value("3", "g/L"))),
+                analysis("A", " naatrium", TWO, part(OWN, reference, value("4", "g/L"))),
+                analysis(
+                        "B",
+                        "Paneel",
+                        ONE,
+                        part(code("P", "üks"), reference, value("5", "g/L")),
+                        part(code("P", "kaks"), reference, value("6", "g/L"))));
+        assertEquals(4, rows.size(), entry + rows);
+        assertTrue(rows.stream().anyMatch(r -> r.equalsIgnoreCase("Naatrium |  | 1 - 9 g/L | 2 | 4")), entry + rows);
+        assertTrue(rows.contains("Kaalium |  | 1 - 9 g/L |  | 3"), entry + rows);
+        assertTrue(rows.contains("Paneel | üks | 1 - 9 g/L | 5 |"), entry + rows);
+        assertTrue(rows.contains("Paneel | kaks | 1 - 9 g/L | 6 |"), entry + rows);
+    }
+
+    /** Two names at once, or none where the code has one elsewhere: the words stand for the name, beside the result. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void aNameInDoubtIsNotGuessed(String entry) throws Exception {
+        var rows = rows(
+                entry,
+                entry(
+                        code("A", "Naatrium") + code("A", "Kaalium"),
+                        time(ONE),
+                        sample(ONE),
+                        part(OWN, null, value("2", null))),
+                analysis("B", "Paneel", ONE, part(code("P", "üks"), null, value("5", null))),
+                analysis("B", "Paneel", ONE, part(code("P", null), null, value("6", null))),
+                analysis("C", null, ONE, part(OWN, null, value("7", null))));
+        assertEquals(4, rows.size(), entry + rows);
+        assertTrue(rows.contains(WORDS + " |  |  | 2"), entry + rows);
+        assertTrue(rows.contains("Paneel | üks |  | 5"), entry + rows);
+        assertTrue(rows.contains("Paneel | " + WORDS + " |  | 6"), entry + rows);
+        // As published: no other name to take it for.
+        assertTrue(rows.contains("|  |  | 7"), entry + rows);
+    }
+
+    /** The parameter of one analysis is not drawn beside the reference that another one has for it. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void aParameterOfTwoAnalysesHasNoRowWithTheReferenceOfTheOther(String entry) throws Exception {
+        String parameter = code("P", "osa");
+        var rows = rows(
+                entry,
+                analysis("A", "Veri", ONE, part(parameter, range("1", "2", "g/L"), value("1.5", "g/L"))),
+                analysis("B", "Uriin", ONE, part(parameter, range("7", "9", "g/L"), value("8", "g/L"))),
+                analysis("C", "Liikvor", ONE, part(parameter, range("3", "4", "g/L"), null)));
+        assertTrue(rows.contains("Veri | osa | 1 - 2 g/L | 1.5"), entry + rows);
+        assertTrue(rows.contains("Uriin | osa | 7 - 9 g/L | 8"), entry + rows);
+        assertTrue(rows.stream().noneMatch(r -> r.startsWith("Liikvor | osa | 1")), entry + rows);
+        assertEquals(entry.startsWith("4.") ? 2 : 3, rows.size(), entry + rows);
+    }
+
+    @ParameterizedTest
+    @MethodSource("grids")
+    void theUnitStandsAfterTheNumberWhereverTheRowShowsNone(String entry) throws Exception {
+        String text = "<value xsi:type=\"ED\">norm</value>";
+        for (String reference : new String[] {null, range("1", "9", null), text}) {
+            var rows = rows(entry, analysis("A", "Naatrium", ONE, part(OWN, reference, value("5", "g/L"))));
+            assertEquals(1, rows.size(), entry + rows);
+            assertTrue(rows.get(0).matches("Naatrium \\|  \\| .*\\| 5 g/L.*"), entry + rows);
+        }
+        // The bounds alone have it: the same reference as one that has it on the value, so one row.
+        var rows = rows(
+                entry,
+                analysis(
+                        "A",
+                        "Naatrium",
+                        ONE,
+                        part(
+                                OWN,
+                                "<value><low value=\"1\" unit=\"g/L\" inclusive=\"true\"/><high value=\"9\" unit=\"g/L\""
+                                        + " inclusive=\"true\"/></value>",
+                                value("5", "g/L"))),
+                analysis("A", "Naatrium", TWO, part(OWN, range("1", "9", "g/L"), value("6", "g/L"))));
+        assertEquals(List.of("Naatrium |  | 1 - 9 | 5 g/L | 6 g/L"), rows, entry);
+        // The unit in a value of its own, before a number that has none.
+        assertEquals(
+                List.of("Naatrium |  |  | 700 g/L"),
+                rows(
+                        entry,
+                        analysis("A", "Naatrium", ONE, part(OWN, null, "<value unit=\"g/L\"/>" + value("700", null)))),
+                entry);
+    }
+
+    /** Units that cannot be read refuse the document in their own words, also where they make the key of a row. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void unitsThatCannotBeReadAreRefusedByName(String entry) throws Exception {
+        String two = "<value><low value=\"1\" unit=\"g/L\"/><high value=\"9\" unit=\"mmol/L\"/></value>";
+        for (String[] one : new String[][] {
+            {two, value("5", "g/L")},
+            {range("1", "9", "g/L"), two},
+            {range("1", "9", "g/L"), "<value xsi:type=\"ED\">5</value><value unit=\"g/L\"/><value unit=\"mmol/L\"/>"}
+        }) {
+            String outcome;
+            try {
+                outcome = String.valueOf(rows(entry, analysis("A", "Naatrium", ONE, part(OWN, one[0], one[1]))));
+            } catch (org.helex.forge.cda.CdaXmlException refused) {
+                outcome = refused.getMessage();
+            }
+            assertEquals("UNSAFE_FIDELITY", outcome, entry + one[0] + one[1]);
+        }
+    }
+
+    /** A result without a place stands after the table with its name, and the others keep theirs. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void aResultWithoutADateIsNamedAfterTheTable(String entry) throws Exception {
+        assertEquals(
+                List.of("Naatrium |  |  | 2", "Kaalium: " + WORDS, "Paneel: osa: " + WORDS),
+                rows(
+                                entry,
+                                analysis("A", "Naatrium", ONE, part(OWN, null, value("2", null))),
+                                analysis("B", "Kaalium", null, part(OWN, null, value("3", null))),
+                                analysis("C", "Paneel", ONE, part(code("P", "osa"), null, null, value("4", null))))
+                        .stream()
+                        .filter(r -> !r.startsWith("Paneel |") && !r.startsWith("Kaalium |"))
+                        .toList(),
+                entry);
+    }
+
+    /** One part sampled on another day has the words for its date to be wrong; the others keep theirs. */
+    @ParameterizedTest
+    @MethodSource("samples")
+    void aPartWithASampleOfAnotherDayHasTheWords(String entry) throws Exception {
+        assertEquals(
+                List.of("Paneel | kaks |  | " + WORDS, "Paneel | sama |  | 5", "Paneel | üks |  | 4"),
+                rows(
+                        entry,
+                        analysis(
+                                "A",
+                                "Paneel",
+                                ONE,
+                                part(code("P1", "üks"), null, value("4", null)),
+                                part(code("P2", "sama"), null, value("5", null), sample(ONE)),
+                                part(code("P3", "kaks"), null, value("6", null), sample(TWO)))),
+                entry);
+        // Samples of two days on the analysis: the words in the columns of both, and none for another analysis.
+        assertEquals(
+                List.of("Naatrium |  |  | " + WORDS + " | " + WORDS, "Paneel |  |  | 7 |"),
+                rows(
+                        entry,
+                        entry(
+                                code("A", "Naatrium"),
+                                time(ONE),
+                                sample(ONE) + sample(TWO),
+                                part(OWN, null, value("6", null))),
+                        analysis("B", "Paneel", ONE, part(OWN, null, value("7", null)))),
+                entry);
+    }
+
+    private static final String FIRST = "Proovi kuupäev: 01.04.2020",
+            THIRD = "Proovi kuupäev: 03.04.2020",
+            UNKNOWN = "Proovi kuupäev: " + WORDS;
+
+    @ParameterizedTest
+    @MethodSource("shared")
+    void aGroupHasTheDayOfItsSamplesOrTheWords(String entry) throws Exception {
+        String one = code("P1", "üks"), two = code("P2", "kaks"), panel = code("A", "Paneel");
+        String r1 = value("1", null), r2 = value("2", null);
+        String[][] cases = {
+            // Every result has a sample of one day, or that of the analysis.
+            {FIRST, entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2, sample(ONE)))},
+            {FIRST, entry(panel, time(TWO), sample(ONE), part(one, null, r1), part(two, null, r2, time(TWO)))},
+            // Of two days.
+            {UNKNOWN, entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2, sample(TWO)))},
+            {UNKNOWN, entry(panel, "", sample(ONE), part(one, null, r1), part(two, null, r2, sample(TWO)))},
+            // One without a sample is of the day of the analysis, or of none.
+            {FIRST, entry(panel, time(ONE), "", part(one, null, r1, sample(ONE)), part(two, null, r2))},
+            {UNKNOWN, entry(panel, time(TWO), "", part(one, null, r1, sample(ONE)), part(two, null, r2))},
+            {UNKNOWN, entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2))},
+            {UNKNOWN, entry(panel, "", "", part(one, null, r1, sample(ONE)), part(two, null, r2, time(TWO)))},
+            // Without any sample: the day of the parts with a result, never of one without.
+            {FIRST, entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2, time(ONE)))},
+            {UNKNOWN, entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2, time(TWO)))},
+            {FIRST, entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, null, time(TWO)))},
+            {UNKNOWN, entry(panel, "", "", part(one, null, r1), part(two, null, null, time(TWO)))},
+            // The day of a part without any is not that of another.
+            {UNKNOWN, entry(panel, "", "", part(one, null, r1, time(ONE)), part(two, null, r2))},
+            // A sample that took a while.
+            {FIRST, entry(panel, "", took(ONE, ONE), part(one, null, r1), part(two, null, r2))},
+            {UNKNOWN, entry(panel, "", took(ONE, TWO), part(one, null, r1), part(two, null, r2))}
+        };
+        for (String[] c : cases) {
+            var lines = groups(entry, c[1]);
+            assertEquals(c[0], lines.get(0), entry + c[1]);
+            assertTrue(lines.contains("üks 1"), entry + lines);
+            assertEquals(c[1].contains("\"2\""), lines.contains("kaks 2"), entry + lines);
+        }
+        // The other analysis keeps its day.
+        assertEquals(
+                List.of(THIRD, "Naatrium 3", UNKNOWN, "Paneel", "üks 1", "kaks 2"),
+                groups(entry, cases[2][1], analysis("B", "Naatrium", TWO, part(OWN, null, value("3", null)))),
+                entry);
+    }
+
+    private static String took(String from, String to) {
+        return sample(ONE)
+                .replace(
+                        "<ext:effectiveTime value=\"" + ONE + "\"/>",
+                        "<ext:effectiveTime><ext:low value=\"" + from + "\"/><ext:high value=\"" + to
+                                + "\"/></ext:effectiveTime>");
+    }
+
+    /** The published page looks for results in the analyses of a section alone. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void aResultInNoAnalysisIsNamedAfterTheTable(String entry) throws Exception {
+        assertEquals(
+                List.of(FIRST, "Naatrium 3", "Kaalium: " + WORDS, WORDS),
+                groups(
+                        entry,
+                        analysis("B", "Naatrium", ONE, part(OWN, null, value("3", null))),
+                        "<entry><observation>" + code("K", "Kaalium") + value("4", null) + "</observation></entry>",
+                        "<entry><organizer><component><observation>" + value("5", null)
+                                + "</observation></component></organizer></entry>"),
+                entry);
+    }
+
+    /** A single result whose observation has a name of its own is not that of its analysis. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void theNameOfAResultStandsBesideThatOfItsAnalysis(String entry) throws Exception {
+        String deeper = "<entryRelationship><observation>" + code("DX", "suhkur") + value("92", null)
+                + "</observation></entryRelationship>";
+        assertEquals(
+                List.of(FIRST, "Paneel", "osa: suhkur 92"),
+                groups(entry, analysis("A", "Paneel", ONE, part(code("P", "osa"), null, null, deeper))),
+                entry);
+    }
+}

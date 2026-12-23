@@ -116,9 +116,14 @@ final class StrictEvidence {
                                         + "</xsl:stylesheet>"),
                                 "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
                         // The functions for units replace nothing of the page, and the instrumented stylesheet calls
-                        // them.
-                        : entry.modules().equals(java.util.List.of("strict/units.xsl"))
-                                ? StrictRender.wrapper(entry)
+                        // them. A lab module would replace the published table.
+                        : entry.modules().contains("strict/units.xsl")
+                                ? new StreamSource(
+                                        new java.io.StringReader("<xsl:stylesheet version=\"3.0\""
+                                                + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import"
+                                                + " href=\"" + file
+                                                + "\"/><xsl:include href=\"../strict/units.xsl\"/></xsl:stylesheet>"),
+                                        "forge-strict:/" + name.substring(0, name.lastIndexOf('/') + 1) + "units.xsl")
                                 : resolver.resolve(file, "forge-strict:/" + name));
         var transformer = templates.newTransformer();
         transformer.setParameter(StrictInstrumenter.NONCE_PARAM, nonce);
@@ -235,6 +240,7 @@ final class StrictEvidence {
                 for (var value : pathologyValues(strict, heading)) value.empty();
                 pathologyHeading(strict, heading).forEach(Element::empty);
             }
+        if (name.equals("4.0/epikriis.xsl")) removeAddedResults(page, strict);
         number(page);
         number(strict);
         assertEquals(
@@ -256,6 +262,15 @@ final class StrictEvidence {
                             + "\", on the screen under \""
                             + (cell.getValue() == null ? "" : cell.getValue().text()) + "\"");
         }
+    }
+
+    /** The rows for results that are no number, which the page of 4.0 leaves out (HTML policy rule 28). */
+    private static void removeAddedResults(Document page, Document strict) {
+        java.util.function.Function<Element, String> analysis = row -> String.join(
+                "|", row.select("> td").stream().limit(3).map(Element::text).toList());
+        String rows = "tr:has(> td:nth-child(4))";
+        var published = page.select(rows).stream().map(analysis).toList();
+        for (Element row : strict.select(rows)) if (!published.contains(analysis.apply(row))) row.remove();
     }
 
     static final String PATHOLOGY = "h2:containsOwn(Patoloogia uuringud) ~ table";
