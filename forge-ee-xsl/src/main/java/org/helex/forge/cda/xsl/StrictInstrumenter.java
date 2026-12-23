@@ -271,7 +271,8 @@ final class StrictInstrumenter {
         // After the variables of each row.
         units.forEach((record, site) -> units(site, record));
         guardOneTime(oneTime);
-        referencesOfFirstAnswers(root);
+        // With the units, which the page without what strict adds does not have either.
+        if (!units.isEmpty()) referencesOfFirstAnswers(root);
         guardPairs(root);
         guardFirst(root);
         wordsForDenied(root);
@@ -1630,8 +1631,7 @@ final class StrictInstrumenter {
 
     /**
      * The table for the first versions of an answer prints a reference written as a text alone, too. One written as bounds
-     * stands there after it (rule 21); beside another one as a text the words do, for one of them would be missing. This
-     * needs no record: it holds for every page with such a table.
+     * stands there after it (rule 21); beside another one as a text the words do, for one of them would be missing.
      */
     private static void referencesOfFirstAnswers(Element root) {
         for (Element given : instructions(root, "with-param")) {

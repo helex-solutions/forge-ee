@@ -317,7 +317,8 @@ class StrictDeniedTest {
         Document page = page(cda);
         StrictEvidence.removeRest(page);
         return String.join(
-                "\n", page.body().getAllElements().stream().map(Element::ownText).toList());
+                "\n",
+                page.body().getAllElements().stream().map(Element::ownText).toList());
     }
 
     private static String difference(String one, String other) {

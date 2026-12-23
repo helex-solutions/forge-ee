@@ -102,14 +102,13 @@
   <!-- The day and the hour as shown. A day that no calendar has, as 20149999, is refused as one that cannot be read. -->
   <xsl:function name="fl:sure-time" as="xs:string">
     <xsl:param name="value" as="xs:string"/>
-    <xsl:sequence select="if (fu:impossible($value)) then fl:refuse('a day that no calendar has') else fl:date(fl:bmp($value), true())"/>
+    <xsl:sequence select="if ($value = $fl:SEVERAL or fu:impossible($value)) then fl:refuse('a day that no calendar has') else fl:date(fl:bmp($value), true())"/>
   </xsl:function>
 
-  <!-- The times of one specimen; both ends of one that took a while. -->
+  <!-- The times of one specimen, read as the shared table does: both ends of one that took a while, and no time when an end is missing. -->
   <xsl:function name="fl:specimen-times" as="xs:string*">
     <xsl:param name="specimen" as="element()"/>
-    <xsl:variable name="time" select="fl:path($specimen, 'ext:productOf/ext:process/ext:effectiveTime')"/>
-    <xsl:sequence select="distinct-values(($time, ('low', 'ext:low', 'high', 'ext:high') ! fl:kids($time, .)) ! string(fl:attr(., 'value'))[normalize-space(.) != ''])"/>
+    <xsl:sequence select="distinct-values(fl:times(fl:path($specimen, 'ext:productOf/ext:process/ext:effectiveTime')))"/>
   </xsl:function>
 
   <!-- Whether something of a specimen has a code and no name, which the page leaves out without a word. -->

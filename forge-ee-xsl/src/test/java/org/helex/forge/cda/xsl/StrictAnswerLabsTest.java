@@ -252,13 +252,16 @@ class StrictAnswerLabsTest {
     void aTimeThatCannotBeReadGivesWayAlone(String entry) throws Exception {
         // Letters, and a day that no calendar has.
         for (String time : List.of("2020ab", "20149999")) {
-        Document page = page(entry, analysis(TIME + specimen("P71", time), result(NUMBER, "")));
-        assertTrue(page.text().contains("Proovinõu ID: P71, Võetud: " + WORDS), page.text());
-        assertTrue(cells(page).contains("7497"));
-        Document confirmed = page(
-                entry, analysis("<effectiveTime value=\"" + time + "\"/>" + specimen("P71", "20200403"), result(NUMBER, "")));
-        assertTrue(cells(confirmed).contains("7497"));
-        assertTrue(cells(confirmed).stream().anyMatch(cell -> cell.contains(WORDS)));
+            Document page = page(entry, analysis(TIME + specimen("P71", time), result(NUMBER, "")));
+            assertTrue(page.text().contains("Proovinõu ID: P71, Võetud: " + WORDS), page.text());
+            assertTrue(cells(page).contains("7497"));
+            Document confirmed = page(
+                    entry,
+                    analysis(
+                            "<effectiveTime value=\"" + time + "\"/>" + specimen("P71", "20200403"),
+                            result(NUMBER, "")));
+            assertTrue(cells(confirmed).contains("7497"));
+            assertTrue(cells(confirmed).stream().anyMatch(cell -> cell.contains(WORDS)));
         }
     }
 
@@ -313,13 +316,13 @@ class StrictAnswerLabsTest {
     @ParameterizedTest
     @MethodSource("answers")
     void theInterpretationOfAWithdrawnResultIsWithdrawn(String entry) throws Exception {
-        String said = result(
-                NUMBER,
-                        "<interpretationCode><originalText>tõlgendus 7</originalText></interpretationCode>")
-                + "<entryRelationship><act><text>hemolüüs 7</text></act></entryRelationship>";
+        String said =
+                result(NUMBER, "<interpretationCode><originalText>tõlgendus 7</originalText></interpretationCode>")
+                        + "<entryRelationship><act><text>hemolüüs 7</text></act></entryRelationship>";
         for (String status : List.of("completed", "nullified", "\u00a0Nullified ")) {
             boolean valid = status.equals("completed");
-            String text = page(entry, analysis("", said).replace("completed", status)).text();
+            String text =
+                    page(entry, analysis("", said).replace("completed", status)).text();
             assertEquals(valid, text.contains("tõlgendus 7"), text);
             assertEquals(valid, text.contains("7497"), text);
             assertEquals(!valid, text.contains("tühistatud"), text);
@@ -347,6 +350,31 @@ class StrictAnswerLabsTest {
         }
     }
 
+    /** A sample that took a while has a day when it began and ended on it; without one end nobody can tell. */
+    @ParameterizedTest
+    @MethodSource("answers")
+    void aSampleThatTookAWhileHasTheDayOfBothEnds(String entry) throws Exception {
+        String low = "<ext:low value=\"202004030800\"/>", high = "<ext:high value=\"202004031000\"/>";
+        var ways = java.util.Map.of(
+                low + high,
+                "Võetud: 03.04.2020",
+                low + high.replace("0403", "0404"),
+                "Võetud: " + WORDS,
+                low,
+                "Võetud: " + WORDS,
+                high,
+                "Võetud: " + WORDS);
+        for (var way : ways.entrySet()) {
+            String sample = specimen("P71", "")
+                    .replace(
+                            "<ext:effectiveTime value=\"\"/>",
+                            "<ext:effectiveTime>" + way.getKey() + "</ext:effectiveTime>");
+            String text =
+                    page(entry, analysis(TIME + sample, result(NUMBER, ""))).text();
+            assertTrue(text.contains(way.getValue()) && text.contains("7497"), way.getKey() + text);
+        }
+    }
+
     /** The table for the first two versions of a document writes one value; a second is not lost without a sign. */
     @ParameterizedTest
     @MethodSource("oldTables")
@@ -358,8 +386,9 @@ class StrictAnswerLabsTest {
             {"<value/>", "<value>7498</value>"},
             {"<value unit=\"g/L\"/>", "<value>7498</value>"}
         }) {
-            String parameter = "<specimen><specimenRole><specimenPlayingEntity><code code=\"P7\" displayName=\"Osa 7\"/>"
-                    + "</specimenPlayingEntity></specimenRole></specimen>";
+            String parameter =
+                    "<specimen><specimenRole><specimenPlayingEntity><code code=\"P7\" displayName=\"Osa 7\"/>"
+                            + "</specimenPlayingEntity></specimenRole></specimen>";
             for (String below : List.of(
                     result(two[0], "") + result(two[1], ""),
                     result(two[0] + two[1], ""),
@@ -371,7 +400,8 @@ class StrictAnswerLabsTest {
                 assertFalse(text.contains("74977498"), where);
             }
             // One value alone is shown, and nothing is said of it.
-            String alone = page(entry, version, analysis(TIME, result(two[1], ""))).text();
+            String alone =
+                    page(entry, version, analysis(TIME, result(two[1], ""))).text();
             assertTrue(alone.contains("7498") && !alone.contains(WORDS), entry + " " + version + " " + alone);
         }
     }
@@ -403,9 +433,7 @@ class StrictAnswerLabsTest {
     }
 
     static Stream<Arguments> oldTables() {
-        return Stream.concat(
-                        Stream.of("6.0/vastusSaatekirjale.xsl", "7.0/vastusSaatekirjale.xsl"),
-                        answers())
+        return Stream.concat(Stream.of("6.0/vastusSaatekirjale.xsl", "7.0/vastusSaatekirjale.xsl"), answers())
                 .flatMap(entry -> Stream.of(1, 2).map(version -> Arguments.of(entry, version)));
     }
 

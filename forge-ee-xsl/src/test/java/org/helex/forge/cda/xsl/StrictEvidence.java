@@ -139,7 +139,10 @@ final class StrictEvidence {
     private static boolean writePlaces(Document page, String nonce) {
         var places = page.select("[" + StrictInstrumenter.MARKER + "=" + nonce + ":" + StrictParts.PLACE + "]");
         places.forEach(place -> place.replaceWith(new org.jsoup.nodes.TextNode(StrictParts.Words.EST.part)));
-        return !places.isEmpty();
+        // The reference of a row is written as a text first, and so are the words for it.
+        var cells = page.select("td:contains(" + nonce + "):not(:has(td))");
+        cells.forEach(cell -> cell.text(StrictParts.Words.EST.part));
+        return !places.isEmpty() || !cells.isEmpty();
     }
 
     /** Takes these lines from the strict page, with the line at the top that tells of them. */
@@ -193,7 +196,10 @@ final class StrictEvidence {
                 path -> CdaStylesheets.class.getResourceAsStream(CdaStylesheets.XSL_ROOT + path),
                 (path, bytes, systemId) -> {
                     var records = entry.recordsFor(path).stream()
-                            .filter(r -> always || !r.action().addsToThePage())
+                            .filter(r -> always
+                                    || !r.action().addsToThePage()
+                                    // The columns are compared with what these write in them.
+                                    || attributes && r.action() == StrictCatalogue.Action.UNITS)
                             .map(r -> attributes ? r : withoutAttributeResult(r))
                             .toList();
                     boolean entryModule = path.equals(name);

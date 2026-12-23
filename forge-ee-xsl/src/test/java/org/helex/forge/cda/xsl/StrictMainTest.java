@@ -148,7 +148,7 @@ class StrictMainTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"cancelled", "Cancelled", "nullified"})
+    @ValueSource(strings = {"cancelled", "Cancelled", "nullified", "\u00a0nullified\u00a0"})
     void aCancelledEntryIsNoFact(String status) throws Exception {
         Page page = render(
                 "8.0/main.xsl",

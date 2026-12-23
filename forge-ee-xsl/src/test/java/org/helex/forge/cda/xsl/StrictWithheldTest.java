@@ -204,7 +204,10 @@ class StrictWithheldTest {
                         Document cda = parsed(page.cda());
                         Element e = cda.select(STATEMENTS).get(i);
                         boolean inner = e.selectFirst("> code[code=ANA]") != null;
-                        boolean table = !old && !inner && !e.normalName().equals("act") && status.toLowerCase().contains("nullified");
+                        boolean table = !old
+                                && !inner
+                                && !e.normalName().equals("act")
+                                && status.toLowerCase().contains("nullified");
                         sign(e);
                         e.select("> statusCode").remove();
                         e.appendElement("statusCode").attr("code", status);
@@ -944,9 +947,8 @@ class StrictWithheldTest {
         var unread = java.util.Map.of(
                 "answer", List.of(deeper.formatted(number), deeper.formatted(text), deeper.formatted(coded)),
                 "birth",
-                        List.of(
-                                deeper.formatted(
-                                        "<entryRelationship>" + result.formatted(text) + "</entryRelationship>")));
+                        List.of(deeper.formatted(
+                                "<entryRelationship>" + result.formatted(text) + "</entryRelationship>")));
         for (String entry : Stream.concat(BIRTHS.stream(), ANSWERS.stream()).toList()) {
             boolean birth = BIRTHS.contains(entry);
             String kind = birth ? "birth" : "answer";

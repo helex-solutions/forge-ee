@@ -56,8 +56,7 @@ class StrictAttributeResultsTest {
         for (StrictPages.Page page : pages()) {
             var document = document(page);
             // A document without a type of its own has no versions; the general stylesheet draws it.
-            if (!document.select(LAB).isEmpty()
-                    && document.selectFirst("ClinicalDocument > templateId") != null)
+            if (!document.select(LAB).isEmpty() && document.selectFirst("ClinicalDocument > templateId") != null)
                 documents.putIfAbsent(page.entry(), document);
         }
         var drawn = documents.entrySet().parallelStream()
@@ -154,8 +153,7 @@ class StrictAttributeResultsTest {
         var documents = new TreeMap<String, Document>();
         for (StrictPages.Page page : pages()) {
             var document = document(page);
-            if (!document.select(LAB).isEmpty()
-                    && document.selectFirst("ClinicalDocument > templateId") != null)
+            if (!document.select(LAB).isEmpty() && document.selectFirst("ClinicalDocument > templateId") != null)
                 documents.putIfAbsent(page.entry(), document);
         }
         return documents;

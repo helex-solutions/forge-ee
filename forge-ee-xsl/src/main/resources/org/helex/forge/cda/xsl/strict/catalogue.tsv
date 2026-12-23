@@ -3905,7 +3905,7 @@ select	8.0/tsk_t.xsl	id-prefix	print-
 entry	8.0/vastusSaatekirjale.xsl	pilot	classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on published samples
 resource	8.0/vastusSaatekirjale.xsl	8.0/vastusSaatekirjale.xsl	028ce16541dac5f4dfa2f1c38ed323913630df729b4f34dfe0ee3176c569ff8e
 resource	8.0/vastusSaatekirjale.xsl	strict/units.xsl	0cfed83ef9478cf9fa8470d2917fd71ce5cbfda3335cf0d8121cc0e3ec9c00f6
-resource	8.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	828888859020446ed903369612ce983219401aa09d1cf5166bb235e515cd350e
+resource	8.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	d8f59cb3192a69c307e3759db575c4005913cd63eb2c6960ff2561c4edac81f3
 resource	8.0/vastusSaatekirjale.xsl	strict/labs.xsl	fbecaa916658f1a0be518ad7bd9d5cb8017c719ff731c4eef2fda87accf0e8a2
 resource	8.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	4bebd821b8ebc206fd34a7e4e5b5808211abe3116485a3c3d042ec6b64b8fdf9
 hide	8.0/vastusSaatekirjale.xsl	class	show-in-print
@@ -4840,7 +4840,7 @@ select	8.1/tsk_t.xsl	id-prefix	print-
 entry	8.1/vastusSaatekirjale.xsl	pilot	classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on published samples
 resource	8.1/vastusSaatekirjale.xsl	8.1/vastusSaatekirjale.xsl	0d7e9d6e32e8b0ad645f26cbb4cc46889f2a1f4489dfc8ff284ee2735d9b27e2
 resource	8.1/vastusSaatekirjale.xsl	strict/units.xsl	0cfed83ef9478cf9fa8470d2917fd71ce5cbfda3335cf0d8121cc0e3ec9c00f6
-resource	8.1/vastusSaatekirjale.xsl	strict/labs-answer.xsl	828888859020446ed903369612ce983219401aa09d1cf5166bb235e515cd350e
+resource	8.1/vastusSaatekirjale.xsl	strict/labs-answer.xsl	d8f59cb3192a69c307e3759db575c4005913cd63eb2c6960ff2561c4edac81f3
 resource	8.1/vastusSaatekirjale.xsl	strict/labs.xsl	fbecaa916658f1a0be518ad7bd9d5cb8017c719ff731c4eef2fda87accf0e8a2
 resource	8.1/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	4bebd821b8ebc206fd34a7e4e5b5808211abe3116485a3c3d042ec6b64b8fdf9
 hide	8.1/vastusSaatekirjale.xsl	class	show-in-print
@@ -6563,7 +6563,7 @@ select	9.0/tsk_t.xsl	id-prefix	print-
 entry	9.0/vastusSaatekirjale.xsl	pilot	classification proposed 2026-12-22 for the owner's approval with the pull request that adds it; verified on published samples
 resource	9.0/vastusSaatekirjale.xsl	9.0/vastusSaatekirjale.xsl	0d7e9d6e32e8b0ad645f26cbb4cc46889f2a1f4489dfc8ff284ee2735d9b27e2
 resource	9.0/vastusSaatekirjale.xsl	strict/units.xsl	0cfed83ef9478cf9fa8470d2917fd71ce5cbfda3335cf0d8121cc0e3ec9c00f6
-resource	9.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	828888859020446ed903369612ce983219401aa09d1cf5166bb235e515cd350e
+resource	9.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	d8f59cb3192a69c307e3759db575c4005913cd63eb2c6960ff2561c4edac81f3
 resource	9.0/vastusSaatekirjale.xsl	strict/labs.xsl	fbecaa916658f1a0be518ad7bd9d5cb8017c719ff731c4eef2fda87accf0e8a2
 resource	9.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	4bebd821b8ebc206fd34a7e4e5b5808211abe3116485a3c3d042ec6b64b8fdf9
 hide	9.0/vastusSaatekirjale.xsl	class	show-in-print
