@@ -36,13 +36,15 @@ class StrictStatusTest {
         var seen = new ConcurrentSkipListSet<String>();
         var wrong = new ConcurrentSkipListSet<String>();
         new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root)
-                .pages.parallelStream().filter(page -> !page.entry().matches(NOT_YET)).forEach(page -> {
-                    try {
-                        check(page.entry(), page.cda(), seen, wrong);
-                    } catch (Exception failure) {
-                        wrong.add(page.entry() + " " + page.name() + " " + failure);
-                    }
-                });
+                .pages.parallelStream()
+                        .filter(page -> !page.entry().matches(NOT_YET))
+                        .forEach(page -> {
+                            try {
+                                check(page.entry(), page.cda(), seen, wrong);
+                            } catch (Exception failure) {
+                                wrong.add(page.entry() + " " + page.name() + " " + failure);
+                            }
+                        });
         assertEquals("", String.join("\n", wrong));
         for (String entry : List.of(
                 "9.0/main.xsl",
