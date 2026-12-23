@@ -271,6 +271,7 @@ final class StrictInstrumenter {
         // After the variables of each row.
         units.forEach((record, site) -> units(site, record));
         guardOneTime(oneTime);
+        referencesOfFirstAnswers(root);
         guardPairs(root);
         guardFirst(root);
         wordsForDenied(root);
@@ -1621,6 +1622,47 @@ final class StrictInstrumenter {
         // The cell of a result repeats the reference as its title; the words there would take the result with them.
         if ("{$spec}".equals(cell.getAttribute("title")))
             cell.setAttribute("title", "{if (contains($spec, $" + NONCE_PARAM + ")) then '' else $spec}");
+    }
+
+    /** The way to the texts that the table for the first versions of an answer writes as the reference of a row. */
+    private static final Pattern REFERENCE_AS_TEXT =
+            Pattern.compile("(.*urn:referenceRange/urn:observationRange)/urn:text");
+
+    /**
+     * The table for the first versions of an answer prints a reference written as a text alone, too. One written as bounds
+     * stands there after it (rule 21); beside another one as a text the words do, for one of them would be missing. This
+     * needs no record: it holds for every page with such a table.
+     */
+    private static void referencesOfFirstAnswers(Element root) {
+        for (Element given : instructions(root, "with-param")) {
+            Matcher texts = REFERENCE_AS_TEXT.matcher(given.getAttribute("select"));
+            Element call = (Element) given.getParentNode();
+            if (!"ref".equals(given.getAttribute("name"))
+                    || !texts.matches()
+                    || !(call.getParentNode() instanceof Element spec)
+                    || !"spec".equals(spec.getAttribute("name"))) continue;
+            String written = VISIBLE.formatted("string(.)"), ranges = texts.group(1);
+            String bare = ranges + "[not(urn:text[" + written + "])]/urn:value";
+            String shown = UNITS + "bounds-shown(" + bare + ")";
+            Element bounds = instruction(call, "value-of", "select", shown);
+            spec.insertBefore(bounds, call.getNextSibling());
+            giveWayWhen(
+                    bounds,
+                    "empty(" + shown + ") or " + shown + " != '' and exists(" + ranges + "/urn:text[" + written + "])",
+                    "a reference that its table cannot show");
+            for (Element cell : cellsAfter(spec))
+                if ("{$spec}".equals(cell.getAttribute("title")))
+                    cell.setAttribute("title", "{if (contains($spec, $" + NONCE_PARAM + ")) then '' else $spec}");
+        }
+    }
+
+    private static List<Element> cellsAfter(Element variable) {
+        List<Element> cells = new java.util.ArrayList<>();
+        for (Node n = nextElement(variable); n != null; n = nextElement(n)) {
+            var found = ((Element) n).getElementsByTagNameNS("*", "td");
+            for (int i = 0; i < found.getLength(); i++) cells.add((Element) found.item(i));
+        }
+        return cells;
     }
 
     private static Element instruction(Element site, String name, String attribute, String expression) {

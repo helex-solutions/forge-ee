@@ -376,6 +376,32 @@ class StrictAnswerLabsTest {
         }
     }
 
+    /** That table prints a reference as a text alone; one written as bounds would be missing without a sign. */
+    @ParameterizedTest
+    @MethodSource("oldTables")
+    void theReferenceOfTheOldestTableIsNotLost(String entry, int version) throws Exception {
+        String parameter = "<specimen><specimenRole><specimenPlayingEntity><code code=\"P7\" displayName=\"Osa 7\"/>"
+                + "</specimenPlayingEntity></specimenRole></specimen>";
+        String text = "<referenceRange><observationRange><text>2 - 8</text></observationRange></referenceRange>";
+        var references = new java.util.LinkedHashMap<String, String>();
+        references.put(range("3.5", "7.5", "g/L"), "3.5 - 7.5 g/L");
+        references.put(text, "2 - 8");
+        references.put(range("3.5", "7.5", "g/L").replace("</value>", "</value><text>2 - 8</text>"), "2 - 8");
+        references.put(range("3.5", "7.5", "g/L") + range("4.5", "7.5", "g/L"), WORDS);
+        references.put(range("3.5", "7.5", "g/L") + text, WORDS);
+        for (String more : List.of("", parameter))
+            for (var reference : references.entrySet()) {
+                Document page = page(entry, version, analysis(TIME, result(NUMBER, more + reference.getKey())));
+                Element number = page.select("td:contains(7497):not(:has(td))").first();
+                String where = entry + " " + version + " " + more + reference.getKey() + " " + cells(page);
+                assertTrue(number != null, where);
+                List<String> row = number.closest("tr").children().eachText();
+                assertTrue(row.contains(reference.getValue()), where);
+                assertEquals(reference.getValue().equals(WORDS), page.text().contains(WORDS), where);
+                assertTrue(row.contains("7497 g/L"), where);
+            }
+    }
+
     static Stream<Arguments> oldTables() {
         return Stream.concat(
                         Stream.of("6.0/vastusSaatekirjale.xsl", "7.0/vastusSaatekirjale.xsl"),
