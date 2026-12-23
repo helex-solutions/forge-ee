@@ -28,6 +28,9 @@ case__answer-in-referral	correct	tühistatud abnormal; tühistatud abnormal; tü
 #
 # The other portal defects, one by one (owner decisions 2026-12-16).
 case__defect-short-date	correct	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014
+# An analysis without any date: the words for what is not recorded, where the page has nothing.
+case__groups	correct	date:  => [ei ole märgitud]
+case__8.0-groups	correct	date:  => [ei ole märgitud]
 case__defect-month-overflow	correct	time: 16.01.2015 10:30 => 201413161030
 case__defect-dollar	correct	remark: Tulemuse märkus: hind 5{analyse1.remark} ja $ => Tulemuse märkus: hind 5$& ja $$
 case__defect-markup-text	correct	remark: Tulemuse tõlgendus: => -

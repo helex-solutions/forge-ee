@@ -222,6 +222,7 @@ A single result of a parameter that has another name itself shows both, `osa: su
 | 19 | a result where no row looks: in an `act` or an `organizer`, or below the third level | nothing | one row more for the analysis, with the unprocessable words for the result; the other rows stay | tests only: `aResultThatNoRowReadsHasTheWords` |
 | 20 | a coded result with its unit in a second value; a text with the unit `1` in one | the second value is a result of its own at levels 2 and 3 | the second value gives only the unit, as in row 17 | `defect-coded-unit` |
 | 21 | a reference whose value is a text with a digit in it, such as `3.5 - 7.5` | a number beside it is compared as text, so a normal `5.0` is flagged; a text is not compared and has no sign of it | no mark, and `[võrdlemata]` after the result | `defect-text-results` |
+| 22 | an analysis for which the document has no time at all, neither of a sample nor of its own nor of a part | `Proovi kuupäev:` and nothing after it, so below another group it can be read as of that day | `[ei ole märgitud]` after it, in the language of the document (decided 2026-12-23, as in the tables of the health certificates) | `groups` |
 
 **Canonical table: refusals.** What the module cannot show, and where the unprocessable words then stand. Two of them still refuse the whole document: a number that the script reads only in part (HTML policy rule 24) and bounds in two units. The reason is what the module names; it is not returned to the caller.
 

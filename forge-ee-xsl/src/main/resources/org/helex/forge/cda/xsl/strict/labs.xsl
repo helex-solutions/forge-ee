@@ -1452,6 +1452,11 @@
 
   <!-- ===== Groups ===== -->
 
+  <!-- In place of the day of an analysis for which the document has no time at all, in its language. -->
+  <xsl:variable name="fl:NONE" as="xs:string" select="
+      (map{'RUS': '[не указано]', 'ENG': '[not recorded]'}(upper-case(normalize-space((/urn:ClinicalDocument/urn:languageCode/@code)[1]))),
+       '[ei ole märgitud]')[1]"/>
+
   <!-- The times of samples; both ends of one that took a while. -->
   <xsl:function name="fl:sample-times" as="xs:string*">
     <xsl:param name="holder" as="element()?"/>
@@ -1580,7 +1585,7 @@
                 </thead>
                 <xsl:for-each select="$groups">
                   <tbody>
-                    <tr><th colspan="5"><xsl:value-of select="'Proovi kuupäev: ' || @date/fl:out(.)"/><xsl:if test="not(@date)"><xsl:call-template name="fl:words"/></xsl:if></th></tr>
+                    <tr><th colspan="5"><xsl:value-of select="'Proovi kuupäev: ' || (if (normalize-space(@date)) then fl:out(@date) else $fl:NONE[current()/@date])"/><xsl:if test="not(@date)"><xsl:call-template name="fl:words"/></xsl:if></th></tr>
                     <xsl:apply-templates select="fl:row" mode="fl:row"/>
                   </tbody>
                 </xsl:for-each>

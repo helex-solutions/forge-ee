@@ -607,6 +607,26 @@ class LabViewEquivalenceTest {
             }
     }
 
+    /** An analysis without any time says so, in the language of the document. */
+    @Test
+    void anAnalysisWithoutAnyDateSaysThatNoneIsRecorded() throws Exception {
+        String cda = new String(
+                withEntry("<entry typeCode=\"COMP\">" + days(new String[] {"", "", ""}) + "</entry>"),
+                StandardCharsets.UTF_8);
+        for (String[] language : new String[][] {
+            {"EST", "[ei ole märgitud]"},
+            {"rus", "[не указано]"},
+            {"ENG", "[not recorded]"},
+            {"FIN", "[ei ole märgitud]"}
+        }) {
+            String own = cda.replaceFirst("<languageCode[^>]*/>", "<languageCode code=\"" + language[0] + "\"/>");
+            assertTrue(own.contains("<languageCode code=\"" + language[0] + "\"/>"));
+            String text = Jsoup.parse(run(own.getBytes(StandardCharsets.UTF_8)).html())
+                    .text();
+            assertTrue(text.contains("Proovi kuupäev: " + language[1]), language[0] + " " + text);
+        }
+    }
+
     /** The heading of a group has one date, and every result below it is of that day. */
     @Test
     void aResultOfAnotherDayThanItsHeadingHasTheWordsForADate() throws Exception {
