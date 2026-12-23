@@ -73,7 +73,7 @@ class LabTskViewTest {
                 .resolve(name);
     }
 
-    private static byte[] document(String version, String name) throws Exception {
+    static byte[] document(String version, String name) throws Exception {
         return Files.readAllBytes(path("cases/" + version + "/" + name + ".xml"));
     }
 
@@ -596,39 +596,47 @@ class LabTskViewTest {
         String code =
                 string(document(version, "unit-first")).replaceFirst("(?s).*?<ext:code code=\"([^\"]*)\".*", "$1");
         assertEquals(one, words(changed(version, "unit-first", at, sample.formatted(code, "Veri", "201405160700")), 0));
-        List<String> day = words(changed(version, "unit-first", at, sample.formatted(code, "Veri", "201405190700")), 1);
-        assertEquals("# " + WORDS + " | VERI", day.get(0));
+        List<String> day = words(changed(version, "unit-first", at, sample.formatted(code, "Veri", "201405190700")), 0);
+        assertEquals("# 19.05.2014 | VERI", day.get(0));
         assertEquals(one.subList(1, one.size()), day.subList(1, day.size()));
         assertEquals(
-                "# 16.05.2014 | VERI, URIIN",
+                "# 16.05.2014 | URIIN",
                 words(changed(version, "unit-first", at, sample.formatted("U", "Uriin", "")), 0)
                         .get(0));
     }
 
-    private static String string(byte[] cda) {
+    static String string(byte[] cda) {
         return new String(cda, StandardCharsets.UTF_8);
     }
 
-    private static byte[] bytes(String cda) {
+    static byte[] bytes(String cda) {
         return cda.getBytes(StandardCharsets.UTF_8);
     }
 
-    /** An analysis of two materials names both, once each: its result does not say which it comes from. */
+    /** A sample of two materials: its result does not say which it comes from, so the words stand for them. */
     @ParameterizedTest
     @ValueSource(strings = {"8.0", "9.0"})
-    void everyMaterialOfAnAnalysisIsNamed(String version) throws Exception {
+    void severalMaterialsHaveTheWords(String version) throws Exception {
         String end = "</ext:productOf></ext:specimen>";
         String more = end + "<ext:specimen><ext:specimenNatural><ext:code code=\"U\" displayName=\"%s\"/>"
                 + "</ext:specimenNatural></ext:specimen>";
         List<String> one = strict(version, "unit-first");
         assertEquals("# 16.05.2014 | VERI", one.get(0));
-        assertEquals(one, words(changed(version, "unit-first", end, more.formatted("veri")), 0));
-        List<String> both = words(changed(version, "unit-first", end, more.formatted("Uriin")), 0);
-        assertEquals("# 16.05.2014 | VERI, URIIN", both.get(0));
+        // The same one twice is one. Another code is another material, also under the same name.
+        String code =
+                string(document(version, "unit-first")).replaceFirst("(?s).*?<ext:code code=\"([^\"]*)\".*", "$1");
+        String same = more.replace("code=\"U\"", "code=\"" + code + "\"").formatted("veri");
+        assertEquals(one, words(changed(version, "unit-first", end, same), 0));
+        assertEquals(
+                "# 16.05.2014 | " + WORDS,
+                words(changed(version, "unit-first", end, more.formatted("veri")), 1)
+                        .get(0));
+        List<String> both = words(changed(version, "unit-first", end, more.formatted("Uriin")), 1);
+        assertEquals("# 16.05.2014 | " + WORDS, both.get(0));
         assertEquals(one.subList(1, one.size()), both.subList(1, both.size()));
-        // One with a code but no name has the words, beside the other and alone.
+        // One with a code but no name has them too, beside the other and alone.
         List<String> nameless = words(changed(version, "unit-first", end, more.replace(" displayName=\"%s\"", "")), 1);
-        assertEquals("# 16.05.2014 | VERI, " + WORDS, nameless.get(0));
+        assertEquals("# 16.05.2014 | " + WORDS, nameless.get(0));
         assertEquals(one.subList(1, one.size()), nameless.subList(1, nameless.size()));
         List<String> alone = words(changed(version, "unit-first", "displayName=\"Veri\"", ""), 1);
         assertEquals("# 16.05.2014 | " + WORDS, alone.get(0));
@@ -749,7 +757,7 @@ class LabTskViewTest {
     private static final String WORDS = StrictParts.Words.EST.part;
 
     /** The lines of the lab table of a page with this many parts that give way, the same on both descriptions. */
-    private static List<String> words(byte[] cda, int parts) {
+    static List<String> words(byte[] cda, int parts) {
         String xml = new String(cda, StandardCharsets.UTF_8);
         String version = xml.replaceFirst("(?s).*?Standards/([0-9.]+)/XSL/tsk.*", "$1");
         List<String> lines = null;

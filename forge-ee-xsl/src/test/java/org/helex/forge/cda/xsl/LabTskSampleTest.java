@@ -1,0 +1,309 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TreeSet;
+import java.util.regex.Pattern;
+import org.jsoup.Jsoup;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+/**
+ * The groups of the laboratory table of the state of health description (tsk.xsl and tsk_t.xsl, 8.0 to 9.0) when the
+ * results of one analysis are of several samples: HTML policy rule 23 and the owner's decision of 2026-12-22, each result
+ * under the day and the material of its own sample.
+ */
+class LabTskSampleTest {
+    private static final String WORDS = StrictParts.Words.EST.part;
+    private static final String FIRST = sample("201404010800", "B", "Veri");
+    private static final String NOON = sample("201404011200", "B", "Veri");
+    private static final String THIRD = sample("201404030800", "B", "Veri");
+    private static final String RANGE =
+            "<referenceRange typeCode=\"REFV\"><observationRange><value xsi:type=\"IVL_PQ\">"
+                    + "<low value=\"3.5\" unit=\"mmol/L\" inclusive=\"true\"/><high value=\"7.5\" unit=\"mmol/L\" inclusive=\"true\"/>"
+                    + "</value></observationRange></referenceRange>";
+
+    private static String sample(String time, String code, String name) {
+        return "<ext:specimen><ext:specimenNatural><ext:code code=\"" + code + "\" displayName=\"" + name
+                + "\"/></ext:specimenNatural>"
+                + (time == null
+                        ? ""
+                        : "<ext:productOf><ext:process moodCode=\"EVN\"><ext:effectiveTime value=\"" + time
+                                + "\"/></ext:process></ext:productOf>")
+                + "</ext:specimen>";
+    }
+
+    private static String procedure(String name, String status, String content) {
+        return "<procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"" + name + "\" displayName=\"" + name
+                + "\"/><statusCode code=\"" + status + "\"/>" + content + "</procedure>";
+    }
+
+    private static String analysis(String name, String content) {
+        return analysis(name, "completed", content);
+    }
+
+    private static String analysis(String name, String status, String content) {
+        return "<entry typeCode=\"COMP\">"
+                + procedure(name, status, "<effectiveTime value=\"201404051000\"/>" + content) + "</entry>";
+    }
+
+    private static String sub(String name, String content) {
+        return "<entryRelationship typeCode=\"COMP\">" + procedure(name, "completed", content) + "</entryRelationship>";
+    }
+
+    private static String result(String value, String content) {
+        return "<entryRelationship typeCode=\"REFR\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                + "<code code=\"ANA\" codeSystem=\"1.3.6.1.4.1.28284.6.2.2.5.1\"/><value xsi:type=\"PQ\" value=\""
+                + value
+                + "\" unit=\"mmol/L\"/>" + content + "</observation></entryRelationship>";
+    }
+
+    private static String note(String text) {
+        return "<text>" + text + "</text>";
+    }
+
+    private static byte[] document(String version, String... entries) throws Exception {
+        String cda = LabTskViewTest.string(LabTskViewTest.document(version, "levels"));
+        int start = cda.indexOf("<entry ");
+        int end = cda.lastIndexOf("</entry>") + "</entry>".length();
+        return LabTskViewTest.bytes(cda.substring(0, start) + String.join("", entries) + cda.substring(end));
+    }
+
+    private static List<String> lines(String version, int parts, String... entries) throws Exception {
+        return LabTskViewTest.words(document(version, entries), parts);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void theNearestSampleDecides(String version) throws Exception {
+        // One result has a sample of its own, the other cannot say which of the two it is of.
+        for (String both : List.of(FIRST + THIRD, THIRD + FIRST))
+            assertEquals(
+                    List.of(
+                            "# 01.04.2014 | VERI",
+                            "1 panel",
+                            "2 own: 1, mmol/L",
+                            "# " + WORDS + " | VERI",
+                            "1 panel",
+                            "2 other: 2, mmol/L"),
+                    lines(
+                            version,
+                            1,
+                            analysis("panel", both + sub("own", result("1", FIRST)) + sub("other", result("2", "")))));
+        assertEquals(
+                List.of("# 01.04.2014 | VERI", "1 main: 1, mmol/L"),
+                lines(version, 0, analysis("main", FIRST + NOON + result("1", ""))));
+        // Below another analysis of that day, under the name of its own.
+        assertEquals(
+                List.of(
+                        "# 03.04.2014 | VERI",
+                        "1 panel",
+                        "2 third: 3, mmol/L",
+                        "# 01.04.2014 | VERI",
+                        "1 main: 1, mmol/L",
+                        "1 panel",
+                        "2 first: 2, mmol/L"),
+                lines(
+                        version,
+                        0,
+                        analysis("main", FIRST + result("1", "")),
+                        analysis(
+                                "panel",
+                                THIRD + sub("first", FIRST + result("2", "")) + sub("third", result("3", "")))));
+        assertEquals(
+                List.of(
+                        "# 03.04.2014 | VERI",
+                        "1 panel",
+                        "2 third: 3, mmol/L",
+                        "# " + WORDS + " | VERI",
+                        "1 panel",
+                        "2 both: 2, mmol/L"),
+                lines(
+                        version,
+                        1,
+                        analysis(
+                                "panel",
+                                THIRD + sub("both", FIRST + THIRD + result("2", "")) + sub("third", result("3", "")))));
+        // Two analyses never share such a group.
+        assertEquals(
+                List.of(
+                        "# 03.04.2014 | VERI",
+                        "1 dated: 3, mmol/L",
+                        "# " + WORDS + " | VERI",
+                        "1 one: 1, mmol/L",
+                        "# " + WORDS + " | VERI",
+                        "1 two: 2, mmol/L"),
+                lines(
+                        version,
+                        2,
+                        analysis("one", FIRST + THIRD + result("1", "")),
+                        analysis("two", FIRST + THIRD + result("2", "")),
+                        analysis("dated", THIRD + result("3", ""))));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void theMaterialIsLookedForOnItsOwn(String version) throws Exception {
+        for (String time : new String[] {"201404010900", null})
+            assertEquals(
+                    List.of(
+                            "# 01.04.2014 | URIIN",
+                            "1 panel",
+                            "2 urine: 2, mmol/L",
+                            "# 01.04.2014 | VERI",
+                            "1 panel",
+                            "2 blood: 1, mmol/L"),
+                    lines(
+                            version,
+                            0,
+                            analysis(
+                                    "panel",
+                                    FIRST
+                                            + sub("blood", result("1", ""))
+                                            + sub("urine", sample(time, "U", "Uriin") + result("2", "")))));
+        assertEquals(
+                List.of("# 01.04.2014 | " + WORDS, "1 main: 1, mmol/L"),
+                lines(version, 1, analysis("main", FIRST + sample("201404010800", "U", "Uriin") + result("1", ""))));
+    }
+
+    /** An antibiotic keeps the organism and the analysis it belongs to, and what is said of them. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void theNamesRoundAResultStandAboveIt(String version) throws Exception {
+        String organism = "<value xsi:type=\"CD\" code=\"E1\" displayName=\"Escherichia coli\"/>";
+        List<String> lines = lines(
+                version,
+                0,
+                analysis(
+                        "culture",
+                        note("analysis note")
+                                + THIRD
+                                + sub(
+                                        "organism",
+                                        note("organism note")
+                                                + organism
+                                                + sub("antibiotic", FIRST + result("9", RANGE)))));
+        assertEquals(
+                List.of(
+                        "# 03.04.2014 | VERI",
+                        "1 culture",
+                        "+ Analüüsi märkus: analysis note",
+                        "2 organism: Escherichia coli",
+                        "+ Analüüsi märkus: organism note",
+                        "# 01.04.2014 | VERI",
+                        "1 culture",
+                        "+ Analüüsi märkus: analysis note",
+                        "2 organism",
+                        "+ Analüüsi märkus: organism note",
+                        "3 antibiotic: 9 (!), mmol/L, 3.5 - 7.5"),
+                lines.stream().map(String::strip).toList());
+    }
+
+    /** The result that stands under another day is still compared with the reference of its analysis, and marked. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aResultKeepsTheReferenceOfItsAnalysis(String version) throws Exception {
+        String inner = "<entryRelationship typeCode=\"REFR\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                + "<code code=\"R\" displayName=\"%1$s\"/><value xsi:type=\"PQ\" value=\"%2$s\" unit=\"mmol/L\"/>%3$s"
+                + "</observation></entryRelationship>";
+        String deeper = "<entryRelationship typeCode=\"REFR\"><observation classCode=\"OBS\" moodCode=\"EVN\">"
+                + "<code code=\"ANA\" codeSystem=\"1.3.6.1.4.1.28284.6.2.2.5.1\"/>"
+                + inner.formatted("esimene", "5", FIRST) + inner.formatted("teine", "9", THIRD) + RANGE
+                + "</observation></entryRelationship>";
+        List<String> lines = lines(version, 0, analysis("main", THIRD + deeper));
+        assertEquals(
+                List.of(
+                        "# 03.04.2014 | VERI",
+                        "1 main: teine: 9 (!), mmol/L, 3.5 - 7.5",
+                        "# 01.04.2014 | VERI",
+                        "1 main: esimene: 5, mmol/L, 3.5 - 7.5"),
+                lines);
+    }
+
+    /** A cancelled analysis stays one in every group, also above a result of another sample. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aStatusStaysWithTheName(String version) throws Exception {
+        String subs = sub("first", FIRST + result("1", "")) + sub("third", result("2", ""));
+        List<String> lines = lines(version, 0, analysis("panel", "aborted", THIRD + subs));
+        List<String> names =
+                lines.stream().filter(line -> line.startsWith("1 ")).toList();
+        assertEquals(2, names.size(), lines.toString());
+        assertTrue(names.get(0).startsWith("1 panel: "), lines.toString());
+        assertEquals(names.get(0), names.get(1));
+    }
+
+    private static final List<String> CASES = List.of(
+            "values",
+            "text",
+            "levels",
+            "groups",
+            "bounds",
+            "unit-apart",
+            "statuses",
+            "several-results",
+            "nested",
+            "note-both",
+            "result-not-given",
+            "own-days-differ",
+            "material-names",
+            "unit-first");
+
+    /** Whatever samples the results have: together the groups hold each one that the table of one day has, once. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void theGroupsHoldEveryResultOnce(String version) throws Exception {
+        String[] many = {FIRST, THIRD, sample("201404030800", "U", "Uriin"), ""};
+        for (String name : CASES) {
+            byte[] cda = LabTskViewTest.document(version, name);
+            var one = table(sampled(cda, new String[] {FIRST}));
+            for (int turn = 0; turn < many.length; turn++) {
+                String[] samples = new String[many.length];
+                for (int i = 0; i < many.length; i++) samples[i] = many[(i + turn) % many.length];
+                var groups = table(sampled(cda, samples));
+                String at = version + " " + name + " " + turn;
+                assertEquals(results(one), results(groups), at);
+                assertEquals(remarks(one), remarks(groups), at);
+            }
+        }
+    }
+
+    /** The document with a sample at every analysis, sub-analysis and result, by turns. */
+    private static byte[] sampled(byte[] cda, String[] samples) {
+        String text = LabTskViewTest.string(cda);
+        int start = text.indexOf("<entry ");
+        int[] n = {0};
+        String entries = Pattern.compile("<(?:procedure|observation) classCode=\"[A-Z]+\" moodCode=\"EVN\">")
+                .matcher(text.substring(start).replaceAll("(?s)<ext:specimen>.*?</ext:specimen>", ""))
+                .replaceAll(found -> found.group() + samples[n[0]++ % samples.length]);
+        return LabTskViewTest.bytes(text.substring(0, start) + entries);
+    }
+
+    private static List<LabTable.Row> table(byte[] cda) {
+        var rendered = CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS);
+        List<LabTable.Row> rows = new ArrayList<>();
+        for (var block : LabTskTable.strict(Jsoup.parse(rendered.html())))
+            for (var group : block.groups()) rows.addAll(group.rows());
+        return rows;
+    }
+
+    /** Each result with its mark, unit and reference; the row it stands in may differ. */
+    private static List<String> results(List<LabTable.Row> rows) {
+        List<String> out = new ArrayList<>();
+        for (var row : rows)
+            if (row.shape() != 0)
+                for (var result : row.results())
+                    if (!result.value().isBlank())
+                        out.add(row.level() + " " + result + " " + row.unit() + " " + row.reference());
+        return out.stream().sorted().toList();
+    }
+
+    private static TreeSet<String> remarks(List<LabTable.Row> rows) {
+        var out = new TreeSet<String>();
+        for (var row : rows) if (row.shape() == 0) out.add(row.name());
+        return out;
+    }
+}
