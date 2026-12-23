@@ -16,7 +16,7 @@
   into one. The questions 16 and 17, for whose free text the page has no place or only the second one, have it beside the
   answer. A section of the declaration that the page of its version does not draw, and a restriction of a health
   certificate from a list that the page does not know, have the words beside their name. The decision of a health certificate
-  whose code has no name is its code.
+  whose code has no name is its code with the words beside it: the published samples give the codes 2 and 3 one name.
 
   Of the other certificates of the page it draws what the published one shows wrongly, in part or not at all: a document
   of a type that the page has no layout for, and a declaration of will without a decision, with only some of its decisions,
@@ -90,10 +90,25 @@
             <xsl:with-param name="name" select="normalize-space(urn:code/@displayName)"/>
           </xsl:call-template>
         </xsl:for-each>
-        <!-- The page has the name of the decision alone, and nothing for one without a name. -->
-        <xsl:variable name="decisions" select="$body/urn:component/urn:section[urn:code/@code = 'TTDEC']/(urn:entry/urn:act, .)[self::urn:act or not(urn:entry/urn:act)]"/>
+        <!--
+          The page has the name of the decision alone, and nothing for one without a name. Whatever the section holds in its
+          place counts, and so does a section that the page does not find: one inside another, or whose code is written otherwise.
+        -->
+        <xsl:variable name="sections" select="$body/urn:component/urn:section[urn:code/@code = 'TTDEC']"/>
+        <xsl:variable name="astray" select="$body//urn:section[urn:code/@code/upper-case(forge:bare(.)) = 'TTDEC'] except $sections"/>
+        <xsl:variable name="decisions" select="$sections/(urn:entry/(* except (urn:realmCode, urn:typeId, urn:templateId)), .[not(urn:entry/(* except (urn:realmCode, urn:typeId, urn:templateId)))]) | $astray"/>
         <xsl:choose>
-          <xsl:when test="$decisions[self::urn:section or not(normalize-space(urn:code[1]/@displayName))]">
+          <!-- A certificate with its data (250) may stand without a decision; the decision (249) may not. -->
+          <xsl:when test="not($sections) and ($astray or ends-with($type, '.249'))">
+            <tr>
+              <td class="title">
+                <xsl:call-template name="forge-health-decision"><xsl:with-param name="decisions" select="$decisions"/></xsl:call-template>
+              </td>
+            </tr>
+            <tr><td>&#160;</td></tr>
+            <xsl:apply-templates select="$body" mode="healthcertificate"/>
+          </xsl:when>
+          <xsl:when test="$decisions[not(self::urn:act/urn:code/@displayName[forge:bare(.) != ''])]">
             <xsl:variable name="page"><xsl:apply-templates select="$body" mode="healthcertificate"/></xsl:variable>
             <xsl:apply-templates select="$page" mode="forge:decision"><xsl:with-param name="decisions" select="$decisions" tunnel="yes"/></xsl:apply-templates>
           </xsl:when>
@@ -107,25 +122,47 @@
     </xsl:choose>
   </xsl:template>
 
-  <!-- The decision of a health certificate: its name, else its code, else the sign or the words. -->
+  <!-- The decision of a health certificate in the place where the page has it. -->
   <xsl:mode name="forge:decision" on-no-match="shallow-copy"/>
   <xsl:template match="td[@class = 'title'][starts-with(normalize-space(.), 'Otsus :')]" mode="forge:decision">
     <xsl:param name="decisions" as="element()*" tunnel="yes"/>
     <xsl:copy>
       <xsl:copy-of select="@*"/>
-      <xsl:text>Otsus : </xsl:text>
-      <xsl:for-each select="$decisions">
-        <xsl:variable name="code" select="self::urn:act/urn:code[1]"/>
-        <xsl:variable name="said" select="$code/(@displayName, @code)[normalize-space(.)][1]"/>
-        <xsl:if test="position() gt 1"><xsl:text>; </xsl:text></xsl:if>
-        <xsl:choose>
-          <xsl:when test="$said"><xsl:value-of select="$said"/></xsl:when>
-          <xsl:when test="$code/@nullFlavor or not(normalize-space($code))"><xsl:call-template name="forge-not-recorded"/></xsl:when>
-          <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>
-        </xsl:choose>
-      </xsl:for-each>
+      <xsl:call-template name="forge-health-decision"><xsl:with-param name="decisions" select="$decisions"/></xsl:call-template>
     </xsl:copy>
   </xsl:template>
+
+  <!--
+    Its name, as published. Else its code with the words: the published samples give the codes 2 and 3 the same name, so a
+    number does not tell a reader anything certain. Else the words where the document has something in its place: a text, a
+    translation, a statement below it, or no act at all. Else the sign for "not recorded".
+  -->
+  <xsl:template name="forge-health-decision">
+    <xsl:param name="decisions" as="element()*"/>
+    <xsl:text>Otsus : </xsl:text>
+    <xsl:if test="empty($decisions)"><xsl:call-template name="forge-not-recorded"/></xsl:if>
+    <xsl:for-each select="$decisions">
+      <xsl:variable name="code" select="self::urn:act/urn:code"/>
+      <xsl:variable name="names" select="$code/@displayName[forge:bare(.) != '']"/>
+      <xsl:variable name="numbers" select="$code/@code[forge:bare(.) != '']"/>
+      <xsl:if test="position() gt 1"><xsl:text>; </xsl:text></xsl:if>
+      <xsl:choose>
+        <xsl:when test="$names"><xsl:value-of select="$names"/></xsl:when>
+        <xsl:when test="$numbers"><xsl:value-of select="$numbers"/><xsl:text> </xsl:text><xsl:call-template name="forge-words"/></xsl:when>
+        <xsl:when test="self::urn:act and not($code/urn:translation or $code[forge:bare(.) != ''] or urn:entryRelationship)
+            or self::urn:section[urn:code/@code = 'TTDEC'][parent::urn:component/parent::urn:structuredBody]">
+          <xsl:call-template name="forge-not-recorded"/>
+        </xsl:when>
+        <xsl:otherwise><xsl:call-template name="forge-words"/></xsl:otherwise>
+      </xsl:choose>
+    </xsl:for-each>
+  </xsl:template>
+
+  <!-- A text without what nobody can see: a no-break space and a zero-width one are left by normalize-space. -->
+  <xsl:function name="forge:bare" as="xs:string">
+    <xsl:param name="text" as="item()?"/>
+    <xsl:sequence select="replace(string($text), '[\s\p{Z}\p{C}]', '')"/>
+  </xsl:function>
 
   <!-- Whether the answer to a yes/no question cannot be told: it needs one value of the type BL that is true, false or unknown. -->
   <xsl:function name="forge:unclear" as="xs:boolean">

@@ -700,7 +700,23 @@ class StrictResuscitationTest {
                 assertFalse(page.body().text().contains(REFUSES), name + how);
             }
         }
-        // A section with other entries keeps its own title.
+        // The title of the section says that the patient refuses, also over another entry or an act without the code.
+        for (String how : List.of("negationInd=true", "nullFlavor=UNK"))
+            for (String name : sections.keySet())
+                for (boolean other : List.of(true, false)) {
+                    Document page = changed(cda -> {
+                        Element section = refusalSection(cda);
+                        refusal(cda).attr(how.split("=")[0], how.split("=")[1]);
+                        if (other)
+                            section.append(
+                                    "<entry><observation><code code=\"X\" displayName=\"Muu asi\"/></observation></entry>");
+                        else refusal(cda).select("> code").remove();
+                        sections.get(name).accept(section);
+                    });
+                    assertFalse(page.body().text().contains(REFUSES), name + how + other);
+                    assertTrue(page.select("h4").eachText().contains(QUESTION), name + how + other);
+                }
+        // A section with other entries and a title of its own keeps it.
         Document page = changed(cda -> one(cda, "section:has(> code[code=AMBVISITSUMMARY])")
                 .appendChild(refusal(cda).parent()));
         assertTrue(visitResult(page).contains(QUESTION + ": " + UNREADABLE), visitResult(page));
@@ -753,6 +769,16 @@ class StrictResuscitationTest {
                     .select("> text, > effectiveTime")
                     .remove());
             assertTrue(items(page).contains(QUESTION + ": " + NONE), kind + items(page));
+            page = changed(cda -> {
+                Element section = refusalSection(cda);
+                refusal(cda).attr("nullFlavor", "UNK").tagName(kind);
+                section.selectFirst("> code").attr("code", "KEELDUMINE");
+            });
+            assertTrue(
+                    items(page).stream()
+                            .anyMatch(item ->
+                                    item.contains("Situatsiooni kirjeldav tekst") && item.endsWith("; " + NONE)),
+                    kind + items(page));
         }
     }
 
@@ -779,6 +805,10 @@ class StrictResuscitationTest {
         for (String name : missing.keySet()) {
             Document page = changed(cda -> missing.get(name).accept(finding(one(cda, state), "12.24.8.2")));
             assertTrue(parts(page)[0].contains("Vererõhk 130/" + NONE), name + parts(page)[0]);
+            if (name.equals("no value")) {
+                page = changed(cda -> missing.get(name).accept(finding(one(cda, state), "12.24.8.1")));
+                assertTrue(parts(page)[0].contains("Vererõhk " + NONE + "/80"), parts(page)[0]);
+            }
             // A measurement has no stroke without a second number.
             page = changed(cda -> missing.get(name).accept(finding(one(cda, measurement), "12.24.8.2")));
             assertEquals(List.of("130 keskm 80"), filled(row(page, "Hemodünaamika", "Vererõhk")), name);
@@ -902,6 +932,13 @@ class StrictResuscitationTest {
                 .selectFirst("procedure > effectiveTime")
                 .remove()))[0];
         assertTrue(shown.contains("(varaseim teadaoleva ajaga 2-st, ülejäänud lehe lõpus)"), shown);
+        // The one on the page, whose time nobody can read, is not the earliest with a known time.
+        shown = parts(changed(cda -> {
+            Element known = again(procedure(cda, "CPR", "12.14").parent()).selectFirst("procedure");
+            known.attr("nullFlavor", "UNK");
+            procedure(cda, "CPR", "12.14").selectFirst("> effectiveTime").attr("value", "eile");
+        }))[0];
+        assertTrue(shown.contains("(üks 2-st, ülejäänud lehe lõpus)"), shown);
     }
 
     @Test
