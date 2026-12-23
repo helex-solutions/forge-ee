@@ -382,10 +382,10 @@ class StrictUnitsTest {
         }
     }
 
-    /** The row shows the reference of the first result, so one with another reference, or with none, is not drawn yet. */
+    /** A result with another reference than the first, or with none, stands in a row of its own, once and beside its own. */
     @ParameterizedTest
     @MethodSource("grids")
-    void aResultWhoseReferenceTheRowDoesNotShowIsRefused(String entry) throws Exception {
+    void aResultWhoseReferenceTheRowDoesNotShowHasARowOfItsOwn(String entry) throws Exception {
         String first = number("150", "mmol/L"), second = number("151", "mmol/L");
         String sodium = range("136", "145", "mmol/L");
         String[][] cases = {
@@ -397,15 +397,7 @@ class StrictUnitsTest {
         };
         for (String[] c : cases) {
             byte[] cda = twoDays(entry, c);
-            if (entry.startsWith("4.")) {
-                ownRows(cda, c);
-                continue;
-            }
-            var refusal = org.junit.jupiter.api.Assertions.assertThrows(
-                    CdaXmlException.class,
-                    () -> CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS),
-                    entry + " " + c[2] + " | " + c[3]);
-            assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+            ownRows(cda, c);
         }
     }
 
@@ -446,13 +438,13 @@ class StrictUnitsTest {
         return doc.outerHtml().getBytes(StandardCharsets.UTF_8);
     }
 
-    /** The row shows the reference of the first analysis, also when that has no result. */
+    /** The page shows the reference of the first analysis also when that has no result; here it lends it to no other. */
     @ParameterizedTest
     @MethodSource("grids")
     void theReferenceOfAnAnalysisWithoutAResultIsNotThatOfAnother(String entry) throws Exception {
         if (entry.startsWith("4.")) return; // It has a row for each reference.
         byte[] cda = twoDays(entry, new String[] {
-            number("150", "mmol/L"), number("4.0", "g/L"), range("136", "145", "mmol/L"), range("3", "5", "g/L")
+            number("150", "mmol/L"), number("4.0", "g/L"), range("137", "146", "mmol/L"), range("3", "5", "g/L")
         });
         // A named parameter has a row of its own; "ANA" stands for none, and the row is that of the analysis.
         for (boolean named : new boolean[] {true, false}) {
@@ -467,12 +459,81 @@ class StrictUnitsTest {
             assertTrue(
                     doc.selectFirst("[forge-test] > code").attr("code").equals("ANA") != named, "the code of the row");
             doc.selectFirst("[forge-test] > entryRelationship").remove();
-            var refusal = org.junit.jupiter.api.Assertions.assertThrows(
-                    CdaXmlException.class,
-                    () -> CdaStylesheets.renderStrict(
-                            doc.outerHtml().getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS),
+            var rows = resultRows(doc.outerHtml().getBytes(StandardCharsets.UTF_8), "4.0");
+            assertEquals(1, rows.size(), entry + " " + named);
+            assertTrue(rows.get(0).text().contains("3 - 5 g/L"), entry + " " + named + rows);
+            assertEquals(
+                    List.of(),
+                    rows.get(0)
+                            .ownerDocument()
+                            .select("tr:not(:has(tr)):contains(137 - 146)")
+                            .eachText(),
                     entry + " " + named);
-            assertEquals("UNSAFE_FIDELITY", refusal.getMessage());
+        }
+    }
+
+    private static List<Element> resultRows(byte[] cda, String result) throws Exception {
+        return Jsoup.parse(
+                        CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html())
+                .select("tr")
+                .stream()
+                .filter(r -> r.select("> td:gt(3)").eachText().stream().anyMatch(t -> t.startsWith(result)))
+                .toList();
+    }
+
+    /** Three days, the first and the last with one reference: two rows, with each result in the column of its day. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void resultsWithOneReferenceShareTheirRow(String entry) throws Exception {
+        for (boolean named : new boolean[] {true, false}) {
+            var doc = Jsoup.parse(
+                    new String(
+                            twoDays(entry, new String[] {
+                                number("150", "mmol/L"),
+                                number("151", "mmol/L"),
+                                range("136", "145", "mmol/L"),
+                                range("130", "140", "mmol/L")
+                            }),
+                            StandardCharsets.UTF_8),
+                    "",
+                    org.jsoup.parser.Parser.xmlParser());
+            doc.outputSettings().prettyPrint(false);
+            Element first = doc.selectFirst("[forge-test]").closest("entry");
+            Element third = first.clone();
+            first.nextElementSibling().after(third);
+            for (Element e : third.getAllElements())
+                if (e.normalName().endsWith("effectivetime") && e.hasAttr("value")) e.attr("value", "20200103");
+            third.select("[forge-test] value[value=150]").attr("value", "152");
+            if (!named)
+                for (Element analysis : doc.select("[forge-test]")) {
+                    analysis.selectFirst("> code").attr("code", "ANA");
+                    for (Element other : List.copyOf(analysis.parent().siblingElements()))
+                        if (other.normalName().equals("entryrelationship")) other.remove();
+                }
+            byte[] cda = doc.outerHtml().getBytes(StandardCharsets.UTF_8);
+            Element one = resultRows(cda, "150").get(0),
+                    two = resultRows(cda, "151").get(0);
+            String where = entry + " " + named + " " + one + two;
+            assertEquals(1, resultRows(cda, "150").size(), where);
+            assertEquals(1, resultRows(cda, "151").size(), where);
+            assertTrue(one.text().contains("136 - 145") && one.text().contains("152"), where);
+            assertTrue(two.text().contains("130 - 140"), where);
+            assertEquals(two.html(), one.nextElementSibling().html(), "one after the other");
+            assertEquals(one.childrenSize(), two.childrenSize(), where);
+            // The cells of the other days are empty, without a line for a result that stands elsewhere.
+            assertEquals(
+                    1,
+                    two.select("> td:gt(3)").stream()
+                            .filter(td -> !td.text().isBlank())
+                            .count(),
+                    where);
+            assertEquals(
+                    2,
+                    one.select("> td:gt(3)").stream()
+                            .filter(td -> !td.text().isBlank())
+                            .count(),
+                    where);
+            assertEquals(one.select("hr").size(), 2 * two.select("hr").size(), where);
         }
     }
 

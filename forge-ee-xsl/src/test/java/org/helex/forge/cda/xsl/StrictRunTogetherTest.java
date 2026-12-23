@@ -184,8 +184,8 @@ class StrictRunTogetherTest {
                 })) {
             Consumer<Element> change = same.andThen(value ->
                     other.accept(value.closest("entry").nextElementSibling().selectFirst("referenceRange value")));
-            // 4.0 gives each reference a row of its own.
-            if (entry.startsWith("4.")) assertTrue(drawn(entry, 5, GRID, change).contains("888"));
+            // The tables that mark by comparing give each reference a row of its own.
+            if (showsUnits(entry)) assertTrue(drawn(entry, 5, GRID, change).contains("888"));
             else refusedAt(entry, 5, GRID, change);
         }
         // 5 and 5.0 are one number.
@@ -197,15 +197,14 @@ class StrictRunTogetherTest {
                         .nextElementSibling()
                         .selectFirst("referenceRange low")
                         .attr("value", "3.0")));
-        // A result without a reference says nothing against that of the row, unless the row marks results.
+        // A result without a reference says nothing against that of the row; where the row marks, it has its own.
         Consumer<Element> later = same.andThen(value -> value.closest("entry")
                 .nextElementSibling()
                 .select("referenceRange")
                 .remove());
-        if (showsUnits(entry) && !entry.startsWith("4.")) refusedAt(entry, 5, GRID, later);
-        else drawn(entry, 5, GRID, later);
+        assertTrue(drawn(entry, 5, GRID, later).contains("888"));
         // The row shows none, so the reference of the later result would be lost.
-        if (!entry.startsWith("4."))
+        if (!showsUnits(entry))
             refusedAt(
                     entry,
                     5,
