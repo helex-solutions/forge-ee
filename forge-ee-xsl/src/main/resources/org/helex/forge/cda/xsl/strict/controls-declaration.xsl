@@ -359,7 +359,7 @@
     <xsl:param name="entry" as="element()"/>
     <xsl:sequence select="count($entry/urn:act) != 1 or count($entry//urn:act) != 1
         or exists($entry/urn:act[@nullFlavor or urn:statusCode/lower-case(normalize-space(@code)) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete')
-            or @moodCode[upper-case(normalize-space(.)) != 'EVN'] or (urn:effectiveTime | /urn:ClinicalDocument/urn:effectiveTime)/urn:high/@value[not(matches(., '^\d{8}'))]])"/>
+            or @moodCode[upper-case(normalize-space(.)) != 'EVN'] or string(forge:end(.))[. != '' and not(matches(., '^\d{8}'))]])"/>
   </xsl:function>
 
   <!--
@@ -430,11 +430,13 @@
   <!--
     When the decision of an act ends, or ''. The published declaration on blood has the end at the document, not at the act:
     the time of a document is there the day it was written (low) and the day on which the decision ends (high), as the
-    comments of that sample say, and the head of the page has it as "Kehtiv kuni". The act's own end goes before it.
+    comments of that sample say, and the head of the page has it as "Kehtiv kuni". The act's own end goes before it. The page
+    says so of the declarations on organs, the body and blood alone (code 18); of a cross-border one it does not show the
+    end of the document, which may mean something else there, so it is not read.
   -->
   <xsl:function name="forge:end" as="xs:string">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="string(($act/urn:effectiveTime/urn:high/@value, root($act)/urn:ClinicalDocument/urn:effectiveTime/urn:high/@value)[1])"/>
+    <xsl:sequence select="string(($act/urn:effectiveTime/urn:high/@value, root($act)/urn:ClinicalDocument[starts-with(urn:code/@code, '18')]/urn:effectiveTime/urn:high/@value)[1])"/>
   </xsl:function>
 
   <!--
@@ -513,7 +515,7 @@
   </xsl:template>
   <!--
     The decision, with its end when all acts have the same. Acts on one matter with other ends do not come here (forge:astray).
-    Of countries, the page has the end that a consent has itself beside its country; any other end stands here, a line each.
+    Of countries, the page has the end of a consent beside its country; that of a refusal stands here, a line each.
   -->
   <xsl:template name="forge-decision">
     <xsl:param name="decision" as="xs:string?"/>
@@ -525,7 +527,7 @@
         <xsl:value-of select="$forge-decisions($decision) || (if ($agree) then forge:until($acts[1]) else '')"/>
       </td>
     </tr>
-    <xsl:for-each select="$acts[not($agree)][forge:end(.) != ''][$decision = 'true' or not(urn:effectiveTime/urn:high/@value)]">
+    <xsl:for-each select="$acts[not($agree)][forge:end(.) != ''][$decision = 'true']">
       <tr>
         <td>
           <xsl:text>Riik: </xsl:text>
