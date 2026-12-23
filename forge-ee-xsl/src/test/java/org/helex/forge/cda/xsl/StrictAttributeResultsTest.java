@@ -121,60 +121,303 @@ class StrictAttributeResultsTest {
         return places;
     }
 
-    /** Two results of one time share a cell. Joined, 75 and 80 would read as 7580. */
-    @Test
-    void twoResultsInOneCellStayApart() throws Exception {
+    /** The entries with a table that leaves out a result in attributes, and the last version of a document that has it. */
+    private static final Map<String, Integer> OLDEST = Map.ofEntries(
+            Map.entry("4.0/epikriis.xsl", 3),
+            Map.entry("5.0/epikriis.xsl", 3),
+            Map.entry("5.1/epikriis.xsl", 3),
+            Map.entry("5.2/epikriis.xsl", 3),
+            Map.entry("5.1/ambulatoorne.xsl", 4),
+            Map.entry("5.2/ambulatoorne.xsl", 4),
+            Map.entry("5.0/vastusSaatekirjale.xsl", 2),
+            Map.entry("5.1/vastusSaatekirjale.xsl", 2),
+            Map.entry("5.2/vastusSaatekirjale.xsl", 2),
+            Map.entry("6.0/epikriis.xsl", 3),
+            Map.entry("7.0/epikriis.xsl", 3),
+            Map.entry("6.0/ambulatoorne.xsl", 4),
+            Map.entry("7.0/ambulatoorne.xsl", 4),
+            Map.entry("8.1/paevaravi.xsl", 3),
+            Map.entry("9.0/paevaravi.xsl", 3));
+
+    private static final String TIME = "<effectiveTime value=\"201405161030\"/>";
+    private static final String LATER = "<effectiveTime value=\"201405171030\"/>";
+
+    /** A document with a lab section for each entry. */
+    private static Map<String, Document> laboratories() throws Exception {
+        var documents = new TreeMap<String, Document>();
         for (StrictPages.Page page : pages()) {
-            if (!page.entry().equals("7.0/epikriis.xsl")) continue;
             var document = document(page);
-            if (document.select("section:has(> code[code=ANA])").isEmpty()) continue;
-            String number = "<value xsi:type=\"PQ\" value=\"%s\"/>";
-            for (String[] pair : new String[][] {
-                {number.formatted("75"), number.formatted("80")},
-                {"<value xsi:type=\"ST\">75</value>", number.formatted("80")},
-                {number.formatted("75"), "<value xsi:type=\"ST\">80</value>"}
-            }) {
-                String time = "<effectiveTime value=\"201405161030\"/>";
-                String parameter = parameter("Naatrium", time + pair[1] + observation(time + pair[0]));
-                assertTrue(
-                        cells(CdaStylesheets.renderStrict(
-                                                versioned(document, parameter, page.entry(), 1), StrictEvidence.OPTIONS)
-                                        .html())
-                                .contains("75 80"),
-                        String.join(" ", pair));
-            }
-            return;
+            if (!document.select("section:has(> code[code=ANA])").isEmpty()
+                    && document.selectFirst("ClinicalDocument > templateId") != null)
+                documents.putIfAbsent(page.entry(), document);
         }
-        throw new AssertionError("no page with a lab section");
+        return documents;
     }
 
-    /** The value of a denied or cancelled result is not read from its attributes again (rule 32). */
+    private static String strict(byte[] cda) {
+        return CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html();
+    }
+
+    /** Two results of one time: 3 and 500 would read as 3500, or the second be lost. The words, in every such table. */
     @Test
-    void aWithdrawnResultHasTheWords() throws Exception {
+    void twoResultsOfOneTimeHaveTheWords() throws Exception {
+        String text = "<value xsi:type=\"ST\">%s</value>", number = "<value xsi:type=\"PQ\" value=\"%s\"/>";
         var seen = new TreeSet<String>();
-        for (StrictPages.Page page : pages()) {
-            var document = document(page);
-            if (!List.of("4.0/epikriis.xsl", "5.2/ambulatoorne.xsl", "7.0/epikriis.xsl", "9.0/paevaravi.xsl")
-                            .contains(page.entry())
-                    || document.select("section:has(> code[code=ANA])").isEmpty()
-                    || !seen.add(page.entry())) continue;
-            String result = observation(
-                    "<effectiveTime value=\"201405161030\"/>" + "<value xsi:type=\"PQ\" value=\"7375\" unit=\"g/L\"/>");
-            String other =
-                    observation("<effectiveTime value=\"201405171030\"/><value xsi:type=\"PQ\" value=\"7376\"/>");
-            for (String mark : new String[] {
-                result.replace("<observation ", "<observation negationInd=\"true\" "),
-                result.replace("<effectiveTime", "<statusCode code=\"nullified\"/><effectiveTime"),
-            }) {
-                String html = CdaStylesheets.renderStrict(
-                                versioned(document, parameter("Naatrium", mark + other), page.entry(), 1),
-                                StrictEvidence.OPTIONS)
-                        .html();
-                assertTrue(!html.contains("7375") && cells(html).contains(WORDS), page.entry() + html);
-                assertTrue(cells(html).contains("7376"), page.entry() + html);
-            }
+        for (var one : laboratories().entrySet()) {
+            String entry = one.getKey();
+            if (!OLDEST.containsKey(entry)) continue;
+            seen.add(entry);
+            boolean itself = entry.compareTo("6") > 0;
+            for (String first : List.of(text, number))
+                for (String second : List.of(text, number)) {
+                    String a = first.formatted("3"), b = second.formatted("500");
+                    var pairs = new ArrayList<>(
+                            List.of(observation(TIME + a) + observation(TIME + b), observation(TIME + a + b)));
+                    if (itself) pairs.add(TIME + b + observation(TIME + a));
+                    for (String pair : pairs) {
+                        var cells = cells(strict(versioned(
+                                one.getValue(),
+                                parameter("Naatrium", pair + observation(LATER + number.formatted("7376"))),
+                                entry,
+                                1)));
+                        String where = entry + pair + cells;
+                        assertTrue(cells.contains(WORDS) && cells.contains("7376"), where);
+                        for (String wrong : List.of("3", "500", "3500", "3 500", "5003", "500 3"))
+                            assertTrue(!cells.contains(wrong), where);
+                    }
+                    // One that says nothing hides no other.
+                    var cells = cells(strict(versioned(
+                            one.getValue(),
+                            parameter(
+                                    "Naatrium",
+                                    observation(TIME + "<value xsi:type=\"PQ\" nullFlavor=\"NI\"/>")
+                                            + observation(TIME + b)
+                                            + observation(LATER + "<value xsi:type=\"PQ\" value=\"\u00a0\"/>")),
+                            entry,
+                            1)));
+                    assertTrue(cells.contains("500") && !cells.contains(WORDS), entry + cells);
+                }
         }
-        assertEquals(4, seen.size(), seen.toString());
+        assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
+    }
+
+    /**
+     * A withdrawn result, at every level, in every form, for every entry with a lab section and every version of its
+     * document: a page can draw a table for some versions that says nothing of a status (rule 32). Each is compared with
+     * the same document in which nothing is withdrawn, so that what a page never reads does not count as left out.
+     */
+    @Test
+    void aWithdrawnResultIsNeverValid() throws Exception {
+        var faults = new java.util.concurrent.ConcurrentSkipListSet<String>();
+        var narrative = new java.util.concurrent.ConcurrentSkipListSet<String>();
+        var documents = laboratories();
+        documents.entrySet().parallelStream().forEach(one -> {
+            String entry = one.getKey();
+            // The general page does not look at the version.
+            for (int version = 1; version <= (entry.endsWith("/main.xsl") ? 1 : 10); version++) {
+                String where = entry + " " + version;
+                String valid = body(withdrawn(one.getValue(), entry, version, false));
+                String page = body(withdrawn(one.getValue(), entry, version, true));
+                int read = 0;
+                for (int number = 88101; number <= 88100 + SHAPES * 2; number++) {
+                    boolean kept = (number - 88101) / 2 >= SHAPES - 2;
+                    if (!valid.contains("" + number)) continue;
+                    read++;
+                    if (page.contains("" + number) != kept)
+                        faults.add(where + ": " + number + (kept ? " lost" : " valid"));
+                }
+                if (read == 0) narrative.add(where);
+                else if (!page.contains(WORDS) && !page.contains("tühistatud")) faults.add(where + " without a word");
+            }
+        });
+        assertTrue(documents.keySet().containsAll(OLDEST.keySet()) && documents.size() > 25, documents.keySet() + "");
+        assertEquals("", String.join("\n", faults));
+        // These print the table of the narrative instead, see the next test.
+        var expected = new TreeSet<String>();
+        for (String version : List.of("6.0", "6.1", "7.0", "8.0", "8.1", "8.2"))
+            for (int last : new int[] {1, 2, 10}) expected.add(version + "/saatekiri.xsl " + last);
+        for (int last = 1; last <= 10; last++) expected.add("9.0/saatekiri.xsl " + last);
+        assertEquals(expected, new TreeSet<>(narrative));
+    }
+
+    private static final int SHAPES = 8;
+
+    /** Each shape in an analysis of its own, once as attributes and once as a text; the last two are not withdrawn. */
+    private static byte[] withdrawn(Document document, String entry, int version, boolean withdrawn) {
+        String status = withdrawn ? "<statusCode code=\"nullified\"/>" : "";
+        var copy = document.clone();
+        boolean sampled = document.selectFirst("ClinicalDocument").hasAttr("xmlns:ext");
+        var sections = copy.select("section:has(> code[code=ANA])");
+        sections.forEach(section -> section.select("> entry").remove());
+        for (int shape = 0; shape < SHAPES; shape++)
+            for (int form = 0; form < 2; form++) {
+                String number = "" + (88101 + shape * 2 + form);
+                String value = form == 0
+                        ? "<value xsi:type=\"PQ\" value=\"" + number + "\" unit=\"g/L\"/>"
+                        : "<value xsi:type=\"ST\">" + number + "</value>";
+                String part = "Osa " + shape + form;
+                String below = observation(TIME + value);
+                String content = switch (shape) {
+                    case 0, 6 -> parameter(part, TIME + below);
+                    case 1, 7 -> parameter(part, TIME + value);
+                    case 2 -> parameter(part, status + TIME + below);
+                    case 3 -> parameter(part, status + TIME + value);
+                    case 4 -> parameter(part, TIME + observation(status + TIME + value));
+                    default ->
+                        parameter(
+                                part,
+                                TIME
+                                        + (withdrawn
+                                                ? below.replace("<observation ", "<observation negationInd=\"true\" ")
+                                                : below));
+                };
+                content = content.replace("code=\"P1\"", "code=\"" + part + "\"");
+                boolean whole = withdrawn && shape < 2;
+                sections.get(0)
+                        .append("<entry typeCode=\"COMP\"><procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"A"
+                                + shape + form + "\" codeSystem=\"2.16.840.1.113883.6.1\" displayName=\"Paneel " + shape
+                                + form
+                                + "\"/><statusCode code=\"" + (whole ? "nullified" : "completed") + "\"/>" + TIME
+                                + (sampled
+                                        ? "<ext:specimen><ext:productOf><ext:process>"
+                                                + TIME.replace("<effective", "<ext:effective")
+                                                + "</ext:process></ext:productOf></ext:specimen>"
+                                        : "")
+                                + content + "</procedure></entry>");
+            }
+        return StrictVisitsAndAnswersTest.versioned(copy, entry, version);
+    }
+
+    private static String body(byte[] cda) {
+        return Jsoup.parse(strict(cda)).body().text();
+    }
+
+    /** The answers of the first versions: a second result of one analysis or parameter is not lost (rule 22). */
+    @Test
+    void aSecondResultInAnAnswerHasTheWords() throws Exception {
+        String text = "<value xsi:type=\"ST\">%s</value>",
+                number = "<value xsi:type=\"PQ\" value=\"%s\"/>",
+                nothing = "<value xsi:type=\"PQ\" nullFlavor=\"NI\"/>";
+        var seen = new TreeSet<String>();
+        for (var one : laboratories().entrySet()) {
+            String entry = one.getKey();
+            if (!entry.matches("[67].0/vastusSaatekirjale.xsl")) continue;
+            for (int version : new int[] {1, 2, 10})
+                for (String form : List.of(text, number)) {
+                    String a = TIME + form.formatted("88101"), b = form.formatted("88102");
+                    for (String two : List.of(
+                            observation(a) + observation(TIME + b), observation(a + b), parameter("Naatrium", a + b))) {
+                        var cells = answer(one.getValue(), two, entry, version);
+                        String where = entry + version + two + cells;
+                        assertTrue(cells.contains(WORDS), where);
+                        assertTrue(!cells.contains("88101") && !cells.contains("88102"), where);
+                    }
+                    // One alone, also after one that says nothing.
+                    var cells = answer(one.getValue(), observation(a), entry, version);
+                    assertTrue(cells.contains("88101") && !cells.contains(WORDS), entry + version + cells);
+                    cells = answer(one.getValue(), observation(TIME + nothing) + observation(a), entry, version);
+                    assertTrue(cells.contains("88101") && !cells.contains(WORDS), entry + version + cells);
+                    seen.add(entry);
+                }
+        }
+        assertEquals(2, seen.size(), seen.toString());
+    }
+
+    /** The cells of an answer whose analysis has the time of its result, by which its table goes. */
+    private static List<String> answer(Document document, String content, String entry, int version) {
+        String cda = new String(versioned(document, content, entry, version), StandardCharsets.UTF_8);
+        return cells(strict(cda.replace("201405091030", "201405161030").getBytes(StandardCharsets.UTF_8)));
+    }
+
+    /** The table of the narrative of a referral: what only a withdrawn analysis refers to gives way there as well. */
+    @Test
+    void aWithdrawnAnalysisGivesWayInTheTableOfTheNarrative() throws Exception {
+        var seen = new TreeSet<String>();
+        for (var one : laboratories().entrySet()) {
+            String entry = one.getKey();
+            if (!entry.endsWith("/saatekiri.xsl")) continue;
+            for (String status : List.of("completed", "nullified"))
+                for (int version : new int[] {2, 10}) {
+                    var copy = one.getValue().clone();
+                    var section = copy.selectFirst("section:has(> code[code=ANA])");
+                    section.select("> entry, > text").remove();
+                    section.append("<text><table><thead><tr><th>Analüüs</th></tr></thead><tbody>"
+                            + "<tr><td><content ID=\"a1\">88101</content></td><td><content ID=\"a2\">88102</content></td></tr>"
+                            + "</tbody></table></text>");
+                    for (int i = 1; i < 3; i++)
+                        section.append(
+                                "<entry typeCode=\"COMP\"><procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"A"
+                                        + i + "\"/><text><reference value=\"#a" + i + "\"/></text><statusCode code=\""
+                                        + (i == 1 ? status : "completed") + "\"/>" + TIME
+                                        + parameter(
+                                                "P" + i,
+                                                TIME
+                                                        + observation(TIME + "<value xsi:type=\"PQ\" value=\"8810" + i
+                                                                + "\"/>"))
+                                        + "</procedure></entry>");
+                    String page = body(StrictVisitsAndAnswersTest.versioned(copy, entry, version));
+                    String where = entry + version + status + page;
+                    assertEquals(status.equals("completed"), page.contains("88101"), where);
+                    assertTrue(page.contains("88102"), where);
+                    assertEquals(!status.equals("completed"), page.contains(WORDS), where);
+                    seen.add(entry);
+                }
+        }
+        assertEquals(7, seen.size(), seen.toString());
+    }
+
+    /** The reference of a row, which these tables print only as a text (rule 21). */
+    @Test
+    void aReferenceWrittenAsBoundsStandsInItsRow() throws Exception {
+        var references = new LinkedHashMap<String, String>();
+        references.put("<value xsi:type=\"IVL_PQ\"><low value=\"3.5\"/><high value=\"7.5\"/></value>", "3.5 - 7.5");
+        references.put(
+                "<value xsi:type=\"IVL_PQ\"><low value=\"3.5\" unit=\"g/L\"/><high value=\"7.5\" unit=\"g/L\"/></value>",
+                "3.5 - 7.5 g/L");
+        references.put("<value xsi:type=\"IVL_PQ\" unit=\"g/L\"><high value=\"5\"/></value>", "< 5 g/L");
+        references.put(
+                "<value xsi:type=\"IVL_PQ\"><low nullFlavor=\"NI\"/><high value=\"5\" unit=\"1\"/></value>", "< 5");
+        references.put("<value xsi:type=\"IVL_PQ\"><low value=\"60\"/><high nullFlavor=\"PINF\"/></value>", "> 60");
+        references.put("<value xsi:type=\"IVL_PQ\"><low value=\"60\" inclusive=\"true\"/></value>", ">= 60");
+        references.put(
+                "<value xsi:type=\"IVL_PQ\"><low value=\"1\" unit=\"g/L\"/><high value=\"900\" unit=\"mg/L\"/></value>",
+                "1 g/L - 900 mg/L");
+        references.put("<value xsi:type=\"ST\">negatiivne</value>", "negatiivne");
+        references.put("<value xsi:type=\"CD\" code=\"N\" displayName=\"puudub\"/>", "puudub");
+        references.put("<value xsi:type=\"IVL_PQ\"><low value=\"1\"/></value><text>tekstina</text>", "tekstina");
+        references.put(
+                "<value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator><high value=\"80\"/></denominator></value>",
+                WORDS);
+        references.put(
+                "<value xsi:type=\"IVL_PQ\"><low value=\"1\"/></value><value xsi:type=\"IVL_PQ\"><low value=\"2\"/></value>",
+                WORDS);
+        references.put(
+                "<value xsi:type=\"RTO\"><numerator><high value=\"1\"/></numerator><denominator><high value=\"100\"/></denominator></value>",
+                "< 1:100");
+        references.put(
+                "<value xsi:type=\"RTO\"><numerator><low value=\"1\"/></numerator><denominator><high value=\"100\"/></denominator></value>",
+                WORDS);
+        references.put("<value xsi:type=\"IVL_PQ\" nullFlavor=\"NI\"/>", "");
+        var seen = new TreeSet<String>();
+        for (var one : laboratories().entrySet()) {
+            Integer last = OLDEST.get(one.getKey());
+            if (last == null) continue;
+            for (int version : new int[] {1, last})
+                for (var reference : references.entrySet()) {
+                    String content = observation(TIME + "<value xsi:type=\"PQ\" value=\"7375\"/>")
+                            + "<referenceRange><observationRange>" + reference.getKey()
+                            + "</observationRange></referenceRange>";
+                    var page = Jsoup.parse(
+                            strict(versioned(one.getValue(), parameter("Naatrium", content), one.getKey(), version)));
+                    var row = page.select("tr:has(> td:containsOwn(7375)), tr:has(> td > *:containsOwn(7375))")
+                            .first();
+                    String where = one.getKey() + version + reference.getKey() + row;
+                    assertTrue(row != null, where + cells(page.html()));
+                    assertEquals(reference.getValue(), row.child(3).text(), where);
+                    seen.add(one.getKey());
+                }
+        }
+        assertEquals(new TreeSet<>(OLDEST.keySet()), seen);
     }
 
     private static List<StrictPages.Page> pages() throws Exception {

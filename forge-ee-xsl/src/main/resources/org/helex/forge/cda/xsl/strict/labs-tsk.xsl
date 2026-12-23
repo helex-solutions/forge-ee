@@ -76,7 +76,8 @@
     <xsl:attribute name="unit" select="$unit"/>
     <xsl:if test="exists($reference)"><xsl:attribute name="reference" select="$reference"/></xsl:if>
     <xsl:attribute name="procedure-text" select="(fl:first-text(fl:kids($a, 'text')), '')[1]"/>
-    <xsl:attribute name="text" select="$text"/>
+    <!-- As in labs.xsl. -->
+    <xsl:attribute name="text" select="if ($text != '' and fl:status($a) = 'nullified') then $fl:STATUS('nullified') else $text"/>
     <xsl:attribute name="remark" select="$remark"/>
   </xsl:template>
 

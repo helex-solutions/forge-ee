@@ -159,7 +159,7 @@
     <xsl:param name="sections" as="element()*"/>
     <xsl:param name="by" as="xs:string"/>
     <xsl:variable name="analyses" select="$sections/urn:entry/urn:procedure[$by = '' or exists(fu:named(urn:code))
-        and exists(if ($by = 'sample') then fu:sampled(.) else urn:effectiveTime/@value ! fu:trim(.)[. != ''])]"/>
+        and exists(if ($by = 'sample') then fu:sampled(.) else urn:effectiveTime/@value ! fu:trim(.)[. != ''][not(fu:impossible(.))])]"/>
     <xsl:sequence select="$sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
         except $analyses/urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation"/>
   </xsl:function>
@@ -172,19 +172,27 @@
 
   <!--
     The time that a sample was taken. One that took a while has the day alone when it began and ended on that day; when
-    it did not, or when an end is missing or is no date, nobody can tell its day, and it has none.
+    it did not, or when an end is missing or is no date, nobody can tell its day, and it has none. So it is for a day that
+    no calendar has, as 20149999.
   -->
   <xsl:function name="fu:moment" as="xs:string?">
     <xsl:param name="time" as="element()"/>
-    <xsl:variable name="days" select="($time/(urn:low | ext:low)[1], $time/(urn:high | ext:high)[1]) ! fu:trim(@value)[matches(., '^[0-9]{8}')] ! substring(., 1, 8)"/>
-    <xsl:sequence select="if (fu:trim($time/@value) != '') then fu:trim($time/@value)
+    <xsl:variable name="days" select="($time/(urn:low | ext:low)[1], $time/(urn:high | ext:high)[1]) ! fu:trim(@value)[matches(., '^[0-9]{8}')][not(fu:impossible(.))] ! substring(., 1, 8)"/>
+    <xsl:sequence select="if (fu:trim($time/@value) != '') then fu:trim($time/@value)[not(fu:impossible(.))]
         else if (count($days) = 2 and $days[1] = $days[2]) then $days[1] else ()"/>
+  </xsl:function>
+
+  <!-- Whether a time names a day, and no calendar has it. A shorter time, as a month, is not judged here. -->
+  <xsl:function name="fu:impossible" as="xs:boolean">
+    <xsl:param name="time" as="xs:string"/>
+    <xsl:variable name="day" select="substring(normalize-space($time), 1, 8)"/>
+    <xsl:sequence select="matches($day, '^[0-9]{8}$') and not(replace($day, '^(....)(..)(..)$', '$1-$2-$3') castable as xs:date)"/>
   </xsl:function>
 
   <!-- Whether a sample of an analysis or of a part has a time and nobody can tell its day. -->
   <xsl:function name="fu:no-day" as="xs:boolean">
     <xsl:param name="holder" as="element()?"/>
-    <xsl:sequence select="exists($holder/ext:specimen/ext:productOf/ext:process/ext:effectiveTime[empty(fu:moment(.))][*/@value ! fu:trim(.) != ''])"/>
+    <xsl:sequence select="exists($holder/ext:specimen/ext:productOf/ext:process/ext:effectiveTime[empty(fu:moment(.))][(@value, */@value) ! fu:trim(.) != ''])"/>
   </xsl:function>
 
   <!--
@@ -255,7 +263,9 @@
   -->
   <xsl:function name="fu:result" as="element()?">
     <xsl:param name="values" as="element()*"/>
-    <xsl:sequence select="($values except $values/.. ! fu:unit-holders(.))[1]"/>
+    <!-- One that says nothing must not hide the one after it. -->
+    <xsl:variable name="results" select="$values except $values/.. ! fu:unit-holders(.)"/>
+    <xsl:sequence select="($results[fu:says(.)], $results)[1]"/>
   </xsl:function>
 
   <xsl:function name="fu:unit-holders" as="element()*">
@@ -390,6 +400,38 @@
         else if (exists($high)) then '&lt;' || $sign($high) || $of($high)
         else if ($v/urn:numerator/@value and $v/urn:denominator/@value) then $v/urn:numerator/@value || ':' || $v/urn:denominator/@value
         else if (fu:says($v)) then fu:refuse('a result that its table cannot show') else ''"/>
+  </xsl:function>
+
+  <!--
+    The reference of the oldest tables, which print only a text: the bounds with their unit, "3.5 - 7.5 g/L", "< 5" or
+    "> 60"; of a ratio "< 1:100". '' when there is none, nothing when it is of a kind that this table has no form for or when several differ.
+  -->
+  <xsl:function name="fu:bounds-shown" as="xs:string?">
+    <xsl:param name="references" as="element()*"/>
+    <xsl:variable name="each" as="xs:string*">
+      <xsl:for-each select="$references[fu:says(.)]">
+        <xsl:variable name="unit" select="function($unit as item()?) as xs:string { if (fu:no-unit($unit)) then '' else ' ' || fu:trim($unit) }"/>
+        <xsl:variable name="low" select="urn:low[fu:trim(@value) != ''][1]"/>
+        <xsl:variable name="high" select="urn:high[fu:trim(@value) != ''][1]"/>
+        <xsl:variable name="units" select="($low, $high) ! (@unit, ../@unit)[not(fu:no-unit(.))][1] ! fu:trim(.)"/>
+        <xsl:variable name="one" select="$unit($units[1])"/>
+        <xsl:variable name="sign" select="function($side as element()) as xs:string { if ($side/@inclusive = 'true') then '= ' else ' ' }"/>
+        <xsl:variable name="sides" select="urn:numerator[1], urn:denominator[1]"/>
+        <xsl:variable name="ratio" select="function($side as xs:string) as xs:string {
+            string-join(let $ends := $sides/*[local-name() = $side][fu:trim(@value) != ''] return if (count($ends) = 2) then $ends/@value else (), ':')}"/>
+        <xsl:sequence select="if (fu:written(.)) then fu:trim(.)
+            else if (count(distinct-values($units)) gt 1) then $low/@value || $unit($units[1]) || ' - ' || $high/@value || $unit($units[2])
+            else if (exists($low) and exists($high)) then $low/@value || ' - ' || $high/@value || $one
+            else if (exists($low)) then '>' || $sign($low) || $low/@value || $one
+            else if (exists($high)) then '&lt;' || $sign($high) || $high/@value || $one
+            else if ($ratio('low') != '' and $ratio('high') = '') then '>' || $sign(urn:numerator[1]/urn:low[1]) || $ratio('low')
+            else if ($ratio('high') != '' and $ratio('low') = '') then '&lt;' || $sign(urn:numerator[1]/urn:high[1]) || $ratio('high')
+            else if (fu:trim(@value) != '') then fu:trim(@value) || $unit(@unit)
+            else ((@displayName, @code) ! fu:trim(.))[. != ''][1]"/>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:sequence select="if (empty($references[fu:says(.)])) then ''
+        else if (count($each) = count($references[fu:says(.)]) and count(distinct-values($each)) = 1) then $each[1] else ()"/>
   </xsl:function>
 
   <xsl:function name="fu:says" as="xs:boolean">
