@@ -30,7 +30,6 @@ class LabTskViewTest {
     /** The cases that read as the page in both versions. */
     private static final List<String> SAME = List.of(
             "values",
-            "text",
             "groups",
             "bounds",
             "length-250",
@@ -41,6 +40,7 @@ class LabTskViewTest {
 
     /** The cases a test below reads. */
     private static final List<String> OTHER = List.of(
+            "text",
             "sample-dates",
             "sample-day-in-two-groups",
             "own-days-differ",
@@ -439,7 +439,7 @@ class LabTskViewTest {
                         "2 sub",
                         "3 subsub: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
                         "3 subsub: Tulemus: 5 (!), mmol/L, 6 - 8",
-                        "1 single: 9 (!), mmol/L, 3.5 - 7.5",
+                        "1 single: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
                         "1 own ranges: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
                         "1 own ranges: Tulemus: 5 (!), mmol/L, 6 - 8",
                         "1 own ranges: Tulemus: 2, mmol/L, 1 - 3",
@@ -456,7 +456,7 @@ class LabTskViewTest {
                         "1 one remark: Tulemus: 1, mmol/L",
                         label + "ainus",
                         "1 one remark: Tulemus: 2, mmol/L",
-                        "1 nothing own: 1; 2, mmol/L",
+                        "1 nothing own: Tulemus: 1; 2, mmol/L",
                         "1 own and deeper: 4, mmol/L",
                         "1 own and deeper: Tulemus: 9 (!), mmol/L, 3.5 - 7.5",
                         "1 reference deeper: 9 (!), mmol/L, 3.5 - 7.5"),
@@ -501,6 +501,22 @@ class LabTskViewTest {
                 strict(version, "unit-first").get(1));
     }
 
+    /** The page takes a no-break space out of a result, so that two numbers read as one: 1 2 as 12. */
+    @Test
+    void aNoBreakSpaceInAResultStays() throws Exception {
+        assertNull(LabTable.difference(baseline("case__8.0_text"), LabTskTable.strict(page(document("8.0", "text")))));
+        List<String> wanted = new java.util.ArrayList<>(published("9.0", "text"));
+        int at = wanted.indexOf("1 nbspname: 12, gL");
+        assertTrue(at >= 0, wanted.toString());
+        wanted.set(at, "1 nbspname: 1 2, gL");
+        // LabTable reads every white space alike.
+        assertEquals(
+                wanted,
+                strict("9.0", "text").stream()
+                        .map(l -> l.replace('\u00A0', ' '))
+                        .toList());
+    }
+
     /** A plain number written as text is compared with its range (product owner, 2026-12-22); the page compares none. */
     @ParameterizedTest
     @CsvSource(
@@ -535,9 +551,9 @@ class LabTskViewTest {
         }
     }
 
-    /** The unit 1 is no unit, as in the other lab tables drawn by script (lab correction 15), so its number is compared. */
+    /** The unit 1 beside a real one: 0.45 beside 40 - 50 % would read as 0.45 % (product owner, 2026-12-22). */
     @Test
-    void aResultWithTheUnitOneIsCompared() throws Exception {
+    void aNumberWithTheUnitOneIsNotComparedWithAnotherUnit() throws Exception {
         for (String version : VERSIONS) {
             // The published samples give the unit beside a text; here the result is one number with its unit.
             byte[] number = changed(
@@ -548,7 +564,7 @@ class LabTskViewTest {
                     "unit=\"%\"",
                     "value=\"21.0\" unit=\"1\"");
             assertEquals(
-                    "1 unit first: 21.0 (!), 1, 3.5 - 7.5",
+                    "1 unit first: 21.0 [võrdlemata: erinev ühik], 1, 3.5 - 7.5 mmol/L",
                     LabTskTable.lines(LabTskTable.strict(page(number))).get(1),
                     version);
         }

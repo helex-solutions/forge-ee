@@ -56,7 +56,10 @@ class StrictDatedTest {
         return tables.stream();
     }
 
-    /** Two results of one analysis, 777 of 3 April and 888 of 5 April, with the second entry changed. */
+    /**
+     * What the page shows of two results of one analysis, 777 of 3 April and 888 of 5 April, with the second entry
+     * changed, and whether it has the words for a part it cannot show.
+     */
     static String outcome(Table table, Consumer<Element> change) throws Exception {
         // The answers of 6.0 and 7.0 show the result of the analysis itself.
         return outcome(
@@ -120,7 +123,9 @@ class StrictDatedTest {
             var cells = page.select("td").eachText();
             var shown = new ArrayList<String>();
             for (String result : List.of("777", "888"))
-                if (cells.stream().anyMatch(cell -> cell.replace(" (!)", "").equals(result))) shown.add(result);
+                if (cells.stream().anyMatch(cell -> cell.replace(" (!)", "").matches(result + "( \\S+/\\S+)?")))
+                    shown.add(result);
+            if (page.text().contains("[ei saa töödelda]")) shown.add("words");
             return String.join(" ", shown);
         } catch (CdaXmlException refusal) {
             return refusal.getMessage();
@@ -139,6 +144,13 @@ class StrictDatedTest {
             holder.select("> effectiveTime").remove();
             result.before("<effectiveTime value=\"20200101\"/>");
         }
+    }
+
+    /** What becomes of the second result when it has no place: the tables of the oldest documents and answers refuse it. */
+    private static String unplaced(Table table) {
+        return table.time().equals(RESULT) || table.entry().contains("vastusSaatekirjale")
+                ? "UNSAFE_FIDELITY"
+                : "777 words";
     }
 
     /** The one result of the entry. */
@@ -165,18 +177,18 @@ class StrictDatedTest {
 
     @ParameterizedTest
     @MethodSource("tables")
-    void aResultWithoutTheTimeOfItsTableIsRefused(Table table) throws Exception {
+    void theWordsStandForAResultWithoutTheTimeOfItsTable(Table table) throws Exception {
         assertEquals("777 888", outcome(table, second -> {}));
         assertEquals(
-                "UNSAFE_FIDELITY",
+                unplaced(table),
                 outcome(table, second -> time(second, table.time()).remove()));
         // A time that says it is not known is none.
         assertEquals(
-                "UNSAFE_FIDELITY",
+                unplaced(table),
                 outcome(
                         table,
                         second -> time(second, table.time()).removeAttr("value").attr("nullFlavor", "UNK")));
-        assertEquals("UNSAFE_FIDELITY", outcome(table, second -> {
+        assertEquals(unplaced(table), outcome(table, second -> {
             time(second, table.time()).remove();
             Element value = result(second);
             value.after("<value code=\"POS\" displayName=\"positiivne\"/>");
@@ -190,34 +202,38 @@ class StrictDatedTest {
                         "without the time of the " + other);
     }
 
-    /** The rows go by the codes of the analysis and of its parameter; "ANA" stands for no parameter. */
+    /** The rows go by the names of the analysis and of its parameter; "ANA" or no code stands for no parameter. */
     @ParameterizedTest
     @MethodSource("tables")
-    void aResultThatNoRowShowsIsRefused(Table table) throws Exception {
-        boolean answer = table.entry().contains("vastusSaatekirjale"),
-                oldest = table.time().equals(RESULT);
+    void everyResultHasARowOrTheWords(Table table) throws Exception {
+        boolean oldest = table.time().equals(RESULT);
         String analysis = "procedure > code", parameter = "procedure > entryRelationship > observation > code";
+        int kinds = 0;
         for (Consumer<Element> none : List.<Consumer<Element>>of(
                 Element::remove, code -> code.removeAttr("code").attr("nullFlavor", "OTH"))) {
+            // Without a code it still has its name.
+            boolean named = outcome(table, second -> none.accept(second.selectFirst(analysis)))
+                    .equals("777 888");
             assertEquals(
-                    oldest ? "777 888" : "UNSAFE_FIDELITY",
-                    outcome(table, second -> none.accept(second.selectFirst(analysis))));
+                    kinds++ == 1 && !table.entry().contains("vastusSaatekirjale") || oldest,
+                    named,
+                    table + " " + kinds);
+            if (!named)
+                assertEquals(unplaced(table), outcome(table, second -> none.accept(second.selectFirst(analysis))));
             // Without a result nothing is lost.
             assertEquals("777", outcome(table, second -> {
                 none.accept(second.selectFirst(analysis));
                 result(second).remove();
             }));
             // The first analysis has the parameter "ANA", then one with a name.
-            assertEquals(
-                    table.entry().startsWith("4.") && !oldest ? "UNSAFE_FIDELITY" : "777 888",
-                    outcome(table, second -> none.accept(second.selectFirst(parameter))));
-            assertEquals(oldest || answer ? "777 888" : "UNSAFE_FIDELITY", outcome(table, second -> {
+            assertEquals("777 888", outcome(table, second -> none.accept(second.selectFirst(parameter))));
+            assertEquals("777 888", outcome(table, second -> {
                 second.previousElementSibling().selectFirst(parameter).attr("code", "P1");
                 none.accept(second.selectFirst(parameter));
             }));
         }
         assertEquals(
-                oldest || answer || table.entry().startsWith("4.") ? "777 888" : "UNSAFE_FIDELITY",
+                "777 888",
                 outcome(
                         table,
                         second -> second.previousElementSibling()
@@ -233,14 +249,19 @@ class StrictDatedTest {
                     String.join(" ", codes));
     }
 
-    /** With two times a result stands in the column of each, or under the date of a sample it is not of. */
+    /**
+     * With samples of two times a result would stand in the column of each: the words do. An analysis cannot have two
+     * times of its own.
+     */
     @ParameterizedTest
     @MethodSource("tables")
-    void aResultWithTwoTimesOfItsTableIsRefused(Table table) throws Exception {
+    void aResultWithTwoTimesOfItsTableIsNotShownUnderBoth(Table table) throws Exception {
         if (table.time().equals(RESULT)) return; // One observation has one time.
         for (String again : List.of("20200405", "20200406")) {
             assertEquals(
-                    again.equals("20200405") ? "777 888" : "UNSAFE_FIDELITY",
+                    again.equals("20200405")
+                            ? "777 888"
+                            : table.time().equals(SAMPLE) ? "777 words" : "UNSAFE_FIDELITY",
                     outcome(table, second -> {
                         Element one = time(second, table.time());
                         if (table.time().equals(SAMPLE))
@@ -333,7 +354,8 @@ class StrictDatedTest {
             StrictInstrumenter.instrument(module.getBytes(StandardCharsets.UTF_8), List.of(record), true, true);
             return true;
         } catch (IllegalStateException refused) {
-            return false;
+            // Such a small stylesheet has no table for its rows.
+            return !refused.getMessage().contains("names another variable");
         } catch (Exception e) {
             throw new AssertionError(e);
         }
@@ -367,7 +389,7 @@ class StrictDatedTest {
                                     Form.BOTH,
                                     own,
                                     second -> time(second, kind).remove());
-                            if (!without.matches("777 888|UNSAFE_FIDELITY"))
+                            if (!without.matches("777 888|777 words|UNSAFE_FIDELITY"))
                                 wrong.add(entry + " " + version + " without the time of the " + kind);
                         }
                     } catch (Exception e) {

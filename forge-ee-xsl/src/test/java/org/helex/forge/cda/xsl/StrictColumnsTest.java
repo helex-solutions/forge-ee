@@ -286,7 +286,18 @@ class StrictColumnsTest {
     }
 
     /** The document as one of this version, with these examinations in place of its own. */
+    private static String withoutLab(String cda) {
+        int code = cda.indexOf("code=\"ANA\" codeSystem=\"1.3.6.1.4.1.28284.6.2.2.11.");
+        if (code < 0) return cda;
+        String end = "</component>";
+        return cda.substring(0, cda.lastIndexOf("<component", cda.lastIndexOf("<section", code)))
+                + cda.substring(cda.indexOf(end, cda.indexOf("</section>", code)) + end.length());
+    }
+
     private static byte[] with(String cda, String examinations, String entry, int version) {
+        // Pathology is meant here. The lab tables of the first documents and answers do not read all results of the
+        // newer ones, and say so.
+        if (entry.matches("[67]\\.0/vastusSaatekirjale\\.xsl|.*/paevaravi\\.xsl")) cda = withoutLab(cda);
         var document =
                 org.jsoup.Jsoup.parse(cda.replace(entries(cda), examinations), "", org.jsoup.parser.Parser.xmlParser());
         // The 9.0 referral means to choose by the type of the document, so its versions take turns as each type.
