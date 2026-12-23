@@ -716,6 +716,38 @@ class LabTskViewTest {
         }
     }
 
+    /**
+     * A reference written as text is compared where it can mean one thing, and a ratio with no text (product owner,
+     * 2026-12-23). The text beside a reference is no reference.
+     */
+    @ParameterizedTest
+    @CsvSource({
+        "ED 3.5 - 7.5,5.0,5.0",
+        "'ED 3,5–7,5',7.6,7.6 (!)",
+        "ED alla 5.0,4.8,4.8",
+        "ED alla 5.0,5.0,5.0 (!)",
+        "ED &lt;= 5,5.0,5.0",
+        "ED üle 60,59,59 (!)",
+        "ED kuni 5,9.0,9.0 [võrdlemata]",
+        "ED 7.5 - 3.5,9.0,9.0 [võrdlemata]",
+        "ED &lt; 40,1:80,1:80 [võrdlemata]",
+        "text alla 5.0,9.0,9.0"
+    })
+    void aReferenceWrittenAsTextIsCompared(String reference, String result, String shown) throws Exception {
+        String said = reference.substring(reference.indexOf(' ') + 1);
+        String own = range(
+                reference.startsWith("ED")
+                        ? "<value xsi:type=\"ED\">" + said + "</value>"
+                        : "<text>" + said + "</text>");
+        String value = result.contains(":")
+                ? "<value xsi:type=\"RTO\"><numerator value=\"1\"/><denominator value=\"80\"/></value>"
+                : pq(result, "mmol/L");
+        for (byte[] cda : both(observation("R", value + own), "")) {
+            List<String> lines = LabTskTable.lines(LabTskTable.strict(page(cda)));
+            assertTrue(lines.stream().anyMatch(l -> l.contains(": " + shown + ", ")), lines.toString());
+        }
+    }
+
     /** Of two results the one in the unit of the reference is compared with it, whichever the analysis has itself. */
     @ParameterizedTest
     @ValueSource(
