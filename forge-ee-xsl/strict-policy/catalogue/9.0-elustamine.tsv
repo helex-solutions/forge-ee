@@ -155,4 +155,4 @@ site	9.0/elustamine.xsl	3425	span	KEEP	label or value; layout width	width:80px
 site	9.0/elustamine.xsl	3565	table	KEEP	layout width of a table	width: 455px;
 site	9.0/elustamine.xsl	3568	span	KEEP	space after a label	padding-right:3px;
 site	9.0/elustamine.xsl	3705	table	KEEP	layout width of a table	width: 140px;
-site	strict/controls-resuscitation.xsl	104	element	KEEP	an element of the copy of the document, which is no part of the page
+site	strict/controls-resuscitation.xsl	128	element	KEEP	an element of the copy of the document, which is no part of the page

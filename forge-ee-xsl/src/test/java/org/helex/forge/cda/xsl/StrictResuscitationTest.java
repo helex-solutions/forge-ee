@@ -491,16 +491,18 @@ class StrictResuscitationTest {
     @ParameterizedTest
     @CsvSource({"true,true", "true,false", "false,true"})
     void bloodInVomitIsNotBloodInStool(String stool, String vomit) throws Exception {
-        String type = "<value xsi:type=\"BL\" value=\"", differ = "nimi ja kood erinevad, vt ";
+        String type = "<value xsi:type=\"BL\" value=\"",
+                differ = "nimi ja kood erinevad, vt ",
+                other = "teise leiu " + differ;
         String inStool = stool.equals("true") ? "Jah" : "Ei", inVomit = vomit.equals("true") ? "Jah" : "Ei";
         String cda = answered(answered(sample(), "Veriroe", type + stool + "\"/>"), "Veriokse", type + vomit + "\"/>");
         // The published document has the code of blood in stool at both. Either may be the wrong one, so both rows say
         // it.
         Document page = draw(cda);
-        assertEquals(List.of(inStool + "; " + differ + "Veriokse"), filled(row(page, "Kõhu", "Veriroe")));
+        assertEquals(List.of(inStool + "; " + other + "Veriokse"), filled(row(page, "Kõhu", "Veriroe")));
         assertEquals(List.of(inVomit + " (" + differ + "Veriroe)"), filled(row(page, "Kõhu", "Veriokse")));
         page = draw(replaced(cda, "displayName=\"Veriokse\"", "displayName=\"Veri mujal\""));
-        assertEquals(List.of(inStool + "; " + differ + "Veri mujal"), filled(row(page, "Kõhu", "Veriroe")));
+        assertEquals(List.of(inStool + "; " + other + "Veri mujal"), filled(row(page, "Kõhu", "Veriroe")));
         assertTrue(
                 items(page).contains("Veri mujal: " + inVomit + "; " + differ + "Veriroe"),
                 items(page).toString());
@@ -508,10 +510,10 @@ class StrictResuscitationTest {
         page = changed(document -> named(document, "Veriroe")
                 .parent()
                 .before(named(document, "Veriokse").parent()));
-        assertEquals(List.of(differ + "Veriokse; Jah"), filled(row(page, "Kõhu", "Veriroe")));
+        assertEquals(List.of(other + "Veriokse; Jah"), filled(row(page, "Kõhu", "Veriroe")));
         // Without a finding of its own the row of the code is there all the same.
         page = changed(document -> named(document, "Veriroe").parent().remove());
-        assertEquals(List.of(differ + "Veriokse"), filled(row(page, "Kõhu", "Veriroe")));
+        assertEquals(List.of(other + "Veriokse"), filled(row(page, "Kõhu", "Veriroe")));
         // With the right codes nothing is said, and crossed ones say it at both.
         page = changed(document ->
                 named(document, "Veriokse").selectFirst("> interpretationCode").attr("code", "13.6.7"));
@@ -522,11 +524,205 @@ class StrictResuscitationTest {
             named(document, "Veriroe").selectFirst("> interpretationCode").attr("code", "13.6.7");
         });
         assertEquals(List.of("Jah (" + differ + "Veriokse)"), filled(row(page, "Kõhu", "Veriroe")));
-        assertEquals(List.of(differ + "Veriroe"), filled(row(page, "Kõhu", "Veriokse")));
+        assertEquals(List.of(other + "Veriroe"), filled(row(page, "Kõhu", "Veriokse")));
     }
 
     private static Element named(Document cda, String name) {
         return one(cda, "observation:has(> interpretationCode[displayName=" + name + "])");
+    }
+
+    private static final String REFUSES = "Patsient keeldub edasisest abist";
+
+    private static Element refusal(Document cda) {
+        return one(cda, "section:has(> code[code=REJECT]) > entry > act");
+    }
+
+    /** The published page says it for the section, whatever the document says of the refusal in it. */
+    @Test
+    void onlyAValidRefusalIsOne() throws Exception {
+        String valid = REFUSES + ", Situatsiooni kirjeldav tekst";
+        assertTrue(parts(draw(sample()))[0].contains(valid));
+        Map<String, Consumer<Document>> changes = Map.of(
+                "denied", cda -> refusal(cda).attr("negationInd", "true"),
+                "cancelled", cda -> refusal(cda).append("<statusCode code=\"cancelled\"/>"),
+                "aborted", cda -> refusal(cda).append("<statusCode code=\"aborted\"/>"),
+                "unknown", cda -> refusal(cda).attr("nullFlavor", "UNK"),
+                "unknown alone",
+                        cda -> refusal(cda)
+                                .attr("nullFlavor", "UNK")
+                                .select("> text, > effectiveTime")
+                                .remove(),
+                "no act", cda -> refusal(cda).remove(),
+                "no entry", cda -> refusal(cda).parent().remove());
+        for (String name : changes.keySet()) {
+            Document page = changed(changes.get(name));
+            // Nor does the title of the section say it in the list.
+            assertFalse(
+                    page.body().text().contains(REFUSES),
+                    name + ": " + page.body().text());
+            assertTrue(parts(page)[0].contains("Visiidi tulemus"), name);
+            Element heading = page.select("h4").stream()
+                    .filter(h -> h.text().equals("Edasisest abist keeldumine"))
+                    .findFirst()
+                    .orElseThrow();
+            String said = heading.nextElementSibling().text();
+            String expected = switch (name) {
+                case "denied", "cancelled" -> UNREADABLE;
+                case "aborted" ->
+                    "Edasisest abist keeldumine: Situatsiooni kirjeldav tekst; Aeg: 16.02.2007 02:39:15; katkestatud";
+                case "unknown" ->
+                    "Edasisest abist keeldumine: Situatsiooni kirjeldav tekst; Aeg: 16.02.2007 02:39:15; " + NONE;
+                case "unknown alone" -> "Edasisest abist keeldumine: " + NONE;
+                default -> NONE;
+            };
+            assertEquals(expected, said, name);
+        }
+        // Of two the valid one stays, without the words of the other.
+        Document page = changed(cda -> {
+            Element second = again(refusal(cda).parent()).selectFirst("act");
+            second.attr("negationInd", "true").selectFirst("> text").text("teine põhjus");
+        });
+        assertTrue(parts(page)[0].contains(valid), parts(page)[0]);
+        assertFalse(page.body().text().contains("teine põhjus"));
+    }
+
+    /** The published page writes a number with its unit alone, so that another amount leaves an empty place. */
+    @ParameterizedTest
+    @CsvSource({
+        "'<value xsi:type=\"IVL_PQ\"><low value=\"10\" unit=\"l/min\"/><high value=\"15\" unit=\"l/min\"/></value>',10 l/min - 15 l/min",
+        "'<value xsi:type=\"IVL_PQ\"><low value=\"10\" unit=\"l/min\"/></value>',>=10 l/min",
+        "'<value xsi:type=\"PQ\" nullFlavor=\"UNK\" unit=\"l/min\"/>',[ei ole märgitud]",
+        "'<value xsi:type=\"ST\">10-15 l/min</value>',10-15 l/min",
+        "'<value xsi:type=\"PQ\" value=\"12\" unit=\"l/min\"/>',12 l/min"
+    })
+    void everyAmountOfOxygenIsShown(String value, String said) throws Exception {
+        String page = parts(changed(cda -> {
+            Element amount = value(procedure(cda, "AMBULANCEPROC", "16.17"), "12.18.2.1");
+            amount.before(value);
+            amount.remove();
+        }))[0];
+        assertTrue(
+                page.contains("Hapnikravi (Manustamise kogus: " + said + ")")
+                        || page.contains("Hapnikravi (Manustamise kogus: " + said + " )"),
+                page);
+    }
+
+    /** Of which the document says that it knows nothing; the published page shows it as done. */
+    @Test
+    void whatIsWhollyUnknownIsNotShownAsDone() throws Exception {
+        String shown = parts(changed(cda -> {
+            Element tube = procedure(cda, "AMBULANCEPROC", "16.18");
+            tube.attr("nullFlavor", "NI");
+        }))[0];
+        assertTrue(shown.contains("Endotrahheaalne intubatsioon " + NONE), shown);
+        shown = parts(changed(
+                cda -> one(cda, "substanceAdministration:contains(Citromon)").attr("nullFlavor", "UNK")))[0];
+        assertTrue(shown.contains("Citromon " + NONE), shown);
+        // An act has no name on the page, so the list has it.
+        Document page =
+                changed(cda -> one(cda, "act:has(> code[code=HANDOVERHOSP])").attr("nullFlavor", "UNK"));
+        assertTrue(
+                items(page).stream().anyMatch(item -> item.endsWith(NONE)),
+                items(page).toString());
+        // A shock says it beside its time.
+        shown = parts(changed(cda -> procedure(cda, "CPR", "12.14").attr("nullFlavor", "UNK")))[0];
+        assertTrue(shown.matches("(?s).*Defibrilleerimine [0-9.: ]*\\(\\Q" + NONE + "\\E\\).*"), shown);
+    }
+
+    /** One without a time may have been earlier than the one on the page. */
+    @Test
+    void theEarliestIsCalledSoOnlyWhenAllHaveATime() throws Exception {
+        String shown = parts(changed(cda -> again(procedure(cda, "CPR", "12.14").parent())
+                .selectFirst("procedure > effectiveTime")
+                .remove()))[0];
+        assertTrue(shown.contains("(varaseim teadaoleva ajaga 2-st, ülejäänud lehe lõpus)"), shown);
+    }
+
+    @Test
+    void anUnknownDoseIsInTheList() throws Exception {
+        String list = parts(changed(cda -> {
+            Element dose = one(cda, "section:has(> code[code=REJECT])").parent();
+            dose.after(
+                    "<component><section><title>Uus</title><entry><substanceAdministration><doseQuantity nullFlavor=\"UNK\"/>"
+                            + "<consumable><manufacturedProduct><manufacturedMaterial><code displayName=\"Uus ravim\"/>"
+                            + "</manufacturedMaterial></manufacturedProduct></consumable></substanceAdministration></entry></section></component>");
+        }))[1];
+        assertTrue(list.contains("Annus: " + NONE), list);
+    }
+
+    /** The first measurement has no paralysis in any limb, the second has. */
+    @Test
+    void noneStandsInTheColumnOfItsMeasurement() throws Exception {
+        String limbs = "observation:has(> interpretationCode[code=13.1.9])";
+        Document page = changed(cda -> {
+            Element first = one(cda, "entry:has(> observation > interpretationCode[code=13.1])");
+            Element second = again(first);
+            second.selectFirst("> observation > effectiveTime").attr("value", "200702160030");
+            String[] names = {"parem käsi", "vasak käsi", "parem jalg", "vasak jalg"};
+            first.select(limbs).stream()
+                    .skip(1)
+                    .toList()
+                    .forEach(limb -> limb.parent().remove());
+            for (int i = 0; i < 4; i++) {
+                Element limb = i == 0
+                        ? first.selectFirst(limbs)
+                        : again(first.selectFirst(limbs).parent()).selectFirst(limbs);
+                limb.selectFirst("> targetSiteCode").attr("displayName", names[i]);
+                limb.selectFirst("> value")
+                        .clearAttributes()
+                        .attr("xsi:type", "CD")
+                        .attr("code", "A")
+                        .attr("displayName", "puudub");
+            }
+        });
+        List<List<String>> rows = page.select("tr").stream()
+                .filter(row -> row.children().size() == 3 && row.text().contains("Puudub"))
+                .map(row -> row.children().stream().map(Element::text).toList())
+                .toList();
+        assertEquals(List.of(List.of("Motoorne defitsiit", "Puudub", "")), rows);
+    }
+
+    /** The site of a value is the name of its row for a limb and nowhere else. */
+    @Test
+    void theListHasTheSiteThatNoRowNames() throws Exception {
+        String list = parts(draw(sample()))[1];
+        assertFalse(list.contains("Koht: parem jalg") || list.contains("Koht: vasak käsi"), list);
+        list = parts(changed(cda -> one(cda, "observation:has(> value[displayName=desorienteeritud])")
+                .append("<targetSiteCode code=\"1\" displayName=\"kogu keha\"/>")))[1];
+        assertTrue(list.contains("Koht: kogu keha"), list);
+    }
+
+    /** The type of a value may have the prefix of the document; only it tells that 1 is a yes. */
+    @Test
+    void aTypeWithAPrefixIsTheSameType() throws Exception {
+        for (String type : List.of("BL", "v3:BL"))
+            assertTrue(
+                    row(
+                                    draw(answered(
+                                            sample(),
+                                            "Veriroe",
+                                            "<value xmlns:v3=\"urn:hl7-org:v3\" xsi:type=\"" + type
+                                                    + "\" value=\"1\"/>")),
+                                    "Kõhu",
+                                    "Veriroe")
+                            .getFirst()
+                            .startsWith("Jah;"),
+                    type);
+    }
+
+    /** The page has the brackets in any case, and nothing between a time and what follows it. */
+    @Test
+    void nothingStandsInEmptyBracketsAndTheWordsStandApart() throws Exception {
+        String shown = parts(changed(cda -> {
+            finding(procedure(cda, "AMBULANCEPROC", "16.41"), "16.41.2").attr("negationInd", "true");
+            value(one(cda, "section:has(> code[code=CPR])"), "12.21")
+                    .clearAttributes()
+                    .attr("xsi:type", "CD")
+                    .attr("nullFlavor", "UNK");
+        }))[0];
+        assertTrue(shown.contains("Põletuspinna käsitlus"), shown);
+        assertFalse(shown.contains("()") || shown.contains("( )"), shown);
+        assertTrue(shown.matches("(?s).*Elustamise tulemus [0-9.: ]+ \\Q" + NONE + "\\E.*"), shown);
     }
 
     /** What an observation asks is no claim, so its name stays, with the limb; that of a medicine would be one. */
@@ -579,7 +775,7 @@ class StrictResuscitationTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"en,[not recorded]", "ru,[не указано]"})
+    @CsvSource({"ENG,[not recorded]", "rus,[не указано]"})
     void ourWordsAreInTheLanguageOfTheDocument(String language, String none) throws Exception {
         String cda = visit(sample(), "C1")
                 .replaceFirst("<languageCode code=\"[^\"]*\"", "<languageCode code=\"" + language + "\"");
