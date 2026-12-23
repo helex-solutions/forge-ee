@@ -679,7 +679,9 @@ class StrictDeniedTest {
                 java.util.Map.of(),
                 Set.of(),
                 java.util.Map.of(1, StrictDenied.CANCELLED, 2, "", 3, StrictDenied.DENIED),
-                Set.of());
+                Set.of(),
+                new StrictLostMarks().places(),
+                null);
         var reader = new StrictMarkedDocument(StrictXml.reader(null), marked, id -> false);
         List<String> read = new ArrayList<>();
         reader.setContentHandler(new org.xml.sax.helpers.DefaultHandler() {

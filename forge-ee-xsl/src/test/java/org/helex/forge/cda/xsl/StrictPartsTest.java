@@ -271,7 +271,7 @@ class StrictPartsTest {
             {"<td>X</td><td title='b'/>", "td # | td title=b"},
         };
         for (String[] one : cases) {
-            var tree = new StrictResultTree(NONCE, ENTRY, null, 10_000);
+            var tree = new StrictResultTree(NONCE, ENTRY, null, null, 10_000);
             var reader = StrictXml.reader(null);
             reader.setContentHandler(tree);
             reader.parse(new org.xml.sax.InputSource(new java.io.StringReader("<html><head/><body><table><tbody><tr>"

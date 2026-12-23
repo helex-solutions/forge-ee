@@ -1,7 +1,10 @@
 package org.helex.forge.cda.xsl;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 import javax.xml.transform.Result;
 import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.nodes.Element;
@@ -45,6 +48,11 @@ final class StrictResultTree extends DefaultHandler2 {
                 if (attributes.getURI(i).isEmpty()) attr(attributes.getQName(i), attributes.getValue(i));
         }
 
+        void change(int attribute, String value) {
+            if (attributes.getURI(attribute).isEmpty()) attr(attributes.getQName(attribute), value);
+            attributes.setValue(attribute, value);
+        }
+
         void dropTitle() {
             removeAttr("title");
             int title = attributes.getIndex("", "title");
@@ -60,6 +68,7 @@ final class StrictResultTree extends DefaultHandler2 {
     private final String nonce;
     private final StrictCatalogue.Entry entry;
     private final StrictMarkedDocument.Mark mark;
+    private final StrictLostMarks.Signs signs;
     private final int limit;
     private final Element root = new Element("html-result");
     private final List<StrictParts.Problem> problems = new ArrayList<>();
@@ -68,17 +77,27 @@ final class StrictResultTree extends DefaultHandler2 {
     private int depth;
     private long size;
     private boolean raw;
+    /** The texts written as markup. */
+    private final Set<Node> written = Collections.newSetFromMap(new IdentityHashMap<>());
+
     private boolean doctype;
     private boolean exceeded;
 
     /**
      * @param mark how the document's own parts that cannot be shown are marked in its text, or null when none is
+     * @param signs what stands for a mark or a line that a page may lose, or null when none does
      * @param limit the most bytes the result may have; the names and texts alone are never more than it as HTML
      */
-    StrictResultTree(String nonce, StrictCatalogue.Entry entry, StrictMarkedDocument.Mark mark, int limit) {
+    StrictResultTree(
+            String nonce,
+            StrictCatalogue.Entry entry,
+            StrictMarkedDocument.Mark mark,
+            StrictLostMarks.Signs signs,
+            int limit) {
         this.nonce = nonce;
         this.entry = entry;
         this.mark = mark;
+        this.signs = signs;
         this.limit = limit;
     }
 
@@ -127,12 +146,18 @@ final class StrictResultTree extends DefaultHandler2 {
         count(length);
         TextNode text = new TextNode(new String(ch, start, length));
         current.appendChild(text);
+        if (raw) written.add(text);
+        note(text);
+    }
+
+    /** Notes a text that cannot be shown. */
+    private void note(TextNode text) {
         // Text written as markup becomes markup only when it is serialized: nothing here could vouch for it.
         if (mark != null && mark.isGroup(text.getWholeText()))
             problems.add(new StrictParts.Problem(text, StrictParts.Reach.GROUP));
-        else if (!raw && mark != null && isLine(text.getWholeText()))
+        else if (!written.contains(text) && mark != null && isLine(text.getWholeText()))
             problems.add(new StrictParts.Problem(text, StrictParts.Reach.LINE));
-        else if (raw || mark != null && mark.in(text.getWholeText())) problem(text);
+        else if (written.contains(text) || mark != null && mark.in(text.getWholeText())) problem(text);
         // A check of the renderer itself found that what stands here cannot be read.
         else if (text.getWholeText().contains(nonce)) problem(roundText(text));
     }
@@ -174,6 +199,156 @@ final class StrictResultTree extends DefaultHandler2 {
     /** Whether the text is one of a denied statement, and nothing else is wrong with it. */
     private boolean isLine(String text) {
         return mark.isLine(text) && text.indexOf(mark.part()) < 0 && !text.contains(nonce);
+    }
+
+    /** Elements that do not end a line; the text goes on through them. */
+    private static final Set<String> IN_A_LINE = Set.of(
+            "a",
+            "abbr",
+            "b",
+            "bdi",
+            "bdo",
+            "big",
+            "code",
+            "content",
+            "em",
+            "font",
+            "i",
+            "label",
+            "linkhtml",
+            "q",
+            "s",
+            "small",
+            "span",
+            "strong",
+            "sub",
+            "sup",
+            "tt",
+            "u");
+
+    /** The last character of the line so far and the last that is no space, or a space at its start. */
+    private char previous = ' ';
+
+    private char visible = ' ';
+    /** Where a line of the document ended in the text since then, or null. */
+    private TextNode ended;
+    /** Where a text goes on in a mark, until the mark is seen, or null. */
+    private TextNode open;
+
+    /**
+     * Takes the signs of {@link StrictLostMarks} out of the page. Where the page kept the mark, its text is as it was.
+     * Elsewhere the character is written raised or lowered, or the part gives way; and where two lines or cells run
+     * together, a line break stands between them.
+     */
+    void settleLostMarks() {
+        if (signs == null) return;
+        settle(root, false, false);
+        stops();
+    }
+
+    private void settle(Element element, boolean inSup, boolean inSub) {
+        String name = element.normalName();
+        String local = name.substring(name.indexOf(':') + 1);
+        boolean line = !IN_A_LINE.contains(local);
+        if (line) lineEnds();
+        inSup |= local.equals("sup");
+        inSub |= local.equals("sub");
+        if (element instanceof Named named) settleAttributes(named);
+        for (Node child : List.copyOf(element.childNodes())) {
+            if (child instanceof Element e) settle(e, inSup, inSub);
+            else if (child instanceof TextNode text) settle(text, inSup, inSub);
+        }
+        if (line) lineEnds();
+    }
+
+    /** The page took a text without the mark that it goes on in, and maybe without all that follows. */
+    private void stops() {
+        if (open == null) return;
+        open.text(String.valueOf(mark.part()));
+        note(open);
+        open = null;
+    }
+
+    /** Puts an empty text after this one, for what follows in it. */
+    private TextNode divided(TextNode part, String before) {
+        TextNode rest = new TextNode("");
+        part.text(before);
+        part.after(rest);
+        if (written.contains(part)) written.add(rest);
+        note(part);
+        return rest;
+    }
+
+    private void lineEnds() {
+        previous = ' ';
+        visible = ' ';
+        ended = null;
+    }
+
+    private void settleAttributes(Named element) {
+        for (int i = 0; i < element.attributes.getLength(); i++) {
+            String value = element.attributes.getValue(i);
+            if (!signs.in(value)) continue;
+            StringBuilder out = new StringBuilder();
+            for (int at = 0; at < value.length(); at++) {
+                char c = value.charAt(at);
+                if (c == signs.joins()) continue;
+                if (c == signs.goesOn()) {
+                    if (at + 1 == value.length() || value.charAt(at + 1) != signs.joins()) out.append(mark.part());
+                } else
+                    out.append(
+                            c == signs.line() ? ' ' : c == signs.lost() ? mark.part() : signs.shown(c, false, false));
+            }
+            element.change(i, out.toString().strip());
+        }
+    }
+
+    private void settle(TextNode text, boolean inSup, boolean inSub) {
+        String whole = text.getWholeText();
+        boolean signed = signs.in(whole);
+        if (signed) problems.removeIf(problem -> problem.node() == text);
+        TextNode part = text;
+        StringBuilder out = new StringBuilder();
+        for (char c : whole.toCharArray()) {
+            if (c == signs.line()) {
+                // The rest of the text becomes one of its own, so that a line break can stand before it.
+                part = divided(part, out.toString());
+                out.setLength(0);
+                if (ended == null) ended = part;
+                continue;
+            }
+            if (c == signs.goesOn()) {
+                stops();
+                open = divided(part, out.toString());
+                out.setLength(0);
+                part = divided(open, "");
+                continue;
+            }
+            if (c == signs.joins()) {
+                open = null;
+                continue;
+            }
+            if (mark.in(String.valueOf(c))) open = null;
+            else stops();
+            if (c == signs.lost()) {
+                if (!inSup && !inSub) out.append(mark.part());
+                continue;
+            }
+            char shown = signs.shown(c, inSup, inSub);
+            boolean space = Character.isWhitespace(shown) || Character.isSpaceChar(shown);
+            if (!space && ended != null) {
+                boolean joined = !Character.isWhitespace(previous) && !Character.isSpaceChar(previous);
+                if (joined || Character.isDigit(visible) && Character.isDigit(shown)) ended.before(new Element("br"));
+                ended = null;
+            }
+            out.append(shown);
+            previous = shown;
+            if (!space) visible = shown;
+        }
+        if (signed) {
+            part.text(out.toString());
+            note(part);
+        }
     }
 
     /** Puts the place of the words where a part cannot be shown, until every part can be. */

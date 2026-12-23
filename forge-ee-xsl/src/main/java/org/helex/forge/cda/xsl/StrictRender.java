@@ -110,9 +110,15 @@ final class StrictRender {
             // C5: the document is read again here, by the same hardened parser as at selection, never a default one.
             org.xml.sax.XMLReader reader = StrictXml.reader(null);
             if (marked != null) reader = new StrictMarkedDocument(reader, marked, entry::selectsId);
-            tree = new StrictResultTree(nonce, entry, marked == null ? null : marked.mark(), maxIntermediateBytes);
+            tree = new StrictResultTree(
+                    nonce,
+                    entry,
+                    marked == null ? null : marked.mark(),
+                    marked == null ? null : marked.signs(),
+                    maxIntermediateBytes);
             transformer.transform(
                     new SAXSource(reader, new InputSource(new ByteArrayInputStream(cda))), new SAXResult(tree));
+            tree.settleLostMarks();
             tree.replaceProblems();
             TransformerHandler serializer = serializer();
             Properties output = new Properties();
@@ -287,6 +293,8 @@ final class StrictRender {
      * @param unanswered the questions whose answer is not known, by their place
      * @param verdicts the verdict that each statement with one gets as an attribute
      * @param codes the codes that the stylesheet names, which stay in such a statement
+     * @param lost where a text of a section loses a mark or a line when a page takes only its words
+     * @param signs the characters that stand for these places
      */
     record Marked(
             StrictMarkedDocument.Mark mark,
@@ -294,7 +302,9 @@ final class StrictRender {
             Map<Integer, Boolean> denied,
             Set<Integer> unanswered,
             Map<Integer, String> verdicts,
-            Set<String> codes) {}
+            Set<String> codes,
+            StrictLostMarks.Places lost,
+            StrictLostMarks.Signs signs) {}
 
     private static final class LimitedBytes extends OutputStream {
         private final ByteArrayOutputStream content = new ByteArrayOutputStream();

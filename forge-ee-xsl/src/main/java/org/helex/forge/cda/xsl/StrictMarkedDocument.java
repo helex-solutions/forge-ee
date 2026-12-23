@@ -23,6 +23,8 @@ import org.xml.sax.helpers.XMLFilterImpl;
  * <p>Of the narrative only the texts are changed. In a statement that the document denies or cancels (HTML policy rule
  * 26) each name, code, value, unit and text has the mark. A code that the stylesheet names stays, since the page decides by
  * it whether it draws the statement at all; so do dates, authors and sources. An element of the header is never changed.
+ *
+ * <p>In a text of a section it also writes the signs of {@link StrictLostMarks}.
  */
 final class StrictMarkedDocument extends XMLFilterImpl {
     /**
@@ -78,6 +80,14 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private final Map<Integer, String> verdicts;
     private final Set<String> codes;
     private final Predicate<String> selected;
+    private final StrictLostMarks.Places lost;
+    private final StrictLostMarks.Signs signs;
+    /** The open elements, by their place in the document. */
+    private final java.util.Deque<Integer> ordinals = new java.util.ArrayDeque<>();
+    /** The open mark whose text can be written raised or lowered, or -1; and whether it is raised. */
+    private int written = -1;
+
+    private boolean raised;
     private int ordinal = -1;
     /** How many elements are open from the one that gives way, itself included. */
     private int inside;
@@ -111,11 +121,16 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         this.verdicts = marked.verdicts();
         this.codes = marked.codes();
         this.selected = selected;
+        this.lost = marked.lost();
+        this.signs = marked.signs();
     }
 
     @Override
     public void startElement(String uri, String localName, String qName, Attributes attributes) throws SAXException {
         ordinal++;
+        if (lost.before().contains(ordinal)) sign(signs.line());
+        if (lost.joined().contains(ordinal)) sign(signs.goesOn());
+        ordinals.push(ordinal);
         String verdict = verdicts.get(ordinal);
         if (verdict != null) attributes = with(verdict, attributes);
         boolean question = unanswered.contains(ordinal);
@@ -150,6 +165,12 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         Boolean group = elements.get(ordinal);
         if (inside == 0 && group == null) {
             super.startElement(uri, localName, qName, attributes);
+            if (lost.joined().contains(ordinal)) sign(signs.joins());
+            if (lost.lost().contains(ordinal)) sign(signs.lost());
+            if (lost.raised().containsKey(ordinal)) {
+                written = ordinal;
+                raised = lost.raised().get(ordinal);
+            }
             return;
         }
         if (inside++ == 0) {
@@ -244,6 +265,9 @@ final class StrictMarkedDocument extends XMLFilterImpl {
 
     @Override
     public void endElement(String uri, String localName, String qName) throws SAXException {
+        int place = ordinals.pop();
+        if (lost.after().contains(place)) sign(signs.line());
+        if (place == written) written = -1;
         open.pop();
         if (localName.equals("section")) sections.pop();
         if (statement > 0) {
@@ -260,6 +284,11 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         if (last && !marked) mark();
     }
 
+    /** Writes a sign of a lost mark or line, but not where the text gives way anyway. */
+    private void sign(char sign) throws SAXException {
+        if (inside == 0 && statement == 0) super.characters(new char[] {sign}, 0, 1);
+    }
+
     private void mark() throws SAXException {
         marked = true;
         super.characters(new char[] {character}, 0, 1);
@@ -271,6 +300,9 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             if (result > 0) return;
             if (source > 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
             else super.characters(new char[] {mark.line()}, 0, 1);
+        } else if (inside == 0 && written >= 0) {
+            char[] signed = signs.of(raised, new String(ch, start, length)).toCharArray();
+            super.characters(signed, 0, signed.length);
         } else if (inside == 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);
         else mark();
     }

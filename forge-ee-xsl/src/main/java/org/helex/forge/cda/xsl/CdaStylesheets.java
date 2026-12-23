@@ -284,8 +284,8 @@ public final class CdaStylesheets {
                 nonce,
                 entry,
                 StrictParts.Words.of(input.language()));
-        if (marked != null && marked.mark().in(page.html()) || page.html().contains(nonce))
-            throw new CdaXmlException("UNSAFE_FIDELITY");
+        if (marked != null && (marked.mark().in(page.html()) || marked.signs().in(page.html()))
+                || page.html().contains(nonce)) throw new CdaXmlException("UNSAFE_FIDELITY");
         String version = entry.name().substring(0, entry.name().indexOf('/'));
         return new StrictRendered(
                 page.html(),
@@ -311,16 +311,19 @@ public final class CdaStylesheets {
             if (place != null) elements.putIfAbsent(place, false);
         }
         var verdicts = input.denied().verdicts();
-        if (elements.isEmpty() && verdicts.isEmpty()) return null;
+        if (elements.isEmpty() && verdicts.isEmpty() && input.lost().isEmpty()) return null;
         var mark = StrictMarkedDocument.Mark.notIn(input.privateUse());
-        if (mark == null) throw new CdaXmlException("UNSAFE_FIDELITY");
+        var signs = mark == null ? null : StrictLostMarks.Signs.notIn(input.privateUse(), mark);
+        if (signs == null) throw new CdaXmlException("UNSAFE_FIDELITY");
         return new StrictRender.Marked(
                 mark,
                 elements,
                 denied,
                 input.denied().unanswered(entry),
                 verdicts,
-                denied.isEmpty() ? Set.of() : StrictDenied.literals(entry));
+                denied.isEmpty() ? Set.of() : StrictDenied.literals(entry),
+                input.lost(),
+                signs);
     }
 
     /**
@@ -341,7 +344,8 @@ public final class CdaStylesheets {
             String language,
             java.util.BitSet privateUse,
             StrictDenied denied,
-            java.util.Map<String, Integer> narrativeIds) {}
+            java.util.Map<String, Integer> narrativeIds,
+            StrictLostMarks.Places lost) {}
 
     /**
      * HTML policy rule 8: attributes a copied narrative element would carry into the page, where they hide, move or
@@ -394,6 +398,7 @@ public final class CdaStylesheets {
                     if (narrative < 0 && hl7 && localName.equals("text") && "section".equals(open.peek())) {
                         narrative = open.size();
                     }
+                    if (narrative >= 0) lost.start(ordinal, localName);
                     if (open.size() == 1 && hl7 && localName.equals("languageCode") && language == null) {
                         language = attributes.getValue("", "code");
                     }
@@ -421,6 +426,7 @@ public final class CdaStylesheets {
                 @Override
                 public void endElement(String uri, String localName, String qName) {
                     denied.end();
+                    lost.end();
                     open.pop();
                     tables.pop();
                     if (open.size() == narrative) narrative = -1;
@@ -430,6 +436,7 @@ public final class CdaStylesheets {
                 public void characters(char[] ch, int start, int length) {
                     StrictMarkedDocument.Mark.note(ch, start, length, privateUse);
                     denied.text(ch, start, length);
+                    lost.text(ch, start, length);
                 }
 
                 private void note(String value) {
@@ -445,6 +452,7 @@ public final class CdaStylesheets {
                 private final java.util.List<Suspect> suspects = new java.util.ArrayList<>();
                 private final java.util.BitSet privateUse = new java.util.BitSet();
                 private final StrictDenied denied = new StrictDenied();
+                private final StrictLostMarks lost = new StrictLostMarks();
                 private final java.util.Map<String, Integer> narrativeIds = new java.util.HashMap<>();
                 private boolean rootSeen;
                 private boolean nonXmlBody;
@@ -485,7 +493,8 @@ public final class CdaStylesheets {
                     handler.language,
                     handler.privateUse,
                     handler.denied,
-                    handler.narrativeIds);
+                    handler.narrativeIds,
+                    handler.lost.places());
         } catch (javax.xml.parsers.ParserConfigurationException
                 | org.xml.sax.SAXNotRecognizedException
                 | org.xml.sax.SAXNotSupportedException
