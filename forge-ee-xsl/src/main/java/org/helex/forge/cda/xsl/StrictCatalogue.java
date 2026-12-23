@@ -110,7 +110,13 @@ final class StrictCatalogue {
          * The {@code xsl:variable} an older lab table takes its analyses or its times from. It has a column for each time
          * and a result stands under its own, so one without that time would be missing: refused (rule 26).
          */
-        DATED;
+        DATED,
+        /**
+         * Where a lab table that marks by comparing writes a result or the unit of a reference: the {@code
+         * xsl:call-template} or {@code xsl:value-of}. The unit of the result and that of the reference stand there when
+         * they differ, and words when the two are not compared (rule 28).
+         */
+        UNITS;
 
         /** The instructions a record that marks no element may name; none for any other record. */
         Set<String> guarded() {
@@ -120,13 +126,14 @@ final class StrictCatalogue {
                 case REFERENCE -> Set.of("variable", "param");
                 case COMPARED, DATED -> Set.of("variable");
                 case SPACE -> Set.of("for-each", "value-of");
+                case UNITS -> Set.of("call-template", "value-of");
                 default -> Set.of();
             };
         }
 
         /** Whether the record names a place in the stylesheet and marks no element of the page. */
         boolean addsToThePage() {
-            return this == ALWAYS || this == NAME || this == ADEQUACY || this == SPACE;
+            return this == ALWAYS || this == NAME || this == ADEQUACY || this == SPACE || this == UNITS;
         }
     }
 
@@ -203,9 +210,8 @@ final class StrictCatalogue {
     static final Set<String> HEADINGS = Set.of("Täiendvaade");
 
     /** The notes the product owner decided (rule 14), held the same way. */
-    static final Set<String> NOTES = Set.of(
-            "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.",
-            "Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.");
+    static final Set<String> NOTES =
+            Set.of("Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.");
 
     private static final Pattern SHA = Pattern.compile("[0-9a-f]{64}");
     private static final Pattern ID = Pattern.compile("R[0-9a-f]{12}");

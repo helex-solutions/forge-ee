@@ -1,0 +1,42 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "blocks": [
+  {
+   "drawn": true,
+   "groups": [
+    {
+     "date": {
+      "text": "16.05.2014 | VERI"
+     },
+     "rows": [
+      {
+       "level": 1,
+       "shape": 2,
+       "name": {
+        "text": "coded",
+        "raw": "coded"
+       },
+       "results": [
+        {
+         "value": {
+          "text": "negatiivne",
+          "raw": "negatiivne"
+         },
+         "abnormal": false,
+         "bold": false
+        }
+       ],
+       "unit": null,
+       "reference": {
+        "text": "negatiivne",
+        "raw": "negatiivne\n"
+       },
+       "time": null
+      }
+     ]
+    }
+   ],
+   "placeholders": false
+  }
+ ]
+}

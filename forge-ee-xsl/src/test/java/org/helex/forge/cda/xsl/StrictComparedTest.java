@@ -115,12 +115,15 @@ class StrictComparedTest {
                 outcome = Jsoup.parse(html).select("td, span").eachText().contains(shown + " (!)") ? MARKED : PLAIN;
                 if (outcome.equals(PLAIN)
                         && !Jsoup.parse(html).select("td, span").eachText().contains(shown)) outcome = "not shown";
+                // 4.0 has no comparison for such a result, so it says so instead.
+                if (entry.startsWith("4.")
+                        && outcome.equals("not shown")
+                        && Jsoup.parse(html).select("td").eachText().stream()
+                                .anyMatch(t -> t.endsWith(" [võrdlemata]"))) outcome = REFUSED;
             } catch (CdaXmlException refusal) {
                 outcome = refusal.getMessage().equals("UNSAFE_FIDELITY") ? REFUSED : refusal.getMessage();
             }
-            // The table of 4.0 leaves out an analysis whose result is not a number (a known limit, its entry note).
-            String expected = entry.startsWith("4.") && !c.value().contains("PQ") ? "not shown" : c.outcome();
-            if (!outcome.equals(expected)) wrong.add(c + " is " + outcome);
+            if (!outcome.equals(c.outcome())) wrong.add(c + " is " + outcome);
         }
         assertEquals(List.of(), wrong, entry);
     }
@@ -138,10 +141,11 @@ class StrictComparedTest {
         }
         assertEquals(9, marks.size(), marks.toString());
         for (String entry : marks)
-            assertTrue(
-                    StrictCatalogue.pinned().entry(entry).records().values().stream()
-                            .anyMatch(r -> r.action() == StrictCatalogue.Action.COMPARED),
-                    entry);
+            for (var action : List.of(StrictCatalogue.Action.COMPARED, StrictCatalogue.Action.UNITS))
+                assertTrue(
+                        StrictCatalogue.pinned().entry(entry).records().values().stream()
+                                .anyMatch(r -> r.action() == action),
+                        entry + " " + action);
     }
 
     /** The tables that a script draws on the published page. It reads 3,5 as 3 and 1 000 as 1. */

@@ -1,0 +1,24 @@
+{
+ "chrome": "Google Chrome 159.0.8154.113",
+ "lines": [
+  "Haigusjuhtumi nr H-1. Väljavõte: TSK Tervishoiutöötajale nr 20190301114723379",
+  "Haigusjuhtumi nr H-1. TSK Tervishoiutöötajale nr 20190301114723379",
+  "# Cuusk",
+  "## FI-1234",
+  "Patsient on osa andmeid tervishoiutöötajale sulgenud!",
+  "Amet: üldehitustöölised",
+  "Näita kõiki andmeid",
+  "## Diagnoosid",
+  "[Diagnoos | Viide | Arsti nimi ja eriala | Diagnoosi liik | Stat. liik]",
+  "Diagnoos: J10 - Gripp",
+  "Viide: 10.01.2024 / Epikriis",
+  "Arsti nimi ja eriala: Mari Maasikas",
+  "Diagnoosi liik: Põhihaigus",
+  "Viide: 10.01.2022 / Epikriis",
+  "Diagnoosi liik: Põhihaigus",
+  "Diagnoos: J45 - Astma",
+  "Viide: Epikriis",
+  "Arsti nimi ja eriala: Mari Maasikas",
+  "Diagnoosi liik: Põhihaigus"
+ ]
+}

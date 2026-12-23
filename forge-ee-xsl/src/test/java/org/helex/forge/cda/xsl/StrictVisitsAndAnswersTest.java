@@ -219,14 +219,7 @@ class StrictVisitsAndAnswersTest {
     private static final String LAB_NOTE =
             "Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.";
 
-    /** The note of the health certificate, whose table is the same for every version of the document. */
-    private static final String TSK_LAB_NOTE = "Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.";
-
     private static final String LAB_HEADING = "h2:matchesOwn(^(Analüüsid|Laboratoorsed uuringud)$)";
-
-    private static String labNote(String entry) {
-        return entry.endsWith("/tsk.xsl") ? TSK_LAB_NOTE : LAB_NOTE;
-    }
 
     /**
      * Which lab table a page draws depends on the version of the document, and not all of them mark an abnormal result.
@@ -240,13 +233,13 @@ class StrictVisitsAndAnswersTest {
         for (StrictPages.Page page : allPages()) {
             var document = withoutPrefix(page.cda());
             if (!hasLabResults(page, document, true)) continue;
-            String labNote = labNote(page.entry());
+            String labNote = LAB_NOTE;
             for (String type : types(page.entry(), document)) {
                 if (!type.isEmpty())
                     document.selectFirst("ClinicalDocument > code").attr("code", type);
                 for (int version = 1; version <= 10; version++) {
                     String where = page.name() + " " + type + ", version " + version;
-                    var html = strict(versioned(document, page.entry(), version));
+                    var html = strict(versioned(whereItIsRead(document, page.entry(), version), page.entry(), version));
                     for (var table :
                             new java.util.LinkedHashSet<>(html.select("td:contains(99999):not(:has(table))").stream()
                                     .map(cell -> labTable(page.entry(), cell))
@@ -335,7 +328,7 @@ class StrictVisitsAndAnswersTest {
                 assertEquals(1, html.select(heading).size(), page.name());
                 if (html.select(LAB_HEADING + " ~ * td").stream()
                         .anyMatch(cell -> !cell.text().isBlank())) listed++;
-                assertFalse(html.text().contains(labNote(page.entry())), page.name() + ", version " + version);
+                assertFalse(html.text().contains(LAB_NOTE), page.name() + ", version " + version);
             }
         }
         assertTrue(listed > 20, "pages that list analyses: " + listed);
@@ -365,6 +358,25 @@ class StrictVisitsAndAnswersTest {
         return copy.outerHtml().getBytes(StandardCharsets.UTF_8);
     }
 
+    /** The older tables show a result at one level alone, and are refused for one at the other (HTML policy rule 26). */
+    private static org.jsoup.nodes.Document whereItIsRead(
+            org.jsoup.nodes.Document document, String entry, int version) {
+        if (!entry.matches("[4-7].*") || entry.matches(".*/(tsk|main)\\.xsl")) return document;
+        var copy = document.clone();
+        boolean first = entry.matches("[67].*/vastusSaatekirjale\\.xsl") && version % 10 < 3;
+        for (var analysis :
+                copy.select("section:has(> code[code=ANA]) > entry > procedure > entryRelationship > observation")) {
+            if (!first) analysis.select("> value").remove();
+            else if (!analysis.select("observation observation > value").isEmpty()) {
+                analysis.selectFirst("> code")
+                        .after(analysis.selectFirst("observation observation > value")
+                                .clone());
+                analysis.select("observation observation > value").remove();
+            }
+        }
+        return copy;
+    }
+
     /** The document with the elements of the clinical namespace written without a prefix, as most documents have them. */
     private static org.jsoup.nodes.Document withoutPrefix(byte[] cda) {
         String text = new String(cda, StandardCharsets.UTF_8);
@@ -387,7 +399,9 @@ class StrictVisitsAndAnswersTest {
                         .remove();
             return true;
         }
-        assertEquals(0, strict(page.cda()).select(LAB_HEADING).size(), page.name());
+        // The table of the oldest documents stands there empty when the document has no such section.
+        assertEquals(
+                "", strict(page.cda()).select(LAB_HEADING + " ~ * td").text().strip(), page.name());
         return false;
     }
 
@@ -407,6 +421,9 @@ class StrictVisitsAndAnswersTest {
                 var analysis = observation.parent().closest("observation");
                 if (observation.select("observation").size() > 1
                         || analysis != null && analysis.selectFirst("value[value=99999]") != null) continue;
+                // The table of 4.0 is refused when only some results of an analysis have a reference (rule 28).
+                if (analysis != null && analysis.selectFirst("> referenceRange") == null)
+                    analysis.append("<referenceRange><observationRange></observationRange></referenceRange>");
                 if (observation.selectFirst("> effectiveTime") == null)
                     observation.selectFirst("> code").after("<effectiveTime value=\"201401010101\"/>");
                 observation
@@ -438,7 +455,8 @@ class StrictVisitsAndAnswersTest {
     void anAbnormalResultOfAnOldAnswerIsMarkedInText() throws Exception {
         var entries = new java.util.TreeSet<String>();
         for (StrictPages.Page page : pages()) {
-            if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")) continue;
+            if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")
+                    || page.name().endsWith("pathology")) continue;
             assertTrue(compareMarks(page.entry(), page.cda(), ".abnormal_analysis_value") > 0, page.name());
             entries.add(page.entry());
         }

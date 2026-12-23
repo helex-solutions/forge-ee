@@ -44,7 +44,8 @@ one row (rule 16).
 A SINGLE, APART or REFERENCE site names an instruction that would write two values as one or mix two (rule 22), a
 COMPARED site the reference an older lab table compares a result with (rule 24), a SPACE site an instruction that writes a
 unit directly after its number (rule 25), a DATED
-site the variable such a table takes its analyses or its times from (rule 26).
+site the variable such a table takes its analyses or its times from (rule 26), a UNITS site the instruction that writes a
+result or the unit of a reference in a table that marks by comparing (rule 28).
 
 The catalogue also lists, per entry, the ids its page acts on ('select ENTRY id TOKEN') and the literal starts of
 ids a template or script builds ('select ENTRY id-prefix TOKEN'): every #id its CSS selects, every #id or
@@ -67,13 +68,13 @@ CLOSURE = REPO / 'forge-ee-xsl/strict-policy/dependency-closure.json'
 OUTPUT = XSL_ROOT / 'strict/catalogue.tsv'
 XSL = 'http://www.w3.org/1999/XSL/Transform'
 ACTIONS = {'DROP', 'KEEP', 'CONTROL', 'IMAGE', 'UNSUPPORTED', 'ALWAYS', 'NAME', 'ADEQUACY', 'SINGLE', 'APART', 'REFERENCE',
-           'COMPARED', 'SPACE', 'DATED'}
+           'COMPARED', 'SPACE', 'DATED', 'UNITS'}
 # Those that mark no element of the page but add to it (StrictCatalogue.Action.addsToThePage).
 ON_A_CONDITION = {'ALWAYS', 'NAME'}
-# The actions that mark no element, with the instructions each may name (rules 22 to 26, StrictCatalogue.Action.guarded).
+# The actions that mark no element, with the instructions each may name (rules 22 to 28, StrictCatalogue.Action.guarded).
 GUARDS = {'SINGLE': {'for-each', 'value-of', 'param'}, 'APART': {'for-each'}, 'REFERENCE': {'variable', 'param'},
           'COMPARED': {'variable'}, 'SPACE': {'for-each', 'value-of'},
-          'DATED': {'variable'}}
+          'DATED': {'variable'}, 'UNITS': {'call-template', 'value-of'}}
 GUARDED = set().union(*GUARDS.values())
 CONTAINERS = {'DROP', 'UNSUPPORTED'}
 # The reconstructor's element sets (StrictHtmlReconstructor.java, HTML-POLICY.md rule 1), which StrictRuleSyncTest
@@ -180,8 +181,7 @@ REFERRAL_TYPE = "(urn:code/@code ='63.5') or (urn:code/@code ='63.6') or (urn:co
 VERSION = re.compile(r'number\(\$documentVersion\) < [1-9]|' + re.escape(REFERRAL_TYPE))
 VERSION_EITHER = re.compile(r'number\(\$documentVersion\) (<|>=) [1-9]')
 # The notes the product owner decided (rule 14, StrictCatalogue.NOTES).
-NOTES = {'Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.',
-         'Selles dokumendis ei ole normist erinevad laboritulemused märgistatud.'}
+NOTES = {'Selles dokumendi versioonis ei ole normist kõrvalekalduvad analüüside tulemused esile tõstetud.'}
 
 
 def place_style_problem(style, explained):
@@ -705,6 +705,9 @@ def build():
         for module in modules:
             if module in pins:
                 out.append('\t'.join(['module', name, module]))
+        # The renderer writes calls of these functions there; without them the page fails only when it is drawn.
+        if any(site[3] in ('DATED', 'UNITS') for site in sites) and 'strict/units.xsl' not in modules:
+            errors.append(f'{source.name}: DATED and UNITS sites need the module strict/units.xsl')
         classified = {}
         for file, line, tag, action, reason, where in sites:
             if file not in trees:
@@ -730,7 +733,7 @@ def build():
                 continue
             if (action in GUARDS) != (element.is_xsl and element.local in GUARDED) or (
                     action in GUARDS and (element.local not in GUARDS[action] or len(reason) > 1)):
-                errors.append(f'{where}: {", ".join(sorted(GUARDS))} are for {sorted(GUARDED)} of a stylesheet (rules 22 to 26)')
+                errors.append(f'{where}: {", ".join(sorted(GUARDS))} are for {sorted(GUARDED)} of a stylesheet (rules 22 to 28)')
                 continue
             if element.is_xsl and element.local not in {'element', 'if'} | GUARDED:
                 errors.append(f'{where}: an xsl:{element.local} cannot be marked; classify its element')

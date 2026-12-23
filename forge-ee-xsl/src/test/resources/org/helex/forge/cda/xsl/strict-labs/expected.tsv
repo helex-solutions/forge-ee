@@ -1,7 +1,7 @@
 # What the strict lab module does with each lab-view document, where it does not simply draw what the published
 # script draws. One line per baseline name:
 #   part     a fragment of the module's reason, and in a fourth column, written as for correct, what holds the
-#              unprocessable words: unshown: ROW => result, reference, time (one or more), or unshown table
+#              unprocessable words: unshown: ROW => result, reference, time (one or more), unshown: DATE => date, or unshown table
 #   correct  how the module's table differs from the page's, ;-separated, and nothing else may differ:
 #              TEXT normal|abnormal   the next result the page shows as "undefined" (status corrections)
 #              FIELD: FROM => TO      every date, time, result, flag (by result), remark (TO "-" removes the row)
@@ -28,6 +28,9 @@ case__answer-in-referral	correct	tühistatud abnormal; tühistatud abnormal; tü
 #
 # The other portal defects, one by one (owner decisions 2026-12-16).
 case__defect-short-date	correct	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014
+# An analysis without any date: the words for what is not recorded, where the page has nothing.
+case__groups	correct	date:  => [ei ole märgitud]
+case__8.0-groups	correct	date:  => [ei ole märgitud]
 case__defect-month-overflow	correct	time: 16.01.2015 10:30 => 201413161030
 case__defect-dollar	correct	remark: Tulemuse märkus: hind 5{analyse1.remark} ja $ => Tulemuse märkus: hind 5$& ja $$
 case__defect-markup-text	correct	remark: Tulemuse tõlgendus: => -
@@ -98,6 +101,9 @@ case__defect-nested-own-result	correct	base: case__twin-nested-own-result
 case__defect-nested-whole	correct	base: case__twin-nested-whole
 case__defect-nested-named	correct	base: case__twin-nested-named
 case__defect-nested-once	correct	base: case__twin-nested-once
+case__defect-nested-names	correct	base: case__twin-nested-names
+case__defect-both-kinds	correct	base: case__twin-both-kinds
+case__defect-coded-unit	correct	base: case__twin-coded-unit
 case__defect-nested-status	correct	base: case__twin-nested-status; result: 147 => tellitud; result: 140 => tellitud
 # A result in another unit than its reference is not compared and says so; a number written as text is compared; each
 # analysis stands under its own date (owner decisions 2026-12-22, rows 15 to 17).
@@ -120,7 +126,8 @@ case__defect-units	correct	base: case__twin-units
 case__defect-units-two-bounds	refuse	bounds in two units
 case__defect-text-results	correct	base: case__twin-text-results
 case__defect-dates	correct	base: case__twin-dates
-case__defect-two-sample-days	refuse	an analysis with samples of different days
+case__defect-two-sample-days	part	an analysis of different days	unshown: 01.04.2014 => date
+case__defect-sub-sample-days	part	an analysis of different days	unshown: 16.05.2014 => date
 case__defect-nested-too-deep	part	a result deeper than the script reads	unshown: üks => result
 case__defect-nested-too-deep-2	part	a result deeper than the script reads	unshown: kaks => result
 case__defect-nested-too-deep-3	part	a result deeper than the script reads	unshown: kolm => result

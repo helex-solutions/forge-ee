@@ -1,6 +1,6 @@
 # 4.0/epikriis.xsl strict classification, proposed 2026-12-20 for the owner's approval with the pull request that adds it. A single-file version: it draws its
 # lab table in the stylesheet, whose script only shows and hides the reference column, so it needs no lab module.
-entry	4.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, so it can list analyses without their results, as the page does; the lab table leaves out an analysis whose result is not a number, such as a text or a code, without a word, as the page does
+entry	4.0/epikriis.xsl	pilot	single-file version; classification proposed 2026-12-20 for the owner's approval with the pull request that adds it; a pathology examination without a coded result has a row of its own, where the page gives its cells rowspan 0; documents of version 1 to 3 get an older lab table without marks, and a note says so (HTML policy rule 14); that table shows a result only when the result has a time of its own, and a document with one that has none is refused (HTML policy rule 26); the lab table leaves out an analysis whose result is not a number, such as a text or a code, without a word, as the page does; a lab result has its unit after its number where its reference does not show the same, and is not compared with a reference in another unit or in words, which it says (HTML policy rule 28), for the clinical owner's approval; a result with another reference, in another unit without a reference, under another name of one code or of another parameter has a row of its own, in the order of the first day (HTML policy rules 26 and 28), for the clinical owner's approval; a lab result that the table has no place for is named after it with the unprocessable words, and one whose sample or name is in doubt has them in its cell (HTML policy rule 26), for the clinical owner's approval
 hide	class	regular-checkbox
 hide	class	div_show_only_in_print
 hide	class	show_table_row_in_print
@@ -10,6 +10,7 @@ hide	class	show_text_in_print
 hide	class	hidden
 preline	class	text_content
 flag	class	abnormal_analysis_value
+module	strict/units.xsl	forge-owned: functions for the units of a result and its reference in the lab table (HTML policy rule 28); it writes no element and replaces no template
 site	4.0/epikriis.xsl	30	meta	DROP	page metadata
 site	4.0/epikriis.xsl	31	script	DROP	page script; strict output runs no script
 site	4.0/epikriis.xsl	43	style	DROP	page stylesheet; its hiding rules are this entry's hide tokens
@@ -100,5 +101,7 @@ site	4.0/epikriis.xsl	1414	value-of	SINGLE	the table shows only the first of sev
 site	4.0/epikriis.xsl	1566	variable	REFERENCE	the row shows several results beside one reference and unit, which must be those of each (HTML policy rule 22)
 site	4.0/epikriis.xsl	1646	param	REFERENCE	bounds and unit are each taken from the first reference that has them; they must be of one (HTML policy rule 22)
 site	4.0/epikriis.xsl	1604	variable	COMPARED	a result the page cannot compare with this reference would stand without a mark; it is refused (HTML policy rule 24)
+site	4.0/epikriis.xsl	1574	value-of	UNITS	the unit of a result in another unit than its reference, and that the two are not compared (HTML policy rule 28)
+site	4.0/epikriis.xsl	1670	value-of	UNITS	the unit of a reference, which the page does not show when it stands on the bounds (HTML policy rule 28)
 site	4.0/epikriis.xsl	1301	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)
 site	4.0/epikriis.xsl	1453	variable	DATED	its table has a column for each time of a result, or of an analysis; a result without one would be missing without a word, and is refused (HTML policy rule 26)

@@ -255,10 +255,15 @@ class RunTogether(unittest.TestCase):
             self.assertRegex(out, rf'\tfor-each\t{action}\tx\n')
         self.assertEqual([], errors_at('5.1/ambulatoorne.xsl', 3565, 'variable\tCOMPARED\tx')[0])
         self.assertEqual([], errors_at('5.1/ambulatoorne.xsl', 2415, 'for-each\tSPACE\tx')[0])
+        module = 'module\tstrict/units.xsl\tx\n'
+        self.assertEqual([], errors_at('5.1/ambulatoorne.xsl', 3404, 'call-template\tUNITS\tx', module)[0])
+        self.assertIn('need the module strict/units.xsl',
+                      errors_at('5.1/ambulatoorne.xsl', 3404, 'call-template\tUNITS\tx')[0][0])
+        self.assertIn('UNITS are for', errors_at('5.1/ambulatoorne.xsl', 3403, 'span\tUNITS\tx', module)[0][0])
         for site in ('for-each\tKEEP\tx', 'for-each\tSINGLE\tx\twidth:15px', 'for-each\tREFERENCE\tx',
                      'for-each\tCOMPARED\tx'):
-            self.assertIn('SINGLE, SPACE are for', errors_at(entry, 3289, site)[0][0], site)
-        self.assertIn('SINGLE, SPACE are for', errors_at(entry, 2855, 'td\tSINGLE\tx')[0][0])
+            self.assertIn('SINGLE, SPACE, UNITS are for', errors_at(entry, 3289, site)[0][0], site)
+        self.assertIn('SINGLE, SPACE, UNITS are for', errors_at(entry, 2855, 'td\tSINGLE\tx')[0][0])
 
 
 class AlwaysDrawn(unittest.TestCase):

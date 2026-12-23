@@ -149,7 +149,7 @@
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="status" select="$e/ns:statusCode/@code/lower-case(normalize-space(.))"/>
     <xsl:sequence select="$status = ('cancelled', 'nullified')
-        or $status = ('aborted', 'held') and $e[self::ns:encounter or self::ns:act or self::ns:observation][@moodCode = ('RQO', 'APT', 'ARQ', 'PRP', 'PRMS')]"/>
+        or $status = ('aborted', 'held') and $e[not(self::ns:substanceAdministration)][@moodCode = ('INT', 'RQO', 'APT', 'ARQ', 'PRP', 'PRMS')]"/>
   </xsl:function>
 
   <!-- A relation to the entry above it that is denied: what is related then does not hold. -->
@@ -267,7 +267,7 @@
   <xsl:function name="fm:withheld" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="fm:cancelled($e) or fm:unrelated($e) or fm:not-given($e) or fm:negation($e) = 'unclear' or fm:unknown($e)
-        or fm:lost-its-substance($e) or fm:is-undecided($e)
+        or fm:lost-its-substance($e) or fm:is-undecided($e) or fm:is-no-will($e)
         or (if (fm:is-end($e)) then fm:negation($e) = 'false'
             else if (fm:own-mark($e)) then fm:unanswered($e) or not($e/parent::ns:entryRelationship and $e/ns:code/@code = '51481005')
                 and count(distinct-values(fm:same-question($e)[not(fm:cancelled(.) or fm:unanswered(.))] ! fm:negation(.))) gt 1
@@ -297,19 +297,39 @@
     <xsl:variable name="act" select="$entry/*[fm:is-statement(.)]"/>
     <xsl:sequence select="
         if (count($act) = 1 and count($entry//ns:act) = 1 and $act/self::ns:act[normalize-space(@negationInd) = ('true', 'false', '1', '0')] and not($entry//@nullFlavor[parent::ns:act or parent::ns:entry])
-            and not($act/@moodCode != 'EVN') and not($entry//ns:statusCode/@code/lower-case(normalize-space(.)) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete', 'new'))
+            and not($act/@moodCode != 'EVN') and not($entry//ns:statusCode/@code/lower-case(normalize-space(.)) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete'))
             and not(fm:unread-end($act)) and (every $mark in $entry//@negationInd except $act/@negationInd satisfies fm:negation($mark/..) = fm:negation($act)))
         then fm:negation($act) else 'unclear'"/>
   </xsl:function>
 
-  <!-- The end of a decision, and whether there is one that nobody can read. NA, NI and PINF say that it has none. -->
+  <!--
+    A will on organs, the body after death or blood, or on data for the Ministry of Defence. An entry without one clear decision
+    is no consent there either: its name and its text would read as one.
+  -->
+  <xsl:function name="fm:is-will" as="xs:boolean">
+    <xsl:param name="document" as="element()?"/>
+    <xsl:sequence select="$document/ns:code/@code = ('18', '18.1', '18.2', '18.3', '88') or $document/ns:templateId/@extension/matches(., '^1\.3\.6\.1\.4\.1\.28284\.6\.1\.1\.(129|265|266|267|298)(\.|$)') = true()"/>
+  </xsl:function>
+  <xsl:function name="fm:is-no-will" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="exists($e/parent::ns:entry) and fm:is-will(root($e)/ns:ClinicalDocument) and fm:decision($e/..) = 'unclear'"/>
+  </xsl:function>
+
+  <!--
+    The end of a decision, and whether there is one that nobody can read. NA, NI and PINF say that it has none. A will on organs,
+    the body or blood has it in the time of its document, whose low is the day on which it was written; the page has neither.
+  -->
+  <xsl:function name="fm:high" as="element()*">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="$act/ns:effectiveTime/ns:high, root($act)/ns:ClinicalDocument[starts-with(ns:code[1]/@code, '18')][fm:is-will(.)]/ns:effectiveTime/ns:high"/>
+  </xsl:function>
   <xsl:function name="fm:end" as="xs:string">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="normalize-space($act/ns:effectiveTime[1]/ns:high[1]/@value)"/>
+    <xsl:sequence select="string((fm:high($act)/@value/normalize-space(.))[. != ''][1])"/>
   </xsl:function>
   <xsl:function name="fm:unread-end" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="exists($act/ns:effectiveTime/ns:high[if (fm:has(@value)) then not(fm:is-moment(@value)) else not(@nullFlavor = ('NA', 'NI', 'PINF'))])"/>
+    <xsl:sequence select="exists(fm:high($act)[if (fm:has(@value)) then not(fm:is-moment(@value)) else not(@nullFlavor = ('NA', 'NI', 'PINF'))])"/>
   </xsl:function>
   <!-- The page may be read on any day, so only a decision that had ended before the day of its document is said to have held. -->
   <xsl:function name="fm:until" as="xs:string">
@@ -898,6 +918,9 @@
         </xsl:if>
         <xsl:variable name="entries" as="element()*"><xsl:for-each select="ns:entry"><xsl:call-template name="fm:items"/></xsl:for-each></xsl:variable>
         <xsl:sequence select="$entries"/>
+        <xsl:if test="fm:is-will(root(.)/ns:ClinicalDocument) and empty(ns:entry/*[fm:is-statement(.)])"><li>Otsus: <xsl:value-of select="$fm:NONE"/></li></xsl:if>
+        <xsl:variable name="wills" select="ns:entry/ns:act[fm:is-will(root(.)/ns:ClinicalDocument)][not(fm:withheld(.))]"/>
+        <xsl:for-each select="$wills[1][fm:end(.)][not(ns:effectiveTime/ns:high)]"><li>Otsus<xsl:value-of select="replace(fm:until(.), '^ \((.*)\)$', ': $1')"/></li></xsl:for-each>
         <xsl:call-template name="fm:section-text"/>
       </xsl:variable>
       <xsl:if test="$items">

@@ -611,14 +611,15 @@ class StrictMainTest {
         ways.put("refused", changed(CONSENT, austria, "negationInd=\"true\"$1"));
         ways.put("unclear", changed(CONSENT, austria, "negationInd=\"ehk\"$1"));
         ways.put("no mark", changed(CONSENT, austria, "$1"));
-        ways.put(
-                "planned",
-                changed(
-                        CONSENT,
-                        "moodCode=\"EVN\"( negationInd=\"false\">(?:(?!negationInd).)*?displayName=\"Austria\")",
-                        "moodCode=\"INT\"$1"));
+        for (String mood : List.of("INT", "RQO", "PRMS"))
+            ways.put(
+                    mood,
+                    changed(
+                            CONSENT,
+                            "moodCode=\"EVN\"( negationInd=\"false\">(?:(?!negationInd).)*?displayName=\"Austria\")",
+                            "moodCode=\"" + mood + "\"$1"));
         ways.put("unknown", changed(CONSENT, austria, "negationInd=\"false\" nullFlavor=\"UNK\"$1"));
-        for (String status : List.of("aborted", "cancelled", "held", "suspended", "obsolete"))
+        for (String status : List.of("aborted", "cancelled", "nullified", "held", "suspended", "obsolete"))
             ways.put(
                     status,
                     changed(CONSENT, "completed(\"/>(?:(?!completed).)*?displayName=\"Austria\")", status + "$1"));
@@ -665,6 +666,157 @@ class StrictMainTest {
             page = render("8.0/main.xsl", xml);
             assertEquals(List.of("Otsus: " + WORDS), decisions(page));
         }
+    }
+
+    /** One that is new was made; the lists of the certificates do not doubt it either. */
+    @Test
+    void aNewDecisionIsOne() throws Exception {
+        Page page = render("8.0/main.xsl", changed(CONSENT, "completed(\"/>)", "new$1"));
+        assertEquals(List.of(), decisions(page));
+        page = render("5.1/main.xsl", changed(CONSENT, "completed(\"/>)", "new$1"));
+        assertTrue(page.page().contains("Otsus: nõusolek"), page.page());
+    }
+
+    private static final String BLOOD =
+            "8.0/CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_vere_ylekandmine_JAH_kehtuvusajaga.xml";
+
+    /**
+     * A will on organs, the body, blood or the Ministry of Defence has only its name and its text, which read as a consent.
+     * Without one clear decision it has the words.
+     */
+    @ParameterizedTest
+    @CsvSource({
+        "CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_kudede_ja_elundi_siirdamine_JAH.xml, Nõusolek loovutada surmajärgselt elundeid või kudesid siirdamiseks",
+        "CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_vere_ylekandmine_JAH_kehtuvusajaga.xml, Vere ja verekomponentide ülekanne",
+        "CDA_Tahteavaldus_isikuandmete_tootlemiseks_KM_jah.xml, Consent given for electronic record sharing"
+    })
+    void aWillWithoutAClearDecisionIsNoConsent(String file, String name) throws Exception {
+        String will = "8.0/" + file;
+        // The first act of the document, the one that is changed below.
+        String act =
+                "\\A(.*?<entry [^>]*>(?:\\s|<!--(?:(?!-->).)*-->)*<act classCode=\"[A-Z]+\") moodCode=\"EVN\" negationInd=\"false\">";
+        String sure = " moodCode=\"EVN\" negationInd=\"false\">";
+        var ways = new java.util.LinkedHashMap<String, String>();
+        ways.put("no mark", " moodCode=\"EVN\">");
+        ways.put("unclear mark", " moodCode=\"EVN\" negationInd=\"ehk\">");
+        ways.put("unknown", " moodCode=\"EVN\" negationInd=\"false\" nullFlavor=\"UNK\">");
+        for (String mood : List.of("INT", "RQO", "PRMS"))
+            ways.put(mood, " moodCode=\"" + mood + "\" negationInd=\"false\">");
+        for (String status : List.of("aborted", "cancelled", "nullified", "held", "suspended", "obsolete", "Obsolete"))
+            ways.put(status, sure + "<statusCode code=\"" + status + "\"/>");
+        ways.put("an act within", sure + "<entryRelationship><act><code code=\"x\"/></act></entryRelationship>");
+        ways.put("an end that is no date", sure + "<effectiveTime><high value=\"20271502\"/></effectiveTime>");
+        for (String entry : List.of("3.0/main.xsl", "5.2/main.xsl", "8.0/main.xsl")) {
+            for (var way : ways.entrySet()) {
+                Page page = render(entry, changed(will, act, "$1" + way.getValue()));
+                assertTrue(page.rest().contains(name + ": " + WORDS), entry + " " + way.getKey() + page.rest());
+                assertTrue(page.rest().contains(DENIED), entry + " " + way.getKey());
+            }
+            for (String clear : List.of("completed", "new", "active")) {
+                Page page = render(entry, changed(will, act, "$1" + sure + "<statusCode code=\"" + clear + "\"/>"));
+                assertFalse(page.rest().contains(name + ": " + WORDS), entry + " " + clear);
+            }
+            Page page = render(entry, changed(will, "<entry .*</entry>", ""));
+            assertTrue(page.rest().contains("Otsus: " + NONE), entry);
+        }
+    }
+
+    /** The document is known by its type or by its template; the type alone, when the other says nothing. */
+    @Test
+    void everyKindOfWillIsKnown() throws Exception {
+        String organs = "8.0/CDA_Tahteavaldus_tervishoiuteenuse_osutamiseks_kudede_ja_elundi_siirdamine_JAH.xml";
+        String template = "28284.6.1.1.265.1\"", type = "<code code=\"18.1\"", mark = " negationInd=\"false\"";
+        String line = "elundeid või kudesid siirdamiseks: " + WORDS;
+        String xml = changed(organs, mark, "");
+        for (String code : List.of("18", "18.1", "18.2", "18.3", "88"))
+            assertTrue(
+                    render("8.0/main.xsl", xml.replace(template, "x\"").replace(type, "<code code=\"" + code + "\""))
+                            .rest()
+                            .contains(line),
+                    code);
+        for (String number : List.of("129", "265", "266", "267", "298"))
+            assertTrue(
+                    render(
+                                    "8.0/main.xsl",
+                                    xml.replace(".265.1\"", "." + number + ".2\"")
+                                            .replace(type, "<code code=\"x\""))
+                            .rest()
+                            .contains(line),
+                    number);
+    }
+
+    /** The day on which it ends is the end of the time of the document, which the page does not show. */
+    @Test
+    void aWillSaysUntilWhenItHolds() throws Exception {
+        assertTrue(render("8.0/main.xsl", sample(BLOOD)).rest().contains("antud Otsus: kehtiv kuni 30.08.2025"));
+        String high = "<high value=\"20250830\"/>";
+        assertTrue(render("8.0/main.xsl", changed(BLOOD, high, "<high value=\"20110830\"/>"))
+                .rest()
+                .contains("antud Otsus: kehtis kuni 30.08.2011"));
+        for (String unread : List.of("<high value=\"20251530\"/>", "<high nullFlavor=\"UNK\"/>")) {
+            Page page = render("8.0/main.xsl", changed(BLOOD, high, unread));
+            assertEquals("Vere ja verekomponentide ülekanne: " + WORDS, page.item("Vere ja"));
+            assertFalse(page.rest().contains("Otsus:"), page.rest());
+        }
+        for (String none : List.of("", "<high nullFlavor=\"PINF\"/>"))
+            assertFalse(
+                    render("8.0/main.xsl", changed(BLOOD, high, none)).rest().contains("Otsus:"));
+        // A refusal has no end: the line would read as a consent that holds.
+        assertFalse(render("8.0/main.xsl", changed(BLOOD, "negationInd=\"false\"", "negationInd=\"true\""))
+                .rest()
+                .contains("Otsus:"));
+    }
+
+    /** Planned work that was stopped did not take place, whatever it is. A medicine that was stopped was taken. */
+    @ParameterizedTest
+    @ValueSource(strings = {"procedure", "supply", "observation", "act", "encounter"})
+    void aStoppedPlanIsNoFact(String kind) throws Exception {
+        String statement =
+                "<" + kind + " moodCode=\"%s\"><code code=\"X\" displayName=\"Näidistöö\"/><statusCode code=\"%s\"/></"
+                        + kind + ">";
+        for (String mood : List.of("RQO", "INT", "APT", "ARQ", "PRP", "PRMS"))
+            for (String status : List.of("aborted", "held")) {
+                Page page = render("8.0/main.xsl", with("X", "Muu", "", statement.formatted(mood, status)));
+                assertEquals("Näidistöö: " + WORDS, page.item("Näidistöö"), mood + " " + status);
+            }
+        Page page = render("8.0/main.xsl", with("X", "Muu", "", statement.formatted("EVN", "aborted")));
+        assertFalse(page.item("Näidistöö").contains(WORDS), page.rest());
+        String medicine =
+                "<substanceAdministration moodCode=\"RQO\"><statusCode code=\"aborted\"/><consumable><manufacturedProduct>"
+                        + "<manufacturedLabeledDrug><code code=\"R\" displayName=\"Näidisravim\"/></manufacturedLabeledDrug></manufacturedProduct>"
+                        + "</consumable></substanceAdministration>";
+        page = render("8.0/main.xsl", with("X", "Muu", "", medicine));
+        assertTrue(page.rest().contains("Näidisravim"), page.rest());
+        assertFalse(page.rest().contains("Näidisravim: " + WORDS), page.rest());
+    }
+
+    /** A tooth and its surfaces are one fact: none is left out because its digit stands somewhere above. */
+    @Test
+    void theSurfacesOfAToothAreAllThere() throws Exception {
+        String surface = "<qualifier><value code=\"%s\" codeSystem=\"1.3.6.1.4.1.28284.6.2.1.220.1\"%s/></qualifier>";
+        String site = "<targetSiteCode code=\"35\" displayName=\"35\">%s</targetSiteCode>";
+        java.util.function.Function<String, String> rest = surfaces -> {
+            try {
+                return render(
+                                "8.0/main.xsl",
+                                with(
+                                        "X",
+                                        "Hambad",
+                                        "",
+                                        observation("", "K", "Kaaries 1 2 3 35", site.formatted(surfaces))))
+                        .rest();
+            } catch (Exception e) {
+                throw new IllegalStateException(e);
+            }
+        };
+        String three = surface.formatted("1", " displayName=\"1\"")
+                + surface.formatted("2", "")
+                + surface.formatted("3", " displayName=\"3\"");
+        assertTrue(rest.apply(three).contains("Koht: 35, pinnad 1, 2, 3"), rest.apply(three));
+        assertTrue(rest.apply(surface.formatted("4", "")).contains("Koht: 35, pind 4"));
+        String unknown = surface.formatted("5", "")
+                + "<qualifier><value nullFlavor=\"UNK\" codeSystem=\"1.3.6.1.4.1.28284.6.2.1.220.1\"/></qualifier>";
+        assertTrue(rest.apply(unknown).contains("Koht: 35, pinnad 5, " + NONE), rest.apply(unknown));
     }
 
     /** A remark on the page that names the medicine does not say that the patient is allergic to it. */

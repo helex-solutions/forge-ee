@@ -56,7 +56,7 @@ class StrictColumnsTest {
                             + cda.substring(end))
                     .getBytes(StandardCharsets.UTF_8);
             StrictEvidence.compareColumns(page.entry(), bare);
-            StrictEvidence.compare(page.entry(), bare);
+            StrictEvidence.compare(page.entry(), bare, StrictCertificatesTest.corrections(page.entry()));
             if (StrictPages.published(bare).contains("rowspan=\"0\"")) withZero.add(page.entry());
         }
         // The tsk pages have such a row in their lab table alone, which no document here reaches. If their pathology
@@ -286,7 +286,18 @@ class StrictColumnsTest {
     }
 
     /** The document as one of this version, with these examinations in place of its own. */
+    private static String withoutLab(String cda) {
+        int code = cda.indexOf("code=\"ANA\" codeSystem=\"1.3.6.1.4.1.28284.6.2.2.11.");
+        if (code < 0) return cda;
+        String end = "</component>";
+        return cda.substring(0, cda.lastIndexOf("<component", cda.lastIndexOf("<section", code)))
+                + cda.substring(cda.indexOf(end, cda.indexOf("</section>", code)) + end.length());
+    }
+
     private static byte[] with(String cda, String examinations, String entry, int version) {
+        // Pathology is meant here. The lab tables of the first documents and answers do not read all results of the
+        // newer ones, and say so.
+        if (entry.matches("[67]\\.0/vastusSaatekirjale\\.xsl|.*/paevaravi\\.xsl")) cda = withoutLab(cda);
         var document =
                 org.jsoup.Jsoup.parse(cda.replace(entries(cda), examinations), "", org.jsoup.parser.Parser.xmlParser());
         // The 9.0 referral means to choose by the type of the document, so its versions take turns as each type.
@@ -344,6 +355,12 @@ class StrictColumnsTest {
         Path root = Path.of(StrictColumnsTest.class
                 .getResource("/org/helex/forge/cda/xsl/strict-pages")
                 .toURI());
-        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root).pages;
+        // The module of elustamine.xsl adds cells the published page lacks: StrictResuscitationTest compares its rows.
+        // Before its script runs, tsk_t.xsl holds templates and no value: StrictTskTTest has the drawn page.
+        return new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root)
+                .pages.stream()
+                        .filter(page -> !page.entry().endsWith("/tsk_t.xsl"))
+                        .filter(page -> !page.entry().endsWith("/elustamine.xsl"))
+                        .toList();
     }
 }

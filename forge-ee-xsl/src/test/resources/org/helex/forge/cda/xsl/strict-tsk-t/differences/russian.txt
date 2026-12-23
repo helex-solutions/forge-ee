@@ -1,0 +1,10 @@
+# Our own words are Russian in a document in Russian.
+# A value that is no date is marked.
++ Часть этого документа не удалось обработать. Такие места отмечены текстом [не может быть обработано].
+- Viide: NaN.NaN.NaN / Epikriis
++ Viide: [не может быть обработано] / Epikriis
++ Diagnoos: J45 - Astma
++ Viide: 10.01.2024 / Epikriis
++ Arsti nimi ja eriala: Mari Maasikas
++ Diagnoosi liik: [не указано]
+== lab
