@@ -25,6 +25,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 class StrictFirstCollectionTest {
     private static final String WORDS = "[ei saa töödelda]";
     private static final String BIRTH = "CDA_Synniepikriis.xml";
+    private static final String CRITICAL = "CDA_Aegkriitiliste_andmete_teatis.xml";
     private static final String AUTHORIZATION = "CDA_Patsiendi_volitus_usaldusisikule.xml";
     /** The birth weight, from the start of its observation. */
     private static final String WEIGHT =
@@ -51,6 +52,10 @@ class StrictFirstCollectionTest {
                 StrictEvidence.naming(xml.getBytes(StandardCharsets.UTF_8), entry), StrictEvidence.OPTIONS);
         assertEquals(entry, result.entry());
         return Jsoup.parse(result.html());
+    }
+
+    private static String rest(Document html) {
+        return html.select("div:has(> h3)").text();
     }
 
     private static String page(Document html) {
@@ -190,5 +195,121 @@ class StrictFirstCollectionTest {
     void noStyleOrLinkStaysOnThePage() throws Exception {
         assertEquals(
                 0, render("1.0", sample(BIRTH)).select("link, style, a, [href]").size());
+    }
+
+    /** A device that has the names of the substance and of the severity does not say that the patient is allergic. */
+    @Test
+    void anAllergyIsNeverLeftOutForItsWords() throws Exception {
+        String text = "Allergia: penitsilliin Allergia: arahhis Raskusaste: anafülaksia";
+        String xml = changed(
+                CRITICAL,
+                "<title>Allergia</title>",
+                "<title>Allergia</title><text><list><item>Allergia: penitsilliin</item><item>Allergia: arahhis</item>"
+                        + "<item>Raskusaste: anafülaksia</item></list></text>");
+        assertTrue(rest(render("1.0", xml)).contains(text), xml);
+        Document html =
+                render("1.0", xml.replace("displayName=\"Rahutus\"", "displayName=\"penitsilliin ja anafülaksia\""));
+        assertTrue(html.text().contains("penitsilliin ja anafülaksia"), html.text());
+        assertTrue(rest(html).contains(text), rest(html));
+    }
+
+    /** Without the medicine an allergy does not say to what; then it is not on the page, and is named. */
+    @ParameterizedTest
+    @ValueSource(strings = {"negationInd=\"true\"", "nullFlavor=\"UNK\""})
+    void anAllergyWithoutItsMedicineIsWithheld(String mark) throws Exception {
+        assertTrue(page(render("1.0", sample(CRITICAL))).contains("Aspirin"));
+        Document html = render(
+                "1.0",
+                changed(
+                        CRITICAL,
+                        "(<substanceAdministration classCode=\"SBADM\" moodCode=\"EVN\")(>(?:(?!</substanceAdministration>).)*?Aspirin)",
+                        "$1 " + mark + "$2"));
+        assertFalse(html.text().contains("Aspirin"), html.text());
+        assertTrue(rest(html).contains("Diagnoos: " + WORDS), rest(html));
+        // The other allergy is the only row left.
+        assertEquals(
+                1, html.select("tr:contains(Naha sügelemine):not(:has(table))").size());
+    }
+
+    /** The dose tells whether a vaccine was given, as well as the vaccination above it. */
+    @ParameterizedTest
+    @CsvSource({
+        "moodCode=\"INT\", ",
+        "moodCode=\"EVN\", aborted",
+        "moodCode=\"EVN\" negationInd=\"true\", ",
+        "moodCode=\"EVN\" nullFlavor=\"UNK\", "
+    })
+    void aDoseThatWasNotGivenIsNoVaccination(String mark, String status) throws Exception {
+        assertTrue(page(render("1.0", sample(CRITICAL))).contains("BCG VACCINE SSI"));
+        Document html = render(
+                "1.0",
+                changed(
+                        CRITICAL,
+                        "(<substanceAdministration classCode=\"SBADM\" )moodCode=\"EVN\"(>)(\\s*<doseQuantity value=\"400\")",
+                        "$1" + mark + "$2" + (status == null ? "" : "<statusCode code=\"" + status + "\"/>") + "$3"));
+        assertFalse(html.text().contains("BCG VACCINE SSI"), html.text());
+        assertTrue(rest(html).contains("Immuniseerimine " + WORDS + ": " + WORDS), rest(html));
+    }
+
+    /** Each right has its own name in the list, where the page does not show its answer. */
+    @Test
+    void aRightInTheListHasItsName() throws Exception {
+        assertEquals("", rest(render("1.0", sample(AUTHORIZATION))));
+        Document html =
+                render("1.0", changed(AUTHORIZATION, "jah(</value>)", "jah$1<value xsi:type=\"ED\">osaliselt</value>"));
+        assertTrue(rest(html).contains("Õigus esitada isikuandmeid: "), rest(html));
+        assertFalse(rest(html).contains("Volituse ulatus; "), rest(html));
+    }
+
+    /** A right that is marked as unknown is not given, whatever its value says, and neither is it in the text. */
+    @ParameterizedTest
+    @ValueSource(strings = {"<precondition", "<criterion", "<value xsi:type=\"ED\""})
+    void aRightThatIsUnknownIsNotGiven(String element) throws Exception {
+        String right = "Õigus esitada tahteavaldusi seoses tervishoiuteenuse osutamisega";
+        assertTrue(page(render("1.0", sample(AUTHORIZATION))).contains(right + " jah"));
+        String xml = sample(AUTHORIZATION)
+                .replaceFirst(element, element + " nullFlavor=\"UNK\"")
+                .replace(
+                        "<title>Volituse ulatus</title>",
+                        "<title>Volituse ulatus</title><text><paragraph>" + right + ": jah</paragraph></text>");
+        Document html = render("1.0", xml);
+        assertFalse(page(html).contains(right), page(html));
+        assertTrue(page(html).contains("Õigus esitada isikuandmeid jah"), page(html));
+        assertTrue(rest(html).contains(right + ": " + WORDS), rest(html));
+        assertTrue(rest(html).contains("Selles jaotises on eitatud või tühistatud kanne."), rest(html));
+    }
+
+    /** A table in the text of a section is a table on the page. */
+    @Test
+    void aTableOfTheTextStaysATable() throws Exception {
+        Document html = render(
+                "1.0",
+                Files.readString(Path.of(StrictFirstCollectionTest.class
+                        .getResource("/org/helex/forge/cda/xsl/strict-pages/cases/synthetic/main_text_elements.xml")
+                        .toURI())));
+        Document copy = html.clone();
+        copy.select("div:has(> h3)").remove();
+        for (String cell : java.util.List.of("Näide", "vastus", "Kokku", "üks rida"))
+            assertEquals(1, copy.select("table td:matchesOwn(^" + cell + "$)").size(), cell);
+        assertFalse(rest(html).contains("vastus"), rest(html));
+    }
+
+    /** No published sample names the address where these files stand today: these are the addresses that they name. */
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "http://pub.e-tervis.ee/standards/XSL/1.0/main.xsl",
+                "http://pub.e-tervis.ee/standars/XSL/0.9/main.xsl",
+                "http://pub.e-tervis.ee/standars/XSL/0.91/main.xsl",
+                "http://pub.e-tervis.ee/dl_meddoc/XSL/1.1/main.xsl",
+                "http://pub.e-tervis.ee/standards/Schema/1.1/Schema/xsl/main.xsl",
+                " ../../xsl/main.xsl"
+            })
+    void anAddressOfAPublishedSampleIsRefused(String address) throws Exception {
+        String xml = sample(BIRTH).replaceFirst("href=\"[^\"]*\"", "href=\"" + address + "\"");
+        assertTrue(xml.contains(address));
+        assertThrows(
+                CdaXmlException.class,
+                () -> CdaStylesheets.renderStrict(xml.getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS));
     }
 }

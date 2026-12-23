@@ -25,6 +25,7 @@ class StrictModuleTest {
     private static final java.util.Set<String> DRAWS = java.util.Set.of(
             "controls-tsk-units.xsl",
             "controls-main.xsl",
+            "controls-main-7.0.xsl",
             "dental.xsl",
             "teeth.xsl",
             "vocabularies.xsl",
