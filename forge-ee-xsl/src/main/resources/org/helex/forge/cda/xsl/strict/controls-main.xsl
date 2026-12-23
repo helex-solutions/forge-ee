@@ -301,7 +301,8 @@
     The decision of one entry: false is the consent and true the refusal. It is unclear when the entry has not one act with one mark,
     or its act is unknown, planned, replaced, cancelled, stopped or paused, its end cannot be read, or something within it is denied. The certificates have the same rule.
     A consent to share data across the border must say "true" or "false" there: the page knows no other mark, so 1 and 0 are unclear,
-    but they still contradict another entry. An entry that is itself unclear contradicts nothing: a cancelled refusal leaves a consent as it is.
+    but they still contradict another entry. A consent holds beside a refusal that was withdrawn (fm:withdrawn), and beside no other: one that
+    is stopped, paused, planned or unknown, or whose mark, status or end cannot be read, may still hold.
     Where the page has no line with the decision (7.0 to 9.0), any mark but "false" makes the whole declaration a refusal, as on the certificates
     of these versions (rule 9g of the specification): the title and the words alone, and nothing of a consent beside it.
   -->
@@ -313,9 +314,21 @@
   <xsl:function name="fm:decision" as="xs:string">
     <xsl:param name="entry" as="element()"/>
     <xsl:variable name="own" select="fm:own-decision($entry)"/>
-    <xsl:variable name="against" select="if ($own = 'true') then 'false' else 'true'"/>
     <xsl:sequence select="if (fm:is-refused-whole(root($entry)/ns:ClinicalDocument)) then 'true' else if ($own = 'unclear' or fm:is-consent(root($entry)/ns:ClinicalDocument) and not($entry/ns:act/@negationInd/normalize-space(.) = ('true', 'false'))
-        or (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies fm:own-decision($other) = $against)) then 'unclear' else $own"/>
+        or (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies (if ($own = 'true') then fm:own-decision($other) = 'false' else fm:may-refuse($other)))) then 'unclear' else $own"/>
+  </xsl:function>
+  <!-- Any act that is not marked as a consent throughout, unless each act of the entry was withdrawn. -->
+  <xsl:function name="fm:may-refuse" as="xs:boolean">
+    <xsl:param name="entry" as="element()"/>
+    <xsl:variable name="acts" select="$entry/*[fm:is-statement(.)]"/>
+    <xsl:sequence select="exists($acts) and not(every $act in $acts satisfies fm:withdrawn($act))
+        and ((some $act in $acts satisfies empty($act/@negationInd)) or (some $mark in $entry//@negationInd satisfies fm:negation($mark/..) != 'false'))"/>
+  </xsl:function>
+  <!-- Cancelled, or replaced by another. Of two statuses that do not agree nobody can tell. -->
+  <xsl:function name="fm:withdrawn" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:variable name="status" select="fs:status($act)"/>
+    <xsl:sequence select="exists($status) and (every $one in $status satisfies $one = ('cancelled', 'nullified', 'obsolete'))"/>
   </xsl:function>
   <!--
     Whether two entries decide on one matter: for the same country or institution, or by the same act when one of them names none.
