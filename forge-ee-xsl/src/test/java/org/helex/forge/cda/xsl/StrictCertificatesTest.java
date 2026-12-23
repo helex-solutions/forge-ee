@@ -815,6 +815,26 @@ class StrictCertificatesTest {
                 .getBytes(StandardCharsets.UTF_8);
     }
 
+    /** The page looks for results in the analyses of the section alone, and says nothing of another one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0"})
+    void aResultInNoAnalysisIsNamedBelowTheTable(String version) throws Exception {
+        String words = "[ei saa töödelda]";
+        String cda = new String(units(version, "viimane"), StandardCharsets.UTF_8);
+        int end = cda.lastIndexOf("</entry>") + "</entry>".length();
+        String loose = "<entry><observation><code code=\"K\" displayName=\"Kaalium\"/>" + value("4", "mmol/L")
+                + "</observation></entry><entry><organizer><component><observation>" + value("5", "")
+                + "</observation></component></organizer></entry>"
+                + "<entry><observation><code code=\"N\" displayName=\"Naatrium\"/></observation></entry>";
+        Document before = strict(utf8(cda)), page = strict(utf8(cda.substring(0, end) + loose + cda.substring(end)));
+        assertEquals(cells(labTable(before)), cells(labTable(page)));
+        assertFalse(before.text().contains(words));
+        String text = page.selectFirst("h2:containsOwn(Laboratoorsed uuringud)")
+                .parent()
+                .text();
+        assertTrue(text.endsWith(" Kaalium: " + words + " " + words), text);
+    }
+
     /** The page writes a pulse of 65 with the unit 1/min as 651/min, on the published sample itself. */
     @ParameterizedTest
     @ValueSource(strings = {"6.1", "7.0", "8.0", "8.1", "8.2", "9.0"})

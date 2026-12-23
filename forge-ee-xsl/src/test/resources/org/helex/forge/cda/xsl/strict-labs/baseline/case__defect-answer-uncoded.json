@@ -7,8 +7,8 @@
     {
      "specimen": [
       {
-       "text": "Proovimaterjal: LIMA, Proovinõu ID: V-9, Võetud:",
-       "raw": "Proovimaterjal: LIMA, Proovinõu ID: V-9,\n                           Võetud: "
+       "text": "Proovimaterjal: LIMA, Proovinõu ID: V-9, Võetud: 16.05.2014 09:00",
+       "raw": "Proovimaterjal: LIMA, Proovinõu ID: V-9,\n                           Võetud: 16.05.2014 09:00"
       }
      ],
      "rows": [
@@ -41,7 +41,8 @@
         "lines": [
          "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
          "Proovimaterjal: LIMA",
-         "Proovinõu ID: V-9"
+         "Proovinõu ID: V-9",
+         "Võetud: 16.05.2014 09:00"
         ],
         "stale": false
        }
@@ -75,7 +76,8 @@
         "lines": [
          "Analüüsi kinnitamise aeg: 16.05.2014 10:30",
          "Proovimaterjal: MÄDA",
-         "Proovinõu ID: V-9"
+         "Proovinõu ID: V-9",
+         "Võetud: 16.05.2014 09:00"
         ],
         "stale": false
        }

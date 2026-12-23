@@ -1,6 +1,6 @@
 {
  "chrome": "Google Chrome 159.0.8154.113",
- "pageTextSha256": "6f07daa0fd828e7bfbb70bc4c42525198547548c30ae07fd1111311cb0a8998c",
+ "pageTextSha256": "245b812e9bdb221ba23c2c6c97254b7bb7893157e4cf70f4fa698c0989471777",
  "text": [
   "Ly Cuusk",
   "48905059995",
@@ -39,7 +39,7 @@
   "Eriala: E12 - üldõde",
   "Tervishoiuasutus: SA Põhja-Eesti Regionaalhaigla (90006399)",
   "Raviarst",
-  "Tatjana Katjuk (D90004)",
+  "Tiina Tamm (D90004)",
   "Telefon: +3725000010",
   "E-post: vaktsineerija.test@example.com",
   "Eriala: E10 - peremeditsiin",
@@ -55,7 +55,7 @@
  "hidden": [
   "Immuniseerimise teatis nr 022 versioon 1.",
   "Vanusegrupp: 1 kuu",
-  "Immuniseerija: Tatjana Katjuk (D90004)",
+  "Immuniseerija: Tiina Tamm (D90004)",
   "Aadress: J.Sütiste 19,J.Sütiste 19,Tallinn,50700 Harju",
   "E-post: asutus@example.org",
   "Faks: +3725000001",

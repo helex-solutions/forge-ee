@@ -56,14 +56,14 @@ class StrictRunTogetherTest {
             5.2/ambulatoorne.xsl       COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 SPACE=2 UNITS=3
             5.2/epikriis.xsl           COMPARED=1 DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
             5.2/vastusSaatekirjale.xsl APART=2 COMPARED=1 DATED=1 REFERENCE=1 SINGLE=4 UNITS=3
-            6.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2
-            6.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2
-            6.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1
+            6.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            6.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            6.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
             6.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=4
-            6.1/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1
-            7.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2
-            7.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2
-            7.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1
+            6.1/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
+            7.0/ambulatoorne.xsl       DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            7.0/epikriis.xsl           DATED=2 REFERENCE=3 SINGLE=2 UNITS=3
+            7.0/saatekiri.xsl          APART=4 DATED=1 REFERENCE=3 SINGLE=1 UNITS=3
             7.0/vastusSaatekirjale.xsl APART=2 DATED=1 REFERENCE=3 SINGLE=4
             8.0/oendusepikriis.xsl     APART=12 SINGLE=8 SPACE=6
             8.0/saatekiri.xsl          APART=13 SINGLE=1 SPACE=6
@@ -178,9 +178,9 @@ class StrictRunTogetherTest {
         String shown = drawn(entry, 5, GRID, same);
         assertTrue(shown.contains("3 - 9 g/L") && shown.contains("777") && shown.contains("888"), entry);
         for (Consumer<Element> other : List.<Consumer<Element>>of(
-                v -> v.attr("unit", "mg/L"),
+                v -> unit(v, "mg/L"),
                 // A giga is no gram, and the row prints one unit.
-                v -> v.attr("unit", "G/L"),
+                v -> unit(v, "G/L"),
                 v -> v.removeAttr("unit"),
                 v -> v.selectFirst("high").attr("value", "8"),
                 v -> {
@@ -189,11 +189,7 @@ class StrictRunTogetherTest {
                 })) {
             Consumer<Element> change = same.andThen(value ->
                     other.accept(value.closest("entry").nextElementSibling().selectFirst("referenceRange value")));
-            // 4.0 gives other bounds a row of their own.
-            if (entry.startsWith("4.")
-                    && !new String(at(entry, 5, GRID, change), StandardCharsets.UTF_8).matches("(?s).*(mg|G)/L.*"))
-                continue;
-            refusedAt(entry, 5, GRID, change);
+            ownRow(entry, change, "777", "888");
         }
         // 5 and 5.0 are one number.
         drawn(
@@ -204,20 +200,69 @@ class StrictRunTogetherTest {
                         .nextElementSibling()
                         .selectFirst("referenceRange low")
                         .attr("value", "3.0")));
-        // A result without a reference says nothing against that of the row, unless the row marks results.
+        // Beside the reference of another, a result without one would seem to have been compared with it.
         Consumer<Element> later = same.andThen(value -> value.closest("entry")
                 .nextElementSibling()
                 .select("referenceRange")
                 .remove());
-        if (showsUnits(entry)) refusedAt(entry, 5, GRID, later);
-        else drawn(entry, 5, GRID, later);
-        // The row shows none, so the reference of the later result would be lost.
-        refusedAt(
+        Element none = ownRow(entry, later, "777", "888").get(1);
+        assertEquals("", none.select("> td").get(3).text(), entry);
+        assertTrue(!none.text().contains("(!)") && !none.text().contains("["), entry + none);
+        ownRow(
                 entry,
-                5,
-                GRID,
                 same.andThen(
-                        value -> value.closest("entry").select("referenceRange").remove()));
+                        value -> value.closest("entry").select("referenceRange").remove()),
+                "777",
+                "888");
+        // In the order of the first day.
+        Consumer<Element> earlier = later.andThen(value -> {
+            for (Element e : value.closest("entry").nextElementSibling().getAllElements())
+                if (e.normalName().endsWith("effectivetime") && e.hasAttr("value")) e.attr("value", "19990102");
+        });
+        ownRow(entry, earlier, "888", "777");
+    }
+
+    /** Two results of one entry without a parameter, which the page reads as one cell of its day. */
+    @ParameterizedTest
+    @MethodSource("grids")
+    void twoReferencesOfOneEntryHaveTheirRows(String entry) throws Exception {
+        Consumer<Element> two = value -> {
+            Element link = value.parent().parent().parent().parent();
+            for (Element other : List.copyOf(link.siblingElements()))
+                if (other.normalName().equals("entryrelationship")) other.remove();
+            Element analysis = link.selectFirst("> observation");
+            analysis.selectFirst("> code").attr("code", "ANA");
+            analysis.select("> referenceRange").remove();
+            analysis.appendChild(range(3, 9, "g/L"));
+            value.attr("value", "777").attr("unit", "g/L");
+            Element second = link.clone();
+            link.after(second);
+            second.select("value[value=777]").attr("value", "888");
+            second.select("referenceRange high").attr("value", "8");
+        };
+        var rows = ownRow(entry, two, "777", "888");
+        assertTrue(
+                rows.get(0).text().contains("3 - 9 g/L") && rows.get(1).text().contains("3 - 8 g/L"), entry + rows);
+    }
+
+    /** Of the reference and of its result. */
+    private static void unit(Element reference, String unit) {
+        reference.attr("unit", unit);
+        reference.closest("entry").select("value[value=888]").attr("unit", unit);
+    }
+
+    /** The rows of these two results, which stand one after the other, each with one of the two. */
+    private static List<Element> ownRow(String entry, Consumer<Element> change, String one, String other)
+            throws Exception {
+        var rows = Jsoup.parse(CdaStylesheets.renderStrict(at(entry, 5, GRID, change), StrictEvidence.OPTIONS)
+                        .html())
+                .select("tr:not(:has(tr)):matches(\\b(777|888)\\b)");
+        String where = entry + rows;
+        assertEquals(2, rows.size(), where);
+        assertTrue(rows.get(0).text().contains(one) && !rows.get(0).text().contains(other), where);
+        assertTrue(rows.get(1).text().contains(other) && !rows.get(1).text().contains(one), where);
+        assertEquals(rows.get(1), rows.get(0).nextElementSibling(), where);
+        return rows;
     }
 
     /** The tables that mark by comparing show the unit of such a result instead ({@link StrictUnitsTest}). */
@@ -248,8 +293,6 @@ class StrictRunTogetherTest {
                     if (reference) value.parent().parent().parent().appendChild(range(3, 9, "g/L"));
                     value.attr("value", "777").attr("unit", units[0]);
                     Element next = twin(first);
-                    // A row that marks shows a result without a reference in none of its own.
-                    if (!showsUnits(entry)) next.select("referenceRange").remove();
                     next.select("value[value=777]").attr("value", "888").attr("unit", units[1]);
                     for (Element e : next.getAllElements())
                         if (e.normalName().endsWith("effectivetime") && e.hasAttr("value")) e.attr("value", "20200102");

@@ -18,7 +18,11 @@
     the two have the same name);
   - a specimen's site, adequacy and remark show also when it has no material, container or time (nowhere on the page);
   - two specimens that differ only in the name of their material, site or adequacy are two groups (one on the page,
-    under the first one's name), and every specimen of an analysis is shown (the first only on the page);
+    under the first one's name), and every specimen of an analysis is shown (the first only on the page). When they are
+    of different days, the unprocessable words stand in the place of their time;
+  - a result of a specimen of its own, below that of the analysis, has it in its line (on the page it stands under that of
+    the analysis);
+  - a specimen without a time says so, and so does a result for which the document has no time at all;
   - the text of an act shows at every level, and beside an interpretation (on the page not at level 2, and one of both);
   - a reference that is only a text shows at every level (on the page only at level 1).
   The corrections labs.xsl lists for values, units, references, flags, times and prefixes hold here too.
@@ -39,34 +43,82 @@
 
   <!-- ===== Specimens ===== -->
 
-  <!-- Every specimen of an analysis with what the page shows of it, '' for what it does not have. A time that cannot be
-       shown is missing here. -->
+  <!--
+    Every specimen of an analysis with what the page shows of it, '' for what it does not have. A time that cannot be shown is
+    missing here: one that cannot be read, one from one day to another, and those of specimens of different days, since
+    nobody can say which of them a result is of.
+  -->
   <xsl:function name="fl:specimens" as="element(fl:specimen)*">
     <xsl:param name="a" as="element()"/>
-    <xsl:for-each select="fl:kids($a, 'ext:specimen')">
-      <xsl:variable name="natural" select="fl:kids(., 'ext:specimenNatural')"/>
-      <xsl:variable name="process" select="fl:path(., 'ext:productOf/ext:process')"/>
-      <xsl:variable name="adequacy" select="fl:path(., 'ext:subjectOf1/ext:specimenObservationEvent/ext:value')"/>
-      <xsl:variable name="raw" select="(fl:first-attr(fl:kids($process, 'ext:effectiveTime'), 'value'), '')[1]"/>
-      <xsl:variable name="time" as="xs:string?">
-        <xsl:try select="fl:date(fl:bmp($raw), true())">
-          <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
-        </xsl:try>
-      </xsl:variable>
-      <!-- What the script groups by, and the names the page shows: a specimen may have a name and no code. -->
-      <fl:specimen substance="{upper-case(string(fl:first-attr(fl:kids($natural, 'ext:code'), 'displayName')))}"
-          container="{fl:first-attr(fl:kids(., 'ext:id'), 'extension')}"
-          site="{fl:first-attr(fl:kids($process, 'ext:targetSiteCode'), 'displayName')}"
-          adequacy="{fl:first-attr($adequacy, 'displayName')}"
-          remark="{fl:note-text(fl:kids($natural, 'ext:desc'))}"
-          material="{fl:first-attr(fl:kids($natural, 'ext:code'), 'code')}"
-          root="{fl:first-attr(fl:kids(., 'ext:id'), 'root')}"
-          taken="{$raw}"
-          place="{fl:first-attr(fl:kids($process, 'ext:targetSiteCode'), 'code')}"
-          fit="{fl:first-attr($adequacy, 'code')}">
-        <xsl:if test="exists($time)"><xsl:attribute name="time" select="$time"/></xsl:if>
-      </fl:specimen>
+    <xsl:variable name="all" as="element(fl:specimen)*">
+      <xsl:for-each select="fl:kids($a, 'ext:specimen')">
+        <xsl:variable name="natural" select="fl:kids(., 'ext:specimenNatural')"/>
+        <xsl:variable name="process" select="fl:path(., 'ext:productOf/ext:process')"/>
+        <xsl:variable name="adequacy" select="fl:path(., 'ext:subjectOf1/ext:specimenObservationEvent/ext:value')"/>
+        <xsl:variable name="times" select="fl:specimen-times(.)"/>
+        <xsl:variable name="time" as="xs:string?">
+          <xsl:try>
+            <xsl:variable name="read" select="distinct-values($times ! fl:date(fl:bmp(.), true()))"/>
+            <xsl:sequence select="if (count($read) le 1) then ($read, '')[1]
+                else if (count(distinct-values($read ! substring(., 1, 10))) = 1) then substring($read[1], 1, 10) else ()"/>
+            <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
+          </xsl:try>
+        </xsl:variable>
+        <!-- What the script groups by, and the names the page shows: a specimen may have a name and no code. -->
+        <fl:specimen substance="{upper-case(string(fl:first-attr(fl:kids($natural, 'ext:code'), 'displayName')))}"
+            container="{fl:first-attr(fl:kids(., 'ext:id'), 'extension')}"
+            site="{fl:first-attr(fl:kids($process, 'ext:targetSiteCode'), 'displayName')}"
+            adequacy="{string-join(distinct-values($adequacy ! string(fl:attr(., 'displayName'))[normalize-space(.)]), '; ')}"
+            remark="{fl:note-text(fl:kids($natural, 'ext:desc'))}"
+            material="{fl:first-attr(fl:kids($natural, 'ext:code'), 'code')}"
+            root="{fl:first-attr(fl:kids(., 'ext:id'), 'root')}"
+            taken="{$times}"
+            place="{fl:first-attr(fl:kids($process, 'ext:targetSiteCode'), 'code')}"
+            fit="{$adequacy ! fl:attr(., 'code')}">
+          <xsl:if test="$adequacy[not(normalize-space(fl:attr(., 'displayName')))][normalize-space(fl:attr(., 'code'))]"><xsl:attribute name="unnamed-fit" select="true()"/></xsl:if>
+          <xsl:if test="exists($time)"><xsl:attribute name="time" select="$time"/></xsl:if>
+        </fl:specimen>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:variable name="days" select="count(distinct-values($all/@time[. != ''] ! substring(., 1, 10))) gt 1"/>
+    <xsl:for-each select="$all">
+      <xsl:copy><xsl:copy-of select="if ($days) then @* except @time else @*"/></xsl:copy>
     </xsl:for-each>
+  </xsl:function>
+
+  <!-- The times of one specimen; both ends of one that took a while. -->
+  <xsl:function name="fl:specimen-times" as="xs:string*">
+    <xsl:param name="specimen" as="element()"/>
+    <xsl:variable name="time" select="fl:path($specimen, 'ext:productOf/ext:process/ext:effectiveTime')"/>
+    <xsl:sequence select="distinct-values(($time, ('low', 'ext:low', 'high', 'ext:high') ! fl:kids($time, .)) ! string(fl:attr(., 'value'))[normalize-space(.) != ''])"/>
+  </xsl:function>
+
+  <!-- Whether something of a specimen has a code and no name, which the page leaves out without a word. -->
+  <xsl:function name="fl:unnamed" as="xs:boolean">
+    <xsl:param name="specimen" as="element(fl:specimen)"/>
+    <xsl:sequence select="$specimen ! (normalize-space(@substance) = '' and normalize-space(@material) != ''
+        or normalize-space(@site) = '' and normalize-space(@place) != '' or exists(@unnamed-fit))"/>
+  </xsl:function>
+
+  <!--
+    Whose specimen the results of a row are of: the nearest element with one, from the result outwards, or the document when
+    there is none. Of a row without a result, its own.
+  -->
+  <xsl:function name="fl:nearest" as="node()*">
+    <xsl:param name="a" as="element()"/>
+    <xsl:param name="holders" as="element()*"/>
+    <xsl:variable name="near" select="if (exists($holders)) then $holders ! (ancestor-or-self::*[fl:kids(., 'ext:specimen')][1], root(.))[1]
+        else $a[fl:kids(., 'ext:specimen')]"/>
+    <xsl:sequence select="$near/."/>
+  </xsl:function>
+
+  <!-- The observations that hold the results of a row. -->
+  <xsl:function name="fl:holders" as="element()*">
+    <xsl:param name="a" as="element()"/>
+    <xsl:param name="ana" as="element()?"/>
+    <xsl:param name="part" as="element()?"/>
+    <xsl:variable name="read" select="$a[fl:is(., 'observation')], $ana, $a[fl:is(., 'procedure')][empty($ana)] ! fl:ana(.)"/>
+    <xsl:sequence select="if (exists($part)) then $part/.. else ($read | fl:inner($read) | fl:inner($a[empty($ana)]))[exists(fl:said(.))]"/>
   </xsl:function>
 
   <xsl:template name="fl:groups" as="element(fl:group)*">
@@ -75,11 +127,6 @@
     <xsl:variable name="sections" select="$root/descendant::*[fl:is(., 'section')][not(ancestor::*[fl:is(., 'text')])]
         [fl:kids(., 'code')[fl:attr(., 'code') = $code]]"/>
     <xsl:variable name="procedures" select="fl:path($sections, 'entry/procedure')"/>
-    <!-- Correction row 16: nobody can say which sample a result is of. -->
-    <xsl:if test="some $a in $procedures/descendant-or-self::*[fl:is(., 'procedure')]
-        satisfies count(distinct-values(fl:specimens($a)/@taken[. != ''] ! substring(., 1, 8))) gt 1">
-      <xsl:sequence select="fl:refuse-document('an analysis with samples of different days')"/>
-    </xsl:if>
     <xsl:for-each-group select="$procedures" composite="yes"
         collation="http://www.w3.org/2005/xpath-functions/collation/codepoint"
         group-by="for $specimen in fl:specimens(.), $name in ('substance', 'container', 'site', 'adequacy', 'remark', 'material', 'root', 'taken', 'place', 'fit')
@@ -107,15 +154,28 @@
     <xsl:param name="text" as="xs:string"/>
     <xsl:param name="remark" as="xs:string"/>
     <xsl:param name="part" as="element()?"/>
+    <xsl:param name="ana" as="element()?" tunnel="yes"/>
     <xsl:variable name="performer" select="(fl:note-text(fl:path($a, 'performer/assignedEntity/representedOrganization/name')), '')[1]"/>
-    <!-- The specimens of a sub-analysis are in its box only; those of an analysis are above its table. -->
-    <xsl:variable name="specimens" select="if ($level = 1) then () else fl:specimens($a)"/>
+    <xsl:variable name="holders" select="fl:holders($a, $ana[$level = 1], $part)"/>
+    <xsl:variable name="near" select="fl:nearest($a, $holders)"/>
+    <!-- That of the analysis is above its table, and that of the sub-analysis above it in the row of that, if it is there. -->
+    <xsl:variable name="shown-above" select="$near[self::*][. &lt;&lt; $a][some $row in . satisfies exists(fl:nearest($row, fl:holders($row, (), ())) intersect $row)]"/>
+    <xsl:variable name="specimens" select="($near[self::*][not(parent::*[fl:is(., 'entry')])] except $shown-above) ! fl:specimens(.)"/>
+    <xsl:variable name="mixed" select="count($near) gt 1"/>
+    <!-- When the document gives none here, the time of the results of the row, if it is one. -->
+    <xsl:variable name="own" select="(fl:first-attr(fl:path($a, 'performer/time'), 'value')[normalize-space(.)], fl:first-attr(fl:kids($a, 'effectiveTime'), 'value')[normalize-space(.)])[1]"/>
+    <xsl:variable name="below" select="distinct-values($holders ! (fl:first-attr(fl:kids(., 'effectiveTime'), 'value')[normalize-space(.)], '')[1])"/>
     <xsl:variable name="confirmed" as="xs:string?">
-      <xsl:try select="fl:date(fl:bmp((fl:first-attr(fl:path($a, 'performer/time'), 'value'),
-          fl:first-attr(fl:kids($a, 'effectiveTime'), 'value'), '')[1]), true())">
+      <xsl:try select="if (exists($own)) then fl:date(fl:bmp($own), true())
+          else if (count($below) gt 1) then ()
+          else fl:date(fl:bmp(($below, '')[1]), true())">
         <xsl:catch errors="forge:UNSAFE_FIDELITY" select="()"/>
       </xsl:try>
     </xsl:variable>
+    <!-- Neither the analysis round a result nor its specimen has a time. -->
+    <xsl:variable name="undated" select="$confirmed = '' and (some $o in $holders satisfies
+        empty($o/ancestor-or-self::*[ancestor::*[fl:is(., 'entry')]][normalize-space(fl:first-attr(fl:kids(., 'effectiveTime'), 'value')) or normalize-space(fl:first-attr(fl:path(., 'performer/time'), 'value'))
+            or exists(fl:kids(., 'ext:specimen') ! fl:specimen-times(.))]))"/>
     <xsl:attribute name="level" select="$level"/>
     <xsl:attribute name="name" select="fl:row-name($a, $part)"/>
     <xsl:attribute name="unit" select="$unit"/>
@@ -125,15 +185,16 @@
           then '&#10;' else $reference"/>
     </xsl:if>
     <xsl:choose>
-      <xsl:when test="empty($confirmed) or exists($specimens[not(@time)])"><xsl:attribute name="details-unshown" select="true()"/></xsl:when>
+      <xsl:when test="empty($confirmed) or $mixed or exists($specimens[not(@time)])"><xsl:attribute name="details-unshown" select="true()"/></xsl:when>
       <xsl:otherwise>
         <xsl:attribute name="details" select="string-join((
-            'Analüüsi kinnitamise aeg: '[$confirmed != ''] || $confirmed,
+            'Analüüsi kinnitamise aeg: '[$confirmed != '' or $undated] || $confirmed || $fl:NONE[$undated],
             'Teostanud: '[$performer != ''] || $performer,
 $specimens ! (if (@substance != '') then 'Proovimaterjal: ' || @substance else (),
-                string(@adequacy), string(@remark),
+                if (@site != '') then 'Paige: ' || @site else (), string(@adequacy), string(@remark),
                 if (@container != '') then 'Proovinõu ID: ' || @container else (),
-                if (@time != '') then 'Võetud: ' || @time else ()))[. != ''], ', ')"/>
+                if (@time != '') then 'Võetud: ' || @time else if (@substance != '' or @container != '') then 'Võetud: ' || $fl:NONE else ()))[. != ''], ', ')"/>
+        <xsl:if test="$specimens ! fl:unnamed(.) = true()"><xsl:attribute name="details-unshown" select="true()"/></xsl:if>
       </xsl:otherwise>
     </xsl:choose>
     <xsl:attribute name="procedure-text" select="(fl:first-text(fl:kids($a, 'text')), '')[1]"/>
@@ -146,13 +207,6 @@ $specimens ! (if (@substance != '') then 'Proovimaterjal: ' || @substance else (
     <xsl:param name="v" as="element()"/>
     <xsl:sequence select="exists($v/../../../..[fl:is(., 'entryRelationship')])
         and (fl:attr($v, 'codeSystem'), fl:first-attr(fl:kids($v, 'translation'), 'codeSystem')) ! starts-with(., '1.3.6.1.4.1.28284.6.2.1.267.') = true()"/>
-  </xsl:function>
-
-  <!-- Sub-analyses that are procedures and those that are observations have a row each, in the order of the document. -->
-  <xsl:function name="fl:children" as="element()*">
-    <xsl:param name="p" as="element()"/>
-    <xsl:sequence select="(fl:path($p, 'entryRelationship/procedure'),
-        fl:path($p, 'entryRelationship/observation')[fl:kids(., 'code')[not(fl:attr(., 'code') = 'ANA')]])/."/>
   </xsl:function>
 
   <!-- A result written on a procedure itself, which the page of an answer shows and no row here reads. -->
@@ -180,11 +234,13 @@ $specimens ! (if (@substance != '') then 'Proovimaterjal: ' || @substance else (
         <xsl:for-each select="$groups[self::fl:group]">
           <div>
             <xsl:for-each select="fl:specimen">
-              <xsl:if test="@substance != '' or @container != '' or not(@time = '')">
-                <p><b><xsl:value-of select="'Proovimaterjal: ' || @substance || ', Proovinõu ID: ' || @container || ', Võetud: ' || @time"/><xsl:if test="not(@time)"><xsl:call-template name="fl:words"/></xsl:if></b></p>
+              <xsl:variable name="no-material" select="normalize-space(@substance) = '' and normalize-space(@material) != ''"/>
+              <xsl:if test="@substance != '' or $no-material or @container != '' or not(@time = '')">
+                <p><b><xsl:value-of select="'Proovimaterjal: ' || @substance"/><xsl:if test="$no-material"><xsl:call-template name="fl:words"/></xsl:if><xsl:value-of select="', Proovinõu ID: ' || @container || ', Võetud: ' || (if (@time = '') then $fl:NONE else @time)"/><xsl:if test="not(@time)"><xsl:call-template name="fl:words"/></xsl:if></b></p>
               </xsl:if>
-              <xsl:if test="@site != ''"><p><xsl:value-of select="'Paige: ' || @site"/></p></xsl:if>
-              <xsl:if test="@adequacy != ''"><p><xsl:value-of select="@adequacy"/></p></xsl:if>
+              <xsl:variable name="no-site" select="normalize-space(@site) = '' and normalize-space(@place) != ''"/>
+              <xsl:if test="@site != '' or $no-site"><p><xsl:value-of select="'Paige: ' || @site"/><xsl:if test="$no-site"><xsl:call-template name="fl:words"/></xsl:if></p></xsl:if>
+              <xsl:if test="@adequacy != '' or @unnamed-fit"><p><xsl:value-of select="@adequacy || ' '[current()/@adequacy != '' and current()/@unnamed-fit]"/><xsl:if test="@unnamed-fit"><xsl:call-template name="fl:words"/></xsl:if></p></xsl:if>
               <xsl:if test="@remark != ''"><p class="text-content"><i><xsl:value-of select="@remark"/></i></p></xsl:if>
             </xsl:for-each>
             <table>
@@ -195,6 +251,7 @@ $specimens ! (if (@substance != '') then 'Proovimaterjal: ' || @substance else (
             </table>
           </div>
         </xsl:for-each>
+        <xsl:call-template name="fl:unplaced"/>
       </div>
     </xsl:for-each>
   </xsl:template>

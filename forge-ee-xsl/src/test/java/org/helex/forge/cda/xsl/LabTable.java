@@ -412,7 +412,7 @@ final class LabTable {
      * value, all results of a row whose only one it is, a result's flag (by its value), a remark ({@code -} removes the
      * row) or a row name. An edit that matches nothing is an error, so a stale declaration cannot pass. {@code unshown:
      * ROW => result, reference, time} puts the words into those cells of the row with that name, without a mark;
-     * {@code unshown table} takes the tables away. {@code added: ROW => TEXT} puts a remark after those of the row with
+     * {@code unshown: DATE => date} into the heading of a group; {@code unshown table} takes the tables away. {@code added: ROW => TEXT} puts a remark after those of the row with
      * that name.
      */
     static List<Block> edited(List<Block> blocks, List<Edit> edits) {
@@ -428,8 +428,10 @@ final class LabTable {
                 List<Group> groups = new ArrayList<>();
                 for (Group group : block.groups()) {
                     String date = group.date();
-                    if (edit.field().equals("date") && edit.from().equals(date)) {
-                        date = edit.to();
+                    boolean unshown =
+                            edit.field().equals("unshown") && edit.to().equals("date");
+                    if ((edit.field().equals("date") || unshown) && edit.from().equals(date)) {
+                        date = unshown ? WORDS : edit.to();
                         hits[0]++;
                     }
                     List<Row> rows = new ArrayList<>();
@@ -523,11 +525,13 @@ final class LabTable {
     static int unshown(List<Block> blocks) {
         int count = 0;
         for (Block block : blocks)
-            for (Group group : block.groups())
+            for (Group group : block.groups()) {
+                if (WORDS.equals(group.date())) count++;
                 for (Row row : group.rows())
                     for (String cell : new String[] {
                         row.results().isEmpty() ? null : row.results().get(0).value(), row.reference(), row.time()
                     }) if (WORDS.equals(cell)) count++;
+            }
         return count;
     }
 

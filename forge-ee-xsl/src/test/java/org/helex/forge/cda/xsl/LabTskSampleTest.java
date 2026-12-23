@@ -183,9 +183,7 @@ class LabTskSampleTest {
             {WORDS, third + result("1", ""), first + result("2", "")},
             // The times of the results, where a part has none.
             {WORDS, result("1", first), result("2", third)},
-            {"01.04.2014", result("1", first), result("2", noon)},
-            // One part has no time, and says nothing of a day.
-            {"03.04.2014", result("1", ""), third + result("2", "")}
+            {"01.04.2014", result("1", first), result("2", noon)}
         };
         for (String[] one : cases) {
             var expected = new ArrayList<>(List.of("# " + one[0] + " |"));
@@ -300,6 +298,95 @@ class LabTskSampleTest {
     }
 
     private static final String VALUE = "<value xsi:type=\"PQ\" value=\"1\" unit=\"mmol/L\"/>";
+
+    /** The day of one result is not that of another, which has no time at all. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aResultWithoutATimeStandsApart(String version) throws Exception {
+        String first = "<effectiveTime value=\"201404010800\"/>";
+        String none = "# [ei ole märgitud] |";
+        String bare = sub("a", result("1", "")), dated = sub("b", first + result("2", ""));
+        for (String parts : List.of(bare + dated, dated + bare))
+            assertEquals(
+                    List.of("# 01.04.2014 |", "1 panel", "2 b: 2, mmol/L", none, "1 panel", "2 a: 1, mmol/L"),
+                    lines(version, 0, undated("panel", parts)));
+        // Two results of one part, which would share a row.
+        for (String both : List.of(result("1", "") + result("2", first), result("2", first) + result("1", "")))
+            assertEquals(
+                    List.of("# 01.04.2014 |", "1 panel", "2 a: 2, mmol/L", none, "1 panel", "2 a: 1, mmol/L"),
+                    lines(version, 0, undated("panel", sub("a", both))));
+        // A material that has no time stays beside both.
+        List<String> material = lines(version, 0, undated("panel", sample(null, "B", "Veri") + bare + dated));
+        assertEquals(
+                List.of("# 01.04.2014 | VERI", none + " VERI"),
+                material.stream().filter(line -> line.startsWith("#")).toList());
+        // The time of the analysis is that of both, and of several days nobody can tell anything.
+        assertEquals(
+                "# 05.04.2014 |",
+                lines(version, 0, analysis("panel", bare + dated)).get(0));
+        List<String> several = lines(
+                version,
+                1,
+                undated("panel", bare + dated + sub("c", "<effectiveTime value=\"201404030800\"/>" + result("3", ""))));
+        assertEquals(1, several.stream().filter(line -> line.startsWith("#")).count(), several::toString);
+    }
+
+    /** A text with the unit 1 in a second value is a result like any other, at each level. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aTextWithTheUnitOneIsShownAtEachLevel(String version) throws Exception {
+        for (String text : List.of("91.1", "leitud")) {
+            String one = "<entryRelationship><observation><code code=\"ANA\"/><value xsi:type=\"ST\">" + text
+                    + "</value><value xsi:type=\"PQ\" unit=\"1\"/></observation></entryRelationship>";
+            String said = ": " + text + ", 1";
+            assertEquals(
+                    "1 panel" + said, lines(version, 0, analysis("panel", one)).get(1));
+            assertEquals(
+                    "2 a" + said,
+                    lines(version, 0, analysis("panel", sub("a", one))).get(2));
+            assertEquals(
+                    "3 b" + said,
+                    lines(version, 0, analysis("panel", sub("a", sub("b", one))))
+                            .get(3));
+        }
+    }
+
+    /** The page looks for results in the analyses of the section alone, and says nothing of another one. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0/tsk", "9.0/tsk", "8.0/tsk_t", "9.0/tsk_t"})
+    void aResultInNoAnalysisIsNamedBelowTheTable(String entry) throws Exception {
+        String version = entry.replaceAll("/.*", ""), placed = analysis("panel", result("3", ""));
+        String named =
+                "<entry><observation><code code=\"K\" displayName=\"Kaalium\"/>" + VALUE + "</observation></entry>";
+        String nameless =
+                "<entry><organizer><component><observation>" + VALUE + "</observation></component></organizer></entry>";
+        String words = "Kaalium: " + WORDS + " " + WORDS;
+        for (boolean alone : List.of(false, true)) {
+            byte[] cda = alone ? document(version, named, nameless) : document(version, placed, named, nameless);
+            var page = CdaStylesheets.renderStrict(StrictEvidence.naming(cda, entry + ".xsl"), StrictEvidence.OPTIONS);
+            assertEquals(
+                    2,
+                    page.unprocessedParts(),
+                    org.jsoup.Jsoup.parse(page.html()).body().text());
+            String body = org.jsoup.Jsoup.parse(page.html()).body().text(),
+                    text =
+                            org.jsoup.Jsoup.parse(page.html())
+                                    .selectFirst("h2:containsOwn(Laboratoorsed uuringud)")
+                                    .parent()
+                                    .text();
+            assertTrue(text.endsWith((alone ? "Ref.väärtus " : "3 mmol/L ") + words), text);
+            // This page has the text of the section too, which may say more.
+            if (entry.endsWith("_t")) assertTrue(body.contains(words + " Laboratoorsed uuringud synthetic"), body);
+            byte[] silent = LabTskViewTest.string(cda)
+                    .replaceFirst("(?s)<text>synthetic</text>", "")
+                    .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            assertTrue(silent.length < cda.length);
+            assertEquals(
+                    2,
+                    CdaStylesheets.renderStrict(StrictEvidence.naming(silent, entry + ".xsl"), StrictEvidence.OPTIONS)
+                            .unprocessedParts());
+        }
+    }
 
     /** The heading of an analysis without any time says so, in the language of the document; a material stays beside it. */
     @ParameterizedTest

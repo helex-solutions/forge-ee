@@ -1,12 +1,11 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.stream.Stream;
-import org.helex.forge.cda.CdaXmlException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -76,12 +75,105 @@ class StrictAnswerLabsTest {
         String text = page(entry, two).text();
         for (String said : List.of("P71", "03.04.2020 08:00", "P72", "03.04.2020 10:00"))
             assertTrue(text.contains(said), said);
-        // Of two days, nobody can say which one the result is of.
-        String days =
-                analysis(TIME + specimen("P71", "202004030800") + specimen("P72", "202004051000"), result(NUMBER, ""));
-        assertEquals(
-                "UNSAFE_FIDELITY",
-                assertThrows(CdaXmlException.class, () -> page(entry, days)).getMessage());
+        // Of two days, nobody can say which one the result is of. The other analyses stay readable.
+        Document days = page(
+                entry, analysis(TIME + specimen("P71", "202004030800") + specimen("P72", "202004051000"), result(NUMBER, "")));
+        for (String said : List.of("P71, Võetud: " + WORDS, "P72, Võetud: " + WORDS))
+            assertTrue(days.text().contains(said), days.text());
+        assertTrue(cells(days).contains("7497"));
+        // One that cannot be read does not take the other with it.
+        text = page(entry, analysis(TIME + specimen("P71", "2020ab") + specimen("P72", "202004051000"), result(NUMBER, "")))
+                .text();
+        assertTrue(text.contains("P71, Võetud: " + WORDS) && text.contains("P72, Võetud: 05.04.2020 10:00"), text);
+    }
+
+    /** A result can have a specimen of its own, below that of its analysis. */
+    @ParameterizedTest
+    @MethodSource("answers")
+    void aResultStandsWithTheSpecimenItIsOf(String entry) throws Exception {
+        String own = specimen("P72", "202004051000").replace("Veri", "Uriin");
+        String line = "Proovimaterjal: URIIN, Proovinõu ID: P72, Võetud: 05.04.2020 10:00";
+        for (String below : List.of(
+                result(NUMBER, own),
+                "<entryRelationship><procedure><code code=\"OSA\" displayName=\"Osa\"/>" + result(NUMBER, own)
+                        + "</procedure></entryRelationship>")) {
+            Document page = page(entry, analysis(TIME + specimen("P71", "202004030800"), below));
+            assertEquals(1, cells(page).stream().filter(cell -> cell.contains(line)).count(), page.text());
+        }
+        // Two results in one row, each of another specimen.
+        Document two = page(
+                entry,
+                analysis(TIME + specimen("P71", "202004030800"),
+                        "<entryRelationship><observation><code code=\"ANA\"/>" + result(NUMBER, own)
+                                + result("<value value=\"7498\" unit=\"g/L\"/>", "") + "</observation></entryRelationship>"));
+        assertTrue(cells(two).contains(WORDS), two.text());
+        // Its time cannot be read.
+        Document unread = page(
+                entry,
+                analysis(TIME, "<entryRelationship><procedure><code code=\"OSA\" displayName=\"Osa\"/>"
+                        + specimen("P72", "2020ab") + result(NUMBER, "") + "</procedure></entryRelationship>"));
+        assertTrue(cells(unread).contains(WORDS), unread.text());
+    }
+
+    @ParameterizedTest
+    @MethodSource("answers")
+    void aSpecimenThatTookAWhileHasItsDay(String entry) throws Exception {
+        String[][] cases = {
+            {"<ext:effectiveTime><ext:low value=\"20200402\"/><ext:high value=\"20200402\"/></ext:effectiveTime>", "02.04.2020"},
+            {"<ext:effectiveTime><ext:low value=\"202004020800\"/><ext:high value=\"202004020900\"/></ext:effectiveTime>", "02.04.2020"},
+            {"<ext:effectiveTime><ext:low value=\"20200402\"/><ext:high value=\"20200403\"/></ext:effectiveTime>", WORDS},
+            {"<ext:effectiveTime value=\"20200402\"/><ext:effectiveTime value=\"20200403\"/>", WORDS},
+            {"", "[ei ole märgitud]"},
+        };
+        for (String[] c : cases) {
+            String of = specimen("P71", "1").replace("<ext:effectiveTime value=\"1\"/>", c[0]);
+            String text = page(entry, analysis(TIME + of, result(NUMBER, ""))).text();
+            assertTrue(text.contains("P71, Võetud: " + c[1] + " Analüüs"), c[0] + text);
+        }
+    }
+
+    @ParameterizedTest
+    @MethodSource("answers")
+    void aResultWithoutAnyTimeSaysSo(String entry) throws Exception {
+        String none = "Analüüsi kinnitamise aeg: [ei ole märgitud]";
+        assertTrue(page(entry, analysis("", result(NUMBER, ""))).text().contains(none));
+        // The time of the result, when its analysis has none.
+        String own = page(entry, analysis("", result(NUMBER, "<effectiveTime value=\"202004021100\"/>"))).text();
+        assertTrue(own.contains("Analüüsi kinnitamise aeg: 02.04.2020 11:00"), own);
+        // One of the specimen or of the analysis round it is enough.
+        String part = "<entryRelationship><procedure><code code=\"OSA\" displayName=\"Osa\"/>" + result(NUMBER, "")
+                + "</procedure></entryRelationship>";
+        assertFalse(page(entry, analysis(specimen("P71", "202004030800"), part)).text().contains(none));
+        assertFalse(page(entry, analysis(TIME, part)).text().contains(none));
+        assertTrue(page(entry, analysis("", part)).text().contains(none));
+    }
+
+    /** The page leaves out a name that has only a code; the words say so. */
+    @ParameterizedTest
+    @MethodSource("answers")
+    void aSpecimenOfWhichOnlyACodeIsKnownSaysSo(String entry) throws Exception {
+        String unnamed = specimen("P71", "202004030800").replace(" displayName=\"Veri\"", "");
+        assertTrue(page(entry, analysis(TIME + unnamed, result(NUMBER, ""))).text()
+                .contains("Proovimaterjal: " + WORDS + ", Proovinõu ID: P71"));
+        Document below = page(entry, analysis(TIME, result(NUMBER, unnamed)));
+        assertTrue(cells(below).contains(WORDS) && below.text().contains("Proovinõu ID: P71"), below.text());
+        String event = "<ext:subjectOf1><ext:specimenObservationEvent><ext:value code=\"1\"%s/>"
+                + "<ext:value code=\"2\" displayName=\"Hemolüüs 7\"/></ext:specimenObservationEvent></ext:subjectOf1></ext:specimen>";
+        String fit = page(entry, analysis(TIME + specimen("P71", "202004030800")
+                        .replace("</ext:specimen>", event.formatted(" displayName=\"Nõuetekohane 7\"")), result(NUMBER, ""))).text();
+        assertTrue(fit.contains("Nõuetekohane 7; Hemolüüs 7"), fit);
+        fit = page(entry, analysis(TIME + specimen("P71", "202004030800").replace("</ext:specimen>", event.formatted("")),
+                result(NUMBER, ""))).text();
+        assertTrue(fit.contains("Hemolüüs 7 " + WORDS), fit);
+    }
+
+    /** What stands in no analysis has its names and the words below the table; so has the shared table of the births. */
+    @ParameterizedTest
+    @MethodSource("all")
+    void aResultInNoAnalysisIsNamed(String entry) throws Exception {
+        String text = page(entry, analysis(TIME, result(NUMBER, ""))
+                        + "</entry><entry><observation><code code=\"X\" displayName=\"Kreatiniin 7\"/>" + NUMBER + "</observation>").text();
+        assertTrue(text.contains("Kreatiniin 7: " + WORDS), text);
     }
 
     @ParameterizedTest

@@ -329,6 +329,7 @@ class StrictCertificatemainTest {
                         "forge-whole-will",
                         "forge-decision",
                         "forge-ends",
+                        "forge-health-decision",
                         "forge-lines",
                         "node() mode forge:decided priority ",
                         "forge-refused",
@@ -1232,6 +1233,28 @@ class StrictCertificatemainTest {
         assertTrue(page.contains(title + "Asutus " + WORDS + " 70004502 " + WORDS + " 70007647 Nõusolek"), page);
     }
 
+    /** Only an institution has a registry number: that of a cross-border declaration would read as a country. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aNumberNeverStandsForACountry(String version) throws Exception {
+        String act = "<entry><act classCode=\"CONS\" moodCode=\"EVN\" negationInd=\"false\"><code code=\"64292-6\"/>%s"
+                + "<participant typeCode=\"PRCP\"><participantRole><id root=\"1.2.3\" extension=\"70007647\"/>"
+                + "<code code=\"X\"%s/></participantRole></participant></act></entry>";
+        String cancelled = "<statusCode code=\"cancelled\"/>";
+        byte[] cda = sample(version, SHARING + (before(version, "7.0") ? "valisriigis-4.0" : "valisriigis_jah-7.0"));
+        String page = marked(
+                replaced(
+                        cda,
+                        "(?s)<entry\\b.*</entry>",
+                        act.formatted(cancelled, "")
+                                + act.formatted(cancelled, " displayName=\"Soome\"")
+                                + act.formatted("", " displayName=\"Eesti\"")),
+                2,
+                version);
+        assertFalse(page.contains("70007647"), page);
+        assertTrue(page.contains("Riik: Soome " + WORDS), page);
+    }
+
     /** Up to 6.1 a decision written in another way has the words beside its country, and the text stays (rule 9d). */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
@@ -1886,17 +1909,31 @@ class StrictCertificatemainTest {
                 .matcher(cda);
         assertTrue(code.find());
         for (var one : java.util.Map.of(
-                        "<code code=\"2\"/>", "2",
-                        "<code code=\"2\" displayName=\" \"/>", "2",
-                        "<code nullFlavor=\"UNK\"/>", "[ei ole märgitud]",
-                        "<code/>", "[ei ole märgitud]",
-                        "", "[ei ole märgitud]",
-                        "<code><originalText>Jah</originalText></code>", WORDS)
+                        "<code code=\"2\"/>",
+                        "2 " + WORDS,
+                        "<code code=\"2\" displayName=\" \"/>",
+                        "2 " + WORDS,
+                        "<code code=\"2\" displayName=\"&#160;&#8203;\"/>",
+                        "2 " + WORDS,
+                        "<code code=\"&#160;\"/>",
+                        "[ei ole märgitud]",
+                        "<code nullFlavor=\"UNK\"/>",
+                        "[ei ole märgitud]",
+                        "<code/>",
+                        "[ei ole märgitud]",
+                        "",
+                        "[ei ole märgitud]",
+                        "<code nullFlavor=\"OTH\"><originalText>Jah, aga</originalText></code>",
+                        WORDS,
+                        "<code nullFlavor=\"OTH\"><translation displayName=\"Jah\"/></code>",
+                        WORDS,
+                        "<code><originalText>Jah</originalText></code>",
+                        WORDS)
                 .entrySet()) {
             byte[] changed = (cda.substring(0, code.start(2)) + one.getKey() + cda.substring(code.end(2)))
                     .getBytes(StandardCharsets.UTF_8);
             String page = squeezed(
-                    one.getValue().equals(WORDS)
+                    one.getValue().endsWith(WORDS)
                             ? marked(changed, 1, version)
                             : strict(changed).body().text());
             assertTrue(page.contains("Otsus : " + one.getValue() + next), one.getKey() + page);
@@ -1906,12 +1943,58 @@ class StrictCertificatemainTest {
         int end = cda.indexOf("</section>", code.end());
         String two = cda.substring(0, end) + act + cda.substring(end);
         assertTrue(squeezed(strict(two.getBytes(StandardCharsets.UTF_8)).body().text())
-                .contains("Otsus : Jah tingimustega; 7"));
+                .contains("Otsus : Jah tingimustega; 7 " + WORDS));
+        // Anything but an act, alone and beside a named one; what is below an act without a code.
+        String other =
+                "<observation classCode=\"OBS\" moodCode=\"EVN\"><code code=\"3\" displayName=\"Ei\"/></observation>";
+        for (String odd : List.of(
+                other, "<organizer><component>" + act.replaceAll("</?entry>", "") + "</component></organizer>")) {
+            String entry = "<entry>" + odd + "</entry>";
+            String beside = cda.substring(0, end) + entry + cda.substring(end);
+            assertTrue(marked(beside.getBytes(StandardCharsets.UTF_8), 1, odd)
+                    .contains("Otsus : Jah tingimustega; " + WORDS));
+            String alone = cda.substring(0, code.start(2)).replaceFirst("(?s)(.*)<entry\\b.*", "$1")
+                    + entry
+                    + cda.substring(end);
+            assertTrue(marked(alone.getBytes(StandardCharsets.UTF_8), 1, odd).contains("Otsus : " + WORDS));
+        }
+        String below = "<entryRelationship typeCode=\"COMP\">" + other + "</entryRelationship>";
+        assertTrue(marked(
+                        (cda.substring(0, code.start(2)) + below + cda.substring(code.end(2)))
+                                .getBytes(StandardCharsets.UTF_8),
+                        1,
+                        version)
+                .contains("Otsus : " + WORDS));
         String none = cda.substring(0, code.start(2)).replaceFirst("(?s)(.*)<entry\\b.*", "$1") + cda.substring(end);
         assertTrue(squeezed(strict(none.getBytes(StandardCharsets.UTF_8)).body().text())
                 .contains("Otsus : [ei ole märgitud]"));
         assertTrue(squeezed(strict(cda.getBytes(StandardCharsets.UTF_8)).body().text())
                 .contains("Otsus : Jah tingimustega" + next));
+    }
+
+    /** A certificate of the decision without the section for it shows only until when it holds on the published page. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aCertificateWithoutTheSectionOfItsDecisionSaysSo(String version) throws Exception {
+        byte[] cda = sample(version, "CDA_Tervisetoend_otsus-7.0");
+        String section = "(?s)<section\\b(?:(?!<section\\b).)*?\"TTDEC\".*?</section>";
+        byte[] none = replaced(cda, section, "<section/>");
+        assertFalse(published(none).contains("Otsus :"));
+        String page = squeezed(strict(none).body().text());
+        assertEquals(1, count(page, "Otsus : [ei ole märgitud]"), page);
+        assertTrue(page.contains("Kehtiv kuni"), page);
+        // The page does not find these, and they say something.
+        for (String as : List.of("ttdec", " TTDEC", "TTDEC&#160;")) {
+            page = marked(replaced(cda, "\\bcode=\"TTDEC\"", "code=\"" + as + "\""), 1, version + as);
+            assertEquals(1, count(page, "Otsus : " + WORDS), page);
+        }
+        byte[] inner = replaced(cda, section, "<section><title>Muu</title><component>$0</component></section>");
+        assertEquals(1, count(marked(inner, 1, version), "Otsus : " + WORDS));
+        // The certificate with its data may stand without a decision.
+        byte[] data = new String(none, StandardCharsets.UTF_8)
+                .replace("1.3.6.1.4.1.28284.6.1.1.249", "1.3.6.1.4.1.28284.6.1.1.250")
+                .getBytes(StandardCharsets.UTF_8);
+        assertFalse(strict(data).body().text().contains("Otsus :"));
     }
 
     /** A section that the page of this version does not draw stands by its title below the others. */

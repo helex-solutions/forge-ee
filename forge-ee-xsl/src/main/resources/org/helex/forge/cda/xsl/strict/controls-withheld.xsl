@@ -146,16 +146,16 @@
   </xsl:function>
 
   <!--
-    The table for the oldest documents reads one place. That of the answers has the value of the analysis itself; that of the birth
-    summaries the text of a value, not its number or code, there or one step deeper.
+    The table of the birth summaries for the oldest documents reads the text of a value, not its number or code, on the analysis itself
+    or one step deeper. That of the answers names what it does not read by itself (HTML policy rule 26).
   -->
   <xsl:function name="fw:unread" as="element()*">
     <xsl:param name="document" as="element()"/>
-    <xsl:for-each select="$document/ns:component/ns:structuredBody//ns:section[ns:code/@code = ('ANA', 'MANA', 'BANA')]/ns:entry//ns:observation[not(fw:lab(.))]
+    <xsl:for-each select="$document/ns:component/ns:structuredBody//ns:section[ns:code/@code = ('MANA', 'BANA')]/ns:entry//ns:observation[not(fw:lab(.))]
         [ns:value[normalize-space(.) or @value or @code or @displayName or .//@value]][not(ancestor-or-self::*[local-name() = $fw:statements][fw:withheld(.)])]">
       <xsl:variable name="own" select="exists(parent::ns:entryRelationship/parent::ns:procedure/parent::ns:entry)"/>
       <xsl:variable name="deeper" select="exists(parent::ns:entryRelationship/parent::ns:observation/parent::ns:entryRelationship/parent::ns:procedure/parent::ns:entry)"/>
-      <xsl:if test="not(if (fw:section(.) = 'ANA') then $own else ($own or $deeper) and (every $v in ns:value satisfies normalize-space($v)))">
+      <xsl:if test="not(($own or $deeper) and (every $v in ns:value satisfies normalize-space($v)))">
         <xsl:sequence select="."/>
       </xsl:if>
     </xsl:for-each>

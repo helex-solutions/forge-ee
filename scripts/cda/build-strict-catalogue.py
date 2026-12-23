@@ -725,6 +725,9 @@ def build():
         for module in modules:
             if module in pins:
                 out.append('\t'.join(['module', name, module]))
+        # The renderer writes calls of these functions there; without them the page fails only when it is drawn.
+        if any(site[3] in ('DATED', 'UNITS') for site in sites) and 'strict/units.xsl' not in modules:
+            errors.append(f'{source.name}: DATED and UNITS sites need the module strict/units.xsl')
         classified = {}
         for file, line, tag, action, reason, where in sites:
             if file not in trees:

@@ -184,16 +184,7 @@ class StrictWithheldTest {
         for (var page : pages()) {
             for (String item : rest(strict(parsed(page.cda())))) after.add(page.name() + " " + item);
         }
-        // An old answer: one analysis is nullified, which its table does not say, and the table does not read the
-        // others.
-        assertEquals(
-                java.util.Set.of(),
-                after.stream()
-                        .filter(item -> !item.matches("[89]\\.[01]-vastusSaatekirjale__synthetic_answer_pathology .*"))
-                        .collect(java.util.stream.Collectors.toSet()));
-        for (String entry : ANSWERS)
-            assertTrue(after.contains(
-                    entry.substring(0, 3) + "-vastusSaatekirjale__synthetic_answer_pathology Kaalium: " + WORDS));
+        assertEquals(java.util.Set.of(), after);
     }
 
     @ParameterizedTest
@@ -553,7 +544,11 @@ class StrictWithheldTest {
                         // The lab module, which draws the later versions, reads every place.
                         if (version < 8) {
                             assertEquals(shown, inTable, where);
-                            assertEquals(shown ? List.of() : List.of("Kaalium 7: " + WORDS), words(page), where);
+                            // The table of the answers names it itself, below its rows, and only there.
+                            String said = page.text().replaceFirst("tekstiga \\[.*?]", "");
+                            assertEquals(shown ? 1 : 2, said.split(java.util.regex.Pattern.quote(WORDS), -1).length, where);
+                            assertTrue(shown || said.matches("(?s).*Kaalium 7: (Analüüs: )?\\[ei saa töödelda].*"), where + said);
+                            if (birth) assertEquals(shown ? List.of() : List.of("Kaalium 7: " + WORDS), words(page), where);
                         } else assertTrue(inTable || page.text().contains(WORDS), where);
                     }
             assertEquals(List.of(), words(oneResult(entry, 2, deeper.formatted(none))));

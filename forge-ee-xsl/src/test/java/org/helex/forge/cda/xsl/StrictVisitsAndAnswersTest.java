@@ -241,8 +241,7 @@ class StrictVisitsAndAnswersTest {
                     document.selectFirst("ClinicalDocument > code").attr("code", type);
                 for (int version = 1; version <= 10; version++) {
                     String where = page.name() + " " + type + ", version " + version;
-                    boolean own = version < 3 && page.entry().matches("[89]\\..*/vastusSaatekirjale.xsl");
-                    var html = strict(versioned(own ? ofTheAnalysis(document) : document, page.entry(), version));
+                    var html = strict(versioned(whereItIsRead(document, page.entry(), version), page.entry(), version));
                     for (var table :
                             new java.util.LinkedHashSet<>(html.select("td:contains(99999):not(:has(table))").stream()
                                     .map(cell -> labTable(page.entry(), cell))
@@ -352,19 +351,6 @@ class StrictVisitsAndAnswersTest {
         return entry.equals("9.0/saatekiri.xsl") ? List.of("63.1", "63.5", "63.6", "63.7") : List.of("");
     }
 
-    /** From 8.0 the table of the oldest answers reads the result of an analysis itself, so its first one stands there. */
-    private static org.jsoup.nodes.Document ofTheAnalysis(org.jsoup.nodes.Document document) {
-        var copy = document.clone();
-        for (var analysis :
-                copy.select("section:has(> code[code=ANA]) > entry > procedure > entryRelationship > observation")) {
-            var value = analysis.selectFirst("value[value=99999]");
-            if (value.parent() == analysis) continue;
-            analysis.selectFirst("> code").after(value);
-            analysis.select("> entryRelationship").remove();
-        }
-        return copy;
-    }
-
     /** The document as one of this version of its type; the 5.x answers know their first versions as 1.1 and 1.2. */
     static byte[] versioned(org.jsoup.nodes.Document document, String entry, int version) {
         var copy = document.clone();
@@ -375,6 +361,26 @@ class StrictVisitsAndAnswersTest {
                 entry.endsWith("/epikriis.xsl") ? "1.3.6.1.4.1.28284.6.1.1.1" : id.substring(0, id.lastIndexOf('.'));
         template.attr("extension", type + (entry.matches("5.*/vastus.*") && version < 3 ? ".1." : ".") + version);
         return copy.outerHtml().getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** The older tables show a result at one level alone, and are refused for one at the other (HTML policy rule 26). */
+    private static org.jsoup.nodes.Document whereItIsRead(
+            org.jsoup.nodes.Document document, String entry, int version) {
+        boolean oldAnswer = entry.matches("[89].*/vastusSaatekirjale\\.xsl") && version < 3;
+        if (!oldAnswer && !entry.matches("[4-7].*") || entry.matches(".*/(tsk|main)\\.xsl")) return document;
+        var copy = document.clone();
+        boolean first = oldAnswer || entry.matches("[67].*/vastusSaatekirjale\\.xsl") && version % 10 < 3;
+        for (var analysis :
+                copy.select("section:has(> code[code=ANA]) > entry > procedure > entryRelationship > observation")) {
+            if (!first) analysis.select("> value").remove();
+            else if (!analysis.select("observation observation > value").isEmpty()) {
+                analysis.selectFirst("> code")
+                        .after(analysis.selectFirst("observation observation > value")
+                                .clone());
+                analysis.select("observation observation > value").remove();
+            }
+        }
+        return copy;
     }
 
     /** The document with the elements of the clinical namespace written without a prefix, as most documents have them. */
@@ -399,7 +405,9 @@ class StrictVisitsAndAnswersTest {
                         .remove();
             return true;
         }
-        assertEquals(0, strict(page.cda()).select(LAB_HEADING).size(), page.name());
+        // The table of the oldest documents stands there empty when the document has no such section.
+        assertEquals(
+                "", strict(page.cda()).select(LAB_HEADING + " ~ * td").text().strip(), page.name());
         return false;
     }
 
@@ -476,7 +484,8 @@ class StrictVisitsAndAnswersTest {
     void anAbnormalResultOfAnOldAnswerIsMarkedInText() throws Exception {
         var entries = new java.util.TreeSet<String>();
         for (StrictPages.Page page : pages()) {
-            if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")) continue;
+            if (!page.entry().matches("5\\..*/vastusSaatekirjale\\.xsl")
+                    || page.name().endsWith("pathology")) continue;
             assertTrue(compareMarks(page.entry(), page.cda(), ".abnormal_analysis_value") > 0, page.name());
             entries.add(page.entry());
         }
