@@ -744,7 +744,7 @@
     <xsl:param name="lines" as="element()*"/>
     <xsl:choose>
       <xsl:when test="not($undecided) and ends-with(forge:type(.), '.270') and not(forge:type(.) = $forge-from-text)
-          and not(.//@negationInd = 'false') and not(urn:component/urn:section/urn:entry[not(.//@negationInd)])">
+          and not(.//@negationInd != 'true') and not(urn:component/urn:section/urn:entry[not(.//@negationInd)])">
         <xsl:call-template name="forge-refused"/>
       </xsl:when>
       <xsl:otherwise>
@@ -875,10 +875,12 @@
     </tr>
   </xsl:template>
 
-  <!-- The country that an act, or an entry with one, is about. -->
+  <!-- The country that an act, or an entry with one, is about. An institution (298) without a name has its registry number,
+       which is all that the published samples give. -->
   <xsl:function name="forge:country" as="xs:string">
     <xsl:param name="node" as="element()"/>
-    <xsl:sequence select="string-join(distinct-values($node[not(self::urn:section)]//urn:participant/urn:participantRole/urn:code/@displayName), ' ')"/>
+    <xsl:sequence select="string-join(distinct-values($node[not(self::urn:section)]//urn:participant/urn:participantRole
+        ! (urn:code/@displayName[normalize-space(.)], urn:id/@extension[ends-with(forge:type(.), '.298')][normalize-space(.)])[1]), ' ')"/>
   </xsl:function>
 
   <xsl:template name="forge-not-recorded">

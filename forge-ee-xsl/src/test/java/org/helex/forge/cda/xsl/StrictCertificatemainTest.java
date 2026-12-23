@@ -1209,6 +1209,45 @@ class StrictCertificatemainTest {
         }
     }
 
+    /** The published samples give the institutions their registry numbers alone, so a number stands for a missing name. */
+    @ParameterizedTest
+    @ValueSource(strings = {"6.1", "7.0", "8.0", "8.2", "9.0"})
+    void anInstitutionWithoutANameHasItsNumber(String version) throws Exception {
+        byte[] sample = written(sample(version, SHARING + "KM_jah-7.0"), "value=\"20260301120000\"/>");
+        assertFalse(page(sample).contains("70007647"), "with nothing in doubt no line is needed");
+        String completed = "<statusCode code=\"completed\"/>";
+        byte[] first = replaced(sample, completed, "<statusCode code=\"cancelled\"/>");
+        String title = "Terviseandmete avamise otsus ";
+        String page = marked(first, 1, version);
+        assertTrue(page.contains(title + "70007647 " + WORDS + " 70008641 70004502 Nõusolek"), page);
+        assertWholeText(first, version);
+        // Two in doubt, one with a name.
+        byte[] two = replaced(
+                all(sample, completed, "<statusCode code=\"cancelled\"/>"),
+                "<statusCode code=\"cancelled\"/>",
+                completed);
+        two = replaced(two, "(<id [^>]*extension=\"70008641\"/>)", "$1<code code=\"x\" displayName=\"Asutus\"/>");
+        page = marked(two, 2, version);
+        assertTrue(page.contains(title + "Asutus " + WORDS + " 70004502 " + WORDS + " 70007647 Nõusolek"), page);
+    }
+
+    /** Up to 6.1 a decision written in another way has the words beside its country, and the text stays (rule 9d). */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void anUnreadableDecisionKeepsItsCountryAndTheText(String version) throws Exception {
+        byte[] sample = sample(version, SHARING + "valisriigis-4.0");
+        for (String odd : List.of("", "vahel", "1", "0", "TRUE")) {
+            byte[] cda = all(sample, "negationInd=\"false\"", "negationInd=\"" + odd + "\"");
+            String page = marked(cda, 3, version + odd), title = "isikuandmete töötlemiseks välisriigis ";
+            assertTrue(
+                    page.contains(title + "Riik: Austria " + WORDS + " Riik: Prantsusmaa " + WORDS + " Riik: Itaalia "
+                            + WORDS + " Annan nõusoleku"),
+                    page);
+            assertFalse(page.contains("Otsus:"), page);
+            assertWholeText(cda, version + odd);
+        }
+    }
+
     /** The words of a decision and of its end are in the language of the document, also of a cross-border one. */
     @ParameterizedTest
     @CsvSource({
@@ -1541,9 +1580,7 @@ class StrictCertificatemainTest {
                         replaced(organs, "(<act [^>]*?negationInd=)\"[^\"]*\"", "$1\"" + other + "\""));
             for (var will : unclear.entrySet()) {
                 String what = version + " " + will.getKey();
-                // The three valid ones of the sample from 7.0 on name no institution, so they have the words as well.
-                int parts = will.getKey().equals("sharing") && !before(version, "7.0") ? 4 : 1;
-                String text = marked(will.getValue(), parts, what);
+                String text = marked(will.getValue(), 1, what);
                 assertWholeText(will.getValue(), what);
                 String own = Jsoup.parse(
                                 new String(will.getValue(), StandardCharsets.UTF_8),
