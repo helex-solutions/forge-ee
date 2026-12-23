@@ -202,6 +202,19 @@ class StrictDeniedDefinitionTest {
                         + "</observation></component></organizer>"));
     }
 
+    /** Nobody sees these characters, so a status with one of them reads as withdrawn, and has to count so. */
+    @ParameterizedTest
+    @CsvSource({"\u200B", "\uFEFF", "\u00AD", "\u00A0", "' '"})
+    void anInvisibleCharacterDoesNotMakeAStatusValid(String character) throws Exception {
+        for (String status : List.of("cancelled" + character, character + "Cancelled", "can" + character + "celled")) {
+            String cancelled = "<statusCode code='" + status + "'/>";
+            assertTrue(givesWay(PAGE, "x", "DGN", "<observation ID='x'>" + cancelled + "</observation>"), status);
+            String result = "<procedure><entryRelationship><observation ID='x'><code code='ANA'/>" + cancelled
+                    + "<value value='5'/></observation></entryRelationship></procedure>";
+            for (String entry : List.of(PAGE, OLD)) assertTrue(givesWay(entry, "x", "ANA", result), entry + status);
+        }
+    }
+
     /** Only the pages that have a table for the reason keep an examination that was not done. */
     @ParameterizedTest
     @CsvSource({PAGE + ",false", "9.0/epikriis.xsl,false", "9.0/tsk.xsl,true", "6.1/tsk.xsl,true"})

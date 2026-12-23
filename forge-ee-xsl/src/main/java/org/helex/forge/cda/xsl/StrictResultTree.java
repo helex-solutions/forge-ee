@@ -293,8 +293,18 @@ final class StrictResultTree extends DefaultHandler2 {
             return switch (record.action()) {
                 case DROP, CONTROL, IMAGE -> true;
                 case KEEP -> name.equals("title") && inHead || !unsafe && StrictHtmlReconstructor.isKnown(name);
-                case UNSUPPORTED, ALWAYS, NAME, ADEQUACY, SINGLE, APART, REFERENCE, COMPARED, SPACE, DATED, UNITS ->
-                    false;
+                case UNSUPPORTED,
+                        ALWAYS,
+                        NAME,
+                        ADEQUACY,
+                        SINGLE,
+                        APART,
+                        REFERENCE,
+                        COMPARED,
+                        SPACE,
+                        DATED,
+                        NARRATIVE,
+                        UNITS -> false;
             };
         }
         if (inHead && (name.equals("title") || StrictHtmlReconstructor.VOID_DROPPED.contains(name))) return true;

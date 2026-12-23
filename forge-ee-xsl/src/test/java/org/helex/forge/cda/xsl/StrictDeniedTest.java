@@ -348,6 +348,21 @@ class StrictDeniedTest {
         }
     }
 
+    /** A character that nobody sees may not bring a cancelled diagnosis back. */
+    @Test
+    void aDiagnosisCancelledWithAnInvisibleCharacterIsNotShown() throws Exception {
+        String name = "Söögitoruummistus";
+        for (String mark : new String[] {"completed\u200b", "cancelled\u200b", "\ufeffcancelled", "can\u00adcelled"}) {
+            Document cda = cda(SAMPLE);
+            Element diagnosis = statements(cda).stream()
+                    .filter(e -> e.select("> value").attr("displayName").equals(name))
+                    .findFirst()
+                    .orElseThrow();
+            status(diagnosis, mark);
+            assertEquals(mark.startsWith("completed"), page(cda).text().contains(name), mark);
+        }
+    }
+
     private static final String SAMPLE = "CDA_Ambulatoorne.xml";
 
     /** What a page writes of its own by the denial, the code or a text of a statement. */

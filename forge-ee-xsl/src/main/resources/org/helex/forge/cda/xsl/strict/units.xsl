@@ -37,6 +37,12 @@
       'ENG': '[not compared]',
       'RUS': '[не сравнивалось]'}"/>
 
+  <!-- What stands after the table of a narrative that may lack a result; these words are proposed. -->
+  <xsl:variable name="fu:MORE" as="map(xs:string, xs:string)" select="map{
+      'EST': 'Dokumendis võib olla laborianalüüside tulemusi, mida see tabel ei näita.',
+      'ENG': 'The document may have laboratory results that this table does not show.',
+      'RUS': 'В документе могут быть результаты лабораторных анализов, которых нет в этой таблице.'}"/>
+
   <!-- ===== What the page shows ===== -->
 
   <!--
@@ -208,6 +214,156 @@
         and exists(if ($by = 'sample') then fu:sampled(.) else urn:effectiveTime/@value ! fu:trim(.)[. != ''][not(fu:impossible(.))])]"/>
     <xsl:sequence select="$sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
         except $analyses/urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation"/>
+  </xsl:function>
+
+  <!-- ===== Results that the table of the narrative does not have ===== -->
+
+  <!--
+    The oldest referrals show the table of the narrative and never look at the results themselves (rule 21). These are the
+    analyses, one of each name, of which that table has nothing: no name and no value of any of their results.
+  -->
+  <xsl:function name="fu:narrative-lost" as="element()*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:variable name="rows" select="fu:printed($sections)"/>
+    <xsl:for-each-group select="fu:narrative-missing($sections, $rows)/fu:analysis(.)[fu:nowhere(., $rows)]" group-by="fu:title(.)">
+      <xsl:sequence select="."/>
+    </xsl:for-each-group>
+  </xsl:function>
+
+  <!-- Whether another result is not certain to stand in that table: its name is there, or its value. -->
+  <xsl:function name="fu:narrative-unsure" as="xs:boolean">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:variable name="rows" select="fu:printed($sections)"/>
+    <xsl:sequence select="exists(fu:narrative-missing($sections, $rows)/fu:analysis(.)[not(fu:nowhere(., $rows))])"/>
+  </xsl:function>
+
+  <!-- A function, because the page can name no variable of a module. -->
+  <xsl:function name="fu:narrative-line" as="xs:string">
+    <xsl:param name="section" as="element()"/>
+    <xsl:sequence select="fu:words($section, $fu:MORE)"/>
+  </xsl:function>
+
+  <!--
+    The results without a place of their own in the rows of the table. One stands there when a row has the names of its
+    analysis and its parameter, and its value outside the column of the references. Two alike need two places.
+  -->
+  <xsl:function name="fu:narrative-missing" as="element()*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="rows" as="map(*)*"/>
+    <xsl:for-each-group select="$sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]"
+        group-by="string-join((fu:names(fu:analysis(.)), '#', fu:names(fu:holder(.)), '#', fu:tokens(.)), '|')"
+        collation="http://www.w3.org/2005/xpath-functions/collation/codepoint">
+      <xsl:variable name="analysis" select="fu:names(fu:analysis(.))"/>
+      <xsl:variable name="names" select="fu:names(fu:holder(.))"/>
+      <xsl:variable name="tokens" select="fu:tokens(.)"/>
+      <xsl:variable name="places" select="$rows[?texts = $analysis and ?texts = $names][?known or empty(current-group()/ancestor-or-self::*/urn:referenceRange)]
+          ! ?values[not(. = ($analysis, $names))][every $token in $tokens satisfies fu:has-token(., $token)]"/>
+      <xsl:if test="count($places) lt count(current-group())"><xsl:sequence select="current-group()"/></xsl:if>
+    </xsl:for-each-group>
+  </xsl:function>
+
+  <xsl:function name="fu:nowhere" as="xs:boolean">
+    <xsl:param name="analysis" as="element()"/>
+    <xsl:param name="rows" as="map(*)*"/>
+    <xsl:variable name="texts" select="distinct-values($rows ! ?texts)"/>
+    <xsl:variable name="results" select="$analysis/descendant-or-self::urn:observation[urn:value ! fu:says(.) = true()]"/>
+    <xsl:variable name="names" select="distinct-values(($analysis, $results ! fu:holder(.)) ! fu:names(.))"/>
+    <xsl:sequence select="not(some $text in $texts satisfies ((some $name in $names satisfies contains($text, $name))
+        or (some $result in $results satisfies (every $token in fu:tokens($result) satisfies fu:has-token($text, $token)))))"/>
+  </xsl:function>
+
+  <!-- The analysis of a result, or the result itself when it stands in none. -->
+  <xsl:function name="fu:analysis" as="element()">
+    <xsl:param name="result" as="element()"/>
+    <xsl:sequence select="($result/ancestor::urn:procedure[last()], $result)[1]"/>
+  </xsl:function>
+
+  <!-- What names a result: its observation, or the nearest one round it that has a name. -->
+  <xsl:function name="fu:holder" as="element()">
+    <xsl:param name="result" as="element()"/>
+    <xsl:sequence select="($result/ancestor-or-self::*[ancestor::urn:entry][exists(fu:names(.))][last()], $result)[1]"/>
+  </xsl:function>
+
+  <xsl:function name="fu:names" as="xs:string*">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:sequence select="distinct-values($holder/(urn:code[not(@code = 'ANA')] | urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:code)
+        /(. | urn:translation)/(@displayName, @code) ! fu:folded(.)[. != ''])"/>
+  </xsl:function>
+
+  <!-- What a reader must find of a result: its number, its text, its name, or both of its bounds. -->
+  <xsl:function name="fu:tokens" as="xs:string*">
+    <xsl:param name="result" as="element()"/>
+    <xsl:sequence select="($result/urn:value[fu:says(.)] except fu:unit-holders($result)) ! (
+        if (fu:trim(@value) != '') then @value
+        else if (urn:numerator and urn:denominator) then urn:numerator/@value || ':' || urn:denominator/@value
+        else if (count((urn:low, urn:high)/@value) = 1) then (urn:low, urn:high)[@value]
+            ! ((if (self::urn:low) then '>' else '&lt;') || (if (@inclusive = 'true') then '=' else '') || fu:trim(@value))
+        else if (*/@value) then */@value
+        else if (normalize-space(.) != '') then string(.)
+        else (@displayName, @code)[fu:trim(.) != ''][1]) ! fu:folded(.)"/>
+  </xsl:function>
+
+  <!-- A text without the differences that say nothing: case, spaces, a comma for a point, and 5.0 for 5. -->
+  <xsl:function name="fu:folded" as="xs:string">
+    <xsl:param name="text" as="item()?"/>
+    <xsl:variable name="plain" select="replace(lower-case(normalize-space(translate(string($text), '&#xA0;', ' '))), '([0-9]),([0-9])', '$1.$2')"/>
+    <xsl:variable name="short" select="replace(replace($plain, '(\.[0-9]*[1-9])0+($|[^0-9.])', '$1$2'), '\.0+($|[^0-9.])', '$1')"/>
+    <xsl:sequence select="replace(replace(replace($short, '≤', '&lt;='), '≥', '>='), '([&lt;>=])\s+', '$1')"/>
+  </xsl:function>
+
+  <!-- Whether a value stands in a text by itself: 5 does in "12:31 - 5 g/l", and not in "15", "&lt;5", "1:5" or "5.5". -->
+  <xsl:function name="fu:has-token" as="xs:boolean">
+    <xsl:param name="text" as="xs:string"/>
+    <xsl:param name="token" as="xs:string"/>
+    <xsl:sequence select="matches($text, '(^|[\s(;])' || replace($token, '([\\.\[\](){}^$|?*+\-])', '\\$1') || '[.,;)]?($|[\s%(])')"/>
+  </xsl:function>
+
+  <!--
+    The rows of the narrative as the page prints them, each with the texts of its cells, those that hold a value, and
+    whether the table says which column has the references. A cell of several rows counts in each of them.
+  -->
+  <xsl:function name="fu:printed" as="map(*)*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:for-each select="$sections/urn:text/urn:table">
+      <xsl:variable name="heads" select="urn:thead/urn:tr ! fu:columns(urn:th, map{})"/>
+      <xsl:variable name="references" select="distinct-values($heads ! (for $c in map:keys(.) return $c[matches(fu:folded($heads($c)), 'referen|norm')]))"/>
+      <xsl:for-each select="urn:tbody">
+        <xsl:iterate select="urn:tr">
+          <xsl:param name="above" as="map(xs:integer, element())" select="map{}"/>
+          <xsl:variable name="row" select="position()"/>
+          <xsl:variable name="cells" select="fu:columns(urn:td, $above)"/>
+          <xsl:sequence select="map{
+              'texts': map:keys($cells) ! fu:cell($cells(.)),
+              'values': map:keys($cells)[not(. = $references)] ! fu:cell($cells(.)),
+              'known': exists($references)}"/>
+          <xsl:next-iteration>
+            <xsl:with-param name="above" select="map:merge(map:keys($cells)
+                ! (let $cell := $cells(.), $from := count($cell/../preceding-sibling::urn:tr) + 1
+                   return if ($from + fu:span($cell/@rowspan) - 1 gt $row) then map{.: $cell} else ()))"/>
+          </xsl:next-iteration>
+        </xsl:iterate>
+      </xsl:for-each>
+    </xsl:for-each>
+  </xsl:function>
+
+  <!-- The cells of a row by their column, after those that reach down into it. -->
+  <xsl:function name="fu:columns" as="map(xs:integer, element())">
+    <xsl:param name="cells" as="element()*"/>
+    <xsl:param name="above" as="map(xs:integer, element())"/>
+    <xsl:sequence select="fold-left($cells, map{'at': 1, 'cells': $above}, function($done, $cell) {
+        let $free := (($done?at to $done?at + map:size($above))[not(map:contains($above, .))])[1]
+        return map{'at': $free + fu:span($cell/@colspan), 'cells': map:put($done?cells, $free, $cell)}})?cells"/>
+  </xsl:function>
+
+  <xsl:function name="fu:span" as="xs:integer">
+    <xsl:param name="span" as="item()?"/>
+    <xsl:sequence select="if (matches(string($span), '^\s*[1-9][0-9]{0,3}\s*$')) then xs:integer(string($span)) else 1"/>
+  </xsl:function>
+
+  <!-- What the page writes of a cell: of one with a list its items alone. -->
+  <xsl:function name="fu:cell" as="xs:string*">
+    <xsl:param name="cell" as="element()"/>
+    <xsl:sequence select="(if ($cell/urn:list and not($cell/@rowspan)) then $cell/urn:list/urn:item else $cell) ! fu:folded(.)[. != '']"/>
   </xsl:function>
 
   <!-- The times of the samples that an analysis or a part of it has itself. -->

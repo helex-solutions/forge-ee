@@ -208,8 +208,9 @@ final class StrictDenied {
             if (one.name.equals("code") && parent.code.isEmpty()) parent.code = value(attributes, "code");
             if (one.name.equals("code") && open.size() == 1) codes.add(value(attributes, "code"));
             if (one.name.equals("statusCode")) {
+                // Without any space or invisible character, also inside: one that nobody sees may not make it valid.
                 String status = StrictHtmlReconstructor.asciiLower(value(attributes, "code"))
-                        .replaceAll("^[\\s\\p{Z}]+|[\\s\\p{Z}]+$", "");
+                        .replaceAll("[\\s\\p{Z}\\p{Cf}]", "");
                 if (parent.status.isEmpty() || ENDED.indexOf(status) > ENDED.indexOf(parent.status))
                     parent.status = status;
             }

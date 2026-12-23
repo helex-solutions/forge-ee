@@ -112,6 +112,11 @@ final class StrictCatalogue {
          */
         DATED,
         /**
+         * The {@code xsl:variable} with the laboratory section of a referral whose table is that of the narrative: a line
+         * after it names each analysis that the narrative does not have (rule 21).
+         */
+        NARRATIVE,
+        /**
          * Where a lab table that marks by comparing writes a result or the unit of a reference: the {@code
          * xsl:call-template} or {@code xsl:value-of}. The unit of the result and that of the reference stand there when
          * they differ, and words when the two are not compared (rule 28).
@@ -124,7 +129,7 @@ final class StrictCatalogue {
                 case SINGLE -> Set.of("for-each", "value-of", "param");
                 case APART -> Set.of("for-each");
                 case REFERENCE -> Set.of("variable", "param");
-                case COMPARED, DATED -> Set.of("variable");
+                case COMPARED, DATED, NARRATIVE -> Set.of("variable");
                 case SPACE -> Set.of("for-each", "value-of");
                 case UNITS -> Set.of("call-template", "value-of");
                 default -> Set.of();

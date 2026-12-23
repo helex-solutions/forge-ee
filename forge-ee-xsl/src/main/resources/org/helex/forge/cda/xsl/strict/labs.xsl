@@ -649,10 +649,10 @@
     <xsl:sequence select="if ($a/ancestor-or-self::* ! fl:own-status(.) = 'nullified') then 'nullified' else fl:own-status($a)"/>
   </xsl:function>
 
-  <!-- As StrictDenied reads it: in any case of letters, with white space round it. Withdrawn when one of several says so. -->
+  <!-- As StrictDenied reads it: in any case of letters, without the spaces and invisible characters in it. Withdrawn when one of several says so. -->
   <xsl:function name="fl:own-status" as="xs:string">
     <xsl:param name="a" as="element()"/>
-    <xsl:variable name="all" select="fl:kids($a, 'statusCode') ! lower-case(replace(string(fl:attr(., 'code')), '^[\s\p{Z}]+|[\s\p{Z}]+$', ''))"/>
+    <xsl:variable name="all" select="fl:kids($a, 'statusCode') ! lower-case(replace(string(fl:attr(., 'code')), '[\s\p{Z}\p{Cf}]', ''))"/>
     <xsl:sequence select="if ($all = 'nullified') then 'nullified' else ($all[. != ''], '')[1]"/>
   </xsl:function>
 
@@ -707,13 +707,26 @@
     <xsl:sequence select="fl:written($v) and matches(fl:text($v), '[0-9]') and not(fl:plain($v))"/>
   </xsl:function>
 
+  <!--
+    Whether the observation of a result gives its reference as a text alone, which says something else than this reference
+    of another observation. The table shows both, and nobody can tell which of the two the result belongs to.
+  -->
+  <xsl:function name="fl:other-text" as="xs:boolean">
+    <xsl:param name="reference" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="own" select="fl:ranges($v/..)"/>
+    <xsl:variable name="texts" select="if (exists($own ! fl:said(.)) or $own intersect $reference/..) then () else fl:kids($own, 'text')[matches(., '[0-9]')]"/>
+    <xsl:sequence select="exists($reference) and exists($texts) and fl:says($v)
+        and string-join($texts ! fu:reference-key(.), '|') != fu:reference-key($reference)"/>
+  </xsl:function>
+
   <!-- What stands after a result that is not compared with this reference, or '' for one that is. -->
   <xsl:function name="fl:beside" as="xs:string">
     <xsl:param name="reference" as="element()?"/>
     <xsl:param name="v" as="element()?"/>
     <xsl:variable name="ref" as="element()?" select="fu:read-reference($reference, $v)"/>
     <xsl:sequence select="if (fl:other-units($ref, $v)) then $fl:other-unit
-        else if (fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)) then $fl:uncompared else ''"/>
+        else if (fl:other-text($reference, $v) or fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)) then $fl:uncompared else ''"/>
   </xsl:function>
 
   <!--
