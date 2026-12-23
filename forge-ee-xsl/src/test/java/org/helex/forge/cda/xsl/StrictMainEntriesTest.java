@@ -89,7 +89,7 @@ class StrictMainEntriesTest {
         for (Element e : statement.getAllElements()) {
             String tag = e.normalName();
             if (tag.equals("code") && e.parent() != statement && e.parent().is("observation, act, procedure, material")
-                    || tag.matches("value|originaltext|text|name|lotnumbertext|dosequantity|methodcode")) {
+                    || tag.matches("value|width|originaltext|text|name|lotnumbertext|dosequantity|methodcode")) {
                 if (e.parent().normalName().equals("code") && e.parent().parent() == statement) continue;
                 // A medicine and a vaccine are named by what is given.
                 if (e.closest("consumable") != null && e.closest("consumable").parent() == statement) continue;
@@ -121,6 +121,9 @@ class StrictMainEntriesTest {
                     String text = cell.selectFirst("table") == null
                             ? cell.text().replace('\u00a0', ' ').trim()
                             : "";
+                    // A date that does not exist is on the published page and is words on the strict one.
+                    text = text.replaceAll(
+                            "\\d\\d\\.(1[3-9]|[2-9]\\d)\\.\\d{4}( \\d\\d:[\\d:]+)?|\\[ei saa töödelda\\]", "?");
                     // Words that the strict page has for a vocabulary that was never published.
                     text = text.replaceAll(" ?\\((UNK|NA|NI)\\)", "")
                             .replace("Ei ole riiklikult määratletud", "")
@@ -240,6 +243,9 @@ class StrictMainEntriesTest {
                             || e.parents().stream()
                                     .anyMatch(p -> p.attr("negationInd").equals("true"))) return;
                     sign(e);
+                    // The samples of 1.0 have a vaccination on a day that does not exist, which has the words already.
+                    if (substance(e))
+                        e.parent().parent().select("> effectiveTime[value]").attr("value", "19371117");
                     Document whole = strict(before);
                     var mixed = whole.select("td, th").stream()
                             .map(cell -> cell.text().replace('\u00a0', ' '))
@@ -340,7 +346,7 @@ class StrictMainEntriesTest {
         // Each document once, with the last version that draws it.
         var documents = new LinkedHashMap<String, StrictPages.Page>();
         for (var page : new StrictPages(Path.of(System.getProperty("forge.cda.samples")), root).pages)
-            if (page.entry().matches("[2-9]\\.\\d/main\\.xsl"))
+            if (page.entry().matches("(1\\.0/[\\d.]+|[2-9]\\.\\d)/main\\.xsl"))
                 documents.put(page.document().toString(), page);
         assertTrue(documents.size() > 12, "documents: " + documents.size());
         // A consent has rules of its own, in StrictMainTest.

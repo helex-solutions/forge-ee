@@ -385,6 +385,13 @@
 
   <xsl:template match="ns:structuredBody//*[fm:is-statement(.)][fm:withheld(.)]" mode="fm:copy" priority="3"/>
 
+  <!-- A right or a count that is marked as unknown and has a value all the same: the page would give the value. -->
+  <xsl:function name="fm:is-unknown-criterion" as="xs:boolean">
+    <xsl:param name="e" as="element()?"/>
+    <xsl:sequence select="exists($e/self::ns:criterion[(.., ., ns:value)/@nullFlavor[normalize-space(.)]]/ns:value[@value or @code or @displayName or * or normalize-space(.)])"/>
+  </xsl:function>
+  <xsl:template match="ns:structuredBody//ns:precondition[fm:is-unknown-criterion(ns:criterion[1])]" mode="fm:copy" priority="3"/>
+
   <!-- What held only such entries goes with them: the page counts its rows by it, and takes an empty one for a consent. -->
   <xsl:template match="ns:structuredBody//*[self::ns:entry or self::ns:entryRelationship or self::ns:component][*[fm:is-statement(.)]]
       [every $s in *[fm:is-statement(.)] satisfies fm:withheld($s)]" mode="fm:copy" priority="4"/>
@@ -761,6 +768,12 @@
         $s/ancestor::ns:section[1]/(ns:title, ns:code/@displayName, ns:code/@code) ! normalize-space(.)[. != ''], 'Kanne')[1])"/>
   </xsl:function>
 
+  <!-- A right in an authorization: its name stands beside its template, and its code says for each the same. -->
+  <xsl:function name="fm:right" as="xs:string?">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="($e/self::ns:criterion/ns:templateId/@assigningAuthorityName ! normalize-space(.))[. != ''][1]"/>
+  </xsl:function>
+
   <!-- What an element says itself and in its parts, without the statements within: text and the keys of its tags. -->
   <xsl:function name="fm:facts" as="map(*)*">
     <xsl:param name="e" as="element()"/>
@@ -771,6 +784,7 @@
     <xsl:variable name="says" as="map(*)*">
       <xsl:choose>
         <xsl:when test="fm:is-statement($e) or $name = ('statusCode', 'realmCode', 'templateId', 'typeId', 'languageCode')"/>
+        <xsl:when test="$name = 'value' and fm:is-unknown-criterion($e/..)"><xsl:sequence select="map{'text': $fm:UNREADABLE, 'keys': ()}"/></xsl:when>
         <xsl:when test="$name = 'name' and $e/*">
           <xsl:sequence select="map{'text': normalize-space(string-join($e/*, ' ')), 'keys': $e/*[normalize-space(.)] ! (generate-id(.) || 't')}[normalize-space($e)]"/>
         </xsl:when>
@@ -812,12 +826,12 @@
     <xsl:variable name="role" select="$e[self::ns:code or self::ns:functionCode or self::ns:id]/ancestor::*[fm:is-statement(.) or self::ns:performer or self::ns:author or self::ns:participant or self::ns:informant][1][not(fm:is-statement(.))]"/>
     <xsl:variable name="says" select="if ($kind) then $says ! map:put(., 'kind', true()) else if ($role) then $says ! map:put(., 'phrase', ?text) else
         if (fm:is-time($e) and $e/parent::*[fm:is-statement(.)] or $e/self::ns:value/parent::ns:qualifier) then $says ! map:put(., 'group', true()) else $says"/>
-    <xsl:sequence select="$says ! map:put(map:put(., 'label', ($fm:labels($name), $e/parent::ns:observationRange ! $fm:labels('observationRange'))[1]),
+    <xsl:sequence select="$says ! map:put(map:put(., 'label', ($fm:labels($name), $e/self::ns:value/fm:right(..), $e/parent::ns:observationRange ! $fm:labels('observationRange'))[1]),
         'value', exists($e/self::ns:value/parent::*[fm:is-statement(.)]))"/>
     <!-- The parts, unless they are said already. -->
     <xsl:if test="not(fm:is-text($e) or $name = ('name', 'addr') or $ends or $e/ns:numerator)">
       <xsl:sequence select="$e/*[not(fm:is-statement(.) or self::ns:originalText or . is fm:kind($e))]
-          [not(fm:is-statement($e) and self::ns:code)] ! fm:facts(.)"/>
+          [not((fm:is-statement($e) or fm:right($e)) and self::ns:code)] ! fm:facts(.)"/>
       <xsl:sequence select="$e[fm:is-statement(.)]/ns:code/(ns:qualifier, ns:translation) ! fm:facts(.)"/>
     </xsl:if>
   </xsl:function>
@@ -886,7 +900,7 @@
   <xsl:variable name="fm:TEXT-OF-DENIED" as="xs:string" select="'Selles jaotises on eitatud või tühistatud kanne. Tekst on esitatud nii, nagu see on dokumendis.'"/>
   <xsl:template name="fm:section-text">
     <xsl:param name="shown" as="map(*)" tunnel="yes"/>
-    <xsl:variable name="denied" select="exists(ns:entry//*[fm:is-statement(.)][fm:withheld(.)][not(fm:is-no(.))][fm:cancelled(.) or not(fm:unanswered(.))])"/>
+    <xsl:variable name="denied" select="exists(ns:entry//*[fm:is-statement(.)][fm:withheld(.)][not(fm:is-no(.))][fm:cancelled(.) or not(fm:unanswered(.))] | ns:entry//ns:criterion[fm:is-unknown-criterion(.)])"/>
     <xsl:variable name="entries" as="map(*)*" select="ns:entry ! fm:said(.)"/>
     <xsl:variable name="lost" as="element()*">
       <xsl:for-each-group select="ns:text//text()[normalize-space(.)]" group-adjacent="generate-id((ancestor::*[parent::ns:text][self::ns:paragraph or self::ns:list or self::ns:table], ancestor::ns:text[last()])[1])">
