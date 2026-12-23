@@ -201,7 +201,10 @@ final class StrictResultTree extends DefaultHandler2 {
         return mark.isLine(text) && text.indexOf(mark.part()) < 0 && !text.contains(nonce);
     }
 
-    /** Elements that do not end a line; the text goes on through them. */
+    /**
+     * Elements that do not end a line; the text goes on through them. The names of the narrative that a page copies are
+     * among them: they are unwrapped, and a browser draws them in the line, a footnote or a paragraph too.
+     */
     private static final Set<String> IN_A_LINE = Set.of(
             "a",
             "abbr",
@@ -213,16 +216,23 @@ final class StrictResultTree extends DefaultHandler2 {
             "content",
             "em",
             "font",
+            "footnote",
+            "footnoteref",
             "i",
+            "item",
             "label",
             "linkhtml",
+            "list",
+            "paragraph",
             "q",
+            "rendermultimedia",
             "s",
             "small",
             "span",
             "strong",
             "sub",
             "sup",
+            "text",
             "tt",
             "u");
 

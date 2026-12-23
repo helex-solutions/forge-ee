@@ -77,25 +77,27 @@
   <!-- ===== The purpose of a referral ===== -->
 
   <!--
-    In the content element of the purpose. A deleted part has the words. Where the page copies the purpose as it is (copied), nothing
-    else can be missing. In a footnote the page's own drawing stands when it has every word, in the order of the document, and no
-    block within another one, whose text would run on after the text before it. The renderer has set lines apart by then.
+    In the content element of the purpose. A deleted part has the words. Nor may a number touch one in a link: the page has
+    no links, so 10 and 5 would read 105. Where the page copies the purpose as it is (copied), nothing else can be wrong. In a
+    footnote the page's own drawing stands when it has every word, in the order of the document, and no block within another one,
+    whose text would run on after the text before it. The renderer has set lines apart by then.
   -->
   <xsl:template name="forge-purpose">
     <xsl:param name="drawn"/>
     <xsl:param name="copied" select="false()"/>
     <xsl:variable name="deleted" select="descendant-or-self::urn:content[lower-case(normalize-space(@revised)) = 'delete']"/>
+    <xsl:variable name="touching" select=".//urn:linkHtml[matches(., '^\p{N}') and matches(string(preceding::text()[1]), '\p{N}$') or matches(., '\p{N}$') and matches(string(following::text()[1]), '^\p{N}')]"/>
     <xsl:choose>
       <xsl:when test="$deleted intersect .">
         <xsl:apply-templates select="." mode="forge-line"/>
       </xsl:when>
       <xsl:when test="$copied">
         <xsl:choose>
-          <xsl:when test="$deleted"><xsl:apply-templates select="node()" mode="forge-copy"/></xsl:when>
+          <xsl:when test="$deleted or $touching"><xsl:apply-templates select="node()" mode="forge-line"/></xsl:when>
           <xsl:otherwise><xsl:copy-of select="$drawn"/></xsl:otherwise>
         </xsl:choose>
       </xsl:when>
-      <xsl:when test="empty($deleted) and replace(string($drawn), '\s', '') = replace(string(.), '\s', '')
+      <xsl:when test="empty(($deleted, $touching)) and replace(string($drawn), '\s', '') = replace(string(.), '\s', '')
           and not(.//urn:renderMultiMedia or urn:footnote/*[not(self::urn:table)]//(urn:footnote | urn:paragraph | urn:list | urn:table))">
         <xsl:copy-of select="$drawn"/>
       </xsl:when>
@@ -141,15 +143,17 @@
   <xsl:template match="urn:linkHtml" mode="forge-line">
     <xsl:variable name="words" select="normalize-space(.)"/>
     <xsl:variable name="address" select="normalize-space(@href)"/>
+    <xsl:if test="matches(string(preceding::text()[1]), '[\p{L}\p{N}]$')"><xsl:text> </xsl:text></xsl:if>
     <xsl:value-of select="if ($words = '') then $address else ."/>
     <xsl:if test="$words != '' and not($address = ('', $words))"><xsl:text> (</xsl:text><xsl:value-of select="$address"/><xsl:text>)</xsl:text></xsl:if>
+    <xsl:if test="matches(string(following::text()[not(ancestor::urn:linkHtml intersect current())][1]), '^[\p{L}\p{N}]')"><xsl:text> </xsl:text></xsl:if>
   </xsl:template>
 
   <xsl:template match="urn:renderMultiMedia" mode="forge-line">
     <xsl:apply-templates select="." mode="forge-remarks"/>
   </xsl:template>
 
-  <!-- A part is copied with its marks, as the page does, but for one that holds a link or a picture. -->
+  <!-- A part is copied with its marks, as the page does, but for one that holds a link, a picture or a deleted part. -->
   <xsl:template match="urn:content[not(@style)]" mode="forge-line">
     <xsl:variable name="inside">
       <xsl:choose>
