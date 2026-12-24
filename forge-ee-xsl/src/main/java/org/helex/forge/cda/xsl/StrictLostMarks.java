@@ -51,6 +51,9 @@ final class StrictLostMarks {
             "col",
             "footnote");
 
+    /** The elements that a page leaves out or unwraps, so that a number before them and one in or after them are one. */
+    private static final Set<String> UNSEEN = Set.of("linkHtml", "renderMultiMedia");
+
     /**
      * The characters that stand for these places in one document; it has none of them itself.
      *
@@ -165,6 +168,10 @@ final class StrictLostMarks {
     private int lineBreak = -1;
 
     private boolean block;
+    /** The unseen element that starts or ends since the last character, or -1; and whether it ends. */
+    private int unseen = -1;
+
+    private boolean unseenEnds;
 
     /** The outermost open mark, its text, and what stood before it. */
     private int mark = -1;
@@ -203,6 +210,10 @@ final class StrictLostMarks {
             block |= !name.equals("br");
             lineEnds();
         }
+        if (UNSEEN.contains(name) && unseen < 0) {
+            unseen = ordinal;
+            unseenEnds = false;
+        }
         path.add(new Open(ordinal, name));
         if (MARKS.contains(name)) {
             if (marksOpen++ > 0) nested = true;
@@ -222,6 +233,11 @@ final class StrictLostMarks {
 
     void text(char[] ch, int start, int length) {
         if (path.isEmpty()) return;
+        if (length > 0) {
+            if (unseen >= 0 && Character.isDigit(previous) && Character.isDigit(ch[start]))
+                (unseenEnds ? places.after() : places.before()).add(unseen);
+            unseen = -1;
+        }
         if (marksOpen > 0) marked.append(ch, start, length);
         boolean blank = true;
         for (int i = start; i < start + length && blank; i++) blank = isSpace(ch[i]);
@@ -242,7 +258,12 @@ final class StrictLostMarks {
 
     void end() {
         if (path.isEmpty()) return;
-        String name = path.removeLast().name();
+        Open closed = path.removeLast();
+        String name = closed.name();
+        if (UNSEEN.contains(name) && unseen < 0) {
+            unseen = closed.ordinal();
+            unseenEnds = true;
+        }
         if (BLOCKS.contains(name)) {
             block = true;
             lineEnds();

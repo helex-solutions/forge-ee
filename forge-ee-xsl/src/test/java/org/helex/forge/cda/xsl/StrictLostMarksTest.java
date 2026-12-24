@@ -235,6 +235,11 @@ class StrictLostMarksTest {
                 "<content>a</content><content>b</content> | ab",
                 "10<footnote>5 korda</footnote> mg | 10~5 korda mg",
                 "10 <footnote><paragraph>5 korda</paragraph></footnote>20 | 10~5 korda~20",
+                "10<linkHtml href='https://a.example/'>5</linkHtml> mg | 10~5 mg",
+                "<linkHtml href='https://a.example/'>10</linkHtml><content>5</content> mg | 10~5 mg",
+                "a<linkHtml href='https://a.example/'>b</linkHtml>5 | ab5",
+                "10<renderMultiMedia referencedObject='x'/>5 | 10~5",
+                "10<renderMultiMedia referencedObject='x'><caption>7</caption></renderMultiMedia>5 | 10~7~5",
                 "ESIMENE <content revised='delete'>TEINE</content> KOLMAS | ESIMENE SÕNAD KOLMAS",
                 "10<content revised='delete'>5</content>20 | 10 SÕNAD 20",
                 "10<content revised='delete'>5</content>, 20 | 10 SÕNAD, 20",
@@ -351,6 +356,10 @@ class StrictLostMarksTest {
                 "annus 10<footnote><paragraph>5 korda</paragraph></footnote> mg | annus 10 5 korda mg",
                 "<footnote><paragraph>annus <content>10<footnote>5 korda</footnote>20</content></paragraph></footnote> | annus 10 5 korda 20",
                 "annus <content>10<footnote>5 korda</footnote>20</content> mg | annus 10 5 korda 20 mg",
+                "annus 10<linkHtml href='https://a.example/1'/>5 mg | annus 10 5 mg",
+                "<footnote><paragraph>annus 10<linkHtml href='https://a.example/1'/>5 mg</paragraph></footnote> | annus 10 https://a.example/1 5 mg",
+                "annus <linkHtml href='https://a.example/1'>10</linkHtml>5 mg | annus 10 (https://a.example/1) 5 mg",
+                "<footnote><paragraph>annus <linkHtml href='https://a.example/1'>10</linkHtml>5 mg</paragraph></footnote> | annus 10 (https://a.example/1) 5 mg",
                 "<footnote><paragraph>annus 10</paragraph><paragraph>5 korda</paragraph></footnote> | annus 10 5 korda",
                 "<footnote><paragraph>annus 10<linkHtml href='https://a.example/1'>5 korda</linkHtml></paragraph></footnote> | annus 10 5 korda (https://a.example/1)",
                 "<footnote><paragraph>vaata <linkHtml href='https://a.example/1'/>20 korda</paragraph></footnote> | vaata https://a.example/1 20 korda",
@@ -694,5 +703,28 @@ class StrictLostMarksTest {
             read += drawn;
         }
         assertTrue(read > 5, read + " read");
+    }
+
+    /** Where a page copies the text, a browser draws a caption, a link and a picture in the line. */
+    @ParameterizedTest
+    @CsvSource(
+            delimiter = '|',
+            value = {
+                "10<linkHtml href='https://a.example/'>5</linkHtml> mg | 10~5 mg",
+                "10<renderMultiMedia referencedObject='x'/>5 mg | 10~5 mg",
+                "10<renderMultiMedia referencedObject='x'><caption>7</caption></renderMultiMedia>5 mg | 10~7~5 mg",
+                "10<footnote><caption>7</caption>5</footnote> mg | 10~7~5 mg"
+            })
+    void aCopiedTextKeepsItsNumbersApart(String text, String shown) throws Exception {
+        for (String entry : List.of("6.0/epikriis.xsl", "8.0/ambulatoorne.xsl", "9.0/epikriis.xsl")) {
+            byte[] cda = with(entry, "ANAM", "<paragraph><content>ALGUS " + text + " LÕPP</content></paragraph>");
+            var page = page(
+                    CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS).html());
+            page.select("br").forEach(e -> e.replaceWith(new org.jsoup.nodes.TextNode("~")));
+            String whole = page.body().text().replaceAll(" ?~ ?", "~");
+            assertTrue(
+                    whole.contains("ALGUS " + shown + " LÕPP"),
+                    entry + " " + whole.substring(Math.max(0, whole.indexOf("ALGUS"))));
+        }
     }
 }
