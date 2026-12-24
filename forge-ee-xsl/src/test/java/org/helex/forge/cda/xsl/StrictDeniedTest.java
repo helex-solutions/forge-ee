@@ -744,6 +744,7 @@ class StrictDeniedTest {
                 Set.of(),
                 java.util.Map.of(1, StrictDenied.CANCELLED, 2, "", 3, StrictDenied.DENIED),
                 java.util.Map.of(),
+                java.util.Map.of(),
                 Set.of(),
                 new StrictLostMarks().places(),
                 null);

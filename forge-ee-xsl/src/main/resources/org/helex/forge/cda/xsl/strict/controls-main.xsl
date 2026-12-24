@@ -920,6 +920,11 @@
     <xsl:variable name="words" select="'planeeritud'[$e/@moodCode != 'EVN' or $status = 'new'], 'katkestatud'[$status = 'aborted'], 'peatatud'[$status = ('held', 'suspended')]"/>
     <xsl:sequence select="if ($fm:DENTAL and exists($words)) then ' (' || string-join($words, ', ') || ')' else ''"/>
   </xsl:function>
+  <!-- An operation, an examination or an analysis that is only planned: the renderer wrote the word after its name before the page was drawn (HTML policy rule 34). -->
+  <xsl:function name="fm:marked" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="exists($e/ns:code[1]/(@displayName | ns:originalText)[matches(., '\(planeeritud\)\s*$')])"/>
+  </xsl:function>
   <!--
     A laboratory analysis or parameter that was stopped, when no result says so: the renderer writes the word in place of the
     value of a stopped result before the page is drawn (HTML policy, laboratory results). The finished results of a stopped
@@ -1208,7 +1213,7 @@
           <xsl:variable name="unnamed" select="if ($kind) then not(fm:is-of-kind($name, $facts, $headings)) else $name != '' and empty(($facts[not(?label = 'Aeg')], .//*[fm:is-statement(.)])) and not($names ! $shown(.) = true())
               or ns:code[1]/ns:originalText[normalize-space(.)] and not($shown(fm:text-key(ns:code[1]/ns:originalText[1])))"/>
           <xsl:variable name="state" select="fm:state(.)"/>
-          <xsl:if test="exists(($lost, $below)) or $unnamed or fm:is-no(.) or fm:stopped-unsaid(.) or matches($state, 'katkestatud|peatatud')">
+          <xsl:if test="exists(($lost, $below)) or $unnamed or fm:is-no(.) or fm:stopped-unsaid(.) or matches($state, 'katkestatud|peatatud') or fm:marked(.) and not($names ! $shown(.) = true())">
             <li>
               <xsl:if test="$name or $state"><b><xsl:value-of select="$name || $state"/></b></xsl:if>
               <!-- Over what is listed below it a name has its value, also one that the page shows. -->

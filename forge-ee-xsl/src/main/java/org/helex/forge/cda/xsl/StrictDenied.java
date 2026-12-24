@@ -189,8 +189,24 @@ final class StrictDenied {
 
         final List<Integer> below = new ArrayList<>();
         final List<Integer> itself = new ArrayList<>();
+        /** The place of its code, and the name that this gives. */
+        int coded = -1;
+
+        String codeName = "";
+        /** The places of the names in other lists that its code gives. */
+        final List<Integer> translated = new ArrayList<>();
+        /** The place of the original text of its code, and what it says. */
+        int original = -1;
+
+        final StringBuilder originalText = new StringBuilder();
+        /** Whether a result directly in this analysis is only planned. */
+        boolean resultPlanned;
         /** Whether its sample has a name, which is that of a parameter in the oldest documents. */
         boolean sampled;
+
+        int sample = -1;
+        /** The place of the method of a procedure. */
+        int method = -1;
 
         Open(int element, String name) {
             this.element = element;
@@ -217,7 +233,19 @@ final class StrictDenied {
         if (attributes.getValue(NAMESPACE, "verdict") != null) verdicts.put(element, "");
         if (parent != null && !one.name.isEmpty()) {
             if (one.name.equals("code") && parent.code.isEmpty()) parent.code = value(attributes, "code");
+            if (one.name.equals("code") && parent.coded < 0) {
+                parent.coded = element;
+                parent.codeName = value(attributes, "displayName");
+            }
+            if (parent.name.equals("code")
+                    && Set.of("originalText", "translation").contains(one.name)) {
+                Open above = open.stream().skip(1).findFirst().orElse(null);
+                if (above == null || above.coded != parent.element) above = new Open(-1, "");
+                if (one.name.equals("translation")) above.translated.add(element);
+                else if (above.original < 0) above.original = element;
+            }
             if (one.name.equals("code") && open.size() == 1) codes.add(value(attributes, "code"));
+            if (one.name.equals("methodCode") && parent.method < 0) parent.method = element;
             if (one.name.equals("statusCode")) {
                 // Without any space or invisible character, also inside: one that nobody sees may not make it valid.
                 String status = StrictHtmlReconstructor.asciiLower(value(attributes, "code"))
@@ -251,7 +279,10 @@ final class StrictDenied {
                 && parent != null
                 && parent.name.equals("specimenPlayingEntity")
                 && !value(attributes, "displayName").isBlank())
-            open.stream().filter(o -> STATEMENTS.contains(o.name)).findFirst().ifPresent(o -> o.sampled = true);
+            open.stream().filter(o -> STATEMENTS.contains(o.name)).findFirst().ifPresent(o -> {
+                o.sampled = true;
+                if (o.sample < 0) o.sample = element;
+            });
         if (one.name.equals("value")) {
             if (parent != null && parent.name.equals("observation")) {
                 if (parent.values.isEmpty()) first.add(element);
@@ -278,6 +309,8 @@ final class StrictDenied {
         Open one = open.peek();
         if (one == null || new String(text, start, length).isBlank()) return;
         if (one.name.equals("value")) one.value = true;
+        if (one.name.equals("originalText"))
+            for (Open round : open) if (round.original == one.element) round.originalText.append(text, start, length);
         if (Set.of("text", "targetSiteCode", "originalText").contains(one.name)) one.told = true;
     }
 
@@ -353,6 +386,7 @@ final class StrictDenied {
                     ROWS.contains(path + one.name) && !one.code.equals("ANA")));
             if (substance && above != null && verdict.equals(NOT_GIVEN)) above.substancesNotGiven++;
         }
+        if (!(denied || cancelled || otherwise)) planned(one, above, section, direct);
         // The reason counts only when it holds itself.
         if (one.name.equals("observation")
                 && one.code.equals(NOT_DONE)
@@ -363,6 +397,73 @@ final class StrictDenied {
             above.substances++;
             if (denied || cancelled || otherwise) above.substancesLost++;
         }
+    }
+
+    /**
+     * What a page would show as done although it was only planned (HTML policy rule 34): the word that follows its name, by
+     * the place of the element that gives the name.
+     */
+    private final Map<Integer, String> named = new HashMap<>();
+
+    /** The same where the code has only an original text. The general page takes that for the name, most others leave it out. */
+    private final Map<Integer, String> unnamed = new HashMap<>();
+
+    private static final String IS_PLANNED = " (planeeritud)";
+
+    /** The sections of examinations, which also stand as observations; an operation or an analysis is a procedure. */
+    private static final Set<String> EXAMINATIONS =
+            Set.of("PROC", "RG_PROC", "PAT_PROC", "KOLO", "ENDO", "TTPROC", "RX", "PHYS", "MANTOUX");
+
+    /** Sections whose procedures are planned by nature: bookings, referrals, orders and an operation to come. */
+    private static final Set<String> TO_COME =
+            Set.of("DIR", "DIR_SERVICE", "REF", "BKG", "INT_SUR", "REGIME", "NURSE_SUM");
+
+    private void planned(Open one, Open above, String section, boolean direct) {
+        String mood = StrictHtmlReconstructor.asciiLower(one.mood.strip());
+        boolean planned = one.resultPlanned || !mood.isEmpty() && !mood.equals("evn") || one.status.equals("new");
+        if (!planned || VACCINATIONS.contains(section) || TO_COME.contains(section)) return;
+        boolean laboratory = LABORATORY.contains(section);
+        boolean procedure = one.name.equals("procedure"), observation = one.name.equals("observation");
+        String original = one.originalText.toString();
+        if (laboratory && observation) {
+            // In the oldest documents the sample has the name of the parameter; else a result has that above it.
+            boolean nameless = one.code.equals("ANA") || one.codeName.isBlank() && original.isBlank();
+            if (one.sampled) named.put(one.sample, IS_PLANNED);
+            else if (nameless && above != null) above.resultPlanned = true;
+            if (nameless) return;
+        }
+        if (!procedure && !(observation && (laboratory || direct && EXAMINATIONS.contains(section)))) return;
+        if (one.coded < 0) return;
+        // Of pathology, from document version 7 on, the page has only the name in the list of services. So has the
+        // summary for a provider of each examination that is an observation.
+        if (observation && Set.of("PAT_PROC", "PROC").contains(section))
+            for (Integer translation : one.translated) named.put(translation, IS_PLANNED);
+        // Of what was done during a colonoscopy the page has only how.
+        if (procedure && !direct && section.equals("KOLO") && one.method >= 0) {
+            named.put(one.method, IS_PLANNED);
+            return;
+        }
+        // Some pages show the original text only where it differs from the name, so equal ones stay equal.
+        if (!one.codeName.isBlank() || original.isBlank()) named.put(one.coded, IS_PLANNED);
+        else unnamed.put(one.coded, IS_PLANNED);
+        if (one.original >= 0
+                && (one.codeName.isBlank() && !original.isBlank()
+                        || alike(one.codeName).equals(alike(original)))) named.put(one.original, IS_PLANNED);
+    }
+
+    private static String alike(String text) {
+        return text.replaceAll("\\s", "").toUpperCase(java.util.Locale.ROOT);
+    }
+
+    /** The words that follow a name on the page of this entry, by the place of the element that gives the name. */
+    Map<Integer, String> named(StrictCatalogue.Entry entry) {
+        // The dental pages and those of a resuscitation say it themselves.
+        if (entry.modules().contains("strict/dental.xsl")
+                || entry.modules().contains("strict/controls-resuscitation.xsl")) return Map.of();
+        if (entry.modules().stream().anyMatch(m -> m.startsWith("strict/controls-main"))) return Map.copyOf(named);
+        Map<Integer, String> all = new HashMap<>(unnamed);
+        all.putAll(named);
+        return all;
     }
 
     /** The sections with a table of laboratory results: those of a patient, of a mother and of a newborn child. */

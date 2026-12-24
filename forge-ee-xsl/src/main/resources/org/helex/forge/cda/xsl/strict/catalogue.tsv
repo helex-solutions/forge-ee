@@ -15,7 +15,7 @@ resource	1.0/0.9/main.xsl	1.0/0.9/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96
 resource	1.0/0.9/main.xsl	1.0/0.9/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/0.9/main.xsl	1.0/0.9/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/0.9/main.xsl	1.0/0.9/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/0.9/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	1.0/0.9/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	1.0/0.9/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 module	1.0/0.9/main.xsl	strict/controls-main.xsl
 select	1.0/0.9/main.xsl	id	mainTable
@@ -34,7 +34,7 @@ resource	1.0/0.91/main.xsl	1.0/0.91/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e
 resource	1.0/0.91/main.xsl	1.0/0.91/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/0.91/main.xsl	1.0/0.91/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/0.91/main.xsl	1.0/0.91/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/0.91/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	1.0/0.91/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	1.0/0.91/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 module	1.0/0.91/main.xsl	strict/controls-main.xsl
 select	1.0/0.91/main.xsl	id	mainTable
@@ -53,7 +53,7 @@ resource	1.0/1.0/main.xsl	1.0/1.0/narrativeBlocks.xsl	d4353ded80acd5b2c9fe9b1e96
 resource	1.0/1.0/main.xsl	1.0/1.0/stat.xsl	2fb1555de441a1f60157433d81816137a5884d578883bac9492f411d92f252e9
 resource	1.0/1.0/main.xsl	1.0/1.0/timecriticalData.xsl	fb8e911e82ef0ee6c8351929760a77c5c634adbf2ac8e729b4a55429c22df390
 resource	1.0/1.0/main.xsl	1.0/1.0/trust.xsl	1aaae23399efdd0395e1a5684f082560d5f60985929ca6e86e1a241dbe227f1f
-resource	1.0/1.0/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	1.0/1.0/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	1.0/1.0/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 module	1.0/1.0/main.xsl	strict/controls-main.xsl
 select	1.0/1.0/main.xsl	id	mainTable
@@ -82,7 +82,7 @@ resource	2.0/main.xsl	2.0/referralAnswer.xsl	4bfdb8f558e2818d89d3e7a7fe2c4ee559f
 resource	2.0/main.xsl	2.0/stat.xsl	df1161fd09bc47c4aa9b88b735f235b0b55f07e22800e481330036f3122ec1e8
 resource	2.0/main.xsl	2.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8fe734f8c035cb4009a359039d53fd620
 resource	2.0/main.xsl	2.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
-resource	2.0/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	2.0/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	2.0/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 preline	2.0/main.xsl	class	text_content
 module	2.0/main.xsl	strict/controls-main.xsl
@@ -117,7 +117,7 @@ resource	3.0/main.xsl	3.0/stat.xsl	df1161fd09bc47c4aa9b88b735f235b0b55f07e22800e
 resource	3.0/main.xsl	3.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8fe734f8c035cb4009a359039d53fd620
 resource	3.0/main.xsl	3.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	3.0/main.xsl	3.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
-resource	3.0/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	3.0/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	3.0/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 preline	3.0/main.xsl	class	text_content
 module	3.0/main.xsl	strict/controls-main.xsl
@@ -281,7 +281,7 @@ resource	4.0/main.xsl	4.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	4.0/main.xsl	4.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	4.0/main.xsl	4.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	4.0/main.xsl	4.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	4.0/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	4.0/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	4.0/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 resource	4.0/main.xsl	strict/vocabularies-4.0.xsl	71a54e2721a4ae8020a514bdcfdb0a22465a2fce09d74dbdba86ed28c5eb8db1
 resource	4.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
@@ -437,7 +437,7 @@ resource	5.0/main.xsl	5.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.0/main.xsl	5.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.0/main.xsl	5.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.0/main.xsl	5.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.0/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	5.0/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	5.0/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 resource	5.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.0/main.xsl	5.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
@@ -686,7 +686,7 @@ select	5.1/epikriis.xsl	id-prefix	print-
 entry	5.1/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	5.1/hambakaart.xsl	5.1/hambakaart.xsl	76bfa0f44512ac343bcd58b099f78b62d414ce089d6e970c46b1b376cc953e04
 resource	5.1/hambakaart.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	5.1/hambakaart.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	5.1/hambakaart.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	5.1/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 resource	5.1/hambakaart.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 hide	5.1/hambakaart.xsl	class	show-in-print
@@ -740,7 +740,7 @@ select	5.1/hambakaart.xsl	id-prefix	status-tooth-
 entry	5.1/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	5.1/hambastaatus.xsl	5.1/hambastaatus.xsl	f8a6e7126d93cbe727e2a21c41f1fd59c3a80d7c4fcc7f97976d482a60a29f53
 resource	5.1/hambastaatus.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	5.1/hambastaatus.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	5.1/hambastaatus.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	5.1/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 resource	5.1/hambastaatus.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 hide	5.1/hambastaatus.xsl	class	show-in-print
@@ -888,7 +888,7 @@ resource	5.1/main.xsl	5.1/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.1/main.xsl	5.1/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.1/main.xsl	5.1/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.1/main.xsl	5.1/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.1/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	5.1/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	5.1/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 resource	5.1/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.1/main.xsl	5.1/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
@@ -1193,7 +1193,7 @@ resource	5.2/main.xsl	5.2/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	5.2/main.xsl	5.2/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	5.2/main.xsl	5.2/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	5.2/main.xsl	5.2/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	5.2/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	5.2/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	5.2/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 resource	5.2/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	5.2/main.xsl	5.2/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
@@ -1474,7 +1474,7 @@ select	6.0/epikriis.xsl	id-prefix	print-
 entry	6.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	6.0/hambakaart.xsl	6.0/hambakaart.xsl	ce2b7566e4ddf6ad2b6e2a437521686668371a7af68e0bd56c013ef48dcad3ae
 resource	6.0/hambakaart.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	6.0/hambakaart.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	6.0/hambakaart.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	6.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 resource	6.0/hambakaart.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 hide	6.0/hambakaart.xsl	class	show-in-print
@@ -1528,7 +1528,7 @@ select	6.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	6.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	6.0/hambastaatus.xsl	6.0/hambastaatus.xsl	f8a6e7126d93cbe727e2a21c41f1fd59c3a80d7c4fcc7f97976d482a60a29f53
 resource	6.0/hambastaatus.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	6.0/hambastaatus.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	6.0/hambastaatus.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	6.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 resource	6.0/hambastaatus.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 hide	6.0/hambastaatus.xsl	class	show-in-print
@@ -1756,7 +1756,7 @@ resource	6.0/main.xsl	6.0/timecriticalData.xsl	0d3b1e70023ea48a85567c36196b33d8f
 resource	6.0/main.xsl	6.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e04963f6186025d3ef899
 resource	6.0/main.xsl	6.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	6.0/main.xsl	6.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
-resource	6.0/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	6.0/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	6.0/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 resource	6.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	6.0/main.xsl	6.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
@@ -1958,7 +1958,7 @@ module	6.1/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	6.1/certificatemain.xsl	id	mainTable
 entry	6.1/elustamine.xsl	pilot	ambulance card with the resuscitation card, single-file version; the same stylesheet in 6.1 to 9.0 but for its output setting. No published sample names it, so it is compared on the ambulance card that the standard publishes for 8.0. A module gives every measurement a column, puts paralysis, the witness of the arrest and the date of a handover right, has one shock, pacing, state and blood pressure where the page would mix two, dates the times of another day, and shows after the page what it leaves out; known limits: the text of a section stands there whole, also when it says what the entries say or have denied; the page writes the print time, which the strict page leaves out; changed 2026-12-23: the result of the visit has [ei saa töödelda] for what may be a refusal of further help, also one that only the text of a section with the code REJECT tells of, and nothing for one that is denied, stopped, replaced or unknown; beside a valid refusal one that is not clear stands in the list after the page alone; a denied diastolic pressure is [ei saa töödelda] and in a state a pressure without its first or second number [ei ole märgitud] there; one that only the title of a section of another code tells of has [ei saa töödelda] in the result of the visit too; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	6.1/elustamine.xsl	6.1/elustamine.xsl	5e390fbd4c87457bb2a62db7aee84389500071286e6ee23b1e7da9d758689e3d
-resource	6.1/elustamine.xsl	strict/controls-resuscitation.xsl	99ad7bfdfa2d2291887baa4251ec3b6349c03cd967a9dcb808d99f19907eabaa
+resource	6.1/elustamine.xsl	strict/controls-resuscitation.xsl	e54683357152f9b88b46a9e545086644af337d47b01749b14aca61f8df882e99
 resource	6.1/elustamine.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 module	6.1/elustamine.xsl	strict/controls-resuscitation.xsl
 select	6.1/elustamine.xsl	id	print-valjaprindi-aeg
@@ -2282,7 +2282,7 @@ module	7.0/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	7.0/certificatemain.xsl	id	mainTable
 entry	7.0/elustamine.xsl	pilot	ambulance card with the resuscitation card, single-file version; the same stylesheet in 6.1 to 9.0 but for its output setting. No published sample names it, so it is compared on the ambulance card that the standard publishes for 8.0. A module gives every measurement a column, puts paralysis, the witness of the arrest and the date of a handover right, has one shock, pacing, state and blood pressure where the page would mix two, dates the times of another day, and shows after the page what it leaves out; known limits: the text of a section stands there whole, also when it says what the entries say or have denied; the page writes the print time, which the strict page leaves out; changed 2026-12-23: the result of the visit has [ei saa töödelda] for what may be a refusal of further help, also one that only the text of a section with the code REJECT tells of, and nothing for one that is denied, stopped, replaced or unknown; beside a valid refusal one that is not clear stands in the list after the page alone; a denied diastolic pressure is [ei saa töödelda] and in a state a pressure without its first or second number [ei ole märgitud] there; one that only the title of a section of another code tells of has [ei saa töödelda] in the result of the visit too; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	7.0/elustamine.xsl	7.0/elustamine.xsl	3a03abf0340b94d0c696c3629f47117dc296688e1d5ab189b5612609dc88fe69
-resource	7.0/elustamine.xsl	strict/controls-resuscitation.xsl	99ad7bfdfa2d2291887baa4251ec3b6349c03cd967a9dcb808d99f19907eabaa
+resource	7.0/elustamine.xsl	strict/controls-resuscitation.xsl	e54683357152f9b88b46a9e545086644af337d47b01749b14aca61f8df882e99
 resource	7.0/elustamine.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 module	7.0/elustamine.xsl	strict/controls-resuscitation.xsl
 select	7.0/elustamine.xsl	id	print-valjaprindi-aeg
@@ -2379,7 +2379,7 @@ select	7.0/epikriis.xsl	id-prefix	print-
 entry	7.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	7.0/hambakaart.xsl	7.0/hambakaart.xsl	23a7805d5e11c80971e4da025d2568030a540f84f18f6b148e781b495f478b09
 resource	7.0/hambakaart.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	7.0/hambakaart.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	7.0/hambakaart.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	7.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 resource	7.0/hambakaart.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 hide	7.0/hambakaart.xsl	class	show-in-print
@@ -2433,7 +2433,7 @@ select	7.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	7.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	7.0/hambastaatus.xsl	7.0/hambastaatus.xsl	7279540d5d494da1d87ed38828c02d4f3186d4816adfd19a54e0e18b41b29419
 resource	7.0/hambastaatus.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	7.0/hambastaatus.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	7.0/hambastaatus.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	7.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 resource	7.0/hambastaatus.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 hide	7.0/hambastaatus.xsl	class	show-in-print
@@ -2662,7 +2662,7 @@ resource	7.0/main.xsl	7.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e
 resource	7.0/main.xsl	7.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	7.0/main.xsl	7.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	7.0/main.xsl	strict/controls-main-7.0.xsl	c7d7a9818d64e6046f8b0d575e44458996e3f3c8c42a3b9e7c0efed4dbd455e7
-resource	7.0/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	7.0/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	7.0/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 resource	7.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	7.0/main.xsl	7.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
@@ -3105,7 +3105,7 @@ module	8.0/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	8.0/certificatemain.xsl	id	mainTable
 entry	8.0/elustamine.xsl	pilot	ambulance card with the resuscitation card, single-file version; the same stylesheet in 6.1 to 9.0 but for its output setting. No published sample names it, so it is compared on the ambulance card that the standard publishes for 8.0. A module gives every measurement a column, puts paralysis, the witness of the arrest and the date of a handover right, has one shock, pacing, state and blood pressure where the page would mix two, dates the times of another day, and shows after the page what it leaves out; known limits: the text of a section stands there whole, also when it says what the entries say or have denied; the page writes the print time, which the strict page leaves out; changed 2026-12-23: the result of the visit has [ei saa töödelda] for what may be a refusal of further help, also one that only the text of a section with the code REJECT tells of, and nothing for one that is denied, stopped, replaced or unknown; beside a valid refusal one that is not clear stands in the list after the page alone; a denied diastolic pressure is [ei saa töödelda] and in a state a pressure without its first or second number [ei ole märgitud] there; one that only the title of a section of another code tells of has [ei saa töödelda] in the result of the visit too; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/elustamine.xsl	8.0/elustamine.xsl	3a03abf0340b94d0c696c3629f47117dc296688e1d5ab189b5612609dc88fe69
-resource	8.0/elustamine.xsl	strict/controls-resuscitation.xsl	99ad7bfdfa2d2291887baa4251ec3b6349c03cd967a9dcb808d99f19907eabaa
+resource	8.0/elustamine.xsl	strict/controls-resuscitation.xsl	e54683357152f9b88b46a9e545086644af337d47b01749b14aca61f8df882e99
 resource	8.0/elustamine.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 module	8.0/elustamine.xsl	strict/controls-resuscitation.xsl
 select	8.0/elustamine.xsl	id	print-valjaprindi-aeg
@@ -3219,7 +3219,7 @@ select	8.0/epikriis.xsl	id-prefix	print-
 entry	8.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	8.0/hambakaart.xsl	8.0/hambakaart.xsl	e62b9b1689023980308a8725c09b0874e702bf6ef2343603b2d2d7f666690b0f
 resource	8.0/hambakaart.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	8.0/hambakaart.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	8.0/hambakaart.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	8.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 resource	8.0/hambakaart.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 hide	8.0/hambakaart.xsl	class	show-in-print
@@ -3273,7 +3273,7 @@ select	8.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	8.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	8.0/hambastaatus.xsl	8.0/hambastaatus.xsl	7279540d5d494da1d87ed38828c02d4f3186d4816adfd19a54e0e18b41b29419
 resource	8.0/hambastaatus.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	8.0/hambastaatus.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	8.0/hambastaatus.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	8.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 resource	8.0/hambastaatus.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 hide	8.0/hambastaatus.xsl	class	show-in-print
@@ -3502,7 +3502,7 @@ resource	8.0/main.xsl	8.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e
 resource	8.0/main.xsl	8.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	8.0/main.xsl	8.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	8.0/main.xsl	strict/controls-main-7.0.xsl	c7d7a9818d64e6046f8b0d575e44458996e3f3c8c42a3b9e7c0efed4dbd455e7
-resource	8.0/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	8.0/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	8.0/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 resource	8.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	8.0/main.xsl	8.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
@@ -5591,7 +5591,7 @@ module	9.0/certificatemain.xsl	strict/controls-health-certificate.xsl
 select	9.0/certificatemain.xsl	id	mainTable
 entry	9.0/elustamine.xsl	pilot	ambulance card with the resuscitation card, single-file version; the same stylesheet in 6.1 to 9.0 but for its output setting. No published sample names it, so it is compared on the ambulance card that the standard publishes for 8.0. A module gives every measurement a column, puts paralysis, the witness of the arrest and the date of a handover right, has one shock, pacing, state and blood pressure where the page would mix two, dates the times of another day, and shows after the page what it leaves out; known limits: the text of a section stands there whole, also when it says what the entries say or have denied; the page writes the print time, which the strict page leaves out; changed 2026-12-23: the result of the visit has [ei saa töödelda] for what may be a refusal of further help, also one that only the text of a section with the code REJECT tells of, and nothing for one that is denied, stopped, replaced or unknown; beside a valid refusal one that is not clear stands in the list after the page alone; a denied diastolic pressure is [ei saa töödelda] and in a state a pressure without its first or second number [ei ole märgitud] there; one that only the title of a section of another code tells of has [ei saa töödelda] in the result of the visit too; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/elustamine.xsl	9.0/elustamine.xsl	3a03abf0340b94d0c696c3629f47117dc296688e1d5ab189b5612609dc88fe69
-resource	9.0/elustamine.xsl	strict/controls-resuscitation.xsl	99ad7bfdfa2d2291887baa4251ec3b6349c03cd967a9dcb808d99f19907eabaa
+resource	9.0/elustamine.xsl	strict/controls-resuscitation.xsl	e54683357152f9b88b46a9e545086644af337d47b01749b14aca61f8df882e99
 resource	9.0/elustamine.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 module	9.0/elustamine.xsl	strict/controls-resuscitation.xsl
 select	9.0/elustamine.xsl	id	print-valjaprindi-aeg
@@ -5706,7 +5706,7 @@ select	9.0/epikriis.xsl	id-prefix	print-
 entry	9.0/hambakaart.xsl	pilot	dental record; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; no sample is published for 9.0; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	9.0/hambakaart.xsl	9.0/hambakaart.xsl	e62b9b1689023980308a8725c09b0874e702bf6ef2343603b2d2d7f666690b0f
 resource	9.0/hambakaart.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	9.0/hambakaart.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	9.0/hambakaart.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	9.0/hambakaart.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 resource	9.0/hambakaart.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 hide	9.0/hambakaart.xsl	class	show-in-print
@@ -5760,7 +5760,7 @@ select	9.0/hambakaart.xsl	id-prefix	status-tooth-
 entry	9.0/hambastaatus.xsl	pilot	dental status; the chart is a table of the published pictures (HTML policy rule 7), and rule 30 lists what the page leaves out; no sample is published for 9.0; PROPOSED 2026-12-23 for the clinical owner's approval
 resource	9.0/hambastaatus.xsl	9.0/hambastaatus.xsl	7279540d5d494da1d87ed38828c02d4f3186d4816adfd19a54e0e18b41b29419
 resource	9.0/hambastaatus.xsl	strict/dental.xsl	2e87734b9e6ad6e209c14b46195f6f175b03cdc6f39dfac2e1a607de96b1c567
-resource	9.0/hambastaatus.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	9.0/hambastaatus.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	9.0/hambastaatus.xsl	strict/teeth.xsl	ac11eaddf7b348c4642a9d1fed977a7539ad97f8206984a27f13f06fd10c6bb9
 resource	9.0/hambastaatus.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 hide	9.0/hambastaatus.xsl	class	show-in-print
@@ -5989,7 +5989,7 @@ resource	9.0/main.xsl	9.0/trust.xsl	1ede83ce65a086229963448e4a5556a32fc30fdc793e
 resource	9.0/main.xsl	9.0/will.xsl	ff888bfdd2505bc665be77588341df4a334b26ac78f3e0cdfceb83c05ca6ed68
 resource	9.0/main.xsl	9.0/willhealthcare_epSOS.xsl	2859820a99bca18747d4534419586c91c9709c1fe04bae89f27f95a0cb913c97
 resource	9.0/main.xsl	strict/controls-main-7.0.xsl	c7d7a9818d64e6046f8b0d575e44458996e3f3c8c42a3b9e7c0efed4dbd455e7
-resource	9.0/main.xsl	strict/controls-main.xsl	56da5a2e12f5c25809f804dbd6fe97c8597688d4a810aa6f5e28649caa6f271b
+resource	9.0/main.xsl	strict/controls-main.xsl	2b16f09620845b2993100a86e8b70750faa59d61c6980a1dac5ad2e16087dc49
 resource	9.0/main.xsl	strict/status.xsl	6be8108417636b22d1c3ecde0f83dba32c88165b8f59808080ba845d115dbafa
 resource	9.0/main.xsl	strict/vocabularies.xsl	227dd28c0d9adb55221e6c252df9fb9015b1ffb30c38e74e5044d15b22b41fd9
 resource	9.0/main.xsl	9.0/PS/epSOSDisplayLabels.xml	dfee6b7473dacc357fe8c45acab79fcddea332f616c91ba8286f0717f46f1519
@@ -8941,7 +8941,7 @@ record	R69547b73a6af	6.1/elustamine.xsl	5e390fbd4c87457bb2a62db7aee8438950007128
 record	R5a68106138e0	6.1/elustamine.xsl	5e390fbd4c87457bb2a62db7aee84389500071286e6ee23b1e7da9d758689e3d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[39]/div[1]/table[1]	table	KEEP	layout width of a table	width: 455px;
 record	R45f17e4e4c4f	6.1/elustamine.xsl	5e390fbd4c87457bb2a62db7aee84389500071286e6ee23b1e7da9d758689e3d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[39]/div[1]/table[1]/tr[1]/td[1]/span[1]	span	KEEP	space after a label	padding-right:3px;
 record	Ra8a4666e3bc5	6.1/elustamine.xsl	5e390fbd4c87457bb2a62db7aee84389500071286e6ee23b1e7da9d758689e3d	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[45]/div[1]/table[1]	table	KEEP	layout width of a table	width: 140px;
-record	R06c1df2b231d	strict/controls-resuscitation.xsl	99ad7bfdfa2d2291887baa4251ec3b6349c03cd967a9dcb808d99f19907eabaa	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}element[1]	element	KEEP	an element of the copy of the document, which is no part of the page
+record	R06c1df2b231d	strict/controls-resuscitation.xsl	e54683357152f9b88b46a9e545086644af337d47b01749b14aca61f8df882e99	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[3]/{http://www.w3.org/1999/XSL/Transform}element[1]	element	KEEP	an element of the copy of the document, which is no part of the page
 record	Ra08100be28dc	6.1/saatekiri.xsl	d216dd21929014a9148669c0b66a535a83a8239f91350a318024c9bd132f1551	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[1]	meta	DROP	page metadata
 record	Rbcbb0b8e5fb3	6.1/saatekiri.xsl	d216dd21929014a9148669c0b66a535a83a8239f91350a318024c9bd132f1551	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/meta[2]	meta	DROP	page metadata
 record	R23afd554455b	6.1/saatekiri.xsl	d216dd21929014a9148669c0b66a535a83a8239f91350a318024c9bd132f1551	/{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/{http://www.w3.org/1999/XSL/Transform}template[2]/html[1]/head[1]/script[1]	script	DROP	page script; strict output runs no script

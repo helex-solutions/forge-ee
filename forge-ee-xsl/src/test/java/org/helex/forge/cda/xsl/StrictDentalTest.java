@@ -837,8 +837,10 @@ class StrictDentalTest {
                                 "Sisu: Sisu 3"),
                         workTable(html).select("tr:has(td)").eachText());
             }
-        // Another page has no such label.
-        assertFalse(render("8.0/main.xsl", document(RECORD, "", visits)).text().contains(label));
+        // The general page says it only of work that is planned.
+        String general = render("8.0/main.xsl", document(RECORD, "", visits)).text();
+        assertEquals(word.equals("planeeritud"), general.contains("Täidis" + label), general);
+        assertEquals(word.equals("planeeritud"), general.contains(label), general);
     }
 
     /** A good status of a tooth does not cover one that may mean the same tooth. */
