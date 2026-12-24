@@ -292,7 +292,7 @@ class StrictMainTest {
                         AIDS,
                         "(<observation[^>]*?)\\s*(?:negationInd=\"[a-z]+\")?(>(?:(?!<observation).)*?code=\"416234007\")",
                         "$1 nullFlavor=\"UNK\"$2"));
-        assertEquals(question, page.row(question));
+        assertEquals(question + " " + NONE, page.row(question));
         assertTrue(page.rest().contains("ravi: " + NONE), page.rest());
         assertFalse(page.rest().contains(DENIED), "nothing is denied here");
         assertEquals(0, page.parts());
@@ -317,9 +317,46 @@ class StrictMainTest {
                         AIDS,
                         MOTHER_TREATED + "(.*?</observation>\\s*</entryRelationship>)",
                         "$1negationInd=\"false\"$2$3<entryRelationship typeCode=\"COMP\">$1negationInd=\"true\"$2$3"));
-        assertEquals(question, page.row(question));
+        assertEquals(question + " " + WORDS, page.row(question));
         assertTrue(page.rest().contains(WORDS), page.rest());
         assertTrue(page.parts() > 0);
+    }
+
+    /** The unit alone in the cell would look like a reference that somebody forgot to fill in. */
+    @ParameterizedTest
+    @ValueSource(strings = {"5.1", "5.2", "9.0"})
+    void aReferenceThatIsImpossibleSaysSoInItsCell(String version) throws Exception {
+        String range = "(<low value=\")4\\.5(\" inclusive=\"true\"/>\\s*<high value=\")6\\.0\"";
+        String cell = "td:matchesOwn(^B-RBC\\W*$) + td";
+        Page before = render(version + "/main.xsl", sample(BIRTH));
+        assertEquals("4.5 - 6.0 10*12/L", before.html().selectFirst(cell).text());
+        Page page = render(version + "/main.xsl", changed(BIRTH, range, "$199$26.0\""));
+        assertFalse(page.html().select(cell).isEmpty());
+        for (Element reference : page.html().select(cell)) assertEquals(WORDS, reference.text());
+        for (Element row : page.html().select("td:matchesOwn(^B-HGB\\W*$) + td"))
+            assertEquals("130 - 180 g/L", row.text(), "the range beside it stays");
+        assertTrue(page.parts() > 0);
+    }
+
+    /** The page has its own words for a missing value, which say that there is no information. There is some. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "9.0"})
+    void aDeniedAllergyIsMarkedInItsRow(String version) throws Exception {
+        String code = "code=\"160244002\"\\s+displayName=\"[^\"]*\"";
+        String start = "<observation classCode=\"OBS\" moodCode=\"EVN\"(>(?:(?!<observation).)*?)" + code;
+        String stated = "code=\"1\" displayName=\"Penitsilliin\"";
+        String row = "tr:not(:has(tr))";
+        String said = "<observation classCode=\"OBS\" moodCode=\"EVN\"";
+        Page fact = render(version + "/main.xsl", changed(SUMMARY, start, said + "$1" + stated));
+        assertTrue(
+                fact.html().select(row).eachText().stream().anyMatch(t -> t.startsWith("Allergia mingi aine suhtes")),
+                fact.page());
+        Page denied = render(version + "/main.xsl", changed(SUMMARY, start, said + " negationInd=\"true\"$1" + stated));
+        assertTrue(
+                denied.html().select(row).eachText().contains(WORDS + " Informatsioon puudub " + WORDS + " " + WORDS),
+                denied.page());
+        assertFalse(denied.html().text().contains("Penitsilliin"));
+        assertTrue(denied.rest().contains("Allergia mingi aine suhtes: " + WORDS), denied.rest());
     }
 
     /** A medicine that was stopped was given; an appointment that was stopped is none. */

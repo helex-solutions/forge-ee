@@ -573,28 +573,49 @@
   </xsl:template>
 
   <xsl:template match="ns:structuredBody//*" mode="fm:copy">
+    <xsl:param name="back" as="xs:string" tunnel="yes" select="''"/>
     <xsl:copy>
       <xsl:apply-templates select="@*" mode="#current"/>
+      <!-- A question without an answer has none that would fill its place. -->
+      <xsl:if test="$back and not(@negationInd) and fm:is-statement(.) and fm:own-mark(.)"><xsl:attribute name="negationInd" select="'true'"/></xsl:if>
       <xsl:attribute name="fm-id" select="generate-id()"/>
       <xsl:apply-templates mode="#current"/>
     </xsl:copy>
   </xsl:template>
 
-  <xsl:template match="ns:structuredBody//*[fm:is-statement(.)][fm:withheld(.)]" mode="fm:copy" priority="3"/>
+  <!--
+    What is withheld is not in the copy. The page that only tells where such a thing would stand (fm:gaps) has it, of one kind at
+    a time: those that say that they know nothing, whose place says "not recorded", or all else.
+  -->
+  <xsl:function name="fm:way" as="xs:string">
+    <xsl:param name="withheld" as="element()"/>
+    <xsl:sequence select="if (fm:is-statement($withheld) and fm:unanswered($withheld) and not(fm:cancelled($withheld) or fm:unrelated($withheld))) then 'unknown' else 'withheld'"/>
+  </xsl:function>
+  <xsl:template match="ns:structuredBody//*[fm:is-statement(.)][fm:withheld(.)]" mode="fm:copy" priority="3">
+    <xsl:param name="back" as="xs:string" tunnel="yes" select="''"/>
+    <xsl:if test="$back = fm:way(.)"><xsl:next-match/></xsl:if>
+  </xsl:template>
 
   <!-- A right or a count that is marked as unknown and has a value all the same: the page would give the value. -->
   <xsl:function name="fm:is-unknown-criterion" as="xs:boolean">
     <xsl:param name="e" as="element()?"/>
     <xsl:sequence select="exists($e/self::ns:criterion[(.., ., ns:value)/@nullFlavor[normalize-space(.)]]/ns:value[@value or @code or @displayName or * or normalize-space(.)])"/>
   </xsl:function>
-  <xsl:template match="ns:structuredBody//ns:precondition[fm:is-unknown-criterion(ns:criterion[1])]" mode="fm:copy" priority="3"/>
+  <xsl:template match="ns:structuredBody//ns:precondition[fm:is-unknown-criterion(ns:criterion[1])]" mode="fm:copy" priority="3">
+    <xsl:param name="back" as="xs:string" tunnel="yes" select="''"/>
+    <xsl:if test="$back = 'withheld'"><xsl:next-match/></xsl:if>
+  </xsl:template>
 
   <!-- What held only such entries goes with them: the page counts its rows by it, and takes an empty one for a consent. -->
   <xsl:template match="ns:structuredBody//*[self::ns:entry or self::ns:entryRelationship or self::ns:component][*[fm:is-statement(.)]]
-      [every $s in *[fm:is-statement(.)] satisfies fm:withheld($s)]" mode="fm:copy" priority="4"/>
+      [every $s in *[fm:is-statement(.)] satisfies fm:withheld($s)]" mode="fm:copy" priority="4">
+    <xsl:param name="back" as="xs:string" tunnel="yes" select="''"/>
+    <xsl:if test="$back != '' and *[fm:is-statement(.)]/fm:way(.) = $back"><xsl:next-match/></xsl:if>
+  </xsl:template>
 
   <xsl:template match="ns:structuredBody//*/@negationInd" mode="fm:copy">
-    <xsl:attribute name="negationInd" select="fm:negation(..)"/>
+    <xsl:param name="back" as="xs:string" tunnel="yes" select="''"/>
+    <xsl:attribute name="negationInd" select="if ($back and fm:negation(..) = 'unclear') then 'true' else fm:negation(..)"/>
   </xsl:template>
 
   <!-- The page compares the name of a section, so that has no tag. -->
@@ -711,7 +732,10 @@
     <xsl:sequence select="exists($e/ns:value/ns:numerator) and $e/ns:code/@code = ('KMI', '60621009')"/>
   </xsl:function>
   <xsl:template match="*[fm:is-index(.)]/ns:value[not(ns:numerator/@unit/lower-case(normalize-space(.)) = 'kg' and ns:denominator/@unit/lower-case(normalize-space(.)) = ('m2', 'm²', 'm^2', '[m2]', '[m^2]')
-      and ns:numerator/@value castable as xs:double and ns:denominator/@value castable as xs:double and number(ns:denominator/@value) gt 0)]" mode="fm:copy" priority="3"/>
+      and ns:numerator/@value castable as xs:double and ns:denominator/@value castable as xs:double and number(ns:denominator/@value) gt 0)]" mode="fm:copy" priority="3">
+    <xsl:param name="back" as="xs:string" tunnel="yes" select="''"/>
+    <xsl:if test="$back = 'withheld'"><xsl:next-match/></xsl:if>
+  </xsl:template>
 
   <!-- An interval whose lower end is above its upper one says nothing. -->
   <xsl:function name="fm:is-impossible" as="xs:boolean">
@@ -719,7 +743,80 @@
     <xsl:sequence select="($e/ns:low/@value)[1] castable as xs:double and ($e/ns:high/@value)[1] castable as xs:double
         and string($e/ns:low[1]/@unit) = string($e/ns:high[1]/@unit) and not(fm:is-time($e)) and number($e/ns:low[1]/@value) gt number($e/ns:high[1]/@value)"/>
   </xsl:function>
-  <xsl:template match="ns:structuredBody//*[self::ns:low or self::ns:high][fm:is-impossible(..)]" mode="fm:copy" priority="3"/>
+  <xsl:template match="ns:structuredBody//*[self::ns:low or self::ns:high][fm:is-impossible(..)]" mode="fm:copy" priority="3">
+    <xsl:param name="back" as="xs:string" tunnel="yes" select="''"/>
+    <xsl:if test="$back = 'withheld'"><xsl:next-match/></xsl:if>
+  </xsl:template>
+
+  <!-- ===== Empty cells ===== -->
+
+  <!--
+    A cell that is empty since its value is withheld would read as if nothing had been recorded, so it says why. Which cells
+    these are is told by the same page drawn with what is withheld in its places. Of that page nothing is shown. The numbers of the
+    cells of the page, among all its cells, with the way of what is missing.
+  -->
+  <xsl:function name="fm:gaps" as="map(xs:integer, xs:string)">
+    <xsl:param name="document" as="element()"/>
+    <xsl:param name="page" as="document-node()"/>
+    <xsl:variable name="ways" select="distinct-values(($document//ns:structuredBody//*[fm:is-statement(.)][fm:withheld(.)] ! fm:way(.),
+        $document//ns:structuredBody//*[self::ns:criterion[fm:is-unknown-criterion(.)] or ns:low and fm:is-impossible(.) or fm:is-index(.)] ! 'withheld'))"/>
+    <xsl:variable name="cells" as="element(td)*" select="$page//td"/>
+    <!-- Of a range that is withheld the page can leave the unit alone. -->
+    <xsl:variable name="units" as="map(xs:string, xs:boolean)" select="map:merge(distinct-values($document//ns:structuredBody//@unit/normalize-space(.)) ! map{.: true()})"/>
+    <xsl:variable name="number" as="map(xs:string, xs:integer)">
+      <xsl:map><xsl:for-each select="$cells"><xsl:map-entry key="generate-id()" select="position()"/></xsl:for-each></xsl:map>
+    </xsl:variable>
+    <xsl:variable name="found" as="map(xs:integer, xs:string)*">
+      <xsl:for-each select="$ways[exists($cells)]">
+        <xsl:variable name="way" select="."/>
+        <xsl:variable name="full" as="document-node()?" select="fm:full($document, $way)"/>
+        <xsl:for-each-group select="$page//tr[empty(.//table)][td/fm:cell(.) ! (fm:may-lack(.) or map:contains($units, .)) = true()]" group-by="string-join(td ! fm:cell(.), $fm:end)">
+          <xsl:variable name="texts" as="xs:string*" select="current-group()[1]/td ! fm:cell(.)"/>
+          <xsl:variable name="named" select="(for $n in 1 to count($texts) return $n[$texts[$n] != ''])[1]"/>
+          <xsl:variable name="rows" select="if (empty($full) or empty($named)) then () else key('fm:row', count($texts) || ' ' || $named || ' ' || $texts[$named], $full)
+              [every $n in 1 to count($texts) satisfies fm:is-same-cell($texts[$n], fm:cell(td[$n])) or map:contains($units, $texts[$n]) and ends-with(fm:cell(td[$n]), ' ' || $texts[$n])]"/>
+          <xsl:variable name="many" select="count(current-group())"/>
+          <xsl:for-each select="current-group()">
+            <xsl:variable name="here" select="position()"/>
+            <!-- When the other page has more such rows, only what they all have tells of this one. -->
+            <xsl:variable name="others" select="if (count($rows) = $many) then $rows[$here] else $rows"/>
+            <xsl:sequence select="if (empty($others)) then () else td ! (let $n := position() return
+                if (every $row in $others satisfies fm:cell($row/td[$n]) != $texts[$n]) then map{$number(generate-id()): $way} else ())"/>
+          </xsl:for-each>
+        </xsl:for-each-group>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:sequence select="map:merge($found, map{'duplicates': 'use-last'})"/>
+  </xsl:function>
+  <!-- The page with what is withheld in this way. When it cannot be drawn, no cell is known. -->
+  <xsl:function name="fm:full" as="document-node()?">
+    <xsl:param name="document" as="element()"/>
+    <xsl:param name="way" as="xs:string"/>
+    <xsl:try>
+      <xsl:document>
+        <xsl:for-each select="$document"><xsl:call-template name="fm:draw"><xsl:with-param name="level" select="0" tunnel="yes"/><xsl:with-param name="back" select="$way" tunnel="yes"/></xsl:call-template></xsl:for-each>
+      </xsl:document>
+      <xsl:catch select="()"/>
+    </xsl:try>
+  </xsl:function>
+  <xsl:function name="fm:cell" as="xs:string">
+    <xsl:param name="cell" as="element()"/>
+    <xsl:sequence select="normalize-space(replace(fm:untagged(string($cell)), '\p{Z}', ' '))"/>
+  </xsl:function>
+  <!-- The words of the page for a patient summary where it has no reason for a value that is missing. -->
+  <xsl:variable name="fm:NO-INFORMATION" as="xs:string" select="'Informatsioon puudub'"/>
+  <xsl:function name="fm:may-lack" as="xs:boolean">
+    <xsl:param name="text" as="xs:string"/>
+    <xsl:sequence select="$text = ('', $fm:NO-INFORMATION) or ends-with($text, ':')"/>
+  </xsl:function>
+  <xsl:function name="fm:is-same-cell" as="xs:boolean">
+    <xsl:param name="text" as="xs:string"/>
+    <xsl:param name="full" as="xs:string"/>
+    <xsl:sequence select="$text = $full or $text = '' or ends-with($text, ':') and starts-with($full, $text) or $text = $fm:NO-INFORMATION and ends-with($full, $text)"/>
+  </xsl:function>
+  <!-- The rows by their number of cells and the words of each cell, also those before its value. -->
+  <xsl:key name="fm:row" match="tr[empty(.//table)]" use="let $row := . return td ! (let $n := position(), $text := fm:cell(.) return
+      ($text, $text[contains(., ':')] ! (substring-before(., ':') || ':'), $fm:NO-INFORMATION[ends-with($text, .)]) ! (count($row/td) || ' ' || $n || ' ' || .))"/>
 
   <!-- ===== The page ===== -->
 
@@ -738,7 +835,10 @@
         <xsl:with-param name="headings" select="$headings" tunnel="yes"/>
       </xsl:call-template>
     </xsl:variable>
+    <xsl:variable name="gaps" select="fm:gaps(., $bare)"/>
+    <xsl:variable name="cells" select="$page//td"/>
     <xsl:apply-templates select="$page" mode="fm:clean">
+      <xsl:with-param name="gaps" select="map:merge(map:keys($gaps) ! (let $n := . return map{generate-id($cells[$n]): $gaps($n)}))" tunnel="yes"/>
       <xsl:with-param name="rest" select="$rest" tunnel="yes"/>
       <xsl:with-param name="document" select="." tunnel="yes"/>
       <xsl:with-param name="units" select="$units" tunnel="yes"/>
@@ -823,6 +923,24 @@
   <!-- PS/cdaCurrentProblems.xsl writes body where a table has its tbody; a browser reads it as that. -->
   <xsl:template match="table/body" mode="fm:clean">
     <tbody><xsl:apply-templates select="node()" mode="#current"/></tbody>
+  </xsl:template>
+
+  <xsl:template match="td" mode="fm:clean" priority="4">
+    <xsl:param name="gaps" as="map(xs:string, xs:string)" tunnel="yes" select="map{}"/>
+    <xsl:variable name="way" select="$gaps(generate-id())"/>
+    <xsl:choose>
+      <xsl:when test="empty($way)"><xsl:next-match/></xsl:when>
+      <xsl:otherwise>
+        <xsl:variable name="words" select="if ($way = 'unknown') then $fm:NONE else $fm:UNREADABLE"/>
+        <xsl:variable name="before" select="ends-with(fm:cell(.), ':')"/>
+        <xsl:copy>
+          <xsl:apply-templates select="@*" mode="#current"/>
+          <xsl:if test="$before"><xsl:apply-templates mode="#current"/><xsl:text> </xsl:text></xsl:if>
+          <xsl:sequence select="$words"/>
+          <xsl:if test="fm:cell(.) = $fm:NO-INFORMATION"><xsl:text> </xsl:text><xsl:apply-templates mode="#current"/></xsl:if>
+        </xsl:copy>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
 
   <!-- The telephones of the image documents stand in rows without a cell, where a browser writes them together. -->
