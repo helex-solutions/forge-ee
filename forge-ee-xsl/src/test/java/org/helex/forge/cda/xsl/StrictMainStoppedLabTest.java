@@ -1,6 +1,7 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -53,6 +54,22 @@ class StrictMainStoppedLabTest {
         var rest = new ArrayList<>(all);
         some.forEach(rest::remove);
         return rest;
+    }
+
+    /** The page itself looks for the Estonian word, so an English document has it whole, and no other word half. */
+    @Test
+    void anEnglishDocumentHasTheWordThatThePageLooksFor() throws Exception {
+        var documents = StrictAttributeResultsTest.laboratories();
+        String entry = documents.keySet().stream()
+                .filter(name -> name.endsWith("/main.xsl"))
+                .findFirst()
+                .orElseThrow();
+        var cda = documents.get(entry).clone();
+        cda.select("ClinicalDocument > languageCode").attr("code", "ENG");
+        assertFalse(cda.select("ClinicalDocument > languageCode").isEmpty());
+        cda.select(RESULT).forEach(StrictMainStoppedLabTest::stop);
+        String text = page(cda, entry).body().text();
+        assertTrue(text.contains("katkestatud") && !text.contains("stopped"), text);
     }
 
     /** Each result of the published samples in turn: the word is in the place of its value, and nothing else changes. */
