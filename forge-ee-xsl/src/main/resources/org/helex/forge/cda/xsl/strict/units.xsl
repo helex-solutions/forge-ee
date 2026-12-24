@@ -284,14 +284,14 @@
   </xsl:function>
 
   <!--
-    Whether these sections have a finished result of the same name, which the line would seem to call stopped. Only the
-    results of a stopped analysis itself are known to stay, so its line has the name alone.
+    Whether these sections have a finished result of the same name, which the line would seem to call stopped. The
+    finished parameters of a stopped analysis have names of their own, so its line has the name alone.
   -->
   <xsl:function name="fu:beside-finished" as="xs:boolean">
     <xsl:param name="holder" as="element()"/>
     <xsl:param name="sections" as="element()*"/>
-    <xsl:sequence select="exists($holder/self::urn:observation) and $sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
-        [not(fu:says-stopped(.) or fu:no-fact(.))]
+    <xsl:sequence select="$sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
+        [not(fu:no-fact(.))]
         [empty(ancestor-or-self::urn:observation[fu:stopped(.)
           or urn:code/@code = 'ANA' and empty(fu:sample-name(.)) and ../../self::urn:procedure[fu:stopped(.)]])] ! fu:title(.) = fu:title($holder)"/>
   </xsl:function>

@@ -206,6 +206,9 @@ class StrictStoppedLabTest {
                                 "Bother: Aone: ",
                                 analysis("Aresult", STOP + observation(of("Aone"), finished)),
                                 "Aresult: ",
+                                // The same analysis twice, once with its result and once stopped.
+                                analysis("Aresult", observation(ANA, finished)) + analysis("Aresult", STOP),
+                                "Aresult: veel üks tulemus, ",
                                 // What is stopped or withdrawn too is no finished one.
                                 analysis(
                                         "Aresult",
