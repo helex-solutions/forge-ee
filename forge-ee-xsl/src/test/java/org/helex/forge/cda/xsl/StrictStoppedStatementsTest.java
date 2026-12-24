@@ -46,6 +46,7 @@ class StrictStoppedStatementsTest {
                 StrictPlannedTest.faults(
                         "aborted", "katkestatud", e -> !LABORATORY.contains(StrictPlannedTest.section(e)), entries));
         assertTrue(entries.size() > 60, entries.toString());
+        assertTrue(entries.containsAll(Set.of("8.0/epikriis.xsl", "8.0/ambulatoorne.xsl")), entries.toString());
     }
 
     /** Every visit, finding, diagnosis and act of every document of the general page, except the ones with rules of their own. */
