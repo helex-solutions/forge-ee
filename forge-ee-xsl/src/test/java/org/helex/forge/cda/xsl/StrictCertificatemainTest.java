@@ -372,6 +372,26 @@ class StrictCertificatemainTest {
         assertFalse(empty.contains("[x]"));
     }
 
+    /** "[x] jah [" above "] ei" can be read as either answer, and so can a box above its label. */
+    @Test
+    void noLineBreaksInABoxOrBeforeItsLabel() throws Exception {
+        for (String version : VERSIONS) {
+            for (String sample : shown(version)) {
+                if (!sample.startsWith("CDA_Tervisedeklaratsioon")) continue;
+                String text = strict(sample(version, sample)).body().wholeText();
+                var box = java.util.regex.Pattern.compile("\\[[x \u00a0]](.?)", java.util.regex.Pattern.DOTALL)
+                        .matcher(text);
+                int found = 0;
+                while (box.find()) {
+                    found++;
+                    assertFalse(box.group().startsWith("[ "), version + " " + sample);
+                    assertEquals("\u00a0", box.group(1), version + " " + sample);
+                }
+                assertTrue(found > 20, version + " " + sample + ": " + found);
+            }
+        }
+    }
+
     /** An unknown answer, which the published page shows as a question alone (product owner, 2026-12-22). */
     @ParameterizedTest
     @CsvSource({
