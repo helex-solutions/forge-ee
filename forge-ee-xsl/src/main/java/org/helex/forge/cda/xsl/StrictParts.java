@@ -52,25 +52,37 @@ final class StrictParts {
     enum Words {
         EST(
                 "[ei saa töödelda]",
-                "Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda]."),
+                "Osa sellest dokumendist ei saanud töödelda. Need kohad on märgitud tekstiga [ei saa töödelda].",
+                "katkestatud",
+                "planeeritud"),
         ENG(
                 "[cannot be processed]",
-                "Parts of this document could not be processed. They are marked [cannot be processed]."),
+                "Parts of this document could not be processed. They are marked [cannot be processed].",
+                "stopped",
+                "planned"),
         RUS(
                 "[не может быть обработано]",
-                "Часть этого документа не удалось обработать. Такие места отмечены текстом [не может быть обработано].");
+                "Часть этого документа не удалось обработать. Такие места отмечены текстом [не может быть обработано].",
+                "прервано",
+                "запланировано");
 
         final String part;
         final String topLine;
+        /** What stands in place of a stopped result; {@code strict/status.xsl} has the same word. */
+        final String stopped;
+        /** What follows the name of an operation, an examination or an analysis that was only planned. */
+        final String planned;
 
-        Words(String part, String topLine) {
+        Words(String part, String topLine, String stopped, String planned) {
             this.part = part;
             this.topLine = topLine;
+            this.stopped = stopped;
+            this.planned = planned;
         }
 
         /** Russian for {@code RUS}, English for {@code ENG}, in upper or lower case; Estonian for all else. */
         static Words of(String languageCode) {
-            String code = languageCode == null ? "" : StrictHtmlReconstructor.asciiLower(languageCode);
+            String code = languageCode == null ? "" : StrictHtmlReconstructor.asciiLower(languageCode.strip());
             return code.equals("rus") ? RUS : code.equals("eng") ? ENG : EST;
         }
     }

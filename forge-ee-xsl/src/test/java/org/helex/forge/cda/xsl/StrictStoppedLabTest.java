@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * A laboratory result that was stopped (status {@code aborted}) says so in place of its value in the older tables too,
- * whose published pages show it like a finished one (product owner, 2026-12-24).
+ * whose published pages show it like a finished one (provisional, for the clinical owner).
  */
 class StrictStoppedLabTest {
     private static final String WORD = "katkestatud", LOST = "[ei saa töödelda]";
@@ -178,6 +178,122 @@ class StrictStoppedLabTest {
         assertEquals("", String.join("\n", faults));
         assertEquals(35, documents.size(), documents.keySet() + "");
         assertEquals(new TreeSet<>(List.of(Kind.values())), new TreeSet<>(seen.values()));
+    }
+
+    /** A finished result of the same name stands in the table, and the line may not seem to speak of that one. */
+    @Test
+    void theLineTellsAStoppedResultFromAFinishedOne() throws Exception {
+        var documents = StrictAttributeResultsTest.laboratories();
+        String finished = observation(ANA, number(88351)), nothing = observation(ANA, STOP);
+        String undated = analysis("Aresult", observation(of("Aone"), observation(ANA, STOP + number(88301))))
+                .replace(TIME, "");
+        for (String entry : documents.keySet())
+            for (int version : new int[] {2, 5}) {
+                if (entry.endsWith("/main.xsl") || kind(entry, version) == Kind.NEWER) continue;
+                boolean byAnalysis = entry.matches("[67].*(epikriis|ambulatoorne|saatekiri).xsl")
+                        && kind(entry, version) == Kind.OLDER
+                        && version == 5;
+                for (var one : java.util.Map.of(
+                                // One parameter has both, or two of one name do.
+                                analysis("Aresult", observation(of("Aone"), finished + nothing)),
+                                "Aresult: Aone: veel üks tulemus, ",
+                                analysis("Aresult", observation(of("Aone"), finished) + observation(of("Aone"), STOP)),
+                                "Aresult: Aone: veel üks tulemus, ",
+                                analysis("Aresult", observation(of("Aone"), finished) + observation(of("Atwo"), STOP)),
+                                "Aresult: Atwo: ",
+                                analysis("Aresult", observation(of("Aone"), finished))
+                                        + analysis("Bother", observation(of("Aone"), STOP)),
+                                "Bother: Aone: ",
+                                analysis("Aresult", STOP + observation(of("Aone"), finished)),
+                                "Aresult: ",
+                                // The same analysis twice, once with its result and once stopped.
+                                analysis("Aresult", observation(ANA, finished)) + analysis("Aresult", STOP),
+                                "Aresult: veel üks tulemus, ",
+                                // What is stopped or withdrawn too is no finished one.
+                                analysis(
+                                        "Aresult",
+                                        observation(of("Aone"), STOP + finished) + observation(of("Aone"), STOP)),
+                                "Aresult: Aone: ",
+                                analysis(
+                                        "Aresult",
+                                        observation(
+                                                        of("Aone"),
+                                                        finished.replace(
+                                                                "<value", "<statusCode code=\"cancelled\"/><value"))
+                                                + observation(of("Aone"), STOP)),
+                                "Aresult: Aone: ",
+                                byAnalysis ? analysis("Aresult", observation(of("Aone"), finished)) + undated : "",
+                                "Aresult: Aone: veel üks tulemus, ")
+                        .entrySet()) {
+                    if (one.getKey().isEmpty()) continue;
+                    var page = page(documents.get(entry), one.getKey(), entry, version);
+                    var lines = page.select("p").eachText().stream()
+                            .filter(line -> line.endsWith(WORD))
+                            .toList();
+                    assertEquals(
+                            List.of(one.getValue() + WORD),
+                            lines,
+                            entry + " " + version
+                                    + one.getKey().replaceAll("<[^>]*(code|value)=\"([^\"]*)\"[^>]*>|<[^>]*>", " $2"));
+                }
+            }
+    }
+
+    /** The words for a status follow the document, also where the renderer writes them; its general page has none yet. */
+    @Test
+    void theWordsFollowTheLanguageOfTheDocument() throws Exception {
+        var documents = StrictAttributeResultsTest.laboratories();
+        String finished = observation(ANA, number(88351));
+        String shapes = SHAPES
+                + analysis("Iboth", observation(of("Ione"), finished + observation(ANA, STOP)))
+                + analysis("Jay", STOP.replace("aborted", "nullified") + finished)
+                + analysis("Kay", STOP.replace("aborted", "active") + observation(ANA, ""));
+        String plain = shapes.replaceAll("<statusCode[^>]*>", "");
+        var forms = java.util.Map.of(
+                "ENG", List.of("stopped", "another result, stopped", "cancelled", "ordered"),
+                " eng ", List.of("stopped", "another result, stopped", "cancelled", "ordered"),
+                "RUS", List.of("прервано", "ещё один результат, прервано", "отменено", "заказано"),
+                "FIN", List.of(WORD, "veel üks tulemus, " + WORD, "tühistatud", "tellitud"));
+        var faults = new ConcurrentSkipListSet<String>();
+        var seen = new ConcurrentSkipListSet<String>();
+        documents.entrySet().parallelStream().forEach(one -> {
+            String entry = one.getKey();
+            if (entry.endsWith("/main.xsl")) return;
+            for (int version : new int[] {2, 5}) {
+                var expected = said(one.getValue(), "EST", shapes, plain, entry, version, forms.get("FIN"));
+                for (int i = 0; i < 4; i++)
+                    if (expected.get(i) > 0) seen.add(forms.get("FIN").get(i));
+                forms.forEach((language, words) -> {
+                    var said = said(one.getValue(), language, shapes, plain, entry, version, words);
+                    if (!said.equals(expected)) faults.add(entry + version + language + said + expected);
+                    if (language.equals("FIN")) return;
+                    said = said(one.getValue(), language, shapes, plain, entry, version, forms.get("FIN"));
+                    if (!said.equals(List.of(0, 0, 0, 0))) faults.add(entry + version + language + " Estonian " + said);
+                });
+            }
+        });
+        assertEquals("", String.join("\n", faults));
+        assertEquals(4, seen.size(), seen + "");
+    }
+
+    /** How often a page has each of these words more than it has without the statuses. */
+    private static List<Integer> said(
+            Document document,
+            String language,
+            String shapes,
+            String plain,
+            String entry,
+            int version,
+            List<String> words) {
+        var copy = document.clone();
+        copy.select("ClinicalDocument > languageCode").remove();
+        copy.selectFirst("ClinicalDocument > effectiveTime")
+                .after("<languageCode code=\"" + language + "\"></languageCode>");
+        String with = page(copy, shapes, entry, version).body().text();
+        String without = page(copy, plain, entry, version).body().text();
+        return words.stream()
+                .map(word -> with.split(word, -1).length - without.split(word, -1).length)
+                .toList();
     }
 
     /** One entry for each way in which the older tables compare. */

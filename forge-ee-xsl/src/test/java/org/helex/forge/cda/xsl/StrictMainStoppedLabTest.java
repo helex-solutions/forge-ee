@@ -15,7 +15,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.Test;
 
-/** The general page says that a laboratory result or analysis was stopped (product owner, 2026-12-24). */
+/** The general page says that a laboratory result or analysis was stopped (provisional, for the clinical owner). */
 class StrictMainStoppedLabTest {
     private static final String WORD = "katkestatud", LOST = "[ei saa töödelda]";
     private static final String LABORATORY = "section:has(> code[code~=^[MB]?ANA$])";
@@ -54,6 +54,22 @@ class StrictMainStoppedLabTest {
         var rest = new ArrayList<>(all);
         some.forEach(rest::remove);
         return rest;
+    }
+
+    /** The page looks for the word that the renderer wrote, so an English document has the English one alone. */
+    @Test
+    void anEnglishDocumentHasTheWordThatThePageLooksFor() throws Exception {
+        var documents = StrictAttributeResultsTest.laboratories();
+        String entry = documents.keySet().stream()
+                .filter(name -> name.endsWith("/main.xsl"))
+                .findFirst()
+                .orElseThrow();
+        var cda = documents.get(entry).clone();
+        cda.select("ClinicalDocument > languageCode").attr("code", "ENG");
+        assertFalse(cda.select("ClinicalDocument > languageCode").isEmpty());
+        cda.select(RESULT).forEach(StrictMainStoppedLabTest::stop);
+        String text = page(cda, entry).body().text();
+        assertTrue(text.contains("stopped") && !text.contains("katkestatud"), text);
     }
 
     /** Each result of the published samples in turn: the word is in the place of its value, and nothing else changes. */
@@ -169,6 +185,11 @@ class StrictMainStoppedLabTest {
 
     /** What is listed of the laboratory in a document whose page has no table for it. */
     private static String listed(String entry, String code, String text, String analysis) throws Exception {
+        return listed(entry, code, text, analysis, "EST");
+    }
+
+    private static String listed(String entry, String code, String text, String analysis, String language)
+            throws Exception {
         String notice = Files.readString(Path.of(StrictMainStoppedLabTest.class
                         .getResource("/org/helex/forge/cda/xsl/strict-pages/cases")
                         .toURI())
@@ -177,8 +198,31 @@ class StrictMainStoppedLabTest {
                 + "</text><entry>" + analysis + "</entry></section></component></structuredBody>";
         Document cda = StrictMainEntriesTest.parsed(
                 notice.replace("</structuredBody>", section).getBytes(StandardCharsets.UTF_8));
+        cda.select("ClinicalDocument > languageCode").remove();
+        cda.selectFirst("ClinicalDocument > code").after("<languageCode code=\"" + language + "\"/>");
         Element heading = page(cda, entry).selectFirst("h4:matchesOwn(^Labor$)");
         return heading == null ? "" : heading.nextElementSibling().text();
+    }
+
+    @Test
+    void theListSaysItInTheLanguageOfTheDocument() throws Exception {
+        String text = "<table><tbody><tr><td>Aone</td><td>301 g/L</td></tr></tbody></table>";
+        for (String entry : List.of("1.0/1.0/main.xsl", "5.1/main.xsl", "8.0/main.xsl")) {
+            assertEquals(
+                    "Paneel Aone Aone: stopped Tekst: This section has a stopped analysis. The text is shown as it is in"
+                            + " the document. Aone | 301 g/L",
+                    listed(entry, "ANA", text, analysis("", "", STOP), "ENG"),
+                    entry);
+            assertEquals(
+                    "Paneel Aone Aone: прервано Tekst: В этом разделе есть прерванный анализ. Текст показан так, как он"
+                            + " записан в документе. Aone | 301 g/L",
+                    listed(entry, "ANA", text, analysis("", "", STOP), "RUS"),
+                    entry);
+            assertEquals(
+                    "Paneel: stopped Aone Aone: 301 g/L",
+                    listed(entry, "ANA", text, analysis(STOP, "", ""), "ENG"),
+                    entry);
+        }
     }
 
     @Test

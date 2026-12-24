@@ -414,11 +414,17 @@ final class StrictDenied {
      * follow its name, by the place of the element that gives the name. The places in a general page are apart, since that
      * page lists findings and visits by itself.
      */
-    private final Map<Integer, String> named = new HashMap<>();
+    private final Map<Integer, State> named = new HashMap<>();
 
-    private final Map<Integer, String> namedElsewhere = new HashMap<>();
+    private final Map<Integer, State> namedElsewhere = new HashMap<>();
 
-    static final String IS_PLANNED = "planeeritud", IS_STOPPED = "katkestatud";
+    /** What is said after a name. */
+    private record State(boolean planned, boolean stopped) {
+        private String in(StrictParts.Words words) {
+            return " (" + (planned ? words.planned : "") + (planned && stopped ? ", " : "")
+                    + (stopped ? words.stopped : "") + ")";
+        }
+    }
 
     /** The sections of examinations, which also stand as observations; an operation or an analysis is a procedure. */
     private static final Set<String> EXAMINATIONS =
@@ -448,21 +454,19 @@ final class StrictDenied {
             boolean nameless = one.code.equals("ANA")
                     || one.codeName.isBlank() && one.originalText.toString().isBlank();
             // In the oldest documents the sample has the name of the parameter; else a result has that above it.
-            if (one.sampled) named.put(one.sample, " (" + IS_PLANNED + ")");
+            if (one.sampled) named.put(one.sample, new State(true, false));
             else if (nameless && above != null) above.resultPlanned = true;
             if (nameless) return;
         }
         boolean examination = procedure || observation && (laboratory || direct && EXAMINATIONS.contains(section));
-        List<String> words = new ArrayList<>();
-        if (examination && (planned || one.resultPlanned)) words.add(IS_PLANNED);
+        planned = examination && (planned || one.resultPlanned);
         // The laboratory tables say themselves what was stopped.
         boolean stopped = one.status.equals("aborted") && !laboratory && !one.code.equals(PREVENTIVE);
-        if (stopped) words.add(IS_STOPPED);
-        if (words.isEmpty() || !(examination || observation || one.name.equals("encounter"))) return;
+        if (!planned && !stopped || !(examination || observation || one.name.equals("encounter"))) return;
         // The general page lists the other statements by name with the word, but its table of diagnoses has only the
         // value.
-        Map<Integer, String> after = examination || one.diagnosis ? named : namedElsewhere;
-        String word = " (" + String.join(", ", words) + ")";
+        Map<Integer, State> after = examination || one.diagnosis ? named : namedElsewhere;
+        var word = new State(planned, stopped);
         if (!examination && observation && !NAMED_FINDINGS.contains(section) && one.valued >= 0) {
             after.put(one.valued, word);
             return;
@@ -492,14 +496,17 @@ final class StrictDenied {
     }
 
     /** The words that follow a name on the page of this entry, by the place of the element that gives the name. */
-    Map<Integer, String> named(StrictCatalogue.Entry entry) {
+    Map<Integer, String> named(StrictCatalogue.Entry entry, StrictParts.Words words) {
         // The dental pages and those of a resuscitation say it themselves.
         if (entry.modules().contains("strict/dental.xsl")
                 || entry.modules().contains("strict/controls-resuscitation.xsl")) return Map.of();
-        if (entry.modules().stream().anyMatch(m -> m.startsWith("strict/controls-main"))) return Map.copyOf(named);
-        Map<Integer, String> all = new HashMap<>(namedElsewhere);
-        all.putAll(named);
-        return all;
+        Map<Integer, State> all = new HashMap<>(named);
+        // The general page lists the others itself.
+        if (entry.modules().stream().noneMatch(m -> m.startsWith("strict/controls-main")))
+            namedElsewhere.forEach(all::putIfAbsent);
+        Map<Integer, String> after = new HashMap<>();
+        all.forEach((place, state) -> after.put(place, state.in(words)));
+        return after;
     }
 
     /** The sections with a table of laboratory results: those of a patient, of a mother and of a newborn child. */

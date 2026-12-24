@@ -245,6 +245,8 @@
   </xsl:template>
   <xsl:variable name="fr:REFUSAL" as="xs:string" select="'Edasisest abist keeldumine'"/>
 
+  <xsl:variable name="fr:PLANNED" as="xs:string" select="fs:word('planeeritud', /)"/>
+  <xsl:variable name="fr:STOPPED" as="xs:string" select="fs:word('katkestatud', /)"/>
   <!-- What the name of a procedure or a medicine would not say: that it did not succeed, is only planned or was broken off. -->
   <xsl:function name="fr:failure" as="xs:string?">
     <xsl:param name="e" as="element()"/>
@@ -253,13 +255,13 @@
         /(if (ns:value) then ns:value ! normalize-space(fr:untagged(fr:value(.))) else $fr:NONE)"/>
     <xsl:variable name="not-yes" select="distinct-values($answers[lower-case(.) != 'jah'])"/>
     <xsl:sequence select="string-join((if (exists($not-yes)) then 'Protseduuri õnnestumine: ' || string-join($not-yes, ', ') else (),
-                                       fr:planned($e), if (fr:status($e) = 'aborted') then 'katkestatud' else ()), ', ')[. != '']"/>
+                                       fr:planned($e), if (fr:status($e) = 'aborted') then $fr:STOPPED else ()), ', ')[. != '']"/>
   </xsl:function>
 
   <!-- A procedure that the page would show as done (HTML policy rule 34). A vaccination that is planned was not given. -->
   <xsl:function name="fr:planned" as="xs:string?">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="'planeeritud'[$e/self::ns:procedure[not(ancestor::ns:section[1]/ns:code/@code = ('IMM', 'DIR', 'REF'))]
+    <xsl:sequence select="$fr:PLANNED[$e/self::ns:procedure[not(ancestor::ns:section[1]/ns:code/@code = ('IMM', 'DIR', 'REF'))]
         and (not(lower-case(normalize-space($e/@moodCode)) = ('', 'evn')) or fr:status($e) = 'new')]"/>
   </xsl:function>
 
@@ -1048,8 +1050,8 @@
     do. So the page can say the same twice.
   -->
   <xsl:variable name="fr:TEXT" as="xs:string" select="'Tekst'"/>
-  <xsl:variable name="fr:DENIED-HERE" as="xs:string" select="'Selles jaotises on eitatud või tühistatud kanne.'"/>
-  <xsl:variable name="fr:AS-WRITTEN" as="xs:string" select="'Tekst on esitatud nii, nagu see on dokumendis.'"/>
+  <xsl:variable name="fr:DENIED-HERE" as="xs:string" select="fs:word('Selles jaotises on eitatud või tühistatud kanne.', /)"/>
+  <xsl:variable name="fr:AS-WRITTEN" as="xs:string" select="fs:word('Tekst on esitatud nii, nagu see on dokumendis.', /)"/>
 
   <!-- The line breaks of the document part its lines, and are all that parts them in many documents. -->
   <xsl:template match="text()" mode="fr:text">
@@ -1132,7 +1134,7 @@
               <xsl:if test="normalize-space($name)"><b><xsl:value-of select="$name || fr:planned($s) ! (' (' || . || ')')"/></b></xsl:if>
               <!-- Over what is listed below it a name has its value, also one that the page shows. -->
               <xsl:variable name="medicine" select="self::ns:substanceAdministration/fr:medicine(.)/normalize-space(fr:untagged(.))"/>
-              <xsl:variable name="said" as="xs:string*" select="($medicine[not(some $text in $lost?text satisfies contains(fr:untagged($text), .))], (if ($below and empty($lost)) then $facts else $lost) ! (?label ! (. || ': ') || ?text), $failure[contains(., 'katkestatud')] ! 'katkestatud', $fr:NONE[fr:unknown($s)], $other ! ('Olek: ' || .), $lost[1] ! fr:other-row($s) ! ($fr:DIFFER || .))"/>
+              <xsl:variable name="said" as="xs:string*" select="($medicine[not(some $text in $lost?text satisfies contains(fr:untagged($text), .))], (if ($below and empty($lost)) then $facts else $lost) ! (?label ! (. || ': ') || ?text), $failure[contains(., $fr:STOPPED)] ! $fr:STOPPED, $fr:NONE[fr:unknown($s)], $other ! ('Olek: ' || .), $lost[1] ! fr:other-row($s) ! ($fr:DIFFER || .))"/>
               <xsl:if test="exists($said)"><xsl:value-of select="(if (normalize-space($name)) then ': ' else '') || string-join($said, '; ')"/></xsl:if>
               <xsl:if test="$below"><ul><xsl:copy-of select="$below"/></ul></xsl:if>
             </li>

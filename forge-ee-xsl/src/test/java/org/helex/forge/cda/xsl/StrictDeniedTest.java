@@ -231,6 +231,14 @@ class StrictDeniedTest {
                     String said = beforeTheRest(cda);
                     sayOtherwise(cda);
                     String otherwise = beforeTheRest(cda);
+                    // One exception: the line after the text table of a referral names the analysis (rule 21).
+                    if (entry.contains("/saatekiri"))
+                        for (Element code :
+                                cda.select("section:has(> code[code=ANA]) > entry > procedure > code[displayName]")) {
+                            String name = code.attr("displayName").strip();
+                            otherwise = otherwise.replace(
+                                    name + ": " + WORDS, name.replaceFirst(" muudetud$", "") + ": " + WORDS);
+                        }
                     entries.add(entry);
                     if (!said.equals(otherwise))
                         left.add(entry + " " + file.getFileName() + " " + how + ": " + difference(said, otherwise));
@@ -751,6 +759,7 @@ class StrictDeniedTest {
                 java.util.Map.of(1, StrictDenied.CANCELLED, 2, "", 3, StrictDenied.DENIED),
                 java.util.Map.of(),
                 java.util.Map.of(),
+                "",
                 Set.of(),
                 new StrictLostMarks().places(),
                 null);

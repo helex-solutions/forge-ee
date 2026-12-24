@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  How the modules with a decision of their own read the status of an entry: in any case of letters, and without the spaces and the
+  How the modules read the status of an entry, and what they say of it.
+
+  The status: in any case of letters, and without the spaces and the
   invisible characters in it, a no-break space too. An entry can have several; each counts, so what one of them withdraws does not hold.
 
   StrictDenied and labs.xsl read it in the same way for the other pages.
@@ -9,11 +11,44 @@
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:fs="urn:forge-strict:status"
+    xmlns:map="http://www.w3.org/2005/xpath-functions/map"
     exclude-result-prefixes="#all">
 
   <xsl:function name="fs:status" as="xs:string*">
     <xsl:param name="entry" as="element()"/>
     <xsl:sequence select="$entry/Q{urn:hl7-org:v3}statusCode/@code/lower-case(replace(., '[\s\p{Z}\p{Cf}]', ''))"/>
+  </xsl:function>
+
+  <!--
+    What a page says of an entry that is no finished fact, by the Estonian words. The one place for all modules; StrictParts
+    has the words that the renderer writes itself, and a test holds the two equal. The English and Russian forms are
+    proposed until a native reader has seen them.
+  -->
+  <xsl:variable name="fs:WORDS" as="map(xs:string, map(xs:string, xs:string))" select="map{
+      'tühistatud': map{'ENG': 'cancelled', 'RUS': 'отменено'},
+      'katkestatud': map{'ENG': 'stopped', 'RUS': 'прервано'},
+      'peatatud': map{'ENG': 'suspended', 'RUS': 'приостановлено'},
+      'planeeritud': map{'ENG': 'planned', 'RUS': 'запланировано'},
+      'tellitud': map{'ENG': 'ordered', 'RUS': 'заказано'},
+      'veel üks tulemus, katkestatud': map{'ENG': 'another result, stopped', 'RUS': 'ещё один результат, прервано'},
+      'Tekst on esitatud nii, nagu see on dokumendis.': map{
+        'ENG': 'The text is shown as it is in the document.',
+        'RUS': 'Текст показан так, как он записан в документе.'},
+      'Selles jaotises on katkestatud analüüs.': map{
+        'ENG': 'This section has a stopped analysis.',
+        'RUS': 'В этом разделе есть прерванный анализ.'},
+      'Selles jaotises on eitatud või tühistatud kanne.': map{
+        'ENG': 'This section has a denied or cancelled entry.',
+        'RUS': 'В этом разделе есть отрицаемая или отменённая запись.'}}"/>
+
+  <!-- These words in the language of the document that the node is in: Estonian, unless it is Russian or English. -->
+  <xsl:function name="fs:word" as="xs:string">
+    <xsl:param name="estonian" as="xs:string"/>
+    <xsl:param name="node" as="node()"/>
+    <xsl:variable name="language" select="upper-case(normalize-space((root($node)/*/Q{urn:hl7-org:v3}languageCode/@code)[1]))"/>
+    <!-- Words that the table does not have are a mistake in a module, so they fail. -->
+    <xsl:variable name="forms" as="map(xs:string, xs:string)" select="$fs:WORDS($estonian)"/>
+    <xsl:sequence select="($forms($language), $estonian)[1]"/>
   </xsl:function>
 
 </xsl:stylesheet>

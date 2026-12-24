@@ -146,14 +146,25 @@ class StrictNarrativeResultsTest {
         }) assertEquals(MORE, below(entry, table(GASES) + unsure), entry + unsure);
         // One that the document has withdrawn, though the narrative still shows it as if it were valid (rule 32).
         String withdrawn = analysis("Vere gaasid", FIO2);
-        assertEquals(
-                WORDS,
-                below(
-                        entry,
-                        table(GASES)
-                                + withdrawn.replace(
-                                        "<effectiveTime", "<statusCode code=\"nullified\"/><effectiveTime")),
-                entry);
+        for (String whole : new String[] {
+            withdrawn.replace("<effectiveTime", "<statusCode code=\"nullified\"/><effectiveTime"),
+            withdrawn.replace("<effectiveTime", "<statusCode code=\"cancelled\"/><effectiveTime"),
+            withdrawn.replace("<procedure", "<procedure negationInd=\"true\""),
+            withdrawn.replace("<procedure", "<procedure nullFlavor=\"UNK\"")
+        }) {
+            assertNotEquals(withdrawn, whole);
+            assertEquals("Vere gaasid: " + WORDS, below(entry, table(GASES) + whole), entry + whole);
+            // One line for each name, and nothing of its results.
+            assertEquals(
+                    "Vere gaasid: " + WORDS + " / Naatrium: " + WORDS,
+                    below(entry, table(GASES) + whole + whole + whole.replace("Vere gaasid", "Naatrium")),
+                    entry + whole);
+            // Without a name there is none to give.
+            assertEquals(
+                    WORDS,
+                    below(entry, table(GASES) + whole.replace("displayName=\"Vere gaasid\"", "")),
+                    entry + whole);
+        }
         for (String result : new String[] {
             withdrawn.replace("completed", "cancelled"),
             withdrawn.replace("completed", "nullified"),

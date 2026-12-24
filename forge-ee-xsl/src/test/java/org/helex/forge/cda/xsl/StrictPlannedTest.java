@@ -110,6 +110,8 @@ class StrictPlannedTest {
         samples().parallelStream().forEach(sample -> {
             try {
                 var done = parsed(sample.cda());
+                // The words follow the language of the document; StrictStoppedStatementsTest looks at the others.
+                done.select("ClinicalDocument > languageCode").attr("code", "EST");
                 var all = examinations(done).stream().filter(which).toList();
                 if (all.isEmpty()) return;
                 int number = 0;

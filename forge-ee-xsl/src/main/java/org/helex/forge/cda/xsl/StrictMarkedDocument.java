@@ -84,6 +84,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private final Map<Integer, String> verdicts;
     private final Map<Integer, Boolean> stopped;
     private final Map<Integer, String> named;
+    private final char[] stoppedWord;
     private final Set<String> codes;
     private final Predicate<String> selected;
     private final StrictLostMarks.Places lost;
@@ -134,6 +135,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         this.verdicts = marked.verdicts();
         this.stopped = marked.stopped();
         this.named = marked.named();
+        this.stoppedWord = marked.stoppedWord().toCharArray();
         this.codes = marked.codes();
         this.selected = selected;
         this.lost = marked.lost();
@@ -164,7 +166,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             if (halted++ == 0) {
                 word = stopped.get(ordinal);
                 if (word) super.startElement(uri, localName, qName, new AttributesImpl());
-                if (word) super.characters(STOPPED, 0, STOPPED.length);
+                if (word) super.characters(stoppedWord, 0, stoppedWord.length);
             }
             return;
         }
@@ -225,9 +227,6 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             with.addAttribute(StrictDenied.NAMESPACE, "verdict", "forge-strict:verdict", "CDATA", verdict);
         return with;
     }
-
-    /** What the tables of {@code strict/labs.xsl} write for a stopped result; {@code strict/units.xsl} looks for it. */
-    private static final char[] STOPPED = "katkestatud".toCharArray();
 
     /** What a statement has of its author, its source and its place; these stay when it gives way. */
     private static final Set<String> SOURCE = Set.of("author", "performer", "informant", "reference");

@@ -312,7 +312,7 @@ public final class CdaStylesheets {
         }
         var verdicts = input.denied().verdicts();
         var stopped = input.denied().stopped(entry);
-        var named = input.denied().named(entry);
+        var named = input.denied().named(entry, StrictParts.Words.of(input.language()));
         if (elements.isEmpty()
                 && verdicts.isEmpty()
                 && named.isEmpty()
@@ -329,6 +329,7 @@ public final class CdaStylesheets {
                 verdicts,
                 stopped,
                 named,
+                StrictParts.Words.of(input.language()).stopped,
                 denied.isEmpty() ? Set.of() : StrictDenied.literals(entry),
                 input.lost(),
                 signs);

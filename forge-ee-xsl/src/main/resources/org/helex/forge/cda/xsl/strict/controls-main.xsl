@@ -525,7 +525,7 @@
     <xsl:if test="not($refused or $replaced) or . is $title or .//tr[. is $title]"><xsl:next-match/></xsl:if>
     <xsl:if test=". is $title">
       <xsl:for-each select="$lines"><tr><td><xsl:copy-of select="node()"/><xsl:value-of select="fm:tag('decision')"/></td></tr></xsl:for-each>
-      <!-- The text can still name the country and the dates of a consent that has the words (product owner, 2026-12-23). -->
+      <!-- The text can still name the country and the dates of a consent that has the words (provisional, for the clinical owner). -->
       <xsl:if test="$unclear and (exists($text) or ../tr[$is-text(.)][matches(., '[^\s\p{Zs}]')])"><tr><td><xsl:value-of select="$fm:AS-WRITTEN"/></td></tr></xsl:if>
       <xsl:for-each select="$text"><tr><td class="rowValue"><xsl:copy-of select="node()"/><xsl:value-of select="fm:tag('whole')"/></td></tr></xsl:for-each>
     </xsl:if>
@@ -941,26 +941,28 @@
     writes the same after the name of an operation, an examination or an analysis before the page is drawn (HTML policy rule
     34). A stopped medicine was taken. The laboratory table and the preventive treatment of an infection say it themselves.
   -->
+  <xsl:variable name="fm:PLANNED" as="xs:string" select="fs:word('planeeritud', /)"/>
+  <xsl:variable name="fm:STOPPED" as="xs:string" select="fs:word('katkestatud', /)"/>
+  <xsl:variable name="fm:PAUSED" as="xs:string" select="fs:word('peatatud', /)"/>
   <xsl:function name="fm:state" as="xs:string">
     <xsl:param name="e" as="element()"/>
     <xsl:variable name="status" select="fs:status($e)"/>
     <xsl:variable name="stopped" as="xs:boolean" select="$status = 'aborted' and ($fm:DENTAL or not($e/self::ns:substanceAdministration or $e/self::ns:supply
         or fm:section-code($e) = $fm:LABORATORY or $e/ns:code/@code = '171074006'))"/>
-    <xsl:variable name="words" select="'planeeritud'[$fm:DENTAL and ($e/@moodCode != 'EVN' or $status = 'new')], 'katkestatud'[$stopped], 'peatatud'[$fm:DENTAL and $status = ('held', 'suspended')]"/>
+    <xsl:variable name="words" select="$fm:PLANNED[$fm:DENTAL and ($e/@moodCode != 'EVN' or $status = 'new')], $fm:STOPPED[$stopped], $fm:PAUSED[$fm:DENTAL and $status = ('held', 'suspended')]"/>
     <xsl:variable name="said" select="$e/(ns:code[1] | ns:value)/(@displayName | ns:originalText)[matches(., '\([^()]*\)\s*$')] ! tokenize(replace(., '^.*\(|\)\s*$', '', 's'), ', ')"/>
     <xsl:sequence select="$words[not(. = $said)] => string-join(', ') => replace('^(.+)$', ' ($1)')"/>
   </xsl:function>
   <!-- The words that the renderer wrote after a name, on a page that does not show the name. -->
   <xsl:function name="fm:marked" as="xs:boolean">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="exists($e/ns:code[1]/(@displayName | ns:originalText)[matches(., '\((planeeritud|katkestatud|planeeritud, katkestatud)\)\s*$')])"/>
+    <xsl:sequence select="exists($e/ns:code[1]/(@displayName | ns:originalText)[some $words in ($fm:PLANNED, $fm:STOPPED, $fm:PLANNED || ', ' || $fm:STOPPED) satisfies ends-with(normalize-space(.), '(' || $words || ')')])"/>
   </xsl:function>
   <!--
     A laboratory analysis or parameter that was stopped, when no result says so: the renderer writes the word in place of the
     value of a stopped result before the page is drawn (HTML policy, laboratory results). The finished results of a stopped
     analysis stay, so its own line says it.
   -->
-  <xsl:variable name="fm:STOPPED" as="xs:string" select="'katkestatud'"/>
   <xsl:function name="fm:says-stopped" as="xs:boolean">
     <xsl:param name="results" as="element()*"/>
     <xsl:sequence select="$results/ns:value ! normalize-space(.) = $fm:STOPPED"/>
@@ -1149,10 +1151,10 @@
     nor in the entries, or has a deleted text that the page does not show, all of that table, list or paragraph, with its headings. In a section with a denied or cancelled entry all
     of it: the text can say in its own words why, or give the entry as a fact, which the sentence before it lets the reader see.
   -->
-  <xsl:variable name="fm:AS-WRITTEN" as="xs:string" select="'Tekst on esitatud nii, nagu see on dokumendis.'"/>
+  <xsl:variable name="fm:AS-WRITTEN" as="xs:string" select="fs:word('Tekst on esitatud nii, nagu see on dokumendis.', /)"/>
   <!-- The text can have the value of a result that was stopped. -->
-  <xsl:variable name="fm:TEXT-OF-STOPPED" as="xs:string" select="'Selles jaotises on katkestatud analüüs. ' || $fm:AS-WRITTEN"/>
-  <xsl:variable name="fm:TEXT-OF-DENIED" as="xs:string" select="'Selles jaotises on eitatud või tühistatud kanne. ' || $fm:AS-WRITTEN"/>
+  <xsl:variable name="fm:TEXT-OF-STOPPED" as="xs:string" select="fs:word('Selles jaotises on katkestatud analüüs.', /) || ' ' || $fm:AS-WRITTEN"/>
+  <xsl:variable name="fm:TEXT-OF-DENIED" as="xs:string" select="fs:word('Selles jaotises on eitatud või tühistatud kanne.', /) || ' ' || $fm:AS-WRITTEN"/>
   <xsl:template name="fm:section-text">
     <xsl:param name="shown" as="map(*)" tunnel="yes" select="map{}"/>
     <!-- Every line of it, also one that the page has or an entry says. -->
@@ -1277,7 +1279,7 @@
           <xsl:variable name="unnamed" select="if ($kind) then not(fm:is-of-kind($name, $facts, $headings)) else $name != '' and empty(($facts[not(?label = 'Aeg')], .//*[fm:is-statement(.)])) and not($names ! $shown(.) = true())
               or ns:code[1]/ns:originalText[normalize-space(.)] and not($shown(fm:text-key(ns:code[1]/ns:originalText[1])))"/>
           <xsl:variable name="state" select="fm:state(.)"/>
-          <xsl:if test="exists(($lost, $below)) or $unnamed or fm:is-no(.) or fm:stopped-unsaid(.) or matches($state, 'katkestatud|peatatud') or fm:marked(.) and not($names ! $shown(.) = true())">
+          <xsl:if test="exists(($lost, $below)) or $unnamed or fm:is-no(.) or fm:stopped-unsaid(.) or contains($state, $fm:STOPPED) or contains($state, $fm:PAUSED) or fm:marked(.) and not($names ! $shown(.) = true())">
             <li>
               <xsl:if test="$name or $state"><b><xsl:value-of select="$name || $state"/></b></xsl:if>
               <!-- Over what is listed below it a name has its value, also one that the page shows. -->
