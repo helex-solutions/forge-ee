@@ -258,10 +258,11 @@
                                        fr:planned($e), if (fr:status($e) = 'aborted') then $fr:STOPPED else ()), ', ')[. != '']"/>
   </xsl:function>
 
-  <!-- A procedure that the page would show as done (HTML policy rule 34). A vaccination that is planned was not given. -->
+  <!-- A procedure or an observation that the page would show as done (HTML policy rule 34). A vaccination that is planned was not given.
+       The advice to a patient who stays at home (21.1) is a request in every document. -->
   <xsl:function name="fr:planned" as="xs:string?">
     <xsl:param name="e" as="element()"/>
-    <xsl:sequence select="$fr:PLANNED[$e/self::ns:procedure[not(ancestor::ns:section[1]/ns:code/@code = ('IMM', 'DIR', 'REF'))]
+    <xsl:sequence select="$fr:PLANNED[$e/(self::ns:procedure[not(ancestor::ns:section[1]/ns:code/@code = 'IMM')] | self::ns:observation[not(ns:interpretationCode/@code = '21.1')])[not(ancestor::ns:section[1]/ns:code/@code = ('DIR', 'REF'))]
         and (not(lower-case(replace($e/@moodCode, '[\s\p{Z}\p{Cf}]', '')) = ('', 'evn')) or fr:status($e) = 'new')]"/>
   </xsl:function>
 
@@ -307,8 +308,8 @@
   </xsl:template>
 
   <!-- The way of transport stands with its name and its value. -->
-  <xsl:template match="ns:section[ns:code/@code = 'TRANSP']//ns:observation[fr:status(.) = 'aborted']/ns:interpretationCode/@displayName" mode="fr:page">
-    <xsl:attribute name="displayName" select=". || ' (' || $fr:STOPPED || ')'"/>
+  <xsl:template match="ns:section[ns:code/@code = 'TRANSP']//ns:observation[fr:planned(.) or fr:status(.) = 'aborted']/ns:interpretationCode/@displayName" mode="fr:page">
+    <xsl:attribute name="displayName" select=". || ' (' || (fr:planned(../..), $fr:STOPPED)[1] || ')'"/>
   </xsl:template>
 
   <!-- The name that the page writes of a medicine. -->
@@ -1133,8 +1134,9 @@
               and not($names/@code = ('12.14', '12.16') and $s/ancestor::ns:section[1]/ns:code/@code = 'CPR')
               and (self::ns:procedure or empty(($facts, .//*[fr:is-statement(.)])))
               or exists(($names, ns:code)/ns:originalText[normalize-space(.)][not($shown(@fr-id || 't'))])"/>
+          <!-- Beside the name of an observation the page has no place for it, but for the way of transport and those with a time. -->
           <xsl:variable name="other" select="ns:statusCode/@code[not(lower-case(replace(., '[\s\p{Z}\p{Cf}]', '')) = ('', 'active', 'completed', 'new', 'normal', 'aborted'))]/string()"/>
-          <xsl:if test="exists(($lost, $below, $other)) or $unnamed or ($failure and not($shown($names/@fr-id || 'n'))) or fr:unknown(.) and not($named-there)">
+          <xsl:if test="exists(($lost, $below, $other)) or $unnamed or ($failure and (not($shown($names/@fr-id || 'n')) or self::ns:observation[not(fr:kind(.) or ancestor::ns:section[1]/ns:code/@code = 'TRANSP')])) or fr:unknown(.) and not($named-there)">
             <li>
               <xsl:if test="normalize-space($name)"><b><xsl:value-of select="$name || fr:planned($s) ! (' (' || . || ')')"/></b></xsl:if>
               <!-- Over what is listed below it a name has its value, also one that the page shows. -->
