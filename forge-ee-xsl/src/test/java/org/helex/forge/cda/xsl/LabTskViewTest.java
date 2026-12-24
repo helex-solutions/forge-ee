@@ -292,6 +292,25 @@ class LabTskViewTest {
                 strict(version, "statuses"));
     }
 
+    /** Product owner, 2026-12-24: the word for what was stopped is no value, so it has no mark on either description. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aStoppedResultHasNoMark(String version) throws Exception {
+        String statuses = string(document(version, "statuses"));
+        assertTrue(statuses.contains("<statusCode code=\"active\"/>"));
+        assertTrue(words(bytes(statuses), 0).contains("1 main ordered: tellitud (!), mmol/L, 3.5 - 7.5"));
+        var lines = words(bytes(statuses.replace("code=\"active\"", "code=\"aborted\"")), 0);
+        assertTrue(lines.contains("1 main ordered: katkestatud, mmol/L, 3.5 - 7.5"), lines + "");
+        // By its own status, in an analysis that was finished.
+        String results = string(document(version, "several-results"));
+        lines = words(
+                bytes(results.replaceFirst(
+                        "(<value [^>]*value=\"9\")",
+                        java.util.regex.Matcher.quoteReplacement("<statusCode code=\"aborted\"/>") + "$1")),
+                0);
+        assertTrue(lines.contains("1 two answers: katkestatud, mmol/L, 3.5 - 7.5"), lines + "");
+    }
+
     /** Product owner, 2026-12-16: every result of an analysis, where the page shows the first alone. */
     @ParameterizedTest
     @CsvSource({"8.0,Märkus", "9.0,Tulemuse märkus"})

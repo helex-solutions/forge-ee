@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * A laboratory result that was stopped (status {@code aborted}) says so in place of its value in the older tables too,
- * whose published pages show it like a finished one (provisional, for the clinical owner).
+ * whose published pages show it like a finished one (product owner, 2026-12-24).
  */
 class StrictStoppedLabTest {
     private static final String WORD = "katkestatud", LOST = "[ei saa töödelda]";
@@ -132,9 +132,8 @@ class StrictStoppedLabTest {
                 var before = cells(finished);
                 var lines = lines(page);
                 if (kind == Kind.NEWER) {
-                    // It reads the status itself, and marks the word by the value that it hides.
-                    if (cells.stream().filter((WORD + " (!)")::equals).count() < 5)
-                        faults.add(where + "without a mark: " + cells);
+                    // It reads the status itself. The word is no value, so it has no mark either.
+                    if (cells.stream().filter(WORD::equals).count() != 8) faults.add(where + "with a mark: " + cells);
                     if (cells.stream().filter(c -> c.contains("g/L")).count()
                             != before.stream().filter(c -> c.contains("g/L")).count())
                         faults.add(where + "without a unit: " + cells);

@@ -663,7 +663,7 @@
 
   <!--
     Whether a result was broken off by its own status, in an analysis that was not. It says so in place of its value, as the
-    analysis does (product owner, 2026-12-23); the results beside it stay.
+    analysis does (product owner, 2026-12-23), without a mark (2026-12-24); the results beside it stay.
   -->
   <xsl:function name="fl:broken-off" as="xs:boolean">
     <xsl:param name="v" as="element()?"/>
@@ -1309,7 +1309,7 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:for-each select="if (empty($part) and exists($values)) then fl:single($results, 'lab results') else $results">
-              <fl:result value="{fl:told-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="false" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
+              <fl:result value="{fl:told-value(.)}" normal="{$status != 'nullified' and (fl:broken-off(.) or fl:normal($refs, .))}" bold="false" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
             </xsl:for-each>
           </xsl:otherwise>
         </xsl:choose>
@@ -1410,7 +1410,7 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:for-each select="$results">
-              <fl:result value="{fl:told-value(.)}" normal="{$status != 'nullified' and fl:normal($refs, .)}" bold="{fl:bold(.)}" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
+              <fl:result value="{fl:told-value(.)}" normal="{$status != 'nullified' and (fl:broken-off(.) or fl:normal($refs, .))}" bold="{fl:bold(.)}" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
             </xsl:for-each>
           </xsl:otherwise>
         </xsl:choose>
@@ -1441,14 +1441,15 @@
     A level-1 or level-2 analysis with a status. The script returns [STATUS_TEXT[status]] here, a bare string where its
     template reads {value, normal}, so the published page shows "undefined", flagged abnormal. Shown instead as level 3
     shows a status: the status text in place of the results, flagged unless the status is not nullified and the value
-    the level would show is normal against the level's reference values (owner decision, 2026-12-16).
+    the level would show is normal against the level's reference values (owner decision, 2026-12-16). A stopped one is
+    never flagged, since the word is no value (product owner, 2026-12-24).
   -->
   <xsl:template name="fl:status-result">
     <xsl:param name="status" as="xs:string"/>
     <xsl:param name="refs" as="element()*"/>
     <xsl:param name="values" as="element()*"/>
     <xsl:variable name="v" select="fl:single($values, 'lab results')"/>
-    <fl:result value="{$fl:STATUS($status)}" normal="{$status != 'nullified' and fl:normal($refs, $v)}" bold="false"/>
+    <fl:result value="{$fl:STATUS($status)}" normal="{$status = 'aborted' or $status != 'nullified' and fl:normal($refs, $v)}" bold="false"/>
   </xsl:template>
 
   <xsl:template name="fl:level3">
@@ -1513,7 +1514,7 @@
             <xsl:variable name="v" select="fl:single($results, 'lab results')"/>
             <!-- Without a result there is none to compare. The page flags the empty cell beside a reference; nobody sees it. -->
             <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:told-value($v)}"
-                normal="{$status != 'nullified' and (if (empty($v) and not(map:contains($fl:STATUS, $status))) then empty($refs) else fl:normal($refs, $v))}" bold="false"
+                normal="{$status = 'aborted' or fl:broken-off($v) or $status != 'nullified' and (if (empty($v) and not(map:contains($fl:STATUS, $status))) then empty($refs) else fl:normal($refs, $v))}" bold="false"
                 beside="{if (empty($v) or fl:broken-off($v) or map:contains($fl:STATUS, $status)) then '' else fl:beside($refs, $v)}"/>
           </xsl:otherwise>
         </xsl:choose>
