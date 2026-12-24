@@ -1138,7 +1138,7 @@
 
   <!--
     The results of a row, or one that stands for the unprocessable words. Without a reference that can be shown nobody
-    can say that a result is normal, and one without a mark reads as normal. A cancelled one is marked in any case.
+    can say that a result is normal, and one without a mark reads as normal. Beside the word for a cancelled one there is nothing to compare.
   -->
   <xsl:function name="fl:judged" as="element(fl:result)*">
     <xsl:param name="results" as="element(fl:result)*"/>
@@ -1298,7 +1298,7 @@
         <xsl:sequence select="if ($status = 'nullified') then () else fl:nothing-below($inner)"/>
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
-          <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="false" bold="false"/></xsl:when>
+          <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="true" bold="false"/></xsl:when>
           <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="map:contains($fl:STATUS, $status)">
             <xsl:call-template name="fl:status-result">
@@ -1309,7 +1309,7 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:for-each select="if (empty($part) and exists($values)) then fl:single($results, 'lab results') else $results">
-              <fl:result value="{fl:told-value(.)}" normal="{$status != 'nullified' and (fl:broken-off(.) or fl:normal($refs, .))}" bold="false" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
+              <fl:result value="{fl:told-value(.)}" normal="{fl:broken-off(.) or fl:normal($refs, .)}" bold="false" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
             </xsl:for-each>
           </xsl:otherwise>
         </xsl:choose>
@@ -1399,7 +1399,7 @@
         <xsl:sequence select="if ($status = 'nullified') then () else fl:nothing-below($inner)"/>
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
-          <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="false" bold="false"/></xsl:when>
+          <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="true" bold="false"/></xsl:when>
           <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:when test="map:contains($fl:STATUS, $status)">
             <xsl:call-template name="fl:status-result">
@@ -1410,7 +1410,7 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:for-each select="$results">
-              <fl:result value="{fl:told-value(.)}" normal="{$status != 'nullified' and (fl:broken-off(.) or fl:normal($refs, .))}" bold="{fl:bold(.)}" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
+              <fl:result value="{fl:told-value(.)}" normal="{fl:broken-off(.) or fl:normal($refs, .)}" bold="{fl:bold(.)}" beside="{if (fl:broken-off(.)) then '' else fl:beside($refs, .)}"/>
             </xsl:for-each>
           </xsl:otherwise>
         </xsl:choose>
@@ -1440,16 +1440,16 @@
   <!--
     A level-1 or level-2 analysis with a status. The script returns [STATUS_TEXT[status]] here, a bare string where its
     template reads {value, normal}, so the published page shows "undefined", flagged abnormal. Shown instead as level 3
-    shows a status: the status text in place of the results, flagged unless the status is not nullified and the value
-    the level would show is normal against the level's reference values (owner decision, 2026-12-16). A stopped one is
-    never flagged, since the word is no value (product owner, 2026-12-24).
+    shows a status: the status text in place of the results. An ordered one is flagged unless the value the level would
+    show is normal against the level's reference values (owner decision, 2026-12-16). A stopped or a cancelled one is
+    never flagged, since the word is no value (product owner, 2026-12-24); a cancelled one does not come here.
   -->
   <xsl:template name="fl:status-result">
     <xsl:param name="status" as="xs:string"/>
     <xsl:param name="refs" as="element()*"/>
     <xsl:param name="values" as="element()*"/>
     <xsl:variable name="v" select="fl:single($values, 'lab results')"/>
-    <fl:result value="{$fl:STATUS($status)}" normal="{$status = 'aborted' or $status != 'nullified' and fl:normal($refs, $v)}" bold="false"/>
+    <fl:result value="{$fl:STATUS($status)}" normal="{$status = 'aborted' or fl:normal($refs, $v)}" bold="false"/>
   </xsl:template>
 
   <xsl:template name="fl:level3">
@@ -1508,13 +1508,13 @@
         <xsl:sequence select="if ($status = 'nullified') then () else fl:nothing-below($inner)"/>
         <xsl:choose>
           <!-- "Cancelled" can be read whatever the results are. -->
-          <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="false" bold="false"/></xsl:when>
+          <xsl:when test="$status = 'nullified'"><fl:result value="{$fl:STATUS($status)}" normal="true" bold="false"/></xsl:when>
           <xsl:when test="empty($read)"><fl:result unshown="true"/></xsl:when>
           <xsl:otherwise>
             <xsl:variable name="v" select="fl:single($results, 'lab results')"/>
             <!-- Without a result there is none to compare. The page flags the empty cell beside a reference; nobody sees it. -->
             <fl:result value="{if (map:contains($fl:STATUS, $status)) then $fl:STATUS($status) else fl:told-value($v)}"
-                normal="{$status = 'aborted' or fl:broken-off($v) or $status != 'nullified' and (if (empty($v) and not(map:contains($fl:STATUS, $status))) then empty($refs) else fl:normal($refs, $v))}" bold="false"
+                normal="{$status = 'aborted' or fl:broken-off($v) or (if (empty($v) and not(map:contains($fl:STATUS, $status))) then empty($refs) else fl:normal($refs, $v))}" bold="false"
                 beside="{if (empty($v) or fl:broken-off($v) or map:contains($fl:STATUS, $status)) then '' else fl:beside($refs, $v)}"/>
           </xsl:otherwise>
         </xsl:choose>
