@@ -150,7 +150,7 @@ class StrictAttributeResultsTest {
     private static final String LATER = "<effectiveTime value=\"201405171030\"/>";
 
     /** A document with a lab section for each entry. */
-    private static Map<String, Document> laboratories() throws Exception {
+    static Map<String, Document> laboratories() throws Exception {
         var documents = new TreeMap<String, Document>();
         for (StrictPages.Page page : pages()) {
             var document = document(page);

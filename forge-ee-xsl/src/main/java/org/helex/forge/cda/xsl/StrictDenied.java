@@ -184,6 +184,13 @@ final class StrictDenied {
         int substancesLost;
         /** How many of these were not given, and are neither denied nor unknown. */
         int substancesNotGiven;
+        /** Its values, those of the observations below it, and those that are the result of the analysis itself. */
+        final List<Integer> values = new ArrayList<>();
+
+        final List<Integer> below = new ArrayList<>();
+        final List<Integer> itself = new ArrayList<>();
+        /** Whether its sample has a name, which is that of a parameter in the oldest documents. */
+        boolean sampled;
 
         Open(int element, String name) {
             this.element = element;
@@ -194,6 +201,10 @@ final class StrictDenied {
     private final Deque<Open> open = new ArrayDeque<>();
     private final List<Statement> statements = new ArrayList<>();
     private final Map<Integer, String> verdicts = new HashMap<>();
+    /** The values of the laboratory results that were stopped, each with whether it is the first of its result. */
+    private final Map<Integer, Boolean> stopped = new HashMap<>();
+
+    private final Set<Integer> first = new HashSet<>();
     /** Of several status codes the last of these counts: what one of them withdraws does not hold. */
     private static final List<String> ENDED = List.of("held", "aborted", "cancelled", "nullified");
 
@@ -224,8 +235,10 @@ final class StrictDenied {
         if (open.size() == 1 && one.name.equals("templateId")) {
             String type = value(attributes, "extension");
             // The stylesheets read the first extension that there is, also when an earlier template has none.
-            if (version == null && attributes.getValue("", "extension") != null)
+            if (version == null && attributes.getValue("", "extension") != null) {
                 version = type.isEmpty() ? "" : type.substring(type.length() - 1);
+                number = type.substring(type.lastIndexOf('.') + 1).strip();
+            }
             if (type.startsWith(TYPE) && type.length() >= TYPE.length() + 3) {
                 type = type.substring(TYPE.length(), TYPE.length() + 3);
                 consent |= CONSENTS.contains(type);
@@ -234,7 +247,16 @@ final class StrictDenied {
         }
         // The place of a finding says that there is one.
         if (one.name.equals("targetSiteCode") && parent != null) parent.told |= says(attributes);
+        if (one.name.equals("code")
+                && parent != null
+                && parent.name.equals("specimenPlayingEntity")
+                && !value(attributes, "displayName").isBlank())
+            open.stream().filter(o -> STATEMENTS.contains(o.name)).findFirst().ifPresent(o -> o.sampled = true);
         if (one.name.equals("value")) {
+            if (parent != null && parent.name.equals("observation")) {
+                if (parent.values.isEmpty()) first.add(element);
+                parent.values.add(element);
+            }
             one.value = says(attributes);
             if (parent != null)
                 parent.named |= !value(attributes, "displayName").isBlank();
@@ -280,6 +302,7 @@ final class StrictDenied {
             if (section == null && round.name.equals("section")) section = round.code;
         }
         if (section == null) return;
+        if (LABORATORY.contains(section)) stopped(one, above);
         Read kind = new Read(section, one.name, section.equals("REASON") ? "" : one.code);
         boolean direct = parent.name.equals("entry");
         boolean substance = one.name.equals("substanceAdministration");
@@ -339,6 +362,26 @@ final class StrictDenied {
         if (substance && above != null) {
             above.substances++;
             if (denied || cancelled || otherwise) above.substancesLost++;
+        }
+    }
+
+    /** The sections with a table of laboratory results: those of a patient, of a mother and of a newborn child. */
+    private static final Set<String> LABORATORY = Set.of("ANA", "MANA", "BANA");
+
+    /**
+     * Notes the values of a result that was stopped, by its own status or that of its parameter; that of an analysis
+     * counts for its own result alone, and the results of its parameters stay.
+     */
+    private void stopped(Open one, Open above) {
+        boolean result = one.name.equals("observation");
+        if (one.status.equals("aborted"))
+            for (List<Integer> values : result ? List.of(one.values, one.below) : List.of(one.itself))
+                for (Integer value : values) stopped.put(value, first.contains(value));
+        if (!result || above == null) return;
+        if (above.name.equals("observation")) above.below.addAll(one.values);
+        else if (one.code.equals("ANA") && !one.sampled) {
+            above.itself.addAll(one.values);
+            above.itself.addAll(one.below);
         }
     }
 
@@ -464,8 +507,28 @@ final class StrictDenied {
     /** The last character of the document's first template that has an extension. */
     private String version;
 
+    /** What stands after its last point. */
+    private String number = "";
+
     /** The codes of the document itself. */
     private final Set<String> codes = new HashSet<>();
+
+    /**
+     * The values in whose place an older laboratory table says that the result was stopped. The table of
+     * {@code strict/labs.xsl} reads the status itself, and that of a narrative reads no result.
+     */
+    Map<Integer, Boolean> stopped(StrictCatalogue.Entry entry) {
+        boolean digit = version != null && version.matches("[0-9]");
+        boolean older = entry.modules().contains("strict/units.xsl")
+                && (!showsStatus(entry)
+                        || oldestTable(entry)
+                        || entry.name().endsWith("/synniepikriis.xsl") && digit && Integer.parseInt(version) < 4
+                        // These answers read the whole number of the version, so 10 is not 0.
+                        || entry.name().endsWith("/vastusSaatekirjale.xsl") && number.matches("0*[0-2]"));
+        boolean narrative = entry.name().endsWith("/saatekiri.xsl")
+                && (showsStatus(entry) || digit && Integer.parseInt(version) < 3);
+        return older && !narrative ? Map.copyOf(stopped) : Map.of();
+    }
 
     private boolean oldestTable(StrictCatalogue.Entry entry) {
         if (entry.name().equals("9.0/saatekiri.xsl")) return codes.stream().anyMatch(NARRATIVE_TABLE::contains);

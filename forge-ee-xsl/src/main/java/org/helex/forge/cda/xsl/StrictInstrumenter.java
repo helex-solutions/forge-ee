@@ -486,7 +486,7 @@ final class StrictInstrumenter {
         apart.setAttribute(
                 "select",
                 "string(" + UNITS + "other-units($referents[1], $andmed) or " + UNITS + "in-words($referents[1])"
-                        + " or " + UNITS + "other-reference($andmed)"
+                        + " or " + UNITS + "other-reference($andmed) or " + UNITS + "says-stopped($andmed/..)"
                         + (numbers ? " or " + UNITS + "no-comparison($referents[1], $andmed)" : "") + ")");
         site.getParentNode().insertBefore(apart, choose);
         String otherUnits = "$forge-apart = 'true'";
@@ -715,8 +715,10 @@ final class StrictInstrumenter {
             fromTheDatedDocument(site, data.isEmpty());
             refuseWhen(next, undated, "a lab result without one time that its table is ordered by");
             writeDated(table(site), read);
-            writeAfterTable(
-                    table(site), data + "urn:entry//urn:observation[urn:value[" + SAYS + "]] except (" + read + ")");
+            writeLost(
+                    table(site),
+                    data.isEmpty() ? "." : "$data",
+                    data + "urn:entry//urn:observation[urn:value[" + SAYS + "]] except (" + read + ")");
             return false;
         }
         // Neither is allowed in a document: the page would write the results of one analysis below another, or twice.
@@ -953,18 +955,30 @@ final class StrictInstrumenter {
         line.appendChild(text);
         more.appendChild(line);
         table.getParentNode().insertBefore(more, table.getNextSibling());
+        // That text can show a stopped result like a finished one.
+        writeLines(table, UNITS + "stopped-lines($data, $data/urn:entry//urn:observation)");
         writeAfterTable(table, UNITS + "narrative-lost($data)");
     }
 
     private static void writeUnplaced(Element table, String sections, String by) {
-        writeAfterTable(table, UNITS + "unplaced(" + sections + ", '" + by + "')");
+        writeLost(table, sections, UNITS + "unplaced(" + sections + ", '" + by + "')");
+    }
+
+    /** After a lab table, a line for each result of these sections that has no place in it, and for what was stopped. */
+    private static void writeLost(Element table, String sections, String lost) {
+        writeLines(table, UNITS + "stopped-lines(" + sections + ", " + lost + ")");
+        writeAfterTable(table, "(" + lost + ")[not(" + UNITS + "says-stopped(.))]");
     }
 
     /** After a table for the oldest documents, a line for each result that stands there under the date of the document. */
     private static void writeDated(Element table, String results) {
+        writeLines(table, UNITS + "dated-lines(" + results + ")");
+    }
+
+    private static void writeLines(Element table, String lines) {
         Document doc = table.getOwnerDocument();
         Element each = doc.createElementNS(XSL, "xsl:for-each");
-        each.setAttribute("select", UNITS + "dated-lines(" + results + ")");
+        each.setAttribute("select", lines);
         Element line = doc.createElementNS(null, "p");
         Element text = doc.createElementNS(XSL, "xsl:value-of");
         text.setAttribute("select", ".");

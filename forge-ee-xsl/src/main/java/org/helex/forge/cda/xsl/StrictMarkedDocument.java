@@ -24,6 +24,9 @@ import org.xml.sax.helpers.XMLFilterImpl;
  * 26) each name, code, value, unit and text has the mark. A code that the stylesheet names stays, since the page decides by
  * it whether it draws the statement at all; so do dates, authors and sources. An element of the header is never changed.
  *
+ * <p>A laboratory result that was stopped has the word for it in place of its value, where the page has an older table,
+ * which does not look at the status.
+ *
  * <p>In a text of a section it also writes the signs of {@link StrictLostMarks}. A text that the document marks as deleted
  * is one of them alone, so no page can draw it, copy it or read it for an entry that refers to it.
  */
@@ -79,6 +82,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private final Map<Integer, Boolean> denied;
     private final Set<Integer> unanswered;
     private final Map<Integer, String> verdicts;
+    private final Map<Integer, Boolean> stopped;
     private final Set<String> codes;
     private final Predicate<String> selected;
     private final StrictLostMarks.Places lost;
@@ -105,6 +109,10 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private int all;
     /** How many are open in it from one that says who, when or where from, itself included. */
     private int source;
+    /** How many are open from the value of a stopped result, itself included, and whether the word is in it. */
+    private int halted;
+
+    private boolean word;
     /** How many are open from a result or a reference of the laboratory in it, itself included. */
     private int result;
 
@@ -123,6 +131,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         this.denied = marked.denied();
         this.unanswered = marked.unanswered();
         this.verdicts = marked.verdicts();
+        this.stopped = marked.stopped();
         this.codes = marked.codes();
         this.selected = selected;
         this.lost = marked.lost();
@@ -149,6 +158,14 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             sections.push(String.valueOf(attributes.getValue("", "code")));
         }
         open.push(localName);
+        if (halted > 0 || statement == 0 && stopped.containsKey(ordinal)) {
+            if (halted++ == 0) {
+                word = stopped.get(ordinal);
+                if (word) super.startElement(uri, localName, qName, new AttributesImpl());
+                if (word) super.characters(STOPPED, 0, STOPPED.length);
+            }
+            return;
+        }
         if (statement > 0 || denied.containsKey(ordinal)) {
             if (denied.getOrDefault(ordinal, false) && all == 0) all = statement + 1;
             statement++;
@@ -195,6 +212,9 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             with.addAttribute(StrictDenied.NAMESPACE, "verdict", "forge-strict:verdict", "CDATA", verdict);
         return with;
     }
+
+    /** What the tables of {@code strict/labs.xsl} write for a stopped result; {@code strict/units.xsl} looks for it. */
+    private static final char[] STOPPED = "katkestatud".toCharArray();
 
     /** What a statement has of its author, its source and its place; these stay when it gives way. */
     private static final Set<String> SOURCE = Set.of("author", "performer", "informant", "reference");
@@ -277,6 +297,10 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         if (deleted > 0) deleted--;
         open.pop();
         if (localName.equals("section")) sections.pop();
+        if (halted > 0) {
+            if (--halted == 0 && word) super.endElement(uri, localName, qName);
+            return;
+        }
         if (statement > 0) {
             if (all == statement) all = 0;
             statement--;
@@ -303,6 +327,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
 
     @Override
     public void characters(char[] ch, int start, int length) throws SAXException {
+        if (halted > 0) return;
         if (statement > 0) {
             if (result > 0) return;
             if (source > 0 || new String(ch, start, length).isBlank()) super.characters(ch, start, length);

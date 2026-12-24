@@ -311,7 +311,11 @@ public final class CdaStylesheets {
             if (place != null) elements.putIfAbsent(place, false);
         }
         var verdicts = input.denied().verdicts();
-        if (elements.isEmpty() && verdicts.isEmpty() && input.lost().isEmpty()) return null;
+        var stopped = input.denied().stopped(entry);
+        if (elements.isEmpty()
+                && verdicts.isEmpty()
+                && stopped.isEmpty()
+                && input.lost().isEmpty()) return null;
         var mark = StrictMarkedDocument.Mark.notIn(input.privateUse());
         var signs = mark == null ? null : StrictLostMarks.Signs.notIn(input.privateUse(), mark);
         if (signs == null) throw new CdaXmlException("UNSAFE_FIDELITY");
@@ -321,6 +325,7 @@ public final class CdaStylesheets {
                 denied,
                 input.denied().unanswered(entry),
                 verdicts,
+                stopped,
                 denied.isEmpty() ? Set.of() : StrictDenied.literals(entry),
                 input.lost(),
                 signs);

@@ -292,6 +292,7 @@ final class StrictRender {
      * @param denied statements that the document denies or cancels, each with whether its date and source give way too
      * @param unanswered the questions whose answer is not known, by their place
      * @param verdicts the verdict that each statement with one gets as an attribute
+     * @param stopped the values of stopped laboratory results, each with whether the word stands in its place
      * @param codes the codes that the stylesheet names, which stay in such a statement
      * @param lost where a text of a section loses a mark or a line when a page takes only its words
      * @param signs the characters that stand for these places
@@ -302,6 +303,7 @@ final class StrictRender {
             Map<Integer, Boolean> denied,
             Set<Integer> unanswered,
             Map<Integer, String> verdicts,
+            Map<Integer, Boolean> stopped,
             Set<String> codes,
             StrictLostMarks.Places lost,
             StrictLostMarks.Signs signs) {}

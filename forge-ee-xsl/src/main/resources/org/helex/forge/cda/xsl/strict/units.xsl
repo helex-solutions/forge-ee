@@ -50,6 +50,9 @@
       'ENG': 'date [not recorded]; the table shows the date of the document.',
       'RUS': 'дата [не указана]; в таблице стоит дата документа.'}"/>
 
+  <!-- What stands in place of a stopped result, as in the newer tables. -->
+  <xsl:variable name="fu:STOPPED" as="xs:string" select="'katkestatud'"/>
+
   <!-- ===== What the page shows ===== -->
 
   <!--
@@ -116,6 +119,7 @@
     <xsl:variable name="known" select="($result, $read/..)/urn:value/descendant-or-self::*/@unit/string()"/>
     <xsl:variable name="units" select="($own, $read) ! string-join(distinct-values(.//@unit[not(fu:no-unit(.))] ! fu:spelled(.)), '|')"/>
     <xsl:sequence select="exists($result/../../self::urn:observation) and exists($own) and fu:says($result/urn:value[fu:says(.)][1])
+        and not(fu:says-stopped($result))
         and (string-join($own ! fu:reference-key(fu:without-unit(., $known)), '|') != string-join($read ! fu:reference-key(fu:without-unit(., $known)), '|')
           or count(distinct-values($units[. != ''])) gt 1 or fu:own-apart($result/urn:value))"/>
   </xsl:function>
@@ -251,6 +255,40 @@
         and exists(if ($by = 'sample') then fu:sampled(.) else urn:effectiveTime/@value ! fu:trim(.)[. != ''][not(fu:impossible(.))])]"/>
     <xsl:sequence select="$sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
         except $analyses/urn:entryRelationship/urn:observation/urn:entryRelationship/urn:observation"/>
+  </xsl:function>
+
+  <!-- ===== What was stopped ===== -->
+
+  <!--
+    Whether the word stands in place of the value of a result (product owner, 2026-12-24): the renderer writes it there
+    before the page is drawn. Such a result is not compared with its reference.
+  -->
+  <xsl:function name="fu:says-stopped" as="xs:boolean">
+    <xsl:param name="result" as="element()*"/>
+    <xsl:sequence select="$result/urn:value ! fu:trim(.) = $fu:STOPPED"/>
+  </xsl:function>
+
+  <!--
+    The lines after a table for each analysis, parameter or result that was stopped and does not say so in a row. "lost"
+    are the results without a place in the table. The results of a stopped analysis stay in their rows.
+  -->
+  <xsl:function name="fu:stopped-lines" as="xs:string*">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="lost" as="element()*"/>
+    <xsl:sequence select="distinct-values($sections/urn:entry//(urn:procedure | urn:observation)[fu:stopped(.)][not(fu:no-fact(.))]
+        [not(fu:says-stopped((if (self::urn:procedure) then urn:entryRelationship/urn:observation[urn:code/@code = 'ANA'][empty(fu:sample-name(.))] else .)
+          /(. | urn:entryRelationship/urn:observation) except $lost))]
+        ! (fu:title(.) || $fu:STOPPED))"/>
+  </xsl:function>
+
+  <xsl:function name="fu:stopped" as="xs:boolean">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:sequence select="$holder/urn:statusCode/@code ! lower-case(replace(., '[\s\p{Z}\p{Cf}]', '')) = 'aborted'"/>
+  </xsl:function>
+
+  <xsl:function name="fu:sample-name" as="attribute()*">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:sequence select="$holder/urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:code/@displayName[normalize-space(.) != '']"/>
   </xsl:function>
 
   <!-- ===== Results that the table of the narrative does not have ===== -->
@@ -828,7 +866,7 @@
     <xsl:param name="ref" as="element()?"/>
     <xsl:param name="values" as="element()*"/>
     <xsl:variable name="v" select="fu:result($values)"/>
-    <xsl:sequence select="fu:says($v) and (not($v/@value) and fu:measured($v) and fu:measured($ref)
+    <xsl:sequence select="fu:says($v) and not(fu:says-stopped($v/..)) and (not($v/@value) and fu:measured($v) and fu:measured($ref)
         or fu:other-kind($ref) and not($v/@code = $ref/@code))"/>
   </xsl:function>
 

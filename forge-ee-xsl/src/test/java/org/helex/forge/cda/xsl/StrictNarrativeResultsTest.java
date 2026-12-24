@@ -115,6 +115,16 @@ class StrictNarrativeResultsTest {
     private static final String GASES = row("Vere gaasid", "FIO2", "18 - 20 %", "21,0", "", "%");
     private static final String FIO2 = result("FIO2", text("21.0"));
 
+    /** The narrative shows a stopped result like a finished one. It has the result, so the line says that it was stopped. */
+    @ParameterizedTest
+    @MethodSource("entries")
+    void aStoppedResultInTheNarrativeIsNamed(String entry) throws Exception {
+        String stopped = FIO2.replace("completed", "aborted");
+        assertEquals(
+                "Vere gaasid: FIO2: katkestatud", below(entry, table(GASES) + analysis("Vere gaasid", stopped)), entry);
+        assertEquals("", below(entry, table(GASES) + analysis("Vere gaasid", FIO2)), entry);
+    }
+
     @ParameterizedTest
     @MethodSource("entries")
     void aResultThatTheNarrativeLacksIsNamed(String entry) throws Exception {
