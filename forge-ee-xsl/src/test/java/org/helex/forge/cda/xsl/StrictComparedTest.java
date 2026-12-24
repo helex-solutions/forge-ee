@@ -21,6 +21,9 @@ class StrictComparedTest {
     /** The words stand for the result, and the rest of the page is shown. */
     private static final String REFUSED = "words";
 
+    /** The value stands there as it is written, and says that it was not compared. */
+    private static final String UNCOMPARED = "uncompared";
+
     private static final String MARKED = "marked";
     private static final String PLAIN = "plain";
 
@@ -39,9 +42,10 @@ class StrictComparedTest {
         return "<value xsi:type=\"IVL_PQ\">" + bound("low", low) + bound("high", high) + "</value>";
     }
 
-    /** A bound with the value, inclusive unless it is written with "ex ". */
+    /** A bound with the value, inclusive unless it is written with "ex "; with "no " it does not say so. */
     private static String bound(String name, String value) {
         if (value == null) return "";
+        if (value.startsWith("no ")) return "<" + name + " value=\"" + value.substring(3) + "\"/>";
         boolean inclusive = !value.startsWith("ex ");
         return "<" + name + " value=\"" + value.replaceFirst("^ex ", "") + "\" inclusive=\"" + inclusive + "\"/>";
     }
@@ -54,22 +58,34 @@ class StrictComparedTest {
             new Case(number("4.0"), bounds("3.5", "5.1"), PLAIN),
             new Case(number("3.2"), bounds("3.5", "5.1"), MARKED),
             new Case(number("3.5"), bounds("3.5", "5.1"), PLAIN),
-            new Case(number("3.2"), bounds("3,5", "5.1"), REFUSED),
-            new Case(number("5,9"), bounds("3.5", "5.5"), REFUSED),
-            new Case(number("4"), bounds("1 000", "9 000"), REFUSED),
-            new Case(number("4.0"), bounds("3.5", "abc"), REFUSED),
-            new Case(number("3.2"), bounds("3,5", null), REFUSED),
+            new Case(number("3.2"), bounds("3,5", "5.1"), UNCOMPARED),
+            new Case(number("5.9"), bounds("3,5", "5.1"), UNCOMPARED),
+            new Case(number("5,9"), bounds("3.5", "5.5"), UNCOMPARED),
+            new Case(number("4"), bounds("1 000", "9 000"), UNCOMPARED),
+            new Case(number("4.0"), bounds("3.5", "abc"), UNCOMPARED),
+            new Case(number("3.2"), bounds("3,5", null), UNCOMPARED),
             new Case(number("3.2"), bounds("3.5", null), MARKED),
-            new Case(number("4,2"), bounds("3.5", null), REFUSED),
-            new Case(number("5.9"), bounds(null, "5,1"), REFUSED),
+            new Case(number("4,2"), bounds("3.5", null), UNCOMPARED),
+            new Case(number("5.9"), bounds(null, "5,1"), UNCOMPARED),
             new Case(number("5.9"), bounds(null, "5.1"), MARKED),
-            new Case("<value>3.2</value>", bounds("3,5", "5.1"), REFUSED),
+            new Case("<value>3.2</value>", bounds("3,5", "5.1"), UNCOMPARED),
             new Case("<value>mitteleitav</value>", bounds("3,5", "5.1"), PLAIN),
             new Case("<value>mitteleitav</value>", bounds("3.5", "5.1"), PLAIN),
             // The page has no case for two bounds of which neither is inclusive.
             new Case(number("4.0"), bounds("ex 3.5", "ex 5.1"), PLAIN),
-            new Case(number("3.2"), bounds("ex 3.5", "ex 5.1"), REFUSED),
-            new Case(number("5.1"), bounds("ex 3.5", "ex 5.1"), REFUSED),
+            new Case(number("3.2"), bounds("ex 3.5", "ex 5.1"), MARKED),
+            new Case(number("5.1"), bounds("ex 3.5", "ex 5.1"), MARKED),
+            new Case(number("88250"), bounds("no 88100", "no 88200"), MARKED),
+            new Case(number("88050"), bounds("no 88100", "no 88200"), MARKED),
+            new Case(number("88150"), bounds("no 88100", "no 88200"), PLAIN),
+            new Case("<value>88250</value>", bounds("no 88100", "no 88200"), MARKED),
+            // Whether a result on such a bound is abnormal nobody can tell.
+            new Case(number("88100"), bounds("no 88100", "no 88200"), UNCOMPARED),
+            new Case(number("88200.0"), bounds("no 88100", "no 88200"), UNCOMPARED),
+            new Case("<value>88200</value>", bounds("no 88100", "no 88200"), UNCOMPARED),
+            new Case(number("88100"), bounds("no 88100", "ex 88200"), UNCOMPARED),
+            new Case(number("88200"), bounds("no 88100", "ex 88200"), MARKED),
+            new Case(number("88100"), bounds("no 88100", "88200"), MARKED),
             new Case(number("3.2"), bounds("ex 3.5", "5.1"), MARKED),
             // An interval beside two bounds, a number beside a ratio and a ratio beside bounds.
             new Case("<value><high value=\"2\"/></value>", bounds("3.5", "5.1"), REFUSED),
@@ -116,6 +132,9 @@ class StrictComparedTest {
                 outcome = Jsoup.parse(html).select("td, span").eachText().contains(shown + " (!)") ? MARKED : PLAIN;
                 if (outcome.equals(PLAIN)
                         && !Jsoup.parse(html).select("td, span").eachText().contains(shown)) outcome = "not shown";
+                if (outcome.equals("not shown")
+                        && Jsoup.parse(html).select("td, span").eachText().contains(shown + " [võrdlemata]"))
+                    outcome = UNCOMPARED;
                 if (outcome.equals("not shown") && html.contains(StrictRunTogetherTest.WORDS)) outcome = REFUSED;
                 // 4.0 has no comparison for such a result, so it says so instead.
                 if (entry.startsWith("4.")
@@ -125,6 +144,10 @@ class StrictComparedTest {
             } catch (CdaXmlException refusal) {
                 outcome = refusal.getMessage();
             }
+            // 4.0 has no comparison for such a result, so it says so instead.
+            if (entry.startsWith("4.")
+                    && outcome.equals(UNCOMPARED)
+                    && c.outcome().equals(REFUSED)) continue;
             if (!outcome.equals(c.outcome())) wrong.add(c + " is " + outcome);
         }
         assertEquals(List.of(), wrong, entry);

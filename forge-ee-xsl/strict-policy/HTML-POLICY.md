@@ -189,9 +189,12 @@ This is deliberately conservative; it may remove presentation or semantics and m
 24. **A result that the page could not compare with its reference** (2026-12-22).
     - The lab tables of `epikriis.xsl` 4.0 to 5.2, `ambulatoorne.xsl` 5.1 and 5.2 and `vastusSaatekirjale.xsl` 5.0 to 5.2 mark an abnormal result by comparing numbers. A text that is no number is neither above nor below another, so `3.2` beside `3,5 - 5.1` has no mark and reads as normal. The published page does the same.
     - A `COMPARED` site is the variable with the reference in the template that decides the mark. The words stand in the place of the result when it is a number, an interval or a ratio, or a text that is a number, and
-        - it, or a bound of the reference, is not a plain number (`3,5`, `1 000`, `abc`, or empty);
-        - it is an interval or a ratio beside two bounds, a ratio beside one, or a number or an interval beside a ratio;
-        - neither of two bounds is inclusive and the result is not between them: the page has no case for such a reference and marks nothing. A bound without `inclusive` is not inclusive, as everywhere on these pages.
+        - it, or a bound of the reference, is empty;
+        - it is an interval or a ratio beside two bounds, a ratio beside one, or a number or an interval beside a ratio.
+    - The value stands as it is written, with `[võrdlemata]` and no mark (2026-12-24, before it the words), when
+        - it, or a bound of the reference, is not a plain number: `3,5`, `1 000`, `abc`;
+        - it is just on one of two bounds, that bound does not say whether it is inside, and the other one is not inside either: 100 beside 100 to 200.
+    - **Two bounds of which neither is inside.** The page has no case for them and marks nothing. A result outside them is abnormal however they are meant, so it has the mark: `250 (!)` beside 100 to 200 (2026-12-24). So has one on a bound with `inclusive="false"`. When the other bound is inside, a bound without `inclusive` is not, as everywhere on these pages.
     - A coded result or another text beside bounds is shown without a mark, as published.
     - A result in another unit than its reference is not compared at all, so nothing of this is asked of it (rule 28).
     - The lab tables drawn by script (`strict/labs.xsl`) have the words for a result that the script reads only in part, or whose bound it reads so, `3,5` as 3 and `1 000` as 1 (PROVENANCE-AND-FIDELITY.md, refusals). So have those of `tsk.xsl` and `tsk_t.xsl` 8.0 to 9.0, which `strict/labs-tsk.xsl` draws by the same rules.

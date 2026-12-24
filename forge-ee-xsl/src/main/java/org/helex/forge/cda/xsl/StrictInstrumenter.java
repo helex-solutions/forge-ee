@@ -139,9 +139,9 @@ final class StrictInstrumenter {
     /**
      * Whether the page leaves a result unmarked without having compared it. The result is a number, an interval or a
      * ratio, or a text that is a number; a coded one or another text is not compared with bounds and needs no mark.
-     * Refused: a bound or a result that is not a plain number; bounds of a number beside a ratio, and the reverse; an
-     * interval beside two bounds; and a result outside two bounds of which neither is inclusive, for which the page has
-     * no case.
+     * Refused: a bound or a result without a number in it; bounds of a number beside a ratio, and the reverse; and an
+     * interval beside two bounds. A number that cannot be read, such as "3,5", is shown with the words that it was not
+     * compared ({@code fu:uncertain}).
      */
     private static final String UNCOMPARED = """
             (some $forge-result in number(string($väärtus)),
@@ -152,11 +152,7 @@ final class StrictInstrumenter {
               and ((some $forge-n in ($referents//@value, $andmed//@value) satisfies not(number($forge-n) = number($forge-n)))
                 or ($forge-bounds > 0 and not($forge-result = $forge-result)
                     and ($referents/urn:low/@value and $referents/urn:high/@value or not($andmed/(urn:low | urn:high)/@value)))
-                or ($forge-bounds = 0 and not($andmed/urn:denominator//@value))
-                or ($referents/urn:low/@value and $referents/urn:high/@value
-                    and not($referents/(urn:low | urn:high)/@inclusive = 'true')
-                    and ($referents/urn:low/@value/number(.) >= $forge-result
-                      or $forge-result >= $referents/urn:high/@value/number(.)))))
+                or ($forge-bounds = 0 and not($andmed/urn:denominator//@value))))
             """.replaceAll("\\s+", " ").strip();
 
     /** Two attributes of one element that a page writes side by side. */
@@ -487,8 +483,10 @@ final class StrictInstrumenter {
                 "select",
                 "string(" + UNITS + "other-units($referents[1], $andmed) or " + UNITS + "in-words($referents[1])"
                         + " or " + UNITS + "other-reference($andmed) or " + UNITS + "says-stopped($andmed/..)"
+                        + " or " + UNITS + "uncertain($referents[1], $andmed)"
                         + (numbers ? " or " + UNITS + "no-comparison($referents[1], $andmed)" : "") + ")");
         site.getParentNode().insertBefore(apart, choose);
+        outsideTwoBounds(choose, record);
         String otherUnits = "$forge-apart = 'true'";
         writeWhen(
                 choose,
@@ -499,6 +497,27 @@ final class StrictInstrumenter {
         unmarked.setAttribute("test", otherUnits);
         choose.insertBefore(unmarked, choose.getFirstChild());
         writeTheResult(site);
+    }
+
+    /**
+     * The page has no case for two bounds of which neither says that it is inside, and leaves every result beside them
+     * without a mark. One outside them is abnormal however they are meant. One on a bound that does not say it is not
+     * compared.
+     */
+    private static void outsideTwoBounds(Element choose, StrictCatalogue.Record record) {
+        Element cases = instructions((Element) nextElement(choose.getFirstChild(), true), "choose").stream()
+                .findFirst()
+                .orElseThrow();
+        List<Element> known = instructions(cases, "if");
+        if (known.size() != 3 || !instructions(cases, "otherwise").isEmpty())
+            throw new IllegalStateException("catalogue record " + record.id() + " has other cases for two bounds");
+        Element mark = (Element) known.get(0).cloneNode(true);
+        mark.setAttribute(
+                "test",
+                "number($referents/urn:low/@value) >= number($väärtus) or number($väärtus) >= number($referents/urn:high/@value)");
+        Element otherwise = choose.getOwnerDocument().createElementNS(XSL, "xsl:otherwise");
+        otherwise.appendChild(mark);
+        cases.appendChild(otherwise);
     }
 
     /** The unit of a result written as text stands in a value of its own, which can be the first. */

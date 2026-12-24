@@ -75,7 +75,7 @@
         if ($unit != '' and ($apart or fu:gives-way(if (exists($results)) then $shown else $own)
             or $unit != fu:trim(if (exists($results)) then fu:reference-unit($shown, $results) else fu:reference-unit($own, $v)))) then ' ' || $unit else (),
         if ($apart) then ' ' || fu:words($v, $fu:WORDS)
-        else if ($in-words or fu:unread($v) and fu:measured($read[1]) or fu:other-reference($v)) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
+        else if ($in-words or fu:unread($v) and fu:measured($read[1]) or fu:other-reference($v) or fu:uncertain($own[1], $v)) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
   </xsl:function>
 
   <!--
@@ -883,6 +883,24 @@
     <xsl:variable name="v" select="fu:result($values)"/>
     <xsl:sequence select="fu:says($v) and not(fu:says-stopped($v/..)) and (not($v/@value) and fu:measured($v) and fu:measured($ref)
         or fu:other-kind($ref) and not($v/@code = $ref/@code))"/>
+  </xsl:function>
+
+  <!--
+    Whether nobody can tell if a number is inside its reference (product owner's log, 2026-12-24): one of the two has a
+    number that cannot be read, such as "3,5" where the standard has 3.5, or the result is just on one of two bounds, and
+    neither the bound says whether it is inside nor the other one that it is.
+  -->
+  <xsl:function name="fu:uncertain" as="xs:boolean">
+    <xsl:param name="reference" as="element()?"/>
+    <xsl:param name="values" as="element()*"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:variable name="ref" select="fu:read-reference($reference, $v)[1]"/>
+    <xsl:variable name="number" select="number(if (fu:plain($v)) then translate(fu:trim($v), ',', '.') else $v/@value)"/>
+    <xsl:variable name="bounds" select="$ref[urn:low/@value and urn:high/@value]/(urn:low | urn:high)"/>
+    <xsl:sequence select="fu:measured($ref) and (fu:measured($v) or fu:plain($v)) and empty($v//@value[normalize-space(.) = ''])
+        and not(fu:says-stopped($v/..))
+        and ((some $n in ($ref, $v)//@value satisfies string(number($n)) = 'NaN')
+          or not($bounds/@inclusive = 'true') and $bounds[not(@inclusive = 'false')]/number(@value) = $number)"/>
   </xsl:function>
 
   <!-- fu:beside for that table. -->
