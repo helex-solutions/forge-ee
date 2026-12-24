@@ -1,0 +1,221 @@
+package org.helex.forge.cda.xsl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TreeSet;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.junit.jupiter.api.Test;
+
+/** The general page says that a laboratory result or analysis was stopped (product owner, 2026-12-24). */
+class StrictMainStoppedLabTest {
+    private static final String WORD = "katkestatud", LOST = "[ei saa töödelda]";
+    private static final String LABORATORY = "section:has(> code[code~=^[MB]?ANA$])";
+    private static final String RESULT = LABORATORY + " observation:not(:has(observation)):has(> value)";
+    private static final String STOP = "<statusCode code=\"aborted\"/>";
+    private static final String NOTE =
+            "Tekst: Selles jaotises on katkestatud analüüs. Tekst on esitatud nii, nagu see on dokumendis.";
+
+    private static Document page(Document cda, String entry) {
+        var page = Jsoup.parse(CdaStylesheets.renderStrict(
+                        StrictEvidence.naming(cda.outerHtml().getBytes(StandardCharsets.UTF_8), entry),
+                        StrictEvidence.OPTIONS)
+                .html());
+        page.select("br").forEach(e -> e.replaceWith(new org.jsoup.nodes.TextNode(" ")));
+        return page;
+    }
+
+    private static void stop(Element statement) {
+        statement.select("> statusCode").remove();
+        statement.selectFirst("> code").after(new Element("statusCode").attr("code", " Aborted\u200b"));
+    }
+
+    /** What the cells and the items of the list say themselves. */
+    private static List<String> parts(Document page) {
+        return page.select("td:not(:has(td)), li").stream()
+                .map(e -> e.normalName().equals("td")
+                        ? e.text()
+                        : (e.select("> b").text() + e.ownText()).strip())
+                // The words before the text of the document have a test of their own.
+                .map(text -> text.equals(NOTE) ? "Tekst" : text)
+                .filter(text -> !text.isEmpty())
+                .toList();
+    }
+
+    private static List<String> without(List<String> all, List<String> some) {
+        var rest = new ArrayList<>(all);
+        some.forEach(rest::remove);
+        return rest;
+    }
+
+    /** Each result of the published samples in turn: the word is in the place of its value, and nothing else changes. */
+    @Test
+    void aStoppedResultHasTheWordInPlaceOfItsValue() throws Exception {
+        var pages = new StrictPages(
+                Path.of(System.getProperty("forge.cda.samples")),
+                Path.of(StrictMainStoppedLabTest.class
+                        .getResource("/org/helex/forge/cda/xsl/strict-pages")
+                        .toURI()));
+        var faults = new ArrayList<String>();
+        var entries = new TreeSet<String>();
+        for (var sample : pages.pages) {
+            if (!sample.entry().endsWith("/main.xsl")) continue;
+            Document cda = StrictMainEntriesTest.parsed(sample.cda());
+            int results = cda.select(RESULT).size();
+            if (results == 0) continue;
+            entries.add(sample.entry());
+            var before = parts(page(cda, sample.entry()));
+            for (int i = 0; i < results; i++) {
+                Document changed = cda.clone();
+                Element result = changed.select(RESULT).get(i);
+                Element value = result.selectFirst("> value");
+                String said = value.hasText() ? value.text() : value.attr("value") + value.attr("displayName");
+                stop(result);
+                var after = parts(page(changed, sample.entry()));
+                var gone = without(before, after);
+                var come = without(after, before);
+                // A result that the table does not draw stands in the list, with its name. An item that had nothing
+                // else goes.
+                if (gone.isEmpty()
+                        || !gone.stream()
+                                .allMatch(text -> text.contains(said)
+                                        || gone.stream().anyMatch(other -> other.startsWith(text + ": " + said)))
+                        || come.isEmpty()
+                        || !come.stream().allMatch(text -> text.endsWith(WORD)))
+                    faults.add(sample.name() + " " + said + ": " + gone + " > " + come);
+            }
+            // A stopped analysis keeps its finished results, and its line says that it was stopped.
+            for (int i = 0; i < cda.select(LABORATORY + " > entry > procedure").size(); i++) {
+                Document changed = cda.clone();
+                Element analysis =
+                        changed.select(LABORATORY + " > entry > procedure").get(i);
+                // Its own result says it. In the oldest documents a result with a named sample is that of a parameter.
+                if (!analysis.select("> entryRelationship > observation:has(> code[code=ANA])"
+                                + ":not(:has(> specimen specimenPlayingEntity > code[displayName]))")
+                        .isEmpty()) continue;
+                stop(analysis);
+                var after = parts(page(changed, sample.entry()));
+                String name = analysis.selectFirst("> code").attr("displayName");
+                // An item that has the analysis for another reason gets the word.
+                var said = without(after, before).stream()
+                        .map(line -> line.replace(": " + WORD + "; ", ": "))
+                        .toList();
+                var gone = without(before, after);
+                if (!said.equals(gone.equals(List.of(name)) || gone.isEmpty() ? List.of(name + ": " + WORD) : gone))
+                    faults.add(sample.name() + " " + gone + " > " + said);
+            }
+        }
+        assertEquals("", String.join(" ## ", faults));
+        assertEquals(13, entries.size(), entries.toString());
+    }
+
+    /** Of this analysis the page draws everything, so without the word nothing would be listed. */
+    @Test
+    void aStoppedAnalysisIsNamedAlsoWhenThePageDrawsAllOfIt() throws Exception {
+        String birth = Files.readString(Path.of(StrictMainStoppedLabTest.class
+                        .getResource("/org/helex/forge/cda/xsl/strict-pages/cases")
+                        .toURI())
+                .resolve("5.1/CDA_Synniepikriis.xml"));
+        for (String entry : List.of("5.1/main.xsl", "9.0/main.xsl")) {
+            Document cda = StrictMainEntriesTest.parsed(birth.getBytes(StandardCharsets.UTF_8));
+            Element analysis = cda.selectFirst(LABORATORY + " > entry > procedure:has(> code[displayName^=B-CBC])");
+            String name = "Näidisanalüüs";
+            analysis.selectFirst("> code").attr("displayName", name).empty();
+            // The table has the day alone, and no assessment.
+            analysis.select("> *").stream()
+                    .filter(e -> !List.of("code", "ext:specimen", "entryrelationship")
+                            .contains(e.normalName()))
+                    .toList()
+                    .forEach(Element::remove);
+            analysis.select("interpretationCode").remove();
+            for (Element time : analysis.getAllElements())
+                if (time.normalName().endsWith("effectivetime"))
+                    time.attr("value", time.attr("value").substring(0, 8));
+            assertEquals(List.of(), listed(page(cda, entry), name), entry);
+            stop(analysis);
+            assertEquals(List.of(name + ": " + WORD), listed(page(cda, entry), name), entry);
+        }
+    }
+
+    private static List<String> listed(Document page, String name) {
+        return page.select("li").eachText().stream()
+                .filter(line -> line.startsWith(name))
+                .toList();
+    }
+
+    private static String observation(String code, String within) {
+        return "<observation classCode=\"OBS\" moodCode=\"EVN\"><code " + code + "/>" + within + "</observation>";
+    }
+
+    private static String analysis(String status, String parameter, String result) {
+        return "<procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"P\" displayName=\"Paneel\"/>" + status
+                + "<entryRelationship typeCode=\"COMP\">"
+                + observation(
+                        "code=\"N\" displayName=\"Aone\"",
+                        parameter + "<entryRelationship typeCode=\"COMP\">"
+                                + observation(
+                                        "code=\"ANA\"", result + "<value xsi:type=\"PQ\" value=\"301\" unit=\"g/L\"/>")
+                                + "</entryRelationship>")
+                + "</entryRelationship></procedure>";
+    }
+
+    /** What is listed of the laboratory in a document whose page has no table for it. */
+    private static String listed(String entry, String code, String text, String analysis) throws Exception {
+        String notice = Files.readString(Path.of(StrictMainStoppedLabTest.class
+                        .getResource("/org/helex/forge/cda/xsl/strict-pages/cases")
+                        .toURI())
+                .resolve("8.0/CDA_Tervisekontroll_kasvamise_teatis.xml"));
+        String section = "<component><section><code code=\"" + code + "\"/><title>Labor</title><text>" + text
+                + "</text><entry>" + analysis + "</entry></section></component></structuredBody>";
+        Document cda = StrictMainEntriesTest.parsed(
+                notice.replace("</structuredBody>", section).getBytes(StandardCharsets.UTF_8));
+        Element heading = page(cda, entry).selectFirst("h4:matchesOwn(^Labor$)");
+        return heading == null ? "" : heading.nextElementSibling().text();
+    }
+
+    @Test
+    void theListSaysWhatWasStopped() throws Exception {
+        String text = "<table><tbody><tr><td>Aone</td><td>301 g/L</td></tr></tbody></table>";
+        for (String entry : List.of("1.0/1.0/main.xsl", "4.0/main.xsl", "5.1/main.xsl", "8.0/main.xsl"))
+            for (String code : List.of("ANA", "MANA", "BANA")) {
+                String where = entry + " " + code;
+                assertEquals("Paneel Aone Aone: 301 g/L", listed(entry, code, text, analysis("", "", "")), where);
+                assertEquals(
+                        "Paneel: katkestatud Aone Aone: 301 g/L",
+                        listed(entry, code, text, analysis(STOP, "", "")),
+                        where);
+                // The text has the value too, and a reader must not take it for a finished one.
+                for (String stopped : List.of(analysis("", "", STOP), analysis("", STOP, "")))
+                    assertEquals(
+                            "Paneel Aone Aone: katkestatud " + NOTE + " Aone | 301 g/L",
+                            listed(entry, code, text, stopped),
+                            where);
+                String empty =
+                        "<procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"P\" displayName=\"Paneel\"/>"
+                                + STOP + "</procedure>";
+                assertEquals("Paneel: katkestatud", listed(entry, code, "", empty), where);
+                assertEquals(
+                        "Paneel: katkestatud " + NOTE + " Aone | 301 g/L", listed(entry, code, text, empty), where);
+            }
+    }
+
+    /** What is withdrawn or only planned keeps the words for that. */
+    @Test
+    void aWithdrawnOrPlannedResultIsNotCalledStopped() throws Exception {
+        for (String entry : List.of("5.1/main.xsl", "8.0/main.xsl"))
+            for (String one : List.of(
+                    analysis("", "", STOP + "<statusCode code=\"cancelled\"/>"),
+                    analysis("", "<statusCode code=\"nullified\"/>", STOP),
+                    analysis(STOP, "", "").replace("EVN", "RQO"))) {
+                String list = listed(entry, "ANA", "", one);
+                assertTrue(list.contains(LOST) && !list.contains(WORD) && !list.contains("301"), entry + one + list);
+            }
+    }
+}
