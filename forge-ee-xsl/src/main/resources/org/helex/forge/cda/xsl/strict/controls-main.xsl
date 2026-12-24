@@ -992,6 +992,24 @@
     <xsl:sequence select="fm:section-code($s) = $fm:LABORATORY and exists($s[self::ns:procedure or self::ns:observation]) and fs:status($s) = 'aborted'
         and not(fm:says-stopped($own/(. | ns:entryRelationship/ns:observation)))"/>
   </xsl:function>
+  <!--
+    A panel that was stopped can be done again: beside a finished result of the same names the word alone would seem to call that
+    one stopped. The finished parameters of the stopped panel itself do not count; they have names of their own.
+    A result has the names of its analysis and its parameter, and in the oldest documents that of its sample.
+  -->
+  <xsl:variable name="fm:ANOTHER" as="xs:string" select="fs:word('veel üks tulemus, katkestatud', /)"/>
+  <xsl:key name="fm:finished" match="ns:observation[fm:section-code(.) = $fm:LABORATORY][ns:value ! (@value, @code, @displayName, string()) ! normalize-space() != '']
+      [not(fm:is-stopped(.))][empty(ancestor-or-self::*[fm:is-statement(.)][fm:withheld(.)])]"
+      use="(ancestor-or-self::ns:procedure | ancestor-or-self::ns:observation)[not(fs:status(.) = 'aborted')] ! fm:names(.)"/>
+  <xsl:function name="fm:names" as="xs:string">
+    <xsl:param name="s" as="element()"/>
+    <xsl:sequence select="string-join(($s/ancestor-or-self::ns:procedure | $s/ancestor-or-self::ns:observation)
+        ! (if (self::ns:observation[ns:code/@code = 'ANA']) then normalize-space(ns:specimen[1]/ns:specimenRole/ns:specimenPlayingEntity/ns:code/@displayName) else fm:statement-name(.))[. != ''], '&#10;')"/>
+  </xsl:function>
+  <xsl:function name="fm:stopped-word" as="xs:string">
+    <xsl:param name="s" as="element()"/>
+    <xsl:sequence select="if (exists(key('fm:finished', fm:names($s)[. != ''], root($s))[empty(ancestor::* intersect $s)])) then $fm:ANOTHER else $fm:STOPPED"/>
+  </xsl:function>
   <xsl:variable name="fm:LABORATORY" as="xs:string*" select="'ANA', 'MANA', 'BANA'"/>
   <!-- The name of the medicine or the vaccine in an entry. That of the European summary has a namespace of its own. -->
   <xsl:function name="fm:substance" as="xs:string">
@@ -1282,7 +1300,7 @@
           <xsl:variable name="missing" select="for $fact in $facts return if ($fact?kind) then not(fm:is-of-kind($fact?text, $facts, $headings))
               else fm:is-lost($fact, $shown) and not(fm:is-above($fact, $facts, $headings))"/>
           <xsl:variable name="lost" select="$facts[subsequence($missing, position(), 1)]"/>
-          <xsl:variable name="answer" select="(fm:answer(.), $fm:STOPPED[fm:stopped-unsaid(current())])"/>
+          <xsl:variable name="answer" select="(fm:answer(.), current()[fm:stopped-unsaid(.)] ! fm:stopped-word(.))"/>
           <xsl:variable name="below" as="element()*"><xsl:call-template name="fm:items"/></xsl:variable>
           <!-- A name that nothing follows is itself what is lost. -->
           <xsl:variable name="names" select="ns:code[1]/(@displayName[fm:has(.)] ! (generate-id(..) || 'n'), ns:originalText[normalize-space(.)] ! fm:text-key(.))"/>

@@ -120,12 +120,21 @@ class StrictMainStoppedLabTest {
                 stop(analysis);
                 var after = parts(page(changed, sample.entry()));
                 String name = analysis.selectFirst("> code").attr("displayName");
+                // Some samples have two panels of one name, and the other one is finished.
+                String word = cda.select(LABORATORY + " > entry > procedure:has(value)").stream()
+                                        .filter(one -> one.selectFirst("> code")
+                                                .attr("displayName")
+                                                .equals(name))
+                                        .count()
+                                > (analysis.select("value").isEmpty() ? 0 : 1)
+                        ? "veel üks tulemus, " + WORD
+                        : WORD;
                 // An item that has the analysis for another reason gets the word.
                 var said = without(after, before).stream()
-                        .map(line -> line.replace(": " + WORD + "; ", ": "))
+                        .map(line -> line.replace(": " + word + "; ", ": "))
                         .toList();
                 var gone = without(before, after);
-                if (!said.equals(gone.equals(List.of(name)) || gone.isEmpty() ? List.of(name + ": " + WORD) : gone))
+                if (!said.equals(gone.equals(List.of(name)) || gone.isEmpty() ? List.of(name + ": " + word) : gone))
                     faults.add(sample.name() + " " + gone + " > " + said);
             }
         }
@@ -181,6 +190,39 @@ class StrictMainStoppedLabTest {
                                         "code=\"ANA\"", result + "<value xsi:type=\"PQ\" value=\"301\" unit=\"g/L\"/>")
                                 + "</entryRelationship>")
                 + "</entryRelationship></procedure>";
+    }
+
+    /** A panel that was stopped and done again: the line may not seem to call the finished one stopped. */
+    @Test
+    void aPanelThatWasDoneAgainIsNotCalledStopped() throws Exception {
+        String empty = "<procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"P\" displayName=\"Paneel\"/>" + STOP
+                + "</procedure>";
+        String finished = analysis("", "", ""), next = "</entry><entry>";
+        String another = "Paneel: veel üks tulemus, katkestatud", alone = "Paneel: katkestatud";
+        for (String entry : List.of("1.0/1.0/main.xsl", "5.1/main.xsl", "8.0/main.xsl")) {
+            for (String both : List.of(empty + next + finished, finished + next + empty))
+                assertTrue(listed(entry, "ANA", "", both).contains(another), entry);
+            assertTrue(
+                    listed(entry, "ANA", "", empty + next + finished, "ENG")
+                            .contains("Paneel: another result, stopped"),
+                    entry);
+            // Its own finished parameter, no other result, another name that begins alike, and one that is not
+            // finished.
+            for (String other : List.of(
+                    analysis(STOP, "", ""),
+                    analysis(STOP, "", "")
+                            .replace("<code code=\"N\" displayName=\"Aone\"/>", "<code nullFlavor=\"UNK\"/>"),
+                    empty,
+                    empty + next + finished.replace("\"Paneel\"", "\"Paneel B\""),
+                    empty + next + finished.replace("\"Paneel\"", "\"Pan\""),
+                    empty + next + analysis("", "", STOP),
+                    empty + next + analysis("", STOP, ""),
+                    empty + next + analysis("<statusCode code=\"cancelled\"/>", "", ""),
+                    empty + next + analysis("", "", "").replaceAll("<value [^>]*>", ""))) {
+                String page = listed(entry, "ANA", "", other);
+                assertTrue(page.contains(alone) && !page.contains("veel üks"), entry + " " + other + ": " + page);
+            }
+        }
     }
 
     /** What is listed of the laboratory in a document whose page has no table for it. */
