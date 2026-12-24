@@ -238,6 +238,10 @@ class StrictLostMarksTest {
                 "10<linkHtml href='https://a.example/'>5</linkHtml> mg | 10~5 mg",
                 "<linkHtml href='https://a.example/'>10</linkHtml><content>5</content> mg | 10~5 mg",
                 "a<linkHtml href='https://a.example/'>b</linkHtml>5 | ab5",
+                "10<sup>1<linkHtml href='https://a.example/'>2</linkHtml></sup>/L | 10¹²/L",
+                "10<sup><linkHtml href='https://a.example/'>9</linkHtml></sup>/L | 10⁹/L",
+                "10<linkHtml href='https://a.example/'><sup>9</sup></linkHtml>/L | 10⁹/L",
+                "<linkHtml href='https://a.example/'>10</linkHtml><sup>9</sup>/L | 10⁹/L",
                 "10<renderMultiMedia referencedObject='x'/>5 | 10~5",
                 "10<renderMultiMedia referencedObject='x'><caption>7</caption></renderMultiMedia>5 | 10~7~5",
                 "ESIMENE <content revised='delete'>TEINE</content> KOLMAS | ESIMENE SÕNAD KOLMAS",
@@ -703,6 +707,43 @@ class StrictLostMarksTest {
             read += drawn;
         }
         assertTrue(read > 5, read + " read");
+    }
+
+    /**
+     * The general page lists a line of the text only when no entry says it. The entries of the problem list have the dates of
+     * its table, so without this the reader would not see that the texts beside them were withdrawn.
+     */
+    @Test
+    void aDeletedTextBesideWhatTheEntriesSayHasTheWords() throws Exception {
+        var pages = new StrictPages(Path.of(System.getProperty("forge.cda.samples")), resource("strict-pages"));
+        int read = 0;
+        for (var page : pages.pages) {
+            if (!page.name().contains("PatientSummary")) continue;
+            var cda = Jsoup.parse(
+                    new String(page.cda(), StandardCharsets.UTF_8), "", org.jsoup.parser.Parser.xmlParser());
+            cda.outputSettings().prettyPrint(false);
+            int texts = 0;
+            for (var cell : cda.select("td[ID^=dgn]")) {
+                cell.html("<content revised=\"delete\">Zd" + texts++ + "Zd</content>");
+            }
+            if (texts == 0) continue;
+            var result = CdaStylesheets.renderStrict(
+                    cda.outerHtml().getBytes(StandardCharsets.UTF_8), StrictEvidence.OPTIONS);
+            assertTrue(!result.html().contains("Zd"), page.name());
+            assertEquals(texts, result.unprocessedParts(), page.name());
+            read++;
+        }
+        assertTrue(read > 1, read + " read");
+        // Where the page draws the text itself, it is not listed again.
+        for (String section : List.of("REGIME", "STATE")) {
+            byte[] cda = with(
+                    "9.0/main.xsl",
+                    section,
+                    "<paragraph><content>ESIMENE <content revised='delete'>Zd</content></content></paragraph>");
+            var result = CdaStylesheets.renderStrict(cda, StrictEvidence.OPTIONS);
+            assertEquals(1, result.unprocessedParts(), section);
+            assertTrue(page(result.html()).body().text().contains("ESIMENE " + UNPROCESSED), section);
+        }
     }
 
     /** Where a page copies the text, a browser draws a caption, a link and a picture in the line. */

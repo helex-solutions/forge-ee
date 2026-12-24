@@ -1074,7 +1074,7 @@
 
   <!--
     The text of a section, as far as the page does not have it: when a line of a table, a list or a paragraph is on neither the page
-    nor in the entries, all of that table, list or paragraph, with its headings. In a section with a denied or cancelled entry all
+    nor in the entries, or has a deleted text that the page does not show, all of that table, list or paragraph, with its headings. In a section with a denied or cancelled entry all
     of it: the text can say in its own words why, or give the entry as a fact, which the sentence before it lets the reader see.
   -->
   <xsl:variable name="fm:AS-WRITTEN" as="xs:string" select="'Tekst on esitatud nii, nagu see on dokumendis.'"/>
@@ -1096,7 +1096,9 @@
             </xsl:variable>
             <!-- Headings alone say nothing. -->
             <xsl:variable name="heading" select="every $part in current-group() satisfies $part/(ancestor::ns:th | ancestor::ns:caption)"/>
-            <xsl:sequence select="map{'cells': $cells, 'lost': $whole or not($heading) and $cells?shown = false()
+            <!-- What the document marks as deleted is a sign without a word, so no entry can say it. -->
+            <xsl:variable name="deleted" select="current-group()[ancestor::ns:content[lower-case(normalize-space(@revised)) = 'delete']]"/>
+            <xsl:sequence select="map{'cells': $cells, 'lost': $whole or (some $part in $deleted satisfies not(map:contains($shown, fm:part-key($part)))) or not($heading) and $cells?shown = false()
                 and not(some $entry in $entries satisfies fm:is-said($cells, $entry))}"/>
           </xsl:for-each-group>
         </xsl:variable>

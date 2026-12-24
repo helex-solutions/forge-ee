@@ -234,7 +234,8 @@ final class StrictLostMarks {
     void text(char[] ch, int start, int length) {
         if (path.isEmpty()) return;
         if (length > 0) {
-            if (unseen >= 0 && Character.isDigit(previous) && Character.isDigit(ch[start]))
+            // A raised or lowered number is apart already.
+            if (unseen >= 0 && marksOpen == 0 && Character.isDigit(previous) && Character.isDigit(ch[start]))
                 (unseenEnds ? places.after() : places.before()).add(unseen);
             unseen = -1;
         }
