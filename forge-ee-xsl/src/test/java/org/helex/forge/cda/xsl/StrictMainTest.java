@@ -746,7 +746,7 @@ class StrictMainTest {
         }
     }
 
-    /** One that is only prepared, or whose status nobody knows, is no decision, as on the certificates (log 114). */
+    /** One that is only prepared, or whose status nobody knows, is no decision, as on the certificates. */
     @Test
     void aNewDecisionIsNone() throws Exception {
         for (String version : List.of("5.1", "8.0", "9.0")) {
@@ -755,6 +755,11 @@ class StrictMainTest {
                 assertFalse(page.page().contains("Otsus: nõusolek"), page.page());
                 assertTrue(page.page().contains("Riik: Austria " + WORDS), version + " " + status + page.page());
             }
+            Page unknown = render(
+                    version + "/main.xsl",
+                    changed(CONSENT, "<statusCode code=\"completed\"(/>)", "<statusCode nullFlavor=\"UNK\"$1"));
+            assertFalse(unknown.page().contains("Otsus: nõusolek"), unknown.page());
+            assertTrue(unknown.page().contains("Riik: Austria " + WORDS), version + unknown.page());
             Page page = render(version + "/main.xsl", changed(CONSENT, "completed(\"/>)", "active$1"));
             assertFalse(page.page().contains(WORDS), page.page());
             assertEquals(version.equals("5.1"), page.page().contains("Otsus: nõusolek"), page.page());
@@ -1121,7 +1126,10 @@ class StrictMainTest {
                         "true",
                         more + "<entryRelationship><observation><statusCode code=\"cancelled\"/></observation>"
                                 + "</entryRelationship>")));
-        for (String status : List.of("aborted", "held", "suspended"))
+        for (String unknown : List.of(
+                "<statusCode nullFlavor=\"UNK\"/>", "<statusCode code=\"cancelled\"/><statusCode nullFlavor=\"UNK\"/>"))
+            ways.add(decision(code, party, "true", unknown + more));
+        for (String status : List.of("aborted", "held", "suspended", "new", "kehtib"))
             ways.add(decision(code, party, "true", "<statusCode code=\"" + status + "\"/>" + more));
         return ways;
     }

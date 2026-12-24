@@ -359,7 +359,7 @@
   <xsl:function name="fm:withdrawn" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
     <xsl:variable name="status" select="fs:status($act)"/>
-    <xsl:sequence select="exists($status) and (every $one in $status satisfies $one = ('cancelled', 'nullified', 'obsolete'))"/>
+    <xsl:sequence select="exists($status) and not(fs:unknown($act)) and (every $one in $status satisfies $one = ('cancelled', 'nullified', 'obsolete'))"/>
   </xsl:function>
   <!--
     Whether two entries decide on one matter: for the same country or institution, or by the same act when one of them names none.

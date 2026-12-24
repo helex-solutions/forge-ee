@@ -1027,7 +1027,7 @@
        and so may one of whose statuses only some say it. -->
   <xsl:function name="forge:gone" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="exists(fs:status($act)) and (every $status in fs:status($act) satisfies $status = ('cancelled', 'nullified', 'obsolete'))"/>
+    <xsl:sequence select="exists(fs:status($act)) and not(fs:unknown($act)) and (every $status in fs:status($act) satisfies $status = ('cancelled', 'nullified', 'obsolete'))"/>
   </xsl:function>
   <!-- Whether an act has a mark that refuses or that nobody can read, or is the act of an entry and has none. -->
   <xsl:function name="forge:may-refuse" as="xs:boolean">

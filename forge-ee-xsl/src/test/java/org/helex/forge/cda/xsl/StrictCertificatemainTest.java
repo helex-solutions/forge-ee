@@ -1036,6 +1036,9 @@ class StrictCertificatemainTest {
             shapes.put(
                     "statuses that do not agree",
                     replaced(bare, act, "$1<statusCode code=\"completed\"/><statusCode code=\"new\"/>"));
+            // The document says that the status is unknown; that is not the same as saying nothing of it.
+            for (String unknown : List.of("nullFlavor=\"UNK\"", "code=\"completed\" nullFlavor=\"NI\""))
+                shapes.put(unknown, replaced(bare, act, "$1<statusCode " + unknown + "/>"));
             // Planned or asked for, not given.
             for (String mood : List.of("INT", "RQO"))
                 shapes.put(mood, replaced(consent, act, "<act moodCode=\"" + mood + "\" negationInd=\"false\">"));
@@ -1071,7 +1074,7 @@ class StrictCertificatemainTest {
         }
     }
 
-    /** A decision counts when it is finished or in force, or when nothing is said of its status (log 114). */
+    /** A decision counts when it is finished or in force, or when nothing is said of its status. */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
     void aDecisionThatIsFinishedOrInForceStands(String version) throws Exception {
@@ -1130,6 +1133,8 @@ class StrictCertificatemainTest {
                 decision("false", body, "<statusCode code=\"obsolete\"/>"),
                 decision("false", body, "<statusCode code=\"new\"/>"),
                 decision("true", body, "<statusCode code=\"new\"/>"),
+                decision("false", body, "<statusCode nullFlavor=\"UNK\"/>"),
+                decision("true", body, "<statusCode nullFlavor=\"UNK\"/>"),
                 decision("false", body, "").replace("EVN", "INT"),
                 decision("false", body, "").replace("<act ", "<act nullFlavor=\"UNK\" "),
                 decision("false", body, "").replace("negationInd=\"false\"", ""),
@@ -1211,6 +1216,12 @@ class StrictCertificatemainTest {
                     end,
                     open.replaceFirst(
                             "(</code>|<code [^>]*/>)", "$1<effectiveTime><high " + end + "/></effectiveTime>"));
+        out.put("unknown status", open.replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode nullFlavor=\"UNK\"/>"));
+        out.put(
+                "cancelled, and unknown",
+                open.replaceFirst(
+                        "(</code>|<code [^>]*/>)",
+                        "$1<statusCode code=\"cancelled\"/><statusCode nullFlavor=\"UNK\"/>"));
         out.put("nullFlavor", open.replaceFirst("negationInd=", "nullFlavor=\"UNK\" negationInd="));
         out.put("mood", open.replaceFirst("moodCode=\"EVN\"", "moodCode=\"RQO\""));
         out.put("mark", open.replaceFirst("negationInd=\"true\"", "negationInd=\"jah\""));
