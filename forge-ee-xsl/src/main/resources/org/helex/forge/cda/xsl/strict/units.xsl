@@ -52,6 +52,8 @@
 
   <!-- What stands in place of a stopped result, as in the newer tables. -->
   <xsl:variable name="fu:STOPPED" as="xs:string" select="'katkestatud'"/>
+  <!-- The same for a result beside a finished one of that name. Proposed for the clinical owner's approval. -->
+  <xsl:variable name="fu:ANOTHER" as="xs:string" select="'veel üks tulemus, ' || $fu:STOPPED"/>
 
   <!-- ===== What the page shows ===== -->
 
@@ -278,7 +280,20 @@
     <xsl:sequence select="distinct-values($sections/urn:entry//(urn:procedure | urn:observation)[fu:stopped(.)][not(fu:no-fact(.))]
         [not(fu:says-stopped((if (self::urn:procedure) then urn:entryRelationship/urn:observation[urn:code/@code = 'ANA'][empty(fu:sample-name(.))] else .)
           /(. | urn:entryRelationship/urn:observation) except $lost))]
-        ! (fu:title(.) || $fu:STOPPED))"/>
+        ! (fu:title(.) || (if (fu:beside-finished(., $sections)) then $fu:ANOTHER else $fu:STOPPED)))"/>
+  </xsl:function>
+
+  <!--
+    Whether these sections have a finished result of the same name, which the line would seem to call stopped. Only the
+    results of a stopped analysis itself are known to stay, so its line has the name alone.
+  -->
+  <xsl:function name="fu:beside-finished" as="xs:boolean">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:sequence select="exists($holder/self::urn:observation) and $sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
+        [not(fu:says-stopped(.) or fu:no-fact(.))]
+        [empty(ancestor-or-self::urn:observation[fu:stopped(.)
+          or urn:code/@code = 'ANA' and empty(fu:sample-name(.)) and ../../self::urn:procedure[fu:stopped(.)]])] ! fu:title(.) = fu:title($holder)"/>
   </xsl:function>
 
   <xsl:function name="fu:stopped" as="xs:boolean">
