@@ -661,11 +661,13 @@
 
   <!--
     Whether a result was broken off by its own status, in an analysis that was not. It says so in place of its value, as the
-    analysis does (product owner, 2026-12-23), without a mark (2026-12-24); the results beside it stay.
+    analysis does (product owner, 2026-12-23), without a mark (2026-12-24); the results beside it stay. The published samples
+    keep a result in an observation of its own inside another one without a name, whose status counts for it too. A
+    parameter has a name and says it itself.
   -->
   <xsl:function name="fl:broken-off" as="xs:boolean">
     <xsl:param name="v" as="element()?"/>
-    <xsl:sequence select="exists($v) and fl:own-status($v/..) = 'aborted'"/>
+    <xsl:sequence select="exists($v) and ($v/.. | $v/ancestor::*[local-name() = 'observation'][fl:kids(., 'code')[fl:attr(., 'code') = 'ANA']]) ! fl:own-status(.) = 'aborted'"/>
   </xsl:function>
   <xsl:function name="fl:told-value" as="xs:string">
     <xsl:param name="v" as="element()?"/>

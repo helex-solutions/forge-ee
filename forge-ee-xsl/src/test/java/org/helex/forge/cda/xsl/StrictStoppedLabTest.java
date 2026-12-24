@@ -235,6 +235,82 @@ class StrictStoppedLabTest {
             }
     }
 
+    /**
+     * The published samples keep a result in an observation of its own inside another one with its reference. A status says
+     * the same on either.
+     */
+    @Test
+    void aStatusRoundTheResultCountsLikeItsOwn() throws Exception {
+        var faults = new ConcurrentSkipListSet<String>();
+        var documents = new TreeMap<>(StrictAttributeResultsTest.laboratories());
+        // The general page draws a table of its own.
+        documents.keySet().removeIf(entry -> entry.endsWith("/main.xsl"));
+        // What was denied or withdrawn first: it takes the reference with it when it stands round both.
+        int withheld = 4;
+        var states = List.of(
+                " moodCode=\"EVN\"><statusCode code=\"nullified\"/>",
+                " moodCode=\"EVN\"><statusCode code=\"cancelled\"/>",
+                " moodCode=\"EVN\" negationInd=\"true\">",
+                " moodCode=\"EVN\" nullFlavor=\"UNK\">",
+                " moodCode=\"EVN\">" + STOP,
+                " moodCode=\"EVN\"><statusCode code=\"active\"/>",
+                " moodCode=\"EVN\"><statusCode code=\"new\"/>",
+                " moodCode=\"INT\">");
+        documents.entrySet().parallelStream().forEach(one -> {
+            String entry = one.getKey();
+            for (int version : new int[] {2, 5})
+                for (String beside : List.of("", nested(PLAIN, PLAIN, 88351))) {
+                    String where = entry + " " + version + (beside.isEmpty() ? "" : " beside a finished one") + ": ";
+                    var round = new StringBuilder();
+                    var own = new StringBuilder();
+                    for (int i = 0; i < states.size(); i++) {
+                        round.append(analysis("Aone" + i, nested(states.get(i), PLAIN, 88301 + i) + beside));
+                        own.append(analysis("Aone" + i, nested(PLAIN, states.get(i), 88301 + i) + beside));
+                    }
+                    String outer = page(one.getValue(), round + "", entry, version)
+                            .body()
+                            .text();
+                    String inner = page(one.getValue(), own + "", entry, version)
+                            .body()
+                            .text();
+                    for (int i = 0; i < states.size(); i++) {
+                        if (i < withheld
+                                ? outer.contains("" + (88301 + i))
+                                : !told(outer, i).equals(told(inner, i)))
+                            faults.add(where + states.get(i) + told(outer, i) + " and " + told(inner, i));
+                    }
+                    // Some of the older tables cannot show two results in one cell and say so of both.
+                    boolean room = beside.isEmpty() || kind(entry, version) == Kind.NEWER;
+                    if (outer.contains("88305") || room && !outer.contains(WORD)) faults.add(where + "does not say it");
+                }
+        });
+        assertEquals("", String.join("\n", faults));
+        assertEquals(35, documents.size());
+    }
+
+    private static final String PLAIN = " moodCode=\"EVN\">";
+
+    /** A result in an observation of its own, each of the two with what it says of itself. */
+    private static String nested(String round, String own, int number) {
+        String start = "<entryRelationship typeCode=\"COMP\"><observation classCode=\"OBS\"";
+        String code = "<code " + ANA + "/>", end = "</observation></entryRelationship>";
+        // The code stands right after the start tag, before the status.
+        return start
+                + round.replaceFirst(">", ">" + code)
+                + start
+                + own.replaceFirst(">", ">" + code)
+                + number(number)
+                + end
+                + RANGE
+                + end;
+    }
+
+    /** What the page says from the name of an analysis to the next one. */
+    private static String told(String text, int analysis) {
+        int at = text.indexOf("Aone" + analysis), next = text.indexOf("Aone", at + 1);
+        return at < 0 ? "nothing" : text.substring(at, Math.min(next < at ? text.length() : next, at + 60));
+    }
+
     /** A finished result of the same name stands in the table, and the line may not seem to speak of that one. */
     @Test
     void theLineTellsAStoppedResultFromAFinishedOne() throws Exception {
