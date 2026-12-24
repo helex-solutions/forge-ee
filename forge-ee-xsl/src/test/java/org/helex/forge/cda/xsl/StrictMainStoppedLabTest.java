@@ -198,6 +198,8 @@ class StrictMainStoppedLabTest {
         String empty = "<procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"P\" displayName=\"Paneel\"/>" + STOP
                 + "</procedure>";
         String finished = analysis("", "", ""), next = "</entry><entry>";
+        int result = finished.lastIndexOf("moodCode=\"EVN\"");
+        String planned = finished.substring(0, result) + "moodCode=\"INT\"" + finished.substring(result + 14);
         String another = "Paneel: veel üks tulemus, katkestatud", alone = "Paneel: katkestatud";
         for (String entry : List.of("1.0/1.0/main.xsl", "5.1/main.xsl", "8.0/main.xsl")) {
             for (String both : List.of(empty + next + finished, finished + next + empty))
@@ -217,6 +219,10 @@ class StrictMainStoppedLabTest {
                     empty + next + finished.replace("\"Paneel\"", "\"Pan\""),
                     empty + next + analysis("", "", STOP),
                     empty + next + analysis("", STOP, ""),
+                    // Planned, by its status or its mood: a value does not make it a finished one.
+                    empty + next + analysis("", "", "<statusCode code=\"new\"/>"),
+                    empty + next + analysis("", "<statusCode code=\"new\"/>", ""),
+                    empty + next + planned,
                     empty + next + analysis("<statusCode code=\"cancelled\"/>", "", ""),
                     empty + next + analysis("", "", "").replaceAll("<value [^>]*>", ""))) {
                 String page = listed(entry, "ANA", "", other);

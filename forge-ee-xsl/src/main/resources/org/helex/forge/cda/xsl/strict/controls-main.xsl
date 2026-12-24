@@ -331,7 +331,7 @@
   <xsl:function name="fm:is-for-an-unknown-country" as="xs:boolean">
     <xsl:param name="entry" as="element()"/>
     <xsl:variable name="known" select="$entry/ancestor::ns:structuredBody//ns:entry[fm:own-decision(.) = 'false']//ns:participantRole/fm:party-names(.)"/>
-    <xsl:sequence select="exists($entry//ns:participantRole[not(ns:code/@code[normalize-space(.)])][fm:party-names(.)][not(fm:party-names(.) = $known)])"/>
+    <xsl:sequence select="exists($entry//ns:participantRole[empty(fm:country-codes(.))][fm:party-names(.)][not(fm:party-names(.) = $known)])"/>
   </xsl:function>
   <!--
     Whether a consent names its country only in words, and the code of another entry may be that of this country under another
@@ -346,7 +346,7 @@
   </xsl:function>
   <xsl:function name="fm:country-codes" as="xs:string*">
     <xsl:param name="roles" as="element()*"/>
-    <xsl:sequence select="$roles/ns:code/@code/upper-case(normalize-space(.))[. != '']"/>
+    <xsl:sequence select="$roles/ns:code/@code/fm:same-text(.)[. != '']"/>
   </xsl:function>
   <!-- Any act that is not marked as a consent throughout, unless each act of the entry was withdrawn. -->
   <xsl:function name="fm:may-refuse" as="xs:boolean">
@@ -380,12 +380,16 @@
   </xsl:function>
   <xsl:function name="fm:parties" as="xs:string*">
     <xsl:param name="entry" as="element()"/>
-    <xsl:sequence select="$entry//ns:participantRole/(ns:code/@code | ns:id/@extension)/upper-case(normalize-space(.))[. != '']"/>
+    <xsl:sequence select="$entry//ns:participantRole/(ns:code/@code | ns:id/@extension)/fm:same-text(.)[. != '']"/>
   </xsl:function>
-  <!-- A name as a reader sees it: capitals, kinds of space and marks that do not show make no other name. -->
+  <!-- A name or a code as a reader sees it: capitals, kinds of space and marks that do not show make no other one. -->
+  <xsl:function name="fm:same-text" as="xs:string">
+    <xsl:param name="text" as="xs:string"/>
+    <xsl:sequence select="lower-case(normalize-space(replace(normalize-unicode($text, 'NFKC'), '\p{Cf}', '')))"/>
+  </xsl:function>
   <xsl:function name="fm:party-names" as="xs:string*">
     <xsl:param name="entry" as="element()"/>
-    <xsl:sequence select="$entry/descendant-or-self::ns:participantRole/ns:code/@displayName/lower-case(normalize-space(replace(normalize-unicode(., 'NFKC'), '\p{Cf}', '')))[. != '']"/>
+    <xsl:sequence select="$entry/descendant-or-self::ns:participantRole/ns:code/@displayName/fm:same-text(.)[. != '']"/>
   </xsl:function>
   <!-- What an entry says itself. -->
   <xsl:function name="fm:own-decision" as="xs:string">
@@ -975,7 +979,7 @@
     <xsl:variable name="status" select="fs:status($e)"/>
     <xsl:variable name="stopped" as="xs:boolean" select="$status = 'aborted' and ($fm:DENTAL or not($e/self::ns:substanceAdministration or $e/self::ns:supply
         or fm:section-code($e) = $fm:LABORATORY or $e/ns:code/@code = '171074006'))"/>
-    <xsl:variable name="words" select="$fm:PLANNED[$fm:DENTAL and (not(lower-case(replace($e/@moodCode, '[\s\p{Z}\p{Cf}]', '')) = ('', 'evn')) or $status = 'new')], $fm:STOPPED[$stopped], $fm:PAUSED[$fm:DENTAL and $status = ('held', 'suspended')]"/>
+    <xsl:variable name="words" select="$fm:PLANNED[$fm:DENTAL and fm:is-planned($e)], $fm:STOPPED[$stopped], $fm:PAUSED[$fm:DENTAL and $status = ('held', 'suspended')]"/>
     <xsl:variable name="said" select="$e/(ns:code[1] | ns:value)/(@displayName | ns:originalText)[matches(., '\([^()]*\)\s*$')] ! tokenize(replace(., '^.*\(|\)\s*$', '', 's'), ', ')"/>
     <xsl:sequence select="$words[not(. = $said)] => string-join(', ') => replace('^(.+)$', ' ($1)')"/>
   </xsl:function>
@@ -1014,8 +1018,12 @@
   -->
   <xsl:variable name="fm:ANOTHER" as="xs:string" select="fs:word('veel üks tulemus, katkestatud', /)"/>
   <xsl:key name="fm:finished" match="ns:observation[fm:section-code(.) = $fm:LABORATORY][ns:value ! (@value, @code, @displayName, string()) ! normalize-space() != '']
-      [not(fm:is-stopped(.))][empty(ancestor-or-self::*[fm:is-statement(.)][fm:withheld(.)])]"
+      [not(fm:is-stopped(.))][empty(ancestor-or-self::*[fm:is-statement(.)][fm:withheld(.) or fm:is-planned(.)])]"
       use="(ancestor-or-self::ns:procedure | ancestor-or-self::ns:observation)[not(fs:status(.) = 'aborted')] ! fm:names(.)"/>
+  <xsl:function name="fm:is-planned" as="xs:boolean">
+    <xsl:param name="s" as="element()"/>
+    <xsl:sequence select="not(lower-case(replace($s/@moodCode, '[\s\p{Z}\p{Cf}]', '')) = ('', 'evn')) or fs:status($s) = 'new'"/>
+  </xsl:function>
   <xsl:function name="fm:names" as="xs:string">
     <xsl:param name="s" as="element()"/>
     <xsl:sequence select="string-join(($s/ancestor-or-self::ns:procedure | $s/ancestor-or-self::ns:observation)

@@ -1021,6 +1021,36 @@ class StrictMainTest {
         }
     }
 
+    /** A character that does not show makes no other country of a code. */
+    @Test
+    void aCodeCountsWithoutWhatDoesNotShow() throws Exception {
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        String italy = decision("64292-6", "<code code=\"IT\" displayName=\"Itaalia\"/>", "false", dates);
+        for (String entry : List.of("4.0/main.xsl", "5.1/main.xsl", "6.0/main.xsl"))
+            for (String code : List.of("FR\u200b", "\u00a0fr", "F\u00adR")) {
+                String france = "<code code=\"" + code + "\" displayName=\"France\"/>";
+                String plain = "<code code=\"FR\" displayName=\"Prantsusmaa\"/>";
+                for (String all : List.of(
+                        decision("64292-6", plain, "false", dates) + decision("64292-6", france, "true", dates),
+                        decision("64292-6", france, "false", dates) + decision("64292-6", plain, "true", dates))) {
+                    Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", all + italy));
+                    assertEquals(
+                            Set.of("Riik: Prantsusmaa " + WORDS, "Riik: France " + WORDS),
+                            Set.copyOf(said(page)),
+                            entry + " " + code);
+                    assertTrue(page.page().contains("Riik: Itaalia Kehtivuse algus"), entry + page.page());
+                }
+            }
+        // Nothing but such a character is no code: France can mean any of the consents.
+        Page page = render(
+                "5.1/main.xsl",
+                changed(
+                        CONSENT,
+                        "(?s)<entry .*</entry>",
+                        italy + decision("64292-6", "<code code=\"\u200b\" displayName=\"France\"/>", "true", dates)));
+        assertFalse(page.page().contains("Kehtivuse algus"), page.page());
+    }
+
     /** The other way round only the consent that is named in words alone has the words (log 113). */
     @Test
     void aConsentNamedInWordsDoesNotStandBesideACodeThatMayBeItsCountry() throws Exception {
