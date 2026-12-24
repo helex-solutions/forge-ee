@@ -80,13 +80,14 @@
     In the content element of the purpose. A deleted part has the words. Nor may a number touch one in a link: the page has
     no links, so 10 and 5 would read 105. Where the page copies the purpose as it is (copied), nothing else can be wrong. In a
     footnote the page's own drawing stands when it has every word, in the order of the document, and no block within another one,
-    whose text would run on after the text before it. The renderer has set lines apart by then.
+    whose text would run on after the text before it. The renderer has set lines apart by then: its sign (\p{Co}) can stand between
+    a number and a link.
   -->
   <xsl:template name="forge-purpose">
     <xsl:param name="drawn"/>
     <xsl:param name="copied" select="false()"/>
     <xsl:variable name="deleted" select="descendant-or-self::urn:content[lower-case(normalize-space(@revised)) = 'delete']"/>
-    <xsl:variable name="touching" select=".//urn:linkHtml[matches(., '^\p{N}') and matches(string(preceding::text()[1]), '\p{N}$') or matches(., '\p{N}$') and matches(string(following::text()[1]), '^\p{N}')]"/>
+    <xsl:variable name="touching" select=".//urn:linkHtml[matches(., '^\p{N}') and matches(string(preceding::text()[1]), '\p{N}\p{Co}?$') or matches(., '\p{N}\p{Co}?$') and matches(string(following::text()[1]), '^\p{N}')]"/>
     <xsl:choose>
       <xsl:when test="$deleted intersect .">
         <xsl:apply-templates select="." mode="forge-line"/>

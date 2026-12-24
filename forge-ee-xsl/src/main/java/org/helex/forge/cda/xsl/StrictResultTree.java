@@ -263,7 +263,11 @@ final class StrictResultTree extends DefaultHandler2 {
     private void settle(Element element, boolean inSup, boolean inSub) {
         String name = element.normalName();
         String local = name.substring(name.indexOf(':') + 1);
-        boolean line = !IN_A_LINE.contains(local);
+        // A browser drops the tag of a caption that stands in no table.
+        boolean line = !IN_A_LINE.contains(local)
+                && !(local.equals("caption")
+                        && !(element.parent() != null
+                                && element.parent().normalName().endsWith("table")));
         if (line) lineEnds();
         if (line && !local.equals("br")) deleted = false;
         inSup |= local.equals("sup");

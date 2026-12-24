@@ -710,9 +710,10 @@ class StrictCertificatemainTest {
             for (String text : List.of(
                     "<list><item><caption>PEALKIRI</caption><content>ESIMENE <content revised=\"delete\">AAA</content> KOLMAS</content></item></list>",
                     "<paragraph>ESIMENE <content revised=\"delete\">AAA <content>BBB</content></content> KOLMAS</paragraph>",
+                    "<list><item><content>ESIMENE KOLMAS</content><content revised=\"delete\">AAA</content></item></list>",
+                    // The usual form of these samples, for which a page up to 6.1 stays as published.
                     "<paragraph><content>ESIMENE KOLMAS</content></paragraph><paragraph><content revised=\"delete\">AAA</content></paragraph>",
-                    "<paragraph><content revised=\"delete\">AAA</content></paragraph>",
-                    "<list><item><content>ESIMENE KOLMAS</content><content revised=\"delete\">AAA</content></item></list>")) {
+                    "<paragraph><content revised=\"delete\">AAA</content></paragraph>")) {
                 String page = squeezed(strict(replaced(
                                 sample(version, will), "(?s)(<text\\b[^>]*>).*?</text>", "$1" + text + "</text>"))
                         .body()
