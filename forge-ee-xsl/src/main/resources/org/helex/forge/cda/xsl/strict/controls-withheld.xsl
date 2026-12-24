@@ -266,8 +266,11 @@
     <xsl:for-each select="fw:vaccinations($document)">
       <xsl:variable name="day" select="fw:day(.)"/>
       <xsl:sequence select="fw:doses(.)/ns:substanceAdministration[fw:day(.) != '' and $day != '' and not(starts-with(fw:day(.), $day) or starts-with($day, fw:day(.)))]"/>
-      <xsl:if test="$fw:PLACES">
-        <xsl:sequence select="fw:doses(.)[position() gt 1]/ns:substanceAdministration, fw:next(.)[position() gt 1]/ns:procedure, fw:next(.)[1]/ns:procedure[fw:wordless-end(.)]"/>
+      <xsl:if test="$fw:PLACES or $fw:ANSWER">
+        <!-- An answer draws no vaccination, so there the first of several is lost as the others are. -->
+        <xsl:variable name="here" select="."/>
+        <xsl:sequence select="fw:doses(.)[position() gt 1 or $fw:ANSWER and count($here/ns:entryRelationship[ns:substanceAdministration]) gt 1]/ns:substanceAdministration,
+          fw:next(.)[position() gt 1 or $fw:ANSWER and count($here/ns:entryRelationship[ns:procedure]) gt 1]/ns:procedure, fw:next(.)[1]/ns:procedure[fw:wordless-end(.)]"/>
       </xsl:if>
     </xsl:for-each>
     <xsl:sequence select="fw:not-finished($document)/ns:entryRelationship/ns:observation[ns:code/@code = 'PROC'][not(fw:withheld(.))]"/>
