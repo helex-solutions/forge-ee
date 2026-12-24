@@ -20,6 +20,15 @@
   </xsl:function>
 
   <!--
+    Whether a decision counts by its status: finished, in force, or nothing said of it. Any other one, also a word that nobody
+    knows, leaves the decision open: a consent that is only prepared (new) is none (log 114).
+  -->
+  <xsl:function name="fs:decided" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:sequence select="every $status in fs:status($act) satisfies $status = ('', 'completed', 'active')"/>
+  </xsl:function>
+
+  <!--
     What a page says of an entry that is no finished fact, by the Estonian words. The one place for all modules; StrictParts
     has the words that the renderer writes itself, and a test holds the two equal. The English and Russian forms are
     proposed until a native reader has seen them.

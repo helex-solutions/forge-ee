@@ -1026,9 +1026,16 @@ class StrictCertificatemainTest {
                     "held",
                     "suspended",
                     "obsolete",
+                    "new",
+                    "\u00a0New ",
+                    "normal",
+                    "kehtib",
                     " CANCELLED ",
                     "\u00a0nullified\u202f"))
                 shapes.put(status, replaced(bare, act, "$1<statusCode code=\"" + status + "\"/>"));
+            shapes.put(
+                    "statuses that do not agree",
+                    replaced(bare, act, "$1<statusCode code=\"completed\"/><statusCode code=\"new\"/>"));
             // Planned or asked for, not given.
             for (String mood : List.of("INT", "RQO"))
                 shapes.put(mood, replaced(consent, act, "<act moodCode=\"" + mood + "\" negationInd=\"false\">"));
@@ -1061,6 +1068,29 @@ class StrictCertificatemainTest {
                 assertEquals(1, count(page, "Otsus: " + WORDS), what + ": " + page);
                 assertEquals(other ? 1 : 0, count(page, ": nõusolek"), what + ": " + page);
             }
+        }
+    }
+
+    /** A decision counts when it is finished or in force, or when nothing is said of its status (log 114). */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0", "8.0", "8.2", "9.0"})
+    void aDecisionThatIsFinishedOrInForceStands(String version) throws Exception {
+        var consents = new ArrayList<>(List.of(ORGANS));
+        if (before(version, "7.0")) consents.add(SHARING + "valisriigis-4.0");
+        if (!before(version, "7.0")) consents.add(SHARING + "valisriigis_jah-7.0");
+        for (String name : consents) {
+            String bare = new String(sample(version, name), StandardCharsets.UTF_8)
+                    .replace("<statusCode code=\"completed\"/>", "");
+            String expected = page(bare.getBytes(StandardCharsets.UTF_8));
+            assertFalse(expected.contains(WORDS), expected);
+            for (String status : List.of("completed", "active", " Completed\u00a0", "ACTIVE", ""))
+                assertEquals(
+                        expected,
+                        page(replaced(
+                                bare.getBytes(StandardCharsets.UTF_8),
+                                "(?s)(<act\\b[^>]*?negationInd=\"false\"[^>]*>)",
+                                "$1<statusCode code=\"" + status + "\"/>")),
+                        version + " " + name + " " + status);
         }
     }
 
@@ -1098,6 +1128,8 @@ class StrictCertificatemainTest {
         for (String doubt : List.of(
                 decision("true", body, "<statusCode code=\"cancelled\"/>"),
                 decision("false", body, "<statusCode code=\"obsolete\"/>"),
+                decision("false", body, "<statusCode code=\"new\"/>"),
+                decision("true", body, "<statusCode code=\"new\"/>"),
                 decision("false", body, "").replace("EVN", "INT"),
                 decision("false", body, "").replace("<act ", "<act nullFlavor=\"UNK\" "),
                 decision("false", body, "").replace("negationInd=\"false\"", ""),
@@ -1172,7 +1204,7 @@ class StrictCertificatemainTest {
     private static java.util.Map<String, String> doubtful(String refusal) {
         String open = refusal.replaceAll("<statusCode[^>]*/>|(?s)<effectiveTime\\b.*?</effectiveTime>", "");
         var out = new java.util.LinkedHashMap<String, String>();
-        for (String status : List.of("held", "suspended", "aborted", " Held\u00a0"))
+        for (String status : List.of("held", "suspended", "aborted", " Held\u00a0", "new", "kehtib"))
             out.put(status, open.replaceFirst("(</code>|<code [^>]*/>)", "$1<statusCode code=\"" + status + "\"/>"));
         for (String end : List.of("value=\"2025\"", "value=\"\"", "nullFlavor=\"UNK\"", "value=\"20251399\""))
             out.put(

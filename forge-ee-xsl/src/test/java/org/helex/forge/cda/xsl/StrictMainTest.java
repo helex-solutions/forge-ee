@@ -687,7 +687,8 @@ class StrictMainTest {
                             "moodCode=\"EVN\"( negationInd=\"false\">(?:(?!negationInd).)*?displayName=\"Austria\")",
                             "moodCode=\"" + mood + "\"$1"));
         ways.put("unknown", changed(CONSENT, austria, "negationInd=\"false\" nullFlavor=\"UNK\"$1"));
-        for (String status : List.of("aborted", "cancelled", "nullified", "held", "suspended", "obsolete"))
+        for (String status :
+                List.of("aborted", "cancelled", "nullified", "held", "suspended", "obsolete", "new", " New ", "kehtib"))
             ways.put(
                     status,
                     changed(CONSENT, "completed(\"/>(?:(?!completed).)*?displayName=\"Austria\")", status + "$1"));
@@ -745,13 +746,19 @@ class StrictMainTest {
         }
     }
 
-    /** One that is new was made; the lists of the certificates do not doubt it either. */
+    /** One that is only prepared, or whose status nobody knows, is no decision, as on the certificates (log 114). */
     @Test
-    void aNewDecisionIsOne() throws Exception {
-        Page page = render("8.0/main.xsl", changed(CONSENT, "completed(\"/>)", "new$1"));
-        assertEquals(List.of(), decisions(page));
-        page = render("5.1/main.xsl", changed(CONSENT, "completed(\"/>)", "new$1"));
-        assertTrue(page.page().contains("Otsus: nõusolek"), page.page());
+    void aNewDecisionIsNone() throws Exception {
+        for (String version : List.of("5.1", "8.0", "9.0")) {
+            for (String status : List.of("new", "kehtib")) {
+                Page page = render(version + "/main.xsl", changed(CONSENT, "completed(\"/>)", status + "$1"));
+                assertFalse(page.page().contains("Otsus: nõusolek"), page.page());
+                assertTrue(page.page().contains("Riik: Austria " + WORDS), version + " " + status + page.page());
+            }
+            Page page = render(version + "/main.xsl", changed(CONSENT, "completed(\"/>)", "active$1"));
+            assertFalse(page.page().contains(WORDS), page.page());
+            assertEquals(version.equals("5.1"), page.page().contains("Otsus: nõusolek"), page.page());
+        }
     }
 
     private static final String BLOOD =
@@ -779,7 +786,8 @@ class StrictMainTest {
         ways.put("unknown", " moodCode=\"EVN\" negationInd=\"false\" nullFlavor=\"UNK\">");
         for (String mood : List.of("INT", "RQO", "PRMS"))
             ways.put(mood, " moodCode=\"" + mood + "\" negationInd=\"false\">");
-        for (String status : List.of("aborted", "cancelled", "nullified", "held", "suspended", "obsolete", "Obsolete"))
+        for (String status : List.of(
+                "aborted", "cancelled", "nullified", "held", "suspended", "obsolete", "Obsolete", "new", "kehtib"))
             ways.put(status, sure + "<statusCode code=\"" + status + "\"/>");
         ways.put("an act within", sure + "<entryRelationship><act><code code=\"x\"/></act></entryRelationship>");
         ways.put("an end that is no date", sure + "<effectiveTime><high value=\"20271502\"/></effectiveTime>");
@@ -789,7 +797,7 @@ class StrictMainTest {
                 assertTrue(page.rest().contains(name + ": " + WORDS), entry + " " + way.getKey() + page.rest());
                 assertTrue(page.rest().contains(DENIED), entry + " " + way.getKey());
             }
-            for (String clear : List.of("completed", "new", "active")) {
+            for (String clear : List.of("completed", "active", " Active ")) {
                 Page page = render(entry, changed(will, act, "$1" + sure + "<statusCode code=\"" + clear + "\"/>"));
                 assertFalse(page.rest().contains(name + ": " + WORDS), entry + " " + clear);
             }

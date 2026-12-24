@@ -304,7 +304,7 @@
 
   <!--
     The decision of one entry: false is the consent and true the refusal. It is unclear when the entry has not one act with one mark,
-    or its act is unknown, planned, replaced, cancelled, stopped or paused, its end cannot be read, or something within it is denied. The certificates have the same rule.
+    or its act is unknown, planned or has a status that does not count (fs:decided), its end cannot be read, or something within it is denied. The certificates have the same rule.
     A consent to share data across the border must say "true" or "false" there: the page knows no other mark, so 1 and 0 are unclear,
     but they still contradict another entry. A consent holds beside a refusal that was withdrawn (fm:withdrawn), and beside no other: one that
     is stopped, paused, planned or unknown, or whose mark, status or end cannot be read, may still hold.
@@ -397,7 +397,7 @@
     <xsl:variable name="act" select="$entry/*[fm:is-statement(.)]"/>
     <xsl:sequence select="
         if (count($act) = 1 and count($entry//ns:act) = 1 and $act/self::ns:act[normalize-space(@negationInd) = ('true', 'false', '1', '0')] and not($entry//@nullFlavor[parent::ns:act or parent::ns:entry])
-            and not($act/@moodCode != 'EVN') and not($entry//*/fs:status(.) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete'))
+            and not($act/@moodCode != 'EVN') and $act/fs:decided(.) and not($entry//*/fs:status(.) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete'))
             and not(fm:unread-end($act)) and (every $mark in $entry//@negationInd except $act/@negationInd satisfies fm:negation($mark/..) = fm:negation($act)))
         then fm:negation($act) else 'unclear'"/>
   </xsl:function>

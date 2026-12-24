@@ -416,7 +416,7 @@
 
   <!--
     Whether the decision of an entry cannot be told from its act: there is none or more than one, it is said to be unknown
-    (nullFlavor), it was withdrawn, stopped or replaced by another (obsolete), it is only planned or asked for (moodCode),
+    (nullFlavor), its status is not one that counts (fs:decided), it is only planned or asked for (moodCode),
     the entry itself is denied, or nobody can read until when it holds. The published page shows such a consent as a valid one.
   -->
   <xsl:function name="forge:doubtful" as="xs:boolean">
@@ -429,7 +429,7 @@
   </xsl:function>
   <xsl:function name="forge:void" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
-    <xsl:sequence select="exists($act[@nullFlavor or fs:status(.) = ('cancelled', 'nullified', 'aborted', 'held', 'suspended', 'obsolete')
+    <xsl:sequence select="exists($act[@nullFlavor or not(fs:decided(.))
             or @moodCode[upper-case(normalize-space(.)) != 'EVN'] or forge:unread-end(.)])"/>
   </xsl:function>
 
