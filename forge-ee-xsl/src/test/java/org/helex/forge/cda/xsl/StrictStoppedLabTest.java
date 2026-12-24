@@ -353,6 +353,31 @@ class StrictStoppedLabTest {
                                 "Apanel: ",
                                 analysis("Apanel", STOP + observation("code=\"X\"", finished)),
                                 "Apanel: ",
+                                // A result that is only planned is no finished one.
+                                analysis("Apanel", STOP)
+                                        + analysis("Apanel", observation(of("Aone"), finished))
+                                                .replace("moodCode=\"EVN\"", "moodCode=\"INT\""),
+                                "Apanel: ",
+                                analysis("Apanel", STOP)
+                                        + analysis(
+                                                "Apanel",
+                                                "<statusCode code=\"new\"/>" + observation(of("Aone"), finished)),
+                                "Apanel: ",
+                                analysis("Apanel", STOP)
+                                        + analysis(
+                                                "Apanel",
+                                                observation(
+                                                        of("Aone"),
+                                                        finished.replace("moodCode=\"EVN\"", "moodCode=\"INT\""))),
+                                "Apanel: ",
+                                analysis("Apanel", STOP)
+                                        + analysis(
+                                                "Apanel",
+                                                observation(
+                                                        of("Aone"),
+                                                        finished.replace(
+                                                                "<value", "<statusCode code=\"new\"/><value"))),
+                                "Apanel: ",
                                 // What is stopped or withdrawn too is no finished one.
                                 analysis(
                                         "Aresult",

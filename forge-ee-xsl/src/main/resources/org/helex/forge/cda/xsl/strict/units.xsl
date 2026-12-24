@@ -300,7 +300,8 @@
   <!--
     Whether these sections have a finished result of the same name elsewhere, which the line would seem to call stopped:
     of that result, or of an analysis or a parameter round it, since a panel that was stopped can be done again. The
-    finished parameters of the stopped analysis itself do not count; they have names of their own.
+    finished parameters of the stopped analysis itself do not count; they have names of their own. What is planned, or stands
+    in something planned, is not finished either, although it can have a value.
   -->
   <xsl:function name="fu:beside-finished" as="xs:boolean">
     <xsl:param name="holder" as="element()"/>
@@ -309,7 +310,13 @@
         [not(fu:no-fact(.))]
         [empty(ancestor::* intersect $holder)]
         [not(fu:is-stopped(.))]
+        [empty((ancestor-or-self::urn:procedure | ancestor-or-self::urn:observation)[fu:planned(.)])]
         /(ancestor-or-self::urn:procedure | ancestor-or-self::urn:observation)[not(fu:stopped(.))] ! fu:title(.) = fu:title($holder)"/>
+  </xsl:function>
+
+  <xsl:function name="fu:planned" as="xs:boolean">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:sequence select="not(lower-case(replace($holder/@moodCode, '[\s\p{Z}\p{Cf}]', '')) = ('', 'evn')) or fs:status($holder) = 'new'"/>
   </xsl:function>
 
   <xsl:function name="fu:stopped" as="xs:boolean">
