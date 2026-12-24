@@ -386,6 +386,79 @@ class StrictLabRowsTest {
     }
 
     /**
+     * A number beside a reference that is a text without one is not compared: no mark, and the words say so (product
+     * owner, 2026-12-24). The page marks each of them. A result in words, and a reference that is a code, stay as on the page.
+     */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void aNumberBesideAReferenceInWordsIsNotCompared(String entry) throws Exception {
+        for (String reference : List.of(
+                "<value xsi:type=\"ST\">negatiivne</value>", "<value xsi:type=\"ST\">vanusest sõltuv</value>")) {
+            for (var one : java.util.Map.of(
+                            value("4.0", "g/L"),
+                            "4.0",
+                            "<value xsi:type=\"ST\">4.0</value>",
+                            "4.0",
+                            "<value xsi:type=\"ST\">&lt;5</value>",
+                            "<5",
+                            "<value><high value=\"5\" inclusive=\"true\"/></value>",
+                            "<=5",
+                            "<value><numerator value=\"1\"/><denominator value=\"80\"/></value>",
+                            "1:80")
+                    .entrySet()) assertUncompared(entry, reference, one.getKey(), one.getValue());
+            for (String words : List.of(
+                    "<value xsi:type=\"ST\">positiivne</value>",
+                    "<value xsi:type=\"CD\" code=\"P\" displayName=\"positiivne\"/>")) {
+                String text = own(entry, reference, words);
+                assertTrue(text.contains("Naatrium positiivne (!)"), entry + reference + text);
+            }
+        }
+        String same = "<value xsi:type=\"ST\">negatiivne</value>";
+        String text = own(entry, same, same);
+        assertFalse(text.contains("(!)") || text.contains("[võrdlemata"), entry + text);
+        text = own(entry, "<value xsi:type=\"CD\" code=\"N\" displayName=\"negatiivne\"/>", value("4.0", "g/L"));
+        assertTrue(text.contains("Naatrium 4.0 (!)"), entry + text);
+    }
+
+    /**
+     * Bounds as a result beside two bounds: an open one, and one that crosses a bound, can be inside or outside. They are
+     * shown and not compared (product owner, 2026-12-24). One that is closed and wholly inside or outside is compared.
+     */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void boundsBesideTwoBoundsAreShown(String entry) throws Exception {
+        String reference = range("100", "200", null);
+        assertUncompared(entry, reference, "<value><high value=\"5\" inclusive=\"true\"/></value>", "<=5");
+        assertUncompared(entry, reference, "<value><high value=\"150\" inclusive=\"true\"/></value>", "<=150");
+        assertUncompared(entry, reference, "<value><low value=\"300\" inclusive=\"true\"/></value>", ">=300");
+        assertUncompared(entry, reference, "<value><low value=\"150\"/><high value=\"250\"/></value>", "<250 >150");
+        String inside = own(entry, reference, "<value><low value=\"120\"/><high value=\"150\"/></value>");
+        assertTrue(inside.contains("Naatrium <150 >120"), entry + inside);
+        assertFalse(inside.contains("(!)") || inside.contains("[võrdlemata"), entry + inside);
+        String outside = own(entry, reference, "<value><low value=\"300\"/><high value=\"400\"/></value>");
+        assertTrue(outside.contains("Naatrium <400 >300 (!)"), entry + outside);
+        // A bound that is no plain number, or that is there without one, still gives way.
+        for (String bounds : List.of(
+                "<low value=\"2e1\"/><high value=\"250\"/>",
+                "<high value=\"2e1\"/>",
+                "<low nullFlavor=\"UNK\"/><high value=\"5\"/>")) {
+            String unread = own(entry, reference, "<value>" + bounds + "</value>");
+            assertTrue(unread.contains("Naatrium " + WORDS), entry + bounds + unread);
+        }
+    }
+
+    private static void assertUncompared(String entry, String reference, String result, String shown) throws Exception {
+        String text = own(entry, reference, result);
+        assertTrue(text.contains("Naatrium " + shown + " [võrdlemata]"), entry + reference + result + text);
+        assertFalse(text.contains("(!)"), entry + reference + result + text);
+    }
+
+    /** The groups of a page with this result of an analysis of its own alone. */
+    private static String own(String entry, String reference, String result) throws Exception {
+        return String.join("\n", groups(entry, analysis("A", "Naatrium", ONE, part(OWN, reference, result))));
+    }
+
+    /**
      * An analysis that is only ordered says so in place of its value. The word is no value, so it has no mark, also when
      * the value that it hides is outside its reference (product owner, 2026-12-24).
      */

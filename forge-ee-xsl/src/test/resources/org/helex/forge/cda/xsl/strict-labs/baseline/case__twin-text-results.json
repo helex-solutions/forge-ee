@@ -4565,8 +4565,8 @@
        "results": [
         {
          "value": {
-          "text": "<5",
-          "raw": "<5"
+          "text": "<5 [võrdlemata]",
+          "raw": "<5 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -4575,7 +4575,7 @@
        "unit": null,
        "reference": {
         "text": "vt markust",
-        "raw": "vt markust\n"
+        "raw": "vt markust"
        },
        "time": {
         "text": "16.05.2014 10:30",
@@ -4607,8 +4607,8 @@
        "results": [
         {
          "value": {
-          "text": "<5",
-          "raw": "<5"
+          "text": "<5 [võrdlemata]",
+          "raw": "<5 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -4617,7 +4617,7 @@
        "unit": null,
        "reference": {
         "text": "vt markust",
-        "raw": "vt markust\n"
+        "raw": "vt markust"
        },
        "time": {
         "text": "",
@@ -4664,8 +4664,8 @@
        "results": [
         {
          "value": {
-          "text": "<5",
-          "raw": "<5"
+          "text": "<5 [võrdlemata]",
+          "raw": "<5 [võrdlemata]"
          },
          "abnormal": false,
          "bold": false
@@ -4674,7 +4674,7 @@
        "unit": null,
        "reference": {
         "text": "vt markust",
-        "raw": "vt markust\n"
+        "raw": "vt markust"
        },
        "time": {
         "text": "",

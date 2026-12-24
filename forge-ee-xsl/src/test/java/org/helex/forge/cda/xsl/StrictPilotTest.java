@@ -108,7 +108,6 @@ class StrictPilotTest {
         String words = StrictParts.Words.EST.part;
         for (var row : java.util.Map.of(
                         "defect-two-ranges", "Hemoglobiin " + words + " g/L " + words,
-                        "defect-interval-crossing", "crossing interval " + words + " 1 - 20",
                         "defect-bound-not-number", "interval against an exponent bound " + words + " 1 - 2e1",
                         "defect-ratio-opposite", ">=1:80 " + words + " <=1:40")
                 .entrySet()) {

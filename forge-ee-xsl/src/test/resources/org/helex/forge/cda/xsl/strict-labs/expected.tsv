@@ -60,8 +60,8 @@ case__defect-several-ana	correct	base: case__twin-several-ana
 case__defect-two-values	part	several lab results where the script reads one	unshown: Hemoglobiin => result
 case__defect-two-ranges	part	several reference values where the script reads one	unshown: Hemoglobiin => result, reference
 case__defect-refusal-wins	part	several reference values where the script reads one	date: NaN.NaN.NaN => 16.05.2014; time: NaN.NaN.NaN NaN:NaN => 16.05.2014; unshown: Hemoglobiin => result, reference
-case__defect-interval-open	part	an open interval result against a two-sided range	unshown: open interval => result
-case__defect-interval-crossing	part	an interval result crosses a bound of a two-sided range	unshown: crossing interval => result
+case__defect-interval-open	correct	flag: <0.5 => normal; result: <0.5 => <0.5 [võrdlemata]
+case__defect-interval-crossing	correct	flag: <25 >5 => normal; result: <25 >5 => <25 >5 [võrdlemata]
 case__defect-ratio-opposite	part	a ratio bound result against a reference that is not a bound the same way	unshown: >=1:80 => result
 # The conservative refusals: one case per reason the module raises, each beside a twin both draw alike. Every reason
 # in strict/labs.xsl is named by a part or a refuse line here (LabViewEquivalenceTest.everyModuleReasonHasACaseAndIsInTheTable).

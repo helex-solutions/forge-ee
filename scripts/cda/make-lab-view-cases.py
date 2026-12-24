@@ -311,7 +311,7 @@ TEXTS = [
     ('sõnades ja alla', ana(text('&lt;5'), IN_WORDS), beside_words('&lt;5')),
     ('sõnades tulemuseta', ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS), ana('<value xsi:type="PQ" unit="%"/>', IN_WORDS)),
     ('alla tekstväärtusega', ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>')),
-     ana(text('&lt;5'), rng('<value xsi:type="ED">vt markust</value>'))),
+     beside_words('&lt;5', said='vt markust')),
     ('alla tekstiga', ana(text('&lt;5'), rng(text='vt markust')), ana(text('&lt;5'), rng(text='vt markust'))),
     ('tekst viitena', ana(text('21.0'), rng(text='vt markust')), ana(text('21.0'), rng(text='vt markust'))),
 ]
@@ -571,7 +571,7 @@ DEFECTS = {
                             [proc('date only', ana(pq('1')), time='201405160000', sample='201405160000'),
                              proc('Hemoglobiin', ana(pq('125', 'g/L'), rng(ivl('130', '180', unit='g/L'), 'mehed')))]),
     # Interval results against a two-sided range: corrected when wholly inside, flagged (as the page does) when wholly
-    # outside, refused when open or crossing a bound. Each twin is wholly outside, which the page already flags.
+    # outside, not compared when open or crossing a bound. Each twin is wholly outside, which the page already flags.
     'defect-interval-open': ([proc('open interval', ana(ivl(high='0.5', unit=''), rng(ivl('1', '20'))))],
                              [proc('open interval', ana(ivl(low='0.1', high='0.5', unit=''), rng(ivl('1', '20'))))]),
     'defect-interval-crossing': ([proc('crossing interval', ana(ivl(low='5', high='25', unit=''), rng(ivl('1', '20'))))],
@@ -847,7 +847,7 @@ DEFECTS = {
                                  proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
                                  culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">5<br/>10</value>'))),
                                          antibiotic('mitu', ana(ref=NA + rng(text='mehed'))))],
-                                [proc('viide', ana(pq('7'), rng('<value xsi:type="ED">viis kuni kümme</value>'))),
+                                [proc('viide', ana(pq('7'), rng('<value xsi:type="CD" code="N" displayName="viis kuni kümme"/>'))),
                                  proc('tulemuseta', ana(ref=rng('<value xsi:type="ED">viis kuni kümme</value>'))),
                                  culture(antibiotic('kolmas', ana(ref=rng('<value xsi:type="ED">viis kuni kümme</value>'))),
                                          antibiotic('mitu', ana(ref=rng(ivl('136', '145'), 'mehed'))))]),
