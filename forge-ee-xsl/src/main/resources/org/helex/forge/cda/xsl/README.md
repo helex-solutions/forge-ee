@@ -16,7 +16,6 @@ source for later copies. In its reply of 2026-12-16 the centre also said:
 - The stylesheets are free for everyone to use without a licence. They are not covered by the Apache License
   (see `NOTICE`).
 
-
 The `1.0` collection (`0.9`, `0.91`, `1.0`) is here for research only. By the centre's reply as relayed, which this file
 does not record in the centre's own words, its documents of all three variants use the `1.0/1.0` set. `CdaStylesheets.render` does not select it: it renders a 1.0 document of any
 variant with `7.0/main.xsl`, as it did before the collection was vendored. Eight files in `1.0/0.9` (`epicrisis.xsl`,
