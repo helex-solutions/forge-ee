@@ -963,7 +963,8 @@
     one level deeper unmarked beside its reference, or compares a result with the reference of another one.
 
     The reference a row compares with, and shows: of the first of these sets of observations that has one to compare
-    with, else of the first that says something, else of the first with a value, else of the first that has any. For a number the second step finds a
+    with, else of the first that says something, else of the first with a text where one has only a null value, else of the
+    first with a value, else of the first that has any. For a number the second step finds a
     coded reference of the analysis ("negatiivne") round an empty one of the result.
   -->
   <xsl:function name="fl:compared" as="element()*">
@@ -975,7 +976,8 @@
     <xsl:variable name="any" select="if (exists($number)) then $number else fl:comparing($first, $second, $third, ())"/>
     <!-- A null value has nothing to show, and no result is compared with it. -->
     <xsl:variable name="null" select="(($first, $second, $third)[fl:kids(fl:ranges(.), 'value')])[1]"/>
-    <xsl:sequence select="if (exists($any)) then $any else if (exists($null)) then fl:ranges($null)
+    <xsl:variable name="text" select="(($first, $second, $third)[fl:kids(fl:ranges(.), 'text') ! normalize-space(.) != ''])[1]"/>
+    <xsl:sequence select="if (exists($any)) then $any else if (exists($null)) then fl:ranges(($null[fl:kids(fl:ranges(.), 'text') ! normalize-space(.) != ''], $text, $null)[1])
         else fl:either(fl:ranges($first), fl:either(fl:ranges($second), fl:ranges($third)))"/>
   </xsl:function>
 

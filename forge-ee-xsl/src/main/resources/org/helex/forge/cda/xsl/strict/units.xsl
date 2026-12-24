@@ -566,6 +566,21 @@
         ! (fu:title(.) || fu:words(., $fu:DATED)))"/>
   </xsl:function>
 
+  <!--
+    Whether the cell of this time has several results of the analysis, or of its parameter, and one of them stands there
+    under the date of the document.
+  -->
+  <xsl:function name="fu:undated-meets" as="xs:boolean">
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:param name="analysis" as="item()*"/>
+    <xsl:param name="parameter" as="item()*"/>
+    <xsl:param name="time" as="item()*"/>
+    <xsl:variable name="results" select="$sections/urn:entry/urn:procedure[urn:code/@code = $analysis][urn:effectiveTime/@value = $time]
+        /urn:entryRelationship/urn:observation[urn:value ! fu:says(.) = true()]
+        [empty($parameter) or urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:code/@code = $parameter]"/>
+    <xsl:sequence select="count($results) gt 1 and exists($results/../../urn:effectiveTime/@fu:of-the-document)"/>
+  </xsl:function>
+
   <!-- Whether a result has a time: its own, or that of an analysis round it or of a sample of one of these. -->
   <xsl:function name="fu:timed" as="xs:boolean">
     <xsl:param name="holder" as="element()"/>

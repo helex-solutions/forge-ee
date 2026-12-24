@@ -972,4 +972,66 @@ class StrictLabRowsTest {
         assertEquals(
                 List.of(FIRST, "Paneel", "alla: osa 91"), groups(entry, analysis("A", "Paneel", ONE, within)), entry);
     }
+
+    /**
+     * A reference of the result that only says that it is not known does not hide the one at its parameter or its
+     * analysis: the row is the same as without it (product owner, 2026-12-24).
+     */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void anUnknownReferenceHidesNoneAboveIt(String entry) throws Exception {
+        String unknown = above("<value xsi:type=\"IVL_PQ\" nullFlavor=\"UNK\"/>");
+        for (String reference : List.of(
+                "<text>100 - 200</text>",
+                "<text>kuni 5</text>",
+                "<text>vt markust</text>",
+                "<value nullFlavor=\"UNK\"/><text>100 - 200</text>",
+                "<value xsi:type=\"ED\">100 - 200</value>",
+                range("100", "200", "g/L")))
+            for (String number : List.of("50.11", "150"))
+                for (boolean parameter : new boolean[] {true, false}) {
+                    String without = below(entry, parameter, number, "", reference);
+                    String with = below(entry, parameter, number, unknown, reference);
+                    String where = entry + reference + number + parameter;
+                    assertEquals(without, with, where);
+                    String shown = Jsoup.parse(reference).text();
+                    assertTrue(with.contains(shown.isEmpty() ? "100 - 200" : shown), where + with);
+                    // A text beside the value of a reference is a remark, which no result is compared with.
+                    assertEquals(
+                            number.equals("50.11") && !reference.contains("<text>"),
+                            with.contains("(!)"),
+                            where + with);
+                }
+    }
+
+    /** A remark where the reference of the result stands does not hide the text beside an unknown one at its parameter. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void aRemarkDoesNotHideTheTextOfAnUnknownReference(String entry) throws Exception {
+        String row = below(
+                entry, true, "150", above("<text>eakas</text>"), "<value nullFlavor=\"UNK\"/><text>100 - 200</text>");
+        assertTrue(row.contains("100 - 200") && row.contains("eakas"), entry + row);
+    }
+
+    private static String above(String reference) {
+        return "<referenceRange><observationRange>" + reference + "</observationRange></referenceRange>";
+    }
+
+    /** The row of the shared table for this result, with a reference of its own and one at what is above it. */
+    private static String below(String entry, boolean parameter, String number, String own, String reference)
+            throws Exception {
+        return page(
+                        entry,
+                        analysis(
+                                "A",
+                                "Paneel",
+                                "20200403",
+                                "<entryRelationship><observation>"
+                                        + (parameter ? code("P", "Naatrium") : code("ANA", ""))
+                                        + "<entryRelationship><observation>" + code("ANA", "")
+                                        + value(number, "g/L") + own + "</observation></entryRelationship>"
+                                        + above(reference) + "</observation></entryRelationship>"))
+                .select("tr:not(:has(tr)):contains(" + number + ")")
+                .text();
+    }
 }

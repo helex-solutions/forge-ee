@@ -212,6 +212,10 @@ class StrictDatedTest {
                 outcome(
                         table,
                         second -> time(second, table.time()).removeAttr("value").attr("nullFlavor", "UNK")));
+        if (table.time().equals(RESULT))
+            assertEquals(
+                    unplaced(table),
+                    outcome(table, second -> time(second, table.time()).attr("value", "")));
         // Nor is a day that no calendar has. The tables for the oldest documents and answers show it as the page does.
         if (!unplaced(table).equals("UNSAFE_FIDELITY")) {
             assertEquals(
@@ -265,12 +269,25 @@ class StrictDatedTest {
         assertEquals("05.04.2020", dayOf(page(table, dated), "888"));
         assertFalse(page(table, dated).text().contains("dokumendi kuupäev."));
         // Another result of the same parameter with that very day: the two would read as one.
-        if (table.time().equals(RESULT))
+        for (boolean parameter : new boolean[] {false, true})
             assertEquals("777 words", outcome(table, without.andThen(second -> {
-                Element relation = result(second).closest("entryRelationship"), other = relation.clone();
-                relation.after(other);
-                Element value = other.selectFirst("observation > value").text("999");
-                value.before("<effectiveTime value=\"20200410\"/>");
+                if (table.time().equals(RESULT)) {
+                    Element relation = result(second).closest("entryRelationship"), other = relation.clone();
+                    relation.after(other);
+                    Element value = other.selectFirst("observation > value").text("999");
+                    value.before("<effectiveTime value=\"20200410\"/>");
+                    return;
+                }
+                if (parameter)
+                    for (Element holder :
+                            second.parent().select("> entry > procedure > entryRelationship > observation"))
+                        holder.append(
+                                "<specimen><specimenRole><specimenPlayingEntity><code code=\"P1\" displayName=\"Osa\"/>"
+                                        + "</specimenPlayingEntity></specimenRole></specimen>");
+                Element other = second.clone();
+                second.after(other);
+                result(other).attr("value", "999");
+                other.selectFirst("> procedure").append("<effectiveTime value=\"20200410\"/>");
             })));
         for (String none : List.of("", "20149999", "2020"))
             assertEquals("UNSAFE_FIDELITY", outcome(table, without.andThen(second -> date(second, none))), none);
@@ -283,6 +300,11 @@ class StrictDatedTest {
                             for (Element time : times(second)) if (time != kept) time.remove();
                         }),
                         "with the time of the " + other);
+    }
+
+    /** The cells of the row that has the days. */
+    private static int columns(org.jsoup.nodes.Document page) {
+        return page.select("tr:not(:has(tr)):contains(03.04.2020)").first().childrenSize();
     }
 
     private static final String OF_THE_DOCUMENT = "kuupäev \\[ei ole märgitud\\]; tabelis on dokumendi kuupäev\\.";
@@ -305,6 +327,84 @@ class StrictDatedTest {
         return heads.child(heads.childrenSize() - fromTheEnd)
                 .text()
                 .replaceAll(".*?(\\d\\d\\.\\d\\d\\.\\d{4}).*", "$1");
+    }
+
+    /** In the first answers an undated result gives way only to one of its own analysis and parameter, and a dated one to none. */
+    @ParameterizedTest
+    @MethodSource("tables")
+    void anUndatedResultStaysBesideThoseOfOthers(Table table) throws Exception {
+        if (table.time().equals(RESULT) || !unplaced(table).equals("UNSAFE_FIDELITY")) return;
+        Consumer<Element> undated = second -> {
+            date(second, "20200410");
+            times(second).forEach(Element::remove);
+        };
+        assertEquals(
+                "777 words", outcome(table, undated.andThen(second -> beside(second, "", ""))), table + "the same");
+        assertEquals("777 888", outcome(table, undated.andThen(second -> beside(second, "B", ""))), table + "analysis");
+        assertEquals("777 words", outcome(table, undated.andThen(second -> beside(second, "", "P1"))), table + "part");
+        assertEquals("777 888", outcome(table, undated.andThen(second -> beside(second, "", "P2"))), table + "parts");
+        assertTrue(
+                outcome(table, second -> {
+                            times(second).forEach(time -> time.attr("value", "20200410"));
+                            beside(second, "", "");
+                        })
+                        .equals("777"),
+                "two dated ones stand as the page has them");
+        var page = page(table, second -> {
+            times(second).forEach(time -> time.attr("value", "20200410"));
+            beside(second, "", "");
+        });
+        assertTrue(page.select("td").eachText().stream().anyMatch(td -> td.contains("888") && td.contains("999")));
+        assertFalse(page.text().contains("[ei saa töödelda]"));
+    }
+
+    /** Puts a third result, of the day of the document, after the second one: of another analysis, or of this parameter. */
+    private static void beside(Element second, String analysis, String parameter) {
+        if (!parameter.isEmpty())
+            for (Element holder : second.parent().select("> entry > procedure > entryRelationship > observation"))
+                holder.append(specimen("P1"));
+        Element other = second.clone();
+        second.after(other);
+        result(other).attr("value", "999");
+        Element procedure = other.selectFirst("> procedure");
+        procedure.select("> effectiveTime").remove();
+        procedure.append("<effectiveTime value=\"20200410\"/>");
+        if (!analysis.isEmpty())
+            procedure.selectFirst("> code").attr("code", analysis).attr("displayName", "Teine");
+        if (parameter.equals("P2"))
+            for (Element code : other.select("specimenPlayingEntity > code"))
+                code.attr("code", "P2").attr("displayName", "Teine osa");
+    }
+
+    private static String specimen(String code) {
+        return "<specimen><specimenRole><specimenPlayingEntity><code code=\"" + code
+                + "\" displayName=\"Osa\"/></specimenPlayingEntity></specimenRole></specimen>";
+    }
+
+    /** A parameter that says that its time is not known: the results below it have theirs, and are shown. */
+    @ParameterizedTest
+    @MethodSource("tables")
+    void anUnknownTimeOfTheParameterRefusesNothing(Table table) throws Exception {
+        if (!table.time().equals(RESULT) || table.entry().contains("vastus")) return;
+        for (String time : List.of(
+                "<effectiveTime nullFlavor=\"UNK\"/>",
+                "<effectiveTime><low/></effectiveTime>",
+                "<effectiveTime value=\"\"/>")) {
+            Consumer<Element> unknown = second -> second.parent()
+                    .select("> entry > procedure > entryRelationship > observation")
+                    .forEach(parameter -> parameter.prepend(time));
+            var page = page(table, unknown);
+            assertEquals("03.04.2020", dayOf(page, "777"), table + time);
+            assertEquals("05.04.2020", dayOf(page, "888"), table + time);
+            assertEquals(columns(page(table, second -> {})), columns(page), table + time);
+            // Nor does it keep a result without any time from the date of the document.
+            page = page(table, unknown.andThen(second -> {
+                date(second, "20200410");
+                times(second).forEach(t -> t.removeAttr("value").attr("nullFlavor", "UNK"));
+            }));
+            assertEquals("03.04.2020", dayOf(page, "777"), table + time);
+            assertEquals("10.04.2020", dayOf(page, "888"), table + time);
+        }
     }
 
     /** A time without a value took the column from the one after it, and a result stood under the day of another. */
@@ -452,11 +552,13 @@ class StrictDatedTest {
             time(second, table.time()).remove();
             result(second).empty().removeAttr("value").attr("nullFlavor", "NI");
         }));
-        // An unknown time comes first and takes the column of the next one, in the table for the oldest documents.
-        assertEquals(table.time().equals(RESULT) ? "UNSAFE_FIDELITY" : "777", outcome(table, second -> {
+        // An unknown time comes first and may not take the column of the next one.
+        Consumer<Element> unknown = second -> {
             time(second, table.time()).removeAttr("value").attr("nullFlavor", "UNK");
             result(second).remove();
-        }));
+        };
+        assertEquals("777", outcome(table, unknown));
+        if (unplaced(table).equals("UNSAFE_FIDELITY")) assertEquals("03.04.2020", dayOf(page(table, unknown), "777"));
     }
 
     /** From 6.0 on the table for the oldest documents also shows a result that the analysis has itself. */

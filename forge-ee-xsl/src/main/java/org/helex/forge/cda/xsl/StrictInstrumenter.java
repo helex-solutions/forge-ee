@@ -714,6 +714,7 @@ final class StrictInstrumenter {
         if (undated != null) {
             fromTheDatedDocument(site, data.isEmpty());
             refuseWhen(next, undated, "a lab result without one time that its table is ordered by");
+            if (!data.isEmpty()) undatedBesideAnother(site);
             writeDated(table(site), read);
             writeLost(
                     table(site),
@@ -1080,28 +1081,44 @@ final class StrictInstrumenter {
             reader.setAttribute("select", UNITS + "dated(., " + byResult + "())/" + reader.getAttribute("select"));
     }
 
+    /**
+     * A cell of the first answers has every result of its analysis, parameter and day, one below the other. When one of
+     * several is there by the date of the document alone, nobody can tell which, so the cell gives way. The tables that go
+     * by the time of a result have the words for any two in one cell.
+     */
+    private static void undatedBesideAnother(Element data) {
+        int cells = 0;
+        for (Element results : instructions((Element) data.getParentNode(), "for-each")) {
+            if (!"$data/urn:entry".equals(results.getAttribute("select"))
+                    || !"td".equals(results.getParentNode().getLocalName())) continue;
+            boolean parameter = false;
+            for (Node n = results.getParentNode(); n instanceof Element e && !parameter; n = n.getParentNode())
+                parameter = declares(e, "ThisParameter");
+            wordsInstead(
+                    results,
+                    UNITS + "undated-meets($data, $ThisAnalysis, " + (parameter ? "$ThisParameter" : "()")
+                            + ", $ThisTime)");
+            cells++;
+        }
+        if (cells != 2) throw new IllegalStateException("the table of the first answers has " + cells + " cells");
+    }
+
+    /** Whether a result has no time in this list of times, from which a time without a value is taken out. */
     private static String undatedInList(Element list) {
         String analysis = "urn:entry/urn:procedure", time = "/urn:effectiveTime";
         var undated = new java.util.ArrayList<String>();
-        var times = new java.util.ArrayList<String>();
-        var results = new java.util.ArrayList<String>();
         for (Node n = nextElement(list.getFirstChild(), true); n instanceof Element e; n = nextElement(n)) {
             String select = e.getAttribute("select");
             if (!"for-each".equals(e.getLocalName()) || !select.startsWith(analysis) || !select.endsWith(time))
                 return null;
             String holder = select.substring(0, select.length() - time.length());
             String result = holder.equals(analysis) ? "//urn:observation/urn:value" : "/urn:value";
-            undated.add(holder + "[" + notOnce("urn:effectiveTime/@value") + "]" + result + "[" + SAYS + "]");
-            if (holder.equals(analysis)) continue;
-            times.add(select + "[not(@value)]");
-            results.add(holder + result + "[" + SAYS + "]");
+            undated.add(holder + "[" + notOnce("urn:effectiveTime/@value[normalize-space()]") + "]" + result + "["
+                    + SAYS + "]");
+            // It would take the column from the time after it: nothing is unequal to no value.
+            e.setAttribute("select", select + "[normalize-space(@value)]");
         }
-        if (undated.isEmpty()) return null;
-        String test = String.join(" or ", undated);
-        // A time without a value also takes the column from the time after it: nothing is unequal to no value.
-        return times.isEmpty()
-                ? test
-                : test + " or (" + String.join(" or ", times) + ") and (" + String.join(" or ", results) + ")";
+        return undated.isEmpty() ? null : String.join(" or ", undated);
     }
 
     private static Node nextElement(Node n, boolean itself) {
