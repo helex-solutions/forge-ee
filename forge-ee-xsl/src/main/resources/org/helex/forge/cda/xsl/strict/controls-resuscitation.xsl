@@ -262,7 +262,7 @@
   <xsl:function name="fr:planned" as="xs:string?">
     <xsl:param name="e" as="element()"/>
     <xsl:sequence select="$fr:PLANNED[$e/self::ns:procedure[not(ancestor::ns:section[1]/ns:code/@code = ('IMM', 'DIR', 'REF'))]
-        and (not(lower-case(normalize-space($e/@moodCode)) = ('', 'evn')) or fr:status($e) = 'new')]"/>
+        and (not(lower-case(replace($e/@moodCode, '[\s\p{Z}\p{Cf}]', '')) = ('', 'evn')) or fr:status($e) = 'new')]"/>
   </xsl:function>
 
   <!-- One of which the document says that it knows nothing (nullFlavor on the whole statement). The page shows it as done. -->
@@ -304,6 +304,11 @@
   </xsl:template>
   <xsl:template match="ns:procedure[fr:beside(.)]/ns:code[1]/ns:originalText[normalize-space(.)]" mode="fr:page">
     <xsl:copy><xsl:copy-of select="@*, node()"/><xsl:value-of select="fr:beside(../..)"/></xsl:copy>
+  </xsl:template>
+
+  <!-- The way of transport stands with its name and its value. -->
+  <xsl:template match="ns:section[ns:code/@code = 'TRANSP']//ns:observation[fr:status(.) = 'aborted']/ns:interpretationCode/@displayName" mode="fr:page">
+    <xsl:attribute name="displayName" select=". || ' (' || $fr:STOPPED || ')'"/>
   </xsl:template>
 
   <!-- The name that the page writes of a medicine. -->

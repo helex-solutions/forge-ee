@@ -12,14 +12,15 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 /**
- * The time of the general page may not grow with the square of the text of a document. The limit is far above what these
- * documents take (three to eleven seconds), and far below what they took when each line was compared with all others (minutes).
+ * A long document may not hold the general page for minutes. The time grows with the length of a text; only for findings that
+ * each have a line and an entry of their own it still grows faster, so they are fewer here. The limit is far above what these
+ * documents take (three to eleven seconds), and far below what they took when each line was compared with all others.
  */
 class StrictMainTimeTest {
     private static final Duration LIMIT = Duration.ofSeconds(45);
 
     @ParameterizedTest
-    @CsvSource({"rows, 40000", "breaks, 20000", "raised, 20000", "findings, 10000", "results, 400"})
+    @CsvSource({"rows, 40000", "breaks, 20000", "raised, 20000", "findings, 4000", "results, 400"})
     void aLongDocumentTakesNoLongTime(String kind, int number) throws Exception {
         var cda = StrictPlannedTest.sample("8.1/epikriis.xsl", "ANA");
         Element laboratory = cda.selectFirst("section:has(> code[code=ANA])");

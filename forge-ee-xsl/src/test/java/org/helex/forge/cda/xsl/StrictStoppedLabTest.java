@@ -179,6 +179,62 @@ class StrictStoppedLabTest {
         assertEquals(new TreeSet<>(List.of(Kind.values())), new TreeSet<>(seen.values()));
     }
 
+    /** The description of the state of health has an older table of its own, with a row for each result (6.1 and 7.0). */
+    @Test
+    void theStateOfHealthSaysItToo() throws Exception {
+        String xml = java.nio.file.Files.readString(java.nio.file.Path.of(StrictStoppedLabTest.class
+                .getResource("/org/helex/forge/cda/xsl/strict-pages/cases/synthetic/state_of_health_units.xml")
+                .toURI()));
+        // Neither stands in an analysis, so the table has no row for them.
+        String lost = "<entry>" + observation(of("Ione"), STOP + number(88306)).replaceAll("</?entryRel[^>]*>", "")
+                + "</entry><entry>" + observation(of("Itwo"), number(88354)).replaceAll("</?entryRel[^>]*>", "")
+                + "</entry>";
+        for (String entry : List.of("6.1/tsk.xsl", "7.0/tsk.xsl"))
+            for (String language : List.of("EST", "ENG")) {
+                var pages = new java.util.ArrayList<Document>();
+                for (String entries : List.of(SHAPES + lost, (SHAPES + lost).replace(STOP, ""))) {
+                    String cda = xml.replaceFirst(
+                                    "(?s)(<section><code code=\"ANA\".*?<text/>).*?</section>",
+                                    "$1" + entries + "</section>")
+                            .replaceFirst("(languageCode code=\")[^\"]*", "$1" + language);
+                    pages.add(Jsoup.parse(CdaStylesheets.renderStrict(
+                                    StrictEvidence.naming(cda.getBytes(java.nio.charset.StandardCharsets.UTF_8), entry),
+                                    StrictEvidence.OPTIONS)
+                            .html()));
+                }
+                String word = language.equals("EST") ? WORD : "stopped";
+                List<String> cells = cells(pages.get(0)), before = cells(pages.get(1));
+                assertEquals(before.size(), cells.size(), entry);
+                int inCells = 0;
+                for (int i = 0; i < cells.size(); i++)
+                    if (!cells.get(i).equals(before.get(i))) {
+                        // The unit stands in the next cell and goes with the number.
+                        if (before.get(i).equals("g/L")) assertEquals("", cells.get(i), entry);
+                        else {
+                            assertTrue(before.get(i).matches("8830[1-5]"), entry + " " + before.get(i));
+                            assertEquals(word, cells.get(i), entry);
+                            inCells++;
+                        }
+                    }
+                assertEquals(5, inCells, entry + " " + cells);
+                for (int number = 88351; number <= 88353; number++)
+                    assertTrue(cells.contains("" + number), entry + " " + number);
+                assertEquals(
+                        new TreeSet<>(List.of(
+                                "Epanel: " + word, "Fempty: Fone: " + word, "Gnothing: " + word, "Ione: " + word)),
+                        new TreeSet<>(pages.get(0).select("p").eachText().stream()
+                                .filter(line -> line.endsWith(": " + word))
+                                .toList()),
+                        entry);
+                assertEquals(
+                        List.of("Itwo: " + (language.equals("EST") ? LOST : "[cannot be processed]")),
+                        pages.get(0).select("p").eachText().stream()
+                                .filter(line -> line.matches("I(one|two): \\[.*"))
+                                .toList(),
+                        entry);
+            }
+    }
+
     /** A finished result of the same name stands in the table, and the line may not seem to speak of that one. */
     @Test
     void theLineTellsAStoppedResultFromAFinishedOne() throws Exception {

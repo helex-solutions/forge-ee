@@ -447,7 +447,7 @@ final class StrictDenied {
         if (VACCINATIONS.contains(section)) return;
         boolean laboratory = LABORATORY.contains(section);
         boolean procedure = one.name.equals("procedure"), observation = one.name.equals("observation");
-        String mood = StrictHtmlReconstructor.asciiLower(one.mood.strip());
+        String mood = StrictHtmlReconstructor.asciiLower(one.mood).replaceAll("[\\s\\p{Z}\\p{Cf}]", "");
         boolean planned =
                 !TO_COME.contains(section) && (!mood.isEmpty() && !mood.equals("evn") || one.status.equals("new"));
         if (laboratory && observation && (planned || one.resultPlanned)) {
@@ -662,8 +662,11 @@ final class StrictDenied {
      * {@code strict/labs.xsl} reads the status itself, and that of a narrative reads no result.
      */
     Map<Integer, Boolean> stopped(StrictCatalogue.Entry entry) {
-        // The general page has a table of its own, which never looks at the status.
-        if (entry.modules().contains("strict/controls-main.xsl")
+        // The general page and the older descriptions of the state of health have a table of their own, which never
+        // looks
+        // at the status.
+        if (entry.modules().contains("strict/controls-tsk-units.xsl")
+                || entry.modules().contains("strict/controls-main.xsl")
                 || entry.modules().contains("strict/controls-main-7.0.xsl")) return Map.copyOf(stopped);
         boolean digit = version != null && version.matches("[0-9]");
         boolean older = entry.modules().contains("strict/units.xsl")

@@ -1697,6 +1697,48 @@ class StrictCertificatemainTest {
         return acts.getBytes(StandardCharsets.UTF_8);
     }
 
+    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (log 110). */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
+    void aRefusalForACountryThatNoConsentNamesLeavesNoConsent(String version) throws Exception {
+        String xml = new String(
+                replaced(
+                        sample(version, SHARING + "valisriigis-4.0"),
+                        "(?s)<list>.*</list>",
+                        "<list><item><content>Luban</content></item></list>"),
+                StandardCharsets.UTF_8);
+        var entry = java.util.regex.Pattern.compile("(?s)<entry\\b(?:(?!</entry>).)*Austria.*?</entry>")
+                .matcher(xml);
+        assertTrue(entry.find());
+        String consent = entry.group();
+        String refusal = consent.replace("negationInd=\"false\"", "negationInd=\"true\"");
+        java.util.function.BiFunction<String, String, String> party = (text, code) -> text.replaceFirst(
+                "(?s)(<participantRole\\b[^>]*>.*?)<code\\b[^>]*displayName=\"Austria\"[^>]*/>", "$1" + code);
+        String france = party.apply(refusal, "<code displayName=\"France\"/>");
+        assertTrue(france.contains("\"France\"") && !france.contains("Austria"), france);
+        for (String other : List.of(
+                france,
+                party.apply(refusal, "<code code=\"\" displayName=\"France\"/>"),
+                france.replace("negationInd=", "nullFlavor=\"UNK\" negationInd="),
+                france.replace("negationInd=\"true\"", "negationInd=\"1\"")))
+            for (String both : List.of(consent + other, other + consent)) {
+                String page = page(xml.replace(consent, both).getBytes(StandardCharsets.UTF_8));
+                for (String country : List.of("Austria", "Prantsusmaa", "Itaalia", "France"))
+                    assertEquals(1, count(page, "Riik: " + country + " " + WORDS), country + page);
+                assertEquals(0, count(page, "Kehtivuse algus:"), page);
+            }
+        // A code, or a name that a consent has, says which one it is. Whoever withdrew the refusal has none.
+        for (String other : List.of(
+                party.apply(refusal, "<code code=\"DE\" displayName=\"Germany\"/>"),
+                party.apply(refusal, "<code displayName=\"austria \"/>"),
+                withdrawn(france).getFirst(),
+                party.apply(consent, "<code displayName=\"France\"/>"))) {
+            String page = page(xml.replace(consent, consent + other).getBytes(StandardCharsets.UTF_8));
+            for (String country : List.of("Prantsusmaa", "Itaalia"))
+                assertEquals(1, count(page, "Riik: " + country + " Kehtivuse algus:"), other + page);
+        }
+    }
+
     /**
      * A country with a consent in one entry and a refusal in another has the words for both, and no box of a consent. One that is
      * cancelled contradicts nothing.

@@ -296,7 +296,9 @@ class StrictPlannedTest {
                         " INT ,completed,true",
                 "XYZ,completed,true", "EVN,new,true", "EVN, New\u200b,true", "INT,new,true", "EVN,completed,false",
                 "EVN,active,false", "evn,completed,false", "Evn,completed,false", " EVN ,completed,false",
-                        "'',completed,false"
+                        "'',completed,false",
+                // The spaces and the invisible characters in it count as little as those in a status.
+                "EVN\u200b,completed,false", "EVN\u00a0,completed,false", "\u200bINT,completed,true"
             })
     void theMoodAndTheStatusSayIt(String mood, String status, boolean planned) throws Exception {
         for (String entry : List.of("9.0/main.xsl", "8.1/epikriis.xsl", "8.1/tsk.xsl")) {

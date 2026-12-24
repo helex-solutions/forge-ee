@@ -1196,6 +1196,42 @@ class StrictResuscitationTest {
         assertTrue(page.contains("Visiidi tulemus " + none), page.substring(page.indexOf("Visiidi tulemus")));
     }
 
+    /** The way of transport has its name and its value on the card, and the word after the name (rule 34). */
+    @Test
+    void aStoppedTransportSaysSo() throws Exception {
+        String transport = "section:has(> code[code=TRANSP]) observation:has(> interpretationCode[code=19.1])";
+        for (String version : List.of("6.1", "7.0", "8.0", "9.0")) {
+            String name = one(Jsoup.parse(sample(), "", Parser.xmlParser()), transport + " > interpretationCode")
+                    .attr("displayName");
+            String done = parts(draw(sample(), version))[0];
+            assertTrue(done.contains(name + ":"), version + done);
+            for (String status : List.of("aborted", " Aborted\u200b", "completed")) {
+                String page = parts(draw(
+                        altered(cda -> {
+                            Element one = one(cda, transport);
+                            one.select("> statusCode").remove();
+                            one.prependElement("statusCode").attr("code", status);
+                        }),
+                        version))[0];
+                // One of several with this name, and nothing else changes.
+                assertEquals(status.equals("completed") ? 1 : 2, page.split(" \\(katkestatud\\)", -1).length, page);
+                assertEquals(status.equals("completed"), !page.contains(name + " (katkestatud):"), version + page);
+                assertEquals(done, page.replace(" (katkestatud)", ""), version);
+            }
+        }
+    }
+
+    /** What is planned, by a mood with a character that does not show, is planned; what is done is not. */
+    @Test
+    void aMoodCountsWithoutWhatDoesNotShow() throws Exception {
+        for (String mood : List.of("EVN\u200b", "\u00a0EVN", "INT\u200b"))
+            assertEquals(
+                    mood.contains("INT"),
+                    parts(changed(cda -> procedure(cda, "CPR", "12.14").attr("moodCode", mood)))[0].contains(
+                            "planeeritud"),
+                    mood);
+    }
+
     /** The sample after a change of its elements. */
     private static Document changed(Consumer<Document> change) throws Exception {
         return draw(altered(change));

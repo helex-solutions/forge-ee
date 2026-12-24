@@ -344,6 +344,22 @@ class StrictDentalTest {
                 workTable(planned).text());
     }
 
+    /** A character that does not show, or the case of a letter, makes no plan of work that was done, and none of a plan. */
+    @Test
+    void aMoodCountsWithoutWhatDoesNotShow() throws Exception {
+        for (String version : VERSIONS)
+            for (String mood : List.of("EVN\u200b", "\u00a0EVN", "evn", "INT\u200b", "XYZ")) {
+                var html = render(
+                        version + "/hambakaart.xsl",
+                        document(
+                                RECORD, "", visit("moodCode=\"EVN\"", TIME, work(mood, "Täidis", "Sisu", site("46")))));
+                assertEquals(
+                        mood.contains("INT") || mood.contains("XYZ"),
+                        html.text().contains("5437 - Täidis (planeeritud)"),
+                        version + " " + mood);
+            }
+    }
+
     /** The surfaces of the published sample stand in the list as the document has them. */
     @Test
     void theListNamesEverySurface() throws Exception {

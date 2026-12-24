@@ -320,7 +320,18 @@
     <xsl:param name="entry" as="element()"/>
     <xsl:variable name="own" select="fm:own-decision($entry)"/>
     <xsl:sequence select="if (fm:is-refused-whole(root($entry)/ns:ClinicalDocument)) then 'true' else if ($own = 'unclear' or fm:is-consent(root($entry)/ns:ClinicalDocument) and not($entry/ns:act/@negationInd/normalize-space(.) = ('true', 'false'))
-        or (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies (if ($own = 'true') then fm:own-decision($other) = 'false' else fm:may-refuse($other)))) then 'unclear' else $own"/>
+        or (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies (if ($own = 'true') then fm:own-decision($other) = 'false' else fm:may-refuse($other)))
+        or $own = 'false' and fm:is-consent(root($entry)/ns:ClinicalDocument)
+          and (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:may-refuse(.)] satisfies fm:is-for-an-unknown-country($other))) then 'unclear' else $own"/>
+  </xsl:function>
+  <!--
+    Whether an entry names a country only in words that no consent has: France beside FR, Prantsusmaa. Nobody can tell which
+    consent it means, so none holds beside it when it may be a refusal (log 110).
+  -->
+  <xsl:function name="fm:is-for-an-unknown-country" as="xs:boolean">
+    <xsl:param name="entry" as="element()"/>
+    <xsl:variable name="known" select="$entry/ancestor::ns:structuredBody//ns:entry[fm:own-decision(.) = 'false']//ns:participantRole/fm:party-names(.)"/>
+    <xsl:sequence select="exists($entry//ns:participantRole[not(ns:code/@code[normalize-space(.)])][fm:party-names(.)][not(fm:party-names(.) = $known)])"/>
   </xsl:function>
   <!-- Any act that is not marked as a consent throughout, unless each act of the entry was withdrawn. -->
   <xsl:function name="fm:may-refuse" as="xs:boolean">
@@ -359,7 +370,7 @@
   <!-- A name as a reader sees it: capitals, kinds of space and marks that do not show make no other name. -->
   <xsl:function name="fm:party-names" as="xs:string*">
     <xsl:param name="entry" as="element()"/>
-    <xsl:sequence select="$entry//ns:participantRole/ns:code/@displayName/lower-case(normalize-space(replace(normalize-unicode(., 'NFKC'), '\p{Cf}', '')))[. != '']"/>
+    <xsl:sequence select="$entry/descendant-or-self::ns:participantRole/ns:code/@displayName/lower-case(normalize-space(replace(normalize-unicode(., 'NFKC'), '\p{Cf}', '')))[. != '']"/>
   </xsl:function>
   <!-- What an entry says itself. -->
   <xsl:function name="fm:own-decision" as="xs:string">
@@ -949,7 +960,7 @@
     <xsl:variable name="status" select="fs:status($e)"/>
     <xsl:variable name="stopped" as="xs:boolean" select="$status = 'aborted' and ($fm:DENTAL or not($e/self::ns:substanceAdministration or $e/self::ns:supply
         or fm:section-code($e) = $fm:LABORATORY or $e/ns:code/@code = '171074006'))"/>
-    <xsl:variable name="words" select="$fm:PLANNED[$fm:DENTAL and ($e/@moodCode != 'EVN' or $status = 'new')], $fm:STOPPED[$stopped], $fm:PAUSED[$fm:DENTAL and $status = ('held', 'suspended')]"/>
+    <xsl:variable name="words" select="$fm:PLANNED[$fm:DENTAL and (not(lower-case(replace($e/@moodCode, '[\s\p{Z}\p{Cf}]', '')) = ('', 'evn')) or $status = 'new')], $fm:STOPPED[$stopped], $fm:PAUSED[$fm:DENTAL and $status = ('held', 'suspended')]"/>
     <xsl:variable name="said" select="$e/(ns:code[1] | ns:value)/(@displayName | ns:originalText)[matches(., '\([^()]*\)\s*$')] ! tokenize(replace(., '^.*\(|\)\s*$', '', 's'), ', ')"/>
     <xsl:sequence select="$words[not(. = $said)] => string-join(', ') => replace('^(.+)$', ' ($1)')"/>
   </xsl:function>

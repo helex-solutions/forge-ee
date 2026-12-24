@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -922,7 +923,7 @@ class StrictMainTest {
     }
 
     /**
-     * One country by its code alone and one by its name alone may be the same, and nobody can tell. Both are named, and a
+     * A consent by its name alone and a refusal by its code alone may be for one country, and nobody can tell. Both are named, and a
      * country with a code and another name keeps its consent, as on the certificates.
      */
     @Test
@@ -935,7 +936,6 @@ class StrictMainTest {
                 + decision("64292-6", "<code code=\"IT\" displayName=\"Itaalia\"/>", "false", dates);
         for (String entry : List.of("4.0/main.xsl", "5.1/main.xsl", "6.0/main.xsl")) {
             for (String[] pair : new String[][] {
-                {code, name, "AT", "Austria"},
                 {name, code, "Austria", "AT"},
                 {code, both, "AT", "Austria"},
                 {both, name.replace("Austria", " AUSTRIA\u00a0"), "Austria", "AUSTRIA"},
@@ -958,6 +958,17 @@ class StrictMainTest {
                     // The text of the document, after the page, has them as it did.
                     assertFalse(page.page().matches("(?is).*Riik: (Austria|AT)?\\s*Kehtivuse.*"), where);
                 }
+            // A refusal by name beside a consent by code: the name is one that no consent has, so it can mean any of
+            // them.
+            for (String pair : List.of(
+                    decision("64292-6", code, "false", dates) + others + decision("64292-6", name, "true", dates),
+                    decision("64292-6", name, "true", dates) + others + decision("64292-6", code, "false", dates)))
+                assertEquals(
+                        Set.of("AT", "Prantsusmaa", "Itaalia", "Austria"),
+                        said(render(entry, changed(CONSENT, "(?s)<entry .*</entry>", pair))).stream()
+                                .map(line -> line.replace("Riik: ", "").replace(" " + WORDS, ""))
+                                .collect(java.util.stream.Collectors.toSet()),
+                        entry);
             // A country without a name or a code: nobody can tell for which country the refusal is.
             Page page = render(
                     entry,
@@ -969,6 +980,44 @@ class StrictMainTest {
                     List.of("Riik: Prantsusmaa " + WORDS, "Riik: Itaalia " + WORDS, "Otsus: " + WORDS),
                     said(page),
                     entry);
+        }
+    }
+
+    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (log 110). */
+    @Test
+    void aRefusalForACountryThatNoConsentNamesLeavesNoConsent() throws Exception {
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        String consents = decision("64292-6", "<code code=\"FR\" displayName=\"Prantsusmaa\"/>", "false", dates)
+                + decision("64292-6", "<code code=\"IT\" displayName=\"Itaalia\"/>", "false", dates);
+        for (String entry : List.of("4.0/main.xsl", "5.1/main.xsl", "6.0/main.xsl")) {
+            var refusals = new java.util.ArrayList<>(doubtful("64292-6", "<code displayName=\"France\"/>", dates));
+            refusals.add(decision("64292-6", "<code displayName=\"France\"/>", "true", dates));
+            refusals.add(decision("64292-6", "<code code=\" \" displayName=\"France\"/>", "true", dates));
+            for (String refusal : refusals)
+                for (String all : List.of(consents + refusal, refusal + consents)) {
+                    Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", all));
+                    assertEquals(
+                            Set.of("Riik: Prantsusmaa " + WORDS, "Riik: Itaalia " + WORDS, "Riik: France " + WORDS),
+                            Set.copyOf(said(page)),
+                            entry + " " + refusal);
+                    assertFalse(page.page().contains("Kehtivuse algus"), entry + " " + refusal + page.page());
+                }
+            // A code, or a name that a consent has, says which one it is. Whoever withdrew the refusal has none.
+            var others = new java.util.ArrayList<>(withdrawn("64292-6", "<code displayName=\"France\"/>", dates));
+            others.add(decision("64292-6", "<code code=\"DE\" displayName=\"Germany\"/>", "true", dates));
+            others.add(decision("64292-6", "<code displayName=\"prantsusmaa \"/>", "true", dates));
+            for (String other : others) {
+                Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", consents + other));
+                assertTrue(page.page().contains("Riik: Itaalia Kehtivuse algus"), entry + " " + other + page.page());
+            }
+            // A consent for it is no refusal.
+            Page page = render(
+                    entry,
+                    changed(
+                            CONSENT,
+                            "(?s)<entry .*</entry>",
+                            consents + decision("64292-6", "<code displayName=\"France\"/>", "false", dates)));
+            assertEquals(List.of(), said(page), entry);
         }
     }
 

@@ -556,7 +556,15 @@
     <xsl:sequence select="$act/@negationInd = 'false' and (some $other in
         $act/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[forge:may-refuse(.)
             or forge:denied-entry(ancestor::urn:entry[1])][not(forge:gone(.))]
-        satisfies forge:one-place(forge:places($act), forge:places($other)))"/>
+        satisfies forge:one-place(forge:places($act), forge:places($other)) or forge:is-for-an-unknown-country($other))"/>
+  </xsl:function>
+  <!-- Whether an act names a country only in words that no consent has: France beside FR, Prantsusmaa. Nobody can tell which
+       consent it means (log 110). -->
+  <xsl:function name="forge:is-for-an-unknown-country" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:variable name="consents" select="$act/ancestor::urn:structuredBody//urn:act[@negationInd = 'false'][not(forge:void(.) or forge:denied-entry(ancestor::urn:entry[1]))]"/>
+    <xsl:sequence select="ends-with(forge:type($act), '.270')
+        and exists(forge:places($act)[name() = 'displayName'][not(../@code[forge:same(.) != ''])][not(forge:same(.) = $consents/forge:places(.)[name() = 'displayName']/forge:same(.))])"/>
   </xsl:function>
   <!-- One that has its code alone and one that has its name alone may be the same: the page has no list to tell. -->
   <xsl:function name="forge:one-place" as="xs:boolean">
