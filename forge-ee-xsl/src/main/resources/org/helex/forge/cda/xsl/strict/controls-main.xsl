@@ -920,6 +920,24 @@
     <xsl:variable name="words" select="'planeeritud'[$e/@moodCode != 'EVN' or $status = 'new'], 'katkestatud'[$status = 'aborted'], 'peatatud'[$status = ('held', 'suspended')]"/>
     <xsl:sequence select="if ($fm:DENTAL and exists($words)) then ' (' || string-join($words, ', ') || ')' else ''"/>
   </xsl:function>
+  <!--
+    A laboratory analysis or parameter that was stopped, when no result says so: the renderer writes the word in place of the
+    value of a stopped result before the page is drawn (HTML policy, laboratory results). The finished results of a stopped
+    analysis stay, so its own line says it.
+  -->
+  <xsl:variable name="fm:STOPPED" as="xs:string" select="'katkestatud'"/>
+  <xsl:function name="fm:says-stopped" as="xs:boolean">
+    <xsl:param name="results" as="element()*"/>
+    <xsl:sequence select="$results/ns:value ! normalize-space(.) = $fm:STOPPED"/>
+  </xsl:function>
+  <xsl:function name="fm:stopped-unsaid" as="xs:boolean">
+    <xsl:param name="s" as="element()"/>
+    <xsl:variable name="own" select="if ($s/self::ns:procedure) then $s/ns:entryRelationship/ns:observation[ns:code/@code = 'ANA']
+        [not(ns:specimen/ns:specimenRole/ns:specimenPlayingEntity/ns:code/@displayName[normalize-space(.)])] else $s"/>
+    <xsl:sequence select="fm:section-code($s) = $fm:LABORATORY and exists($s[self::ns:procedure or self::ns:observation]) and fs:status($s) = 'aborted'
+        and not(fm:says-stopped($own/(. | ns:entryRelationship/ns:observation)))"/>
+  </xsl:function>
+  <xsl:variable name="fm:LABORATORY" as="xs:string*" select="'ANA', 'MANA', 'BANA'"/>
   <!-- The name of the medicine or the vaccine in an entry. That of the European summary has a namespace of its own. -->
   <xsl:function name="fm:substance" as="xs:string">
     <xsl:param name="s" as="element()"/>
@@ -1008,7 +1026,9 @@
     <xsl:if test="fm:has-surfaces($e)"><xsl:sequence select="$e/ns:qualifier/ns:value[not(fm:is-surface(.))] ! fm:facts(.)"/></xsl:if>
     <xsl:if test="not(fm:is-text($e) or $name = ('name', 'addr') or $ends or fm:has-surfaces($e) or $e/ns:numerator)">
       <xsl:sequence select="$e/*[not(fm:is-statement(.) or self::ns:originalText or . is fm:kind($e))]
-          [not((fm:is-statement($e) or fm:right($e)) and self::ns:code)] ! fm:facts(.)"/>
+          [not((fm:is-statement($e) or fm:right($e)) and self::ns:code)]
+          (: The assessment of a stopped result would read as its value. :)
+          [not(self::ns:interpretationCode and fm:section-code($e) = $fm:LABORATORY and fm:says-stopped($e))] ! fm:facts(.)"/>
       <xsl:sequence select="$e[fm:is-statement(.)]/ns:code/(ns:qualifier, ns:translation) ! fm:facts(.)"/>
     </xsl:if>
   </xsl:function>
@@ -1078,6 +1098,8 @@
     of it: the text can say in its own words why, or give the entry as a fact, which the sentence before it lets the reader see.
   -->
   <xsl:variable name="fm:AS-WRITTEN" as="xs:string" select="'Tekst on esitatud nii, nagu see on dokumendis.'"/>
+  <!-- The text can have the value of a result that was stopped. -->
+  <xsl:variable name="fm:TEXT-OF-STOPPED" as="xs:string" select="'Selles jaotises on katkestatud analüüs. ' || $fm:AS-WRITTEN"/>
   <xsl:variable name="fm:TEXT-OF-DENIED" as="xs:string" select="'Selles jaotises on eitatud või tühistatud kanne. ' || $fm:AS-WRITTEN"/>
   <xsl:template name="fm:section-text">
     <xsl:param name="shown" as="map(*)" tunnel="yes" select="map{}"/>
@@ -1110,7 +1132,7 @@
       </xsl:for-each-group>
     </xsl:variable>
     <xsl:sequence select="$lost[$whole]"/>
-    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:if test="$denied"><xsl:text>: </xsl:text><xsl:value-of select="$fm:TEXT-OF-DENIED"/></xsl:if><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
+    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:value-of select="if ($denied) then ': ' || $fm:TEXT-OF-DENIED else if (ns:code[1]/@code = $fm:LABORATORY and (fm:says-stopped(ns:entry//ns:observation) or ns:entry//*[fm:stopped-unsaid(.)])) then ': ' || $fm:TEXT-OF-STOPPED else ''"/><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
   </xsl:template>
 
   <!--
@@ -1178,7 +1200,7 @@
           <xsl:variable name="missing" select="for $fact in $facts return if ($fact?kind) then not(fm:is-of-kind($fact?text, $facts, $headings))
               else fm:is-lost($fact, $shown) and not(fm:is-above($fact, $facts, $headings))"/>
           <xsl:variable name="lost" select="$facts[subsequence($missing, position(), 1)]"/>
-          <xsl:variable name="answer" select="fm:answer(.)"/>
+          <xsl:variable name="answer" select="(fm:answer(.), $fm:STOPPED[fm:stopped-unsaid(current())])"/>
           <xsl:variable name="below" as="element()*"><xsl:call-template name="fm:items"/></xsl:variable>
           <!-- A name that nothing follows is itself what is lost. -->
           <xsl:variable name="names" select="ns:code[1]/(@displayName[fm:has(.)] ! (generate-id(..) || 'n'), ns:originalText[normalize-space(.)] ! fm:text-key(.))"/>
@@ -1186,7 +1208,7 @@
           <xsl:variable name="unnamed" select="if ($kind) then not(fm:is-of-kind($name, $facts, $headings)) else $name != '' and empty(($facts[not(?label = 'Aeg')], .//*[fm:is-statement(.)])) and not($names ! $shown(.) = true())
               or ns:code[1]/ns:originalText[normalize-space(.)] and not($shown(fm:text-key(ns:code[1]/ns:originalText[1])))"/>
           <xsl:variable name="state" select="fm:state(.)"/>
-          <xsl:if test="exists(($lost, $below)) or $unnamed or fm:is-no(.) or matches($state, 'katkestatud|peatatud')">
+          <xsl:if test="exists(($lost, $below)) or $unnamed or fm:is-no(.) or fm:stopped-unsaid(.) or matches($state, 'katkestatud|peatatud')">
             <li>
               <xsl:if test="$name or $state"><b><xsl:value-of select="$name || $state"/></b></xsl:if>
               <!-- Over what is listed below it a name has its value, also one that the page shows. -->
