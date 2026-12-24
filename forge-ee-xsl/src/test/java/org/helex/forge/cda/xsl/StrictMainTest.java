@@ -1033,7 +1033,7 @@ class StrictMainTest {
             refusals.add(decision("64292-6", code, "true", dates));
             // A third entry that says which country it is does not help when that is the refused one.
             refusals.add(decision("64292-6", code, "true", dates)
-                    + decision("64292-6", "<code code=\"fr\" displayName=\"France\"/>", "true", dates));
+                    + decision("64292-6", "<code code=\"fr\" displayName=\"France\"/>", "false", dates));
             for (String refusal : refusals)
                 for (String all : List.of(consents + refusal, refusal + consents)) {
                     Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", all));

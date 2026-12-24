@@ -1778,8 +1778,8 @@ class StrictCertificatemainTest {
         String words = as.apply("<code displayName=\"Oesterreich\"/>");
         assertFalse(words.equals(consent) || words.contains("Austria"), words);
         String refusal = consent.replace("negationInd=\"false\"", "negationInd=\"true\"");
-        String same = as.apply("<code code=\"AT\" displayName=\"Oesterreich\"/>")
-                .replace("negationInd=\"false\"", "negationInd=\"true\"");
+        // It says which country the words mean, and that is the refused one.
+        String same = as.apply("<code code=\"AT\" displayName=\"Oesterreich\"/>");
         String other = as.apply("<code code=\"XA\" displayName=\"oesterreich \"/>");
         for (String no :
                 List.of(refusal, refusal.replace("negationInd=", "nullFlavor=\"UNK\" negationInd="), refusal + same))
