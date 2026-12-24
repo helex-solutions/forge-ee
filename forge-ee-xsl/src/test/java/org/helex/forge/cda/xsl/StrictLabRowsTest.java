@@ -347,7 +347,16 @@ class StrictLabRowsTest {
             assertFalse(text.contains("777") || text.contains("888"), entry + text);
             for (String name : new String[] {"Hemogramm", "Hemoglobiin", "Leukotsüüdid"})
                 assertTrue(text.contains(name + " tühistatud"), entry + text);
+            // The word is no value, so it has no mark (product owner, 2026-12-24).
+            assertFalse(text.contains("tühistatud (!)"), entry + text);
             assertTrue(text.contains("999"), entry + text);
+            // A level deeper, beside a reference that the value is outside of.
+            String deeper =
+                    inside(code("S", "Osa"), withdrawn + part(OWN, range("1", "9", "g/L"), null, value("777", "g/L")));
+            text = String.join(
+                    "\n", groups(entry, analysis("A", "Hemogramm", ONE, inside(code("H", "Hemoglobiin"), deeper))));
+            assertTrue(text.contains("Osa tühistatud"), entry + text);
+            assertFalse(text.contains("777") || text.contains("tühistatud (!)"), entry + text);
             // One parameter of an analysis that holds: only it.
             text = String.join(
                     "\n",
@@ -895,7 +904,7 @@ class StrictLabRowsTest {
         // A withdrawn analysis is so in each of its groups, with its results; one that was stopped keeps what it has.
         for (String status : List.of("nullified", "aborted")) {
             boolean withdrawn = status.equals("nullified");
-            String said = withdrawn ? "Paneel tühistatud (!)" : "Paneel katkestatud";
+            String said = withdrawn ? "Paneel tühistatud" : "Paneel katkestatud";
             String ended = entry(
                     panel,
                     "<statusCode code=\"" + status + "\"/>",
@@ -903,7 +912,7 @@ class StrictLabRowsTest {
                     part(code("P1", "üks"), null, r1, sample(ONE)),
                     part(code("P2", "kaks"), null, r2, sample(TWO)),
                     part(code("P3", "kolm"), null, value("4", null)));
-            String mark = "tühistatud (!)";
+            String mark = "tühistatud";
             assertEquals(
                     List.of(
                             THIRD,

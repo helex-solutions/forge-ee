@@ -132,7 +132,7 @@ class StrictPilotTest {
                 var row = doc.select("tr:has(> td:matchesOwn(^\\s*" + analysis + "$))")
                         .first();
                 assertNotNull(row, name + " " + analysis);
-                assertEquals("tühistatud (!)", row.child(1).text(), name + " " + analysis);
+                assertEquals("tühistatud", row.child(1).text(), name + " " + analysis);
             }
             var kaalium = doc.select("tr:has(> td:matchesOwn(^\\s*Kaalium$))").first();
             assertNotNull(kaalium, name);

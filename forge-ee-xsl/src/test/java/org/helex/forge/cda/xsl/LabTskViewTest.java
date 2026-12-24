@@ -285,10 +285,10 @@ class LabTskViewTest {
                         "# 16.05.2014 | VERI",
                         "1 main cancelled: katkestatud, mmol/L",
                         "1 main ordered: tellitud (!), mmol/L, 3.5 - 7.5",
-                        "1 main void: tühistatud (!), mmol/L, 3.5 - 7.5",
+                        "1 main void: tühistatud, mmol/L, 3.5 - 7.5",
                         "1 panel",
                         "2 sub cancelled: katkestatud, mmol/L",
-                        "2 sub void: tühistatud (!), mmol/L, 3.5 - 7.5"),
+                        "2 sub void: tühistatud, mmol/L, 3.5 - 7.5"),
                 strict(version, "statuses"));
     }
 
@@ -493,6 +493,8 @@ class LabTskViewTest {
         assertEquals(
                 published(version, "levels").stream()
                         .map(line -> line.equals("3 antibiotic one: resistentne (!)") ? line + ", tundlik" : line)
+                        // Product owner, 2026-12-24: the word for a cancelled one has no mark.
+                        .map(line -> line.replace("tühistatud (!)", "tühistatud"))
                         .toList(),
                 strict(version, "levels"));
         assertTrue(published(version, "levels").contains("3 antibiotic one: resistentne (!)"));
