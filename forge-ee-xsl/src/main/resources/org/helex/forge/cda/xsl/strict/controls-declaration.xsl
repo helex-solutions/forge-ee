@@ -10,7 +10,7 @@
 
   An answer that is neither yes, no nor unknown, one that contradicts itself, a second answer and a free text without its
   answer have the unprocessable words in place of the boxes, beside their question; a free text stays in its own cell.
-  Everything else is drawn as published, with a space around each box: "[x] jah [ ] ei", not "[x]jah[ ]ei".
+  Everything else is drawn as published, with a space around each box: "[x] jah [ ] ei", not "[x]jah[ ]ei"; no line breaks in or after a box.
 
   Two texts of one answer stand on lines of their own, and so do two values of a question below another; the page joins them
   into one. The questions 16 and 17, for whose free text the page has no place or only the second one, have it beside the
@@ -184,20 +184,20 @@
       </xsl:when>
       <xsl:when test="@value = 'true'">
         <input type="radio" checked="Y" disabled="disabled"/>
-        <xsl:text> </xsl:text>
+        <xsl:text>&#160;</xsl:text>
         <xsl:call-template name="jah"/>
         <xsl:text> </xsl:text>
         <input type="radio" disabled="disabled"/>
-        <xsl:text> </xsl:text>
+        <xsl:text>&#160;</xsl:text>
         <xsl:call-template name="ei"/>
       </xsl:when>
       <xsl:when test="@value = 'false'">
         <input type="radio" disabled="disabled"/>
-        <xsl:text> </xsl:text>
+        <xsl:text>&#160;</xsl:text>
         <xsl:call-template name="jah"/>
         <xsl:text> </xsl:text>
         <input type="radio" checked="Y" disabled="disabled"/>
-        <xsl:text> </xsl:text>
+        <xsl:text>&#160;</xsl:text>
         <xsl:call-template name="ei"/>
       </xsl:when>
       <xsl:when test="@nullFlavor and tokenize(@xsi:type, ':')[last()] = 'BL'">
@@ -293,11 +293,11 @@
   <xsl:template name="emptyRadiobutton">
     <xsl:text> </xsl:text>
     <input type="radio" disabled="disabled"/>
-    <xsl:text> </xsl:text>
+    <xsl:text>&#160;</xsl:text>
     <xsl:call-template name="jah"/>
     <xsl:text> </xsl:text>
     <input type="radio" disabled="disabled"/>
-    <xsl:text> </xsl:text>
+    <xsl:text>&#160;</xsl:text>
     <xsl:call-template name="ei"/>
   </xsl:template>
 
@@ -329,7 +329,7 @@
               <input type="checkbox" disabled="disabled"/>
             </xsl:otherwise>
           </xsl:choose>
-          <xsl:text> </xsl:text>
+          <xsl:value-of select="if (urn:code/@code = ('19.2', '20.2') and not(urn:value/@value = ('true', 'false'))) then ' ' else '&#160;'"/>
         </xsl:for-each>
         <xsl:value-of select="urn:observation/urn:code/@displayName"/>
       </td>
