@@ -977,7 +977,7 @@ final class StrictInstrumenter {
         table.getParentNode().insertBefore(more, table.getNextSibling());
         // That text can show a stopped result like a finished one.
         writeLines(table, UNITS + "stopped-lines($data, $data/urn:entry//urn:observation)");
-        writeAfterTable(table, UNITS + "narrative-lost($data)");
+        writeAfterTable(table, UNITS + "narrative-lost($data)", "withdrawn-title");
     }
 
     private static void writeUnplaced(Element table, String sections, String by) {
@@ -987,7 +987,7 @@ final class StrictInstrumenter {
     /** After a lab table, a line for each result of these sections that has no place in it, and for what was stopped. */
     private static void writeLost(Element table, String sections, String lost) {
         writeLines(table, UNITS + "stopped-lines(" + sections + ", " + lost + ")");
-        writeAfterTable(table, "(" + lost + ")[not(" + UNITS + "says-stopped(.))]");
+        writeAfterTable(table, "(" + lost + ")[not(" + UNITS + "says-stopped(.))]", "title");
     }
 
     /** After a table for the oldest documents, a line for each result that stands there under the date of the document. */
@@ -1008,13 +1008,13 @@ final class StrictInstrumenter {
     }
 
     /** After a lab table, the words for each of these results, with the name of its analysis (rule 26). */
-    private static void writeAfterTable(Element table, String results) {
+    private static void writeAfterTable(Element table, String results, String title) {
         Document doc = table.getOwnerDocument();
         Element each = doc.createElementNS(XSL, "xsl:for-each");
         each.setAttribute("select", results);
         Element line = doc.createElementNS(null, "p");
         Element name = doc.createElementNS(XSL, "xsl:value-of");
-        name.setAttribute("select", UNITS + "title(.)");
+        name.setAttribute("select", UNITS + title + "(.)");
         line.appendChild(name);
         line.appendChild(place(doc));
         each.appendChild(line);

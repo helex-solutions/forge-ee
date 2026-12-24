@@ -317,7 +317,7 @@
     <xsl:param name="sections" as="element()*"/>
     <xsl:variable name="rows" select="fu:printed($sections)"/>
     <xsl:variable name="missing" select="fu:narrative-missing($sections, $rows)"/>
-    <xsl:for-each-group select="$missing[fu:no-fact(.)]/fu:analysis(.) | $missing/fu:analysis(.)[fu:nowhere(., $rows)]" group-by="fu:title(.)">
+    <xsl:for-each-group select="$missing[fu:no-fact(.)]/fu:analysis(.) | $missing/fu:analysis(.)[fu:nowhere(., $rows)]" group-by="fu:withdrawn-title(.)">
       <xsl:sequence select="."/>
     </xsl:for-each-group>
   </xsl:function>
@@ -633,6 +633,15 @@
            return if ($own) then $own else urn:specimen/urn:specimenRole/urn:specimenPlayingEntity/urn:code/@displayName)
         ! fu:trim(.)[. != '']"/>
     <xsl:sequence select="string-join(distinct-values($names) ! (. || ': '))"/>
+  </xsl:function>
+
+  <!--
+    The same for an analysis that is withdrawn itself. The renderer has put its sign before each of the names, which would
+    make the whole line give way; here the names stay and only the words follow them.
+  -->
+  <xsl:function name="fu:withdrawn-title" as="xs:string">
+    <xsl:param name="result" as="element()"/>
+    <xsl:sequence select="replace(fu:title($result), '\p{Co}', '')"/>
   </xsl:function>
 
   <!-- The unit of a result that holds a number; a name or a word has none to show. -->
