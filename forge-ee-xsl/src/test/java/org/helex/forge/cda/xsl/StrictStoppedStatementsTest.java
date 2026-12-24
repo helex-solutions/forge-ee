@@ -145,7 +145,9 @@ class StrictStoppedStatementsTest {
     void whatIsNotStoppedStays(String status) throws Exception {
         for (String entry : List.of("9.0/main.xsl", "8.1/epikriis.xsl")) {
             String page = StrictPlannedTest.surgery(entry, e -> StrictPlannedTest.status(e, status));
-            assertTrue(page.contains("Zoperatsioon") && !page.matches("(?s).*(katkestatud|peatatud).*"), entry + " " + page);
+            assertTrue(
+                    page.contains("Zoperatsioon") && !page.matches("(?s).*(katkestatud|peatatud).*"),
+                    entry + " " + page);
         }
     }
 
