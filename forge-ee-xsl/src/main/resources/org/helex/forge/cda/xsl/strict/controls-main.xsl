@@ -965,6 +965,13 @@
     <xsl:param name="results" as="element()*"/>
     <xsl:sequence select="$results/ns:value ! normalize-space(.) = $fm:STOPPED"/>
   </xsl:function>
+  <!-- A result that was stopped, by its own status or that of its parameter; the status of an analysis counts for its own result alone. -->
+  <xsl:function name="fm:is-stopped" as="xs:boolean">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="fm:section-code($e) = $fm:LABORATORY and exists($e/self::ns:observation)
+        and (some $s in ($e, $e/parent::ns:entryRelationship/parent::ns:observation, $e[ns:code/@code = 'ANA'][not(ns:specimen/ns:specimenRole/ns:specimenPlayingEntity/ns:code/@displayName[normalize-space(.)])]/parent::ns:entryRelationship/parent::ns:procedure)
+            satisfies fs:status($s) = 'aborted')"/>
+  </xsl:function>
   <xsl:function name="fm:stopped-unsaid" as="xs:boolean">
     <xsl:param name="s" as="element()"/>
     <xsl:variable name="own" select="if ($s/self::ns:procedure) then $s/ns:entryRelationship/ns:observation[ns:code/@code = 'ANA']
@@ -1063,7 +1070,7 @@
       <xsl:sequence select="$e/*[not(fm:is-statement(.) or self::ns:originalText or . is fm:kind($e))]
           [not((fm:is-statement($e) or fm:right($e)) and self::ns:code)]
           (: The assessment of a stopped result would read as its value. :)
-          [not(self::ns:interpretationCode and fm:section-code($e) = $fm:LABORATORY and fm:says-stopped($e))] ! fm:facts(.)"/>
+          [not(self::ns:interpretationCode and fm:is-stopped($e))] ! fm:facts(.)"/>
       <xsl:sequence select="$e[fm:is-statement(.)]/ns:code/(ns:qualifier, ns:translation) ! fm:facts(.)"/>
     </xsl:if>
   </xsl:function>
@@ -1194,7 +1201,7 @@
       </xsl:for-each-group>
     </xsl:variable>
     <xsl:sequence select="$lost[$whole]"/>
-    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:value-of select="if ($denied) then ': ' || $fm:TEXT-OF-DENIED else if (ns:code[1]/@code = $fm:LABORATORY and (fm:says-stopped(ns:entry//ns:observation) or ns:entry//*[fm:stopped-unsaid(.)])) then ': ' || $fm:TEXT-OF-STOPPED else ''"/><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
+    <xsl:if test="$lost and not($whole) and not(fm:all-refused(.)) and ($denied or not(map:contains($shown, 'whole')))"><li><b>Tekst</b><xsl:value-of select="if ($denied) then ': ' || $fm:TEXT-OF-DENIED else if (ns:code[1]/@code = $fm:LABORATORY and (ns:entry//ns:observation[fm:is-stopped(.)] or ns:entry//*[fm:stopped-unsaid(.)])) then ': ' || $fm:TEXT-OF-STOPPED else ''"/><ul><xsl:copy-of select="$lost"/></ul></li></xsl:if>
   </xsl:template>
 
   <!--

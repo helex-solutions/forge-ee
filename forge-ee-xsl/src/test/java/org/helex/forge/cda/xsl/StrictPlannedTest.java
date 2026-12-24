@@ -427,6 +427,26 @@ class StrictPlannedTest {
         assertFalse(String.join("\n", parts(cda)).contains(WORD), entry);
     }
 
+    /** Its parameter was stopped and the result itself only ordered: both are said, and no number stands there. */
+    @ParameterizedTest
+    @ValueSource(strings = {"5.1/main.xsl", "5.1/epikriis.xsl", "7.0/epikriis.xsl"})
+    void aPlannedResultOfAStoppedParameterHasNoNumber(String entry) throws Exception {
+        var cda = sample(entry, "ANA");
+        Element result = cda.selectFirst(
+                "section:has(> code[code=ANA]) observation:has(> code[displayName]) > entryRelationship > observation:has(> value)");
+        Element parameter = result.parent().parent();
+        result.select("> value").forEach(e -> {
+            if (e.hasAttr("value")) e.attr("value", "98765");
+            else e.text("98765");
+        });
+        assertTrue(String.join("\n", parts(cda)).contains("98765"), entry);
+        result.attr("moodCode", "RQO").select("> statusCode").remove();
+        status(parameter, "aborted");
+        String page = String.join("\n", parts(cda));
+        assertTrue(page.contains(WORD) && page.contains("katkestatud"), entry + " " + page);
+        assertFalse(page.contains("98765"), entry + " " + page);
+    }
+
     /** In the oldest documents the name of the parameter stands with its sample. */
     @Test
     void aPlannedResultMarksTheNameWithItsSample() throws Exception {

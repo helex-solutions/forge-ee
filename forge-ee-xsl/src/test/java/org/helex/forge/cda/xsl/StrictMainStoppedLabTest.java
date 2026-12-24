@@ -1,6 +1,7 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -204,6 +205,45 @@ class StrictMainStoppedLabTest {
                 assertEquals(
                         "Paneel: katkestatud " + NOTE + " Aone | 301 g/L", listed(entry, code, text, empty), where);
             }
+    }
+
+    /** The assessment of a stopped result would read as its value, also where the result has none or its parameter has it. */
+    @Test
+    void theAssessmentOfAStoppedResultIsLeftOut() throws Exception {
+        String high = "<interpretationCode code=\"H\" displayName=\"KORGE\"/>";
+        for (String entry : List.of("5.1/main.xsl", "8.0/main.xsl")) {
+            String finished = listed(entry, "ANA", "", analysis("", high, high));
+            assertTrue(finished.contains("KORGE") && !finished.contains(WORD), entry + " " + finished);
+            for (String one : List.of(
+                    analysis("", "", STOP + high),
+                    analysis("", STOP + high, ""),
+                    analysis("", STOP, high),
+                    analysis("", STOP + high, "").replaceAll("<value [^>]*>", ""),
+                    analysis("", "", STOP + high).replaceAll("<value [^>]*>", ""))) {
+                String list = listed(entry, "ANA", "", one);
+                assertTrue(list.contains(WORD) && !list.contains("KORGE"), entry + " " + one + " " + list);
+            }
+            // The results of the parameters of a stopped analysis stay.
+            String below = listed(entry, "ANA", "", analysis(STOP, high, ""));
+            assertTrue(below.contains("KORGE") && below.contains("301"), entry + " " + below);
+        }
+    }
+
+    /** A laboratory can write the word itself. No status says that the result was stopped, so nothing is said of it. */
+    @Test
+    void aFinishedResultWithTheWordAsItsTextIsNotCalledStopped() throws Exception {
+        String high = "<interpretationCode code=\"H\" displayName=\"KORGE\"/>";
+        String text = "<table><tbody><tr><td>Aone</td><td>muu tekst</td></tr></tbody></table>";
+        for (String entry : List.of("5.1/main.xsl", "8.0/main.xsl")) {
+            String list = listed(
+                    entry,
+                    "ANA",
+                    text,
+                    analysis("", "", high).replaceAll("<value [^>]*>", "<value xsi:type=\"ST\">katkestatud</value>"));
+            assertTrue(
+                    list.contains(WORD) && list.contains("KORGE") && list.contains("Tekst Aone"), entry + " " + list);
+            assertFalse(list.contains("Selles jaotises"), entry + " " + list);
+        }
     }
 
     /** What is withdrawn or only planned keeps the words for that. */
