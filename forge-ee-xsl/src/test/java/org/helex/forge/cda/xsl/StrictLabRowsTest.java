@@ -75,6 +75,11 @@ class StrictLabRowsTest {
                 + "</observation></entryRelationship>";
     }
 
+    /** An analysis within another one. */
+    private static String inside(String code, String content) {
+        return "<entryRelationship><procedure>" + code + content + "</procedure></entryRelationship>";
+    }
+
     private static String value(String number, String unit) {
         return "<value value=\"" + number + "\"" + (unit == null ? "" : " unit=\"" + unit + "\"") + "/>";
     }
@@ -413,11 +418,20 @@ class StrictLabRowsTest {
                             "Hemogramm",
                             ONE,
                             part(code("H", "Hemoglobiin"), reference, said + value("777", "g/L"))),
+                    analysis("A", "Hemogramm", ONE, part(code("H", "Hemoglobiin"), null, said + value("777", "g/L"))),
                     analysis(
-                            "A", "Hemogramm", ONE, part(code("H", "Hemoglobiin"), null, said + value("777", "g/L"))))) {
+                            "A",
+                            "Hemogramm",
+                            ONE,
+                            inside(
+                                    code("H", "Hemoglobiin"),
+                                    inside(
+                                            code("S", "Osa"),
+                                            part(OWN, reference, null, said + value("777", "g/L"))))))) {
                 String text = page(entry, analysis, analysis("B", "Naatrium", ONE, part(OWN, null, value("666", null))))
                         .text();
                 assertEquals(broken, text.contains("katkestatud"), entry + status + text);
+                assertFalse(text.contains("katkestatud (!)"), entry + status + text);
                 assertEquals(!broken && !cancelled, text.matches("(?s).*777( \\(!\\))? g/L.*"), entry + status + text);
                 assertEquals(cancelled, text.contains("[ei saa töödelda]"), entry + status + text);
                 assertTrue(text.contains("666"), entry + text);
