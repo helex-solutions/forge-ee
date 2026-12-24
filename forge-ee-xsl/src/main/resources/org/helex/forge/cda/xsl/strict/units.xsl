@@ -266,11 +266,22 @@
 
   <!--
     Whether the word stands in place of the value of a result (product owner, 2026-12-24): the renderer writes it there
-    before the page is drawn. Such a result is not compared with its reference.
+    before the page is drawn. Such a result is not compared with its reference. The status counts as well: the document
+    itself can write the word as the text of a finished result, which no line would name otherwise.
   -->
   <xsl:function name="fu:says-stopped" as="xs:boolean">
     <xsl:param name="result" as="element()*"/>
-    <xsl:sequence select="$result/urn:value ! (fu:trim(.) = fs:word($fu:STOPPED, .)) = true()"/>
+    <xsl:sequence select="$result[fu:is-stopped(.)]/urn:value ! (fu:trim(.) = fs:word($fu:STOPPED, .)) = true()"/>
+  </xsl:function>
+
+  <!--
+    Whether a result was stopped, by its own status or that of its parameter; that of an analysis counts for its own result
+    alone. The renderer goes by the same.
+  -->
+  <xsl:function name="fu:is-stopped" as="xs:boolean">
+    <xsl:param name="result" as="element()"/>
+    <xsl:sequence select="exists($result/ancestor-or-self::urn:observation[fu:stopped(.)
+        or urn:code/@code = 'ANA' and empty(fu:sample-name(.)) and ../../self::urn:procedure[fu:stopped(.)]])"/>
   </xsl:function>
 
   <!--
@@ -297,8 +308,7 @@
     <xsl:sequence select="$sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
         [not(fu:no-fact(.))]
         [empty(ancestor::* intersect $holder)]
-        [empty(ancestor-or-self::urn:observation[fu:stopped(.)
-          or urn:code/@code = 'ANA' and empty(fu:sample-name(.)) and ../../self::urn:procedure[fu:stopped(.)]])]
+        [not(fu:is-stopped(.))]
         /(ancestor-or-self::urn:procedure | ancestor-or-self::urn:observation)[not(fu:stopped(.))] ! fu:title(.) = fu:title($holder)"/>
   </xsl:function>
 

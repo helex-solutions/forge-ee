@@ -402,6 +402,25 @@ class StrictCertificatemainTest {
         }
     }
 
+    /** The code of the language can have white space round it. The page then has our words in one language all the same. */
+    @ParameterizedTest
+    @ValueSource(strings = {"4.0", "9.0"})
+    void theWordsForAnUnknownAnswerFollowACodeWithSpaces(String version) throws Exception {
+        byte[] cda = answer(
+                sample(version, "CDA_Tervisedeklaratsioon_inglise_keeles-7.0"),
+                "1.1",
+                "<value xsi:type=\"BL\" nullFlavor=\"UNK\"/>");
+        for (var one : java.util.Map.of(" ENG ", "[not recorded]", "\n rus", "[не указано]", "en", "[ei ole märgitud]")
+                .entrySet()) {
+            String text = strict(
+                            replaced(cda, "languageCode code=\"[^\"]*\"", "languageCode code=\"" + one.getKey() + "\""))
+                    .body()
+                    .text();
+            for (String words : List.of("[not recorded]", "[не указано]", "[ei ole märgitud]"))
+                assertEquals(words.equals(one.getValue()) ? 1 : 0, count(text, words), one + words);
+        }
+    }
+
     private static int count(String text, String part) {
         return text.split(java.util.regex.Pattern.quote(part), -1).length - 1;
     }

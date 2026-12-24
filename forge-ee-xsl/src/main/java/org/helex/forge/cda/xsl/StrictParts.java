@@ -74,9 +74,14 @@ final class StrictParts {
             this.stopped = stopped;
         }
 
-        /** Russian for {@code RUS}, English for {@code ENG}, in upper or lower case; Estonian for all else. */
+        /**
+         * Russian for {@code RUS}, English for {@code ENG}, in upper or lower case and with the white space of XML round
+         * it, as every module reads the code; Estonian for all else.
+         */
         static Words of(String languageCode) {
-            String code = languageCode == null ? "" : StrictHtmlReconstructor.asciiLower(languageCode.strip());
+            String code = languageCode == null
+                    ? ""
+                    : StrictHtmlReconstructor.asciiLower(languageCode.replaceAll("^[ \\t\\r\\n]+|[ \\t\\r\\n]+$", ""));
             return code.equals("rus") ? RUS : code.equals("eng") ? ENG : EST;
         }
     }
