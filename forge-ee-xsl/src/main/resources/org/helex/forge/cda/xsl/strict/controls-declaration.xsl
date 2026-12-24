@@ -10,7 +10,7 @@
 
   An answer that is neither yes, no nor unknown, one that contradicts itself, a second answer and a free text without its
   answer have the unprocessable words in place of the boxes, beside their question; a free text stays in its own cell.
-  Everything else is drawn as published, with a space around each box: "[x] jah [ ] ei", not "[x]jah[ ]ei".
+  Everything else is drawn as published, with a space around each box: "[x] jah [ ] ei", not "[x]jah[ ]ei"; no line breaks in or after a box.
 
   Two texts of one answer stand on lines of their own, and so do two values of a question below another; the page joins them
   into one. The questions 16 and 17, for whose free text the page has no place or only the second one, have it beside the
@@ -184,20 +184,20 @@
       </xsl:when>
       <xsl:when test="@value = 'true'">
         <input type="radio" checked="Y" disabled="disabled"/>
-        <xsl:text> </xsl:text>
+        <xsl:text>&#160;</xsl:text>
         <xsl:call-template name="jah"/>
         <xsl:text> </xsl:text>
         <input type="radio" disabled="disabled"/>
-        <xsl:text> </xsl:text>
+        <xsl:text>&#160;</xsl:text>
         <xsl:call-template name="ei"/>
       </xsl:when>
       <xsl:when test="@value = 'false'">
         <input type="radio" disabled="disabled"/>
-        <xsl:text> </xsl:text>
+        <xsl:text>&#160;</xsl:text>
         <xsl:call-template name="jah"/>
         <xsl:text> </xsl:text>
         <input type="radio" checked="Y" disabled="disabled"/>
-        <xsl:text> </xsl:text>
+        <xsl:text>&#160;</xsl:text>
         <xsl:call-template name="ei"/>
       </xsl:when>
       <xsl:when test="@nullFlavor and tokenize(@xsi:type, ':')[last()] = 'BL'">
@@ -293,11 +293,11 @@
   <xsl:template name="emptyRadiobutton">
     <xsl:text> </xsl:text>
     <input type="radio" disabled="disabled"/>
-    <xsl:text> </xsl:text>
+    <xsl:text>&#160;</xsl:text>
     <xsl:call-template name="jah"/>
     <xsl:text> </xsl:text>
     <input type="radio" disabled="disabled"/>
-    <xsl:text> </xsl:text>
+    <xsl:text>&#160;</xsl:text>
     <xsl:call-template name="ei"/>
   </xsl:template>
 
@@ -329,7 +329,7 @@
               <input type="checkbox" disabled="disabled"/>
             </xsl:otherwise>
           </xsl:choose>
-          <xsl:text> </xsl:text>
+          <xsl:value-of select="if (urn:code/@code = ('19.2', '20.2') and not(urn:value/@value = ('true', 'false'))) then ' ' else '&#160;'"/>
         </xsl:for-each>
         <xsl:value-of select="urn:observation/urn:code/@displayName"/>
       </td>
@@ -550,13 +550,32 @@
 
   <!-- Whether a consent of a cross-border declaration, or of one for the Ministry of Defence, and a refusal in another entry are for one country or institution, or one of them names
        none. Nobody can say which holds, as for one name in forge:clear. A consent in an entry that is denied is a refusal here.
-       A refusal that is itself in doubt may still hold; one that is withdrawn or replaced does not (product owner, 2026-12-23). -->
+       A refusal that is itself in doubt may still hold; one that is withdrawn or replaced does not (product owner, 2026-12-24). -->
   <xsl:function name="forge:contradicted" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
     <xsl:sequence select="$act/@negationInd = 'false' and (some $other in
         $act/ancestor::urn:structuredBody//(urn:act | urn:entry/*)[forge:may-refuse(.)
             or forge:denied-entry(ancestor::urn:entry[1])][not(forge:gone(.))]
-        satisfies forge:one-place(forge:places($act), forge:places($other)))"/>
+        satisfies forge:one-place(forge:places($act), forge:places($other)) or forge:is-for-an-unknown-country($other) or forge:may-be-its-country($act, $other))"/>
+  </xsl:function>
+  <!-- Whether an act names a country only in words that no consent has: France beside FR, Prantsusmaa. Nobody can tell which
+       consent it means (log 110). -->
+  <xsl:function name="forge:is-for-an-unknown-country" as="xs:boolean">
+    <xsl:param name="act" as="element()"/>
+    <xsl:variable name="consents" select="$act/ancestor::urn:structuredBody//urn:act[@negationInd = 'false'][not(forge:void(.) or forge:denied-entry(ancestor::urn:entry[1]))]"/>
+    <xsl:sequence select="ends-with(forge:type($act), '.270')
+        and exists(forge:places($act)[name() = 'displayName'][not(../@code[forge:same(.) != ''])][not(forge:same(.) = $consents/forge:places(.)[name() = 'displayName']/forge:same(.))])"/>
+  </xsl:function>
+  <!-- Whether a consent names its country only in words, and the code of another act may be that of this country under another
+       name: France beside FR, Prantsusmaa (log 113). An act that has the same name with a code says which country it is. -->
+  <xsl:function name="forge:may-be-its-country" as="xs:boolean">
+    <xsl:param name="consent" as="element()"/>
+    <xsl:param name="other" as="element()"/>
+    <xsl:variable name="places" select="forge:places($other)"/>
+    <xsl:variable name="codes" select="$places[name() = 'code']/forge:same(.)"/>
+    <xsl:sequence select="ends-with(forge:type($consent), '.270') and exists($codes)
+        and (some $name in forge:places($consent)[name() = 'displayName'][not(../@code[forge:same(.) != ''])]/forge:same(.)[not(. = $places[name() = 'displayName']/forge:same(.))]
+          satisfies (let $known := $consent/ancestor::urn:structuredBody//urn:participantRole/urn:code[@displayName/forge:same(.) = $name]/@code/forge:same(.)[. != ''] return empty($known) or $known = $codes))"/>
   </xsl:function>
   <!-- One that has its code alone and one that has its name alone may be the same: the page has no list to tell. -->
   <xsl:function name="forge:one-place" as="xs:boolean">
@@ -653,7 +672,7 @@
     <xsl:param name="node" as="node()"/>
     <!-- Estonian, Russian and English. -->
     <xsl:param name="words" as="xs:string+"/>
-    <xsl:variable name="language" select="upper-case(string((root($node)/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
+    <xsl:variable name="language" select="upper-case(normalize-space((root($node)/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
     <xsl:sequence select="$words[if ($language = 'RUS') then 2 else if ($language = 'ENG') then 3 else 1]"/>
   </xsl:function>
 
@@ -908,9 +927,9 @@
                 <xsl:with-param name="acts" select="../../urn:component/urn:section/urn:entry/urn:act"/>
               </xsl:call-template>
             </xsl:if>
-            <!-- The text can still name the country and the dates of a consent that has the words (product owner, 2026-12-23). -->
+            <!-- The text can still name the country and the dates of a consent that has the words (product owner, 2026-12-24). -->
             <xsl:if test="$whole and exists($marked) and ends-with(forge:type(.), '.270') and normalize-space(string-join(urn:text))">
-              <tr><td>Tekst on esitatud nii, nagu see on dokumendis.</td></tr>
+              <tr><td><xsl:value-of select="fs:word('Tekst on esitatud nii, nagu see on dokumendis.', .)"/></td></tr>
             </xsl:if>
             <tr>
               <td>
@@ -984,7 +1003,7 @@
 
   <xsl:template name="forge-not-recorded">
     <xsl:param name="of" as="node()" select="/"/>
-    <xsl:variable name="language" select="upper-case(string(($of/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
+    <xsl:variable name="language" select="upper-case(normalize-space(($of/urn:ClinicalDocument/urn:languageCode/@code)[1]))"/>
     <xsl:value-of select="if ($language = 'RUS') then '[не указано]'
         else if ($language = 'ENG') then '[not recorded]'
         else '[ei ole märgitud]'"/>

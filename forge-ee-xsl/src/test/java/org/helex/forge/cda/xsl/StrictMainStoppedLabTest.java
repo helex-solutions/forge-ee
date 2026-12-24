@@ -1,6 +1,7 @@
 package org.helex.forge.cda.xsl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -55,6 +56,22 @@ class StrictMainStoppedLabTest {
         return rest;
     }
 
+    /** The page looks for the word that the renderer wrote, so an English document has the English one alone. */
+    @Test
+    void anEnglishDocumentHasTheWordThatThePageLooksFor() throws Exception {
+        var documents = StrictAttributeResultsTest.laboratories();
+        String entry = documents.keySet().stream()
+                .filter(name -> name.endsWith("/main.xsl"))
+                .findFirst()
+                .orElseThrow();
+        var cda = documents.get(entry).clone();
+        cda.select("ClinicalDocument > languageCode").attr("code", "ENG");
+        assertFalse(cda.select("ClinicalDocument > languageCode").isEmpty());
+        cda.select(RESULT).forEach(StrictMainStoppedLabTest::stop);
+        String text = page(cda, entry).body().text();
+        assertTrue(text.contains("stopped") && !text.contains("katkestatud"), text);
+    }
+
     /** Each result of the published samples in turn: the word is in the place of its value, and nothing else changes. */
     @Test
     void aStoppedResultHasTheWordInPlaceOfItsValue() throws Exception {
@@ -103,12 +120,21 @@ class StrictMainStoppedLabTest {
                 stop(analysis);
                 var after = parts(page(changed, sample.entry()));
                 String name = analysis.selectFirst("> code").attr("displayName");
+                // Some samples have two panels of one name, and the other one is finished.
+                String word = cda.select(LABORATORY + " > entry > procedure:has(value)").stream()
+                                        .filter(one -> one.selectFirst("> code")
+                                                .attr("displayName")
+                                                .equals(name))
+                                        .count()
+                                > (analysis.select("value").isEmpty() ? 0 : 1)
+                        ? "veel üks tulemus, " + WORD
+                        : WORD;
                 // An item that has the analysis for another reason gets the word.
                 var said = without(after, before).stream()
-                        .map(line -> line.replace(": " + WORD + "; ", ": "))
+                        .map(line -> line.replace(": " + word + "; ", ": "))
                         .toList();
                 var gone = without(before, after);
-                if (!said.equals(gone.equals(List.of(name)) || gone.isEmpty() ? List.of(name + ": " + WORD) : gone))
+                if (!said.equals(gone.equals(List.of(name)) || gone.isEmpty() ? List.of(name + ": " + word) : gone))
                     faults.add(sample.name() + " " + gone + " > " + said);
             }
         }
@@ -166,8 +192,52 @@ class StrictMainStoppedLabTest {
                 + "</entryRelationship></procedure>";
     }
 
+    /** A panel that was stopped and done again: the line may not seem to call the finished one stopped. */
+    @Test
+    void aPanelThatWasDoneAgainIsNotCalledStopped() throws Exception {
+        String empty = "<procedure classCode=\"PROC\" moodCode=\"EVN\"><code code=\"P\" displayName=\"Paneel\"/>" + STOP
+                + "</procedure>";
+        String finished = analysis("", "", ""), next = "</entry><entry>";
+        int result = finished.lastIndexOf("moodCode=\"EVN\"");
+        String planned = finished.substring(0, result) + "moodCode=\"INT\"" + finished.substring(result + 14);
+        String another = "Paneel: veel üks tulemus, katkestatud", alone = "Paneel: katkestatud";
+        for (String entry : List.of("1.0/1.0/main.xsl", "5.1/main.xsl", "8.0/main.xsl")) {
+            for (String both : List.of(empty + next + finished, finished + next + empty))
+                assertTrue(listed(entry, "ANA", "", both).contains(another), entry);
+            assertTrue(
+                    listed(entry, "ANA", "", empty + next + finished, "ENG")
+                            .contains("Paneel: another result, stopped"),
+                    entry);
+            // Its own finished parameter, no other result, another name that begins alike, and one that is not
+            // finished.
+            for (String other : List.of(
+                    analysis(STOP, "", ""),
+                    analysis(STOP, "", "")
+                            .replace("<code code=\"N\" displayName=\"Aone\"/>", "<code nullFlavor=\"UNK\"/>"),
+                    empty,
+                    empty + next + finished.replace("\"Paneel\"", "\"Paneel B\""),
+                    empty + next + finished.replace("\"Paneel\"", "\"Pan\""),
+                    empty + next + analysis("", "", STOP),
+                    empty + next + analysis("", STOP, ""),
+                    // Planned, by its status or its mood: a value does not make it a finished one.
+                    empty + next + analysis("", "", "<statusCode code=\"new\"/>"),
+                    empty + next + analysis("", "<statusCode code=\"new\"/>", ""),
+                    empty + next + planned,
+                    empty + next + analysis("<statusCode code=\"cancelled\"/>", "", ""),
+                    empty + next + analysis("", "", "").replaceAll("<value [^>]*>", ""))) {
+                String page = listed(entry, "ANA", "", other);
+                assertTrue(page.contains(alone) && !page.contains("veel üks"), entry + " " + other + ": " + page);
+            }
+        }
+    }
+
     /** What is listed of the laboratory in a document whose page has no table for it. */
     private static String listed(String entry, String code, String text, String analysis) throws Exception {
+        return listed(entry, code, text, analysis, "EST");
+    }
+
+    private static String listed(String entry, String code, String text, String analysis, String language)
+            throws Exception {
         String notice = Files.readString(Path.of(StrictMainStoppedLabTest.class
                         .getResource("/org/helex/forge/cda/xsl/strict-pages/cases")
                         .toURI())
@@ -176,8 +246,31 @@ class StrictMainStoppedLabTest {
                 + "</text><entry>" + analysis + "</entry></section></component></structuredBody>";
         Document cda = StrictMainEntriesTest.parsed(
                 notice.replace("</structuredBody>", section).getBytes(StandardCharsets.UTF_8));
+        cda.select("ClinicalDocument > languageCode").remove();
+        cda.selectFirst("ClinicalDocument > code").after("<languageCode code=\"" + language + "\"/>");
         Element heading = page(cda, entry).selectFirst("h4:matchesOwn(^Labor$)");
         return heading == null ? "" : heading.nextElementSibling().text();
+    }
+
+    @Test
+    void theListSaysItInTheLanguageOfTheDocument() throws Exception {
+        String text = "<table><tbody><tr><td>Aone</td><td>301 g/L</td></tr></tbody></table>";
+        for (String entry : List.of("1.0/1.0/main.xsl", "5.1/main.xsl", "8.0/main.xsl")) {
+            assertEquals(
+                    "Paneel Aone Aone: stopped Tekst: This section has a stopped analysis. The text is shown as it is in"
+                            + " the document. Aone | 301 g/L",
+                    listed(entry, "ANA", text, analysis("", "", STOP), "ENG"),
+                    entry);
+            assertEquals(
+                    "Paneel Aone Aone: прервано Tekst: В этом разделе есть прерванный анализ. Текст показан так, как он"
+                            + " записан в документе. Aone | 301 g/L",
+                    listed(entry, "ANA", text, analysis("", "", STOP), "RUS"),
+                    entry);
+            assertEquals(
+                    "Paneel: stopped Aone Aone: 301 g/L",
+                    listed(entry, "ANA", text, analysis(STOP, "", ""), "ENG"),
+                    entry);
+        }
     }
 
     @Test
@@ -204,6 +297,45 @@ class StrictMainStoppedLabTest {
                 assertEquals(
                         "Paneel: katkestatud " + NOTE + " Aone | 301 g/L", listed(entry, code, text, empty), where);
             }
+    }
+
+    /** The assessment of a stopped result would read as its value, also where the result has none or its parameter has it. */
+    @Test
+    void theAssessmentOfAStoppedResultIsLeftOut() throws Exception {
+        String high = "<interpretationCode code=\"H\" displayName=\"KORGE\"/>";
+        for (String entry : List.of("5.1/main.xsl", "8.0/main.xsl")) {
+            String finished = listed(entry, "ANA", "", analysis("", high, high));
+            assertTrue(finished.contains("KORGE") && !finished.contains(WORD), entry + " " + finished);
+            for (String one : List.of(
+                    analysis("", "", STOP + high),
+                    analysis("", STOP + high, ""),
+                    analysis("", STOP, high),
+                    analysis("", STOP + high, "").replaceAll("<value [^>]*>", ""),
+                    analysis("", "", STOP + high).replaceAll("<value [^>]*>", ""))) {
+                String list = listed(entry, "ANA", "", one);
+                assertTrue(list.contains(WORD) && !list.contains("KORGE"), entry + " " + one + " " + list);
+            }
+            // The results of the parameters of a stopped analysis stay.
+            String below = listed(entry, "ANA", "", analysis(STOP, high, ""));
+            assertTrue(below.contains("KORGE") && below.contains("301"), entry + " " + below);
+        }
+    }
+
+    /** A laboratory can write the word itself. No status says that the result was stopped, so nothing is said of it. */
+    @Test
+    void aFinishedResultWithTheWordAsItsTextIsNotCalledStopped() throws Exception {
+        String high = "<interpretationCode code=\"H\" displayName=\"KORGE\"/>";
+        String text = "<table><tbody><tr><td>Aone</td><td>muu tekst</td></tr></tbody></table>";
+        for (String entry : List.of("5.1/main.xsl", "8.0/main.xsl")) {
+            String list = listed(
+                    entry,
+                    "ANA",
+                    text,
+                    analysis("", "", high).replaceAll("<value [^>]*>", "<value xsi:type=\"ST\">katkestatud</value>"));
+            assertTrue(
+                    list.contains(WORD) && list.contains("KORGE") && list.contains("Tekst Aone"), entry + " " + list);
+            assertFalse(list.contains("Selles jaotises"), entry + " " + list);
+        }
     }
 
     /** What is withdrawn or only planned keeps the words for that. */

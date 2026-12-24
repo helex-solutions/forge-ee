@@ -18,9 +18,12 @@
     xmlns:urn="urn:hl7-org:v3"
     xmlns:fu="urn:forge-strict:units"
     xmlns:verdict="urn:forge-strict"
+    xmlns:fs="urn:forge-strict:status"
     xmlns:ext="urn:hl7-EE-DL-Ext:v1"
     xmlns:map="http://www.w3.org/2005/xpath-functions/map"
     exclude-result-prefixes="#all">
+
+  <xsl:import href="status.xsl"/>
 
   <!--
     What stands after a result that is not compared with its reference, because their units differ (decided by the
@@ -50,8 +53,10 @@
       'ENG': 'date [not recorded]; the table shows the date of the document.',
       'RUS': 'дата [не указана]; в таблице стоит дата документа.'}"/>
 
-  <!-- What stands in place of a stopped result, as in the newer tables. -->
+  <!-- What stands in place of a stopped result, as in the newer tables; fs:word gives it in the language of the document. -->
   <xsl:variable name="fu:STOPPED" as="xs:string" select="'katkestatud'"/>
+  <!-- The same for a result beside a finished one of that name. Proposed for the clinical owner's approval. -->
+  <xsl:variable name="fu:ANOTHER" as="xs:string" select="'veel üks tulemus, katkestatud'"/>
 
   <!-- ===== What the page shows ===== -->
 
@@ -75,7 +80,7 @@
         if ($unit != '' and ($apart or fu:gives-way(if (exists($results)) then $shown else $own)
             or $unit != fu:trim(if (exists($results)) then fu:reference-unit($shown, $results) else fu:reference-unit($own, $v)))) then ' ' || $unit else (),
         if ($apart) then ' ' || fu:words($v, $fu:WORDS)
-        else if ($in-words or fu:unread($v) and fu:measured($read[1]) or fu:other-reference($v)) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
+        else if ($in-words or fu:unread($v) and fu:measured($read[1]) or fu:other-reference($v) or fu:uncertain($own[1], $v)) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
   </xsl:function>
 
   <!--
@@ -261,11 +266,22 @@
 
   <!--
     Whether the word stands in place of the value of a result (product owner, 2026-12-24): the renderer writes it there
-    before the page is drawn. Such a result is not compared with its reference.
+    before the page is drawn. Such a result is not compared with its reference. The status counts as well: the document
+    itself can write the word as the text of a finished result, which no line would name otherwise.
   -->
   <xsl:function name="fu:says-stopped" as="xs:boolean">
     <xsl:param name="result" as="element()*"/>
-    <xsl:sequence select="$result/urn:value ! fu:trim(.) = $fu:STOPPED"/>
+    <xsl:sequence select="$result[fu:is-stopped(.)]/urn:value ! (fu:trim(.) = fs:word($fu:STOPPED, .)) = true()"/>
+  </xsl:function>
+
+  <!--
+    Whether a result was stopped, by its own status or that of its parameter; that of an analysis counts for its own result
+    alone. The renderer goes by the same.
+  -->
+  <xsl:function name="fu:is-stopped" as="xs:boolean">
+    <xsl:param name="result" as="element()"/>
+    <xsl:sequence select="exists($result/ancestor-or-self::urn:observation[fu:stopped(.)
+        or urn:code/@code = 'ANA' and empty(fu:sample-name(.)) and ../../self::urn:procedure[fu:stopped(.)]])"/>
   </xsl:function>
 
   <!--
@@ -278,7 +294,22 @@
     <xsl:sequence select="distinct-values($sections/urn:entry//(urn:procedure | urn:observation)[fu:stopped(.)][not(fu:no-fact(.))]
         [not(fu:says-stopped((if (self::urn:procedure) then urn:entryRelationship/urn:observation[urn:code/@code = 'ANA'][empty(fu:sample-name(.))] else .)
           /(. | urn:entryRelationship/urn:observation) except $lost))]
-        ! (fu:title(.) || $fu:STOPPED))"/>
+        ! (fu:title(.) || fs:word(if (fu:beside-finished(., $sections)) then $fu:ANOTHER else $fu:STOPPED, .)))"/>
+  </xsl:function>
+
+  <!--
+    Whether these sections have a finished result of the same name elsewhere, which the line would seem to call stopped:
+    of that result, or of an analysis or a parameter round it, since a panel that was stopped can be done again. The
+    finished parameters of the stopped analysis itself do not count; they have names of their own.
+  -->
+  <xsl:function name="fu:beside-finished" as="xs:boolean">
+    <xsl:param name="holder" as="element()"/>
+    <xsl:param name="sections" as="element()*"/>
+    <xsl:sequence select="$sections/urn:entry//urn:observation[urn:value ! fu:says(.) = true()]
+        [not(fu:no-fact(.))]
+        [empty(ancestor::* intersect $holder)]
+        [not(fu:is-stopped(.))]
+        /(ancestor-or-self::urn:procedure | ancestor-or-self::urn:observation)[not(fu:stopped(.))] ! fu:title(.) = fu:title($holder)"/>
   </xsl:function>
 
   <xsl:function name="fu:stopped" as="xs:boolean">
@@ -302,7 +333,7 @@
     <xsl:param name="sections" as="element()*"/>
     <xsl:variable name="rows" select="fu:printed($sections)"/>
     <xsl:variable name="missing" select="fu:narrative-missing($sections, $rows)"/>
-    <xsl:for-each-group select="$missing[fu:no-fact(.)]/fu:analysis(.) | $missing/fu:analysis(.)[fu:nowhere(., $rows)]" group-by="fu:title(.)">
+    <xsl:for-each-group select="$missing[fu:no-fact(.)]/fu:analysis(.) | $missing/fu:analysis(.)[fu:nowhere(., $rows)]" group-by="fu:withdrawn-title(.)">
       <xsl:sequence select="."/>
     </xsl:for-each-group>
   </xsl:function>
@@ -620,6 +651,15 @@
     <xsl:sequence select="string-join(distinct-values($names) ! (. || ': '))"/>
   </xsl:function>
 
+  <!--
+    The same for an analysis that is withdrawn itself. The renderer has put its sign before each of the names, which would
+    make the whole line give way; here the names stay and only the words follow them.
+  -->
+  <xsl:function name="fu:withdrawn-title" as="xs:string">
+    <xsl:param name="result" as="element()"/>
+    <xsl:sequence select="replace(fu:title($result), '\p{Co}', '')"/>
+  </xsl:function>
+
   <!-- The unit of a result that holds a number; a name or a word has none to show. -->
   <xsl:function name="fu:counted-unit" as="xs:string">
     <xsl:param name="v" as="element()?"/>
@@ -883,6 +923,24 @@
     <xsl:variable name="v" select="fu:result($values)"/>
     <xsl:sequence select="fu:says($v) and not(fu:says-stopped($v/..)) and (not($v/@value) and fu:measured($v) and fu:measured($ref)
         or fu:other-kind($ref) and not($v/@code = $ref/@code))"/>
+  </xsl:function>
+
+  <!--
+    Whether nobody can tell if a number is inside its reference (product owner, 2026-12-24): one of the two has a
+    number that cannot be read, such as "3,5" where the standard has 3.5, or the result is just on one of two bounds, and
+    neither the bound says whether it is inside nor the other one that it is.
+  -->
+  <xsl:function name="fu:uncertain" as="xs:boolean">
+    <xsl:param name="reference" as="element()?"/>
+    <xsl:param name="values" as="element()*"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:variable name="ref" select="fu:read-reference($reference, $v)[1]"/>
+    <xsl:variable name="number" select="number(if (fu:plain($v)) then translate(fu:trim($v), ',', '.') else $v/@value)"/>
+    <xsl:variable name="bounds" select="$ref[urn:low/@value and urn:high/@value]/(urn:low | urn:high)"/>
+    <xsl:sequence select="fu:measured($ref) and (fu:measured($v) or fu:plain($v)) and empty($v//@value[normalize-space(.) = ''])
+        and not(fu:says-stopped($v/..))
+        and ((some $n in ($ref, $v)//@value satisfies string(number($n)) = 'NaN')
+          or not($bounds/@inclusive = 'true') and $bounds[not(@inclusive = 'false')]/number(@value) = $number)"/>
   </xsl:function>
 
   <!-- fu:beside for that table. -->

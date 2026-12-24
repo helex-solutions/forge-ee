@@ -83,6 +83,8 @@ final class StrictMarkedDocument extends XMLFilterImpl {
     private final Set<Integer> unanswered;
     private final Map<Integer, String> verdicts;
     private final Map<Integer, Boolean> stopped;
+    private final Map<Integer, String> named;
+    private final char[] stoppedWord;
     private final Set<String> codes;
     private final Predicate<String> selected;
     private final StrictLostMarks.Places lost;
@@ -132,6 +134,8 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         this.unanswered = marked.unanswered();
         this.verdicts = marked.verdicts();
         this.stopped = marked.stopped();
+        this.named = marked.named();
+        this.stoppedWord = marked.stoppedWord().toCharArray();
         this.codes = marked.codes();
         this.selected = selected;
         this.lost = marked.lost();
@@ -162,7 +166,7 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             if (halted++ == 0) {
                 word = stopped.get(ordinal);
                 if (word) super.startElement(uri, localName, qName, new AttributesImpl());
-                if (word) super.characters(STOPPED, 0, STOPPED.length);
+                if (word) super.characters(stoppedWord, 0, stoppedWord.length);
             }
             return;
         }
@@ -185,6 +189,8 @@ final class StrictMarkedDocument extends XMLFilterImpl {
                         source > 0 ? attributes : unsaid(localName, attributes, question && statement == 1));
             return;
         }
+        if (named.containsKey(ordinal) && !localName.equals("originalText"))
+            attributes = after(named.get(ordinal), attributes);
         Boolean group = elements.get(ordinal);
         if (inside == 0 && group == null) {
             super.startElement(uri, localName, qName, attributes);
@@ -203,6 +209,15 @@ final class StrictMarkedDocument extends XMLFilterImpl {
         super.startElement(uri, localName, qName, kept(localName, attributes));
     }
 
+    /** The attributes with these words after the name; they are the name where there is none. */
+    private static Attributes after(String words, Attributes attributes) {
+        AttributesImpl with = new AttributesImpl(attributes);
+        int name = with.getIndex("", "displayName");
+        if (name < 0) with.addAttribute("", "displayName", "displayName", "CDATA", words.strip());
+        else with.setValue(name, (with.getValue(name) + words).strip());
+        return with;
+    }
+
     /** The attributes with this verdict in place of any that the document gives, or with none for an empty one. */
     private static Attributes with(String verdict, Attributes attributes) {
         AttributesImpl with = new AttributesImpl(attributes);
@@ -212,9 +227,6 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             with.addAttribute(StrictDenied.NAMESPACE, "verdict", "forge-strict:verdict", "CDATA", verdict);
         return with;
     }
-
-    /** What the tables of {@code strict/labs.xsl} write for a stopped result; {@code strict/units.xsl} looks for it. */
-    private static final char[] STOPPED = "katkestatud".toCharArray();
 
     /** What a statement has of its author, its source and its place; these stay when it gives way. */
     private static final Set<String> SOURCE = Set.of("author", "performer", "informant", "reference");
@@ -307,6 +319,10 @@ final class StrictMarkedDocument extends XMLFilterImpl {
             if (source > 0) source--;
             if (result == 0 || --result == 0) super.endElement(uri, localName, qName);
             return;
+        }
+        if (inside == 0 && localName.equals("originalText") && named.containsKey(place)) {
+            char[] words = named.get(place).toCharArray();
+            super.characters(words, 0, words.length);
         }
         boolean last = inside == 1;
         if (last && !marked && HOLD_TEXT.contains(localName)) mark();

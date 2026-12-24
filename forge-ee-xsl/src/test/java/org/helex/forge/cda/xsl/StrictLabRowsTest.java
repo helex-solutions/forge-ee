@@ -75,6 +75,11 @@ class StrictLabRowsTest {
                 + "</observation></entryRelationship>";
     }
 
+    /** An analysis within another one. */
+    private static String inside(String code, String content) {
+        return "<entryRelationship><procedure>" + code + content + "</procedure></entryRelationship>";
+    }
+
     private static String value(String number, String unit) {
         return "<value value=\"" + number + "\"" + (unit == null ? "" : " unit=\"" + unit + "\"") + "/>";
     }
@@ -342,7 +347,16 @@ class StrictLabRowsTest {
             assertFalse(text.contains("777") || text.contains("888"), entry + text);
             for (String name : new String[] {"Hemogramm", "Hemoglobiin", "Leukotsüüdid"})
                 assertTrue(text.contains(name + " tühistatud"), entry + text);
+            // The word is no value, so it has no mark (product owner, 2026-12-24).
+            assertFalse(text.contains("tühistatud (!)"), entry + text);
             assertTrue(text.contains("999"), entry + text);
+            // A level deeper, beside a reference that the value is outside of.
+            String deeper =
+                    inside(code("S", "Osa"), withdrawn + part(OWN, range("1", "9", "g/L"), null, value("777", "g/L")));
+            text = String.join(
+                    "\n", groups(entry, analysis("A", "Hemogramm", ONE, inside(code("H", "Hemoglobiin"), deeper))));
+            assertTrue(text.contains("Osa tühistatud"), entry + text);
+            assertFalse(text.contains("777") || text.contains("tühistatud (!)"), entry + text);
             // One parameter of an analysis that holds: only it.
             text = String.join(
                     "\n",
@@ -368,6 +382,27 @@ class StrictLabRowsTest {
                                     part(code("H", "Hemoglobiin"), null, withdrawn + value("777", "g/L")))));
             assertFalse(text.contains("777"), entry + text);
             assertTrue(text.contains(WORDS), entry + text);
+        }
+    }
+
+    /**
+     * An analysis that is only ordered says so in place of its value. The word is no value, so it has no mark, also when
+     * the value that it hides is outside its reference (product owner, 2026-12-24).
+     */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void anOrderedAnalysisHasNoMark(String entry) throws Exception {
+        String ordered = "<statusCode code=\"active\"/>", outside = range("1", "9", "g/L"), value = value("777", "g/L");
+        String deeper = code("S", "Osa") + ordered + part(OWN, outside, null, value);
+        for (String analysis : List.of(
+                analysis("A", "Osa", ONE, ordered, part(OWN, outside, value)),
+                analysis("A", "Hemogramm", ONE, part(code("S", "Osa"), outside, value, ordered)),
+                // Two results, which one row could not show: the word can be read whatever they are.
+                analysis("A", "Hemogramm", ONE, part(code("S", "Osa"), outside, value + value("778", "g/L"), ordered)),
+                analysis("A", "Hemogramm", ONE, inside(code("H", "Hemoglobiin"), inside(deeper, ""))))) {
+            String text = String.join("\n", groups(entry, analysis));
+            assertTrue(text.contains("Osa tellitud"), entry + text);
+            assertFalse(text.contains("777") || text.contains("778") || text.contains("(!)"), entry + text);
         }
     }
 
@@ -400,9 +435,12 @@ class StrictLabRowsTest {
     @MethodSource("shared")
     void aResultThatWasBrokenOffSaysSo(String entry) throws Exception {
         String reference = range("1", "5", "g/L");
-        for (String status : List.of("aborted", "completed")) {
-            boolean broken = status.equals("aborted");
-            String said = "<statusCode code=\"" + status + "\"/>";
+        for (String status :
+                List.of("aborted", "completed aborted", "completed", "cancelled aborted", "aborted cancelled")) {
+            // What one of them cancels does not hold, whatever the other says.
+            boolean cancelled = status.contains("cancelled"), broken = !cancelled && status.endsWith("aborted");
+            // Two are not allowed; the older tables read both, and a stopped result must not read as a finished one.
+            String said = "<statusCode code=\"" + status.replace(" ", "\"/><statusCode code=\"") + "\"/>";
             for (String analysis : List.of(
                     analysis("A", "Hemogramm", ONE, part(OWN, reference, said + value("777", "g/L"))),
                     analysis(
@@ -410,12 +448,22 @@ class StrictLabRowsTest {
                             "Hemogramm",
                             ONE,
                             part(code("H", "Hemoglobiin"), reference, said + value("777", "g/L"))),
+                    analysis("A", "Hemogramm", ONE, part(code("H", "Hemoglobiin"), null, said + value("777", "g/L"))),
                     analysis(
-                            "A", "Hemogramm", ONE, part(code("H", "Hemoglobiin"), null, said + value("777", "g/L"))))) {
+                            "A",
+                            "Hemogramm",
+                            ONE,
+                            inside(
+                                    code("H", "Hemoglobiin"),
+                                    inside(
+                                            code("S", "Osa"),
+                                            part(OWN, reference, null, said + value("777", "g/L"))))))) {
                 String text = page(entry, analysis, analysis("B", "Naatrium", ONE, part(OWN, null, value("666", null))))
                         .text();
                 assertEquals(broken, text.contains("katkestatud"), entry + status + text);
-                assertEquals(!broken, text.matches("(?s).*777( \\(!\\))? g/L.*"), entry + status + text);
+                assertFalse(text.contains("katkestatud (!)"), entry + status + text);
+                assertEquals(!broken && !cancelled, text.matches("(?s).*777( \\(!\\))? g/L.*"), entry + status + text);
+                assertEquals(cancelled, text.contains("[ei saa töödelda]"), entry + status + text);
                 assertTrue(text.contains("666"), entry + text);
             }
         }
@@ -877,7 +925,7 @@ class StrictLabRowsTest {
         // A withdrawn analysis is so in each of its groups, with its results; one that was stopped keeps what it has.
         for (String status : List.of("nullified", "aborted")) {
             boolean withdrawn = status.equals("nullified");
-            String said = withdrawn ? "Paneel tühistatud (!)" : "Paneel katkestatud";
+            String said = withdrawn ? "Paneel tühistatud" : "Paneel katkestatud";
             String ended = entry(
                     panel,
                     "<statusCode code=\"" + status + "\"/>",
@@ -885,7 +933,7 @@ class StrictLabRowsTest {
                     part(code("P1", "üks"), null, r1, sample(ONE)),
                     part(code("P2", "kaks"), null, r2, sample(TWO)),
                     part(code("P3", "kolm"), null, value("4", null)));
-            String mark = "tühistatud (!)";
+            String mark = "tühistatud";
             assertEquals(
                     List.of(
                             THIRD,

@@ -163,6 +163,10 @@ class StrictPartsTest {
                         "EST", "EST", "RUS", "RUS", "rus", "RUS", "ENG", "ENG", "Eng", "ENG", "FIN", "EST", "", "EST")
                 .entrySet()) assertEquals(StrictParts.Words.valueOf(c.getValue()), StrictParts.Words.of(c.getKey()));
         assertEquals(StrictParts.Words.EST, StrictParts.Words.of(null));
+        assertEquals(StrictParts.Words.ENG, StrictParts.Words.of(" \t\r\nENG\n "));
+        // No white space of XML, so the modules do not take it away either.
+        assertEquals(StrictParts.Words.EST, StrictParts.Words.of("\u2003ENG"));
+        assertEquals(StrictParts.Words.EST, StrictParts.Words.of("en"));
         for (var words : StrictParts.Words.values()) {
             String text =
                     Jsoup.parse(page("<p>" + BAD + "</p>", words).html()).body().text();

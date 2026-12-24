@@ -284,12 +284,31 @@ class LabTskViewTest {
                 List.of(
                         "# 16.05.2014 | VERI",
                         "1 main cancelled: katkestatud, mmol/L",
-                        "1 main ordered: tellitud (!), mmol/L, 3.5 - 7.5",
-                        "1 main void: tühistatud (!), mmol/L, 3.5 - 7.5",
+                        "1 main ordered: tellitud, mmol/L, 3.5 - 7.5",
+                        "1 main void: tühistatud, mmol/L, 3.5 - 7.5",
                         "1 panel",
                         "2 sub cancelled: katkestatud, mmol/L",
-                        "2 sub void: tühistatud (!), mmol/L, 3.5 - 7.5"),
+                        "2 sub void: tühistatud, mmol/L, 3.5 - 7.5"),
                 strict(version, "statuses"));
+    }
+
+    /** Product owner, 2026-12-24: the word for what was stopped is no value, so it has no mark on either description. */
+    @ParameterizedTest
+    @ValueSource(strings = {"8.0", "9.0"})
+    void aStoppedResultHasNoMark(String version) throws Exception {
+        String statuses = string(document(version, "statuses"));
+        assertTrue(statuses.contains("<statusCode code=\"active\"/>"));
+        assertTrue(words(bytes(statuses), 0).contains("1 main ordered: tellitud, mmol/L, 3.5 - 7.5"));
+        var lines = words(bytes(statuses.replace("code=\"active\"", "code=\"aborted\"")), 0);
+        assertTrue(lines.contains("1 main ordered: katkestatud, mmol/L, 3.5 - 7.5"), lines + "");
+        // By its own status, in an analysis that was finished.
+        String results = string(document(version, "several-results"));
+        lines = words(
+                bytes(results.replaceFirst(
+                        "(<value [^>]*value=\"9\")",
+                        java.util.regex.Matcher.quoteReplacement("<statusCode code=\"aborted\"/>") + "$1")),
+                0);
+        assertTrue(lines.contains("1 two answers: katkestatud, mmol/L, 3.5 - 7.5"), lines + "");
     }
 
     /** Product owner, 2026-12-16: every result of an analysis, where the page shows the first alone. */
@@ -474,6 +493,8 @@ class LabTskViewTest {
         assertEquals(
                 published(version, "levels").stream()
                         .map(line -> line.equals("3 antibiotic one: resistentne (!)") ? line + ", tundlik" : line)
+                        // Product owner, 2026-12-24: the word for a cancelled one has no mark.
+                        .map(line -> line.replace("tühistatud (!)", "tühistatud"))
                         .toList(),
                 strict(version, "levels"));
         assertTrue(published(version, "levels").contains("3 antibiotic one: resistentne (!)"));

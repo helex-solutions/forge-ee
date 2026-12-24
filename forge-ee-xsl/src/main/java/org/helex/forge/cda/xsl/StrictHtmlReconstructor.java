@@ -707,13 +707,16 @@ final class StrictHtmlReconstructor {
             return next;
         }
 
-        /** A reviewed clinical checkbox or radio: its state as text, never a control. The words stand for one with another. */
+        /**
+         * A reviewed clinical checkbox or radio: its state as text, never a control. The words stand for one with another. The
+         * space of an empty box is one at which no line breaks, so that the box stays whole in a narrow column.
+         */
         private static void control(Element element, Element target) {
             String type = asciiLower(element.attr("type"));
             if (!element.normalName().equals("input") || !(type.equals("checkbox") || type.equals("radio"))) {
                 throw new PartProblem(StrictParts.Reach.ELEMENT);
             }
-            target.appendChild(new TextNode(element.hasAttr("checked") ? "[x]" : "[ ]"));
+            target.appendChild(new TextNode(element.hasAttr("checked") ? "[x]" : "[\u00a0]"));
         }
 
         /** A reviewed stylesheet image: kept only as a bounded, canonical PNG or JPEG data URI. */

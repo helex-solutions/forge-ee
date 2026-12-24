@@ -21,7 +21,11 @@
     xmlns:urn="urn:hl7-org:v3"
     xmlns:ext="urn:hl7-EE-DL-Ext:v1"
     xmlns:ft="urn:forge-strict:tsk-units"
+    xmlns:fu="urn:forge-strict:units"
     exclude-result-prefixes="#all">
+
+  <!-- The renderer writes the word in place of a stopped result (StrictDenied); this has the lines for what no row says. -->
+  <xsl:import href="units.xsl"/>
 
   <!-- Set by the renderer for each render: the place of the unprocessable words needs it. -->
   <xsl:param name="forge-strict-nonce"/>
@@ -286,7 +290,10 @@
         </table>
         <!-- The page looks for results in the analyses alone. Any other has its names and the unprocessable words, a line each. -->
         <!-- It does not look into a section inside this one either, not even for an analysis. -->
-        <xsl:for-each select="(urn:entry | urn:component//urn:section/urn:entry)//(urn:observation | urn:procedure)[urn:value[ft:says(.)]] except urn:entry/urn:procedure/descendant-or-self::*">
+        <xsl:variable name="lost" select="(urn:entry | urn:component//urn:section/urn:entry)//(urn:observation | urn:procedure)[urn:value[ft:says(.)]] except urn:entry/urn:procedure/descendant-or-self::*"/>
+        <!-- What was stopped and does not say so in a row. -->
+        <xsl:for-each select="fu:stopped-lines((., urn:component//urn:section), $lost)"><p><xsl:value-of select="."/></p></xsl:for-each>
+        <xsl:for-each select="$lost[not(fu:says-stopped(.))]">
           <p>
             <xsl:value-of select="distinct-values(ancestor-or-self::*[ancestor::urn:entry]/urn:code[1][not(@code = 'ANA')]/@displayName[normalize-space(.)]) ! (. || ': ')" separator=""/>
             <span data-forge-strict="{$forge-strict-nonce}:part"/>

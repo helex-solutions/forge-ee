@@ -312,8 +312,10 @@ public final class CdaStylesheets {
         }
         var verdicts = input.denied().verdicts();
         var stopped = input.denied().stopped(entry);
+        var named = input.denied().named(entry, StrictParts.Words.of(input.language()));
         if (elements.isEmpty()
                 && verdicts.isEmpty()
+                && named.isEmpty()
                 && stopped.isEmpty()
                 && input.lost().isEmpty()) return null;
         var mark = StrictMarkedDocument.Mark.notIn(input.privateUse());
@@ -326,6 +328,8 @@ public final class CdaStylesheets {
                 input.denied().unanswered(entry),
                 verdicts,
                 stopped,
+                named,
+                StrictParts.Words.of(input.language()).stopped,
                 denied.isEmpty() ? Set.of() : StrictDenied.literals(entry),
                 input.lost(),
                 signs);
