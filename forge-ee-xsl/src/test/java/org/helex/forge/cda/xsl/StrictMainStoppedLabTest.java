@@ -15,7 +15,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.Test;
 
-/** The general page says that a laboratory result or analysis was stopped (provisional, for the clinical owner). */
+/** The general page says that a laboratory result or analysis was stopped (product owner, 2026-12-24). */
 class StrictMainStoppedLabTest {
     private static final String WORD = "katkestatud", LOST = "[ei saa töödelda]";
     private static final String LABORATORY = "section:has(> code[code~=^[MB]?ANA$])";

@@ -22,7 +22,9 @@
 #
 # A status at level 1 or 2 shows its status text, flagged by the page's own level-3 rule: abnormal if nullified, or
 # if the value the level would show is not normal against its reference values (owner decision 2026-12-16; the
-# page's level-3 rule is captured in case__status-level3-flags).
+# page's level-3 rule is captured in case__status-level3-flags). A stopped one is never flagged, at level 3 either
+# (owner decision 2026-12-24).
+case__status-level3-flags	correct	flag: katkestatud => normal
 case__defect-status-level1	correct	katkestatud normal
 case__defect-status-level2	correct	tühistatud abnormal
 case__defect-status-flags	correct	tellitud abnormal; katkestatud normal; tellitud abnormal; tühistatud abnormal; katkestatud normal; katkestatud normal

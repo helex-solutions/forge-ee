@@ -75,6 +75,11 @@ class StrictLabRowsTest {
                 + "</observation></entryRelationship>";
     }
 
+    /** An analysis within another one. */
+    private static String inside(String code, String content) {
+        return "<entryRelationship><procedure>" + code + content + "</procedure></entryRelationship>";
+    }
+
     private static String value(String number, String unit) {
         return "<value value=\"" + number + "\"" + (unit == null ? "" : " unit=\"" + unit + "\"") + "/>";
     }
@@ -400,8 +405,10 @@ class StrictLabRowsTest {
     @MethodSource("shared")
     void aResultThatWasBrokenOffSaysSo(String entry) throws Exception {
         String reference = range("1", "5", "g/L");
-        for (String status : List.of("aborted", "completed aborted", "completed")) {
-            boolean broken = status.endsWith("aborted");
+        for (String status :
+                List.of("aborted", "completed aborted", "completed", "cancelled aborted", "aborted cancelled")) {
+            // What one of them cancels does not hold, whatever the other says.
+            boolean cancelled = status.contains("cancelled"), broken = !cancelled && status.endsWith("aborted");
             // Two are not allowed; the older tables read both, and a stopped result must not read as a finished one.
             String said = "<statusCode code=\"" + status.replace(" ", "\"/><statusCode code=\"") + "\"/>";
             for (String analysis : List.of(
@@ -411,12 +418,22 @@ class StrictLabRowsTest {
                             "Hemogramm",
                             ONE,
                             part(code("H", "Hemoglobiin"), reference, said + value("777", "g/L"))),
+                    analysis("A", "Hemogramm", ONE, part(code("H", "Hemoglobiin"), null, said + value("777", "g/L"))),
                     analysis(
-                            "A", "Hemogramm", ONE, part(code("H", "Hemoglobiin"), null, said + value("777", "g/L"))))) {
+                            "A",
+                            "Hemogramm",
+                            ONE,
+                            inside(
+                                    code("H", "Hemoglobiin"),
+                                    inside(
+                                            code("S", "Osa"),
+                                            part(OWN, reference, null, said + value("777", "g/L"))))))) {
                 String text = page(entry, analysis, analysis("B", "Naatrium", ONE, part(OWN, null, value("666", null))))
                         .text();
                 assertEquals(broken, text.contains("katkestatud"), entry + status + text);
-                assertEquals(!broken, text.matches("(?s).*777( \\(!\\))? g/L.*"), entry + status + text);
+                assertFalse(text.contains("katkestatud (!)"), entry + status + text);
+                assertEquals(!broken && !cancelled, text.matches("(?s).*777( \\(!\\))? g/L.*"), entry + status + text);
+                assertEquals(cancelled, text.contains("[ei saa töödelda]"), entry + status + text);
                 assertTrue(text.contains("666"), entry + text);
             }
         }
@@ -976,7 +993,7 @@ class StrictLabRowsTest {
 
     /**
      * A reference of the result that only says that it is not known does not hide the one at its parameter or its
-     * analysis: the row is the same as without it (provisional, for the clinical owner).
+     * analysis: the row is the same as without it (product owner, 2026-12-24).
      */
     @ParameterizedTest
     @MethodSource("shared")
