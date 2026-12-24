@@ -3,7 +3,7 @@
   How the modules with a decision of their own read the status of an entry: in any case of letters, and without the spaces and the
   invisible characters in it, a no-break space too. An entry can have several; each counts, so what one of them withdraws does not hold.
 
-  StrictDenied and labs.xsl read it so for the other pages, where white space counts only at the ends.
+  StrictDenied and labs.xsl read it in the same way for the other pages.
 -->
 <xsl:stylesheet version="3.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
