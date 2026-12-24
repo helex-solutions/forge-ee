@@ -14,7 +14,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 /**
  * A long document may not hold the general page for minutes. The time grows with the length of a text; only for findings that
  * each have a line and an entry of their own it still grows faster, so they are fewer here. The limit is far above what these
- * documents take (three to eleven seconds), and far below what they took when each line was compared with all others.
+ * documents take (three to eleven seconds), and far below what they took when each line was compared with all others. With so few
+ * findings the test does not notice when the search of an entry by its rarest word is lost.
  */
 class StrictMainTimeTest {
     private static final Duration LIMIT = Duration.ofSeconds(45);

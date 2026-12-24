@@ -322,7 +322,7 @@
     <xsl:sequence select="if (fm:is-refused-whole(root($entry)/ns:ClinicalDocument)) then 'true' else if ($own = 'unclear' or fm:is-consent(root($entry)/ns:ClinicalDocument) and not($entry/ns:act/@negationInd/normalize-space(.) = ('true', 'false'))
         or (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:same-matter(., $entry)] satisfies (if ($own = 'true') then fm:own-decision($other) = 'false' else fm:may-refuse($other)))
         or $own = 'false' and fm:is-consent(root($entry)/ns:ClinicalDocument)
-          and (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:may-refuse(.)] satisfies fm:is-for-an-unknown-country($other))) then 'unclear' else $own"/>
+          and (some $other in $entry/ancestor::ns:structuredBody//ns:entry[fm:may-refuse(.)] satisfies (fm:is-for-an-unknown-country($other) or fm:may-be-its-country($entry, $other)))) then 'unclear' else $own"/>
   </xsl:function>
   <!--
     Whether an entry names a country only in words that no consent has: France beside FR, Prantsusmaa. Nobody can tell which
@@ -332,6 +332,21 @@
     <xsl:param name="entry" as="element()"/>
     <xsl:variable name="known" select="$entry/ancestor::ns:structuredBody//ns:entry[fm:own-decision(.) = 'false']//ns:participantRole/fm:party-names(.)"/>
     <xsl:sequence select="exists($entry//ns:participantRole[not(ns:code/@code[normalize-space(.)])][fm:party-names(.)][not(fm:party-names(.) = $known)])"/>
+  </xsl:function>
+  <!--
+    Whether a consent names its country only in words, and the code of another entry may be that of this country under another
+    name: France beside FR, Prantsusmaa (log 113). An entry that has the same name with a code says which country it is.
+  -->
+  <xsl:function name="fm:may-be-its-country" as="xs:boolean">
+    <xsl:param name="consent" as="element()"/>
+    <xsl:param name="other" as="element()"/>
+    <xsl:variable name="codes" select="fm:country-codes($other//ns:participantRole)"/>
+    <xsl:sequence select="exists($codes) and (some $name in $consent//ns:participantRole[empty(fm:country-codes(.))]/fm:party-names(.)[not(. = fm:party-names($other))]
+        satisfies (let $known := fm:country-codes($consent/ancestor::ns:structuredBody//ns:participantRole[fm:party-names(.) = $name]) return empty($known) or $known = $codes))"/>
+  </xsl:function>
+  <xsl:function name="fm:country-codes" as="xs:string*">
+    <xsl:param name="roles" as="element()*"/>
+    <xsl:sequence select="$roles/ns:code/@code/upper-case(normalize-space(.))[. != '']"/>
   </xsl:function>
   <!-- Any act that is not marked as a consent throughout, unless each act of the entry was withdrawn. -->
   <xsl:function name="fm:may-refuse" as="xs:boolean">

@@ -1021,6 +1021,38 @@ class StrictMainTest {
         }
     }
 
+    /** The other way round only the consent that is named in words alone has the words (log 113). */
+    @Test
+    void aConsentNamedInWordsDoesNotStandBesideACodeThatMayBeItsCountry() throws Exception {
+        String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
+        String france = "<code displayName=\"France\"/>", code = "<code code=\"FR\" displayName=\"Prantsusmaa\"/>";
+        String consents = decision("64292-6", france, "false", dates)
+                + decision("64292-6", "<code code=\"IT\" displayName=\"Itaalia\"/>", "false", dates);
+        for (String entry : List.of("4.0/main.xsl", "5.1/main.xsl", "6.0/main.xsl")) {
+            var refusals = new java.util.ArrayList<>(doubtful("64292-6", code, dates));
+            refusals.add(decision("64292-6", code, "true", dates));
+            // A third entry that says which country it is does not help when that is the refused one.
+            refusals.add(decision("64292-6", code, "true", dates)
+                    + decision("64292-6", "<code code=\"fr\" displayName=\"France\"/>", "true", dates));
+            for (String refusal : refusals)
+                for (String all : List.of(consents + refusal, refusal + consents)) {
+                    Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", all));
+                    assertTrue(said(page).contains("Riik: France " + WORDS), entry + " " + refusal + page.page());
+                    assertFalse(page.page().contains("Riik: France Kehtivuse"), entry + " " + refusal + page.page());
+                    assertTrue(page.page().contains("Riik: Itaalia Kehtivuse algus"), entry + refusal + page.page());
+                }
+            // Its own code stands in another entry, or the refusal was withdrawn: it stays.
+            var others = new java.util.ArrayList<>(withdrawn("64292-6", code, dates));
+            others.add(decision("64292-6", code, "true", dates)
+                    + decision("64292-6", "<code code=\"XF\" displayName=\"france \"/>", "false", dates));
+            others.add(decision("64292-6", code, "false", dates));
+            for (String other : others) {
+                Page page = render(entry, changed(CONSENT, "(?s)<entry .*</entry>", consents + other));
+                assertTrue(page.page().contains("Riik: France Kehtivuse algus"), entry + " " + other + page.page());
+            }
+        }
+    }
+
     private static List<String> said(Page page) {
         return page.html().select("td:not(:has(td)), li").eachText().stream()
                 .filter(text -> text.matches("(?s)(Riik|Otsus): .*\\Q" + WORDS + "\\E"))
