@@ -326,7 +326,7 @@
   </xsl:function>
   <!--
     Whether an entry names a country only in words that no consent has: France beside FR, Prantsusmaa. Nobody can tell which
-    consent it means, so none holds beside it when it may be a refusal (log 110).
+    consent it means, so none holds beside it when it may be a refusal (HTML policy rule 30).
   -->
   <xsl:function name="fm:is-for-an-unknown-country" as="xs:boolean">
     <xsl:param name="entry" as="element()"/>
@@ -335,7 +335,7 @@
   </xsl:function>
   <!--
     Whether a consent names its country only in words, and the code of another entry may be that of this country under another
-    name: France beside FR, Prantsusmaa (log 113). An entry that has the same name with a code says which country it is.
+    name: France beside FR, Prantsusmaa (HTML policy rule 30). An entry that has the same name with a code says which country it is.
   -->
   <xsl:function name="fm:may-be-its-country" as="xs:boolean">
     <xsl:param name="consent" as="element()"/>

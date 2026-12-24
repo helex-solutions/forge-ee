@@ -1020,7 +1020,7 @@ class StrictMainTest {
         }
     }
 
-    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (log 110). */
+    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (rule 30). */
     @Test
     void aRefusalForACountryThatNoConsentNamesLeavesNoConsent() throws Exception {
         String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";
@@ -1088,7 +1088,7 @@ class StrictMainTest {
         assertFalse(page.page().contains("Kehtivuse algus"), page.page());
     }
 
-    /** The other way round only the consent that is named in words alone has the words (log 113). */
+    /** The other way round only the consent that is named in words alone has the words (rule 30). */
     @Test
     void aConsentNamedInWordsDoesNotStandBesideACodeThatMayBeItsCountry() throws Exception {
         String dates = "<effectiveTime><low value=\"20110322\"/></effectiveTime>";

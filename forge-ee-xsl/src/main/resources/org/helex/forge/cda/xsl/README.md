@@ -1,8 +1,8 @@
 # National CDA stylesheets
 
 The national health IT centre's published XSL sets for national CDA documents, as served at
-`https://pub.e-tervis.ee/standards2/Standards/{version}/XSL/`, fetched 2026-11-24 and unchanged, except four files
-`NOTICE` lists: 2.0, 3.0, 4.0, 5.0, 5.1, 5.2, 6.0, 6.1, 7.0, 8.0, 8.1, 8.2, 9.0. They sit beside the XSD set of the same publication (forge-ee
+`https://pub.e-tervis.ee/standards2/Standards/{version}/XSL/`, fetched 2026-11-24 and unchanged:
+2.0, 3.0, 4.0, 5.0, 5.1, 5.2, 6.0, 6.1, 7.0, 8.0, 8.1, 8.2, 9.0. They sit beside the XSD set of the same publication (forge-ee
 `schema/`, formerly forge-cda). A document from TIS names its stylesheet in an `xml-stylesheet` processing instruction
 (`http://pub.e-tervis.ee/standards2/Standards/7.0/XSL/main.xsl`, the national samples
 `…/8.1/XSL/epikriis.xsl`); `CdaStylesheets` maps that to the copy here and renders the document with it.
@@ -16,7 +16,6 @@ source for later copies. In its reply of 2026-12-16 the centre also said:
 - The stylesheets are free for everyone to use without a licence. They are not covered by the Apache License
   (see `NOTICE`).
 
-`oendusepikriis.xsl` of 8.0, 8.1, 8.2 and 9.0 carries display fixes made here, which `NOTICE` describes.
 
 The `1.0` collection (`0.9`, `0.91`, `1.0`) is here for research only. By the centre's reply as relayed, which this file
 does not record in the centre's own words, its documents of all three variants use the `1.0/1.0` set. `CdaStylesheets.render` does not select it: it renders a 1.0 document of any

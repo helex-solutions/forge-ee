@@ -1740,7 +1740,7 @@ class StrictCertificatemainTest {
         return acts.getBytes(StandardCharsets.UTF_8);
     }
 
-    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (log 110). */
+    /** A country named only in words that no consent has: nobody can tell which consent the refusal means (rule 30). */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
     void aRefusalForACountryThatNoConsentNamesLeavesNoConsent(String version) throws Exception {
@@ -1782,7 +1782,7 @@ class StrictCertificatemainTest {
         }
     }
 
-    /** The other way round only the consent that is named in words alone has the words (log 113). */
+    /** The other way round only the consent that is named in words alone has the words (rule 30). */
     @ParameterizedTest
     @ValueSource(strings = {"4.0", "5.0", "5.1", "5.2", "6.0", "6.1"})
     void aConsentNamedInWordsDoesNotStandBesideACodeThatMayBeItsCountry(String version) throws Exception {

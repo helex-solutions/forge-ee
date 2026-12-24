@@ -559,7 +559,7 @@
         satisfies forge:one-place(forge:places($act), forge:places($other)) or forge:is-for-an-unknown-country($other) or forge:may-be-its-country($act, $other))"/>
   </xsl:function>
   <!-- Whether an act names a country only in words that no consent has: France beside FR, Prantsusmaa. Nobody can tell which
-       consent it means (log 110). -->
+       consent it means (HTML policy rule 30). -->
   <xsl:function name="forge:is-for-an-unknown-country" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
     <xsl:variable name="consents" select="$act/ancestor::urn:structuredBody//urn:act[@negationInd = 'false'][not(forge:void(.) or forge:denied-entry(ancestor::urn:entry[1]))]"/>
@@ -567,7 +567,7 @@
         and exists(forge:places($act)[name() = 'displayName'][not(../@code[forge:same(.) != ''])][not(forge:same(.) = $consents/forge:places(.)[name() = 'displayName']/forge:same(.))])"/>
   </xsl:function>
   <!-- Whether a consent names its country only in words, and the code of another act may be that of this country under another
-       name: France beside FR, Prantsusmaa (log 113). An act that has the same name with a code says which country it is. -->
+       name: France beside FR, Prantsusmaa (HTML policy rule 30). An act that has the same name with a code says which country it is. -->
   <xsl:function name="forge:may-be-its-country" as="xs:boolean">
     <xsl:param name="consent" as="element()"/>
     <xsl:param name="other" as="element()"/>
