@@ -1412,7 +1412,8 @@ class StrictCertificatemainTest {
         byte[] first = replaced(sample, completed, "<statusCode code=\"cancelled\"/>");
         String title = "Terviseandmete avamise otsus ";
         String page = marked(first, 1, version);
-        assertTrue(page.contains(title + "70007647 " + WORDS + " 70008641 70004502 Nõusolek"), page);
+        // The text can still name it, so the page says that this is how the document has it.
+        assertTrue(page.contains(title + "70007647 " + WORDS + " 70008641 70004502 " + AS_WRITTEN + " Nõusolek"), page);
         assertWholeText(first, version);
         // Two in doubt, one with a name.
         byte[] two = replaced(
@@ -1421,7 +1422,10 @@ class StrictCertificatemainTest {
                 completed);
         two = replaced(two, "(<id [^>]*extension=\"70008641\"/>)", "$1<code code=\"x\" displayName=\"Asutus\"/>");
         page = marked(two, 2, version);
-        assertTrue(page.contains(title + "Asutus " + WORDS + " 70004502 " + WORDS + " 70007647 Nõusolek"), page);
+        assertTrue(
+                page.contains(
+                        title + "Asutus " + WORDS + " 70004502 " + WORDS + " 70007647 " + AS_WRITTEN + " Nõusolek"),
+                page);
     }
 
     /** Only an institution has a registry number: that of a cross-border declaration would read as a country. */
@@ -2532,11 +2536,10 @@ class StrictCertificatemainTest {
                 String text = organs ? "Nõusolek rakkude" : "Annan nõusoleku juurdepääsuks minu elektroonilisele";
                 assertEquals(1, count(page, text), what + ": " + page);
                 if (!shape.getKey().equals("a second section"))
-                    assertTrue(page.indexOf(WORDS) < page.indexOf(text), what + ": " + page);
-                else
                     assertTrue(
-                            page.endsWith(WORDS + (organs ? "" : " " + AS_WRITTEN) + " Teine tekst"),
+                            page.indexOf(WORDS) < page.indexOf(AS_WRITTEN) && page.contains(AS_WRITTEN + " " + text),
                             what + ": " + page);
+                else assertTrue(page.endsWith(WORDS + " " + AS_WRITTEN + " Teine tekst"), what + ": " + page);
             }
         }
     }

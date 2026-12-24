@@ -209,6 +209,10 @@ final class StrictDenied {
         boolean sampled;
 
         int sample = -1;
+        /** The place of the text of this section when it says something, or -1; and whether this is such a text. */
+        int text = -1;
+
+        boolean said;
         /** The place of the method of a procedure. */
         int method = -1;
 
@@ -318,6 +322,7 @@ final class StrictDenied {
     void text(char[] text, int start, int length) {
         Open one = open.peek();
         if (one == null || new String(text, start, length).isBlank()) return;
+        for (Open round : open) if (round.name.equals("text")) round.said = true;
         if (one.name.equals("value")) one.value = true;
         if (one.name.equals("originalText"))
             for (Open round : open) if (round.original == one.element) round.originalText.append(text, start, length);
@@ -327,6 +332,8 @@ final class StrictDenied {
     void end() {
         Open one = open.pop();
         Open parent = open.peek();
+        if (one.name.equals("text") && one.said && parent != null && parent.name.equals("section") && parent.text < 0)
+            parent.text = one.element;
         if (one.name.equals("value") && one.value && parent != null) parent.value = true;
         if (one.name.equals("originalText") && parent != null && parent.name.equals("targetSiteCode"))
             parent.told |= one.told;
@@ -382,6 +389,9 @@ final class StrictDenied {
             String verdict = cancelled ? CANCELLED : unknown ? UNKNOWN : notGiven ? NOT_GIVEN : DENIED;
             if ((denied || relation) && !unanswered) verdict = DENIED;
             verdicts.put(one.element, verdict);
+            sections.put(
+                    one.element,
+                    open.stream().filter(round -> round.name.equals("section")).toList());
             statements.add(new Statement(
                     one.element,
                     kind,
@@ -590,6 +600,32 @@ final class StrictDenied {
         return elements;
     }
 
+    /** The sections round each statement, also those over its own. */
+    private final Map<Integer, List<Open>> sections = new HashMap<>();
+
+    /**
+     * The texts of the sections that hold a statement which gives way, by their place in the document, each with whether
+     * one of these is denied or cancelled; else the document knows nothing of it. The text can still tell it as a fact, so
+     * the page says above it that it is as in the document (HTML policy rule 32). The general page, the ambulance card and a
+     * declaration of will say it themselves.
+     */
+    Map<Integer, Boolean> texts(StrictCatalogue.Entry entry) {
+        Map<Integer, Boolean> texts = new HashMap<>();
+        if (will(entry)
+                || entry.modules().stream()
+                        .anyMatch(m ->
+                                m.startsWith("strict/controls-main") || m.equals("strict/controls-resuscitation.xsl")))
+            return texts;
+        Set<Integer> givingWay = givingWay(entry).keySet();
+        for (Statement s : statements) {
+            boolean read = s.byTrue() && !s.otherwise() && s.status() == null && READ.contains(s.kind());
+            if (s.unanswered() || !givingWay.contains(s.element()) && !(ownWay(entry, s) && !read)) continue;
+            for (Open section : sections.get(s.element()))
+                if (section.text >= 0) texts.merge(section.text, !s.verdict().equals(UNKNOWN), Boolean::logicalOr);
+        }
+        return texts;
+    }
+
     /** The laboratory table of {@code tsk_t.xsl} is the shared one, which its own module does not draw. */
     private boolean ownWay(StrictCatalogue.Entry entry, Statement s) {
         return entry.modules().stream().anyMatch(OWN_WAY::contains)
@@ -662,9 +698,8 @@ final class StrictDenied {
      * {@code strict/labs.xsl} reads the status itself, and that of a narrative reads no result.
      */
     Map<Integer, Boolean> stopped(StrictCatalogue.Entry entry) {
-        // The general page and the older descriptions of the state of health have a table of their own, which never
-        // looks
-        // at the status.
+        // The general page and the older descriptions of the state of health have their own table, which ignores the
+        // status.
         if (entry.modules().contains("strict/controls-tsk-units.xsl")
                 || entry.modules().contains("strict/controls-main.xsl")
                 || entry.modules().contains("strict/controls-main-7.0.xsl")) return Map.copyOf(stopped);

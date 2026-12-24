@@ -781,7 +781,7 @@
             <!-- When the other page has more such rows, only what they all have tells of this one. -->
             <xsl:variable name="others" select="if (count($rows) = $many) then $rows[$here] else $rows"/>
             <xsl:sequence select="if (empty($others)) then () else td ! (let $n := position() return
-                if (every $row in $others satisfies fm:cell($row/td[$n]) != $texts[$n]) then map{$number(generate-id()): $way} else ())"/>
+                if (empty(.//(img | input)) and (every $row in $others satisfies fm:cell($row/td[$n]) != $texts[$n])) then map{$number(generate-id()): $way} else ())"/>
           </xsl:for-each>
         </xsl:for-each-group>
       </xsl:for-each>

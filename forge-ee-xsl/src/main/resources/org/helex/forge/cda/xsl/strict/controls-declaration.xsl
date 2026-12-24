@@ -927,8 +927,8 @@
                 <xsl:with-param name="acts" select="../../urn:component/urn:section/urn:entry/urn:act"/>
               </xsl:call-template>
             </xsl:if>
-            <!-- The text can still name the country and the dates of a consent that has the words (product owner, 2026-12-24). -->
-            <xsl:if test="$whole and exists($marked) and ends-with(forge:type(.), '.270') and normalize-space(string-join(urn:text))">
+            <!-- The text can still tell, with its country and its dates, a consent that has the words (product owner, 2026-12-24). -->
+            <xsl:if test="$whole and (exists($marked) or $unclear and forge:astray(.) or exists($lines[ancestor-or-self::urn:section intersect current()][not(forge:clear(.) = true())])) and normalize-space(string-join(urn:text))">
               <tr><td><xsl:value-of select="fs:word('Tekst on esitatud nii, nagu see on dokumendis.', .)"/></td></tr>
             </xsl:if>
             <tr>

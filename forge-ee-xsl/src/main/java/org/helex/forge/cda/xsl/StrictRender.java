@@ -8,6 +8,7 @@ import java.io.OutputStream;
 import java.security.SecureRandom;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
@@ -115,6 +116,7 @@ final class StrictRender {
                     entry,
                     marked == null ? null : marked.mark(),
                     marked == null ? null : marked.signs(),
+                    marked == null ? List.of() : marked.sentences(),
                     maxIntermediateBytes);
             transformer.transform(
                     new SAXSource(reader, new InputSource(new ByteArrayInputStream(cda))), new SAXResult(tree));
@@ -298,6 +300,8 @@ final class StrictRender {
      * @param codes the codes that the stylesheet names, which stay in such a statement
      * @param lost where a text of a section loses a mark or a line when a page takes only its words
      * @param signs the characters that stand for these places
+     * @param texts the texts of sections above which a sentence stands, each with its number
+     * @param sentences these sentences, by the number of the text
      */
     record Marked(
             StrictMarkedDocument.Mark mark,
@@ -310,7 +314,9 @@ final class StrictRender {
             String stoppedWord,
             Set<String> codes,
             StrictLostMarks.Places lost,
-            StrictLostMarks.Signs signs) {}
+            StrictLostMarks.Signs signs,
+            Map<Integer, Integer> texts,
+            List<String> sentences) {}
 
     private static final class LimitedBytes extends OutputStream {
         private final ByteArrayOutputStream content = new ByteArrayOutputStream();

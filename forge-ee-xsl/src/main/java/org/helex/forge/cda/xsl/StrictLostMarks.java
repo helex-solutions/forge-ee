@@ -60,21 +60,25 @@ final class StrictLostMarks {
      * @param chars the raised ones, the lowered ones, the one for a mark that cannot be written, the one between two
      *     lines, the one at the end of a text that goes on in a mark, the one at the start of that mark, and the one for
      *     a text that the document marks as deleted
+     * @param sections one for the text of each section above which a sentence stands, written twice where the text starts;
+     *     then for each of them the one that its cells have
      */
-    record Signs(String chars) {
+    record Signs(String chars, String sections) {
         private static final int COUNT = 2 * PLAIN.length() + 5;
         private static final char FIRST = '\uE000';
         private static final char LAST = '\uF8FF';
 
         /** The signs, or null when the document leaves too few characters for private use. */
-        static Signs notIn(BitSet privateUse, StrictMarkedDocument.Mark mark) {
+        static Signs notIn(BitSet privateUse, StrictMarkedDocument.Mark mark, int sections) {
             StringBuilder chars = new StringBuilder();
-            for (int i = privateUse.nextClearBit(0); chars.length() < COUNT; i = privateUse.nextClearBit(i + 1)) {
+            for (int i = privateUse.nextClearBit(0);
+                    chars.length() < COUNT + 2 * sections;
+                    i = privateUse.nextClearBit(i + 1)) {
                 if (i > LAST - FIRST) return null;
                 char c = (char) (FIRST + i);
                 if (!mark.in(String.valueOf(c))) chars.append(c);
             }
-            return new Signs(chars.toString());
+            return new Signs(chars.substring(0, COUNT), chars.substring(COUNT));
         }
 
         char lost() {
@@ -108,7 +112,8 @@ final class StrictLostMarks {
         }
 
         boolean in(String text) {
-            for (int i = 0; i < text.length(); i++) if (chars.indexOf(text.charAt(i)) >= 0) return true;
+            for (int i = 0; i < text.length(); i++)
+                if (chars.indexOf(text.charAt(i)) >= 0 || sections.indexOf(text.charAt(i)) >= 0) return true;
             return false;
         }
 

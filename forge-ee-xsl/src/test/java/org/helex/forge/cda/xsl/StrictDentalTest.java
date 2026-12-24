@@ -299,8 +299,10 @@ class StrictDentalTest {
                                                 + more)));
                 var rows = workTable(html).select("tr:has(td)");
                 assertEquals(3, rows.size(), rows.text());
+                // The denied work would stand in the row of its tooth.
                 assertEquals(
-                        "01.12.2026 17 K02.1 - Dentiinikaaries", rows.get(0).text());
+                        "01.12.2026 17 K02.1 - Dentiinikaaries" + (more.isEmpty() ? "" : " " + WORDS),
+                        rows.get(0).text());
                 assertEquals(List.of("Hammas 17, andmed olemas"), pictures(rows.get(0)));
                 assertEquals(WORDS + " K02.1 - Tundmatu koht", rows.get(1).text());
                 assertEquals(List.of(), pictures(rows.get(1)));
