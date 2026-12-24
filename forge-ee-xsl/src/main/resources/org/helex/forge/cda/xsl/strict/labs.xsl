@@ -470,7 +470,8 @@
       </xsl:when>
       <xsl:when test="exists(fl:attr($r, 'displayName'))"><xsl:sequence select="fl:attr($r, 'displayName')"/></xsl:when>
       <xsl:when test="exists(fl:kids($r, 'text'))"><xsl:sequence select="fl:first-text(fl:kids($r, 'text'))"/></xsl:when>
-      <xsl:when test="fl:type-is($r, 'ED') or fl:in-words($r)"><xsl:sequence select="fl:text($r)"/></xsl:when>
+      <!-- The page shows a text only with the type ED, so a result stands beside an empty cell. -->
+      <xsl:when test="fl:type-is($r, 'ED') or fl:written($r)"><xsl:sequence select="fl:text($r)"/></xsl:when>
       <xsl:otherwise><xsl:sequence select="''"/></xsl:otherwise>
     </xsl:choose>
   </xsl:function>

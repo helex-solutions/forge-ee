@@ -3006,7 +3006,7 @@ resource	8.0/ambulatoorne.xsl	8.0/common/templates/analysis-template.xsl	ad9b219
 resource	8.0/ambulatoorne.xsl	8.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.0/ambulatoorne.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/ambulatoorne.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/ambulatoorne.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.0/ambulatoorne.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.0/ambulatoorne.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.0/ambulatoorne.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 hide	8.0/ambulatoorne.xsl	class	show-in-print
@@ -3145,7 +3145,7 @@ resource	8.0/epikriis.xsl	8.0/common/templates/analysis-template.xsl	ad9b219e889
 resource	8.0/epikriis.xsl	8.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.0/epikriis.xsl	8.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
 resource	8.0/epikriis.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/epikriis.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.0/epikriis.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.0/epikriis.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.0/epikriis.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 hide	8.0/epikriis.xsl	class	show-in-print
@@ -3653,7 +3653,7 @@ resource	8.0/saatekiri.xsl	8.0/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ec
 resource	8.0/saatekiri.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.0/saatekiri.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	8.0/saatekiri.xsl	strict/labs-8.0.xsl	f1849ca25de4d76b342763857586d6061420f6a9049925bb746917698cfb3c3a
-resource	8.0/saatekiri.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.0/saatekiri.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.0/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	8.0/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	8.0/saatekiri.xsl	class	show-in-print
@@ -3814,7 +3814,7 @@ select	8.0/surmateatis.xsl	id	whole-Page-Wrapper
 entry	8.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; known limits, lost on the published page too and not marked yet, among others: the immunisations of a document that names this version, a second ward of a hospital stay with its dates, a second visit of an outpatient case, a second state at discharge, a second result of an examination, a second radiology result, a second diagnosis in one entry, a second specimen in pathology with its site and adequacy, a second value of the spread of a tumour, the price list codes of an operation, the further codes of an examination or an analysis and the further price list codes of a radiology examination, and the pathology diagnosis on a certificate of incapacity for work; several findings of a colonoscopy have a row each, where the page joins them; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 is shown with that unit, at each level; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000 has the words in its place; each result stands under the day and the material of the sample nearest to it, below the names of its analysis and of the sub-analyses round it, so one analysis can stand in several groups; where the nearest place has samples of several days or materials, the unprocessable words stand for them, in a group of that analysis alone; changed 2026-12-23: in an analysis without a sample and a time each result stands under its own day, also where others have a sample; a result without any time stands apart, with [ei ole märgitud] in place of the date, as an analysis without any date has; a laboratory result that stands in no analysis, inside one where no row looks, or in a section of another kind inside the laboratory section has its names and [ei saa töödelda] below the table; the page leaves it out; a time of a sample or a result given as an interval within one day is that day; any other interval, and a time that is no day of the calendar, has [ei saa töödelda]; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28); the reason why a colonoscopy was not done or was broken off is named as one, where the page writes it as a finding; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/tsk.xsl	8.0/tsk.xsl	fe37f0679694254e7901393f7f6849579867e31697a7cfe7504a2b0b4da64086
 resource	8.0/tsk.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
-resource	8.0/tsk.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.0/tsk.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.0/tsk.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.0/tsk.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	8.0/tsk.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
@@ -3914,7 +3914,7 @@ select	8.0/tsk.xsl	id-prefix	print-
 entry	8.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; changed 2026-12-23: an entry that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words for its name, its kind, its site and its results, and so does a booking or a referral that was stopped, held or suspended; its date, author and source stay; a dose by the time of the day, the invasion of a tumour, snoring, tiredness, breathing stops and retrognathia without an answer have [ei ole märgitud] (HTML policy rule 32); the laboratory table has the words for a denied, cancelled or unknown result as on the certificate, and tühistatud for a nullified analysis; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 is shown with that unit, at each level; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000 has the words in its place; each result stands under the day and the material of the sample nearest to it, below the names of its analysis and of the sub-analyses round it, so one analysis can stand in several groups; where the nearest place has samples of several days or materials, the unprocessable words stand for them, in a group of that analysis alone; changed 2026-12-23: in an analysis without a sample and a time each result stands under its own day, also where others have a sample; a result without any time stands apart, with [ei ole märgitud] in place of the date, as an analysis without any date has; a laboratory result that stands in no analysis, inside one where no row looks, or in a section of another kind inside the laboratory section has its names and [ei saa töödelda] below the table; the page leaves it out; a time of a sample or a result given as an interval within one day is that day; any other interval, and a time that is no day of the calendar, has [ei saa töödelda]; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.0/tsk_t.xsl	8.0/tsk_t.xsl	75f04952d71faadc6fc0575cfab5bdedbbf9588dfdb48163636eeed088fe96b0
 resource	8.0/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
-resource	8.0/tsk_t.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.0/tsk_t.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.0/tsk_t.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.0/tsk_t.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	8.0/tsk_t.xsl	strict/labs-tsk-8.0.xsl	ca4464df838c9274b5107afbbe533f5c69c849ba1b2f43dee132694cb618b6f8
@@ -4005,7 +4005,7 @@ resource	8.0/vastusSaatekirjale.xsl	8.0/vastusSaatekirjale.xsl	028ce16541dac5f4d
 resource	8.0/vastusSaatekirjale.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.0/vastusSaatekirjale.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	8.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	d8f59cb3192a69c307e3759db575c4005913cd63eb2c6960ff2561c4edac81f3
-resource	8.0/vastusSaatekirjale.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.0/vastusSaatekirjale.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	a9d9876f7dd7fc8597383fcbfdb9b89acf3d6e204041ef85abb42336a53b2082
 hide	8.0/vastusSaatekirjale.xsl	class	show-in-print
 hide	8.0/vastusSaatekirjale.xsl	class	show-text-in-print
@@ -4092,7 +4092,7 @@ resource	8.1/ambulatoorne.xsl	8.1/common/js/obj_leid.js.xsl	2a25918ddf098cb8cdc7
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	8.1/ambulatoorne.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
-resource	8.1/ambulatoorne.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.1/ambulatoorne.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.1/ambulatoorne.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.1/ambulatoorne.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 hide	8.1/ambulatoorne.xsl	class	show-in-print
@@ -4208,7 +4208,7 @@ resource	8.1/epikriis.xsl	8.1/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f
 resource	8.1/epikriis.xsl	8.1/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	8.1/epikriis.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	8.1/epikriis.xsl	8.1/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
-resource	8.1/epikriis.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.1/epikriis.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.1/epikriis.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.1/epikriis.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 hide	8.1/epikriis.xsl	class	show-in-print
@@ -4417,7 +4417,7 @@ resource	8.1/paevaravi.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc2859
 resource	8.1/paevaravi.xsl	8.1/paevaravi.xsl	6310959b9e2d3be2fe5f121557bc72db6081b38065e187562b3b215eb7810345
 resource	8.1/paevaravi.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.1/paevaravi.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
-resource	8.1/paevaravi.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.1/paevaravi.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 hide	8.1/paevaravi.xsl	class	show-in-print
 hide	8.1/paevaravi.xsl	class	show-text-in-print
 hide	8.1/paevaravi.xsl	class	show-cell-in-print
@@ -4529,7 +4529,7 @@ resource	8.1/saatekiri.xsl	8.1/common/templates/tools-template.xsl	f4c83a0dc2859
 resource	8.1/saatekiri.xsl	8.1/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
 resource	8.1/saatekiri.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.1/saatekiri.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
-resource	8.1/saatekiri.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.1/saatekiri.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.1/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	8.1/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	8.1/saatekiri.xsl	class	show-in-print
@@ -4674,7 +4674,7 @@ resource	8.1/synniepikriis.xsl	8.1/synniepikriis.xsl	6256c8c860a7697f748da22a6fe
 resource	8.1/synniepikriis.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.1/synniepikriis.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	8.1/synniepikriis.xsl	strict/labs-birth.xsl	63aa4b93fac0b66999531cf3686db967259860c99bf2f2323ba7c5d3f6efc7cf
-resource	8.1/synniepikriis.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.1/synniepikriis.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.1/synniepikriis.xsl	strict/controls-withheld.xsl	a9d9876f7dd7fc8597383fcbfdb9b89acf3d6e204041ef85abb42336a53b2082
 resource	8.1/synniepikriis.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	8.1/synniepikriis.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
@@ -4766,7 +4766,7 @@ select	8.1/synniepikriis.xsl	id-prefix	print-
 entry	8.1/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; known limits, lost on the published page too and not marked yet, among others: a second ward of a hospital stay with its dates, a second visit of an outpatient case, a second state at discharge, a second result of an examination, a second radiology result, a second diagnosis in one entry, a second specimen in pathology with its site and adequacy, a second value of the spread of a tumour, the price list codes of an operation, the further codes of an examination or an analysis and the further price list codes of a radiology examination, and the pathology diagnosis on a certificate of incapacity for work; several findings of a colonoscopy have a row each, where the page joins them; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 is shown with that unit, at each level; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000 has the words in its place; each result stands under the day and the material of the sample nearest to it, below the names of its analysis and of the sub-analyses round it, so one analysis can stand in several groups; where the nearest place has samples of several days or materials, the unprocessable words stand for them, in a group of that analysis alone; changed 2026-12-23: in an analysis without a sample and a time each result stands under its own day, also where others have a sample; a result without any time stands apart, with [ei ole märgitud] in place of the date, as an analysis without any date has; a laboratory result that stands in no analysis, inside one where no row looks, or in a section of another kind inside the laboratory section has its names and [ei saa töödelda] below the table; the page leaves it out; a time of a sample or a result given as an interval within one day is that day; any other interval, and a time that is no day of the calendar, has [ei saa töödelda]; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28); the reason why a colonoscopy was not done or was broken off is named as one, where the page writes it as a finding; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.1/tsk.xsl	8.1/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
 resource	8.1/tsk.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
-resource	8.1/tsk.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.1/tsk.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.1/tsk.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.1/tsk.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	8.1/tsk.xsl	strict/controls-tsk-colonoscopy.xsl	ca6b34f6fc99e5bd7f1a2dbb7b36612ae79f15760e0f4851910951251155b06b
@@ -4867,7 +4867,7 @@ select	8.1/tsk.xsl	id-prefix	print-
 entry	8.1/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; changed 2026-12-23: an entry that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words for its name, its kind, its site and its results, and so does a booking or a referral that was stopped, held or suspended; its date, author and source stay; a dose by the time of the day, the invasion of a tumour, snoring, tiredness, breathing stops and retrognathia without an answer have [ei ole märgitud] (HTML policy rule 32); the laboratory table has the words for a denied, cancelled or unknown result as on the certificate, and tühistatud for a nullified analysis; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 is shown with that unit, at each level; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000 has the words in its place; each result stands under the day and the material of the sample nearest to it, below the names of its analysis and of the sub-analyses round it, so one analysis can stand in several groups; where the nearest place has samples of several days or materials, the unprocessable words stand for them, in a group of that analysis alone; changed 2026-12-23: in an analysis without a sample and a time each result stands under its own day, also where others have a sample; a result without any time stands apart, with [ei ole märgitud] in place of the date, as an analysis without any date has; a laboratory result that stands in no analysis, inside one where no row looks, or in a section of another kind inside the laboratory section has its names and [ei saa töödelda] below the table; the page leaves it out; a time of a sample or a result given as an interval within one day is that day; any other interval, and a time that is no day of the calendar, has [ei saa töödelda]; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.1/tsk_t.xsl	8.1/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	8.1/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
-resource	8.1/tsk_t.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.1/tsk_t.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.1/tsk_t.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.1/tsk_t.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	8.1/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
@@ -4959,7 +4959,7 @@ resource	8.1/vastusSaatekirjale.xsl	8.1/vastusSaatekirjale.xsl	0d7e9d6e32e8b0ad6
 resource	8.1/vastusSaatekirjale.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.1/vastusSaatekirjale.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	8.1/vastusSaatekirjale.xsl	strict/labs-answer.xsl	d8f59cb3192a69c307e3759db575c4005913cd63eb2c6960ff2561c4edac81f3
-resource	8.1/vastusSaatekirjale.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.1/vastusSaatekirjale.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.1/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	a9d9876f7dd7fc8597383fcbfdb9b89acf3d6e204041ef85abb42336a53b2082
 hide	8.1/vastusSaatekirjale.xsl	class	show-in-print
 hide	8.1/vastusSaatekirjale.xsl	class	show-text-in-print
@@ -5164,7 +5164,7 @@ resource	8.2/saatekiri.xsl	8.2/common/templates/tools-template.xsl	f4c83a0dc2859
 resource	8.2/saatekiri.xsl	8.2/saatekiri.xsl	5cb32a48648c6de118b858b9ebaad1ec4ecfab1d6edac032a16817f02e466645
 resource	8.2/saatekiri.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.2/saatekiri.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
-resource	8.2/saatekiri.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.2/saatekiri.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.2/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	8.2/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	8.2/saatekiri.xsl	class	show-in-print
@@ -5297,7 +5297,7 @@ select	8.2/saatekiri.xsl	id-prefix	print-
 entry	8.2/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; known limits, lost on the published page too and not marked yet, among others: a second ward of a hospital stay with its dates, a second visit of an outpatient case, a second state at discharge, a second result of an examination, a second radiology result, a second diagnosis in one entry, a second specimen in pathology with its site and adequacy, a second value of the spread of a tumour, the price list codes of an operation, the further codes of an examination or an analysis and the further price list codes of a radiology examination, and the pathology diagnosis on a certificate of incapacity for work; several findings of a colonoscopy have a row each, where the page joins them; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 is shown with that unit, at each level; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000 has the words in its place; each result stands under the day and the material of the sample nearest to it, below the names of its analysis and of the sub-analyses round it, so one analysis can stand in several groups; where the nearest place has samples of several days or materials, the unprocessable words stand for them, in a group of that analysis alone; changed 2026-12-23: in an analysis without a sample and a time each result stands under its own day, also where others have a sample; a result without any time stands apart, with [ei ole märgitud] in place of the date, as an analysis without any date has; a laboratory result that stands in no analysis, inside one where no row looks, or in a section of another kind inside the laboratory section has its names and [ei saa töödelda] below the table; the page leaves it out; a time of a sample or a result given as an interval within one day is that day; any other interval, and a time that is no day of the calendar, has [ei saa töödelda]; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28); the reason why a colonoscopy was not done or was broken off is named as one, where the page writes it as a finding; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.2/tsk.xsl	8.2/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
 resource	8.2/tsk.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
-resource	8.2/tsk.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.2/tsk.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.2/tsk.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.2/tsk.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	8.2/tsk.xsl	strict/controls-tsk-colonoscopy.xsl	ca6b34f6fc99e5bd7f1a2dbb7b36612ae79f15760e0f4851910951251155b06b
@@ -5398,7 +5398,7 @@ select	8.2/tsk.xsl	id-prefix	print-
 entry	8.2/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; changed 2026-12-23: an entry that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words for its name, its kind, its site and its results, and so does a booking or a referral that was stopped, held or suspended; its date, author and source stay; a dose by the time of the day, the invasion of a tumour, snoring, tiredness, breathing stops and retrognathia without an answer have [ei ole märgitud] (HTML policy rule 32); the laboratory table has the words for a denied, cancelled or unknown result as on the certificate, and tühistatud for a nullified analysis; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 is shown with that unit, at each level; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000 has the words in its place; each result stands under the day and the material of the sample nearest to it, below the names of its analysis and of the sub-analyses round it, so one analysis can stand in several groups; where the nearest place has samples of several days or materials, the unprocessable words stand for them, in a group of that analysis alone; changed 2026-12-23: in an analysis without a sample and a time each result stands under its own day, also where others have a sample; a result without any time stands apart, with [ei ole märgitud] in place of the date, as an analysis without any date has; a laboratory result that stands in no analysis, inside one where no row looks, or in a section of another kind inside the laboratory section has its names and [ei saa töödelda] below the table; the page leaves it out; a time of a sample or a result given as an interval within one day is that day; any other interval, and a time that is no day of the calendar, has [ei saa töödelda]; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	8.2/tsk_t.xsl	8.2/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	8.2/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
-resource	8.2/tsk_t.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	8.2/tsk_t.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	8.2/tsk_t.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	8.2/tsk_t.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	8.2/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
@@ -5501,7 +5501,7 @@ resource	9.0/ambulatoorne.xsl	9.0/common/js/obj_leid.js.xsl	2a25918ddf098cb8cdc7
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/obj_leid-template.xsl	ef8bf9653ab3be650ed8351f2a79d6f7de894e50043deb1806a386a654e03cc5
 resource	9.0/ambulatoorne.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
-resource	9.0/ambulatoorne.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	9.0/ambulatoorne.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	9.0/ambulatoorne.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	9.0/ambulatoorne.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 hide	9.0/ambulatoorne.xsl	class	show-in-print
@@ -5641,7 +5641,7 @@ resource	9.0/epikriis.xsl	9.0/common/js/jquery.ba-floatingscrollbar.min.js.xsl	f
 resource	9.0/epikriis.xsl	9.0/common/templates/analysis-template.xsl	0ec10fd1da1667b083ee68cb4987f098310dbc076aae92e71b91b72ced92d57a
 resource	9.0/epikriis.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc28595ec6402afac6428ffed2a1ae1fd6c5bba4b8dcd0c6653318ab7
 resource	9.0/epikriis.xsl	9.0/epikriis.xsl	6dbe115ca531f40eaf1c14be131d293ad1a25694feb0f238b344d0e572a82124
-resource	9.0/epikriis.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	9.0/epikriis.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	9.0/epikriis.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	9.0/epikriis.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 hide	9.0/epikriis.xsl	class	show-in-print
@@ -6146,7 +6146,7 @@ resource	9.0/paevaravi.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc2859
 resource	9.0/paevaravi.xsl	9.0/paevaravi.xsl	fef29ced0e96ec53f6681f6c1f153d490cea640fb2acd7bda0cccfbe1736fe4a
 resource	9.0/paevaravi.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	9.0/paevaravi.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
-resource	9.0/paevaravi.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	9.0/paevaravi.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 hide	9.0/paevaravi.xsl	class	show-in-print
 hide	9.0/paevaravi.xsl	class	show-text-in-print
 hide	9.0/paevaravi.xsl	class	show-cell-in-print
@@ -6260,7 +6260,7 @@ resource	9.0/saatekiri.xsl	9.0/common/templates/tools-template.xsl	f4c83a0dc2859
 resource	9.0/saatekiri.xsl	9.0/saatekiri.xsl	56bdc9e792b088141a166d2a710a48cfca74780772e8fcba9129b81d0a89d1eb
 resource	9.0/saatekiri.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	9.0/saatekiri.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
-resource	9.0/saatekiri.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	9.0/saatekiri.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	9.0/saatekiri.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	9.0/saatekiri.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
 hide	9.0/saatekiri.xsl	class	show-in-print
@@ -6435,7 +6435,7 @@ resource	9.0/synniepikriis.xsl	9.0/synniepikriis.xsl	6256c8c860a7697f748da22a6fe
 resource	9.0/synniepikriis.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	9.0/synniepikriis.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	9.0/synniepikriis.xsl	strict/labs-birth.xsl	63aa4b93fac0b66999531cf3686db967259860c99bf2f2323ba7c5d3f6efc7cf
-resource	9.0/synniepikriis.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	9.0/synniepikriis.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	9.0/synniepikriis.xsl	strict/controls-withheld.xsl	a9d9876f7dd7fc8597383fcbfdb9b89acf3d6e204041ef85abb42336a53b2082
 resource	9.0/synniepikriis.xsl	strict/controls-remarks.xsl	95772070e0c7f2e023a70bde82944af4ffea205436efe13eca53e2772021a3c1
 resource	9.0/synniepikriis.xsl	strict/nonce.xsl	acbe0464efe8d704c0eea607340a10566f18672b9e2be0527e962717510df91c
@@ -6529,7 +6529,7 @@ select	9.0/synniepikriis.xsl	id-prefix	print-
 entry	9.0/tsk.xsl	pilot	description of the state of health (TSK), single-file version; the laboratory table is drawn by a lab module, whose header names each place where it does not follow the page; known limits, lost on the published page too and not marked yet, among others: a second ward of a hospital stay with its dates, a second visit of an outpatient case, a second state at discharge, a second result of an examination, a second radiology result, a second diagnosis in one entry, a second specimen in pathology with its site and adequacy, a second value of the spread of a tumour, the price list codes of an operation, the further codes of an examination or an analysis and the further price list codes of a radiology examination, and the pathology diagnosis on a certificate of incapacity for work; several findings of a colonoscopy have a row each, where the page joins them; an objective finding with several values, or with a value that is no number, and a body mass index without a weight and a square of the height in m2 are refused; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 is shown with that unit, at each level; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000 has the words in its place; each result stands under the day and the material of the sample nearest to it, below the names of its analysis and of the sub-analyses round it, so one analysis can stand in several groups; where the nearest place has samples of several days or materials, the unprocessable words stand for them, in a group of that analysis alone; changed 2026-12-23: in an analysis without a sample and a time each result stands under its own day, also where others have a sample; a result without any time stands apart, with [ei ole märgitud] in place of the date, as an analysis without any date has; a laboratory result that stands in no analysis, inside one where no row looks, or in a section of another kind inside the laboratory section has its names and [ei saa töödelda] below the table; the page leaves it out; a time of a sample or a result given as an interval within one day is that day; any other interval, and a time that is no day of the calendar, has [ei saa töödelda]; changed 2026-12-23: a statement that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words in its place, and a question without an answer [ei ole märgitud] (HTML policy rule 32); with a second vaccine, performer or method where the page has room for one the words stand there (HTML policy rule 22); a result that cannot be compared or read as a number, or whose bounds are in two units, has the words where the document was refused before (HTML policy rules 24 and 28); the reason why a colonoscopy was not done or was broken off is named as one, where the page writes it as a finding; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/tsk.xsl	9.0/tsk.xsl	e92b53e98ab40a305b301e60b732cfc3a8f3c3d7caea42be720b1623484b845f
 resource	9.0/tsk.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
-resource	9.0/tsk.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	9.0/tsk.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	9.0/tsk.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	9.0/tsk.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	9.0/tsk.xsl	strict/controls-tsk-colonoscopy.xsl	ca6b34f6fc99e5bd7f1a2dbb7b36612ae79f15760e0f4851910951251155b06b
@@ -6630,7 +6630,7 @@ select	9.0/tsk.xsl	id-prefix	print-
 entry	9.0/tsk_t.xsl	pilot	description of the state of health for a health professional (document code 95), single-file version; the page is drawn by a module, whose header names each place where it does not follow the published page; changed 2026-12-23: an entry that is denied, cancelled, not known or, as a vaccination, not given has the unprocessable words for its name, its kind, its site and its results, and so does a booking or a referral that was stopped, held or suspended; its date, author and source stay; a dose by the time of the day, the invasion of a tumour, snoring, tiredness, breathing stops and retrognathia without an answer have [ei ole märgitud] (HTML policy rule 32); the laboratory table has the words for a denied, cancelled or unknown result as on the certificate, and tühistatud for a nullified analysis; a number written as text is compared, 3,5 read as 3.5, and any other text with a digit in it, such as <5, says that it is not compared (HTML policy rule 28, words proposed); a text beside a second value with nothing but the unit 1 is shown with that unit, at each level; a result or a bound given as a number that the script reads in part, such as 3,5 or 1 000 has the words in its place; each result stands under the day and the material of the sample nearest to it, below the names of its analysis and of the sub-analyses round it, so one analysis can stand in several groups; where the nearest place has samples of several days or materials, the unprocessable words stand for them, in a group of that analysis alone; changed 2026-12-23: in an analysis without a sample and a time each result stands under its own day, also where others have a sample; a result without any time stands apart, with [ei ole märgitud] in place of the date, as an analysis without any date has; a laboratory result that stands in no analysis, inside one where no row looks, or in a section of another kind inside the laboratory section has its names and [ei saa töödelda] below the table; the page leaves it out; a time of a sample or a result given as an interval within one day is that day; any other interval, and a time that is no day of the calendar, has [ei saa töödelda]; PROPOSED 2026-12-22 for the clinical owner's approval
 resource	9.0/tsk_t.xsl	9.0/tsk_t.xsl	5562f40161dc6ce0c1c81d91fbba24e9f7f5590929fbca0cc9595a9106d4f585
 resource	9.0/tsk_t.xsl	strict/labs-tsk.xsl	c3a2443650c250e2631066b910a87d454a77b80b19325d667f8598fee2b9a424
-resource	9.0/tsk_t.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	9.0/tsk_t.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	9.0/tsk_t.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	9.0/tsk_t.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	9.0/tsk_t.xsl	strict/controls-tsk-t.xsl	d51b51f4e9439a8d62b2b7fc331a0307c6726cfd4ceaacee7db4d261411ea0e8
@@ -6722,7 +6722,7 @@ resource	9.0/vastusSaatekirjale.xsl	9.0/vastusSaatekirjale.xsl	0d7e9d6e32e8b0ad6
 resource	9.0/vastusSaatekirjale.xsl	strict/units.xsl	f57948252cae9cc297d9627b31acef26921bd88753dab9b2fa230b414fbf03fc
 resource	9.0/vastusSaatekirjale.xsl	strict/status.xsl	e6ba06dcdec4e5dfeab6879e624f79fa351114dfd9c469951365773f5cba8542
 resource	9.0/vastusSaatekirjale.xsl	strict/labs-answer.xsl	d8f59cb3192a69c307e3759db575c4005913cd63eb2c6960ff2561c4edac81f3
-resource	9.0/vastusSaatekirjale.xsl	strict/labs.xsl	f240bc5a9e0c5d0242479ca713a0be683c14f335f0575ba0de178bcc4d38a1da
+resource	9.0/vastusSaatekirjale.xsl	strict/labs.xsl	9e9114cee40d252d7e3c591e505b2d755933354c35135656d8d957a1add04ac2
 resource	9.0/vastusSaatekirjale.xsl	strict/controls-withheld.xsl	a9d9876f7dd7fc8597383fcbfdb9b89acf3d6e204041ef85abb42336a53b2082
 hide	9.0/vastusSaatekirjale.xsl	class	show-in-print
 hide	9.0/vastusSaatekirjale.xsl	class	show-text-in-print

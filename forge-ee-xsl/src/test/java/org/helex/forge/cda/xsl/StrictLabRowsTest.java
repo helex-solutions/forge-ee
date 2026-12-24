@@ -420,6 +420,19 @@ class StrictLabRowsTest {
         assertTrue(text.contains("Naatrium 4.0 (!)"), entry + text);
     }
 
+    /** A reference in words stands beside its result, whatever type it has: the page shows it only with the type ED. */
+    @ParameterizedTest
+    @MethodSource("shared")
+    void aReferenceInWordsIsShown(String entry) throws Exception {
+        for (String type : List.of("ST", "ED"))
+            for (String result : List.of(value("4.0", "g/L"), "<value xsi:type=\"ST\">positiivne</value>")) {
+                String words = "<value xsi:type=\"" + type + "\">vanusest sõltuv</value>";
+                String text = page(entry, analysis("A", "Naatrium", ONE, part(OWN, words, result)))
+                        .text();
+                assertEquals(1, text.split("vanusest sõltuv", -1).length - 1, entry + type + text);
+            }
+    }
+
     /**
      * Bounds as a result beside two bounds: an open one, and one that crosses a bound, can be inside or outside. They are
      * shown and not compared (product owner, 2026-12-24). One that is closed and wholly inside or outside is compared.
