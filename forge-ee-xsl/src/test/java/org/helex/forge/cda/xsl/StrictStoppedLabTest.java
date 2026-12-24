@@ -192,7 +192,7 @@ class StrictStoppedLabTest {
                 boolean byAnalysis = entry.matches("[67].*(epikriis|ambulatoorne|saatekiri).xsl")
                         && kind(entry, version) == Kind.OLDER
                         && version == 5;
-                for (var one : java.util.Map.of(
+                for (var one : cases(
                                 // One parameter has both, or two of one name do.
                                 analysis("Aresult", observation(of("Aone"), finished + nothing)),
                                 "Aresult: Aone: veel üks tulemus, ",
@@ -208,6 +208,19 @@ class StrictStoppedLabTest {
                                 // The same analysis twice, once with its result and once stopped.
                                 analysis("Aresult", observation(ANA, finished)) + analysis("Aresult", STOP),
                                 "Aresult: veel üks tulemus, ",
+                                // A panel that was stopped and done again, and one whose name only begins alike.
+                                analysis("Apanel", STOP) + analysis("Apanel", observation(of("Aone"), finished)),
+                                "Apanel: veel üks tulemus, ",
+                                analysis("Apanel", STOP + observation(of("Atwo"), finished))
+                                        + analysis("Apanel", observation(of("Aone"), finished)),
+                                "Apanel: veel üks tulemus, ",
+                                analysis("Apa", STOP) + analysis("Apanel", observation(of("Aone"), finished)),
+                                "Apa: ",
+                                // A second one that was stopped too, and a finished result of its own without a name.
+                                analysis("Apanel", STOP) + analysis("Apanel", STOP + observation(of("Aone"), finished)),
+                                "Apanel: ",
+                                analysis("Apanel", STOP + observation("code=\"X\"", finished)),
+                                "Apanel: ",
                                 // What is stopped or withdrawn too is no finished one.
                                 analysis(
                                         "Aresult",
@@ -293,6 +306,13 @@ class StrictStoppedLabTest {
         return words.stream()
                 .map(word -> with.split(word, -1).length - without.split(word, -1).length)
                 .toList();
+    }
+
+    /** More pairs than {@code Map.of} takes. */
+    private static java.util.Map<String, String> cases(String... pairs) {
+        var cases = new java.util.LinkedHashMap<String, String>();
+        for (int i = 0; i < pairs.length; i += 2) assertNull(cases.put(pairs[i], pairs[i + 1]), pairs[i]);
+        return cases;
     }
 
     /** One entry for each way in which the older tables compare. */

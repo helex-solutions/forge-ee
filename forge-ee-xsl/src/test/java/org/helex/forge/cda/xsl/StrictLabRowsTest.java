@@ -400,8 +400,10 @@ class StrictLabRowsTest {
     @MethodSource("shared")
     void aResultThatWasBrokenOffSaysSo(String entry) throws Exception {
         String reference = range("1", "5", "g/L");
-        for (String status : List.of("aborted", "completed aborted", "completed")) {
-            boolean broken = status.endsWith("aborted");
+        for (String status :
+                List.of("aborted", "completed aborted", "completed", "cancelled aborted", "aborted cancelled")) {
+            // What one of them cancels does not hold, whatever the other says.
+            boolean cancelled = status.contains("cancelled"), broken = !cancelled && status.endsWith("aborted");
             // Two are not allowed; the older tables read both, and a stopped result must not read as a finished one.
             String said = "<statusCode code=\"" + status.replace(" ", "\"/><statusCode code=\"") + "\"/>";
             for (String analysis : List.of(
@@ -416,7 +418,8 @@ class StrictLabRowsTest {
                 String text = page(entry, analysis, analysis("B", "Naatrium", ONE, part(OWN, null, value("666", null))))
                         .text();
                 assertEquals(broken, text.contains("katkestatud"), entry + status + text);
-                assertEquals(!broken, text.matches("(?s).*777( \\(!\\))? g/L.*"), entry + status + text);
+                assertEquals(!broken && !cancelled, text.matches("(?s).*777( \\(!\\))? g/L.*"), entry + status + text);
+                assertEquals(cancelled, text.contains("[ei saa töödelda]"), entry + status + text);
                 assertTrue(text.contains("666"), entry + text);
             }
         }
