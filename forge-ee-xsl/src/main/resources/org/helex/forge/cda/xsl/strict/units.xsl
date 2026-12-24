@@ -262,7 +262,7 @@
   <!-- ===== What was stopped ===== -->
 
   <!--
-    Whether the word stands in place of the value of a result (product owner, 2026-12-24): the renderer writes it there
+    Whether the word stands in place of the value of a result (provisional, for the clinical owner): the renderer writes it there
     before the page is drawn. Such a result is not compared with its reference.
   -->
   <xsl:function name="fu:says-stopped" as="xs:boolean">
@@ -910,7 +910,7 @@
   </xsl:function>
 
   <!--
-    Whether nobody can tell if a number is inside its reference (product owner's log, 2026-12-24): one of the two has a
+    Whether nobody can tell if a number is inside its reference (provisional, for the clinical owner): one of the two has a
     number that cannot be read, such as "3,5" where the standard has 3.5, or the result is just on one of two bounds, and
     neither the bound says whether it is inside nor the other one that it is.
   -->

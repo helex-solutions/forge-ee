@@ -510,7 +510,7 @@
     <xsl:if test="not($refused or $replaced) or . is $title or .//tr[. is $title]"><xsl:next-match/></xsl:if>
     <xsl:if test=". is $title">
       <xsl:for-each select="$lines"><tr><td><xsl:copy-of select="node()"/><xsl:value-of select="fm:tag('decision')"/></td></tr></xsl:for-each>
-      <!-- The text can still name the country and the dates of a consent that has the words (product owner, 2026-12-23). -->
+      <!-- The text can still name the country and the dates of a consent that has the words (provisional, for the clinical owner). -->
       <xsl:if test="$unclear and (exists($text) or ../tr[$is-text(.)][matches(., '[^\s\p{Zs}]')])"><tr><td><xsl:value-of select="$fm:AS-WRITTEN"/></td></tr></xsl:if>
       <xsl:for-each select="$text"><tr><td class="rowValue"><xsl:copy-of select="node()"/><xsl:value-of select="fm:tag('whole')"/></td></tr></xsl:for-each>
     </xsl:if>

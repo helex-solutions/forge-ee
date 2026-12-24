@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * A laboratory result that was stopped (status {@code aborted}) says so in place of its value in the older tables too,
- * whose published pages show it like a finished one (product owner, 2026-12-24).
+ * whose published pages show it like a finished one (provisional, for the clinical owner).
  */
 class StrictStoppedLabTest {
     private static final String WORD = "katkestatud", LOST = "[ei saa töödelda]";

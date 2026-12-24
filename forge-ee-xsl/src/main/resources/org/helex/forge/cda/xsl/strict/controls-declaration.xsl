@@ -550,7 +550,7 @@
 
   <!-- Whether a consent of a cross-border declaration, or of one for the Ministry of Defence, and a refusal in another entry are for one country or institution, or one of them names
        none. Nobody can say which holds, as for one name in forge:clear. A consent in an entry that is denied is a refusal here.
-       A refusal that is itself in doubt may still hold; one that is withdrawn or replaced does not (product owner, 2026-12-23). -->
+       A refusal that is itself in doubt may still hold; one that is withdrawn or replaced does not (provisional, for the clinical owner). -->
   <xsl:function name="forge:contradicted" as="xs:boolean">
     <xsl:param name="act" as="element()"/>
     <xsl:sequence select="$act/@negationInd = 'false' and (some $other in
@@ -908,7 +908,7 @@
                 <xsl:with-param name="acts" select="../../urn:component/urn:section/urn:entry/urn:act"/>
               </xsl:call-template>
             </xsl:if>
-            <!-- The text can still name the country and the dates of a consent that has the words (product owner, 2026-12-23). -->
+            <!-- The text can still name the country and the dates of a consent that has the words (provisional, for the clinical owner). -->
             <xsl:if test="$whole and exists($marked) and ends-with(forge:type(.), '.270') and normalize-space(string-join(urn:text))">
               <tr><td>Tekst on esitatud nii, nagu see on dokumendis.</td></tr>
             </xsl:if>

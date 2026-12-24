@@ -976,7 +976,7 @@ class StrictLabRowsTest {
 
     /**
      * A reference of the result that only says that it is not known does not hide the one at its parameter or its
-     * analysis: the row is the same as without it (product owner, 2026-12-24).
+     * analysis: the row is the same as without it (provisional, for the clinical owner).
      */
     @ParameterizedTest
     @MethodSource("shared")
