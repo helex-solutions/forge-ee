@@ -744,17 +744,7 @@
     <xsl:variable name="ref" as="element()?" select="fu:read-reference($reference, $v)"/>
     <xsl:sequence select="if (fl:other-units($ref, $v)) then $fl:other-unit
         else if (exists(fl:own-texts($reference, $v)) or fl:says($v) and fl:in-words($ref) and not(fl:written($v) and not(matches(fl:text($v), '[0-9]'))) or fl:inexact($v) and exists($ref) and fl:measured($ref)
-          or fl:number-beside-words($ref, $v) or fl:interval-beside-range($ref, $v) and empty(fl:interval-in-range($v, fl:kids($ref, 'low'), fl:kids($ref, 'high')))) then $fl:uncompared else ''"/>
-  </xsl:function>
-
-  <!--
-    Whether a result with a number stands beside a reference that is a text without one, such as "negatiivne". The page
-    compares the two as texts and marks each such result (product owner, 2026-12-24: it is not compared).
-  -->
-  <xsl:function name="fl:number-beside-words" as="xs:boolean">
-    <xsl:param name="ref" as="element()?"/>
-    <xsl:param name="v" as="element()?"/>
-    <xsl:sequence select="fl:written($ref) and not(fl:measured($ref)) and exists($v) and (fl:measured($v) or fl:plain($v) or fl:inexact($v))"/>
+          or fu:number-beside-words($ref, $v) or fu:words-beside-number($ref, $v) or fl:interval-beside-range($ref, $v) and empty(fl:interval-in-range($v, fl:kids($ref, 'low'), fl:kids($ref, 'high')))) then $fl:uncompared else ''"/>
   </xsl:function>
 
   <!-- Whether a result is given as bounds and its reference has two of them. -->

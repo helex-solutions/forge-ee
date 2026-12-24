@@ -80,7 +80,7 @@
         if ($unit != '' and ($apart or fu:gives-way(if (exists($results)) then $shown else $own)
             or $unit != fu:trim(if (exists($results)) then fu:reference-unit($shown, $results) else fu:reference-unit($own, $v)))) then ' ' || $unit else (),
         if ($apart) then ' ' || fu:words($v, $fu:WORDS)
-        else if ($in-words or fu:unread($v) and fu:measured($read[1]) or fu:other-reference($v) or fu:uncertain($own[1], $v)) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
+        else if ($in-words or fu:unread($v) and fu:measured($read[1]) or fu:other-reference($v) or fu:uncertain($own[1], $v) or fu:uncompared($own[1], $v)) then ' ' || fu:words($v, $fu:UNCOMPARED) else ()))"/>
   </xsl:function>
 
   <!--
@@ -823,6 +823,68 @@
     <xsl:sequence select="exists($ref) and not(fu:measured($ref)) and matches($ref, '[0-9]')"/>
   </xsl:function>
 
+  <!-- ===== A result and a reference that nothing can compare (product owner, 2026-12-24) ===== -->
+
+  <!--
+    Whether nothing can compare the two, so that the result says so and has no mark: a number or bounds beside words, words
+    beside a number or bounds, and bounds that are neither wholly inside two others nor wholly outside. The lab tables of
+    8.0 to 9.0 ask the same of the first two.
+  -->
+  <xsl:function name="fu:uncompared" as="xs:boolean">
+    <xsl:param name="reference" as="element()?"/>
+    <xsl:param name="values" as="element()*"/>
+    <xsl:variable name="v" select="fu:result($values)"/>
+    <xsl:sequence select="fu:says($v) and not(fu:says-stopped($v/..))
+        and (fu:number-beside-words($reference, $v) or fu:words-beside-number($reference, $v) or fu:place($reference, $v) = '')"/>
+  </xsl:function>
+
+  <!--
+    A plain number or bounds beside a text or the name of a code without a digit, such as "negatiivne". The page compares
+    them as two texts and marks every one. Another text with a digit, such as "1+", and a ratio keep that mark: they can be
+    a true finding.
+  -->
+  <xsl:function name="fu:number-beside-words" as="xs:boolean">
+    <xsl:param name="reference" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="words" select="if (fu:says($reference) and not(fu:measured($reference)))
+        then ((normalize-space($reference), $reference/@displayName, $reference/@code) ! fu:trim(.))[. != ''][1] else ()"/>
+    <xsl:sequence select="exists($words) and not(matches($words, '[0-9]'))
+        and (fu:measured($v) and not(fu:ratio($v)) or fu:plain($v) or exists(fu:bounds($v)))"/>
+  </xsl:function>
+
+  <!-- A result that is a text without a digit or a code, beside a number, bounds or a text that names bounds. -->
+  <xsl:function name="fu:words-beside-number" as="xs:boolean">
+    <xsl:param name="reference" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:sequence select="(fu:measured($reference) or exists(fu:bounds($reference))) and not(fu:measured($v))
+        and (fu:wordless($v) or exists($v/(@displayName, @code)[normalize-space(.) != '']))"/>
+  </xsl:function>
+
+  <!--
+    Where bounds as a result lie beside two bounds: "inside" or "outside" when all that they allow does, else ''. An open
+    result is ''. Nothing for any other pair, and where a bound is no plain number.
+  -->
+  <xsl:function name="fu:place" as="xs:string?">
+    <xsl:param name="reference" as="element()?"/>
+    <xsl:param name="v" as="element()?"/>
+    <xsl:variable name="ref" select="fu:read-reference($reference, $v)[1]"/>
+    <xsl:variable name="ends" select="$v[not(@value)]/(urn:low | urn:high)[@value]"/>
+    <xsl:if test="$ref/urn:low/@value and $ref/urn:high/@value and exists($ends)
+        and (every $n in ($ref/(urn:low | urn:high), $ends)/@value satisfies normalize-space($n) castable as xs:decimal)">
+      <xsl:variable name="at" select="function($bound as element()?) as xs:decimal? { $bound/@value ! xs:decimal(normalize-space(.)) }"/>
+      <xsl:variable name="in" select="function($bound as element()?) as xs:boolean { $bound/@inclusive = 'true' }"/>
+      <xsl:variable name="low" select="$ref/urn:low[1]"/>
+      <xsl:variable name="high" select="$ref/urn:high[1]"/>
+      <xsl:variable name="from" select="$ends/self::urn:low[1]"/>
+      <xsl:variable name="to" select="$ends/self::urn:high[1]"/>
+      <xsl:sequence select="if (empty($from) or empty($to)) then ''
+          else if (($at($from) gt $at($low) or $at($from) = $at($low) and ($in($low) or not($in($from))))
+              and ($at($to) lt $at($high) or $at($to) = $at($high) and ($in($high) or not($in($to))))) then 'inside'
+          else if ($at($to) lt $at($low) or $at($to) = $at($low) and not($in($to) and $in($low))
+              or $at($from) gt $at($high) or $at($from) = $at($high) and not($in($from) and $in($high))) then 'outside' else ''"/>
+    </xsl:if>
+  </xsl:function>
+
   <!-- ===== The table of 4.0, which prints a number and knows no other kind of result ===== -->
 
   <!-- A result or a reference of any kind: its number, text, name or code, else its bounds or its ratio. -->
@@ -921,7 +983,7 @@
     <xsl:param name="ref" as="element()?"/>
     <xsl:param name="values" as="element()*"/>
     <xsl:variable name="v" select="fu:result($values)"/>
-    <xsl:sequence select="fu:says($v) and not(fu:says-stopped($v/..)) and (not($v/@value) and fu:measured($v) and fu:measured($ref)
+    <xsl:sequence select="fu:says($v) and not(fu:says-stopped($v/..)) and (not($v/@value) and fu:measured($v) and fu:measured($ref) and not(fu:place($ref, $v) = ('inside', 'outside'))
         or fu:other-kind($ref) and not($v/@code = $ref/@code))"/>
   </xsl:function>
 

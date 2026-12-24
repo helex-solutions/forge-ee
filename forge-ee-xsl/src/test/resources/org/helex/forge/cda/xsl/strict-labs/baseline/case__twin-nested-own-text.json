@@ -20,17 +20,17 @@
        "results": [
         {
          "value": {
-          "text": "vt allpool",
-          "raw": "vt allpool"
+          "text": "vt allpool [võrdlemata]",
+          "raw": "vt allpool [võrdlemata]"
          },
-         "abnormal": true,
+         "abnormal": false,
          "bold": false
         }
        ],
        "unit": null,
        "reference": {
         "text": "136 - 145",
-        "raw": "136 - 145\n"
+        "raw": "136 - 145"
        },
        "time": {
         "text": "16.05.2014 10:30",
@@ -134,17 +134,17 @@
        "results": [
         {
          "value": {
-          "text": "kvalitatiivne",
-          "raw": "kvalitatiivne"
+          "text": "kvalitatiivne [võrdlemata]",
+          "raw": "kvalitatiivne [võrdlemata]"
          },
-         "abnormal": true,
+         "abnormal": false,
          "bold": false
         }
        ],
        "unit": null,
        "reference": {
         "text": "136 - 145",
-        "raw": "136 - 145\n"
+        "raw": "136 - 145"
        },
        "time": {
         "text": "16.05.2014 10:30",
@@ -266,17 +266,17 @@
        "results": [
         {
          "value": {
-          "text": "vt allpool",
-          "raw": "vt allpool"
+          "text": "vt allpool [võrdlemata]",
+          "raw": "vt allpool [võrdlemata]"
          },
-         "abnormal": true,
+         "abnormal": false,
          "bold": false
         }
        ],
        "unit": null,
        "reference": {
         "text": "136 - 145",
-        "raw": "136 - 145\n"
+        "raw": "136 - 145"
        },
        "time": {
         "text": "",
@@ -410,17 +410,17 @@
        "results": [
         {
          "value": {
-          "text": "kvalitatiivne",
-          "raw": "kvalitatiivne"
+          "text": "kvalitatiivne [võrdlemata]",
+          "raw": "kvalitatiivne [võrdlemata]"
          },
-         "abnormal": true,
+         "abnormal": false,
          "bold": false
         }
        ],
        "unit": null,
        "reference": {
         "text": "136 - 145",
-        "raw": "136 - 145\n"
+        "raw": "136 - 145"
        },
        "time": {
         "text": "",

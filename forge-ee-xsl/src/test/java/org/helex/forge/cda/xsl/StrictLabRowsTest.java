@@ -387,7 +387,8 @@ class StrictLabRowsTest {
 
     /**
      * A number beside a reference that is a text without one is not compared: no mark, and the words say so (product
-     * owner, 2026-12-24). The page marks each of them. A result in words, and a reference that is a code, stay as on the page.
+     * owner, 2026-12-24). The page marks each of them. A result in words stays as on the page. StrictUncomparedTest has
+     * the other pairs.
      */
     @ParameterizedTest
     @MethodSource("shared")
@@ -402,9 +403,7 @@ class StrictLabRowsTest {
                             "<value xsi:type=\"ST\">&lt;5</value>",
                             "<5",
                             "<value><high value=\"5\" inclusive=\"true\"/></value>",
-                            "<=5",
-                            "<value><numerator value=\"1\"/><denominator value=\"80\"/></value>",
-                            "1:80")
+                            "<=5")
                     .entrySet()) assertUncompared(entry, reference, one.getKey(), one.getValue());
             for (String words : List.of(
                     "<value xsi:type=\"ST\">positiivne</value>",
@@ -416,7 +415,8 @@ class StrictLabRowsTest {
         String same = "<value xsi:type=\"ST\">negatiivne</value>";
         String text = own(entry, same, same);
         assertFalse(text.contains("(!)") || text.contains("[võrdlemata"), entry + text);
-        text = own(entry, "<value xsi:type=\"CD\" code=\"N\" displayName=\"negatiivne\"/>", value("4.0", "g/L"));
+        // A code whose name has a digit stays as on the page: "tase 1" can be more than a word.
+        text = own(entry, "<value xsi:type=\"CD\" code=\"N\" displayName=\"tase 1\"/>", value("4.0", "g/L"));
         assertTrue(text.contains("Naatrium 4.0 (!)"), entry + text);
     }
 
@@ -592,7 +592,7 @@ class StrictLabRowsTest {
             {"3.5 - 7.5", "T9.5", outside},
             {"3.5 - 7.5", "T5,0", inside},
             {"3.5 - 7.5", "T&lt;5", not},
-            {"3.5 - 7.5", "Tnegatiivne", inside},
+            {"3.5 - 7.5", "Tnegatiivne", not},
             {"3,5–7,5", "5.0", inside},
             {" 3.5 ..\u00A07.5 ", "8", outside},
             {"-7.5 - -3.5", "-5", inside},
